@@ -19,6 +19,8 @@ const VARIANTS = [
   'body-sm',
   'caption',
   'overline',
+  'code-caption',
+  'code-body-sm',
 ];
 
 describe('uai-typo', () => {
@@ -107,14 +109,23 @@ describe('uai-typo', () => {
       expect(text(page)).toHaveClass('typo--margin');
     });
 
-    it.each(['title-lg', 'title-md', 'title-sm', 'title', 'body-lg', 'body-base', 'body-sm', 'caption', 'overline'])(
-      'does not add the margin to %s',
-      async (variant) => {
-        const page = await render(`<uai-typo variant="${variant}">Text</uai-typo>`);
+    it.each([
+      'title-lg',
+      'title-md',
+      'title-sm',
+      'title',
+      'body-lg',
+      'body-base',
+      'body-sm',
+      'caption',
+      'overline',
+      'code-caption',
+      'code-body-sm',
+    ])('does not add the margin to %s', async (variant) => {
+      const page = await render(`<uai-typo variant="${variant}">Text</uai-typo>`);
 
-        expect(text(page)).not.toHaveClass('typo--margin');
-      },
-    );
+      expect(text(page)).not.toHaveClass('typo--margin');
+    });
 
     it('removes the margin when margin is false', async () => {
       const page = await render(`<uai-typo variant="heading-lg" margin="false">Text</uai-typo>`);
@@ -148,6 +159,13 @@ describe('uai-typo', () => {
         expect(warn).toHaveBeenCalledWith(`[uai-typo] Unsupported bold "${bold}". Using "regular".`);
       },
     );
+
+    it('renders code/body-sm/semibold as code-body-sm with semibold', async () => {
+      const page = await render(`<uai-typo variant="code-body-sm" bold="semibold">Text</uai-typo>`);
+
+      expect(text(page)).toHaveClasses(['typo--variant-code-body-sm', 'typo--bold-semibold']);
+      expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('Unsupported'));
+    });
 
     it('accepts any combination with variant', async () => {
       const page = await render(`<uai-typo variant="overline" bold="bold">Text</uai-typo>`);

@@ -46,12 +46,25 @@ Cada estilo do Figma é `variant` + `bold`. Por exemplo, `heading/lg/semibold` �
 | `body-sm` | 12 / 20 | regular, medium, semibold, bold | Texto corrido pequeno |
 | `caption` | 12 / 20 | regular, medium, semibold, bold | Apoio, badges |
 | `overline` | 10 / 16 | regular, medium, semibold | Tags, uso restrito |
+| `code-caption` | 12 / 20 | regular | JSON, linhas de log, trechos de código |
+| `code-body-sm` | 12 / 20 | regular, semibold | Ids, chaves e nomes de variável |
 
-`display` usa a fonte de `font-family-display`; os demais usam `font-family-sans`. `title` continua disponível como alias de compatibilidade para `title-md`. `body-lg` e `body-sm` usam seus próprios tokens semânticos.
+`display` usa a fonte de `font-family-display`; `code-caption` e `code-body-sm` usam `font-family-mono`; os demais usam `font-family-sans`. `title` continua disponível como alias de compatibilidade para `title-md`. `body-lg` e `body-sm` usam seus próprios tokens semânticos.
 
 O componente aceita qualquer combinação de `variant` e `bold`, mas use as do Figma.
 
 <Canvas of={UaiTypoStories.TextStyles} />
+
+## Código
+
+`code-caption` e `code-body-sm` são os estilos `code/*` do Figma: `code/caption/regular` é `variant="code-caption"`, `code/body-sm/regular` é `variant="code-body-sm"` e `code/body-sm/semibold` é `variant="code-body-sm" bold="semibold"`. Usam a fonte mono (Geist Mono) com ligaduras desligadas (`font-feature-settings: 'liga' 0, 'calt' 0`), então `->` e `!=` aparecem como foram digitados. O tamanho e a altura de linha vêm dos tokens de `caption` e `body-sm`.
+
+Use só para texto de máquina: JSON, ids, linhas de log e trechos de código. Texto de interface continua em `font-family-sans`.
+
+- A fonte vem de `--uai-font-family-mono`. Enquanto o `blip-tokens` não publica esse token, o componente usa `'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace`.
+- Carregue a fonte **Geist Mono** na aplicação. Sem ela, o texto usa a fonte mono do sistema.
+
+<Canvas of={UaiTypoStories.Code} />
 
 ## Espaçamento entre letras
 
@@ -77,7 +90,7 @@ O componente aceita qualquer combinação de `variant` e `bold`, mas use as do F
 | --- | --- |
 | Tamanho e altura de linha | `<papel>-font-size` e `<papel>-line-height` (por exemplo, `title-lg-font-size` ou `body-base-font-size`) |
 | Peso | `font-weight-regular`, `font-weight-medium`, `font-weight-semibold`, `font-weight-bold` |
-| Fonte | `font-family-sans`, `font-family-display` |
+| Fonte | `font-family-sans`, `font-family-display`, `font-family-mono` (código) |
 | Espaçamento entre letras | `letter-spacing-normal`, `letter-spacing-expanded` |
 | Cor | `content-primary` |
 | Margens | `spacing-lg` (títulos), `spacing-md` (parágrafo) |

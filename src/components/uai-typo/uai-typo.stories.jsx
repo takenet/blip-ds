@@ -37,7 +37,19 @@ const STYLES = [
   { variant: 'overline', size: '10/16', weights: ['regular', 'medium', 'semibold'] },
 ];
 
-const VARIANTS = STYLES.map((style) => style.variant);
+// code/* text styles (SOLFAC-123): mono font, ligatures off, sizes from caption and body-sm.
+const CODE_STYLES = [
+  {
+    style: 'code/caption/regular',
+    variant: 'code-caption',
+    bold: 'regular',
+    sample: '{"stepId": "consulta-cep", "status": 200}',
+  },
+  { style: 'code/body-sm/regular', variant: 'code-body-sm', bold: 'regular', sample: 'trace-7f3a9c21 · 0x1f' },
+  { style: 'code/body-sm/semibold', variant: 'code-body-sm', bold: 'semibold', sample: 'gerar-boleto' },
+];
+
+const VARIANTS = [...STYLES.map((style) => style.variant), 'code-caption', 'code-body-sm'];
 const BOLDS = ['regular', 'medium', 'semibold', 'bold'];
 
 const column = { display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)' };
@@ -142,6 +154,24 @@ export const TextStyles = () => (
             <span key={bold}></span>
           ),
         )}
+      </React.Fragment>
+    ))}
+  </div>
+);
+
+/**
+ * Estilos code/* do Figma: fonte mono (Geist Mono) sem ligaduras, para JSON, ids, linhas de log e trechos de código. Não use em texto de interface.
+ */
+export const Code = () => (
+  <div style={{ ...grid, gridTemplateColumns: 'max-content max-content' }}>
+    {CODE_STYLES.map(({ style, variant, bold, sample }) => (
+      <React.Fragment key={style}>
+        <span style={caption}>
+          {style} · variant="{variant}" bold="{bold}" · 12/20
+        </span>
+        <UaiTypo variant={variant} bold={bold} margin={false}>
+          {sample}
+        </UaiTypo>
       </React.Fragment>
     ))}
   </div>

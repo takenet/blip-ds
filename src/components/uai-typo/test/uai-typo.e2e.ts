@@ -72,7 +72,34 @@ const localCases: Case[] = [
   })),
 );
 
-const cases = [...publishedCases, ...localCases];
+// code/* styles (SOLFAC-123): the mono family over the caption and body/sm size tokens. blip-tokens does not publish
+// --uai-font-family-mono yet (SOLFAC-124), so the family comes from the component fallback.
+const codeCases: Case[] = [
+  { name: 'code/caption/regular', variant: 'code-caption', role: 'caption', bold: 'regular' },
+  { name: 'code/body-sm/regular', variant: 'code-body-sm', role: 'body-sm', bold: 'regular' },
+  { name: 'code/body-sm/semibold', variant: 'code-body-sm', role: 'body-sm', bold: 'semibold' },
+].map(({ name, variant, role, bold }) => ({
+  name,
+  variant,
+  bold,
+  letterSpacing: 'normal',
+  expected: {
+    fontSize: '12px',
+    lineHeight: '20px',
+    fontWeight: WEIGHT_VALUES[bold],
+    letterSpacing: '0px',
+    fontFamily: 'Geist Mono',
+  },
+  tokens: {
+    fontFamily: '--uai-font-family-mono',
+    fontSize: `--uai-${role}-font-size`,
+    lineHeight: `--uai-${role}-line-height`,
+    fontWeight: `--uai-font-weight-${bold}`,
+    letterSpacing: '--uai-letter-spacing-normal',
+  },
+}));
+
+const cases = [...publishedCases, ...localCases, ...codeCases];
 
 const SENTINELS = {
   fontFamily: 'SentinelFont',
@@ -160,6 +187,39 @@ describe('uai-typo e2e', () => {
       'no-margin': { 'margin-top': '0px', 'margin-bottom': '0px' },
       body: { 'margin-top': '0px', 'margin-bottom': '0px' },
       paragraph: { 'margin-top': '0px', 'margin-bottom': '16px' },
+    });
+  });
+
+  describe('code variants', () => {
+    it('use the mono stack with ligatures off and keep the other variants on the sans family', async () => {
+      const page = await newE2EPage({
+        html: withTheme(`
+          <uai-typo id="code-caption" variant="code-caption">{"id": 1}</uai-typo>
+          <uai-typo id="code-body-sm" variant="code-body-sm" bold="semibold">step-id</uai-typo>
+          <uai-typo id="caption" variant="caption">Caption</uai-typo>
+          <uai-typo id="body-sm" variant="body-sm">Body</uai-typo>
+        `),
+      });
+      const actual = {};
+      for (const id of ['code-caption', 'code-body-sm', 'caption', 'body-sm']) {
+        actual[id] = await textStyle(page, `#${id}`, ['font-family', 'font-feature-settings']);
+      }
+      const mono = '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+      // The browser may serialize the features in any order.
+      const features = (value: string) =>
+        value
+          .split(',')
+          .map((item) => item.trim())
+          .sort();
+
+      for (const id of ['code-caption', 'code-body-sm']) {
+        expect(actual[id]['font-family']).toBe(mono);
+        expect(features(actual[id]['font-feature-settings'])).toEqual(['"calt" 0', '"liga" 0']);
+      }
+      for (const id of ['caption', 'body-sm']) {
+        expect(actual[id]['font-family']).toMatch(/^Figtree,/);
+        expect(actual[id]['font-feature-settings']).toBe('normal');
+      }
     });
   });
 
