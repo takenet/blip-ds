@@ -46,6 +46,9 @@ export class UaiTabGroup {
   private viewport?: HTMLElement;
   private track?: HTMLElement;
   private indicator?: HTMLElement;
+  private prevButton?: HTMLUaiButtonElement;
+  private nextButton?: HTMLUaiButtonElement;
+  private arrowFocusPending?: 'prev' | 'next';
   private observer?: MutationObserver;
   private resizeObserver?: ResizeObserver;
   private indicatorInitialized = false;
@@ -113,6 +116,11 @@ export class UaiTabGroup {
     if (this.revealPending) {
       this.revealPending = false;
       this.revealFocusedTab();
+    }
+    if (this.arrowFocusPending) {
+      const target = this.arrowFocusPending === 'prev' ? this.prevButton : this.nextButton;
+      this.arrowFocusPending = undefined;
+      void target?.setFocus();
     }
   }
 
@@ -238,8 +246,14 @@ export class UaiTabGroup {
 
   private updateOverflow = (): void => {
     if (!this.viewport) return;
-    this.canScrollPrev = this.viewport.scrollLeft > 0;
-    this.canScrollNext = Math.ceil(this.viewport.scrollLeft + this.viewport.clientWidth) < this.viewport.scrollWidth;
+    const canScrollPrev = this.viewport.scrollLeft > 0;
+    const canScrollNext = Math.ceil(this.viewport.scrollLeft + this.viewport.clientWidth) < this.viewport.scrollWidth;
+    // Each arrow only renders while its side overflows; keep keyboard focus when the focused one goes away.
+    const active = document.activeElement;
+    if (!canScrollPrev && canScrollNext && active && active === this.prevButton) this.arrowFocusPending = 'next';
+    if (!canScrollNext && canScrollPrev && active && active === this.nextButton) this.arrowFocusPending = 'prev';
+    this.canScrollPrev = canScrollPrev;
+    this.canScrollNext = canScrollNext;
   };
 
   private updateIndicator = (): void => {
@@ -324,15 +338,18 @@ export class UaiTabGroup {
     const language = supported('language', this.language, ['pt_BR', 'en_US', 'es_ES'], 'pt_BR');
     const labels = LABELS[language];
     const selected = this.items.find((item) => item.open);
-    const overflow = this.canScrollPrev || this.canScrollNext;
     return (
       <Host>
         <div class="uai-tabs">
           <div class={{ 'uai-tabs__header': true, [`uai-tabs__header--${align}`]: true }} style={this.styles(selected?.headerStyle)}>
-            <div class={{ 'uai-tabs__navigation': true, 'uai-tabs__navigation--overflow': overflow }}>
-              {overflow && <uai-button variant="text" color="content" size="short" icon="arrow-left"
-                aria-label={labels.previous} disabled={!this.canScrollPrev} dataTest={this.dtButtonPrev}
-                onUaiClick={() => this.scroll(-1)}></uai-button>}
+            <div class={{ 'uai-tabs__navigation': true,
+              'uai-tabs__navigation--overflow': this.canScrollPrev || this.canScrollNext,
+              'uai-tabs__navigation--prev': this.canScrollPrev, 'uai-tabs__navigation--next': this.canScrollNext }}>
+              {/* Both arrows stay mounted so the viewport is never moved (moving it would drop focus and scroll). */}
+              <uai-button class={{ 'uai-tabs__arrow': true, 'uai-tabs__arrow--hidden': !this.canScrollPrev }}
+                variant="text" color="content" size="short" icon="arrow-left"
+                aria-label={labels.previous} dataTest={this.dtButtonPrev} ref={(el) => this.prevButton = el}
+                onUaiClick={() => this.scroll(-1)}></uai-button>
               <div class="uai-tabs__viewport" ref={(el) => this.viewport = el} onScroll={this.updateOverflow}>
                 <div class="uai-tabs__list" role="tablist" aria-label={this.ariaLabel || undefined}
                   aria-labelledby={this.ariaLabelledBy || undefined} ref={(el) => this.track = el}>
@@ -366,9 +383,10 @@ export class UaiTabGroup {
                   })}
                 </div>
               </div>
-              {overflow && <uai-button variant="text" color="content" size="short" icon="arrow-right"
-                aria-label={labels.next} disabled={!this.canScrollNext} dataTest={this.dtButtonNext}
-                onUaiClick={() => this.scroll(1)}></uai-button>}
+              <uai-button class={{ 'uai-tabs__arrow': true, 'uai-tabs__arrow--hidden': !this.canScrollNext }}
+                variant="text" color="content" size="short" icon="arrow-right"
+                aria-label={labels.next} dataTest={this.dtButtonNext} ref={(el) => this.nextButton = el}
+                onUaiClick={() => this.scroll(1)}></uai-button>
             </div>
           </div>
           <div class={{ 'uai-tabs__content': true, 'uai-tabs__content--scrollable': this.contentScrollable }}

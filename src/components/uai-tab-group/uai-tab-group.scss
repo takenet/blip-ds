@@ -34,8 +34,15 @@
 
   &--overflow { width: 100%; }
 
+  // The scroll clip stops at the arrow, so a partly scrolled tab never shows through it.
+  &--prev > .uai-tabs__viewport { margin-left: 0; }
+  &--next > .uai-tabs__viewport { margin-right: 0; }
+
   > uai-button { flex-shrink: 0; }
 }
+
+// Each arrow only shows while there is content to scroll on its side.
+.uai-tabs__arrow--hidden { display: none; }
 
 .uai-tabs__viewport {
   min-width: 0;
