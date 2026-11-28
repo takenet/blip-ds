@@ -1,7 +1,7 @@
 import { h } from "@stencil/core";
 export class AlertActions {
     render() {
-        return (h("div", { key: '4c3c3713b86c0099f5ac7434b913dedf02c0a37e', class: "alert__actions" }, h("slot", { key: 'c99250c4ece770e920823d4784f34aecc192d49f' })));
+        return (h("div", { key: '1403f4d6fbbdbbf855e0949aaffe8d0ebd894fec', class: "alert__actions" }, h("slot", { key: 'a45d441c5d98b38febf690cc4926d8c1e67bed53' })));
     }
     static get is() { return "bds-alert-actions"; }
     static get encapsulation() { return "shadow"; }

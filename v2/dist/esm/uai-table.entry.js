@@ -11,7 +11,7 @@ const UaiTable = class {
         this.label = null;
     }
     render() {
-        return (h(Host, { key: 'a0d00fc9c64cc055f068b173ba920959de67166e', role: "table", "aria-label": this.label, style: this.columns ? { '--uai-table-columns': this.columns } : undefined }, h("slot", { key: '250201da681eed4f13384c994a4a48de080e020b' })));
+        return (h(Host, { key: '910ed332277eb6709eae8f3d570d2690d752e983', role: "table", "aria-label": this.label, style: this.columns ? { '--uai-table-columns': this.columns } : undefined }, h("slot", { key: 'c9d9960d4f4e2218c2f1c8de70ae0894441c68e0' })));
     }
     get el() { return getElement(this); }
 };

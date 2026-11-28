@@ -7,7 +7,7 @@ const CardSubtitle = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h("bds-typo", { key: 'fa98231e987e2f94e5a489a588371bb5cb9c9c0b', variant: "fs-12", tag: "p", bold: "regular", margin: false }, this.text));
+        return (index.h("bds-typo", { key: '469c74cb1a2892ce51433686becf3fdfb967b42a', variant: "fs-12", tag: "p", bold: "regular", margin: false }, this.text));
     }
 };
 

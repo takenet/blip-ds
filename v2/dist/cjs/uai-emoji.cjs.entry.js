@@ -44,7 +44,7 @@ const UaiEmoji = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: '7f630b6e73f21c06b3b465efbf8fe41b794e1062', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, index.h("div", { key: '32b0b9ca92fa0e67b2ba46a3b2857396f2e3aa35', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
+        return (index.h(index.Host, { key: 'fabf8057abf6f6e8057a72e48669995a4e397e76', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, index.h("div", { key: '7c3a87fd899784a17ae323b0dfad7b94195b96de', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
     }
     static get watchers() { return {
         "name": [{

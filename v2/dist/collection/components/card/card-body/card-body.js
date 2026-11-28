@@ -1,7 +1,7 @@
 import { h } from "@stencil/core";
 export class CardBody {
     render() {
-        return (h("bds-grid", { key: '451918745e76dadc41c5ee9e9d4c67bcaf21f791' }, h("slot", { key: 'a0b3d2f9b2094563cc71caad618bc0af074cf5c5' })));
+        return (h("bds-grid", { key: '7aa97657a6180c555178d7b605712c48bbb5fdbe' }, h("slot", { key: 'be8f1b60180012172853dfe95210b40bfe339f54' })));
     }
     static get is() { return "bds-card-body"; }
     static get encapsulation() { return "shadow"; }

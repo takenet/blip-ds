@@ -54,6 +54,7 @@
     "components/uai-button-group/uai-button-group.js",
     "components/uai-datepicker/uai-datepicker.js",
     "components/uai-dropdown/uai-dropdown.js",
+    "components/uai-empty-state/uai-empty-state.js",
     "components/uai-icon/uai-icon.js",
     "components/uai-input/uai-input.js",
     "components/uai-input-chips/uai-input-chips.js",

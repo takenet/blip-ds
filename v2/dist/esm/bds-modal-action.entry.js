@@ -7,7 +7,7 @@ const BdsModalAction = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h("div", { key: '213693438fd4e9ab3ef5100eb735869a5c441f1e', class: "modal__action" }, h("slot", { key: '4a9d30cd594fdae914d6a752a9ca23895a74a9b8' })));
+        return (h("div", { key: 'fd15c33021f36ec716ee0920c81d2b6519d4ad2e', class: "modal__action" }, h("slot", { key: '79e3f09a0aa3de49764abe35be1a2a32f01cce95' })));
     }
 };
 BdsModalAction.style = modalActionCss();

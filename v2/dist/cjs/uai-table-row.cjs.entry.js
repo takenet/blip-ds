@@ -25,7 +25,7 @@ const UaiTableRow = class {
         };
     }
     render() {
-        return (index.h(index.Host, { key: 'ad6659625df1aad2dcc39bc5bc742b9ff6cb6cbb', role: "row", "aria-selected": this.selected ? 'true' : undefined, tabindex: this.clickable ? 0 : undefined, "data-test": this.dataTest, onKeyDown: this.onKeyDown }, index.h("slot", { key: '698e4658c9c76223e49ce7b13cee163ee8b10489' })));
+        return (index.h(index.Host, { key: 'ee5bd922148492e5d912002c7457ee01a09ea21a', role: "row", "aria-selected": this.selected ? 'true' : undefined, tabindex: this.clickable ? 0 : undefined, "data-test": this.dataTest, onKeyDown: this.onKeyDown }, index.h("slot", { key: 'd82a6b9f8d0fad0cf2346a32d571e7d1eedbc144' })));
     }
     get el() { return index.getElement(this); }
 };

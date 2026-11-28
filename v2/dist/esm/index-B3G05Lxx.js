@@ -447,6 +447,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-emoji.entry.js').then(processMod, consoleError);
+                case 'uai-empty-state':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-empty-state.entry.js').then(processMod, consoleError);
                 case 'uai-grid':
                     return import(
                       /* webpackMode: "lazy" */

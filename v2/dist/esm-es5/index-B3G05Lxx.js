@@ -175,7 +175,9 @@ var cmpModules=new Map;var failedLoadAttempts=new Map;var loadModule=function(e,
 /* webpackMode: "lazy" */
 "./uai-datepicker.entry.js").then(u,consoleError);case"uai-emoji":return import(
 /* webpackMode: "lazy" */
-"./uai-emoji.entry.js").then(u,consoleError);case"uai-grid":return import(
+"./uai-emoji.entry.js").then(u,consoleError);case"uai-empty-state":return import(
+/* webpackMode: "lazy" */
+"./uai-empty-state.entry.js").then(u,consoleError);case"uai-grid":return import(
 /* webpackMode: "lazy" */
 "./uai-grid.entry.js").then(u,consoleError);case"uai-input-chips":return import(
 /* webpackMode: "lazy" */
