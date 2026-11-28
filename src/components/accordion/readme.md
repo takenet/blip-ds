@@ -1,9 +1,13 @@
 # bds-accordion-header
 
+> **[DEPRECATED]** Use uai-accordion-group, uai-accordion, uai-accordion-header and uai-accordion-body with UaiThemeProvider for tokenized styling.
+
 
 
 <!-- Auto Generated Below -->
 
+
+> **[DEPRECATED]** Use uai-accordion-header with UaiThemeProvider for tokenized styling.
 
 ## Properties
 

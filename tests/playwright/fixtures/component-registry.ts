@@ -129,11 +129,11 @@ export const WAVE_2: ComponentEntry[] = [
   },
   {
     tag: 'bds-accordion',
-    name: 'Accordion',
-    primaryStory: 'components-accordion--properties',
+    name: '[deprecated] Accordion',
+    primaryStory: 'components-deprecated-accordion--properties',
     stories: [
-      { storyId: 'components-accordion--properties', label: 'Properties' },
-      { storyId: 'components-accordion--events', label: 'Events' },
+      { storyId: 'components-deprecated-accordion--properties', label: 'Properties' },
+      { storyId: 'components-deprecated-accordion--events', label: 'Events' },
     ],
   },
   {

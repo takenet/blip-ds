@@ -1,5 +1,8 @@
 import { Component, State, h, Method, Prop, Watch } from '@stencil/core';
 
+/**
+ * @deprecated Use uai-accordion-body with UaiThemeProvider for tokenized styling.
+ */
 @Component({
   tag: 'bds-accordion-body',
   styleUrl: 'accordion.scss',

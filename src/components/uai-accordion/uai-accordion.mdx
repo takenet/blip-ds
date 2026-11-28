@@ -1,0 +1,150 @@
+import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
+import * as AccordionStories from './uai-accordion.stories';
+
+<Meta isTemplate />
+
+# Accordion
+
+## Visão geral
+
+Lista de seções empilhadas: cada cabeçalho mostra ou esconde o seu conteúdo. São quatro elementos:
+
+- `uai-accordion-group` (`UaiAccordionGroup`): agrupa itens com a mesma regra de abertura (`collapse`) e o mesmo divisor.
+- `uai-accordion` (`UaiAccordion`): um item. Guarda o estado aberto ou fechado.
+- `uai-accordion-header` (`UaiAccordionHeader`): o cabeçalho. A área clicável é o único elemento com `role="button"`.
+- `uai-accordion-body` (`UaiAccordionBody`): o conteúdo, mostrado com o item aberto.
+
+No React, importe os quatro e `UaiThemeProvider` de `blip-ds-react/dist/components`. É a migração do `bds-accordion*`: mesmas props, padrões e métodos; os eventos trocam o prefixo `bds` por `uai`.
+
+```html
+<uai-accordion-group collapse="single">
+  <uai-accordion start-open>
+    <uai-accordion-header accordion-title="Dados do contato" icon="user-default"></uai-accordion-header>
+    <uai-accordion-body>Conteúdo</uai-accordion-body>
+  </uai-accordion>
+</uai-accordion-group>
+```
+
+## Playground
+
+<Canvas of={AccordionStories.Playground} />
+<Controls of={AccordionStories.Playground} />
+
+## Cabeçalho: ícone, avatar e resumo
+
+`icon` mostra um `uai-icon` à esquerda. `avatarName` e `avatarThumb` mostram um `uai-avatar` e têm prioridade sobre o ícone. `iconColor` pinta o ícone e a seta: aceita `inherit` (padrão), uma cor de `uai-icon` (`content-secondary`, `content-link`…) ou uma cor CSS. O slot default é o resumo (caption, `content/secondary`), entre o título e a seta, dentro da área clicável: não coloque botões nem links nele.
+
+<Canvas of={AccordionStories.Leading} />
+
+## Tamanhos e ações
+
+`size` fica no `uai-accordion-header`: `standard` (padrão, 64 px) ou `short` (40 px, para telas densas como o inspetor). O body segue o tamanho do header; ele não tem prop própria. Valor desconhecido cai em `standard`, com aviso em desenvolvimento.
+
+O slot `actions` recebe até duas ações (`UaiButton` ou `UaiIconButton` com `size="short"`), depois do resumo e antes da seta, **fora** do elemento com `role="button"`. Clique, Enter e Espaço numa ação só acionam a ação: o item não alterna e nenhum evento do accordion é emitido. Ação só com ícone precisa de `aria-label` específico, por exemplo `aria-label="Copiar JSON de Trace"`. Para mais de duas ações, use um botão "mais opções" com `UaiDropdown`.
+
+<Canvas of={AccordionStories.SizesAndActions} />
+
+| Parte | `standard` | `short` |
+| --- | --- | --- |
+| Header: padding (topo, direita, base, esquerda) | `spacing/md` × 3, `spacing/lg` | `spacing/2xs`, `spacing/xs`, `spacing/2xs`, `spacing/sm` |
+| Header: gap e altura mínima | `spacing/md`, `sizing/4xl` | `spacing/xs`, `control-height/medium` |
+| Título | `title` (16/24), semibold | `title-sm` (14/20), semibold |
+| Ícone, avatar e seta | ícone e seta 24 px, avatar `extra-small` | ícone e seta 20 px, avatar `micro` |
+| Área da seta | `sizing/xl`, `radius/md` | igual |
+| Body: padding | `spacing/xs`, `spacing/lg` × 3 | `spacing/2xs`, `spacing/sm` × 3 |
+
+O título fica numa linha e trunca com reticências. O resumo cede espaço primeiro, depois o título; as ações e a seta nunca encolhem.
+
+<Canvas of={AccordionStories.LongTitle} />
+
+## Grupo: single e multiple
+
+`collapse="single"` (padrão): abrir um item fecha os outros, e cada um emite `uaiAccordionClose`. `collapse="multiple"`: cada item é independente. `startOpen` abre o item ao carregar; em `single`, só o primeiro item com `startOpen` abre.
+
+O `divisor` do grupo é o padrão dos itens. Um item com o atributo `divisor` explícito (ou com a prop alterada depois de carregar) usa o próprio valor.
+
+Os itens do grupo são os `uai-accordion` cujo grupo mais próximo é ele, sem outro accordion no caminho. Um item pode estar dentro de um `div`.
+
+<Canvas of={AccordionStories.Collapse} />
+
+## Aninhamento
+
+Um accordion pode ficar dentro do body de outro (como na aba Bruto do inspetor). Cada nível tem o próprio estado: o item interno não conta no grupo de fora, `openAll()` e `closeAll()` não chegam nele e o header pertence só ao accordion mais próximo. Os eventos borbulham: num accordion de fora, filtre por `event.target === event.currentTarget` se precisar ignorar os de dentro.
+
+<Canvas of={AccordionStories.Nested} />
+
+## Métodos
+
+| Elemento | Método | Efeito |
+| --- | --- | --- |
+| `uai-accordion-group` | `openAll(actNumber?)` | Abre todos os itens, também em `single`; em `single`, pula o índice `actNumber`. Emite `uaiAccordionOpenAll`. |
+| `uai-accordion-group` | `closeAll(actNumber?)` | Fecha todos os itens; em `single`, pula o índice `actNumber`. Emite `uaiAccordionCloseAll`. |
+| `uai-accordion` | `toggle()` | Inverte o estado e emite `uaiToggle`. |
+| `uai-accordion` | `open()` / `close()` | Abrem e fecham sem emitir `uaiToggle`. |
+| `uai-accordion-header`, `uai-accordion-body` | `toggle()`, `open()`, `close()` | Mantidos por paridade: chamam o método do `uai-accordion` dono. Prefira os do accordion. |
+
+`notStart()`, `reciveNumber()` (accordion) e `divisor()` (body) existem por paridade com o `bds-accordion` e são de uso interno.
+
+<Canvas of={AccordionStories.Methods} />
+
+## Eventos
+
+| Elemento | Evento | Quando |
+| --- | --- | --- |
+| `uai-accordion` | `uaiToggle` `{ value: boolean }` | Clique, Enter ou Espaço no cabeçalho e `toggle()`. Não sai de `open()` e `close()`. |
+| `uai-accordion` | `uaiAccordionOpen` | Sempre que o item abre, inclusive por `startOpen` e `openAll()`. |
+| `uai-accordion` | `uaiAccordionClose` | Sempre que o item fecha, inclusive quando o `single` fecha o item. |
+| `uai-accordion-group` | `uaiAccordionOpenAll` | Só em `openAll()`. |
+| `uai-accordion-group` | `uaiAccordionCloseAll` | Só em `closeAll()`; não sai quando o `single` fecha os outros. |
+
+<Canvas of={AccordionStories.Events} />
+
+## Acessibilidade
+
+- A área clicável (ícone ou avatar, título e resumo) é o único elemento com `role="button"`, `tabindex="0"` e `aria-expanded`. As ações ficam fora dela, sem conteúdo interativo aninhado (axe `nested-interactive`).
+- Enter e Espaço alternam o item com o foco no cabeçalho. Ordem do Tab: cabeçalho, ações, próximo item. A seta é `aria-hidden` e não recebe foco.
+- O body tem `role="region"` e `aria-labelledby` apontando para o cabeçalho. O cabeçalho aponta para o body com `aria-controls`, por referência de elemento (`ariaControlsElements`), porque o botão fica no shadow DOM.
+- Fechado, o conteúdo fica fora da ordem do Tab e da árvore de acessibilidade.
+- Foco visível: anel `border/ring` com `border-width/thick` em todo o cabeçalho, só quando o foco está na área clicável.
+- `prefers-reduced-motion: reduce`: sem transição de altura nem rotação animada da seta.
+
+## Comportamento
+
+| Regra | Cobertura |
+| --- | --- |
+| Padrões e API iguais ao `bds-accordion*` | `uai-accordion.spec.tsx` |
+| `uaiToggle` no clique, Enter e Espaço (bug 1) | `uai-accordion.spec.tsx`, `uai-accordion.e2e.ts` |
+| `openAll()` abre todos em `single` (bug 2) | `uai-accordion.spec.tsx` |
+| `uaiAccordionCloseAll` só em `closeAll()` (bug 3) | `uai-accordion.spec.tsx`, `uai-accordion.e2e.ts` |
+| Altura do body acompanha o conteúdo (bug 4) | `uai-accordion.e2e.ts` |
+| Métodos do header e do body não dessincronizam (bug 5) | `uai-accordion.spec.tsx` |
+| `startOpen` em `single` (bug 6) | `uai-accordion.spec.tsx` |
+| Divisor do item sobrescreve o do grupo (bug 7) | `uai-accordion.spec.tsx` |
+| Aninhamento e itens dentro de wrappers (bug 8) | `uai-accordion.spec.tsx`, `uai-accordion.e2e.ts` |
+| `size` e o body seguindo o header | `uai-accordion.spec.tsx`, `uai-accordion.e2e.ts` |
+| Slot `actions` fora da área clicável | `uai-accordion.spec.tsx`, `uai-accordion.e2e.ts` |
+| Foco, teclado, ARIA e axe (bug 10) | `uai-accordion.spec.tsx`, `uai-accordion.e2e.ts` |
+| `prefers-reduced-motion` | `uai-accordion.e2e.ts` |
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Cabeçalho | `content/primary`, `overlay/hover`, `border/ring`, `border-width/thick`, `radius/md`, `spacing/2xs`…`spacing/lg`, `sizing/xl`, `sizing/4xl`, `control-height/medium` |
+| Título e resumo | `title`, `title-sm`, `caption`, `font-weight/semibold`, `content/secondary` |
+| Body | `body-base`, `spacing/2xs`…`spacing/lg`, `border/default`, `border-width/default` |
+| Movimento | `duration/moderate` (altura), `duration/fast` (seta e hover), `easing/standard` |
+
+## Migração do `bds-accordion`
+
+| `bds-accordion*` | `uai-accordion*` |
+| --- | --- |
+| `bdsToggle`, `bdsAccordionOpen`, `bdsAccordionClose` | `uaiToggle`, `uaiAccordionOpen`, `uaiAccordionClose` |
+| `bdsAccordionOpenAll`, `bdsAccordionCloseAll` | `uaiAccordionOpenAll`, `uaiAccordionCloseAll` |
+| props, padrões e métodos | iguais; `size` e o slot `actions` são novos no header |
+| foco na seta, só Enter, sem ARIA | foco no cabeçalho, Enter e Espaço, `aria-expanded`, `aria-controls`, `role="region"` |
+| altura fixada em px, sempre animada | altura pelo conteúdo, `prefers-reduced-motion` respeitado |
+
+## Design
+
+[UaiAccordion no UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4777-2).

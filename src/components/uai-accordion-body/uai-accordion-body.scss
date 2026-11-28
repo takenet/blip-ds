@@ -1,0 +1,61 @@
+@use '../../globals/helpers' as *;
+
+:host {
+  display: block;
+  color: var(--uai-content-primary, #{$uai-content-primary});
+  font-family: var(--uai-font-family-sans, #{$uai-font-family-sans});
+  font-size: var(--uai-body-base-font-size, #{$uai-body-base-font-size});
+  font-weight: var(--uai-font-weight-regular, #{$uai-font-weight-regular});
+  line-height: var(--uai-body-base-line-height, #{$uai-body-base-line-height});
+}
+
+:host(.uai-accordion-body--divisor) {
+  border-bottom: var(--uai-border-width-default, #{$uai-border-width-default}) solid
+    var(--uai-border-default, #{$uai-border-default});
+}
+
+// The height follows the content (0fr to 1fr), so content that changes while open is never cut.
+// Closed, the content is hidden after the transition: out of the tab order and of the accessibility tree.
+.body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--uai-duration-moderate, #{$uai-duration-moderate})
+      var(--uai-easing-standard, #{$uai-easing-standard}),
+    visibility 0s var(--uai-easing-linear, #{$uai-easing-linear})
+      var(--uai-duration-moderate, #{$uai-duration-moderate});
+
+  @include uai-reduced-motion {
+    transition: none;
+  }
+}
+
+:host(.uai-accordion-body--open) .body {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--uai-duration-moderate, #{$uai-duration-moderate})
+      var(--uai-easing-standard, #{$uai-easing-standard}),
+    visibility 0s;
+
+  @include uai-reduced-motion {
+    transition: none;
+  }
+}
+
+.body__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.body__content {
+  padding: var(--uai-spacing-xs, #{$uai-spacing-xs}) var(--uai-spacing-lg, #{$uai-spacing-lg})
+    var(--uai-spacing-lg, #{$uai-spacing-lg});
+}
+
+// Follows size="short" of the header.
+:host(.uai-accordion-body--short) .body__content {
+  padding: var(--uai-spacing-2xs, #{$uai-spacing-2xs}) var(--uai-spacing-sm, #{$uai-spacing-sm})
+    var(--uai-spacing-sm, #{$uai-spacing-sm});
+}

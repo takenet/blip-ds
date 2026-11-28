@@ -2,6 +2,9 @@ import { Component, h, Element, Prop, EventEmitter, Event, Method, Watch } from 
 
 export type collapses = 'single' | 'multiple';
 
+/**
+ * @deprecated Use uai-accordion-group with UaiThemeProvider for tokenized styling.
+ */
 @Component({
   tag: 'bds-accordion-group',
   styleUrl: 'accordion.scss',
