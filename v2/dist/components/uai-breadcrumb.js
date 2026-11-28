@@ -1,1 +1,1 @@
-import{U as s,d as o}from"./p-yeWvnsf2.js";const p=s,r=o;export{p as UaiBreadcrumb,r as defineCustomElement}
+import{U as o,d as s}from"./p-em_PSIlA.js";const m=o,p=s;export{m as UaiBreadcrumb,p as defineCustomElement}

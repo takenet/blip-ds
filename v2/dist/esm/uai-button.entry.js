@@ -130,6 +130,12 @@ const UaiButton = class {
          */
         this.ariaHaspopup = null;
         /**
+         * Ids of the elements the button controls, separated by spaces, such as the uai-datepicker it opens. Use on
+         * activators of a panel; pair with aria-expanded; avoid on buttons that do not control another element. The ids are
+         * looked up in the button's document or shadow root.
+         */
+        this.ariaControls = null;
+        /**
          * Data test is the prop to specifically test the component action object.
          */
         this.dataTest = null;
@@ -200,6 +206,26 @@ const UaiButton = class {
         if (!hasThemeRoot(this.el)) {
             warnOnce('uai-button', 'theme-root', 'No [data-uai-theme] ancestor found. Wrap UAI components in <uai-theme-provider>.');
         }
+    }
+    componentDidRender() {
+        this.linkControls();
+    }
+    /**
+     * aria-controls on the native button, inside the shadow root, cannot name ids of the page, so the controlled elements
+     * are linked by element reference (ARIA element reflection), which may point to elements of an ancestor tree.
+     */
+    linkControls() {
+        var _a;
+        const button = (_a = this.el.shadowRoot) === null || _a === void 0 ? void 0 : _a.querySelector('.button');
+        if (!button || !('ariaControlsElements' in button))
+            return;
+        const root = this.el.getRootNode();
+        const controlled = (this.ariaControls || '')
+            .split(' ')
+            .filter(Boolean)
+            .map((id) => { var _a; return (_a = root.getElementById) === null || _a === void 0 ? void 0 : _a.call(root, id); })
+            .filter(Boolean);
+        button.ariaControlsElements = controlled.length ? controlled : null;
     }
     // The native button lives in the shadow root, outside the light-DOM form, so a temporary native button
     // inside the form performs the submit or reset (keeping validation and the submit event).

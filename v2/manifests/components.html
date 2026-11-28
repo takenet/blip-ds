@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">108/108 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">108/108 infos</a><span class="filter-pill ok" aria-disabled="true">500 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/500 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">29 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">108/108 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">108/108 infos</a><span class="filter-pill ok" aria-disabled="true">501 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/501 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">29 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.3s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.1s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -49447,7 +49447,7 @@ export const UaiTypo = createComponent({
       <div class="badges">
         <label for="c-74-uai-datepicker-err" class="badge err as-toggle">API error</label>
         <label for="c-74-uai-datepicker-info" class="badge info as-toggle">1 info</label>
-        <label for="c-74-uai-datepicker-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-74-uai-datepicker-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -51235,7 +51235,7 @@ export const UaiTypo = createComponent({
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { UaiDatepicker, UaiThemeProvider } from 'blip-ds-react';</code></pre>
+                <pre><code>import { UaiButton, UaiButtonGroup, UaiDatepicker, UaiThemeProvider } from 'blip-ds-react';</code></pre>
               </div>
           
           
@@ -51377,6 +51377,44 @@ export const UaiTypo = createComponent({
       /&gt;
       &lt;span style={caption}&gt;
         startDate: {period.startDate || &#39;—&#39;} · endDate: {period.endDate || &#39;—&#39;}
+      &lt;/span&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">External Trigger</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Gatilho externo: o &quot;Personalizado&quot; de um `uai-button-group` abre só o painel. Com `trigger`, o campo não aparece, o
+painel se posiciona pelo botão e o foco volta a ele ao fechar.</div>
+              <pre><code>const ExternalTrigger = () =&gt; {
+  const [period, setPeriod] = useState(null);
+  const custom = `periodo-personalizado-${useId().replace(/[^\w-]/g, &#39;&#39;)}`;
+  return (
+    &lt;div style={{ ...column, maxWidth: &#39;none&#39;, alignItems: &#39;flex-start&#39; }}&gt;
+      &lt;UaiButtonGroup label=&quot;Período&quot; size=&quot;medium&quot;&gt;
+        &lt;UaiButton id={`${custom}-7`}&gt;7 dias&lt;/UaiButton&gt;
+        &lt;UaiButton id={`${custom}-30`}&gt;30 dias&lt;/UaiButton&gt;
+        &lt;UaiButton id={custom} iconLeft=&quot;calendar&quot;&gt;
+          {period ? `${shownDay(period.startDate)} – ${shownDay(period.endDate)}` : &#39;Personalizado&#39;}
+        &lt;/UaiButton&gt;
+      &lt;/UaiButtonGroup&gt;
+      &lt;UaiDatepicker
+        trigger={custom}
+        typeOfDate=&quot;period&quot;
+        positionOptions=&quot;bottom-left&quot;
+        endDateLimit=&quot;2026-12-31&quot;
+        valueDateSelected={period?.startDate}
+        valueEndDateSelected={period?.endDate}
+        onUaiConcludeDatepicker={(event) =&gt; setPeriod(event.detail)}
+        onUaiEmptyConcludeDatepicker={() =&gt; setPeriod(null)}
+      /&gt;
+      &lt;span style={caption}&gt;
+        startDate: {period?.startDate || &#39;—&#39;} · endDate: {period?.endDate || &#39;—&#39;}
       &lt;/span&gt;
     &lt;/div&gt;
   );
@@ -163527,7 +163565,7 @@ export const UaiTypo = createComponent({
       <div class="badges">
         <label for="c-error-10-uai-datepicker-err" class="badge err as-toggle">API error</label>
         <label for="c-error-10-uai-datepicker-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-10-uai-datepicker-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-error-10-uai-datepicker-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -165315,7 +165353,7 @@ export const UaiTypo = createComponent({
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { UaiDatepicker, UaiThemeProvider } from 'blip-ds-react';</code></pre>
+                <pre><code>import { UaiButton, UaiButtonGroup, UaiDatepicker, UaiThemeProvider } from 'blip-ds-react';</code></pre>
               </div>
           
           
@@ -165457,6 +165495,44 @@ export const UaiTypo = createComponent({
       /&gt;
       &lt;span style={caption}&gt;
         startDate: {period.startDate || &#39;—&#39;} · endDate: {period.endDate || &#39;—&#39;}
+      &lt;/span&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">External Trigger</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Gatilho externo: o &quot;Personalizado&quot; de um `uai-button-group` abre só o painel. Com `trigger`, o campo não aparece, o
+painel se posiciona pelo botão e o foco volta a ele ao fechar.</div>
+              <pre><code>const ExternalTrigger = () =&gt; {
+  const [period, setPeriod] = useState(null);
+  const custom = `periodo-personalizado-${useId().replace(/[^\w-]/g, &#39;&#39;)}`;
+  return (
+    &lt;div style={{ ...column, maxWidth: &#39;none&#39;, alignItems: &#39;flex-start&#39; }}&gt;
+      &lt;UaiButtonGroup label=&quot;Período&quot; size=&quot;medium&quot;&gt;
+        &lt;UaiButton id={`${custom}-7`}&gt;7 dias&lt;/UaiButton&gt;
+        &lt;UaiButton id={`${custom}-30`}&gt;30 dias&lt;/UaiButton&gt;
+        &lt;UaiButton id={custom} iconLeft=&quot;calendar&quot;&gt;
+          {period ? `${shownDay(period.startDate)} – ${shownDay(period.endDate)}` : &#39;Personalizado&#39;}
+        &lt;/UaiButton&gt;
+      &lt;/UaiButtonGroup&gt;
+      &lt;UaiDatepicker
+        trigger={custom}
+        typeOfDate=&quot;period&quot;
+        positionOptions=&quot;bottom-left&quot;
+        endDateLimit=&quot;2026-12-31&quot;
+        valueDateSelected={period?.startDate}
+        valueEndDateSelected={period?.endDate}
+        onUaiConcludeDatepicker={(event) =&gt; setPeriod(event.detail)}
+        onUaiEmptyConcludeDatepicker={() =&gt; setPeriod(null)}
+      /&gt;
+      &lt;span style={caption}&gt;
+        startDate: {period?.startDate || &#39;—&#39;} · endDate: {period?.endDate || &#39;—&#39;}
       &lt;/span&gt;
     &lt;/div&gt;
   );

@@ -10,7 +10,8 @@ type Edge = 'start' | 'end';
  * between them and previews the period under the pointer. The choice is a draft until Apply; Reset clears it and
  * closing without applying discards it. Dates are ISO YYYY-MM-DD. Use it for filters and reports over a period, or
  * when the choice should be confirmed. Pair with a visible label. Avoid it for a single date typed in a form (use
- * uai-input-date). Wrap the app in UaiThemeProvider.
+ * uai-input-date). Wrap the app in UaiThemeProvider. To open only the panel from a button of the page (such as a
+ * "Custom" option of a uai-button-group), set trigger to the id of that button: the field is not shown.
  *
  * @part input-container - The field that shows the chosen date or period and opens the panel.
  * @part input__message - The helper or error message below the field.
@@ -40,12 +41,18 @@ export declare class UaiDatepicker {
     typed: Record<Edge, string | null>;
     hovered: string | null;
     disabledByForm: boolean;
-    private trigger?;
+    /** The field that opens the panel, while it is shown. */
+    private field?;
+    /** The element of the page named by `trigger`. */
+    private external?;
+    /** The element the overlay is placed against: the field or the external trigger. */
+    private anchor?;
     private panel?;
     private overlay?;
     private formControl?;
     private focusGrid;
     private readonly baseId;
+    private loaded;
     /** Name of the value in the submitted form data: the date, or the start and the end of the period. */
     name?: string;
     /** One date or a period. Can be one of: 'single' (default), 'period'. */
@@ -92,6 +99,14 @@ export declare class UaiDatepicker {
     errorMessage?: string;
     /** Accessible name of the field when the visible label is not enough. */
     ariaLabel: string;
+    /**
+     * Id of an element of the page (in the same document or shadow root) that opens the panel, such as a uai-button or a
+     * native button. With it, the field, its label and its message are not shown: a click on that element opens and
+     * closes the panel, the panel is placed against it, the focus goes back to it on close, and it gets aria-haspopup,
+     * aria-expanded and aria-controls. Use it when the period is chosen from a button, such as the "Custom" option of a
+     * uai-button-group; pair it with an aria-label on the button. Avoid it for a form field (keep the field).
+     */
+    trigger?: string;
     /** Data test id of the start date field of the panel (or the only one). */
     dtInputStart?: string;
     /** Data test id of the end date field of the panel. */
@@ -130,9 +145,11 @@ export declare class UaiDatepicker {
     clear(): Promise<void>;
     protected valueChanged(): void;
     protected positionChanged(): void;
+    protected triggerChanged(): void;
     protected onFocusOut(event: FocusEvent): void;
     componentWillLoad(): void;
     componentDidLoad(): void;
+    connectedCallback(): void;
     componentDidRender(): void;
     disconnectedCallback(): void;
     formResetCallback(): void;
@@ -153,6 +170,14 @@ export declare class UaiDatepicker {
     private openPanel;
     private closePanel;
     private onOverlayClose;
+    private focusTrigger;
+    private isOutside;
+    private resolveTrigger;
+    private detachTrigger;
+    private syncTriggerAria;
+    private onTriggerClick;
+    private onTriggerFocusOut;
+    private syncOverlay;
     private firstOfMonth;
     private get monthsShown();
     private showMonthOf;
