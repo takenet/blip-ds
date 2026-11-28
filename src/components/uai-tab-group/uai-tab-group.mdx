@@ -61,6 +61,7 @@ O contrato é validado pelas suítes de tabs: `src/components/uai-tab-group/test
 | Remover ou desabilitar a ativa escolhe a primeira habilitada restante; grupo vazio ou todo desabilitado não mostra painel inválido | Grupo: unitário e e2e |
 | Adicionar, remover ou alterar itens atualiza cabeçalhos, índices e painéis sem interferir em outros grupos | Grupo: unitário e e2e |
 | Overflow e resize atualizam controles e mantêm o foco visível, sem polling ou listeners acumulados | Grupo: e2e |
+| Cada seta aparece só quando há rolagem para o seu lado e nunca cobre abas ou marcadores; se a seta focada some no limite, o foco passa para a outra | Grupo: e2e |
 | `reciveNumber(number)` atualiza `numberElement`; preservar essa grafia | Item: unitário |
 | `headerStyle`/`contentStyle` acompanham o item aberto; aceitos, mas deprecated | Grupo: unitário |
 | Movimento reduzido elimina transições, rolagem suave e animação contínua do indicador | Grupo: e2e e visual |
@@ -77,7 +78,7 @@ Os eventos são bubbling, composed e cancelable, como os defaults Stencil do leg
 
 ### Overflow e movimento
 
-Os controles anterior/próximo aparecem conforme o espaço disponível e não deslocam além dos limites. `dtButtonPrev`/`dtButtonNext` preservam os marcadores legados; prefira nomes e roles nos testes.
+Cada controle (anterior/próximo) aparece só quando há conteúdo para rolar no seu lado: no início só o próximo, no fim só o anterior, no meio os dois e, sem overflow, nenhum. A área de rolagem termina antes da seta, então nenhuma aba ou marcador fica por baixo dela. `dtButtonPrev`/`dtButtonNext` preservam os marcadores legados; prefira nomes e roles nos testes.
 
 <Canvas of={UaiTabGroupStories.Overflow} />
 
