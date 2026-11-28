@@ -44,7 +44,7 @@ const UaiLogo = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: '9659bc04b2ea75c5552b995c67613d8fc06c8871', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, index.h("div", { key: '7031a71bbc392d63d94f25a3c1ac7fbf0c6c7059', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
+        return (index.h(index.Host, { key: '0969ed7796d7ea2bccd8edf86fec435e4e393c4e', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, index.h("div", { key: '12de6b30b6c7f7036df64f0252b2ceb59cb3f662', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
     }
     static get watchers() { return {
         "name": [{

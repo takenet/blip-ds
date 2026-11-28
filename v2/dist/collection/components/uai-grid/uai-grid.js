@@ -40,7 +40,7 @@ export class UaiGrid {
             classes['container-fluid'] = true;
         if (this.bgColor)
             classes[`bg-color--${this.bgColor.slice(1)}`] = true;
-        return (h(Host, { key: 'de9077d2fc435c974a577365e176c469b1ca6bdd', class: classes, style: { height: this.height } }, h("slot", { key: '9bf218899e275068ae103c6232923f65e27b40ce' })));
+        return (h(Host, { key: '90dad4bb622d90c189d154df1440368960ff509a', class: classes, style: { height: this.height } }, h("slot", { key: '1d8fba297e6ef48a1d1d623492ae2b0330784715' })));
     }
     static get is() { return "uai-grid"; }
     static get encapsulation() { return "shadow"; }

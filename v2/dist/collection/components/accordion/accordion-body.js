@@ -1,4 +1,7 @@
 import { h } from "@stencil/core";
+/**
+ * @deprecated Use uai-accordion-body with UaiThemeProvider for tokenized styling.
+ */
 export class AccordionBody {
     constructor() {
         this.container = null;
@@ -39,11 +42,11 @@ export class AccordionBody {
         }
     }
     render() {
-        return (h("div", { key: '310f798ff443ea1bf0ec3a239e0d9cf4df10a53f', class: {
+        return (h("div", { key: '0d360d2f3c5d50a18cc9743b9fc90ab689f092bc', class: {
                 accordion_body: true,
                 accordion_body_divisor: this.hasDivisor,
                 accordion_body_isOpen: this.isOpenAftAnimation,
-            }, style: { height: `${this.heightContainer}px` }, "data-test": this.dataTest }, h("div", { key: '9d85b567a1e80379af2497575b62c896b6efb975', class: "container", ref: (el) => this.refContainer(el) }, h("slot", { key: '57c0ede0239498d72f1b40fd6ae08d1304e8fbd7' }))));
+            }, style: { height: `${this.heightContainer}px` }, "data-test": this.dataTest }, h("div", { key: '232718b19766d6136da71b035a6510decdd366fb', class: "container", ref: (el) => this.refContainer(el) }, h("slot", { key: '0f000334a8709d9ee15115e56632393cd60208cc' }))));
     }
     static get is() { return "bds-accordion-body"; }
     static get encapsulation() { return "shadow"; }
