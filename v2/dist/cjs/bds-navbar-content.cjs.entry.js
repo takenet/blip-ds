@@ -9,7 +9,7 @@ const NavbarContent = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: 'd950e93119d212c9e8dce07c2eba70ca8f1a2c8d', class: { NavbarContent: true } }, index.h("slot", { key: 'cb28c325eb2904d27114d97eab04b34431e036fd' })));
+        return (index.h(index.Host, { key: 'a4ce24bb8533fc9033a7256d069b57bd8ea7406c', class: { NavbarContent: true } }, index.h("slot", { key: '31953c59920dc505332af7836e5c149132a34420' })));
     }
     get hostElement() { return index.getElement(this); }
 };

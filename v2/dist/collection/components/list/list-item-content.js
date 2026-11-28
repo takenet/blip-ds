@@ -1,4 +1,7 @@
 import { h, Host } from "@stencil/core";
+/**
+ * @deprecated Use uai-list-item-content with UaiThemeProvider for tokenized styling.
+ */
 export class ListItemContent {
     constructor() {
         this.direction = 'column';
@@ -7,9 +10,9 @@ export class ListItemContent {
         this.alignItems = 'flex-start';
     }
     render() {
-        return (h(Host, { key: 'c2082d786ad4fb3f831ea26485f17fc7baa0390d', class: {
+        return (h(Host, { key: '77309199134d91e48dd44b6dbefb70677039ece3', class: {
                 list_item_content: true,
-            } }, h("bds-grid", { key: 'ec3c0c8def05327fefee7c4a7ea127354a897a10', direction: this.direction, flexWrap: this.flexWrap, justifyContent: this.justifyContent, alignItems: this.alignItems, gap: this.gap }, h("slot", { key: '5341fe4b2ff995e4ae6b3e8d79ac74422f00dfa3' }))));
+            } }, h("bds-grid", { key: 'f2fb9b0c3d94e584138cb08329503d5e4124973c', direction: this.direction, flexWrap: this.flexWrap, justifyContent: this.justifyContent, alignItems: this.alignItems, gap: this.gap }, h("slot", { key: '6842efeae39d9c37f26a1cc1aa5c38deb378cea5' }))));
     }
     static get is() { return "bds-list-item-content"; }
     static get encapsulation() { return "scoped"; }

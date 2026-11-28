@@ -11,7 +11,7 @@ const UaiTableCell = class {
         this.justifyContent = 'left';
     }
     render() {
-        return (index.h(index.Host, { key: 'bbd9f777001ef104dd33885ea78bd3b9e60a691e', role: "cell" }, index.h("uai-typo", { key: '3f5df4dd93a7e5c042edbbbaa67f81912bc2924e', tag: "span", variant: "body-base", margin: false }, index.h("slot", { key: '722786f44bfa16d3b3dd525ae860a12776173fa9' }))));
+        return (index.h(index.Host, { key: '899f71b5554fe2de1b688990b5396398bf2888bb', role: "cell" }, index.h("uai-typo", { key: 'fb19788a6f53a22369cf2dac5f71e755131a52c3', tag: "span", variant: "body-base", margin: false }, index.h("slot", { key: '2aa4791b99dc69c202fec9f5fbbb9940d797f37d' }))));
     }
 };
 UaiTableCell.style = uaiTableCellCss();

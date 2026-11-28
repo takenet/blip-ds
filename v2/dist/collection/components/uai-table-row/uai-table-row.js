@@ -30,7 +30,7 @@ export class UaiTableRow {
         const variant = VARIANTS.find((candidate) => candidate === this.variant) || 'row';
         if (variant !== this.variant)
             warnLegacyValue('uai-table-row', 'variant', this.variant, variant);
-        return (h(Host, { key: 'ee5bd922148492e5d912002c7457ee01a09ea21a', role: "row", "aria-selected": this.selected ? 'true' : undefined, tabindex: this.clickable ? 0 : undefined, "data-test": this.dataTest, onKeyDown: this.onKeyDown }, h("slot", { key: 'd82a6b9f8d0fad0cf2346a32d571e7d1eedbc144' })));
+        return (h(Host, { key: '84978ea1d8c41465158506d908ac88cd5e86353c', role: "row", "aria-selected": this.selected ? 'true' : undefined, tabindex: this.clickable ? 0 : undefined, "data-test": this.dataTest, onKeyDown: this.onKeyDown }, h("slot", { key: '9dbfa72cb192c1cb6a5c821b295c70dd7826bb70' })));
     }
     static get is() { return "uai-table-row"; }
     static get encapsulation() { return "shadow"; }

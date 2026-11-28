@@ -84,7 +84,7 @@ export class BdsTabItem {
         this.tabDisabled.emit({ item: this.numberElement, disable: this.disable });
     }
     render() {
-        return (h(Host, { key: 'd3b52c165a2c4a4035e03f5735d129cb2f636e4e', class: { [`is-open`]: this.disable === true ? false : this.open } }, h("div", { key: 'b1d4ef6a64c2273b260a3bea234c8f74c7b951c4', class: { tab_item: true }, "data-test": this.dataTest }, h("div", { key: 'c2e6779e9fd20c726bf222c70608d8bf427578b1', class: { tab_item_content: true, [`tab_item_content--open`]: this.open } }, h("slot", { key: '7573f93a62eb657137d4ae1d457e058a0603985e' })))));
+        return (h(Host, { key: '3ba4598f7a5304d8a0cfd4a35f170921d140ab9e', class: { [`is-open`]: this.disable === true ? false : this.open } }, h("div", { key: 'd2dac2d932e4bbec0513da809d368e5e2f3e7258', class: { tab_item: true }, "data-test": this.dataTest }, h("div", { key: 'bc6886467c846f4e8ef6c9fc54d5a6e207e531cd', class: { tab_item_content: true, [`tab_item_content--open`]: this.open } }, h("slot", { key: 'c9760f7eb5b72c5013635c290e25283c742c15f2' })))));
     }
     static get is() { return "bds-tab-item"; }
     static get encapsulation() { return "shadow"; }

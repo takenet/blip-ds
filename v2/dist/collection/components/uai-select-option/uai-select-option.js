@@ -14,7 +14,7 @@ export class UaiSelectOption {
         this.icon = null;
     }
     render() {
-        return (h(Host, { key: 'eefaec3b0593e9714ef60656f9eb2a6a3acb3f8c', hidden: true }, h("slot", { key: '747485e8f019bb8d8b512b05145ce11c648ecb8a' })));
+        return (h(Host, { key: '7eab1b3456a914b36b555b8cbef4259dbd1ea0a8', hidden: true }, h("slot", { key: '8018e87b0d029f3dce5650a3066e19d1816255d2' })));
     }
     static get is() { return "uai-select-option"; }
     static get encapsulation() { return "shadow"; }

@@ -39,11 +39,11 @@ export class AccordionBody {
         }
     }
     render() {
-        return (h("div", { key: 'e226bab370f56c53f68fb7b4041ff19e21e3a2b9', class: {
+        return (h("div", { key: '310f798ff443ea1bf0ec3a239e0d9cf4df10a53f', class: {
                 accordion_body: true,
                 accordion_body_divisor: this.hasDivisor,
                 accordion_body_isOpen: this.isOpenAftAnimation,
-            }, style: { height: `${this.heightContainer}px` }, "data-test": this.dataTest }, h("div", { key: 'dacdb88fe63a5168d1f57563d3b7830e47ce305d', class: "container", ref: (el) => this.refContainer(el) }, h("slot", { key: 'd0815cc59a39eff178630649ee37d8ad77b43e7d' }))));
+            }, style: { height: `${this.heightContainer}px` }, "data-test": this.dataTest }, h("div", { key: '9d85b567a1e80379af2497575b62c896b6efb975', class: "container", ref: (el) => this.refContainer(el) }, h("slot", { key: '57c0ede0239498d72f1b40fd6ae08d1304e8fbd7' }))));
     }
     static get is() { return "bds-accordion-body"; }
     static get encapsulation() { return "shadow"; }
