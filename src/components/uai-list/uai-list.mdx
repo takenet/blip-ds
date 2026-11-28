@@ -36,9 +36,27 @@ Use o mesmo `typeList` em todas as linhas. Com `data`, os filhos são ignorados.
 
 ## Tamanhos
 
-`size` muda o padding: `tall` (`spacing/md`), `standard` (`spacing/xs` × `spacing/md`, padrão) e `short` (`spacing/xs`).
+`size` muda o padding: `tall` (`spacing/md`), `standard` (`spacing/xs` × `spacing/md`, padrão) e `short` (`spacing/xs`). Em `tall` e `standard` o título usa `body/lg` regular; em `short` usa `body/base` medium, mais compacto. Com `active`, o título fica em negrito nos três.
 
 <Canvas of={ListStories.Sizes} />
+
+## Texto longo
+
+`text` e `secondaryText` ficam numa linha só e terminam em reticências quando não cabem, nos três tamanhos. O texto inteiro continua no DOM, para o leitor de tela, e no atributo `title`, que mostra o tooltip nativo. Para o texto caber, a linha precisa de uma largura limitada pelo contêiner.
+
+O slot padrão (antes do texto) só ocupa espaço quando tem conteúdo: vazio, ele não soma o `gap` antes do texto.
+
+<Canvas of={ListStories.LongText} />
+
+## Partes
+
+| Part | Elemento | Uso |
+| --- | --- | --- |
+| `item` | `div` da linha | padding, fundo, borda |
+| `text` | `uai-typo` do texto principal | cor ou largura do título; `::part(text)` |
+| `secondary-text` | `uai-typo` do texto secundário | cor ou largura do texto de apoio; `::part(secondary-text)` |
+
+Prefira as props; use as partes só para ajustes de composição, com tokens UAI.
 
 ## Chips e ações
 
@@ -55,6 +73,8 @@ Use o mesmo `typeList` em todas as linhas. Com `data`, os filhos são ignorados.
 | Ordem dos elementos, corte de chips, prioridade do avatar sobre o ícone | `uai-list-item.spec.tsx` |
 | Foco visível, Enter e Espaço, hover só em linhas clicáveis | `uai-list-item.e2e.ts` |
 | Clique em botão de ação não alterna `checked` | `uai-list-item.spec.tsx`, `uai-list-item.e2e.ts` |
+| Texto e texto secundário em 1 linha com reticências nos três tamanhos, texto inteiro no DOM e em `title` | `uai-list-item.spec.tsx`, `uai-list-item.e2e.ts` |
+| Título `body/base` medium em `short`; partes `text` e `secondary-text`; slot padrão vazio sem `gap` | `uai-list-item.spec.tsx`, `uai-list-item.e2e.ts` |
 
 ## Acessibilidade
 
@@ -66,7 +86,7 @@ A lista tem `role="list"` (`radiogroup` com `radio`) e cada linha `listitem`. Li
 | --- | --- |
 | Linha | `spacing/md`, `spacing/xs`, `radius/none`, `radius/md`, `content/primary`, `font-family/sans` |
 | Estados | `overlay/hover`, `overlay/pressed`, `overlay/selected`, `border/ring`, `border-width/thick` |
-| Texto | `body/lg`, `caption`, `content/secondary` |
+| Texto | `body/lg`, `body/base`, `font-weight/medium`, `caption`, `content/secondary` |
 | Chip provisório | `surface/muted`, `border/default`, `border-width/default`, `radius/full`, `sizing/lg` |
 
 ## Migração do `bds-list`
