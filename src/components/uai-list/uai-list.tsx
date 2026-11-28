@@ -1,4 +1,4 @@
-import { Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h, transformTag } from '@stencil/core';
 import type {
   UaiListActionButtonDetail,
   UaiListChangeDetail,
@@ -96,8 +96,9 @@ export class UaiList {
   }
 
   private setItemListElement() {
+    // getElementsByTagName is not rewritten by the compiler like querySelector, so it takes the registered name.
     this.itemListElement = this.element.getElementsByTagName(
-      'uai-list-item',
+      transformTag('uai-list-item'),
     ) as HTMLCollectionOf<HTMLUaiListItemElement>;
 
     for (let i = 0; i < this.itemListElement.length; i++) {
