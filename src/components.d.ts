@@ -236,6 +236,9 @@ export { UaiToastCloseReason, UaiToastOptions, UaiToastPosition, UaiToastVariant
 export { UaiTooltipPositionType } from "./components/uai-tooltip/uai-tooltip";
 export { UaiTypoBold, UaiTypoLetterSpacing, UaiTypoLineHeight, UaiTypoTag, UaiTypoVariant } from "./components/uai-typo/uai-typo";
 export namespace Components {
+    /**
+     * @deprecated Use uai-accordion with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordion {
         "close": () => Promise<void>;
         /**
@@ -251,6 +254,9 @@ export namespace Components {
         "startOpen"?: boolean;
         "toggle": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-accordion-body with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordionBody {
         "close": () => Promise<void>;
         /**
@@ -262,6 +268,9 @@ export namespace Components {
         "open": () => Promise<void>;
         "toggle": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-accordion-group with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordionGroup {
         "closeAll": (actNumber?: any) => Promise<void>;
         /**
@@ -274,6 +283,9 @@ export namespace Components {
         "divisor"?: boolean;
         "openAll": (actNumber?: any) => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-accordion-header with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordionHeader {
         /**
           * Accordion Title. Used to add title in header accordion.
@@ -8223,6 +8235,9 @@ declare global {
         "bdsAccordionOpen": void;
         "bdsAccordionClose": void;
     }
+    /**
+     * @deprecated Use uai-accordion with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsAccordionElement extends Components.BdsAccordion, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsAccordionElementEventMap>(type: K, listener: (this: HTMLBdsAccordionElement, ev: BdsAccordionCustomEvent<HTMLBdsAccordionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8237,6 +8252,9 @@ declare global {
         prototype: HTMLBdsAccordionElement;
         new (): HTMLBdsAccordionElement;
     };
+    /**
+     * @deprecated Use uai-accordion-body with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsAccordionBodyElement extends Components.BdsAccordionBody, HTMLStencilElement {
     }
     var HTMLBdsAccordionBodyElement: {
@@ -8247,6 +8265,9 @@ declare global {
         "bdsAccordionCloseAll": void;
         "bdsAccordionOpenAll": void;
     }
+    /**
+     * @deprecated Use uai-accordion-group with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsAccordionGroupElement extends Components.BdsAccordionGroup, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsAccordionGroupElementEventMap>(type: K, listener: (this: HTMLBdsAccordionGroupElement, ev: BdsAccordionGroupCustomEvent<HTMLBdsAccordionGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8261,6 +8282,9 @@ declare global {
         prototype: HTMLBdsAccordionGroupElement;
         new (): HTMLBdsAccordionGroupElement;
     };
+    /**
+     * @deprecated Use uai-accordion-header with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsAccordionHeaderElement extends Components.BdsAccordionHeader, HTMLStencilElement {
     }
     var HTMLBdsAccordionHeaderElement: {
@@ -10929,6 +10953,9 @@ declare global {
 declare namespace LocalJSX {
     type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
 
+    /**
+     * @deprecated Use uai-accordion with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordion {
         /**
           * @default true
@@ -10942,6 +10969,9 @@ declare namespace LocalJSX {
          */
         "startOpen"?: boolean;
     }
+    /**
+     * @deprecated Use uai-accordion-body with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordionBody {
         /**
           * Data test is the prop to specifically test the component action object.
@@ -10949,6 +10979,9 @@ declare namespace LocalJSX {
          */
         "dataTest"?: string;
     }
+    /**
+     * @deprecated Use uai-accordion-group with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordionGroup {
         /**
           * @default 'single'
@@ -10961,6 +10994,9 @@ declare namespace LocalJSX {
         "onBdsAccordionCloseAll"?: (event: BdsAccordionGroupCustomEvent<void>) => void;
         "onBdsAccordionOpenAll"?: (event: BdsAccordionGroupCustomEvent<void>) => void;
     }
+    /**
+     * @deprecated Use uai-accordion-header with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordionHeader {
         /**
           * Accordion Title. Used to add title in header accordion.
@@ -20722,9 +20758,21 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            /**
+             * @deprecated Use uai-accordion with UaiThemeProvider for tokenized styling.
+             */
             "bds-accordion": LocalJSX.IntrinsicElements["bds-accordion"] & JSXBase.HTMLAttributes<HTMLBdsAccordionElement>;
+            /**
+             * @deprecated Use uai-accordion-body with UaiThemeProvider for tokenized styling.
+             */
             "bds-accordion-body": LocalJSX.IntrinsicElements["bds-accordion-body"] & JSXBase.HTMLAttributes<HTMLBdsAccordionBodyElement>;
+            /**
+             * @deprecated Use uai-accordion-group with UaiThemeProvider for tokenized styling.
+             */
             "bds-accordion-group": LocalJSX.IntrinsicElements["bds-accordion-group"] & JSXBase.HTMLAttributes<HTMLBdsAccordionGroupElement>;
+            /**
+             * @deprecated Use uai-accordion-header with UaiThemeProvider for tokenized styling.
+             */
             "bds-accordion-header": LocalJSX.IntrinsicElements["bds-accordion-header"] & JSXBase.HTMLAttributes<HTMLBdsAccordionHeaderElement>;
             "bds-alert": LocalJSX.IntrinsicElements["bds-alert"] & JSXBase.HTMLAttributes<HTMLBdsAlertElement>;
             "bds-alert-actions": LocalJSX.IntrinsicElements["bds-alert-actions"] & JSXBase.HTMLAttributes<HTMLBdsAlertActionsElement>;
