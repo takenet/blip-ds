@@ -16,6 +16,9 @@ export declare class UaiTabGroup {
     private viewport?;
     private track?;
     private indicator?;
+    private prevButton?;
+    private nextButton?;
+    private arrowFocusPending?;
     private observer?;
     private resizeObserver?;
     private indicatorInitialized;
