@@ -2,6 +2,7 @@ import { newSpecPage } from '@stencil/core/testing';
 import { UaiListItem } from '../uai-list-item';
 import { UaiListItemContent } from '../uai-list-item-content';
 import { UaiGrid } from '../../uai-grid/uai-grid';
+import { UaiTypo } from '../../uai-typo/uai-typo';
 
 const render = (html: string) => newSpecPage({ components: [UaiListItem], html });
 const row = (page) => page.root.shadowRoot.querySelector('.list-item') as HTMLElement;
@@ -236,6 +237,57 @@ describe('uai-list-item', () => {
       await page.waitForChanges();
       expect(page.root.checked).toBe(false);
       expect(spy).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('one-line text and compact title (SOLFAC-126)', () => {
+    it('truncates text and secondary text in one line and keeps the full text in the DOM and in title', async () => {
+      const long = 'Mensagem longa '.repeat(20).trim();
+      const page = await newSpecPage({
+        components: [UaiListItem, UaiTypo],
+        html: `<div data-uai-theme="light"><uai-list-item text="${long}" secondary-text="${long}"></uai-list-item></div>`,
+      });
+      const item = page.body.querySelector('uai-list-item');
+      for (const selector of ['.title-item', '.subtitle-item']) {
+        const typo = item.shadowRoot.querySelector(selector) as HTMLUaiTypoElement;
+        expect(typo.noWrap).toBe(true);
+        expect(typo.classList.contains('uai-typo--no-wrap')).toBe(true);
+        expect(typo.getAttribute('title')).toBe(long);
+        expect(typo.textContent).toBe(long);
+      }
+    });
+
+    it('exposes the text and secondary-text parts', async () => {
+      const page = await render('<uai-list-item text="Título" secondary-text="Apoio"></uai-list-item>');
+      expect(page.root.shadowRoot.querySelector('[part="text"]').textContent).toBe('Título');
+      expect(page.root.shadowRoot.querySelector('[part="secondary-text"]').textContent).toBe('Apoio');
+    });
+
+    it.each([
+      ['tall', 'body-lg', 'regular'],
+      ['standard', 'body-lg', 'regular'],
+      ['short', 'body-base', 'medium'],
+    ])('uses the %s title: %s %s', async (size, variant, bold) => {
+      const page = await render(`<uai-list-item size="${size}" text="Título"></uai-list-item>`);
+      const title = page.root.shadowRoot.querySelector('.title-item');
+      expect(title.getAttribute('variant')).toBe(variant);
+      expect(title.getAttribute('bold')).toBe(bold);
+    });
+
+    it('keeps the bold title on an active short row', async () => {
+      const page = await render('<uai-list-item size="short" active text="Atual"></uai-list-item>');
+      const title = page.root.shadowRoot.querySelector('.title-item');
+      expect(title.getAttribute('variant')).toBe('body-base');
+      expect(title.getAttribute('bold')).toBe('bold');
+    });
+
+    it('hides the default slot when it is empty or has only named slots and whitespace', async () => {
+      const empty = await render('<uai-list-item text="Item">\n  <span slot="action-area">Ação</span>\n</uai-list-item>');
+      expect(empty.root.shadowRoot.querySelector('.content-slot').classList.contains('content-slot--empty')).toBe(true);
+      const filled = await render('<uai-list-item text="Item"><span class="badge">5</span></uai-list-item>');
+      expect(filled.root.shadowRoot.querySelector('.content-slot').classList.contains('content-slot--empty')).toBe(false);
+      const text = await render('<uai-list-item text="Item">5</uai-list-item>');
+      expect(text.root.shadowRoot.querySelector('.content-slot').classList.contains('content-slot--empty')).toBe(false);
     });
   });
 });

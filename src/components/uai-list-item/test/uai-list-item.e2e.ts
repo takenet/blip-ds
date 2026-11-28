@@ -82,4 +82,53 @@ describe('uai-list-item e2e', () => {
     expect(inner).toHaveReceivedEventTimes(0);
     expect(await page.$eval('uai-list-item >>> uai-switch', (control: HTMLUaiSwitchElement) => control.checked)).toBe(true);
   });
+
+  describe('one-line text (SOLFAC-126)', () => {
+    const long = 'Bom dia, preciso de ajuda com o meu pedido que ainda não chegou e já passou do prazo de entrega';
+
+    it.each(['tall', 'standard', 'short'])('cuts long text and secondary text with an ellipsis on one line in %s', async (size) => {
+      const page = await newE2EPage({
+        html: `<div style="width: 240px"><uai-list-item size="${size}" text="${long}" secondary-text="${long}"></uai-list-item></div>`,
+      });
+      for (const part of ['text', 'secondary-text']) {
+        const box = await page.$eval(`uai-list-item >>> [part="${part}"] >>> .typo`, (element: HTMLElement) => {
+          const style = getComputedStyle(element);
+          return {
+            overflow: style.textOverflow,
+            whiteSpace: style.whiteSpace,
+            truncated: element.scrollWidth > element.clientWidth,
+            lines: Math.round(element.getBoundingClientRect().height / parseFloat(style.lineHeight)),
+            fitsRow: element.getBoundingClientRect().right <= 240,
+          };
+        });
+        expect(box).toEqual({ overflow: 'ellipsis', whiteSpace: 'nowrap', truncated: true, lines: 1, fitsRow: true });
+      }
+    });
+
+    it('uses body/base medium for the short title', async () => {
+      const page = await newE2EPage({
+        html: `<uai-list-item size="short" text="Curto"></uai-list-item><uai-list-item id="standard" text="Padrão"></uai-list-item>`,
+      });
+      const font = (selector: string) =>
+        page.$eval(`${selector} >>> [part="text"] >>> .typo`, (element: HTMLElement) => {
+          const style = getComputedStyle(element);
+          return { size: style.fontSize, weight: style.fontWeight };
+        });
+      expect(await font('uai-list-item[size="short"]')).toEqual({ size: '14px', weight: '500' });
+      expect(await font('#standard')).toEqual({ size: '16px', weight: '400' });
+    });
+
+    it('does not add the gap of an empty default slot before the text', async () => {
+      const page = await newE2EPage({
+        html: `<uai-list-item text="Contato"></uai-list-item>`,
+      });
+      const offset = await page.$eval('uai-list-item', (host: HTMLElement) => {
+        const row = host.shadowRoot.querySelector('.list-item') as HTMLElement;
+        const text = host.shadowRoot.querySelector('.content-item') as HTMLElement;
+        return text.getBoundingClientRect().left - row.getBoundingClientRect().left;
+      });
+      // Only the standard row padding (spacing/md), without the 8 px gap of the empty slot.
+      expect(offset).toBe(16);
+    });
+  });
 });

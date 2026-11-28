@@ -29,10 +29,15 @@ const parseList = (value: string | string[], current: string[]): string[] => {
  * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
  * role; Enter and Space do the same as a click.
  *
- * @slot - Content placed before the text, after the avatar or icon.
+ * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
+ * the DOM for screen readers and in the title attribute for a native tooltip.
+ *
+ * @slot - Content placed before the text, after the avatar or icon. Takes no space when empty.
  * @slot content-area - Content placed next to the chips; it grows to fill the row.
  * @slot action-area - Content placed with the action buttons on the right. Hidden when typeList is a control.
  * @part item - The row container.
+ * @part text - The main text (a uai-typo).
+ * @part secondary-text - The supporting text below the main text (a uai-typo).
  */
 @Component({
   tag: 'uai-list-item',
@@ -49,6 +54,8 @@ export class UaiListItem {
   @State() internalChips: string[] = [];
 
   @State() internalActionsButtons: string[] = [];
+
+  @State() hasDefaultSlot = false;
 
   /** Selected state of the control. Use with typeList checkbox, radio or switch; pair with uaiChecked. Avoid it on default rows, where it has no visual. */
   @Prop({ mutable: true, reflect: true }) checked?: boolean = false;
@@ -114,6 +121,7 @@ export class UaiListItem {
   componentWillLoad() {
     this.hasActionAreaSlot = !!this.hostElement.querySelector('[slot="action-area"]');
     this.hasContentAreaSlot = !!this.hostElement.querySelector('[slot="content-area"]');
+    this.updateDefaultSlot();
     this.chipsChanged();
     this.actionsButtonsChanged();
   }
@@ -127,6 +135,15 @@ export class UaiListItem {
   protected actionsButtonsChanged(): void {
     this.internalActionsButtons = parseList(this.actionsButtons, this.internalActionsButtons);
   }
+
+  // SOLFAC-126: an empty default slot is hidden, so it does not add the row gap before the text.
+  private updateDefaultSlot = (): void => {
+    this.hasDefaultSlot = Array.from(this.hostElement.childNodes).some((node) =>
+      node.nodeType === Node.ELEMENT_NODE
+        ? !(node as HTMLElement).hasAttribute('slot')
+        : node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== '',
+    );
+  };
 
   private get isControl(): boolean {
     return CONTROL_TYPES.includes(this.typeList);
@@ -228,6 +245,9 @@ export class UaiListItem {
     const size = ['tall', 'standard', 'short'].includes(this.size) ? this.size : 'standard';
     // SOLFAC-117 (b, bug 5): the text grows when there are no chips and no content or action slots.
     const textGrows = !this.hasActionAreaSlot && !this.hasContentAreaSlot && this.internalChips.length === 0;
+    // SOLFAC-126: short rows use the compact title (body/base medium); tall and standard keep body/lg.
+    const compact = size === 'short';
+    const titleWeight = this.active ? 'bold' : compact ? 'medium' : 'regular';
     return (
       <Host>
         <div
@@ -267,8 +287,8 @@ export class UaiListItem {
               ></uai-icon>
             )
           )}
-          <div class="content-slot">
-            <slot></slot>
+          <div class={{ 'content-slot': true, 'content-slot--empty': !this.hasDefaultSlot }}>
+            <slot onSlotchange={this.updateDefaultSlot}></slot>
           </div>
           {(this.text || this.secondaryText) && (
             <div class={{ 'content-item': true, 'grow-up': textGrows }}>
@@ -276,16 +296,28 @@ export class UaiListItem {
                 <uai-typo
                   id="list-item-text"
                   class="title-item"
-                  variant="body-lg"
+                  part="text"
+                  variant={compact ? 'body-base' : 'body-lg'}
                   tag="span"
                   margin={false}
-                  bold={this.active ? 'bold' : 'regular'}
+                  bold={titleWeight}
+                  noWrap
+                  title={this.text}
                 >
                   {this.text}
                 </uai-typo>
               )}
               {this.secondaryText && (
-                <uai-typo id="list-item-secondary-text" class="subtitle-item" variant="caption" tag="span" margin={false}>
+                <uai-typo
+                  id="list-item-secondary-text"
+                  class="subtitle-item"
+                  part="secondary-text"
+                  variant="caption"
+                  tag="span"
+                  margin={false}
+                  noWrap
+                  title={this.secondaryText}
+                >
                   {this.secondaryText}
                 </uai-typo>
               )}

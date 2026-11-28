@@ -87,6 +87,32 @@ export const Sizes = () => (
   </div>
 );
 
+const conversations = [
+  { value: '01', text: 'Maria Oliveira · 5531988776678', secondaryText: 'Bom dia, preciso de ajuda com o meu pedido que ainda não chegou', avatarName: 'Maria Oliveira' },
+  { value: '02', text: 'João Pereira', secondaryText: 'Obrigado!', avatarName: 'João Pereira' },
+  { value: '03', text: 'Contato sem nome com um identificador bem comprido', secondaryText: 'Quero cancelar a assinatura e falar com um atendente agora', avatarName: 'Contato' },
+];
+
+export const LongText = () => (
+  <div style={{ ...column, maxWidth: 'var(--uai-width-side-menu)' }}>
+    {['tall', 'standard'].map((size) => (
+      <UaiListItem
+        key={size}
+        size={size}
+        text={`${size}: um título longo que não cabe numa linha`}
+        secondaryText="O texto secundário também fica numa linha e termina em reticências"
+        icon="file-txt-1"
+        clickable
+      />
+    ))}
+    <UaiList>
+      {conversations.map((conversation, index) => (
+        <UaiListItem key={conversation.value} size="short" clickable borderRadius active={index === 0} {...conversation} />
+      ))}
+    </UaiList>
+  </div>
+);
+
 export const Chips = () => (
   <UaiListItem
     text="Contato"
