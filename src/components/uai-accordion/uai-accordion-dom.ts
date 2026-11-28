@@ -1,5 +1,10 @@
+import { transformTag } from '@stencil/core';
+import { isTag } from '../../utils/tag-name';
+
 // DOM helpers shared by uai-accordion-group, uai-accordion, uai-accordion-header and uai-accordion-body.
 // Ownership is resolved by the closest accordion ancestor, so nested accordions never leak into the outer one.
+// The tags are resolved to their registered names (see scopeTags): the compiler only rewrites literal selectors, and
+// these selectors are built from the constants below.
 
 export type UaiAccordionCollapse = 'single' | 'multiple';
 export type UaiAccordionHeaderSize = 'standard' | 'short';
@@ -45,21 +50,23 @@ export const ensureId = (element: HTMLElement, prefix: string): string => {
 
 /** The group that owns an item: the closest group with no other accordion between them. */
 export const groupOf = (item: HTMLElement): UaiAccordionGroupHost | null => {
-  const owner = item.parentElement?.closest(`${ITEM_TAG}, ${GROUP_TAG}`);
-  return owner && owner.tagName.toLowerCase() === GROUP_TAG ? (owner as UaiAccordionGroupHost) : null;
+  const owner = item.parentElement?.closest(`${transformTag(ITEM_TAG)}, ${transformTag(GROUP_TAG)}`);
+  return isTag(owner, GROUP_TAG) ? (owner as UaiAccordionGroupHost) : null;
 };
 
 /** The accordion that owns a header or body: the closest uai-accordion ancestor. */
 export const accordionOf = (part: HTMLElement): UaiAccordionItemHost | null =>
-  (part.parentElement?.closest(ITEM_TAG) as UaiAccordionItemHost) || null;
+  (part.parentElement?.closest(transformTag(ITEM_TAG)) as UaiAccordionItemHost) || null;
 
 /** Items of a group in document order, without the items of nested groups or nested accordions. */
 export const itemsOf = (group: HTMLElement): UaiAccordionItemHost[] =>
-  Array.from(group.querySelectorAll<UaiAccordionItemHost>(ITEM_TAG)).filter((item) => groupOf(item) === group);
+  Array.from(group.querySelectorAll<UaiAccordionItemHost>(transformTag(ITEM_TAG))).filter(
+    (item) => groupOf(item) === group,
+  );
 
 /** Headers or bodies of an accordion, without the ones of nested accordions. */
 export const partsOf = <T extends HTMLElement>(item: HTMLElement, tag: string): T[] =>
-  Array.from(item.querySelectorAll<T>(tag)).filter((part) => accordionOf(part) === item);
+  Array.from(item.querySelectorAll<T>(transformTag(tag))).filter((part) => accordionOf(part) === item);
 
 /** startOpen of an element that may not be hydrated yet: the property when known, else the attribute. */
 export const startsOpen = (item: UaiAccordionItemHost): boolean => {
