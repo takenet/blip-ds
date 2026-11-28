@@ -48,6 +48,7 @@ or `openUpload` only when the avatar itself changes the photo. Wrap the app in U
 
 ### Used by
 
+ - [uai-accordion-header](../uai-accordion-header)
  - [uai-list-item](../uai-list-item)
 
 ### Depends on
@@ -58,6 +59,7 @@ or `openUpload` only when the avatar itself changes the photo. Wrap the app in U
 ```mermaid
 graph TD;
   uai-avatar --> uai-icon
+  uai-accordion-header --> uai-avatar
   uai-list-item --> uai-avatar
   style uai-avatar fill:#f9f,stroke:#333,stroke-width:4px
 ```

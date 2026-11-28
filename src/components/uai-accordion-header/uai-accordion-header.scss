@@ -1,0 +1,120 @@
+@use '../../globals/helpers' as *;
+
+// Measures by size (SOLFAC-120 size e slot): standard is the default, short is for dense UIs such as the inspector.
+:host {
+  --header-padding-block: var(--uai-spacing-md, #{$uai-spacing-md});
+  --header-padding-right: var(--uai-spacing-md, #{$uai-spacing-md});
+  --header-padding-left: var(--uai-spacing-lg, #{$uai-spacing-lg});
+  --header-gap: var(--uai-spacing-md, #{$uai-spacing-md});
+  --header-min-height: var(--uai-sizing-4xl, #{$uai-sizing-4xl});
+  --header-title-font-size: var(--uai-title-font-size, #{$uai-title-font-size});
+  --header-title-line-height: var(--uai-title-line-height, #{$uai-title-line-height});
+
+  display: block;
+  color: var(--uai-content-primary, #{$uai-content-primary});
+  font-family: var(--uai-font-family-sans, #{$uai-font-family-sans});
+}
+
+:host(.uai-accordion-header--short) {
+  --header-padding-block: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
+  --header-padding-right: var(--uai-spacing-xs, #{$uai-spacing-xs});
+  --header-padding-left: var(--uai-spacing-sm, #{$uai-spacing-sm});
+  --header-gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
+  --header-min-height: var(--uai-control-height-medium, #{$uai-control-height-medium});
+  --header-title-font-size: var(--uai-title-sm-font-size, #{$uai-title-sm-font-size});
+  --header-title-line-height: var(--uai-title-sm-line-height, #{$uai-title-sm-line-height});
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--header-gap);
+  box-sizing: border-box;
+  min-height: var(--header-min-height);
+  padding: var(--header-padding-block) var(--header-padding-right) var(--header-padding-block)
+    var(--header-padding-left);
+  border-radius: var(--uai-radius-md, #{$uai-radius-md});
+  background-color: transparent;
+  cursor: pointer;
+  @include uai-transition(background-color);
+
+  &:hover {
+    background-color: var(--uai-overlay-hover, #{$uai-overlay-hover});
+  }
+
+  // The ring covers the whole header, but only while the toggle has keyboard focus (not the actions).
+  &:has(.header__toggle:focus-visible) {
+    box-shadow: inset 0 0 0 var(--uai-border-width-thick, #{$uai-border-width-thick})
+      var(--uai-border-ring, #{$uai-border-ring});
+  }
+}
+
+// The only role="button" element: leading, title and the default slot.
+.header__toggle {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--header-gap);
+  min-width: 0;
+  outline: none;
+}
+
+.header__leading {
+  flex: none;
+}
+
+.header__title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--header-title-font-size);
+  font-weight: var(--uai-font-weight-semibold, #{$uai-font-weight-semibold});
+  line-height: var(--header-title-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// The summary takes the free space and gives it up first, before the title.
+.header__slot {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-width: 0;
+  color: var(--uai-content-secondary, #{$uai-content-secondary});
+  font-size: var(--uai-caption-font-size, #{$uai-caption-font-size});
+  line-height: var(--uai-caption-line-height, #{$uai-caption-line-height});
+}
+
+// Outside the role="button" element: its buttons are not nested interactive content. It never shrinks.
+.header__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
+  cursor: auto;
+
+  &--empty {
+    display: none;
+  }
+}
+
+.header__arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--uai-sizing-xl, #{$uai-sizing-xl});
+  height: var(--uai-sizing-xl, #{$uai-sizing-xl});
+  border-radius: var(--uai-radius-md, #{$uai-radius-md});
+  @include uai-transition(transform);
+}
+
+:host(.uai-accordion-header--open) .header__arrow {
+  transform: rotate(180deg);
+}
+
+@media (forced-colors: active) {
+  .header:has(.header__toggle:focus-visible) {
+    outline: var(--uai-border-width-thick, #{$uai-border-width-thick}) solid Highlight;
+  }
+}

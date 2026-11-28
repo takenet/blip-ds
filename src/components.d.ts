@@ -76,6 +76,7 @@ import { ActionType, ButtonActionType, CreateToastType, PositionType, VariantTyp
 import { TooltipPostionType } from "./components/tooltip/tooltip";
 import { Bold, FontLineHeight, FontSize, Tag } from "./components/typo/typo";
 import { languages as languages4 } from "./components/upload/languages";
+import { UaiAccordionCollapse, UaiAccordionHeaderSize } from "./components/uai-accordion/uai-accordion-dom";
 import { UaiAutocompleteChange, UaiAutocompleteLanguage, UaiAutocompleteMultiselectedChange, UaiAutocompleteOption, UaiAutocompleteOptionsPosition, UaiAutocompleteSelectedChange, UaiAutocompleteSelectionType } from "./components/uai-autocomplete/uai-autocomplete-interface";
 import { UaiAutocompleteSize } from "./components/uai-autocomplete/uai-autocomplete";
 import { UaiAvatarColor, UaiAvatarSize } from "./components/uai-avatar/uai-avatar";
@@ -190,6 +191,7 @@ export { ActionType, ButtonActionType, CreateToastType, PositionType, VariantTyp
 export { TooltipPostionType } from "./components/tooltip/tooltip";
 export { Bold, FontLineHeight, FontSize, Tag } from "./components/typo/typo";
 export { languages as languages4 } from "./components/upload/languages";
+export { UaiAccordionCollapse, UaiAccordionHeaderSize } from "./components/uai-accordion/uai-accordion-dom";
 export { UaiAutocompleteChange, UaiAutocompleteLanguage, UaiAutocompleteMultiselectedChange, UaiAutocompleteOption, UaiAutocompleteOptionsPosition, UaiAutocompleteSelectedChange, UaiAutocompleteSelectionType } from "./components/uai-autocomplete/uai-autocomplete-interface";
 export { UaiAutocompleteSize } from "./components/uai-autocomplete/uai-autocomplete";
 export { UaiAvatarColor, UaiAvatarSize } from "./components/uai-avatar/uai-avatar";
@@ -3852,6 +3854,175 @@ export namespace Components {
         "titleName": string;
     }
     interface BdsWarning {
+    }
+    /**
+     * One expandable section: a uai-accordion-header that toggles a uai-accordion-body. Use it alone or inside
+     * uai-accordion-group; pair each item with one header and one body; avoid hiding content the user needs to compare.
+     * The open state lives here. The header and the body only show it: their own methods ask this element.
+     */
+    interface UaiAccordion {
+        /**
+          * Closes the item without emitting uaiToggle. Use to collapse a section from code; pair with uaiAccordionClose; avoid it for user toggles.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Line below the item. Use to separate stacked items; pair with the group divisor, which is the default inside a group; set the attribute explicitly to override the group.
+          * @default true
+         */
+        "divisor"?: boolean;
+        /**
+          * Sets startOpen to false. Kept for bds-accordion parity; it has no visual effect.
+          * @deprecated Kept for bds-accordion parity; it has no visual effect. Set startOpen instead.
+         */
+        "notStart": () => Promise<void>;
+        /**
+          * Opens the item without emitting uaiToggle. Use to reveal a section from code; pair with uaiAccordionOpen; avoid it for user toggles.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Opens the item for openAll() without closing the other items of a single group.
+         */
+        "openFromGroup": () => Promise<void>;
+        /**
+          * Receives the item index from the group. Kept for bds-accordion parity, with its original spelling.
+          * @deprecated Internal to uai-accordion-group; kept for bds-accordion parity.
+         */
+        "reciveNumber": (number: number) => Promise<void>;
+        /**
+          * Opens the item when it loads. Use for the section the user needs first; pair with collapse="single", where only the first item with startOpen opens; avoid changing it after load, which has no effect.
+          * @default false
+         */
+        "startOpen"?: boolean;
+        /**
+          * Inverts the open state and emits uaiToggle. Use for controls outside the header; pair with uaiToggle; avoid it when the target state is known (use open or close).
+         */
+        "toggle": () => Promise<void>;
+    }
+    /**
+     * Content of a uai-accordion, shown while the item is open. Its height follows the content, also when the content
+     * changes while open, and its padding follows the size of the header. Use one per accordion, after the header; pair it with uai-accordion-header; avoid fixed heights.
+     */
+    interface UaiAccordionBody {
+        /**
+          * Closes the owning uai-accordion. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Test selector on the content box. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Shows or hides the line below the item. Set by uai-accordion from its divisor; use the accordion or group divisor instead; avoid calling it directly.
+         */
+        "divisor": (value: boolean) => Promise<void>;
+        /**
+          * Open state mirrored from the owning uai-accordion.
+          * @default false
+         */
+        "expanded": boolean;
+        /**
+          * Opens the owning uai-accordion. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Size copied from the header by the owning uai-accordion; the body has no size of its own.
+          * @default 'standard'
+         */
+        "size": UaiAccordionHeaderSize;
+        /**
+          * Toggles the owning uai-accordion, which emits uaiToggle. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion.
+         */
+        "toggle": () => Promise<void>;
+    }
+    /**
+     * Stack of uai-accordion items that share the collapse rule and the divisor. Use it for two or more related
+     * sections; pair it with uai-accordion items; avoid nesting groups inside items.
+     * Its items are the uai-accordion elements whose closest group is this one, with no other accordion between them.
+     */
+    interface UaiAccordionGroup {
+        /**
+          * Closes every item; in single, skips the item at actNumber. Use for a "close all" control; pair with uaiAccordionCloseAll; avoid it to close one item (use its close()).
+         */
+        "closeAll": (actNumber?: number) => Promise<void>;
+        /**
+          * single: opening an item closes the others; multiple: each item is independent. Use single for long sections; pair multiple with openAll and closeAll; avoid single when users compare sections.
+          * @default 'single'
+         */
+        "collapse"?: UaiAccordionCollapse;
+        /**
+          * Default line below every item. Use to separate stacked items; pair with the item divisor attribute, which overrides it; avoid turning it off without other separation.
+          * @default true
+         */
+        "divisor"?: boolean;
+        /**
+          * Opens every item, also in single; in single, skips the item at actNumber. Use for an "open all" control; pair with uaiAccordionOpenAll; avoid it in long groups.
+         */
+        "openAll": (actNumber?: number) => Promise<void>;
+    }
+    /**
+     * Heading of a uai-accordion. The toggle (leading, title and default slot) is the only element with role="button":
+     * click, Enter or Space toggle the item. The actions slot sits outside it, so its buttons are never nested
+     * interactive content. Use one per accordion, before the body; pair it with accordionTitle; avoid more than two actions.
+     */
+    interface UaiAccordionHeader {
+        /**
+          * Title of the section, on one line with ellipsis. Use a short name; pair with icon or avatar when it helps scanning; avoid long sentences.
+          * @default null
+         */
+        "accordionTitle"?: string;
+        /**
+          * Avatar name; the avatar takes priority over icon. Use for people or bots; pair with avatarThumb; avoid it together with icon.
+          * @default null
+         */
+        "avatarName"?: string;
+        /**
+          * Avatar image URL; the avatar takes priority over icon. Use with avatarName as fallback; pair with avatarName; avoid decorative images.
+          * @default null
+         */
+        "avatarThumb"?: string;
+        /**
+          * Closes the owning uai-accordion. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Ids of the bodies this header controls, set by the owning uai-accordion.
+          * @default null
+         */
+        "controls": string;
+        /**
+          * Test selector on the header row. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Open state mirrored from the owning uai-accordion.
+          * @default false
+         */
+        "expanded": boolean;
+        /**
+          * Leading UAI icon name, shown only without avatar. Use to identify the section; pair with accordionTitle; avoid icons without meaning.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Color of the icon and the arrow: 'inherit', a UAI icon color (e.g. content-secondary) or a CSS color. Use the content colors; pair with icon; avoid color as the only meaning.
+          * @default 'inherit'
+         */
+        "iconColor"?: string;
+        /**
+          * Opens the owning uai-accordion. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Header size: standard (64 pixels, default) or short (40 pixels, for dense UIs). The body follows it. Use short in inspectors and side panels; pair with size="short" actions; avoid mixing sizes in one group.
+          * @default 'standard'
+         */
+        "size"?: UaiAccordionHeaderSize;
+        /**
+          * Toggles the owning uai-accordion, which emits uaiToggle. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion.
+         */
+        "toggle": () => Promise<void>;
     }
     /**
      * Field to choose from a long list by typing to search it. With selectionType "single" (default) the person picks one
@@ -7906,6 +8077,14 @@ export interface BdsUploadCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBdsUploadElement;
 }
+export interface UaiAccordionCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiAccordionElement;
+}
+export interface UaiAccordionGroupCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiAccordionGroupElement;
+}
 export interface UaiAutocompleteCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiAutocompleteElement;
@@ -9458,6 +9637,74 @@ declare global {
         prototype: HTMLBdsWarningElement;
         new (): HTMLBdsWarningElement;
     };
+    interface HTMLUaiAccordionElementEventMap {
+        "uaiToggle": { value: boolean };
+        "uaiAccordionOpen": void;
+        "uaiAccordionClose": void;
+    }
+    /**
+     * One expandable section: a uai-accordion-header that toggles a uai-accordion-body. Use it alone or inside
+     * uai-accordion-group; pair each item with one header and one body; avoid hiding content the user needs to compare.
+     * The open state lives here. The header and the body only show it: their own methods ask this element.
+     */
+    interface HTMLUaiAccordionElement extends Components.UaiAccordion, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiAccordionElementEventMap>(type: K, listener: (this: HTMLUaiAccordionElement, ev: UaiAccordionCustomEvent<HTMLUaiAccordionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiAccordionElementEventMap>(type: K, listener: (this: HTMLUaiAccordionElement, ev: UaiAccordionCustomEvent<HTMLUaiAccordionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiAccordionElement: {
+        prototype: HTMLUaiAccordionElement;
+        new (): HTMLUaiAccordionElement;
+    };
+    /**
+     * Content of a uai-accordion, shown while the item is open. Its height follows the content, also when the content
+     * changes while open, and its padding follows the size of the header. Use one per accordion, after the header; pair it with uai-accordion-header; avoid fixed heights.
+     */
+    interface HTMLUaiAccordionBodyElement extends Components.UaiAccordionBody, HTMLStencilElement {
+    }
+    var HTMLUaiAccordionBodyElement: {
+        prototype: HTMLUaiAccordionBodyElement;
+        new (): HTMLUaiAccordionBodyElement;
+    };
+    interface HTMLUaiAccordionGroupElementEventMap {
+        "uaiAccordionCloseAll": void;
+        "uaiAccordionOpenAll": void;
+    }
+    /**
+     * Stack of uai-accordion items that share the collapse rule and the divisor. Use it for two or more related
+     * sections; pair it with uai-accordion items; avoid nesting groups inside items.
+     * Its items are the uai-accordion elements whose closest group is this one, with no other accordion between them.
+     */
+    interface HTMLUaiAccordionGroupElement extends Components.UaiAccordionGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiAccordionGroupElementEventMap>(type: K, listener: (this: HTMLUaiAccordionGroupElement, ev: UaiAccordionGroupCustomEvent<HTMLUaiAccordionGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiAccordionGroupElementEventMap>(type: K, listener: (this: HTMLUaiAccordionGroupElement, ev: UaiAccordionGroupCustomEvent<HTMLUaiAccordionGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiAccordionGroupElement: {
+        prototype: HTMLUaiAccordionGroupElement;
+        new (): HTMLUaiAccordionGroupElement;
+    };
+    /**
+     * Heading of a uai-accordion. The toggle (leading, title and default slot) is the only element with role="button":
+     * click, Enter or Space toggle the item. The actions slot sits outside it, so its buttons are never nested
+     * interactive content. Use one per accordion, before the body; pair it with accordionTitle; avoid more than two actions.
+     */
+    interface HTMLUaiAccordionHeaderElement extends Components.UaiAccordionHeader, HTMLStencilElement {
+    }
+    var HTMLUaiAccordionHeaderElement: {
+        prototype: HTMLUaiAccordionHeaderElement;
+        new (): HTMLUaiAccordionHeaderElement;
+    };
     interface HTMLUaiAutocompleteElementEventMap {
         "uaiChange": UaiAutocompleteChange;
         "uaiSelectedChange": UaiAutocompleteSelectedChange;
@@ -10616,6 +10863,10 @@ declare global {
         "bds-typo": HTMLBdsTypoElement;
         "bds-upload": HTMLBdsUploadElement;
         "bds-warning": HTMLBdsWarningElement;
+        "uai-accordion": HTMLUaiAccordionElement;
+        "uai-accordion-body": HTMLUaiAccordionBodyElement;
+        "uai-accordion-group": HTMLUaiAccordionGroupElement;
+        "uai-accordion-header": HTMLUaiAccordionHeaderElement;
         "uai-autocomplete": HTMLUaiAutocompleteElement;
         "uai-avatar": HTMLUaiAvatarElement;
         "uai-badge": HTMLUaiBadgeElement;
@@ -14576,6 +14827,133 @@ declare namespace LocalJSX {
         "titleName"?: string;
     }
     interface BdsWarning {
+    }
+    /**
+     * One expandable section: a uai-accordion-header that toggles a uai-accordion-body. Use it alone or inside
+     * uai-accordion-group; pair each item with one header and one body; avoid hiding content the user needs to compare.
+     * The open state lives here. The header and the body only show it: their own methods ask this element.
+     */
+    interface UaiAccordion {
+        /**
+          * Line below the item. Use to separate stacked items; pair with the group divisor, which is the default inside a group; set the attribute explicitly to override the group.
+          * @default true
+         */
+        "divisor"?: boolean;
+        /**
+          * Emitted whenever the item closes, also when a single group closes it. Use to release content; pair with uaiAccordionOpen; avoid opening other items from the handler.
+         */
+        "onUaiAccordionClose"?: (event: UaiAccordionCustomEvent<void>) => void;
+        /**
+          * Emitted whenever the item opens, startOpen included. Use to load content lazily; pair with uaiAccordionClose; avoid reopening the item from the handler.
+         */
+        "onUaiAccordionOpen"?: (event: UaiAccordionCustomEvent<void>) => void;
+        /**
+          * Emitted on every toggle: header click, Enter, Space and toggle(). Use to track the user's choice; pair with uaiAccordionOpen/Close for every change; avoid expecting it from open() or close().
+         */
+        "onUaiToggle"?: (event: UaiAccordionCustomEvent<{ value: boolean }>) => void;
+        /**
+          * Opens the item when it loads. Use for the section the user needs first; pair with collapse="single", where only the first item with startOpen opens; avoid changing it after load, which has no effect.
+          * @default false
+         */
+        "startOpen"?: boolean;
+    }
+    /**
+     * Content of a uai-accordion, shown while the item is open. Its height follows the content, also when the content
+     * changes while open, and its padding follows the size of the header. Use one per accordion, after the header; pair it with uai-accordion-header; avoid fixed heights.
+     */
+    interface UaiAccordionBody {
+        /**
+          * Test selector on the content box. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Open state mirrored from the owning uai-accordion.
+          * @default false
+         */
+        "expanded"?: boolean;
+        /**
+          * Size copied from the header by the owning uai-accordion; the body has no size of its own.
+          * @default 'standard'
+         */
+        "size"?: UaiAccordionHeaderSize;
+    }
+    /**
+     * Stack of uai-accordion items that share the collapse rule and the divisor. Use it for two or more related
+     * sections; pair it with uai-accordion items; avoid nesting groups inside items.
+     * Its items are the uai-accordion elements whose closest group is this one, with no other accordion between them.
+     */
+    interface UaiAccordionGroup {
+        /**
+          * single: opening an item closes the others; multiple: each item is independent. Use single for long sections; pair multiple with openAll and closeAll; avoid single when users compare sections.
+          * @default 'single'
+         */
+        "collapse"?: UaiAccordionCollapse;
+        /**
+          * Default line below every item. Use to separate stacked items; pair with the item divisor attribute, which overrides it; avoid turning it off without other separation.
+          * @default true
+         */
+        "divisor"?: boolean;
+        /**
+          * Emitted when closeAll() is called. Use to sync controls outside the group; pair with closeAll; avoid expecting it when a single group closes the other items.
+         */
+        "onUaiAccordionCloseAll"?: (event: UaiAccordionGroupCustomEvent<void>) => void;
+        /**
+          * Emitted when openAll() is called. Use to sync controls outside the group; pair with openAll; avoid opening items from the handler.
+         */
+        "onUaiAccordionOpenAll"?: (event: UaiAccordionGroupCustomEvent<void>) => void;
+    }
+    /**
+     * Heading of a uai-accordion. The toggle (leading, title and default slot) is the only element with role="button":
+     * click, Enter or Space toggle the item. The actions slot sits outside it, so its buttons are never nested
+     * interactive content. Use one per accordion, before the body; pair it with accordionTitle; avoid more than two actions.
+     */
+    interface UaiAccordionHeader {
+        /**
+          * Title of the section, on one line with ellipsis. Use a short name; pair with icon or avatar when it helps scanning; avoid long sentences.
+          * @default null
+         */
+        "accordionTitle"?: string;
+        /**
+          * Avatar name; the avatar takes priority over icon. Use for people or bots; pair with avatarThumb; avoid it together with icon.
+          * @default null
+         */
+        "avatarName"?: string;
+        /**
+          * Avatar image URL; the avatar takes priority over icon. Use with avatarName as fallback; pair with avatarName; avoid decorative images.
+          * @default null
+         */
+        "avatarThumb"?: string;
+        /**
+          * Ids of the bodies this header controls, set by the owning uai-accordion.
+          * @default null
+         */
+        "controls"?: string;
+        /**
+          * Test selector on the header row. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Open state mirrored from the owning uai-accordion.
+          * @default false
+         */
+        "expanded"?: boolean;
+        /**
+          * Leading UAI icon name, shown only without avatar. Use to identify the section; pair with accordionTitle; avoid icons without meaning.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Color of the icon and the arrow: 'inherit', a UAI icon color (e.g. content-secondary) or a CSS color. Use the content colors; pair with icon; avoid color as the only meaning.
+          * @default 'inherit'
+         */
+        "iconColor"?: string;
+        /**
+          * Header size: standard (64 pixels, default) or short (40 pixels, for dense UIs). The body follows it. Use short in inspectors and side panels; pair with size="short" actions; avoid mixing sizes in one group.
+          * @default 'standard'
+         */
+        "size"?: UaiAccordionHeaderSize;
     }
     /**
      * Field to choose from a long list by typing to search it. With selectionType "single" (default) the person picks one
@@ -19393,6 +19771,30 @@ declare namespace LocalJSX {
         "dtButtonDelete": string;
         "showListPreview": boolean;
     }
+    interface UaiAccordionAttributes {
+        "startOpen": boolean;
+        "divisor": boolean;
+    }
+    interface UaiAccordionBodyAttributes {
+        "dataTest": string;
+        "expanded": boolean;
+        "size": UaiAccordionHeaderSize;
+    }
+    interface UaiAccordionGroupAttributes {
+        "collapse": UaiAccordionCollapse;
+        "divisor": boolean;
+    }
+    interface UaiAccordionHeaderAttributes {
+        "accordionTitle": string;
+        "icon": string;
+        "iconColor": string;
+        "avatarName": string;
+        "avatarThumb": string;
+        "size": UaiAccordionHeaderSize;
+        "dataTest": string;
+        "expanded": boolean;
+        "controls": string;
+    }
     interface UaiAutocompleteAttributes {
         "name": string;
         "options": string | UaiAutocompleteOption[];
@@ -20253,6 +20655,10 @@ declare namespace LocalJSX {
         "bds-typo": Omit<BdsTypo, keyof BdsTypoAttributes> & { [K in keyof BdsTypo & keyof BdsTypoAttributes]?: BdsTypo[K] } & { [K in keyof BdsTypo & keyof BdsTypoAttributes as `attr:${K}`]?: BdsTypoAttributes[K] } & { [K in keyof BdsTypo & keyof BdsTypoAttributes as `prop:${K}`]?: BdsTypo[K] };
         "bds-upload": Omit<BdsUpload, keyof BdsUploadAttributes> & { [K in keyof BdsUpload & keyof BdsUploadAttributes]?: BdsUpload[K] } & { [K in keyof BdsUpload & keyof BdsUploadAttributes as `attr:${K}`]?: BdsUploadAttributes[K] } & { [K in keyof BdsUpload & keyof BdsUploadAttributes as `prop:${K}`]?: BdsUpload[K] };
         "bds-warning": BdsWarning;
+        "uai-accordion": Omit<UaiAccordion, keyof UaiAccordionAttributes> & { [K in keyof UaiAccordion & keyof UaiAccordionAttributes]?: UaiAccordion[K] } & { [K in keyof UaiAccordion & keyof UaiAccordionAttributes as `attr:${K}`]?: UaiAccordionAttributes[K] } & { [K in keyof UaiAccordion & keyof UaiAccordionAttributes as `prop:${K}`]?: UaiAccordion[K] };
+        "uai-accordion-body": Omit<UaiAccordionBody, keyof UaiAccordionBodyAttributes> & { [K in keyof UaiAccordionBody & keyof UaiAccordionBodyAttributes]?: UaiAccordionBody[K] } & { [K in keyof UaiAccordionBody & keyof UaiAccordionBodyAttributes as `attr:${K}`]?: UaiAccordionBodyAttributes[K] } & { [K in keyof UaiAccordionBody & keyof UaiAccordionBodyAttributes as `prop:${K}`]?: UaiAccordionBody[K] };
+        "uai-accordion-group": Omit<UaiAccordionGroup, keyof UaiAccordionGroupAttributes> & { [K in keyof UaiAccordionGroup & keyof UaiAccordionGroupAttributes]?: UaiAccordionGroup[K] } & { [K in keyof UaiAccordionGroup & keyof UaiAccordionGroupAttributes as `attr:${K}`]?: UaiAccordionGroupAttributes[K] } & { [K in keyof UaiAccordionGroup & keyof UaiAccordionGroupAttributes as `prop:${K}`]?: UaiAccordionGroup[K] };
+        "uai-accordion-header": Omit<UaiAccordionHeader, keyof UaiAccordionHeaderAttributes> & { [K in keyof UaiAccordionHeader & keyof UaiAccordionHeaderAttributes]?: UaiAccordionHeader[K] } & { [K in keyof UaiAccordionHeader & keyof UaiAccordionHeaderAttributes as `attr:${K}`]?: UaiAccordionHeaderAttributes[K] } & { [K in keyof UaiAccordionHeader & keyof UaiAccordionHeaderAttributes as `prop:${K}`]?: UaiAccordionHeader[K] };
         "uai-autocomplete": Omit<UaiAutocomplete, keyof UaiAutocompleteAttributes> & { [K in keyof UaiAutocomplete & keyof UaiAutocompleteAttributes]?: UaiAutocomplete[K] } & { [K in keyof UaiAutocomplete & keyof UaiAutocompleteAttributes as `attr:${K}`]?: UaiAutocompleteAttributes[K] } & { [K in keyof UaiAutocomplete & keyof UaiAutocompleteAttributes as `prop:${K}`]?: UaiAutocomplete[K] };
         "uai-avatar": Omit<UaiAvatar, keyof UaiAvatarAttributes> & { [K in keyof UaiAvatar & keyof UaiAvatarAttributes]?: UaiAvatar[K] } & { [K in keyof UaiAvatar & keyof UaiAvatarAttributes as `attr:${K}`]?: UaiAvatarAttributes[K] } & { [K in keyof UaiAvatar & keyof UaiAvatarAttributes as `prop:${K}`]?: UaiAvatar[K] };
         "uai-badge": Omit<UaiBadge, keyof UaiBadgeAttributes> & { [K in keyof UaiBadge & keyof UaiBadgeAttributes]?: UaiBadge[K] } & { [K in keyof UaiBadge & keyof UaiBadgeAttributes as `attr:${K}`]?: UaiBadgeAttributes[K] } & { [K in keyof UaiBadge & keyof UaiBadgeAttributes as `prop:${K}`]?: UaiBadge[K] };
@@ -20548,6 +20954,29 @@ declare module "@stencil/core" {
             "bds-typo": LocalJSX.IntrinsicElements["bds-typo"] & JSXBase.HTMLAttributes<HTMLBdsTypoElement>;
             "bds-upload": LocalJSX.IntrinsicElements["bds-upload"] & JSXBase.HTMLAttributes<HTMLBdsUploadElement>;
             "bds-warning": LocalJSX.IntrinsicElements["bds-warning"] & JSXBase.HTMLAttributes<HTMLBdsWarningElement>;
+            /**
+             * One expandable section: a uai-accordion-header that toggles a uai-accordion-body. Use it alone or inside
+             * uai-accordion-group; pair each item with one header and one body; avoid hiding content the user needs to compare.
+             * The open state lives here. The header and the body only show it: their own methods ask this element.
+             */
+            "uai-accordion": LocalJSX.IntrinsicElements["uai-accordion"] & JSXBase.HTMLAttributes<HTMLUaiAccordionElement>;
+            /**
+             * Content of a uai-accordion, shown while the item is open. Its height follows the content, also when the content
+             * changes while open, and its padding follows the size of the header. Use one per accordion, after the header; pair it with uai-accordion-header; avoid fixed heights.
+             */
+            "uai-accordion-body": LocalJSX.IntrinsicElements["uai-accordion-body"] & JSXBase.HTMLAttributes<HTMLUaiAccordionBodyElement>;
+            /**
+             * Stack of uai-accordion items that share the collapse rule and the divisor. Use it for two or more related
+             * sections; pair it with uai-accordion items; avoid nesting groups inside items.
+             * Its items are the uai-accordion elements whose closest group is this one, with no other accordion between them.
+             */
+            "uai-accordion-group": LocalJSX.IntrinsicElements["uai-accordion-group"] & JSXBase.HTMLAttributes<HTMLUaiAccordionGroupElement>;
+            /**
+             * Heading of a uai-accordion. The toggle (leading, title and default slot) is the only element with role="button":
+             * click, Enter or Space toggle the item. The actions slot sits outside it, so its buttons are never nested
+             * interactive content. Use one per accordion, before the body; pair it with accordionTitle; avoid more than two actions.
+             */
+            "uai-accordion-header": LocalJSX.IntrinsicElements["uai-accordion-header"] & JSXBase.HTMLAttributes<HTMLUaiAccordionHeaderElement>;
             /**
              * Field to choose from a long list by typing to search it. With selectionType "single" (default) the person picks one
              * option and the field shows its label; with "multiple" the options are checkboxes and the field shows how many are

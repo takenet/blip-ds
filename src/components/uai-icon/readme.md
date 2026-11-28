@@ -42,6 +42,7 @@ without the FontFace API.
 
 ### Used by
 
+ - [uai-accordion-header](../uai-accordion-header)
  - [uai-autocomplete](../uai-autocomplete)
  - [uai-avatar](../uai-avatar)
  - [uai-badge](../uai-badge)
@@ -71,6 +72,7 @@ without the FontFace API.
 ### Graph
 ```mermaid
 graph TD;
+  uai-accordion-header --> uai-icon
   uai-autocomplete --> uai-icon
   uai-avatar --> uai-icon
   uai-badge --> uai-icon

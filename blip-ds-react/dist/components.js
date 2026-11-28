@@ -107,6 +107,10 @@ import { BdsTooltip as BdsTooltipElement, defineCustomElement as defineBdsToolti
 import { BdsTypo as BdsTypoElement, defineCustomElement as defineBdsTypo } from "blip-ds/dist/components/bds-typo.js";
 import { BdsUpload as BdsUploadElement, defineCustomElement as defineBdsUpload } from "blip-ds/dist/components/bds-upload.js";
 import { BdsWarning as BdsWarningElement, defineCustomElement as defineBdsWarning } from "blip-ds/dist/components/bds-warning.js";
+import { UaiAccordionBody as UaiAccordionBodyElement, defineCustomElement as defineUaiAccordionBody } from "blip-ds/dist/components/uai-accordion-body.js";
+import { UaiAccordionGroup as UaiAccordionGroupElement, defineCustomElement as defineUaiAccordionGroup } from "blip-ds/dist/components/uai-accordion-group.js";
+import { UaiAccordionHeader as UaiAccordionHeaderElement, defineCustomElement as defineUaiAccordionHeader } from "blip-ds/dist/components/uai-accordion-header.js";
+import { UaiAccordion as UaiAccordionElement, defineCustomElement as defineUaiAccordion } from "blip-ds/dist/components/uai-accordion.js";
 import { UaiAutocomplete as UaiAutocompleteElement, defineCustomElement as defineUaiAutocomplete } from "blip-ds/dist/components/uai-autocomplete.js";
 import { UaiAvatar as UaiAvatarElement, defineCustomElement as defineUaiAvatar } from "blip-ds/dist/components/uai-avatar.js";
 import { UaiBadge as UaiBadgeElement, defineCustomElement as defineUaiBadge } from "blip-ds/dist/components/uai-badge.js";
@@ -1122,6 +1126,45 @@ export const BdsWarning = createComponent({
     react: React,
     events: {},
     defineCustomElement: defineBdsWarning,
+    transformTag
+});
+export const UaiAccordion = createComponent({
+    tagName: 'uai-accordion',
+    elementClass: UaiAccordionElement,
+    react: React,
+    events: {
+        onUaiToggle: 'uaiToggle',
+        onUaiAccordionOpen: 'uaiAccordionOpen',
+        onUaiAccordionClose: 'uaiAccordionClose'
+    },
+    defineCustomElement: defineUaiAccordion,
+    transformTag
+});
+export const UaiAccordionBody = createComponent({
+    tagName: 'uai-accordion-body',
+    elementClass: UaiAccordionBodyElement,
+    react: React,
+    events: {},
+    defineCustomElement: defineUaiAccordionBody,
+    transformTag
+});
+export const UaiAccordionGroup = createComponent({
+    tagName: 'uai-accordion-group',
+    elementClass: UaiAccordionGroupElement,
+    react: React,
+    events: {
+        onUaiAccordionCloseAll: 'uaiAccordionCloseAll',
+        onUaiAccordionOpenAll: 'uaiAccordionOpenAll'
+    },
+    defineCustomElement: defineUaiAccordionGroup,
+    transformTag
+});
+export const UaiAccordionHeader = createComponent({
+    tagName: 'uai-accordion-header',
+    elementClass: UaiAccordionHeaderElement,
+    react: React,
+    events: {},
+    defineCustomElement: defineUaiAccordionHeader,
     transformTag
 });
 export const UaiAutocomplete = createComponent({
