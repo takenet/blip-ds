@@ -1,4 +1,4 @@
-import { Host, h } from "@stencil/core";
+import { Host, h, transformTag } from "@stencil/core";
 /**
  * List of uai-list-item rows, from data or from child elements. Use for plain lists and for single (radio),
  * multiple (checkbox) or on/off (switch) selection; pair with typeList; avoid it for tabular data (use uai-table).
@@ -66,7 +66,8 @@ export class UaiList {
         return this.typeList == 'radio' ? 'none' : 'listitem';
     }
     setItemListElement() {
-        this.itemListElement = this.element.getElementsByTagName('uai-list-item');
+        // getElementsByTagName is not rewritten by the compiler like querySelector, so it takes the registered name.
+        this.itemListElement = this.element.getElementsByTagName(transformTag('uai-list-item'));
         for (let i = 0; i < this.itemListElement.length; i++) {
             const item = this.itemListElement[i];
             // SOLFAC-117 (b, bug 2): only a list with a typeList overrides the typeList of its rows.
@@ -115,7 +116,7 @@ export class UaiList {
         }
     }
     render() {
-        return (h(Host, { key: 'd44d7b9c97605bc8de03dffa3ccdfb3a2812cce4', role: this.typeList == 'radio' ? 'radiogroup' : 'list' }, h("div", { key: 'cabd50f702468f62557ec9c7b818fc0fca5aa2a6', class: "list" }, this.internalData ? (this.internalData.map((item, idx) => (h("uai-list-item", { key: idx, role: this.itemRole, value: item.value, text: item.text, typeList: this.typeList ? this.typeList : item.typeList, secondaryText: item.secondaryText, avatarName: item.avatarName, avatarThumbnail: item.avatarThumbnail, checked: item.checked, icon: item.icon, chips: item.chips, actionsButtons: item.actionsButtons, onUaiChecked: this.changedOptions, onUaiClickActionButtom: this.onClickActionsButtons, dataTest: item.dataTest })))) : (h("slot", null)))));
+        return (h(Host, { key: '774b1e424e7b248eda02afe3e8b9e7a49ac27cd0', role: this.typeList == 'radio' ? 'radiogroup' : 'list' }, h("div", { key: 'f6d44d46ef8cfb06c248d49a9486b8dd4299beae', class: "list" }, this.internalData ? (this.internalData.map((item, idx) => (h("uai-list-item", { key: idx, role: this.itemRole, value: item.value, text: item.text, typeList: this.typeList ? this.typeList : item.typeList, secondaryText: item.secondaryText, avatarName: item.avatarName, avatarThumbnail: item.avatarThumbnail, checked: item.checked, icon: item.icon, chips: item.chips, actionsButtons: item.actionsButtons, onUaiChecked: this.changedOptions, onUaiClickActionButtom: this.onClickActionsButtons, dataTest: item.dataTest })))) : (h("slot", null)))));
     }
     static get is() { return "uai-list"; }
     static get encapsulation() { return "shadow"; }

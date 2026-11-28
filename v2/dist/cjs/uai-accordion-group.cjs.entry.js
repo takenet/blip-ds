@@ -1,7 +1,8 @@
 'use strict';
 
 var index = require('./index-GTJCA4wH.js');
-var uaiAccordionDom = require('./uai-accordion-dom-BtJBR_ol.js');
+var uaiAccordionDom = require('./uai-accordion-dom-CkeV0Dsc.js');
+require('./tag-name-f2wnNW4a.js');
 
 const uaiAccordionGroupCss = () => `:host{display:block}`;
 

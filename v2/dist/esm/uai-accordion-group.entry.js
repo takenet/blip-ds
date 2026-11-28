@@ -1,5 +1,6 @@
 import { r as registerInstance, c as createEvent, f as forceUpdate, h, H as Host, g as getElement } from './index-B3G05Lxx.js';
-import { i as itemsOf } from './uai-accordion-dom-CurFanKq.js';
+import { i as itemsOf } from './uai-accordion-dom-N8UR4vd7.js';
+import './tag-name-C_DDxI_a.js';
 
 const uaiAccordionGroupCss = () => `:host{display:block}`;
 
