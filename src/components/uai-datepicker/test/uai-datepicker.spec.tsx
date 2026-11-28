@@ -290,4 +290,113 @@ describe('uai-datepicker', () => {
       expect(warn).toHaveBeenCalled();
     });
   });
+
+  describe('external trigger', () => {
+    const external = (page, id = 'custom') => page.body.querySelector(`#${id}`) as HTMLButtonElement;
+    const withTrigger = (attributes = '') =>
+      render(
+        `<uai-datepicker trigger="custom" type-of-date="period" label="Período" helper-message="Ajuda" ${attributes}></uai-datepicker><button id="custom">Personalizado</button><button id="other">Outro</button>`,
+      );
+
+    it('does not show the field, its label or its message', async () => {
+      const page = await withTrigger();
+
+      expect(trigger(page)).toBeNull();
+      expect(shadow(page).querySelector('.input')).toBeNull();
+      expect(page.root.classList.contains('uai-datepicker--external')).toBe(true);
+      expect(shadow(page).querySelector('[part="panel"]')).not.toBeNull();
+    });
+
+    it('opens and closes the panel with a click on the trigger, and keeps its ARIA in sync', async () => {
+      const page = await withTrigger();
+      const button = external(page);
+
+      expect(button.getAttribute('aria-haspopup')).toBe('dialog');
+      expect(button.getAttribute('aria-expanded')).toBe('false');
+      expect(button.getAttribute('aria-controls')).toBe(page.root.id);
+      expect(page.root.id).not.toBe('');
+
+      await click(page, button);
+      expect(isOpen(page)).toBe(true);
+      expect(button.getAttribute('aria-expanded')).toBe('true');
+
+      await click(page, button);
+      expect(isOpen(page)).toBe(false);
+      expect(button.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('keeps an id the page gave to the datepicker', async () => {
+      const page = await withTrigger('id="periodo"');
+
+      expect(page.root.id).toBe('periodo');
+      expect(external(page).getAttribute('aria-controls')).toBe('periodo');
+    });
+
+    it('still opens and closes with open() and close(), and applies the period', async () => {
+      const page = await withTrigger('value-date-selected="2026-01-15" value-end-date-selected="2026-01-20"');
+      const concluded = listen(page, 'uaiConcludeDatepicker');
+
+      await page.root.open();
+      await page.waitForChanges();
+      expect(isOpen(page)).toBe(true);
+      expect(external(page).getAttribute('aria-expanded')).toBe('true');
+      expect(headers(page)).toEqual(['Jan', '2026', 'Fev', '2026']);
+
+      await click(page, day(page, '2026-01-10'));
+      await click(page, day(page, '2026-01-12'));
+      await uai(page, button(page, 'Aplicar'));
+
+      expect(concluded).toHaveBeenCalledWith({ startDate: '2026-01-10', endDate: '2026-01-12' });
+      expect(isOpen(page)).toBe(false);
+
+      await page.root.open();
+      await page.waitForChanges();
+      await page.root.close();
+      await page.waitForChanges();
+      expect(isOpen(page)).toBe(false);
+      expect(external(page).getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('moves to another trigger, and shows the field again without one', async () => {
+      const page = await withTrigger();
+
+      page.root.trigger = 'other';
+      await page.waitForChanges();
+
+      expect(external(page).hasAttribute('aria-expanded')).toBe(false);
+      expect(external(page).hasAttribute('aria-controls')).toBe(false);
+      await click(page, external(page));
+      expect(isOpen(page)).toBe(false);
+      await click(page, external(page, 'other'));
+      expect(isOpen(page)).toBe(true);
+      expect(external(page, 'other').getAttribute('aria-expanded')).toBe('true');
+
+      page.root.trigger = undefined;
+      await page.waitForChanges();
+
+      expect(isOpen(page)).toBe(false);
+      expect(external(page, 'other').hasAttribute('aria-haspopup')).toBe(false);
+      expect(trigger(page)).not.toBeNull();
+      expect(page.root.classList.contains('uai-datepicker--external')).toBe(false);
+    });
+
+    it('does not open while disabled', async () => {
+      const page = await withTrigger('disabled');
+
+      await click(page, external(page));
+
+      expect(isOpen(page)).toBe(false);
+    });
+
+    it('warns and stays closed when no element has the id', async () => {
+      const page = await render(`<uai-datepicker trigger="missing"></uai-datepicker>`);
+
+      await page.root.open();
+      await page.waitForChanges();
+
+      expect(isOpen(page)).toBe(false);
+      expect(trigger(page)).toBeNull();
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('missing'));
+    });
+  });
 });

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { UaiDatepicker, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import React, { useId, useState } from 'react';
+import { UaiButton, UaiButtonGroup, UaiDatepicker, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
 import DocumentationTemplate from './uai-datepicker.mdx';
 
 export default {
@@ -110,6 +110,11 @@ Playground.argTypes = {
   danger: { description: 'Estado de erro.', control: 'boolean' },
   errorMessage: { description: 'Mensagem exibida com `danger`.', control: 'text' },
   disabled: { description: 'Desabilita o campo.', control: 'boolean' },
+  trigger: {
+    description:
+      'Id de um elemento da página que abre o painel, como um `uai-button`. Com ele, o campo não aparece. Veja a story "Gatilho externo".',
+    control: false,
+  },
 };
 
 /**
@@ -224,4 +229,71 @@ export const Usage = () => {
 
 Usage.parameters = {
   docs: { source: { code: usageSource, language: 'jsx' } },
+};
+
+const shownDay = (iso) => iso.split('-').reverse().slice(0, 2).join('/');
+
+const triggerSource = `import React, { useState } from 'react';
+import { UaiButton, UaiButtonGroup, UaiDatepicker } from 'blip-ds-react/dist/components';
+
+export function ContactsPeriod() {
+  const [period, setPeriod] = useState(null);
+
+  return (
+    <>
+      <UaiButtonGroup label="Período" size="medium">
+        <UaiButton id="periodo-7">7 dias</UaiButton>
+        <UaiButton id="periodo-30">30 dias</UaiButton>
+        <UaiButton id="periodo-personalizado" iconLeft="calendar">
+          {period ? \`\${period.startDate} – \${period.endDate}\` : 'Personalizado'}
+        </UaiButton>
+      </UaiButtonGroup>
+      <UaiDatepicker
+        trigger="periodo-personalizado"
+        typeOfDate="period"
+        positionOptions="bottom-left"
+        endDateLimit="2026-12-31"
+        valueDateSelected={period?.startDate}
+        valueEndDateSelected={period?.endDate}
+        onUaiConcludeDatepicker={(event) => setPeriod(event.detail)}
+      />
+    </>
+  );
+}`;
+
+/**
+ * Gatilho externo: o "Personalizado" de um `uai-button-group` abre só o painel. Com `trigger`, o campo não aparece, o
+ * painel se posiciona pelo botão e o foco volta a ele ao fechar.
+ */
+export const ExternalTrigger = () => {
+  const [period, setPeriod] = useState(null);
+  const custom = `periodo-personalizado-${useId().replace(/[^\w-]/g, '')}`;
+  return (
+    <div style={{ ...column, maxWidth: 'none', alignItems: 'flex-start' }}>
+      <UaiButtonGroup label="Período" size="medium">
+        <UaiButton id={`${custom}-7`}>7 dias</UaiButton>
+        <UaiButton id={`${custom}-30`}>30 dias</UaiButton>
+        <UaiButton id={custom} iconLeft="calendar">
+          {period ? `${shownDay(period.startDate)} – ${shownDay(period.endDate)}` : 'Personalizado'}
+        </UaiButton>
+      </UaiButtonGroup>
+      <UaiDatepicker
+        trigger={custom}
+        typeOfDate="period"
+        positionOptions="bottom-left"
+        endDateLimit="2026-12-31"
+        valueDateSelected={period?.startDate}
+        valueEndDateSelected={period?.endDate}
+        onUaiConcludeDatepicker={(event) => setPeriod(event.detail)}
+        onUaiEmptyConcludeDatepicker={() => setPeriod(null)}
+      />
+      <span style={caption}>
+        startDate: {period?.startDate || '—'} · endDate: {period?.endDate || '—'}
+      </span>
+    </div>
+  );
+};
+
+ExternalTrigger.parameters = {
+  docs: { source: { code: triggerSource, language: 'jsx' } },
 };

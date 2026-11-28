@@ -146,4 +146,111 @@ describe('uai-datepicker e2e', () => {
       ],
     ]);
   });
+
+  describe('external trigger', () => {
+    const group = `
+      <div style="display: flex; justify-content: flex-end; padding: 16px;">
+        <uai-button-group label="Período">
+          <uai-button id="seven">7 dias</uai-button>
+          <uai-button id="custom" icon-left="calendar">Personalizado</uai-button>
+        </uai-button-group>
+        <uai-datepicker trigger="custom" type-of-date="period" position-options="bottom-right"
+          value-date-selected="2026-01-15" value-end-date-selected="2026-01-20"></uai-datepicker>
+      </div>
+      <button id="outside">Fora</button>`;
+    const clickTrigger = async (page: E2EPage) => {
+      await page.click('#custom');
+      await page.waitForChanges();
+    };
+    // The native button of the uai-button that has the focus, or the tag of the focused element.
+    const focusedTrigger = (page: E2EPage) =>
+      page.evaluate(() => {
+        const active = document.activeElement as HTMLElement;
+        if (active?.tagName !== 'UAI-BUTTON') return active?.tagName ?? null;
+        return active.shadowRoot.activeElement?.tagName === 'BUTTON' ? active.id : null;
+      });
+
+    it('opens from the trigger, without the field, and places the panel against it', async () => {
+      const page = await setup(group);
+      expect(await page.$eval(TAG, (el) => el.shadowRoot.querySelector('[part="input-container"]'))).toBeNull();
+
+      await clickTrigger(page);
+
+      expect(await isOpen(page)).toBe(true);
+      // The panel grows in with a transform, so its place is read from the position the overlay gave it.
+      const rects = await page.evaluate(() => {
+        const trigger = document.querySelector('#custom').getBoundingClientRect();
+        const panel = document.querySelector('uai-datepicker').shadowRoot.querySelector('[part="panel"]') as HTMLElement;
+        return {
+          trigger: { bottom: trigger.bottom, right: trigger.right },
+          panel: { top: parseFloat(panel.style.top), right: parseFloat(panel.style.left) + panel.offsetWidth },
+        };
+      });
+      expect(rects.panel.top).toBeGreaterThan(rects.trigger.bottom);
+      expect(rects.panel.top - rects.trigger.bottom).toBeLessThanOrEqual(8);
+      expect(Math.abs(rects.panel.right - rects.trigger.right)).toBeLessThanOrEqual(1);
+      expect(await focused(page)).toBe('2026-01-15');
+
+      await clickTrigger(page);
+      expect(await isOpen(page)).toBe(false);
+    });
+
+    it('exposes aria-haspopup, aria-expanded and aria-controls on the native button of the trigger', async () => {
+      const page = await setup(group);
+      const aria = () =>
+        page.evaluate(() => {
+          const button = document.querySelector('#custom').shadowRoot.querySelector('button') as HTMLButtonElement & {
+            ariaControlsElements?: Element[];
+          };
+          return {
+            haspopup: button.getAttribute('aria-haspopup'),
+            expanded: button.getAttribute('aria-expanded'),
+            controls: (button.ariaControlsElements ?? []).map((element) => element.tagName),
+          };
+        });
+
+      expect(await aria()).toEqual({ haspopup: 'dialog', expanded: 'false', controls: ['UAI-DATEPICKER'] });
+      await clickTrigger(page);
+      expect(await aria()).toEqual({ haspopup: 'dialog', expanded: 'true', controls: ['UAI-DATEPICKER'] });
+    });
+
+    it('applies the period and gives the focus back to the trigger', async () => {
+      const page = await setup(group);
+      await clickTrigger(page);
+
+      await clickDay(page, '2026-01-10');
+      await clickDay(page, '2026-01-12');
+      await clickButton(page, 'Aplicar');
+
+      expect(await events(page)).toEqual([['uaiConcludeDatepicker', { startDate: '2026-01-10', endDate: '2026-01-12' }]]);
+      expect(await isOpen(page)).toBe(false);
+      expect(await focusedTrigger(page)).toBe('custom');
+    });
+
+    it('gives the focus back to the trigger on Escape and on close(), and closes on a click outside', async () => {
+      const page = await setup(group);
+      await clickTrigger(page);
+      await page.keyboard.press('Escape');
+      await page.waitForChanges();
+      expect(await isOpen(page)).toBe(false);
+      expect(await focusedTrigger(page)).toBe('custom');
+
+      await page.keyboard.press('Enter');
+      await page.waitForChanges();
+      expect(await isOpen(page)).toBe(true);
+      expect(await focused(page)).toBe('2026-01-15');
+      await page.$eval(TAG, (el: HTMLUaiDatepickerElement) => el.close());
+      await page.waitForChanges();
+      expect(await isOpen(page)).toBe(false);
+      expect(await focusedTrigger(page)).toBe('custom');
+
+      await page.$eval(TAG, (el: HTMLUaiDatepickerElement) => el.open());
+      await page.waitForChanges();
+      expect(await isOpen(page)).toBe(true);
+      await page.click('#outside');
+      await page.waitForChanges();
+      expect(await isOpen(page)).toBe(false);
+      expect(await events(page)).toEqual([]);
+    });
+  });
 });

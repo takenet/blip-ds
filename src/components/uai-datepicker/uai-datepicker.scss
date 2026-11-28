@@ -257,3 +257,10 @@
 }
 
 @include uai-calendar;
+
+// ---- external trigger ----------------------------------------------------------------------
+
+// With `trigger`, only the panel is rendered: the element takes no room in the layout.
+:host(.uai-datepicker--external) {
+  display: contents;
+}

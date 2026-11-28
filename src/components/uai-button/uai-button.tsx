@@ -14,6 +14,8 @@ export type UaiButtonJustifyContent = 'center' | 'space-between';
 export type UaiButtonPosition = 'first' | 'middle' | 'last';
 export type UaiButtonDirection = 'row' | 'column';
 
+type AriaReflection = HTMLElement & { ariaControlsElements?: Element[] | null };
+
 const VARIANTS: UaiButtonVariant[] = ['solid', 'outline', 'text'];
 const COLORS: UaiButtonColor[] = ['primary', 'content', 'negative', 'positive'];
 const SIZES: UaiButtonSize[] = ['compact', 'short', 'medium', 'large'];
@@ -196,6 +198,13 @@ export class UaiButton {
   @Prop({ attribute: 'aria-haspopup' }) ariaHaspopup: 'true' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog' = null;
 
   /**
+   * Ids of the elements the button controls, separated by spaces, such as the uai-datepicker it opens. Use on
+   * activators of a panel; pair with aria-expanded; avoid on buttons that do not control another element. The ids are
+   * looked up in the button's document or shadow root.
+   */
+  @Prop({ attribute: 'aria-controls' }) ariaControls: string = null;
+
+  /**
    * Data test is the prop to specifically test the component action object.
    */
   @Prop() dataTest?: string = null;
@@ -290,6 +299,26 @@ export class UaiButton {
         'No [data-uai-theme] ancestor found. Wrap UAI components in <uai-theme-provider>.',
       );
     }
+  }
+
+  componentDidRender(): void {
+    this.linkControls();
+  }
+
+  /**
+   * aria-controls on the native button, inside the shadow root, cannot name ids of the page, so the controlled elements
+   * are linked by element reference (ARIA element reflection), which may point to elements of an ancestor tree.
+   */
+  private linkControls(): void {
+    const button = this.el.shadowRoot?.querySelector('.button') as AriaReflection | null;
+    if (!button || !('ariaControlsElements' in button)) return;
+    const root = this.el.getRootNode() as Document | ShadowRoot;
+    const controlled = (this.ariaControls || '')
+      .split(' ')
+      .filter(Boolean)
+      .map((id) => root.getElementById?.(id))
+      .filter(Boolean);
+    button.ariaControlsElements = controlled.length ? controlled : null;
   }
 
   private updateHasLabel = (): void => {

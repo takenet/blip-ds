@@ -67,7 +67,8 @@ let instances = 0;
  * between them and previews the period under the pointer. The choice is a draft until Apply; Reset clears it and
  * closing without applying discards it. Dates are ISO YYYY-MM-DD. Use it for filters and reports over a period, or
  * when the choice should be confirmed. Pair with a visible label. Avoid it for a single date typed in a form (use
- * uai-input-date). Wrap the app in UaiThemeProvider.
+ * uai-input-date). Wrap the app in UaiThemeProvider. To open only the panel from a button of the page (such as a
+ * "Custom" option of a uai-button-group), set trigger to the id of that button: the field is not shown.
  *
  * @part input-container - The field that shows the chosen date or period and opens the panel.
  * @part input__message - The helper or error message below the field.
@@ -106,12 +107,18 @@ export class UaiDatepicker {
   @State() hovered: string | null = null;
   @State() disabledByForm = false;
 
-  private trigger?: HTMLButtonElement;
+  /** The field that opens the panel, while it is shown. */
+  private field?: HTMLButtonElement;
+  /** The element of the page named by `trigger`. */
+  private external?: HTMLElement;
+  /** The element the overlay is placed against: the field or the external trigger. */
+  private anchor?: HTMLElement;
   private panel?: HTMLElement;
   private overlay?: UaiOverlay;
   private formControl?: UaiFormControl;
   private focusGrid = false;
   private readonly baseId = `uai-datepicker-${++instances}`;
+  private loaded = false;
 
   /** Name of the value in the submitted form data: the date, or the start and the end of the period. */
   @Prop({ reflect: true, mutable: true }) name?: string;
@@ -177,6 +184,15 @@ export class UaiDatepicker {
   /** Accessible name of the field when the visible label is not enough. */
   @Prop({ attribute: 'aria-label' }) ariaLabel: string = null;
 
+  /**
+   * Id of an element of the page (in the same document or shadow root) that opens the panel, such as a uai-button or a
+   * native button. With it, the field, its label and its message are not shown: a click on that element opens and
+   * closes the panel, the panel is placed against it, the focus goes back to it on close, and it gets aria-haspopup,
+   * aria-expanded and aria-controls. Use it when the period is chosen from a button, such as the "Custom" option of a
+   * uai-button-group; pair it with an aria-label on the button. Avoid it for a form field (keep the field).
+   */
+  @Prop() trigger?: string;
+
   /** Data test id of the start date field of the panel (or the only one). */
   @Prop() dtInputStart?: string = null;
 
@@ -225,7 +241,10 @@ export class UaiDatepicker {
   /** Closes the panel, discarding the draft. */
   @Method()
   async close(): Promise<void> {
+    // With an external trigger, the focus in the panel goes back to the trigger, so it is not lost with the panel.
+    const focusInPanel = !!this.external && !!this.panel?.contains(this.el.shadowRoot?.activeElement ?? null);
     this.closePanel();
+    if (focusInPanel) this.focusTrigger();
   }
 
   /** Clears the chosen date or period. */
@@ -247,11 +266,16 @@ export class UaiDatepicker {
     this.overlay?.setPlacement(this.placement);
   }
 
-  // The focus moving to something outside the field and the panel closes it, discarding the draft.
+  @Watch('trigger')
+  protected triggerChanged(): void {
+    this.resolveTrigger();
+  }
+
+  // The focus moving to something outside the field (or the external trigger) and the panel closes it, discarding the
+  // draft.
   @Listen('focusout')
   protected onFocusOut(event: FocusEvent): void {
-    const next = event.relatedTarget as Node | null;
-    if (next && !this.el.contains(next) && !this.el.shadowRoot?.contains(next)) this.closePanel();
+    if (this.isOutside(event.relatedTarget as Node | null)) this.closePanel();
   }
 
   componentWillLoad() {
@@ -274,23 +298,28 @@ export class UaiDatepicker {
       });
       this.syncFormValue();
     }
-    if (Build.isDev && this.label === '' && !this.ariaLabel) {
+    if (Build.isDev && !this.trigger && this.label === '' && !this.ariaLabel) {
       warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
     }
+    this.resolveTrigger();
   }
 
   componentDidLoad() {
-    if (this.trigger && this.panel) {
-      this.overlay = new UaiOverlay({
-        trigger: this.trigger,
-        panel: this.panel,
-        onClose: this.onOverlayClose,
-        ...this.placement,
-      });
-    }
+    this.loaded = true;
+    this.resolveTrigger();
+    this.syncOverlay();
+  }
+
+  // Moving the element in the DOM disconnects and reconnects it: the overlay and the external trigger are set up again.
+  connectedCallback() {
+    if (!this.loaded) return;
+    this.resolveTrigger();
+    this.syncOverlay();
   }
 
   componentDidRender() {
+    this.syncOverlay();
+    this.syncTriggerAria();
     if (this.isOpen && this.overlay && !this.overlay.isOpen) this.overlay.open();
     if (this.isOpen) this.overlay?.update();
     if (this.isOpen && this.focusGrid) {
@@ -301,6 +330,9 @@ export class UaiDatepicker {
 
   disconnectedCallback() {
     this.overlay?.destroy();
+    this.overlay = undefined;
+    this.anchor = undefined;
+    this.detachTrigger();
   }
 
   formResetCallback() {
@@ -406,6 +438,7 @@ export class UaiDatepicker {
   // The panel starts on the chosen date (or today, within the limits); a period shows it and the next month.
   private openPanel(focusGrid: boolean) {
     if (this.isDisabled) return;
+    if (this.trigger && !this.resolveTrigger()) return;
     if (!this.isOpen) {
       this.resetDraft();
       const start = clampIso(this.draftStart ?? todayIso(), this.min, this.max);
@@ -430,8 +463,87 @@ export class UaiDatepicker {
 
   private onOverlayClose = (reason: UaiOverlayCloseReason): void => {
     if (this.isOpen) this.isOpen = false;
-    if (reason === 'escape') this.trigger?.focus();
+    if (reason === 'escape') this.focusTrigger();
   };
+
+  // The field, or the external trigger: a uai-button keeps its native button in the Shadow DOM and exposes setFocus().
+  private focusTrigger() {
+    const target = (this.trigger ? this.external : this.field) as
+      (HTMLElement & { setFocus?: () => Promise<void> }) | undefined;
+    if (typeof target?.setFocus === 'function') void target.setFocus();
+    else target?.focus({ preventScroll: true });
+  }
+
+  private isOutside(next: Node | null): boolean {
+    if (!next || this.el.contains(next) || this.el.shadowRoot?.contains(next)) return false;
+    return !this.external?.contains(next);
+  }
+
+  // ---- external trigger ----------------------------------------------------------------------
+
+  // Finds the element named by `trigger` in the datepicker's document or shadow root and listens to it.
+  private resolveTrigger(): HTMLElement | undefined {
+    const root = this.el.getRootNode() as Document | ShadowRoot;
+    const found = (this.trigger && (root.getElementById?.(this.trigger) as HTMLElement | null)) || undefined;
+    if (found !== this.external) {
+      this.detachTrigger();
+      this.closePanel();
+      this.external = found;
+      if (found) {
+        found.addEventListener('click', this.onTriggerClick);
+        found.addEventListener('focusout', this.onTriggerFocusOut);
+        this.syncTriggerAria();
+      }
+      if (this.loaded) this.syncOverlay();
+    }
+    if (Build.isDev && this.loaded && this.trigger && !found) {
+      warnOnce(TAG, 'trigger-missing', `No element with id "${this.trigger}" to open the panel.`);
+    }
+    return found;
+  }
+
+  private detachTrigger() {
+    const element = this.external;
+    if (!element) return;
+    element.removeEventListener('click', this.onTriggerClick);
+    element.removeEventListener('focusout', this.onTriggerFocusOut);
+    for (const name of ['aria-haspopup', 'aria-expanded', 'aria-controls']) element.removeAttribute(name);
+    this.external = undefined;
+  }
+
+  // The trigger has no id of the panel to point to (it lives in the Shadow DOM), so aria-controls names the datepicker.
+  private syncTriggerAria() {
+    const element = this.external;
+    if (!element) return;
+    if (!this.el.id) this.el.id = this.baseId;
+    element.setAttribute('aria-haspopup', 'dialog');
+    element.setAttribute('aria-expanded', this.isOpen ? 'true' : 'false');
+    element.setAttribute('aria-controls', this.el.id);
+  }
+
+  // A click (or Enter and Space on a button) opens the panel with the focus on the day, as a dialog; another closes it.
+  private onTriggerClick = (): void => {
+    if (this.isOpen) this.closePanel();
+    else this.openPanel(true);
+  };
+
+  private onTriggerFocusOut = (event: FocusEvent): void => {
+    if (this.isOpen && this.isOutside(event.relatedTarget as Node | null)) this.closePanel();
+  };
+
+  // Places the overlay against the field, or against the external trigger while there is one.
+  private syncOverlay() {
+    const anchor = this.trigger ? this.external : this.field;
+    if (!this.panel || !anchor || anchor === this.anchor) return;
+    this.overlay?.destroy();
+    this.anchor = anchor;
+    this.overlay = new UaiOverlay({
+      trigger: anchor,
+      panel: this.panel,
+      onClose: this.onOverlayClose,
+      ...this.placement,
+    });
+  }
 
   private firstOfMonth(iso: string): string {
     return `${iso.slice(0, 8)}01`;
@@ -494,7 +606,7 @@ export class UaiDatepicker {
       this.uaiEmptyConcludeDatepicker.emit();
     }
     this.closePanel();
-    this.trigger?.focus();
+    this.focusTrigger();
   };
 
   private reset = (): void => {
@@ -758,57 +870,60 @@ export class UaiDatepicker {
           'uai-datepicker--disabled': disabled,
           'uai-datepicker--open': this.isOpen,
           'uai-datepicker--period': this.isPeriod,
+          'uai-datepicker--external': !!this.trigger,
         }}
       >
-        <div class="input">
-          {label && (
-            <label class="input__label" {...{ for: `${this.baseId}-trigger` }}>
-              <uai-typo variant="caption" bold="semibold" tag="span" margin={false}>
-                {label}
-              </uai-typo>
-            </label>
-          )}
-          <button
-            id={`${this.baseId}-trigger`}
-            type="button"
-            ref={(trigger) => (this.trigger = trigger)}
-            class="input__control"
-            part="input-container"
-            aria-haspopup="dialog"
-            aria-expanded={this.isOpen ? 'true' : 'false'}
-            aria-controls={panelId}
-            aria-label={this.ariaLabel || null}
-            aria-invalid={this.danger ? 'true' : null}
-            aria-describedby={message ? `${this.baseId}-message` : null}
-            disabled={disabled}
-            data-test={this.dtOutzone}
-            onClick={() => (this.isOpen ? this.closePanel() : this.openPanel(false))}
-            onKeyDown={(event) => {
-              if (event.key === 'ArrowDown') {
-                event.preventDefault();
-                this.openPanel(true);
-              }
-            }}
-          >
-            <uai-typo
-              class={{ input__value: true, 'input__value--placeholder': !shown }}
-              variant="body-base"
-              tag="span"
-              margin={false}
+        {!this.trigger && (
+          <div class="input">
+            {label && (
+              <label class="input__label" {...{ for: `${this.baseId}-trigger` }}>
+                <uai-typo variant="caption" bold="semibold" tag="span" margin={false}>
+                  {label}
+                </uai-typo>
+              </label>
+            )}
+            <button
+              id={`${this.baseId}-trigger`}
+              type="button"
+              ref={(field) => (this.field = field)}
+              class="input__control"
+              part="input-container"
+              aria-haspopup="dialog"
+              aria-expanded={this.isOpen ? 'true' : 'false'}
+              aria-controls={panelId}
+              aria-label={this.ariaLabel || null}
+              aria-invalid={this.danger ? 'true' : null}
+              aria-describedby={message ? `${this.baseId}-message` : null}
+              disabled={disabled}
+              data-test={this.dtOutzone}
+              onClick={() => (this.isOpen ? this.closePanel() : this.openPanel(false))}
+              onKeyDown={(event) => {
+                if (event.key === 'ArrowDown') {
+                  event.preventDefault();
+                  this.openPanel(true);
+                }
+              }}
             >
-              {shown || placeholder}
-            </uai-typo>
-            {this.danger && <uai-icon class="input__feedback" name="error" theme="outline" size="medium"></uai-icon>}
-            <uai-icon class="input__icon" name="calendar" size="medium" aria-hidden="true"></uai-icon>
-          </button>
-          {message && (
-            <div id={`${this.baseId}-message`} class="input__message" part="input__message">
-              <uai-typo variant="caption" tag="span" margin={false}>
-                {message}
+              <uai-typo
+                class={{ input__value: true, 'input__value--placeholder': !shown }}
+                variant="body-base"
+                tag="span"
+                margin={false}
+              >
+                {shown || placeholder}
               </uai-typo>
-            </div>
-          )}
-        </div>
+              {this.danger && <uai-icon class="input__feedback" name="error" theme="outline" size="medium"></uai-icon>}
+              <uai-icon class="input__icon" name="calendar" size="medium" aria-hidden="true"></uai-icon>
+            </button>
+            {message && (
+              <div id={`${this.baseId}-message`} class="input__message" part="input__message">
+                <uai-typo variant="caption" tag="span" margin={false}>
+                  {message}
+                </uai-typo>
+              </div>
+            )}
+          </div>
+        )}
         {/* A press on the panel keeps the focus where it is, except on its controls. */}
         <div
           id={panelId}

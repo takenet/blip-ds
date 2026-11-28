@@ -4369,6 +4369,11 @@ export namespace Components {
      */
     interface UaiButton {
         /**
+          * Ids of the elements the button controls, separated by spaces, such as the uai-datepicker it opens. Use on activators of a panel; pair with aria-expanded; avoid on buttons that do not control another element. The ids are looked up in the button's document or shadow root.
+          * @default null
+         */
+        "ariaControls": string;
+        /**
           * Expansion state of a controlled panel. Use on disclosure actions; pair with an overlay; avoid on unrelated buttons.
           * @default null
          */
@@ -4654,7 +4659,8 @@ export namespace Components {
      * between them and previews the period under the pointer. The choice is a draft until Apply; Reset clears it and
      * closing without applying discards it. Dates are ISO YYYY-MM-DD. Use it for filters and reports over a period, or
      * when the choice should be confirmed. Pair with a visible label. Avoid it for a single date typed in a form (use
-     * uai-input-date). Wrap the app in UaiThemeProvider.
+     * uai-input-date). Wrap the app in UaiThemeProvider. To open only the panel from a button of the page (such as a
+     * "Custom" option of a uai-button-group), set trigger to the id of that button: the field is not shown.
      */
     interface UaiDatepicker {
         /**
@@ -4779,6 +4785,10 @@ export namespace Components {
           * Earliest date that can be chosen, as ISO YYYY-MM-DD. The legacy DD/MM/YYYY still works, with a warning. Earlier days are disabled.
          */
         "startDateLimit"?: string;
+        /**
+          * Id of an element of the page (in the same document or shadow root) that opens the panel, such as a uai-button or a native button. With it, the field, its label and its message are not shown: a click on that element opens and closes the panel, the panel is placed against it, the focus goes back to it on close, and it gets aria-haspopup, aria-expanded and aria-controls. Use it when the period is chosen from a button, such as the "Custom" option of a uai-button-group; pair it with an aria-label on the button. Avoid it for a form field (keep the field).
+         */
+        "trigger"?: string;
         /**
           * One date or a period. Can be one of: 'single' (default), 'period'.
           * @default 'single'
@@ -9928,7 +9938,8 @@ declare global {
      * between them and previews the period under the pointer. The choice is a draft until Apply; Reset clears it and
      * closing without applying discards it. Dates are ISO YYYY-MM-DD. Use it for filters and reports over a period, or
      * when the choice should be confirmed. Pair with a visible label. Avoid it for a single date typed in a form (use
-     * uai-input-date). Wrap the app in UaiThemeProvider.
+     * uai-input-date). Wrap the app in UaiThemeProvider. To open only the panel from a button of the page (such as a
+     * "Custom" option of a uai-button-group), set trigger to the id of that button: the field is not shown.
      */
     interface HTMLUaiDatepickerElement extends Components.UaiDatepicker, HTMLStencilElement {
         addEventListener<K extends keyof HTMLUaiDatepickerElementEventMap>(type: K, listener: (this: HTMLUaiDatepickerElement, ev: UaiDatepickerCustomEvent<HTMLUaiDatepickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -15360,6 +15371,11 @@ declare namespace LocalJSX {
      */
     interface UaiButton {
         /**
+          * Ids of the elements the button controls, separated by spaces, such as the uai-datepicker it opens. Use on activators of a panel; pair with aria-expanded; avoid on buttons that do not control another element. The ids are looked up in the button's document or shadow root.
+          * @default null
+         */
+        "ariaControls"?: string;
+        /**
           * Expansion state of a controlled panel. Use on disclosure actions; pair with an overlay; avoid on unrelated buttons.
           * @default null
          */
@@ -15621,7 +15637,8 @@ declare namespace LocalJSX {
      * between them and previews the period under the pointer. The choice is a draft until Apply; Reset clears it and
      * closing without applying discards it. Dates are ISO YYYY-MM-DD. Use it for filters and reports over a period, or
      * when the choice should be confirmed. Pair with a visible label. Avoid it for a single date typed in a form (use
-     * uai-input-date). Wrap the app in UaiThemeProvider.
+     * uai-input-date). Wrap the app in UaiThemeProvider. To open only the panel from a button of the page (such as a
+     * "Custom" option of a uai-button-group), set trigger to the id of that button: the field is not shown.
      */
     interface UaiDatepicker {
         /**
@@ -15754,6 +15771,10 @@ declare namespace LocalJSX {
           * Earliest date that can be chosen, as ISO YYYY-MM-DD. The legacy DD/MM/YYYY still works, with a warning. Earlier days are disabled.
          */
         "startDateLimit"?: string;
+        /**
+          * Id of an element of the page (in the same document or shadow root) that opens the panel, such as a uai-button or a native button. With it, the field, its label and its message are not shown: a click on that element opens and closes the panel, the panel is placed against it, the focus goes back to it on close, and it gets aria-haspopup, aria-expanded and aria-controls. Use it when the period is chosen from a button, such as the "Custom" option of a uai-button-group; pair it with an aria-label on the button. Avoid it for a form field (keep the field).
+         */
+        "trigger"?: string;
         /**
           * One date or a period. Can be one of: 'single' (default), 'period'.
           * @default 'single'
@@ -19927,6 +19948,7 @@ declare namespace LocalJSX {
         "ariaLabel": string;
         "ariaExpanded": 'true' | 'false';
         "ariaHaspopup": 'true' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog';
+        "ariaControls": string;
         "dataTest": string;
     }
     interface UaiButtonGroupAttributes {
@@ -19974,6 +19996,7 @@ declare namespace LocalJSX {
         "danger": boolean;
         "errorMessage": string;
         "ariaLabel": string;
+        "trigger": string;
         "dtInputStart": string;
         "dtInputEnd": string;
         "dtOutzone": string;
@@ -21091,7 +21114,8 @@ declare module "@stencil/core" {
              * between them and previews the period under the pointer. The choice is a draft until Apply; Reset clears it and
              * closing without applying discards it. Dates are ISO YYYY-MM-DD. Use it for filters and reports over a period, or
              * when the choice should be confirmed. Pair with a visible label. Avoid it for a single date typed in a form (use
-             * uai-input-date). Wrap the app in UaiThemeProvider.
+             * uai-input-date). Wrap the app in UaiThemeProvider. To open only the panel from a button of the page (such as a
+             * "Custom" option of a uai-button-group), set trigger to the id of that button: the field is not shown.
              */
             "uai-datepicker": LocalJSX.IntrinsicElements["uai-datepicker"] & JSXBase.HTMLAttributes<HTMLUaiDatepickerElement>;
             /**
