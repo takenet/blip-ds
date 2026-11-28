@@ -1,0 +1,1 @@
+import{U as o,d as p}from"./p-DLnfCbop.js";const s=o,r=p;export{s as UaiBreadcrumb,r as defineCustomElement}

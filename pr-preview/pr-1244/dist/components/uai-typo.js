@@ -1,0 +1,1 @@
+import{U as o,d as s}from"./p-cF2aitS9.js";const t=o,a=s;export{t as UaiTypo,a as defineCustomElement}
