@@ -6219,6 +6219,8 @@ export namespace Components {
      * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
      * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
      * role; Enter and Space do the same as a click.
+     * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
+     * the DOM for screen readers and in the title attribute for a native tooltip.
      */
     interface UaiListItem {
         /**
@@ -10241,6 +10243,8 @@ declare global {
      * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
      * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
      * role; Enter and Space do the same as a click.
+     * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
+     * the DOM for screen readers and in the title attribute for a native tooltip.
      */
     interface HTMLUaiListItemElement extends Components.UaiListItem, HTMLStencilElement {
         addEventListener<K extends keyof HTMLUaiListItemElementEventMap>(type: K, listener: (this: HTMLUaiListItemElement, ev: UaiListItemCustomEvent<HTMLUaiListItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -17218,6 +17222,8 @@ declare namespace LocalJSX {
      * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
      * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
      * role; Enter and Space do the same as a click.
+     * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
+     * the DOM for screen readers and in the title attribute for a native tooltip.
      */
     interface UaiListItem {
         /**
@@ -21158,6 +21164,8 @@ declare module "@stencil/core" {
              * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
              * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
              * role; Enter and Space do the same as a click.
+             * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
+             * the DOM for screen readers and in the title attribute for a native tooltip.
              */
             "uai-list-item": LocalJSX.IntrinsicElements["uai-list-item"] & JSXBase.HTMLAttributes<HTMLUaiListItemElement>;
             /**

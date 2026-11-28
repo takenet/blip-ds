@@ -109,6 +109,9 @@
   align-items: center;
   gap: var(--uai-spacing-xs, 0.5rem);
 }
+.content-slot--empty {
+  display: none;
+}
 
 .content-item {
   display: flex;

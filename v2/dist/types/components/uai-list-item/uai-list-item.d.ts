@@ -8,10 +8,15 @@ export type UaiListItemSize = 'tall' | 'standard' | 'short';
  * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
  * role; Enter and Space do the same as a click.
  *
- * @slot - Content placed before the text, after the avatar or icon.
+ * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
+ * the DOM for screen readers and in the title attribute for a native tooltip.
+ *
+ * @slot - Content placed before the text, after the avatar or icon. Takes no space when empty.
  * @slot content-area - Content placed next to the chips; it grows to fill the row.
  * @slot action-area - Content placed with the action buttons on the right. Hidden when typeList is a control.
  * @part item - The row container.
+ * @part text - The main text (a uai-typo).
+ * @part secondary-text - The supporting text below the main text (a uai-typo).
  */
 export declare class UaiListItem {
     private hasActionAreaSlot;
@@ -20,6 +25,7 @@ export declare class UaiListItem {
     hostElement: HTMLElement;
     internalChips: string[];
     internalActionsButtons: string[];
+    hasDefaultSlot: boolean;
     /** Selected state of the control. Use with typeList checkbox, radio or switch; pair with uaiChecked. Avoid it on default rows, where it has no visual. */
     checked?: boolean;
     /** Control of the row: checkbox and radio on the left, switch on the right; default or null has none. Use the same value in every row of a list; pair with uai-list typeList. Avoid mixing controls in one list. */
@@ -66,6 +72,7 @@ export declare class UaiListItem {
     componentWillLoad(): void;
     protected chipsChanged(): void;
     protected actionsButtonsChanged(): void;
+    private updateDefaultSlot;
     private get isControl();
     private toggle;
     private onClick;
