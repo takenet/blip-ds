@@ -36,6 +36,19 @@ Um período controlado por estado: o valor só muda quando a pessoa clica em Apl
 
 <Canvas of={UaiDatepickerStories.States} />
 
+## Gatilho externo
+
+Quando o período é escolhido por um botão da página, e não por um campo (por exemplo, o "Personalizado" de um `uai-button-group` de filtros), passe em `trigger` o `id` desse botão. O campo, o rótulo e a mensagem não aparecem: só o painel.
+
+<Canvas of={UaiDatepickerStories.ExternalTrigger} sourceState="shown" />
+
+- Um clique no gatilho (ou Enter e Espaço) abre o painel com o foco no dia, e outro clique fecha. `open()` e `close()` continuam funcionando.
+- O painel se posiciona pelo gatilho, com o mesmo `positionOptions` (ex.: `bottom-right` alinha a borda direita do painel à do botão).
+- Ao fechar com Aplicar, Esc ou `close()`, o foco volta ao gatilho. Clique fora e Tab para fora fecham sem mover o foco.
+- O gatilho recebe `aria-haspopup="dialog"`, `aria-expanded` e `aria-controls` com o `id` do datepicker (o painel fica no Shadow DOM, onde um `id` da página não chega). Se o datepicker não tiver `id`, ele recebe um. No `uai-button`, os três chegam ao `<button>` nativo.
+- O `id` é procurado no mesmo documento (ou shadow root) do datepicker. Use um gatilho que recebe foco: `uai-button` ou `<button>`.
+- Não é preciso esconder o campo com `::part(input-container)` nem chamar `open()` no clique.
+
 ## Comportamento
 
 | Regra | Teste |
@@ -49,6 +62,8 @@ Um período controlado por estado: o valor só muda quando a pessoa clica em Apl
 | Uma data completa digitada num campo do painel entra no rascunho e mostra seu mês | `test/uai-datepicker.spec.tsx` |
 | Dias fora de `startDateLimit` e `endDateLimit` ficam desabilitados | `test/uai-datepicker.spec.tsx` |
 | Com `name`, envia a data, ou as duas pontas do período com o mesmo nome | `test/uai-datepicker.e2e.ts` |
+| Com `trigger`, o campo não aparece; o clique no gatilho abre e fecha o painel; `open()` e `close()` funcionam; trocar ou tirar `trigger` move o gatilho ou volta o campo | `test/uai-datepicker.spec.tsx` |
+| Com `trigger`, o painel se posiciona pelo gatilho; Aplicar, Esc e `close()` devolvem o foco a ele; o `<button>` do `uai-button` tem `aria-haspopup`, `aria-expanded` e `aria-controls` | `test/uai-datepicker.e2e.ts` |
 
 ### Eventos e métodos
 
@@ -68,6 +83,7 @@ O painel cresce a partir do campo, um mês novo desliza do lado de onde vem, a t
 ## Acessibilidade
 
 - O campo é um `<button>` com `aria-haspopup="dialog"` e `aria-expanded`; o painel é um `dialog` com nome ("Escolher data").
+- Com `trigger`, o gatilho externo recebe `aria-haspopup="dialog"`, `aria-expanded` e `aria-controls`, e o foco volta a ele ao fechar. Dê a ele um nome que diga o que abre (ex.: "Personalizado").
 - Os dias seguem o padrão de date picker da WAI-ARIA: cada mês é uma `grid` com o nome do mês, cada dia é um botão com a data completa, os escolhidos têm `aria-selected` e hoje tem `aria-current="date"`.
 - Os campos do painel têm rótulo visível e `aria-invalid` quando a data digitada não existe ou está fora dos limites.
 - A mensagem do painel (`message`) é anunciada como `status` e tem ícone além da cor.
@@ -94,4 +110,4 @@ Props e métodos têm os mesmos nomes do `BdsDatepicker`; os eventos trocam `bds
 | `positionOptions` com 13 posições | Lado e borda (`bottom-left`, `top-right`…); as posições à direita e à esquerda caem em `auto`, com aviso |
 | `dtOutzone` na área de fora | `dtOutzone` no campo que abre o painel |
 | Campo fora do `<form>` nativo | Participa do formulário: `name`, reset e `fieldset` |
-| — | `size`, `placeholder`, `helperMessage`, `danger`, `errorMessage`, `aria-label`, métodos `open()`, `close()` e `clear()` |
+| — | `size`, `placeholder`, `helperMessage`, `danger`, `errorMessage`, `aria-label`, `trigger`, métodos `open()`, `close()` e `clear()` |

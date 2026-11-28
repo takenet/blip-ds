@@ -84,6 +84,7 @@ Com `href`, o botão desenha um link (`a`) com a mesma aparência: variante, cor
 - Em `loading`, o botão recebe `aria-busy` e `aria-disabled`.
 - Botões só com ícone precisam de `aria-label`.
 - Ações que abrem painéis podem informar `ariaExpanded="true"` ou `"false"`; o estado chega ao botão nativo.
+- `ariaControls` (`aria-controls`) recebe os `id`s dos elementos que o botão controla, como o `uai-datepicker` que ele abre. Como o botão nativo fica no Shadow DOM, a ligação é feita por referência ao elemento (ARIA element reflection), procurado no documento ou shadow root do botão.
 - Use o método público `setFocus()` para devolver o foco ao botão após fechar um painel, sem acessar seu Shadow DOM.
 
 ## Tokens
