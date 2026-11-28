@@ -32,7 +32,7 @@ const RadioGroup = class {
         }
     }
     render() {
-        return (h(Host, { key: 'df848660067611add03da1a7341e9d98647c1da7' }, h("slot", { key: '295600363925b8287ab6d2a2e77b1f1aa98aae3e' })));
+        return (h(Host, { key: 'ce7ab6918932746a8349f9ce82e4dec8cbfdc53a' }, h("slot", { key: 'd322618603521e513d03ca07c7f54b8c8bc0f722' })));
     }
     get element() { return getElement(this); }
     static get watchers() { return {

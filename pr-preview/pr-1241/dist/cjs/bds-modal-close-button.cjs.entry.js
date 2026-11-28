@@ -13,10 +13,10 @@ const BdsModalCloseButton = class {
         this.active = true;
     }
     render() {
-        return (index.h("div", { key: 'bebcfab9d79719ae2278aa7adea4bd3901e16b4e', class: {
+        return (index.h("div", { key: 'b02a1b606367701cef1b11d639ed915ff3715876', class: {
                 'modal__close__button-icon': true,
                 'modal__close__button-icon--active': this.active,
-            } }, index.h("bds-icon", { key: '1b87b19e5107fcb172a3c6488da6493f97c601c6', size: "medium", name: "close" })));
+            } }, index.h("bds-icon", { key: '2bb706e1627fc5f0830873a78f0ec67dc98c2cbf', size: "medium", name: "close" })));
     }
 };
 BdsModalCloseButton.style = modalCloseButtonCss();

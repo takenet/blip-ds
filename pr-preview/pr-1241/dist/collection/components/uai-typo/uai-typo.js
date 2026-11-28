@@ -17,7 +17,7 @@ const VARIANTS = [
 ];
 const BOLDS = ['regular', 'medium', 'semibold', 'bold'];
 const LETTER_SPACINGS = ['normal', 'expanded'];
-const TAGS = ['p', 'h1', 'h2', 'h3', 'h4', 'span'];
+const TAGS = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'span'];
 const MARGIN_VARIANTS = ['display', 'heading-xl', 'heading-lg', 'heading-md'];
 const supported = (prop, value, allowed, fallback) => {
     if (allowed.includes(value))
@@ -36,7 +36,7 @@ const hasThemeRoot = (el) => {
 };
 /**
  * Text with the UAI type scale. variant and bold are the Figma text styles (heading/lg/semibold is variant="heading-lg" bold="semibold");
- * tag sets the HTML element, so use h1-h4 for titles. Default: body-base, regular, <p>. Wrap the app in UaiThemeProvider.
+ * tag sets the HTML element, so use h1-h6 for titles. Default: body-base, regular, <p>. Wrap the app in UaiThemeProvider.
  *
  * @slot - Text content.
  * @part uai-typo__text - The text element.
@@ -100,7 +100,7 @@ export class UaiTypo {
         const bold = supported('bold', this.bold, BOLDS, 'regular');
         const letterSpacing = supported('letterSpacing', this.letterSpacing, LETTER_SPACINGS, 'normal');
         const Tag = supported('tag', this.tag, TAGS, 'p');
-        return (h(Host, { key: '422df3d5170e87905510122907f7edac396ca8ce', class: { 'uai-typo--no-wrap': this.noWrap } }, h(Tag, { key: 'daa88f790e54903ccd70690299b59fba5e930173', class: {
+        return (h(Host, { key: 'f647916bed6ec4f13e1c382c95e6c9a82b2216be', class: { 'uai-typo--no-wrap': this.noWrap } }, h(Tag, { key: 'e61d8699862577eee19846bb4eed1c6b1d4aa1dc', class: {
                 typo: true,
                 [`typo--variant-${variant}`]: true,
                 [`typo--bold-${bold}`]: true,
@@ -109,7 +109,7 @@ export class UaiTypo {
                 'typo--paragraph': this.paragraph,
                 'typo--italic': this.italic,
                 'typo--no-wrap': this.noWrap,
-            }, part: "uai-typo__text", "data-test": this.dataTest }, h("slot", { key: 'bc9a61b5dcb00bd9438f5af781b0697cb783034c' }))));
+            }, part: "uai-typo__text", "data-test": this.dataTest }, h("slot", { key: 'fa1cc32fdbfa6242b78f2e9cbcfcb4954582fa91' }))));
     }
     static get is() { return "uai-typo"; }
     static get encapsulation() { return "shadow"; }
@@ -316,7 +316,7 @@ export class UaiTypo {
                 "mutable": false,
                 "complexType": {
                     "original": "UaiTypoTag",
-                    "resolved": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"p\" | \"span\"",
+                    "resolved": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"span\"",
                     "references": {
                         "UaiTypoTag": {
                             "location": "local",

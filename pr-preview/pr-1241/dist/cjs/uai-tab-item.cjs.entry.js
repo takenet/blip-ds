@@ -76,7 +76,7 @@ const UaiTabItem = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: '7c64c34b6881d95a54e59fb8bc9b74dde4fe90d8', class: { 'is-open': this.open && !this.disable }, hidden: !this.open || this.disable }, index.h("div", { key: '0eb65e5ecbe16ca4dcce9a90767d5a9474a9fc01', class: "uai-tab-item__content", "data-test": this.dataTest }, index.h("slot", { key: '1ef8f285cfe876ac296c70a5514bc7437f24a6df' }))));
+        return (index.h(index.Host, { key: '2f52e163e9ef203663442e6dfdb14f1530af3067', class: { 'is-open': this.open && !this.disable }, hidden: !this.open || this.disable }, index.h("div", { key: '9279a187fed24e0d729f24b6c5ac63a11a6d8bfe', class: "uai-tab-item__content", "data-test": this.dataTest }, index.h("slot", { key: '4f2156c77ef9edfb7f8f78b0472866e5cc2dd3ff' }))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

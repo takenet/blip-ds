@@ -35,24 +35,24 @@ const BdsStep = class {
         this.dataTest = null;
     }
     render() {
-        return (h("div", { key: 'd153293ec0f98be91cb68e7c36523bb2d3b0ef47', class: "step" }, h("div", { key: '1b90677a895b115d044f7edeb67dfb141c18feec', class: {
+        return (h("div", { key: '23ced007b2e9c8162e64a97024482a6bf5bfbb0a', class: "step" }, h("div", { key: '66d88f00354e4ffebd114c73bbf88b7755a42d16', class: {
                 step__content: true,
                 'step__content--active': this.active,
                 'step__content--completed': this.completed,
                 'step__content--disabled': this.disabled,
                 'step__content--pointer': this.pointer,
                 'step--last': this.last,
-            }, "data-test": this.dataTest }, h("div", { key: '47b2c6f30e518860b6863507ed4fb56a42c3f0fb', class: {
+            }, "data-test": this.dataTest }, h("div", { key: '03eb930d79a5d031f4c2270b6356657a84e30b0e', class: {
                 step__content__ellipse: true,
                 'step__content__ellipse--active': this.active,
                 'step__content__ellipse--completed': this.completed,
                 'step__content__ellipse--disabled': this.disabled,
-            } }, this.completed && h("bds-icon", { key: 'd669e6c42b35369576cc246285d524a30f823281', name: "true" }), !this.completed && h("bds-typo", { key: '6963f7bdfb98434a4204a0be031069d82f24bd44' }, this.index + 1)), h("bds-typo", { key: 'ba231a740a7f2cc37beef4b0d628b392b82cc4a8', variant: "fs-16", class: {
+            } }, this.completed && h("bds-icon", { key: 'a7e03c597233c91945b914d9623c6b01a45e9e1b', name: "true" }), !this.completed && h("bds-typo", { key: 'f6d3000db517b3ddee9c42925e75515f8c1f5467' }, this.index + 1)), h("bds-typo", { key: '00060ca3c73dbf7e62fac56b33fb600b950411b0', variant: "fs-16", class: {
                 step__content__text: true,
                 'step__content__text--completed': this.completed && !this.active,
                 'step__content__text--active': this.active,
                 'step__content__text--disabled': this.disabled,
-            }, bold: this.active ? 'bold' : 'regular' }, h("slot", { key: '154fa5c482454c318c551f84013902d5f4858ad1' })))));
+            }, bold: this.active ? 'bold' : 'regular' }, h("slot", { key: '63d9d2967ce11e26f3af40adb2d7aeb16b95dada' })))));
     }
     get el() { return getElement(this); }
 };

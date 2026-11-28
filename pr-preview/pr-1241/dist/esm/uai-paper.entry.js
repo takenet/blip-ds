@@ -43,12 +43,12 @@ const UaiPaper = class {
         this.border === true ? (this.hasBorder = false) : (this.hasBorder = true);
     }
     render() {
-        return (h(Host, { key: 'f9cdeb1f70ab250916a729b3ea6d751947610184', class: {
+        return (h(Host, { key: '4160c998d0ff02d54b7b8c92dbb28ed26eeb8a32', class: {
                 [`paper__elevation--${this.elevation}`]: this.hasBorder,
                 border: this.border,
                 [`bg-${this.bgColor}`]: true,
                 [`border-${this.borderColor}`]: true,
-            }, style: { height: `${this.height}`, width: `${this.width}` } }, h("div", { key: '102d286db56826764658bd63bb16cacefeb670d0', class: "paper__display", "data-test": this.dataTest }, h("slot", { key: '0ef66bf60799de11da3c30893e2b8eb69f68da46' }))));
+            }, style: { height: `${this.height}`, width: `${this.width}` } }, h("div", { key: '49c462e4176b8d6a6baf73981de021634c70c271', class: "paper__display", "data-test": this.dataTest }, h("slot", { key: '231497977ff1e83dcd352b0e2a129e35377e95bc' }))));
     }
     static get watchers() { return {
         "border": [{

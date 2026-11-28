@@ -21,7 +21,7 @@ const UaiThemeProvider = class {
     }
     render() {
         const theme = THEMES.includes(this.theme) ? this.theme : 'light';
-        return (index.h(index.Host, { key: 'd83d85b88bcab182079482f4af08e6cd3ceee1a3', "data-uai-theme": theme }, index.h("slot", { key: 'a46228ceb0afd962003cac54a71a982dedced9b4' })));
+        return (index.h(index.Host, { key: '90739b5bb157cf94db4a0795e3faad97e83310c2', "data-uai-theme": theme }, index.h("slot", { key: '33216739c82c7896aa679ee889b14f94d80d7226' })));
     }
     static get watchers() { return {
         "theme": [{

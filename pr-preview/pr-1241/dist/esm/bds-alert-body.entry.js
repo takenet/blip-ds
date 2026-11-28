@@ -7,7 +7,7 @@ const AlertBody = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h("div", { key: '93f5112d1e28ebdfba7154cf57b2a87a3b82bf8d', class: "alert__body" }, h("bds-typo", { key: '214289744a9c0110590c99f2dd700aec8fcc987b', variant: "fs-14", bold: "regular", slot: "body" }, h("slot", { key: '2af606b84c2863c3e3e31fbffee61554476ae867' }))));
+        return (h("div", { key: '7fd180f942f34720c4805b837747c2c337a099a6', class: "alert__body" }, h("bds-typo", { key: 'a8030173154704e08edc3e03aced866b5c82e9ee', variant: "fs-14", bold: "regular", slot: "body" }, h("slot", { key: '616e6d354da3b7e9963993683156947c4c96830d' }))));
     }
 };
 AlertBody.style = alertBodyCss();

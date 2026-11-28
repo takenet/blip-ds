@@ -16,7 +16,7 @@ const TableBody = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: '4fd5ab91f00b2e0dc4ed349127b15fdd8d9969af', class: { host: true, multiple: this.multipleRows } }, index.h("slot", { key: 'af0b97f60c41dd7753727a88be86bb83fc99bc84' })));
+        return (index.h(index.Host, { key: '5ac350e88ad05369a1e2339b8a47eb6e49bc9b19', class: { host: true, multiple: this.multipleRows } }, index.h("slot", { key: 'f010198f263889f0b78631b1d9e1abdb30ec09d4' })));
     }
     get element() { return index.getElement(this); }
 };

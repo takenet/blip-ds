@@ -23,7 +23,7 @@ const UaiTableRow = class {
         };
     }
     render() {
-        return (h(Host, { key: '4c54bebefb136f74c6cbc88eb0624827d49333a8', role: "row", "aria-selected": this.selected ? 'true' : undefined, tabindex: this.clickable ? 0 : undefined, "data-test": this.dataTest, onKeyDown: this.onKeyDown }, h("slot", { key: '0b05ee8aad3502878c330bf32ecac77a42afdf44' })));
+        return (h(Host, { key: '84978ea1d8c41465158506d908ac88cd5e86353c', role: "row", "aria-selected": this.selected ? 'true' : undefined, tabindex: this.clickable ? 0 : undefined, "data-test": this.dataTest, onKeyDown: this.onKeyDown }, h("slot", { key: '9dbfa72cb192c1cb6a5c821b295c70dd7826bb70' })));
     }
     get el() { return getElement(this); }
 };

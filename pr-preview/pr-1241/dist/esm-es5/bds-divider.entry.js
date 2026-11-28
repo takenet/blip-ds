@@ -7,4 +7,4 @@ import{r as registerInstance,h,H as Host}from"./index-B3G05Lxx.js";var dividerCs
          */this.orientation="horizontal";
 /**
          * Cor da linha, aceitando qualquer valor válido em CSS (hex, rgb, nome da cor)
-         */this.color="divider-1"}r.prototype.render=function(){var r="".concat(this.orientation," ").concat(this.styleType," color-").concat(this.color," ");return h(Host,{key:"13339c0d3ce8439d5e7886f78a72e319f8fefbaa",class:r},h("hr",{key:"5b98a121c1dd9421cca1cd8b52a535fb6232b513",class:"".concat(this.orientation," ").concat(this.styleType," color-").concat(this.color)}))};return r}();BdsDivider.style=dividerCss();export{BdsDivider as bds_divider};
+         */this.color="divider-1"}r.prototype.render=function(){var r="".concat(this.orientation," ").concat(this.styleType," color-").concat(this.color," ");return h(Host,{key:"c1f11dd29184be1c1e954d23dc96b520abea97bb",class:r},h("hr",{key:"0ef31366e6ebeaee2b1c741171a4e1f11a254932",class:"".concat(this.orientation," ").concat(this.styleType," color-").concat(this.color)}))};return r}();BdsDivider.style=dividerCss();export{BdsDivider as bds_divider};

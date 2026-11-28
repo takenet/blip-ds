@@ -16,12 +16,12 @@ export class UaiNavbar {
         this.dataTest = null;
     }
     render() {
-        return (h(Host, { key: 'b29764e412685a544e73c0171b960492f37d0448', class: { [`${this.orientation}`]: true } }, h("div", { key: 'd9b7d49138ec8d823cbee5f9a9c04ea7bb234cf3', class: {
+        return (h(Host, { key: '364ba5c4abe2b4dec892bf9b3879c29423ec44fd', class: { [`${this.orientation}`]: true } }, h("div", { key: 'b40e73ff5face80701a57e0683c40def755b80b2', class: {
                 navbar: true,
                 [`navbar__justify-content__${this.justifyContent}`]: true,
                 [`navbar__orientation__${this.orientation}`]: true,
                 [`navbar__background-color__${this.backgroundColor}`]: true,
-            }, "data-test": this.dataTest }, h("slot", { key: 'b7273615f89c6fa638f14a2a40422397971b62fc' }))));
+            }, "data-test": this.dataTest }, h("slot", { key: '1ed57d2063599602820dc5fb123375275b5ca660' }))));
     }
     static get is() { return "uai-navbar"; }
     static get encapsulation() { return "shadow"; }

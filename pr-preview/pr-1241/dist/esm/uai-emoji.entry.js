@@ -42,7 +42,7 @@ const UaiEmoji = class {
         });
     }
     render() {
-        return (h(Host, { key: 'b2c05cd749dc09485e6f6e577322a086dc12637b', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, h("div", { key: 'aa5ba67afccf0a24f97b4cd5545f96b589dabeab', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
+        return (h(Host, { key: 'b05bfc3d0fcb4f10b8def06ffc994129f71a2c85', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, h("div", { key: '8033f412274fc0d3e4729c5227828401d140124a', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
     }
     static get watchers() { return {
         "name": [{

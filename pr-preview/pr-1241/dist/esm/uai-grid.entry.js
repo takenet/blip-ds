@@ -40,7 +40,7 @@ const UaiGrid = class {
             classes['container-fluid'] = true;
         if (this.bgColor)
             classes[`bg-color--${this.bgColor.slice(1)}`] = true;
-        return (h(Host, { key: 'a1f7db8a0d62df4a4116088a1d07fa2731000b7b', class: classes, style: { height: this.height } }, h("slot", { key: '1e0e3e01a348725221514177f2f7b2f0e5440e29' })));
+        return (h(Host, { key: 'de9077d2fc435c974a577365e176c469b1ca6bdd', class: classes, style: { height: this.height } }, h("slot", { key: '9bf218899e275068ae103c6232923f65e27b40ce' })));
     }
 };
 UaiGrid.style = uaiGridCss();
