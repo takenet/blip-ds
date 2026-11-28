@@ -58,4 +58,15 @@ test.describe('UaiPageHeader - Visual Regression', () => {
     await expect(header.locator('uai-button[slot="actions"]').last()).toBeVisible();
     await expect(storybook.root()).toHaveScreenshot('uai-page-header-narrow.png');
   });
+
+  for (const theme of ['light', 'dark']) {
+    test(`plain inside a container, next to the default, in ${theme}`, async ({ page, storybook }) => {
+      await gotoStoryUrl(page, `/iframe.html?id=uai-page-header--plain&viewMode=story&globals=hasTheme:${theme}`);
+      const headers = page.locator('uai-page-header');
+      await expect(headers).toHaveCount(3);
+      for (const header of await headers.all()) await expect(header).toHaveClass(/hydrated/);
+      await expect(storybook.root()).toHaveScreenshot(`uai-page-header-plain-${theme}.png`);
+    });
+  }
 });
+

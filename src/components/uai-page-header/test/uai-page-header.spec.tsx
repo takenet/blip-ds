@@ -3,6 +3,7 @@ import { newSpecPage } from '@stencil/core/testing';
 import { UaiPageHeader } from '../uai-page-header';
 import { UaiBreadcrumb } from '../../uai-breadcrumb/uai-breadcrumb';
 import { UaiTypo } from '../../uai-typo/uai-typo';
+import { resetDeprecationWarnings } from '../../../utils/deprecation';
 
 const components = [UaiPageHeader, UaiBreadcrumb, UaiTypo];
 
@@ -67,5 +68,30 @@ describe('uai-page-header', () => {
       .dispatchEvent(new CustomEvent('uaiBreadcrumbItemEdit', { detail, bubbles: true, composed: true }));
     expect(handler).toHaveBeenCalledTimes(1);
     expect(handler.mock.calls[0][0].detail).toBe(detail);
+  });
+
+  it('keeps the default surface unless variant is plain', async () => {
+    const page = await newSpecPage({ components, html: '<uai-page-header heading="Reports" />' });
+    const header = page.root.shadowRoot.querySelector('header');
+    expect(page.rootInstance.variant).toBe('default');
+    expect(header).toHaveClass('header');
+    expect(header).not.toHaveClass('header--plain');
+    page.root.variant = 'plain';
+    await page.waitForChanges();
+    expect(header).toHaveClass('header--plain');
+  });
+
+  it('falls back to default on an unsupported variant, keeping level, heading and actions', async () => {
+    resetDeprecationWarnings();
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const page = await newSpecPage({
+      components,
+      html: '<uai-page-header variant="flat" level="secondary"><uai-button slot="actions">Save</uai-button></uai-page-header>',
+    });
+    expect(page.root.shadowRoot.querySelector('header')).not.toHaveClass('header--plain');
+    expect(page.root.shadowRoot.querySelector('uai-breadcrumb')).not.toBeNull();
+    expect(page.root.shadowRoot.querySelector('slot').name).toBe('actions');
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Unsupported variant "flat". Using "default".'));
+    warn.mockRestore();
   });
 });

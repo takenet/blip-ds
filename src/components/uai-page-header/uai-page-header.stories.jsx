@@ -32,9 +32,10 @@ export const Playground = (args) => (
     <UaiButton slot="actions">Criar relatório</UaiButton>
   </UaiPageHeader>
 );
-Playground.args = { level: 'primary', heading: 'Relatórios', items, wrapItems: true, editable: false, language: 'pt_BR', labels: {} };
+Playground.args = { level: 'primary', variant: 'default', heading: 'Relatórios', items, wrapItems: true, editable: false, language: 'pt_BR', labels: {} };
 Playground.argTypes = {
   level: { control: 'select', options: ['primary', 'secondary'], description: 'Nível visual, não profundidade. Padrão primary: title; secondary: items.' },
+  variant: { control: 'select', options: ['default', 'plain'], description: 'Padrão default: fundo, borda inferior e padding. plain: sem fundo, borda nem padding, para usar dentro de um container.' },
   heading: { control: 'text', description: 'Título primary, padrão vazio. Não é editável e não é fallback do secondary.' },
   items: { control: 'object', description: 'Array de { label, href? } ou JSON, padrão []. Repassado ao breadcrumb secondary.' },
   wrapItems: { control: 'boolean', description: 'Padrão true. Acima de três itens recolhe intermediários; false mostra todos.' },
@@ -130,6 +131,26 @@ export const Hierarchy = () => (
         editable
       >
         <UaiButton slot="actions" variant="outline" color="content">Exportar relatório</UaiButton>
+        <UaiButton slot="actions">Criar relatório</UaiButton>
+      </UaiPageHeader>
+    </div>
+  </div>
+);
+
+export const Plain = () => (
+  <div style={column}>
+    <UaiTypo tag="p" variant="body-base">Padrão (default): fundo, borda inferior e padding próprios.</UaiTypo>
+    <UaiPageHeader level="secondary" items={items.slice(-2)}>
+      <UaiButton slot="actions" variant="outline" color="content">Exportar</UaiButton>
+      <UaiButton slot="actions">Criar relatório</UaiButton>
+    </UaiPageHeader>
+    <UaiTypo tag="p" variant="body-base">Plain dentro de um container: sem fundo, borda nem padding; o container define superfície e espaçamento.</UaiTypo>
+    <div style={{ ...column, padding: 'var(--uai-spacing-md)', background: 'var(--uai-surface-paper)', borderRadius: 'var(--uai-radius-lg)', border: 'var(--uai-border-width-default) solid var(--uai-border-default)' }}>
+      <UaiPageHeader variant="plain" heading="Relatórios">
+        <UaiButton slot="actions">Criar relatório</UaiButton>
+      </UaiPageHeader>
+      <UaiPageHeader variant="plain" level="secondary" items={items.slice(-2)}>
+        <UaiButton slot="actions" variant="outline" color="content">Exportar</UaiButton>
         <UaiButton slot="actions">Criar relatório</UaiButton>
       </UaiPageHeader>
     </div>

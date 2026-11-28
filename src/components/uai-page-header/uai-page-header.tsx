@@ -8,6 +8,7 @@ import {
 import { warnLegacyValue } from '../../utils/deprecation';
 
 export type UaiPageHeaderLevel = 'primary' | 'secondary';
+export type UaiPageHeaderVariant = 'default' | 'plain';
 
 /**
  * Page title or hierarchical navigation with consumer-owned actions. Use one per page; pair with UaiButton;
@@ -25,6 +26,12 @@ export class UaiPageHeader {
    * Visual composition. Use primary for title and secondary for breadcrumb; pair with items; avoid treating it as a depth limit.
    */
   @Prop() level: UaiPageHeaderLevel = 'primary';
+
+  /**
+   * Surface treatment. Use default for its own paper surface, bottom border and padding; use plain inside a container that
+   * already provides them (no background, border or padding); avoid plain over content that needs the separation.
+   */
+  @Prop() variant: UaiPageHeaderVariant = 'default';
 
   /**
    * Primary page heading. Use with level primary; pair with actions; avoid expecting a secondary breadcrumb fallback.
@@ -72,8 +79,13 @@ export class UaiPageHeader {
       warnLegacyValue('uai-page-header', 'level', level, 'primary');
       level = 'primary';
     }
+    let variant = this.variant;
+    if (variant !== 'default' && variant !== 'plain') {
+      warnLegacyValue('uai-page-header', 'variant', variant, 'default');
+      variant = 'default';
+    }
     return (
-      <header class="header">
+      <header class={{ header: true, 'header--plain': variant === 'plain' }}>
         <div class="header__main">
           {level === 'primary' ? (
             <uai-typo class="header__title" tag="h1" variant="title-md" bold="semibold" margin={false}>

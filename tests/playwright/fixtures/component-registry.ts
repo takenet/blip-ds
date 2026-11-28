@@ -296,6 +296,7 @@ export const WAVE_4: ComponentEntry[] = [
     stories: [
       { storyId: 'uai-page-header--playground', label: 'Playground' },
       { storyId: 'uai-page-header--usage', label: 'Usage' },
+      { storyId: 'uai-page-header--plain', label: 'Plain' },
     ],
   },
   {

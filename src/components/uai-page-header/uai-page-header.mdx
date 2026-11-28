@@ -41,6 +41,7 @@ Use propriedades do elemento para arrays/`labels`, e `addEventListener('uaiBread
 | Prop / slot | Contrato |
 | --- | --- |
 | `level` | `'primary'` (padrão) ou `'secondary'` |
+| `variant` | `'default'` (padrão: fundo `surface-paper`, borda inferior e padding `spacing-md`) ou `'plain'` (sem fundo, borda nem padding) |
 | `heading` | `string`, padrão `''`; usado somente em primary |
 | `items` | `string` JSON ou `Array<{ label: string; href?: string }>`, padrão `[]` |
 | `wrapItems` | `boolean`, padrão `true`; repassado ao breadcrumb |
@@ -72,6 +73,18 @@ Primary sem ações não cria botões vazios. Secondary pode estar em leitura, p
 
 <Canvas of={UaiPageHeaderStories.Hierarchy} />
 <Canvas of={UaiPageHeaderStories.Themes} />
+
+### Dentro de um container (`variant="plain"`)
+
+Quando a página já tem um container com superfície e espaçamento próprios, use `variant="plain"`: o header fica sem fundo, sem borda inferior e com padding `spacing-none`, e herda a superfície do container. `level`, `heading`/`items` e o slot `actions` funcionam igual. O padrão (`default`) não mudou.
+
+```jsx
+<UaiPageHeader variant="plain" level="secondary" items={items}>
+  <UaiButton slot="actions">Criar relatório</UaiButton>
+</UaiPageHeader>
+```
+
+<Canvas of={UaiPageHeaderStories.Plain} />
 
 Mais de três itens recolhem somente com `wrapItems=true`. Sem recolhimento, todos continuam acessíveis inclusive em largura estreita; o layout quebra linhas sem ocultar ações nem mudar a prop.
 
@@ -119,8 +132,8 @@ Painel fecha com Escape/clique fora por `UaiOverlay`; alterações de hierarquia
 
 | Parte | Tokens / composição |
 | --- | --- |
-| Superfície e borda inferior | `surface-paper`, `border-default`, `border-width-default` |
-| Layout | `spacing-md` no padding e grupos; `spacing-xs` entre ações; altura derivada do conteúdo |
+| Superfície e borda inferior | `surface-paper`, `border-default`, `border-width-default`; nenhuma em `plain` |
+| Layout | `spacing-md` no padding (`spacing-none` em `plain`) e grupos; `spacing-xs` entre ações; altura derivada do conteúdo |
 | Título primary | `UaiTypo title-md`, semibold, `content-primary` |
 | Secondary | `UaiTypo body-base`, `content-primary`, `content-secondary`, `UaiIcon` x-small |
 | Editor / ações | Controles UAI short / medium; `control-height-short`, `control-height-medium` |

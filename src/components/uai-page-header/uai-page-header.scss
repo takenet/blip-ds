@@ -19,6 +19,13 @@
     var(--uai-border-default, #{$uai-border-default});
 }
 
+// Plain: inside a container that already owns surface, separation and spacing (Figma: spacing/none, no fill).
+.header--plain {
+  padding: var(--uai-spacing-none, #{$uai-spacing-none});
+  background: none;
+  border-bottom: none;
+}
+
 .header__main {
   display: flex;
   align-items: center;

@@ -173,4 +173,35 @@ describe('uai-page-header integration', () => {
     expect((await page.find(`${breadcrumb} [aria-current="page"]`)).textContent).toContain('Outra página');
     expect(edit).toHaveReceivedEventTimes(0);
   });
+
+  it('drops background, border and padding with variant plain, keeping the default otherwise', async () => {
+    const surface = (page: E2EPage) =>
+      page.$eval('uai-page-header', (el) => {
+        const style = getComputedStyle(el.shadowRoot.querySelector('header'));
+        return {
+          padding: style.padding,
+          background: style.backgroundColor,
+          border: style.borderBottomStyle,
+          borderWidth: style.borderBottomWidth,
+        };
+      });
+    const page = await setup('', '<uai-button slot="actions">Criar</uai-button>');
+    const fallback = await surface(page);
+    expect(fallback.padding).not.toBe('0px');
+    expect(fallback.background).not.toBe('rgba(0, 0, 0, 0)');
+    expect(fallback.border).toBe('solid');
+
+    await page.$eval('uai-page-header', (el: HTMLUaiPageHeaderElement) => (el.variant = 'plain'));
+    await page.waitForChanges();
+    expect(await surface(page)).toEqual({
+      padding: '0px',
+      background: 'rgba(0, 0, 0, 0)',
+      border: 'none',
+      borderWidth: '0px',
+    });
+    expect((await page.find('uai-page-header >>> uai-typo')).textContent).toBe('Título primário');
+    expect(await page.evaluate(() =>
+      document.querySelector('uai-page-header').shadowRoot.querySelector<HTMLSlotElement>('slot[name="actions"]').assignedElements().length,
+    )).toBe(1);
+  });
 });

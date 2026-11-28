@@ -105,7 +105,7 @@ import { UaiListActionButtonDetail, UaiListChangeDetail, UaiListData, UaiListIte
 import { UaiListItemSize } from "./components/uai-list-item/uai-list-item";
 import { UaiModalSize } from "./components/uai-modal/uai-modal";
 import { uaiNavbarBackground, uaiNavbarJustifyContent, uaiNavbarOrientation } from "./components/uai-navbar/uai-navbar";
-import { UaiPageHeaderLevel } from "./components/uai-page-header/uai-page-header";
+import { UaiPageHeaderLevel, UaiPageHeaderVariant } from "./components/uai-page-header/uai-page-header";
 import { UaiBreadcrumbEditDetail as UaiBreadcrumbEditDetail1, UaiBreadcrumbItem as UaiBreadcrumbItem1, UaiBreadcrumbLabels as UaiBreadcrumbLabels1, UaiBreadcrumbLanguage as UaiBreadcrumbLanguage1 } from "./components/uai-breadcrumb/uai-breadcrumb";
 import { UaiPaginationLanguage } from "./components/uai-pagination/uai-pagination";
 import { BorderColor as BorderColor1, PaperBackground as PaperBackground1, PaperElevation as PaperElevation1 } from "./components/uai-paper/uai-paper-interface";
@@ -220,7 +220,7 @@ export { UaiListActionButtonDetail, UaiListChangeDetail, UaiListData, UaiListIte
 export { UaiListItemSize } from "./components/uai-list-item/uai-list-item";
 export { UaiModalSize } from "./components/uai-modal/uai-modal";
 export { uaiNavbarBackground, uaiNavbarJustifyContent, uaiNavbarOrientation } from "./components/uai-navbar/uai-navbar";
-export { UaiPageHeaderLevel } from "./components/uai-page-header/uai-page-header";
+export { UaiPageHeaderLevel, UaiPageHeaderVariant } from "./components/uai-page-header/uai-page-header";
 export { UaiBreadcrumbEditDetail as UaiBreadcrumbEditDetail1, UaiBreadcrumbItem as UaiBreadcrumbItem1, UaiBreadcrumbLabels as UaiBreadcrumbLabels1, UaiBreadcrumbLanguage as UaiBreadcrumbLanguage1 } from "./components/uai-breadcrumb/uai-breadcrumb";
 export { UaiPaginationLanguage } from "./components/uai-pagination/uai-pagination";
 export { BorderColor as BorderColor1, PaperBackground as PaperBackground1, PaperElevation as PaperElevation1 } from "./components/uai-paper/uai-paper-interface";
@@ -6507,6 +6507,11 @@ export namespace Components {
           * @default 'primary'
          */
         "level": UaiPageHeaderLevel;
+        /**
+          * Surface treatment. Use default for its own paper surface, bottom border and padding; use plain inside a container that already provides them (no background, border or padding); avoid plain over content that needs the separation.
+          * @default 'default'
+         */
+        "variant": UaiPageHeaderVariant;
         /**
           * Collapses intermediate breadcrumb items above three. Use false to show all; pair with items; avoid imposing a depth limit.
           * @default true
@@ -17547,6 +17552,11 @@ declare namespace LocalJSX {
          */
         "onUaiBreadcrumbItemEdit"?: (event: UaiPageHeaderCustomEvent<UaiBreadcrumbEditDetail1>) => void;
         /**
+          * Surface treatment. Use default for its own paper surface, bottom border and padding; use plain inside a container that already provides them (no background, border or padding); avoid plain over content that needs the separation.
+          * @default 'default'
+         */
+        "variant"?: UaiPageHeaderVariant;
+        /**
           * Collapses intermediate breadcrumb items above three. Use false to show all; pair with items; avoid imposing a depth limit.
           * @default true
          */
@@ -20308,6 +20318,7 @@ declare namespace LocalJSX {
     }
     interface UaiPageHeaderAttributes {
         "level": UaiPageHeaderLevel;
+        "variant": UaiPageHeaderVariant;
         "heading": string;
         "items": string | UaiBreadcrumbItem[];
         "wrapItems": boolean;
