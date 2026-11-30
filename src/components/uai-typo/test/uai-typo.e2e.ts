@@ -72,34 +72,7 @@ const localCases: Case[] = [
   })),
 );
 
-// code/* styles (SOLFAC-123): the mono family over the caption and body/sm size tokens. blip-tokens does not publish
-// --uai-font-family-mono yet (SOLFAC-124), so the family comes from the component fallback.
-const codeCases: Case[] = [
-  { name: 'code/caption/regular', variant: 'code-caption', role: 'caption', bold: 'regular' },
-  { name: 'code/body-sm/regular', variant: 'code-body-sm', role: 'body-sm', bold: 'regular' },
-  { name: 'code/body-sm/semibold', variant: 'code-body-sm', role: 'body-sm', bold: 'semibold' },
-].map(({ name, variant, role, bold }) => ({
-  name,
-  variant,
-  bold,
-  letterSpacing: 'normal',
-  expected: {
-    fontSize: '12px',
-    lineHeight: '20px',
-    fontWeight: WEIGHT_VALUES[bold],
-    letterSpacing: '0px',
-    fontFamily: 'Geist Mono',
-  },
-  tokens: {
-    fontFamily: '--uai-font-family-mono',
-    fontSize: `--uai-${role}-font-size`,
-    lineHeight: `--uai-${role}-line-height`,
-    fontWeight: `--uai-font-weight-${bold}`,
-    letterSpacing: '--uai-letter-spacing-normal',
-  },
-}));
-
-const cases = [...publishedCases, ...localCases, ...codeCases];
+const cases = [...publishedCases, ...localCases];
 
 const SENTINELS = {
   fontFamily: 'SentinelFont',
@@ -138,8 +111,8 @@ const typography = (page: E2EPage, selector: string) =>
   }, selector);
 
 describe('uai-typo e2e', () => {
-  it('covers the 28 text styles published by blip-tokens', () => {
-    expect(publishedCases).toHaveLength(28);
+  it('covers the 31 text styles published by blip-tokens', () => {
+    expect(publishedCases).toHaveLength(31);
   });
 
   it('matches the values of every Figma text style', async () => {

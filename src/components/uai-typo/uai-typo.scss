@@ -21,11 +21,6 @@ $code-variants: (
   code-body-sm: body-sm,
 );
 
-// --uai-font-family-mono is not published by blip-tokens yet (SOLFAC-124); the token ships with the full stack,
-// so the stack lives only in the fallback and is never appended twice once it lands.
-$font-family-mono: 'Geist Mono';
-$font-mono-fallback: ui-monospace, SFMono-Regular, Menlo, monospace;
-
 // Components that embed uai-typo can set --uai-typo-color to currentColor to inherit their own text color.
 :host {
   color: var(--uai-typo-color, var(--uai-content-primary, #{$uai-content-primary}));
@@ -60,7 +55,8 @@ $font-mono-fallback: ui-monospace, SFMono-Regular, Menlo, monospace;
   // Ligatures off, so code shows the characters that were typed (-> stays two characters).
   @each $variant, $role in $code-variants {
     &--variant-#{$variant} {
-      font-family: var(--uai-font-family-mono, #{$font-family-mono}, #{$font-mono-fallback});
+      // The mono token already carries the full stack, so no fallback is appended.
+      font-family: var(--uai-font-family-mono, #{$uai-font-family-mono});
       font-feature-settings:
         'liga' 0,
         'calt' 0;
