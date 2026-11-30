@@ -21,7 +21,8 @@ $code-variants: (
   code-body-sm: body-sm,
 );
 
-// --uai-font-family-mono is not published by blip-tokens yet (SOLFAC-124): until then the family comes from here.
+// --uai-font-family-mono is not published by blip-tokens yet (SOLFAC-124); the token ships with the full stack,
+// so the stack lives only in the fallback and is never appended twice once it lands.
 $font-family-mono: 'Geist Mono';
 $font-mono-fallback: ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -59,7 +60,7 @@ $font-mono-fallback: ui-monospace, SFMono-Regular, Menlo, monospace;
   // Ligatures off, so code shows the characters that were typed (-> stays two characters).
   @each $variant, $role in $code-variants {
     &--variant-#{$variant} {
-      font-family: var(--uai-font-family-mono, #{$font-family-mono}), $font-mono-fallback;
+      font-family: var(--uai-font-family-mono, #{$font-family-mono}, #{$font-mono-fallback});
       font-feature-settings:
         'liga' 0,
         'calt' 0;
