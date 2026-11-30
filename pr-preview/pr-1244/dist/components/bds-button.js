@@ -1,1 +1,0 @@
-import{B as s,d as o}from"./p-DusxFxaE.js";const a=s,p=o;export{a as BdsButton,p as defineCustomElement}

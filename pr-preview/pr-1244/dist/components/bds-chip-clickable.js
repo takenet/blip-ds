@@ -1,1 +1,0 @@
-import{C as o,d as p}from"./p-FSoEpazC.js";const s=o,a=p;export{s as BdsChipClickable,a as defineCustomElement}

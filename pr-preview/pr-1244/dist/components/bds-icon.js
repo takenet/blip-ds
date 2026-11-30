@@ -1,1 +1,0 @@
-import{I as s,d as o}from"./p-QdEdeisf.js";const d=s,p=o;export{d as BdsIcon,p as defineCustomElement}

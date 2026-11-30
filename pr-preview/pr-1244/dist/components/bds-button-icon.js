@@ -1,1 +1,0 @@
-import{I as o,d as r}from"./p-DrkMAeo7.js";const s=o,p=r;export{s as BdsButtonIcon,p as defineCustomElement}
