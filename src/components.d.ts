@@ -7895,7 +7895,7 @@ export namespace Components {
          */
         "tag"?: UaiTypoTag;
         /**
-          * Text style role from the UAI typography scale. Can be one of: 'display', 'heading-xl', 'heading-lg', 'heading-md', 'title-lg', 'title-md', 'title-sm', 'title', 'body-lg', 'body-base', 'body-sm', 'caption', 'overline'.
+          * Text style role from the UAI typography scale. Can be one of: 'display', 'heading-xl', 'heading-lg', 'heading-md', 'title-lg', 'title-md', 'title-sm', 'title', 'body-lg', 'body-base', 'body-sm', 'caption', 'overline', 'code-caption', 'code-body-sm'. The code variants use the mono font with ligatures off, for JSON, ids, log lines and code snippets.
           * @default 'body-base'
          */
         "variant"?: UaiTypoVariant;
@@ -18979,7 +18979,7 @@ declare namespace LocalJSX {
          */
         "tag"?: UaiTypoTag;
         /**
-          * Text style role from the UAI typography scale. Can be one of: 'display', 'heading-xl', 'heading-lg', 'heading-md', 'title-lg', 'title-md', 'title-sm', 'title', 'body-lg', 'body-base', 'body-sm', 'caption', 'overline'.
+          * Text style role from the UAI typography scale. Can be one of: 'display', 'heading-xl', 'heading-lg', 'heading-md', 'title-lg', 'title-md', 'title-sm', 'title', 'body-lg', 'body-base', 'body-sm', 'caption', 'overline', 'code-caption', 'code-body-sm'. The code variants use the mono font with ligatures off, for JSON, ids, log lines and code snippets.
           * @default 'body-base'
          */
         "variant"?: UaiTypoVariant;

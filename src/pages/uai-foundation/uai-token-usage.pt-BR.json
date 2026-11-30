@@ -84,6 +84,7 @@
     "uai-display-font-size": "Display, 40px. Hero e landing pages.",
     "uai-display-line-height": "Display, 48px.",
     "uai-font-family-display": "Fonte de destaque para hero e títulos de marketing. Hoje é a Figtree; pode mudar por produto.",
+    "uai-font-family-mono": "Família monoespaçada (Geist Mono) para código, IDs, JSON e logs.",
     "uai-font-family-sans": "Fonte principal de todo o texto da interface. Figtree.",
     "uai-font-weight-bold": "Peso bold (700). Títulos e ênfase forte.",
     "uai-font-weight-extrabold": "Peso extrabold (800). Ênfase de hero; equivale ao bold=\"extra-bold\" do blip-ds.",
@@ -184,6 +185,9 @@
     "caption/bold": "Caption Bold. Textos de ajuda com ênfase forte. 12/20.",
     "overline/regular": "Overline Regular. Tags e sobretítulos, uso restrito. 10/16.",
     "overline/medium": "Overline Medium. Tags com ênfase leve. 10/16.",
-    "overline/semibold": "Overline SemiBold. Tags com ênfase. 10/16."
+    "overline/semibold": "Overline SemiBold. Tags com ênfase. 10/16.",
+    "code/caption/regular": "Code Caption Regular. Árvores JSON, linhas de log e trechos de código. Geist Mono, sem ligaduras. 12/20.",
+    "code/body-sm/regular": "Code Body Small Regular. IDs, chaves e valores em texto compacto. Geist Mono, sem ligaduras. 12/20.",
+    "code/body-sm/semibold": "Code Body Small SemiBold. IDs e nomes de variáveis com ênfase. Geist Mono, sem ligaduras. 12/20."
   }
 }

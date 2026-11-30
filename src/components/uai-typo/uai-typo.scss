@@ -15,6 +15,12 @@ $weights: regular, medium, semibold, bold;
 
 $font-fallback: 'Nunito Sans', 'Carbona', 'Tahoma', 'Helvetica', 'Arial', sans-serif;
 
+// Code variants and the text role whose size and line-height tokens they reuse.
+$code-variants: (
+  code-caption: caption,
+  code-body-sm: body-sm,
+);
+
 // Components that embed uai-typo can set --uai-typo-color to currentColor to inherit their own text color.
 :host {
   color: var(--uai-typo-color, var(--uai-content-primary, #{$uai-content-primary}));
@@ -44,6 +50,19 @@ $font-fallback: 'Nunito Sans', 'Carbona', 'Tahoma', 'Helvetica', 'Arial', sans-s
 
   &--variant-display {
     font-family: var(--uai-font-family-display, #{$uai-font-family-display}), $font-fallback;
+  }
+
+  // Ligatures off, so code shows the characters that were typed (-> stays two characters).
+  @each $variant, $role in $code-variants {
+    &--variant-#{$variant} {
+      // The mono token already carries the full stack, so no fallback is appended.
+      font-family: var(--uai-font-family-mono, #{$uai-font-family-mono});
+      font-feature-settings:
+        'liga' 0,
+        'calt' 0;
+      font-size: var(--uai-#{$role}-font-size, #{token('#{$role}-font-size')});
+      line-height: var(--uai-#{$role}-line-height, #{token('#{$role}-line-height')});
+    }
   }
 
   @each $weight in $weights {
