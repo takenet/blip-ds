@@ -1,10 +1,10 @@
 'use strict';
 
 var index = require('./index-GTJCA4wH.js');
-var assetLoader = require('./asset-loader-CO6wtD2Y.js');
+var assetLoader = require('./asset-loader-_KSdXk0A.js');
 var deprecation = require('./deprecation-DQqFZBv-.js');
 var utils = require('./utils-DJUziBnK.js');
-require('./asset-config-CKVSo2i2.js');
+require('./asset-config-Bl2dBQ8o.js');
 
 const uaiEmojiCss = () => `:host{display:inline-block;vertical-align:middle}.asset{display:block}.asset svg{display:block;width:100%;height:auto}`;
 

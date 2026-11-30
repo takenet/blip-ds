@@ -1,8 +1,8 @@
 import { r as registerInstance, h, H as Host } from './index-B3G05Lxx.js';
-import { l as loadAssetSvg } from './asset-loader-BG87Jd1l.js';
+import { l as loadAssetSvg } from './asset-loader-CDpK9XBo.js';
 import { w as warnOnce } from './deprecation-B4L0JRQZ.js';
 import { g as getEmojiName } from './utils-CvIXtGRR.js';
-import './asset-config-DjyCVRUn.js';
+import './asset-config-DI6K2lIz.js';
 
 const uaiEmojiCss = () => `:host{display:inline-block;vertical-align:middle}.asset{display:block}.asset svg{display:block;width:100%;height:auto}`;
 

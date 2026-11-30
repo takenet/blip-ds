@@ -1,6 +1,6 @@
 import { r as registerInstance, c as createEvent, h, g as getElement } from './index-B3G05Lxx.js';
-import { g as getAssetUrl } from './asset-loader-BG87Jd1l.js';
-import './asset-config-DjyCVRUn.js';
+import { g as getAssetUrl } from './asset-loader-CDpK9XBo.js';
+import './asset-config-DI6K2lIz.js';
 
 const ptTerms = [
     {

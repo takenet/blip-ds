@@ -1,8 +1,8 @@
 'use strict';
 
 var index = require('./index-GTJCA4wH.js');
-var assetLoader = require('./asset-loader-CO6wtD2Y.js');
-require('./asset-config-CKVSo2i2.js');
+var assetLoader = require('./asset-loader-_KSdXk0A.js');
+require('./asset-config-Bl2dBQ8o.js');
 
 const illustrationCss = () => `:host .illustration{display:-ms-flexbox;display:flex;height:100%;width:auto}:host(.bds-illustration) img{width:100%;height:100%}`;
 
