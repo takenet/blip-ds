@@ -7,7 +7,7 @@ const UaiNavbarContent = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h(Host, { key: 'aacac3935a5a2c1e55b6abd68c9bfe71ae61e22d', class: { NavbarContent: true } }, h("slot", { key: '2bc18959cbbbda970f8529fd2b1c39b9269d2521' })));
+        return (h(Host, { key: '1bf3abb4a1607934b6db2d8535ecbfe45ba06f0e', class: { NavbarContent: true } }, h("slot", { key: '475dde827035caa6a1a72992d6bd1efaa78f0d4a' })));
     }
     get hostElement() { return getElement(this); }
 };

@@ -1,3 +1,6 @@
+/**
+ * @deprecated Use uai-accordion-body with UaiThemeProvider for tokenized styling.
+ */
 export declare class AccordionBody {
     private container?;
     isOpen?: boolean;

@@ -1,4 +1,7 @@
 import { EventEmitter } from '../../stencil-public-runtime';
+/**
+ * @deprecated Use uai-accordion with UaiThemeProvider for tokenized styling.
+ */
 export declare class Accordion {
     private accGroup?;
     private accheaders?;

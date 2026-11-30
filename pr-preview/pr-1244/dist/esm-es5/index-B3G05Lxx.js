@@ -159,7 +159,15 @@ var cmpModules=new Map;var failedLoadAttempts=new Map;var loadModule=function(e,
 /* webpackMode: "lazy" */
 "./bds-upload.entry.js").then(u,consoleError);case"bds-warning":return import(
 /* webpackMode: "lazy" */
-"./bds-warning.entry.js").then(u,consoleError);case"uai-autocomplete":return import(
+"./bds-warning.entry.js").then(u,consoleError);case"uai-accordion":return import(
+/* webpackMode: "lazy" */
+"./uai-accordion.entry.js").then(u,consoleError);case"uai-accordion-body":return import(
+/* webpackMode: "lazy" */
+"./uai-accordion-body.entry.js").then(u,consoleError);case"uai-accordion-group":return import(
+/* webpackMode: "lazy" */
+"./uai-accordion-group.entry.js").then(u,consoleError);case"uai-accordion-header":return import(
+/* webpackMode: "lazy" */
+"./uai-accordion-header.entry.js").then(u,consoleError);case"uai-autocomplete":return import(
 /* webpackMode: "lazy" */
 "./uai-autocomplete.entry.js").then(u,consoleError);case"uai-banner":return import(
 /* webpackMode: "lazy" */

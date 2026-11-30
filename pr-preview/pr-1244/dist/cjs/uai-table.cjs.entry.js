@@ -13,7 +13,7 @@ const UaiTable = class {
         this.label = null;
     }
     render() {
-        return (index.h(index.Host, { key: 'ba668add0422a9df5b94c7ab9128f4a3788db316', role: "table", "aria-label": this.label, style: this.columns ? { '--uai-table-columns': this.columns } : undefined }, index.h("slot", { key: '1d4f0e40bd5dea1c4a106d2f079fba2d01f661a1' })));
+        return (index.h(index.Host, { key: '00585773ae8cb6d78c4a4e056f73ec4c709f53f1', role: "table", "aria-label": this.label, style: this.columns ? { '--uai-table-columns': this.columns } : undefined }, index.h("slot", { key: '7e1ab50079ac6fa713b7b34573e1b8c1a9a93c60' })));
     }
     get el() { return index.getElement(this); }
 };

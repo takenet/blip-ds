@@ -415,6 +415,22 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './bds-warning.entry.js').then(processMod, consoleError);
+                case 'uai-accordion':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-accordion.entry.js').then(processMod, consoleError);
+                case 'uai-accordion-body':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-accordion-body.entry.js').then(processMod, consoleError);
+                case 'uai-accordion-group':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-accordion-group.entry.js').then(processMod, consoleError);
+                case 'uai-accordion-header':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-accordion-header.entry.js').then(processMod, consoleError);
                 case 'uai-autocomplete':
                     return import(
                       /* webpackMode: "lazy" */

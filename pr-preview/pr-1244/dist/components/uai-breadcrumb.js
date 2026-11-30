@@ -1,1 +1,1 @@
-import{U as o,d as p}from"./p-DLnfCbop.js";const s=o,r=p;export{s as UaiBreadcrumb,r as defineCustomElement}
+import{U as o,d as s}from"./p-CSqCthbc.js";const t=o,p=s;export{t as UaiBreadcrumb,p as defineCustomElement}

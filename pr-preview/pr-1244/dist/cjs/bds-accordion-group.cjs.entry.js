@@ -52,7 +52,7 @@ const AccordionGroup = class {
         }
     }
     render() {
-        return (index.h("div", { key: '2340a98ebbc6fc125052be06ca9aff17c8d503c7', class: "accordion_group" }, index.h("slot", { key: '3c322b73b2e4a7b6c83d453d95bc9e105c478dd3' })));
+        return (index.h("div", { key: '5c77ff8d25da38b866cf0e23e2ec504ff6760dc5', class: "accordion_group" }, index.h("slot", { key: '862031c6c764e2af588d8b2cefbc5cb99291d369' })));
     }
     get element() { return index.getElement(this); }
     static get watchers() { return {

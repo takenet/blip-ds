@@ -554,3 +554,7 @@
   background: var(--uai-action-primary-default, #242729);
   color: var(--uai-action-primary-foreground, #ffffff);
 }
+
+:host(.uai-datepicker--external) {
+  display: contents;
+}

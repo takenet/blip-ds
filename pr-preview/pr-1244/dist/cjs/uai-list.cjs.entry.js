@@ -69,7 +69,8 @@ const UaiList = class {
         return this.typeList == 'radio' ? 'none' : 'listitem';
     }
     setItemListElement() {
-        this.itemListElement = this.element.getElementsByTagName('uai-list-item');
+        // getElementsByTagName is not rewritten by the compiler like querySelector, so it takes the registered name.
+        this.itemListElement = this.element.getElementsByTagName(index.transformTag('uai-list-item'));
         for (let i = 0; i < this.itemListElement.length; i++) {
             const item = this.itemListElement[i];
             // SOLFAC-117 (b, bug 2): only a list with a typeList overrides the typeList of its rows.
@@ -118,7 +119,7 @@ const UaiList = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: '1a7dcbabdc88269bb5c1faafc381660c97d4b25c', role: this.typeList == 'radio' ? 'radiogroup' : 'list' }, index.h("div", { key: 'e0139c067a8a78646c2843aa3a52de3957a50351', class: "list" }, this.internalData ? (this.internalData.map((item, idx) => (index.h("uai-list-item", { key: idx, role: this.itemRole, value: item.value, text: item.text, typeList: this.typeList ? this.typeList : item.typeList, secondaryText: item.secondaryText, avatarName: item.avatarName, avatarThumbnail: item.avatarThumbnail, checked: item.checked, icon: item.icon, chips: item.chips, actionsButtons: item.actionsButtons, onUaiChecked: this.changedOptions, onUaiClickActionButtom: this.onClickActionsButtons, dataTest: item.dataTest })))) : (index.h("slot", null)))));
+        return (index.h(index.Host, { key: '774b1e424e7b248eda02afe3e8b9e7a49ac27cd0', role: this.typeList == 'radio' ? 'radiogroup' : 'list' }, index.h("div", { key: 'f6d44d46ef8cfb06c248d49a9486b8dd4299beae', class: "list" }, this.internalData ? (this.internalData.map((item, idx) => (index.h("uai-list-item", { key: idx, role: this.itemRole, value: item.value, text: item.text, typeList: this.typeList ? this.typeList : item.typeList, secondaryText: item.secondaryText, avatarName: item.avatarName, avatarThumbnail: item.avatarThumbnail, checked: item.checked, icon: item.icon, chips: item.chips, actionsButtons: item.actionsButtons, onUaiChecked: this.changedOptions, onUaiClickActionButtom: this.onClickActionsButtons, dataTest: item.dataTest })))) : (index.h("slot", null)))));
     }
     get element() { return index.getElement(this); }
     static get watchers() { return {

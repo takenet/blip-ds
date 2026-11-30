@@ -22,15 +22,21 @@ const parseList = (value, current) => {
  * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
  * role; Enter and Space do the same as a click.
  *
- * @slot - Content placed before the text, after the avatar or icon.
+ * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
+ * the DOM for screen readers and in the title attribute for a native tooltip.
+ *
+ * @slot - Content placed before the text, after the avatar or icon. Takes no space when empty.
  * @slot content-area - Content placed next to the chips; it grows to fill the row.
  * @slot action-area - Content placed with the action buttons on the right. Hidden when typeList is a control.
  * @part item - The row container.
+ * @part text - The main text (a uai-typo).
+ * @part secondary-text - The supporting text below the main text (a uai-typo).
  */
 export class UaiListItem {
     constructor() {
         this.internalChips = [];
         this.internalActionsButtons = [];
+        this.hasDefaultSlot = false;
         /** Selected state of the control. Use with typeList checkbox, radio or switch; pair with uaiChecked. Avoid it on default rows, where it has no visual. */
         this.checked = false;
         /** Control of the row: checkbox and radio on the left, switch on the right; default or null has none. Use the same value in every row of a list; pair with uai-list typeList. Avoid mixing controls in one list. */
@@ -68,6 +74,12 @@ export class UaiListItem {
         this.size = 'standard';
         /** Test selector on the row. Use for automation; pair with semantic queries. Avoid styling by it. */
         this.dataTest = null;
+        // SOLFAC-126: an empty default slot is hidden, so it does not add the row gap before the text.
+        this.updateDefaultSlot = () => {
+            this.hasDefaultSlot = Array.from(this.hostElement.childNodes).some((node) => node.nodeType === Node.ELEMENT_NODE
+                ? !node.hasAttribute('slot')
+                : node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== '');
+        };
         // SOLFAC-117 (b, bug 3): a click on an action button does not toggle checked.
         this.onClick = (event) => {
             const fromActionButton = event
@@ -98,6 +110,7 @@ export class UaiListItem {
     componentWillLoad() {
         this.hasActionAreaSlot = !!this.hostElement.querySelector('[slot="action-area"]');
         this.hasContentAreaSlot = !!this.hostElement.querySelector('[slot="content-area"]');
+        this.updateDefaultSlot();
         this.chipsChanged();
         this.actionsButtonsChanged();
     }
@@ -152,13 +165,16 @@ export class UaiListItem {
         const size = ['tall', 'standard', 'short'].includes(this.size) ? this.size : 'standard';
         // SOLFAC-117 (b, bug 5): the text grows when there are no chips and no content or action slots.
         const textGrows = !this.hasActionAreaSlot && !this.hasContentAreaSlot && this.internalChips.length === 0;
-        return (h(Host, { key: '1f31e7c7443ed2e7a68cb2411be30498a16f10ad' }, h("div", { key: 'b85b8794af29d620d76edfc2619b0e507b32fe79', ref: (element) => (this.itemElement = element), part: "item", class: {
+        // SOLFAC-126: short rows use the compact title (body/base medium); tall and standard keep body/lg.
+        const compact = size === 'short';
+        const titleWeight = this.active ? 'bold' : compact ? 'medium' : 'regular';
+        return (h(Host, { key: 'be6767a7b7cee899d534257570e66827003df3a4' }, h("div", { key: '213a72f34f926b538f1d8bffb07757f9fcd2098a', ref: (element) => (this.itemElement = element), part: "item", class: {
                 'list-item': true,
                 'list-item--clickable': interactive,
                 'list-item--active': this.active,
                 'list-item--border-radius': this.borderRadius,
                 [`list-item--${size}`]: true,
-            }, role: this.role(), "aria-checked": this.isControl ? String(!!this.checked) : null, "aria-labelledby": this.text ? 'list-item-text' : null, "aria-describedby": this.secondaryText ? 'list-item-secondary-text' : null, tabindex: interactive ? '0' : null, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: interactive ? this.onKeyDown : null }, hasLeftInput && this.renderControl(), hasAvatar ? (h("uai-avatar", { class: "avatar-item", name: this.avatarName, thumbnail: this.avatarThumbnail, size: "extra-small" })) : (this.icon && (h("uai-icon", { class: "icon-item", size: "medium", name: this.icon, theme: this.active ? 'solid' : 'outline' }))), h("div", { key: '2700d3e3a97db769baa1f366caaa66789b84ee78', class: "content-slot" }, h("slot", { key: '68f77b42451df3adcab336725e7c2e96b5b5ac0e' })), (this.text || this.secondaryText) && (h("div", { key: 'f46cd0776286931e7ae95b480993b83406b06985', class: { 'content-item': true, 'grow-up': textGrows } }, this.text && (h("uai-typo", { key: '7bed50e4a46960a9101fcbcaf5a7c1d661d8a4a3', id: "list-item-text", class: "title-item", variant: "body-lg", tag: "span", margin: false, bold: this.active ? 'bold' : 'regular' }, this.text)), this.secondaryText && (h("uai-typo", { key: '9d091079819176fd17b2d081d0d9ba8aa1f0bdce', id: "list-item-secondary-text", class: "subtitle-item", variant: "caption", tag: "span", margin: false }, this.secondaryText)))), h("div", { key: '8fcab742727ee3067ad8c900cad03af9dbd52232', class: "content-area grow-up" }, this.internalChips.length > 0 && h("div", { key: '9771e0895b118bf36730b2bdad14e8ca288010a6', class: "internal-chips" }, this.renderChips()), h("slot", { key: '65a2fdc30bd69106eef236bc81507f09c77074b1', name: "content-area" })), (!this.typeList || this.typeList == 'default') && (h("div", { key: '6d776d0836e5205ecfd655efd8f6b768d9bf5b6f', class: "action-area" }, this.internalActionsButtons.length > 0 && (h("div", { key: '9eb9f7999e7c56fcd645204fd431f1ce4c5f338c', class: "internal-actions-buttons" }, this.renderActionsButtons())), h("slot", { key: '6dc78f395b3cabf951bf762756176c0b583d8fd5', name: "action-area" }))), this.typeList == 'switch' && this.renderControl())));
+            }, role: this.role(), "aria-checked": this.isControl ? String(!!this.checked) : null, "aria-labelledby": this.text ? 'list-item-text' : null, "aria-describedby": this.secondaryText ? 'list-item-secondary-text' : null, tabindex: interactive ? '0' : null, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: interactive ? this.onKeyDown : null }, hasLeftInput && this.renderControl(), hasAvatar ? (h("uai-avatar", { class: "avatar-item", name: this.avatarName, thumbnail: this.avatarThumbnail, size: "extra-small" })) : (this.icon && (h("uai-icon", { class: "icon-item", size: "medium", name: this.icon, theme: this.active ? 'solid' : 'outline' }))), h("div", { key: '09a55e0a1231e2ef6d21100e8133c360ae16a6b1', class: { 'content-slot': true, 'content-slot--empty': !this.hasDefaultSlot } }, h("slot", { key: 'efc9de568a0dda82a1483612b34293264c644375', onSlotchange: this.updateDefaultSlot })), (this.text || this.secondaryText) && (h("div", { key: '6a3faa072b78a61678e24d1b0f31d3516ab5448d', class: { 'content-item': true, 'grow-up': textGrows } }, this.text && (h("uai-typo", { key: 'b5e617ce9a271fb2390c073bc9cf13021758a99d', id: "list-item-text", class: "title-item", part: "text", variant: compact ? 'body-base' : 'body-lg', tag: "span", margin: false, bold: titleWeight, noWrap: true, title: this.text }, this.text)), this.secondaryText && (h("uai-typo", { key: 'f22b620b327eaab711ebb0c0bef60b4e4134aa47', id: "list-item-secondary-text", class: "subtitle-item", part: "secondary-text", variant: "caption", tag: "span", margin: false, noWrap: true, title: this.secondaryText }, this.secondaryText)))), h("div", { key: '78e1e0b85d471783524f9c914ea9d14e156fce31', class: "content-area grow-up" }, this.internalChips.length > 0 && h("div", { key: '79fbb250703f5766ef8e07ac00f73b18cc84171d', class: "internal-chips" }, this.renderChips()), h("slot", { key: 'a3266bc770282bdaf0f78fecc9ce5049e2e08d80', name: "content-area" })), (!this.typeList || this.typeList == 'default') && (h("div", { key: '8b600ffd48e573c0ecdb960200ca2a32c9c40343', class: "action-area" }, this.internalActionsButtons.length > 0 && (h("div", { key: 'f53603259134621f161325ca1b5c48aa23430245', class: "internal-actions-buttons" }, this.renderActionsButtons())), h("slot", { key: '227774de0c8e35e38a4b0d88876651c3128f441f', name: "action-area" }))), this.typeList == 'switch' && this.renderControl())));
     }
     static get is() { return "uai-list-item"; }
     static get encapsulation() { return "shadow"; }
@@ -492,7 +508,8 @@ export class UaiListItem {
     static get states() {
         return {
             "internalChips": {},
-            "internalActionsButtons": {}
+            "internalActionsButtons": {},
+            "hasDefaultSlot": {}
         };
     }
     static get events() {
