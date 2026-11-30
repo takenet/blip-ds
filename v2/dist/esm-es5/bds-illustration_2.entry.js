@@ -1,4 +1,4 @@
-import{r as registerInstance,h,H as Host}from"./index-B3G05Lxx.js";import{g as getAssetUrl}from"./asset-loader-BG87Jd1l.js";import"./asset-config-DjyCVRUn.js";var illustrationCss=function(){return":host .illustration{display:-ms-flexbox;display:flex;height:100%;width:auto}:host(.bds-illustration) img{width:100%;height:100%}"};var BdsIllustration=/** @class */function(){function t(t){registerInstance(this,t);
+import{r as registerInstance,h,H as Host}from"./index-B3G05Lxx.js";import{g as getAssetUrl}from"./asset-loader-CDpK9XBo.js";import"./asset-config-DI6K2lIz.js";var illustrationCss=function(){return":host .illustration{display:-ms-flexbox;display:flex;height:100%;width:auto}:host(.bds-illustration) img{width:100%;height:100%}"};var BdsIllustration=/** @class */function(){function t(t){registerInstance(this,t);
 /**
          * Specifies the type to use. Can be: 'default'.
          */this.type="default";

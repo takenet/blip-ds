@@ -1,1 +1,1 @@
-import{C as o,d as s}from"./p-Dib2bdbP.js";const b=o,p=s;export{b as BdsChipClickable,p as defineCustomElement}
+import{C as o,d as p}from"./p-FSoEpazC.js";const s=o,a=p;export{s as BdsChipClickable,a as defineCustomElement}

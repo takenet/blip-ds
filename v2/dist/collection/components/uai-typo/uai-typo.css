@@ -94,6 +94,18 @@
 .typo--variant-display {
   font-family: var(--uai-font-family-display, Figtree), "Nunito Sans", "Carbona", "Tahoma", "Helvetica", "Arial", sans-serif;
 }
+.typo--variant-code-caption {
+  font-family: var(--uai-font-family-mono, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-feature-settings: "liga" 0, "calt" 0;
+  font-size: var(--uai-caption-font-size, 0.75rem);
+  line-height: var(--uai-caption-line-height, 1.25rem);
+}
+.typo--variant-code-body-sm {
+  font-family: var(--uai-font-family-mono, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-feature-settings: "liga" 0, "calt" 0;
+  font-size: var(--uai-body-sm-font-size, 0.75rem);
+  line-height: var(--uai-body-sm-line-height, 1.25rem);
+}
 .typo--bold-regular {
   font-weight: var(--uai-font-weight-regular, 400);
 }

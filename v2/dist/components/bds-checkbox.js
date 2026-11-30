@@ -1,1 +1,1 @@
-import{C as o,d as s}from"./p-Cd6YBJJU.js";const p=o,r=s;export{p as BdsCheckbox,r as defineCustomElement}
+import{C as o,d as s}from"./p-CVUEoHed.js";const p=o,r=s;export{p as BdsCheckbox,r as defineCustomElement}

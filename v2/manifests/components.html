@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">108/108 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">108/108 infos</a><span class="filter-pill ok" aria-disabled="true">501 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/501 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">29 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">108/108 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">108/108 infos</a><span class="filter-pill ok" aria-disabled="true">502 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/502 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">29 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -112300,7 +112300,7 @@ export const UaiTypo = createComponent({
       <div class="badges">
         <label for="c-106-uai-typo-err" class="badge err as-toggle">API error</label>
         <label for="c-106-uai-typo-info" class="badge info as-toggle">1 info</label>
-        <label for="c-106-uai-typo-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-106-uai-typo-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -114132,6 +114132,29 @@ import { UaiThemeProvider, UaiTypo } from 'blip-ds-react';</code></pre>
             &lt;span key={bold}&gt;&lt;/span&gt;
           ),
         )}
+      &lt;/React.Fragment&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Code</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Estilos code/* do Figma: fonte mono (Geist Mono) sem ligaduras, para JSON, ids, linhas de log e trechos de código. Não use em texto de interface.</div>
+              <pre><code>const Code = () =&gt; (
+  &lt;div style={{ ...grid, gridTemplateColumns: &#39;max-content max-content&#39; }}&gt;
+    {CODE_STYLES.map(({ style, variant, bold, sample }) =&gt; (
+      &lt;React.Fragment key={style}&gt;
+        &lt;span style={caption}&gt;
+          {style} · variant=&quot;{variant}&quot; bold=&quot;{bold}&quot; · 12/20
+        &lt;/span&gt;
+        &lt;UaiTypo variant={variant} bold={bold} margin={false}&gt;
+          {sample}
+        &lt;/UaiTypo&gt;
       &lt;/React.Fragment&gt;
     ))}
   &lt;/div&gt;
@@ -226418,7 +226441,7 @@ export const UaiTypo = createComponent({
       <div class="badges">
         <label for="c-error-42-uai-typo-err" class="badge err as-toggle">API error</label>
         <label for="c-error-42-uai-typo-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-42-uai-typo-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-error-42-uai-typo-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -228250,6 +228273,29 @@ import { UaiThemeProvider, UaiTypo } from 'blip-ds-react';</code></pre>
             &lt;span key={bold}&gt;&lt;/span&gt;
           ),
         )}
+      &lt;/React.Fragment&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Code</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Estilos code/* do Figma: fonte mono (Geist Mono) sem ligaduras, para JSON, ids, linhas de log e trechos de código. Não use em texto de interface.</div>
+              <pre><code>const Code = () =&gt; (
+  &lt;div style={{ ...grid, gridTemplateColumns: &#39;max-content max-content&#39; }}&gt;
+    {CODE_STYLES.map(({ style, variant, bold, sample }) =&gt; (
+      &lt;React.Fragment key={style}&gt;
+        &lt;span style={caption}&gt;
+          {style} · variant=&quot;{variant}&quot; bold=&quot;{bold}&quot; · 12/20
+        &lt;/span&gt;
+        &lt;UaiTypo variant={variant} bold={bold} margin={false}&gt;
+          {sample}
+        &lt;/UaiTypo&gt;
       &lt;/React.Fragment&gt;
     ))}
   &lt;/div&gt;
