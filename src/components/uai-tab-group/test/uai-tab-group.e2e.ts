@@ -431,11 +431,11 @@ describe('uai-tab-group e2e — contrato w2-uai-tabs', () => {
       return track ? { left: track.scrollLeft, max: track.scrollWidth - track.clientWidth } : null;
     });
     await page.waitForFunction(() => Array.from(document.querySelectorAll<HTMLUaiButtonElement>('uai-tab-group uai-button')).some(
-      control => control.dataTest === 'next-tabs',
+      control => control.dataTest === 'next-tabs' && control.getBoundingClientRect().width > 0,
     ));
-    expect(await page.evaluate(() => Array.from(document.querySelectorAll<HTMLUaiButtonElement>('uai-tab-group uai-button')).map(
-      control => control.dataTest,
-    ))).toEqual(['previous-tabs', 'next-tabs']);
+    expect(await page.evaluate(() => Array.from(document.querySelectorAll<HTMLUaiButtonElement>('uai-tab-group uai-button')).filter(
+      control => control.getBoundingClientRect().width > 0,
+    ).map(control => control.dataTest))).toEqual(['next-tabs']);
     expect((await position()).max).toBeGreaterThan(0);
     await page.click('uai-tab-group uai-button[aria-label="Próximas abas"]');
     await page.waitForFunction(() => {
@@ -443,14 +443,14 @@ describe('uai-tab-group e2e — contrato w2-uai-tabs', () => {
       return [group, ...Array.from(group.querySelectorAll('*'))].some(element => element.scrollLeft > 0);
     });
     expect((await position()).left).toBeGreaterThan(0);
+    await page.waitForSelector('uai-tab-group uai-button[aria-label="Abas anteriores"]', { visible: true });
     await page.click('uai-tab-group uai-button[aria-label="Abas anteriores"]');
     await page.waitForFunction(() => {
       const group = document.querySelector('uai-tab-group');
       return [group, ...Array.from(group.querySelectorAll('*'))].every(element => element.scrollLeft === 0);
     });
-    await page.waitForChanges();
-    expect(await page.$eval('uai-tab-group uai-button[aria-label="Abas anteriores"]', (control: HTMLUaiButtonElement) => control.disabled)).toBe(true);
-    await page.click('uai-tab-group uai-button[aria-label="Abas anteriores"]');
+    await page.waitForFunction(() =>
+      document.querySelector('uai-tab-group uai-button[aria-label="Abas anteriores"]').getBoundingClientRect().width === 0);
     expect((await position()).left).toBe(0);
     await page.focus('[role="tab"][aria-controls="tab-0"]');
     await page.keyboard.press('End');
@@ -479,10 +479,102 @@ describe('uai-tab-group e2e — contrato w2-uai-tabs', () => {
     ));
   });
 
+  describe('Overflow / setas de rolagem sem cobrir as abas', () => {
+    const badgeTabs = (count: number) => Array.from({ length: count }, (_, index) =>
+      `<uai-tab-item id="arrow-${index}" label="Jornada ${index}" badge badge-number="${index + 2}">Painel ${index}</uai-tab-item>`,
+    ).join('');
+
+    async function arrows(page: E2EPage) {
+      await page.waitForChanges();
+      return page.evaluate(() => {
+        const intersection = (a: DOMRect, b: { left: number; right: number; top: number; bottom: number }) =>
+          Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+          Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+        const viewport = document.querySelector('.uai-tabs__viewport').getBoundingClientRect();
+        const controls = Array.from(document.querySelectorAll<HTMLUaiButtonElement>('uai-tab-group uai-button')).filter(
+          control => control.getBoundingClientRect().width > 0);
+        const covered = controls.flatMap(control => {
+          const arrow = control.getBoundingClientRect();
+          return Array.from(document.querySelectorAll('[role="tab"], .uai-tabs__badge')).filter(element => {
+            const rect = element.getBoundingClientRect();
+            // Only the part inside the scroll clip is painted; it must not sit under an arrow.
+            const visible = new DOMRect(Math.max(rect.left, viewport.left), rect.top,
+              Math.max(0, Math.min(rect.right, viewport.right) - Math.max(rect.left, viewport.left)), rect.height);
+            return intersection(visible, arrow) > 0;
+          }).map(element => element.id || element.closest('[role="tab"]').id);
+        });
+        return {
+          labels: controls.map(control => control.getAttribute('aria-label')),
+          visible: controls.every(control => {
+            const rect = control.getBoundingClientRect();
+            return rect.width > 0 && getComputedStyle(control).visibility === 'visible' && !control.disabled;
+          }),
+          clipOverlap: controls.reduce((total, control) => total + intersection(viewport, control.getBoundingClientRect()), 0),
+          covered,
+        };
+      });
+    }
+
+    async function scrollTo(page: E2EPage, where: 'middle' | 'end') {
+      await page.$eval('.uai-tabs__viewport', (element, target) => {
+        element.scrollLeft = target === 'end' ? element.scrollWidth : (element.scrollWidth - element.clientWidth) / 2;
+      }, where);
+      await page.waitForFunction(expected => {
+        const labels = Array.from(document.querySelectorAll('uai-tab-group uai-button')).filter(
+          control => control.getBoundingClientRect().width > 0).map(control => control.getAttribute('aria-label'));
+        return labels.join('|') === expected;
+      }, {}, where === 'end' ? 'Abas anteriores' : 'Abas anteriores|Próximas abas');
+    }
+
+    it('sem overflow: nenhuma seta', async () => {
+      const page = await createGroup(badgeTabs(2), 'style="display:block;width:600px"');
+      expect(await arrows(page)).toEqual({ labels: [], visible: true, clipOverlap: 0, covered: [] });
+    });
+
+    it('overflow só à direita: apenas a seta seguinte, sem cobrir a última aba visível', async () => {
+      const page = await createGroup(badgeTabs(9), 'style="display:block;width:420px"');
+      await page.waitForSelector('uai-tab-group uai-button[aria-label="Próximas abas"]', { visible: true });
+      expect(await arrows(page)).toEqual({ labels: ['Próximas abas'], visible: true, clipOverlap: 0, covered: [] });
+    });
+
+    it('overflow dos dois lados: as duas setas, sem cobrir abas nem badges', async () => {
+      const page = await createGroup(badgeTabs(9), 'style="display:block;width:420px"');
+      await page.waitForSelector('uai-tab-group uai-button[aria-label="Próximas abas"]', { visible: true });
+      await scrollTo(page, 'middle');
+      expect(await arrows(page)).toEqual({
+        labels: ['Abas anteriores', 'Próximas abas'], visible: true, clipOverlap: 0, covered: [],
+      });
+    });
+
+    it('overflow só à esquerda: apenas a seta anterior, sem cobrir a primeira aba visível', async () => {
+      const page = await createGroup(badgeTabs(9), 'style="display:block;width:420px"');
+      await page.waitForSelector('uai-tab-group uai-button[aria-label="Próximas abas"]', { visible: true });
+      await scrollTo(page, 'end');
+      expect(await arrows(page)).toEqual({ labels: ['Abas anteriores'], visible: true, clipOverlap: 0, covered: [] });
+    });
+
+    it('foco passa para a outra seta quando a seta focada some no limite', async () => {
+      const page = await createGroup(badgeTabs(9), 'style="display:block;width:420px"');
+      await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+      await page.waitForSelector('uai-tab-group uai-button[aria-label="Próximas abas"]', { visible: true });
+      await page.$eval('uai-tab-group uai-button[aria-label="Próximas abas"]', (control: HTMLUaiButtonElement) => control.setFocus());
+      for (let step = 0; step < 10; step++) {
+        if (await page.evaluate(() => document.activeElement?.getAttribute('aria-label')) !== 'Próximas abas') break;
+        await page.keyboard.press('Enter');
+        await page.waitForChanges();
+      }
+      await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Abas anteriores');
+      expect(await arrows(page)).toEqual({ labels: ['Abas anteriores'], visible: true, clipOverlap: 0, covered: [] });
+    });
+  });
+
   it('Textos internos / idioma de navegação: pt_BR, en_US e es_ES sem alterar labels', async () => {
     const page = await createGroup(Array.from({ length: 8 }, (_, index) =>
       `<uai-tab-item label="Relatório ${index}">Painel ${index}</uai-tab-item>`,
     ).join(''), 'dt-button-prev="previous-tabs" dt-button-next="next-tabs" style="display:block;width:320px"');
+    await page.$eval('.uai-tabs__viewport', element => element.scrollLeft = 40);
+    await page.waitForFunction(() => Array.from(document.querySelectorAll('uai-tab-group uai-button')).every(
+      control => control.getBoundingClientRect().width > 0));
     const names: string[][] = [];
     for (const language of ['pt_BR', 'en_US', 'es_ES'] as const) {
       await page.evaluate(value => document.querySelector<HTMLUaiTabGroupElement>('uai-tab-group').language = value, language);

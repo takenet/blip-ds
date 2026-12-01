@@ -42,6 +42,7 @@ without the FontFace API.
 
 ### Used by
 
+ - [uai-accordion-header](../uai-accordion-header)
  - [uai-autocomplete](../uai-autocomplete)
  - [uai-avatar](../uai-avatar)
  - [uai-badge](../uai-badge)
@@ -50,6 +51,7 @@ without the FontFace API.
  - [uai-button](../uai-button)
  - [uai-chip-tag](../uai-chip-tag)
  - [uai-datepicker](../uai-datepicker)
+ - [uai-empty-state](../uai-empty-state)
  - [uai-filter-bar](../uai-filter-bar)
  - [uai-grid](../uai-grid)
  - [uai-icon-box](../uai-icon-box)
@@ -61,6 +63,7 @@ without the FontFace API.
  - [uai-input-password](../uai-input-password)
  - [uai-input-phone](../uai-input-phone)
  - [uai-input-time](../uai-input-time)
+ - [uai-list-item](../uai-list-item)
  - [uai-modal](../uai-modal)
  - [uai-modal-close-button](../uai-modal-close-button)
  - [uai-select](../uai-select)
@@ -73,6 +76,7 @@ without the FontFace API.
 ### Graph
 ```mermaid
 graph TD;
+  uai-accordion-header --> uai-icon
   uai-autocomplete --> uai-icon
   uai-avatar --> uai-icon
   uai-badge --> uai-icon
@@ -81,6 +85,7 @@ graph TD;
   uai-button --> uai-icon
   uai-chip-tag --> uai-icon
   uai-datepicker --> uai-icon
+  uai-empty-state --> uai-icon
   uai-filter-bar --> uai-icon
   uai-grid --> uai-icon
   uai-icon-box --> uai-icon
@@ -92,6 +97,7 @@ graph TD;
   uai-input-password --> uai-icon
   uai-input-phone --> uai-icon
   uai-input-time --> uai-icon
+  uai-list-item --> uai-icon
   uai-modal --> uai-icon
   uai-modal-close-button --> uai-icon
   uai-select --> uai-icon

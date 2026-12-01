@@ -3,7 +3,7 @@ import DocumentationTemplate from './list.mdx';
 import { BdsList, BdsListItem } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'BDS Components/List',
+  title: 'BDS Components/[deprecated] List',
   parameters: {
     docs: {
       page: DocumentationTemplate,

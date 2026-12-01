@@ -3,7 +3,7 @@ import DocumentationTemplate from './skeleton.mdx';
 import { BdsGrid, BdsSkeleton } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'BDS Components/Skeleton',
+  title: 'BDS Components/[deprecated] Skeleton',
   parameters: {
     docs: {
       page: DocumentationTemplate,

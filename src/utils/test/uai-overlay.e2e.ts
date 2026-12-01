@@ -69,6 +69,26 @@ describe('uai-overlay e2e', () => {
       expect(p.right).toBeLessThanOrEqual(1000 - MARGIN + 0.5);
       expect(p.right).toBeCloseTo(1000 - MARGIN, 0);
     });
+
+    it('aligns a panel that grows in with a transform by its layout size, not its scaled box', async () => {
+      const page = await setup(
+        `${trigger('a', 'position: absolute; top: 100px; left: 600px; width: 200px')}${panel('a', '<div style="width: 400px">Opção</div>')}<style>#a-panel { transform: scale(0.8); transform-origin: top right; }</style>`,
+      );
+      await page.evaluate(() => {
+        const w = window as any;
+        w.overlays.a = new w.UaiOverlay({
+          trigger: document.getElementById('a-trigger'),
+          panel: document.getElementById('a-panel'),
+          align: 'end',
+        });
+        w.overlays.a.open();
+      });
+      const [t, p] = await page.evaluate(() => [
+        document.getElementById('a-trigger').getBoundingClientRect().right,
+        parseFloat(document.getElementById('a-panel').style.left) + document.getElementById('a-panel').offsetWidth,
+      ]);
+      expect(p).toBeCloseTo(t, 0);
+    });
   });
 
   it('opens above a trigger at the end of the page', async () => {

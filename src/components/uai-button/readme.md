@@ -16,6 +16,7 @@ The label is the children. Icons use UaiIcon names. Wrap the app in UaiThemeProv
 
 | Property            | Attribute             | Description                                                                                                                                                                                                                                                                                                                                                                                                                              | Type                                                            | Default     |
 | ------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ----------- |
+| `ariaControls`      | `aria-controls`       | Ids of the elements the button controls, separated by spaces, such as the uai-datepicker it opens. Use on activators of a panel; pair with aria-expanded; avoid on buttons that do not control another element. The ids are looked up in the button's document or shadow root.                                                                                                                                                           | `string`                                                        | `null`      |
 | `ariaExpanded`      | `aria-expanded`       | Expansion state of a controlled panel. Use on disclosure actions; pair with an overlay; avoid on unrelated buttons.                                                                                                                                                                                                                                                                                                                      | `"false" \| "true"`                                             | `null`      |
 | `ariaHaspopup`      | `aria-haspopup`       | Type of popup the button opens. Use on activators of menus, listboxes and dialogs, such as uai-dropdown; pair with aria-expanded; avoid on buttons that do not open a popup.                                                                                                                                                                                                                                                             | `"dialog" \| "grid" \| "listbox" \| "menu" \| "tree" \| "true"` | `null`      |
 | `ariaLabel`         | `aria-label`          | Accessible name of the button. Required when the button has no visible label.                                                                                                                                                                                                                                                                                                                                                            | `string`                                                        | `null`      |
@@ -180,6 +181,7 @@ Type: `Promise<void>`
  - [uai-breadcrumb](../uai-breadcrumb)
  - [uai-datepicker](../uai-datepicker)
  - [uai-filter-bar](../uai-filter-bar)
+ - [uai-list-item](../uai-list-item)
  - [uai-pagination](../uai-pagination)
  - [uai-rich-text](../uai-rich-text)
  - [uai-tab-group](../uai-tab-group)
@@ -199,6 +201,7 @@ graph TD;
   uai-breadcrumb --> uai-button
   uai-datepicker --> uai-button
   uai-filter-bar --> uai-button
+  uai-list-item --> uai-button
   uai-pagination --> uai-button
   uai-rich-text --> uai-button
   uai-tab-group --> uai-button

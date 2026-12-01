@@ -129,11 +129,11 @@ export const WAVE_2: ComponentEntry[] = [
   },
   {
     tag: 'bds-accordion',
-    name: 'Accordion',
-    primaryStory: 'bds-components-accordion--properties',
+    name: '[deprecated] Accordion',
+    primaryStory: 'bds-components-deprecated-accordion--properties',
     stories: [
-      { storyId: 'bds-components-accordion--properties', label: 'Properties' },
-      { storyId: 'bds-components-accordion--events', label: 'Events' },
+      { storyId: 'bds-components-deprecated-accordion--properties', label: 'Properties' },
+      { storyId: 'bds-components-deprecated-accordion--events', label: 'Events' },
     ],
   },
   {
@@ -204,9 +204,9 @@ export const WAVE_3: ComponentEntry[] = [
   },
   {
     tag: 'bds-skeleton',
-    name: 'Skeleton',
-    primaryStory: 'bds-components-skeleton--properties',
-    stories: [{ storyId: 'bds-components-skeleton--properties', label: 'Properties' }],
+    name: '[deprecated] Skeleton',
+    primaryStory: 'bds-components-deprecated-skeleton--properties',
+    stories: [{ storyId: 'bds-components-deprecated-skeleton--properties', label: 'Properties' }],
   },
 ];
 
@@ -480,9 +480,9 @@ export const WAVE_4: ComponentEntry[] = [
   },
   {
     tag: 'bds-list',
-    name: 'List',
-    primaryStory: 'bds-components-list--properties',
-    stories: [{ storyId: 'bds-components-list--properties', label: 'Properties' }],
+    name: '[deprecated] List',
+    primaryStory: 'bds-components-deprecated-list--properties',
+    stories: [{ storyId: 'bds-components-deprecated-list--properties', label: 'Properties' }],
   },
   {
     tag: 'bds-card-color',

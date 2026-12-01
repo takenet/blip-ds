@@ -76,6 +76,7 @@ import { ActionType, ButtonActionType, CreateToastType, PositionType, VariantTyp
 import { TooltipPostionType } from "./components/tooltip/tooltip";
 import { Bold, FontLineHeight, FontSize, Tag } from "./components/typo/typo";
 import { languages as languages4 } from "./components/upload/languages";
+import { UaiAccordionCollapse, UaiAccordionHeaderSize } from "./components/uai-accordion/uai-accordion-dom";
 import { UaiAutocompleteChange, UaiAutocompleteLanguage, UaiAutocompleteMultiselectedChange, UaiAutocompleteOption, UaiAutocompleteOptionsPosition, UaiAutocompleteSelectedChange, UaiAutocompleteSelectionType } from "./components/uai-autocomplete/uai-autocomplete-interface";
 import { UaiAutocompleteSize } from "./components/uai-autocomplete/uai-autocomplete";
 import { UaiAvatarColor, UaiAvatarSize } from "./components/uai-avatar/uai-avatar";
@@ -92,6 +93,7 @@ import { UaiCardJustifyContent as UaiCardJustifyContent1 } from "./components/ua
 import { UaiDatepickerBannerVariant, UaiDatepickerConclude, UaiDatepickerLanguage, UaiDatepickerPosition, UaiDatepickerType } from "./components/uai-datepicker/uai-datepicker-interface";
 import { UaiDatepickerSize } from "./components/uai-datepicker/uai-datepicker";
 import { UaiDropdownActiveMode, UaiDropdownPosition } from "./components/uai-dropdown/uai-dropdown";
+import { UaiEmptyStateHeadingTag, UaiEmptyStateTone, UaiEmptyStateVariant } from "./components/uai-empty-state/uai-empty-state";
 import { UaiAppliedFilters, UaiFilterBarLanguage, UaiFilterCategory, UaiFilterPeriodPreset } from "./components/uai-filter-bar/uai-filter-bar";
 import { UaiGridAddDetail, UaiGridLanguage, UaiGridReorderDetail, UaiGridType } from "./components/uai-grid/uai-grid";
 import { UaiIconTheme } from "./globals/uai-icons";
@@ -108,6 +110,8 @@ import { UaiInputPhoneLanguage, UaiInputPhoneSize, UaiPhoneNumberChange } from "
 import { UaiInputTimeLanguage } from "./components/uai-input-time/uai-input-time-format";
 import { UaiInputTimeSize } from "./components/uai-input-time/uai-input-time";
 import { UaiLineChartDatum, UaiLineChartFormat, UaiLineChartLanguage, UaiLineChartSeries } from "./components/uai-line-chart/uai-line-chart";
+import { UaiListActionButtonDetail, UaiListChangeDetail, UaiListData, UaiListItemCheckedDetail, UaiListTypeList } from "./components/uai-list/uai-list-interface";
+import { UaiListItemSize } from "./components/uai-list-item/uai-list-item";
 import { UaiModalSize } from "./components/uai-modal/uai-modal";
 import { uaiNavbarBackground, uaiNavbarJustifyContent, uaiNavbarOrientation } from "./components/uai-navbar/uai-navbar";
 import { UaiPageHeaderLevel } from "./components/uai-page-header/uai-page-header";
@@ -116,6 +120,7 @@ import { UaiPaginationLanguage } from "./components/uai-pagination/uai-paginatio
 import { BorderColor as BorderColor1, PaperBackground as PaperBackground1, PaperElevation as PaperElevation1 } from "./components/uai-paper/uai-paper-interface";
 import { UaiSectionTitleHeadingTag } from "./components/uai-section-title/uai-section-title";
 import { UaiSelectChange, UaiSelectOptionData, UaiSelectSize, UaiSelectValue } from "./components/uai-select/uai-select";
+import { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
 import { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
 import { UaiStepOrientation } from "./components/uai-step/uai-step";
 import { UaiSwitchSize } from "./components/uai-switch/uai-switch";
@@ -197,6 +202,7 @@ export { ActionType, ButtonActionType, CreateToastType, PositionType, VariantTyp
 export { TooltipPostionType } from "./components/tooltip/tooltip";
 export { Bold, FontLineHeight, FontSize, Tag } from "./components/typo/typo";
 export { languages as languages4 } from "./components/upload/languages";
+export { UaiAccordionCollapse, UaiAccordionHeaderSize } from "./components/uai-accordion/uai-accordion-dom";
 export { UaiAutocompleteChange, UaiAutocompleteLanguage, UaiAutocompleteMultiselectedChange, UaiAutocompleteOption, UaiAutocompleteOptionsPosition, UaiAutocompleteSelectedChange, UaiAutocompleteSelectionType } from "./components/uai-autocomplete/uai-autocomplete-interface";
 export { UaiAutocompleteSize } from "./components/uai-autocomplete/uai-autocomplete";
 export { UaiAvatarColor, UaiAvatarSize } from "./components/uai-avatar/uai-avatar";
@@ -213,6 +219,7 @@ export { UaiCardJustifyContent as UaiCardJustifyContent1 } from "./components/ua
 export { UaiDatepickerBannerVariant, UaiDatepickerConclude, UaiDatepickerLanguage, UaiDatepickerPosition, UaiDatepickerType } from "./components/uai-datepicker/uai-datepicker-interface";
 export { UaiDatepickerSize } from "./components/uai-datepicker/uai-datepicker";
 export { UaiDropdownActiveMode, UaiDropdownPosition } from "./components/uai-dropdown/uai-dropdown";
+export { UaiEmptyStateHeadingTag, UaiEmptyStateTone, UaiEmptyStateVariant } from "./components/uai-empty-state/uai-empty-state";
 export { UaiAppliedFilters, UaiFilterBarLanguage, UaiFilterCategory, UaiFilterPeriodPreset } from "./components/uai-filter-bar/uai-filter-bar";
 export { UaiGridAddDetail, UaiGridLanguage, UaiGridReorderDetail, UaiGridType } from "./components/uai-grid/uai-grid";
 export { UaiIconTheme } from "./globals/uai-icons";
@@ -229,6 +236,8 @@ export { UaiInputPhoneLanguage, UaiInputPhoneSize, UaiPhoneNumberChange } from "
 export { UaiInputTimeLanguage } from "./components/uai-input-time/uai-input-time-format";
 export { UaiInputTimeSize } from "./components/uai-input-time/uai-input-time";
 export { UaiLineChartDatum, UaiLineChartFormat, UaiLineChartLanguage, UaiLineChartSeries } from "./components/uai-line-chart/uai-line-chart";
+export { UaiListActionButtonDetail, UaiListChangeDetail, UaiListData, UaiListItemCheckedDetail, UaiListTypeList } from "./components/uai-list/uai-list-interface";
+export { UaiListItemSize } from "./components/uai-list-item/uai-list-item";
 export { UaiModalSize } from "./components/uai-modal/uai-modal";
 export { uaiNavbarBackground, uaiNavbarJustifyContent, uaiNavbarOrientation } from "./components/uai-navbar/uai-navbar";
 export { UaiPageHeaderLevel } from "./components/uai-page-header/uai-page-header";
@@ -237,6 +246,7 @@ export { UaiPaginationLanguage } from "./components/uai-pagination/uai-paginatio
 export { BorderColor as BorderColor1, PaperBackground as PaperBackground1, PaperElevation as PaperElevation1 } from "./components/uai-paper/uai-paper-interface";
 export { UaiSectionTitleHeadingTag } from "./components/uai-section-title/uai-section-title";
 export { UaiSelectChange, UaiSelectOptionData, UaiSelectSize, UaiSelectValue } from "./components/uai-select/uai-select";
+export { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
 export { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
 export { UaiStepOrientation } from "./components/uai-step/uai-step";
 export { UaiSwitchSize } from "./components/uai-switch/uai-switch";
@@ -248,6 +258,9 @@ export { UaiToastCloseReason, UaiToastOptions, UaiToastPosition, UaiToastVariant
 export { UaiTooltipPositionType } from "./components/uai-tooltip/uai-tooltip";
 export { UaiTypoBold, UaiTypoLetterSpacing, UaiTypoLineHeight, UaiTypoTag, UaiTypoVariant } from "./components/uai-typo/uai-typo";
 export namespace Components {
+    /**
+     * @deprecated Use uai-accordion with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordion {
         "close": () => Promise<void>;
         /**
@@ -263,6 +276,9 @@ export namespace Components {
         "startOpen"?: boolean;
         "toggle": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-accordion-body with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordionBody {
         "close": () => Promise<void>;
         /**
@@ -274,6 +290,9 @@ export namespace Components {
         "open": () => Promise<void>;
         "toggle": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-accordion-group with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordionGroup {
         "closeAll": (actNumber?: any) => Promise<void>;
         /**
@@ -286,6 +305,9 @@ export namespace Components {
         "divisor"?: boolean;
         "openAll": (actNumber?: any) => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-accordion-header with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordionHeader {
         /**
           * Accordion Title. Used to add title in header accordion.
@@ -2234,6 +2256,9 @@ export namespace Components {
          */
         "value"?: string | null;
     }
+    /**
+     * @deprecated Use uai-list with UaiThemeProvider for tokenized styling.
+     */
     interface BdsList {
         /**
           * The Data of the list Should be passed this way: data='[{"value": "01","text": "Text","secondaryText": "Secondary Text","avatarName": "","avatarThumbnail": "","checked"="true","icon": "settings-builder"}, {"value": "02","text": "Text","secondaryText": "Secondary Text","avatarName": "","avatarThumbnail": "","checked"="false","icon": "settings-builder",}]' Data can also be passed as child by using bds-list-item component, but passing as a child you may have some compatibility problems with Angular.
@@ -2249,6 +2274,9 @@ export namespace Components {
          */
         "value"?: string;
     }
+    /**
+     * @deprecated Use uai-list-item with UaiThemeProvider for tokenized styling.
+     */
     interface BdsListItem {
         /**
           * The actions buttons on the component Should be passed this way: actions-buttons='["copy", "settings-general", "more-options-horizontal"]'
@@ -2325,6 +2353,9 @@ export namespace Components {
          */
         "value": string;
     }
+    /**
+     * @deprecated Use uai-list-item-content with UaiThemeProvider for tokenized styling.
+     */
     interface BdsListItemContent {
         /**
           * @default 'flex-start'
@@ -3250,6 +3281,9 @@ export namespace Components {
          */
         "width"?: number;
     }
+    /**
+     * @deprecated Use uai-skeleton with UaiThemeProvider for tokenized styling.
+     */
     interface BdsSkeleton {
         /**
           * Data test is the prop to specifically test the component action object.
@@ -3880,6 +3914,175 @@ export namespace Components {
     interface BdsWarning {
     }
     /**
+     * One expandable section: a uai-accordion-header that toggles a uai-accordion-body. Use it alone or inside
+     * uai-accordion-group; pair each item with one header and one body; avoid hiding content the user needs to compare.
+     * The open state lives here. The header and the body only show it: their own methods ask this element.
+     */
+    interface UaiAccordion {
+        /**
+          * Closes the item without emitting uaiToggle. Use to collapse a section from code; pair with uaiAccordionClose; avoid it for user toggles.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Line below the item. Use to separate stacked items; pair with the group divisor, which is the default inside a group; set the attribute explicitly to override the group.
+          * @default true
+         */
+        "divisor"?: boolean;
+        /**
+          * Sets startOpen to false. Kept for bds-accordion parity; it has no visual effect.
+          * @deprecated Kept for bds-accordion parity; it has no visual effect. Set startOpen instead.
+         */
+        "notStart": () => Promise<void>;
+        /**
+          * Opens the item without emitting uaiToggle. Use to reveal a section from code; pair with uaiAccordionOpen; avoid it for user toggles.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Opens the item for openAll() without closing the other items of a single group.
+         */
+        "openFromGroup": () => Promise<void>;
+        /**
+          * Receives the item index from the group. Kept for bds-accordion parity, with its original spelling.
+          * @deprecated Internal to uai-accordion-group; kept for bds-accordion parity.
+         */
+        "reciveNumber": (number: number) => Promise<void>;
+        /**
+          * Opens the item when it loads. Use for the section the user needs first; pair with collapse="single", where only the first item with startOpen opens; avoid changing it after load, which has no effect.
+          * @default false
+         */
+        "startOpen"?: boolean;
+        /**
+          * Inverts the open state and emits uaiToggle. Use for controls outside the header; pair with uaiToggle; avoid it when the target state is known (use open or close).
+         */
+        "toggle": () => Promise<void>;
+    }
+    /**
+     * Content of a uai-accordion, shown while the item is open. Its height follows the content, also when the content
+     * changes while open, and its padding follows the size of the header. Use one per accordion, after the header; pair it with uai-accordion-header; avoid fixed heights.
+     */
+    interface UaiAccordionBody {
+        /**
+          * Closes the owning uai-accordion. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Test selector on the content box. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Shows or hides the line below the item. Set by uai-accordion from its divisor; use the accordion or group divisor instead; avoid calling it directly.
+         */
+        "divisor": (value: boolean) => Promise<void>;
+        /**
+          * Open state mirrored from the owning uai-accordion.
+          * @default false
+         */
+        "expanded": boolean;
+        /**
+          * Opens the owning uai-accordion. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Size copied from the header by the owning uai-accordion; the body has no size of its own.
+          * @default 'standard'
+         */
+        "size": UaiAccordionHeaderSize;
+        /**
+          * Toggles the owning uai-accordion, which emits uaiToggle. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion.
+         */
+        "toggle": () => Promise<void>;
+    }
+    /**
+     * Stack of uai-accordion items that share the collapse rule and the divisor. Use it for two or more related
+     * sections; pair it with uai-accordion items; avoid nesting groups inside items.
+     * Its items are the uai-accordion elements whose closest group is this one, with no other accordion between them.
+     */
+    interface UaiAccordionGroup {
+        /**
+          * Closes every item; in single, skips the item at actNumber. Use for a "close all" control; pair with uaiAccordionCloseAll; avoid it to close one item (use its close()).
+         */
+        "closeAll": (actNumber?: number) => Promise<void>;
+        /**
+          * single: opening an item closes the others; multiple: each item is independent. Use single for long sections; pair multiple with openAll and closeAll; avoid single when users compare sections.
+          * @default 'single'
+         */
+        "collapse"?: UaiAccordionCollapse;
+        /**
+          * Default line below every item. Use to separate stacked items; pair with the item divisor attribute, which overrides it; avoid turning it off without other separation.
+          * @default true
+         */
+        "divisor"?: boolean;
+        /**
+          * Opens every item, also in single; in single, skips the item at actNumber. Use for an "open all" control; pair with uaiAccordionOpenAll; avoid it in long groups.
+         */
+        "openAll": (actNumber?: number) => Promise<void>;
+    }
+    /**
+     * Heading of a uai-accordion. The toggle (leading, title and default slot) is the only element with role="button":
+     * click, Enter or Space toggle the item. The actions slot sits outside it, so its buttons are never nested
+     * interactive content. Use one per accordion, before the body; pair it with accordionTitle; avoid more than two actions.
+     */
+    interface UaiAccordionHeader {
+        /**
+          * Title of the section, on one line with ellipsis. Use a short name; pair with icon or avatar when it helps scanning; avoid long sentences.
+          * @default null
+         */
+        "accordionTitle"?: string;
+        /**
+          * Avatar name; the avatar takes priority over icon. Use for people or bots; pair with avatarThumb; avoid it together with icon.
+          * @default null
+         */
+        "avatarName"?: string;
+        /**
+          * Avatar image URL; the avatar takes priority over icon. Use with avatarName as fallback; pair with avatarName; avoid decorative images.
+          * @default null
+         */
+        "avatarThumb"?: string;
+        /**
+          * Closes the owning uai-accordion. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Ids of the bodies this header controls, set by the owning uai-accordion.
+          * @default null
+         */
+        "controls": string;
+        /**
+          * Test selector on the header row. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Open state mirrored from the owning uai-accordion.
+          * @default false
+         */
+        "expanded": boolean;
+        /**
+          * Leading UAI icon name, shown only without avatar. Use to identify the section; pair with accordionTitle; avoid icons without meaning.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Color of the icon and the arrow: 'inherit', a UAI icon color (e.g. content-secondary) or a CSS color. Use the content colors; pair with icon; avoid color as the only meaning.
+          * @default 'inherit'
+         */
+        "iconColor"?: string;
+        /**
+          * Opens the owning uai-accordion. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Header size: standard (64 pixels, default) or short (40 pixels, for dense UIs). The body follows it. Use short in inspectors and side panels; pair with size="short" actions; avoid mixing sizes in one group.
+          * @default 'standard'
+         */
+        "size"?: UaiAccordionHeaderSize;
+        /**
+          * Toggles the owning uai-accordion, which emits uaiToggle. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion.
+         */
+        "toggle": () => Promise<void>;
+    }
+    /**
      * Field to choose from a long list by typing to search it. With selectionType "single" (default) the person picks one
      * option and the field shows its label; with "multiple" the options are checkboxes and the field shows how many are
      * checked. It takes part in native forms: give it a name to submit the value (each checked value in a multiple
@@ -4261,6 +4464,11 @@ export namespace Components {
      * The label is the children. Icons use UaiIcon names. Wrap the app in UaiThemeProvider.
      */
     interface UaiButton {
+        /**
+          * Ids of the elements the button controls, separated by spaces, such as the uai-datepicker it opens. Use on activators of a panel; pair with aria-expanded; avoid on buttons that do not control another element. The ids are looked up in the button's document or shadow root.
+          * @default null
+         */
+        "ariaControls": string;
         /**
           * Expansion state of a controlled panel. Use on disclosure actions; pair with an overlay; avoid on unrelated buttons.
           * @default null
@@ -4649,7 +4857,8 @@ export namespace Components {
      * between them and previews the period under the pointer. The choice is a draft until Apply; Reset clears it and
      * closing without applying discards it. Dates are ISO YYYY-MM-DD. Use it for filters and reports over a period, or
      * when the choice should be confirmed. Pair with a visible label. Avoid it for a single date typed in a form (use
-     * uai-input-date). Wrap the app in UaiThemeProvider.
+     * uai-input-date). Wrap the app in UaiThemeProvider. To open only the panel from a button of the page (such as a
+     * "Custom" option of a uai-button-group), set trigger to the id of that button: the field is not shown.
      */
     interface UaiDatepicker {
         /**
@@ -4775,6 +4984,10 @@ export namespace Components {
          */
         "startDateLimit"?: string;
         /**
+          * Id of an element of the page (in the same document or shadow root) that opens the panel, such as a uai-button or a native button. With it, the field, its label and its message are not shown: a click on that element opens and closes the panel, the panel is placed against it, the focus goes back to it on close, and it gets aria-haspopup, aria-expanded and aria-controls. Use it when the period is chosen from a button, such as the "Custom" option of a uai-button-group; pair it with an aria-label on the button. Avoid it for a form field (keep the field).
+         */
+        "trigger"?: string;
+        /**
           * One date or a period. Can be one of: 'single' (default), 'period'.
           * @default 'single'
          */
@@ -4861,6 +5074,48 @@ export namespace Components {
           * Emoji name as listed in the blip-tokens asset catalog.
          */
         "name": string;
+    }
+    /**
+     * Empty or error state of a page, panel, card or list: a decorative icon, a title, a short description and optional actions.
+     * Use when a region has nothing to show or failed to load; pair with uai-button in the actions slot and uai-paper around a page state;
+     * avoid it for loading (use a skeleton) and for transient feedback (use a toast).
+     */
+    interface UaiEmptyState {
+        /**
+          * Test selector on the host (data-test). Use for automation; pair with semantic queries. Avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Short supporting text. Use it to say what the person can do now; the default slot replaces it. Avoid long paragraphs.
+          * @default null
+         */
+        "description"?: string;
+        /**
+          * Visible title (required). Use a short sentence that says what happened, without a final period; avoid generic titles such as "Erro".
+          * @default null
+         */
+        "heading"?: string;
+        /**
+          * Semantic element of the title; the look is always title-sm semibold. Use the level that fits the page outline; avoid choosing it by size.
+          * @default 'h2'
+         */
+        "headingTag"?: UaiEmptyStateHeadingTag;
+        /**
+          * UAI icon name, always decorative. Use one that matches the situation; without it, 'message-ballon' (neutral) or 'error' (error) is used. Avoid icons that carry meaning the text does not.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * 'error' tints the icon with feedback-error and announces the state with role="alert". Use it for load failures; pair the title with what failed; avoid color alone to convey it.
+          * @default 'neutral'
+         */
+        "tone"?: UaiEmptyStateTone;
+        /**
+          * Density: 'page' for a page or panel, 'inline' for a narrow column, card or side list. Use the one that fits the region; avoid 'page' in narrow columns.
+          * @default 'page'
+         */
+        "variant"?: UaiEmptyStateVariant;
     }
     /**
      * Composite analytical filter toolbar combining period presets, quick search, active filter chips, and a two-level category popover.
@@ -6436,6 +6691,141 @@ export namespace Components {
         "xKey"?: string;
     }
     /**
+     * List of uai-list-item rows, from data or from child elements. Use for plain lists and for single (radio),
+     * multiple (checkbox) or on/off (switch) selection; pair with typeList; avoid it for tabular data (use uai-table).
+     * The host has the list role (radiogroup when typeList is radio) and each row the listitem role.
+     */
+    interface UaiList {
+        /**
+          * Rows as a JSON string or an array: data='[{"value": "01","text": "Text","secondaryText": "Secondary Text","avatarName": "","avatarThumbnail": "","checked": true,"icon": "settings-builder"}]'. Use for lists built from data, also in Angular; pair with typeList. When set, child uai-list-item elements are ignored.
+         */
+        "data"?: string | UaiListData[];
+        /**
+          * Control of every row: checkbox, radio, switch or default. Use to make the whole list selectable; pair with the change events. When null, each row keeps its own typeList.
+          * @default null
+         */
+        "typeList"?: UaiListTypeList;
+        /**
+          * Value of the selected radio row. Use to read or set the selection of a radio list; pair with uaiListRadioChange. Avoid it in other list types.
+         */
+        "value"?: string;
+    }
+    /**
+     * One row of a uai-list: text with optional avatar or icon, chips, action buttons and a checkbox, radio or
+     * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
+     * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
+     * role; Enter and Space do the same as a click.
+     * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
+     * the DOM for screen readers and in the title attribute for a native tooltip.
+     */
+    interface UaiListItem {
+        /**
+          * UAI icon names of the action buttons on the right, as a JSON string or an array: actions-buttons='["copy", "settings-general", "more-options-horizontal"]'. Use with typeList null or default; pair with uaiClickActionButtom. Avoid them with controls: they are not shown.
+          * @default []
+         */
+        "actionsButtons": string | string[];
+        /**
+          * Highlights the row as the current one: selected overlay, solid icon and bold text. Use for the current item; pair with navigation. Avoid it to mean checked.
+          * @default false
+         */
+        "active"?: boolean;
+        /**
+          * Name shown as avatar initials. Use for people or entities; pair with avatarThumbnail. Avoid it together with icon: the avatar wins.
+          * @default null
+         */
+        "avatarName"?: string;
+        /**
+          * Avatar photo URL. Use for people; pair with avatarName as fallback. Avoid decorative images.
+          * @default null
+         */
+        "avatarThumbnail"?: string;
+        /**
+          * Rounds the row corners with radius/md. Use for rows that float on a surface; pair with spacing between rows. Avoid it in full-bleed lists.
+          * @default false
+         */
+        "borderRadius"?: boolean;
+        /**
+          * Selected state of the control. Use with typeList checkbox, radio or switch; pair with uaiChecked. Avoid it on default rows, where it has no visual.
+          * @default false
+         */
+        "checked"?: boolean;
+        /**
+          * Chips shown after the text, as a JSON string or an array: chips='["chip1", "chip2"]'. Use for short tags; pair with text. Avoid long labels: they are cut with a tooltip.
+          * @default []
+         */
+        "chips": string | string[];
+        /**
+          * Shows the hover and pressed states and makes the row focusable. Use when the row does something on click; pair with a click handler. Controls are always clickable.
+          * @default false
+         */
+        "clickable"?: boolean;
+        /**
+          * Test selector on the row. Use for automation; pair with semantic queries. Avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * UAI icon name shown before the text; solid when active. Use to identify the row type; pair with text. Avoid it with an avatar, which takes priority.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Supporting text below the main text. Use for details; pair with text. Avoid repeating the main text.
+          * @default null
+         */
+        "secondaryText"?: string;
+        /**
+          * Row padding: tall, standard or short. Use standard by default; pair with the density of the screen. Avoid mixing sizes in one list.
+          * @default 'standard'
+         */
+        "size"?: UaiListItemSize;
+        /**
+          * Main text of the row. Use a short label; pair with secondaryText for details. Avoid long paragraphs.
+          * @default null
+         */
+        "text"?: string;
+        /**
+          * Control of the row: checkbox and radio on the left, switch on the right; default or null has none. Use the same value in every row of a list; pair with uai-list typeList. Avoid mixing controls in one list.
+          * @default null
+         */
+        "typeList"?: UaiListTypeList;
+        /**
+          * Row identifier sent in the events. Use a unique value per list; pair with uai-list value for radios. Avoid duplicates.
+          * @default null
+         */
+        "value": string;
+    }
+    /**
+     * Flex wrapper for custom content inside a uai-list-item slot. Use to stack or align extra content; pair with
+     * the content-area or action-area slots; avoid it for whole page layouts (use uai-grid).
+     */
+    interface UaiListItemContent {
+        /**
+          * Cross-axis alignment. Use flex-start by default; pair with direction. Avoid stretch with icons.
+          * @default 'flex-start'
+         */
+        "alignItems"?: alignItems;
+        /**
+          * Flex direction of the content. Use column for stacked text; pair with gap. Avoid reverse directions for reading order.
+          * @default 'column'
+         */
+        "direction"?: direction;
+        /**
+          * Wrapping of the content. Use wrap by default; pair with gap. Avoid nowrap with long content.
+          * @default 'wrap'
+         */
+        "flexWrap"?: flexWrap;
+        /**
+          * Space between children, in the uai-grid gap scale. Use for separated content; pair with direction. Avoid margins on the children.
+         */
+        "gap"?: gap1;
+        /**
+          * Main-axis alignment. Use flex-start by default; pair with direction. Avoid space-around in narrow rows.
+          * @default 'flex-start'
+         */
+        "justifyContent"?: justifyContent2;
+    }
+    /**
      * Brand logo from the versioned asset catalog in blip-tokens. Set the host width to control its size;
      * the SVG keeps the aspect ratio from its viewBox. Use aria-label for a meaningful logo, or omit it when decorative.
      */
@@ -7212,6 +7602,34 @@ export namespace Components {
           * Value submitted and emitted when the option is chosen. Use a short stable string; pair with the label text; avoid duplicates inside one select.
          */
         "value": string;
+    }
+    /**
+     * Placeholder shape shown while content loads. Use one per element that is still loading, sized like the
+     * final content; pair with a container that has role="status" and aria-busy="true"; avoid it for loading
+     * that has no layout to anticipate (use a spinner) and avoid nesting interactive content inside it.
+     * The host is aria-hidden: the skeleton is decorative and the loading state is announced by its container.
+     */
+    interface UaiSkeleton {
+        /**
+          * Test selector on the placeholder surface. Use for automation; pair with semantic queries. Avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Height as any CSS length, applied inline. Defaults to the bds-skeleton height. Use the height of the content being loaded; pair with width; avoid lengths below the minimum size.
+          * @default `${BDS_DEFAULT_HEIGHT}px`
+         */
+        "height"?: string;
+        /**
+          * Corner shape: square (radius/md) or circle (radius/full). Use circle for avatars; pair with equal width and height; avoid other values, which render as square.
+          * @default 'square'
+         */
+        "shape"?: UaiSkeletonShape;
+        /**
+          * Width as any CSS length, applied inline. Use 100% for text lines and fixed sizes for media; pair with height; avoid widths below the minimum size.
+          * @default '100%'
+         */
+        "width"?: string;
     }
     /**
      * Compact responsive trend sparkline rendered in SVG without axes.
@@ -8017,7 +8435,7 @@ export namespace Components {
     }
     /**
      * Text with the UAI type scale. variant and bold are the Figma text styles (heading/lg/semibold is variant="heading-lg" bold="semibold");
-     * tag sets the HTML element, so use h1-h4 for titles. Default: body-base, regular, <p>. Wrap the app in UaiThemeProvider.
+     * tag sets the HTML element, so use h1-h6 for titles. Default: body-base, regular, <p>. Wrap the app in UaiThemeProvider.
      */
     interface UaiTypo {
         /**
@@ -8271,6 +8689,14 @@ export interface BdsUploadCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBdsUploadElement;
 }
+export interface UaiAccordionCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiAccordionElement;
+}
+export interface UaiAccordionGroupCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiAccordionGroupElement;
+}
 export interface UaiAutocompleteCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiAutocompleteElement;
@@ -8355,6 +8781,14 @@ export interface UaiLineChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiLineChartElement;
 }
+export interface UaiListCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiListElement;
+}
+export interface UaiListItemCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiListItemElement;
+}
 export interface UaiModalCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiModalElement;
@@ -8421,6 +8855,9 @@ declare global {
         "bdsAccordionOpen": void;
         "bdsAccordionClose": void;
     }
+    /**
+     * @deprecated Use uai-accordion with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsAccordionElement extends Components.BdsAccordion, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsAccordionElementEventMap>(type: K, listener: (this: HTMLBdsAccordionElement, ev: BdsAccordionCustomEvent<HTMLBdsAccordionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8435,6 +8872,9 @@ declare global {
         prototype: HTMLBdsAccordionElement;
         new (): HTMLBdsAccordionElement;
     };
+    /**
+     * @deprecated Use uai-accordion-body with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsAccordionBodyElement extends Components.BdsAccordionBody, HTMLStencilElement {
     }
     var HTMLBdsAccordionBodyElement: {
@@ -8445,6 +8885,9 @@ declare global {
         "bdsAccordionCloseAll": void;
         "bdsAccordionOpenAll": void;
     }
+    /**
+     * @deprecated Use uai-accordion-group with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsAccordionGroupElement extends Components.BdsAccordionGroup, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsAccordionGroupElementEventMap>(type: K, listener: (this: HTMLBdsAccordionGroupElement, ev: BdsAccordionGroupCustomEvent<HTMLBdsAccordionGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8459,6 +8902,9 @@ declare global {
         prototype: HTMLBdsAccordionGroupElement;
         new (): HTMLBdsAccordionGroupElement;
     };
+    /**
+     * @deprecated Use uai-accordion-header with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsAccordionHeaderElement extends Components.BdsAccordionHeader, HTMLStencilElement {
     }
     var HTMLBdsAccordionHeaderElement: {
@@ -9171,6 +9617,9 @@ declare global {
   }[];
         "bdsClickActionsButtons": any;
     }
+    /**
+     * @deprecated Use uai-list with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsListElement extends Components.BdsList, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsListElementEventMap>(type: K, listener: (this: HTMLBdsListElement, ev: BdsListCustomEvent<HTMLBdsListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9199,6 +9648,9 @@ declare global {
     elementButton: EventTarget;
   };
     }
+    /**
+     * @deprecated Use uai-list-item with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsListItemElement extends Components.BdsListItem, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsListItemElementEventMap>(type: K, listener: (this: HTMLBdsListItemElement, ev: BdsListItemCustomEvent<HTMLBdsListItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9213,6 +9665,9 @@ declare global {
         prototype: HTMLBdsListItemElement;
         new (): HTMLBdsListItemElement;
     };
+    /**
+     * @deprecated Use uai-list-item-content with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsListItemContentElement extends Components.BdsListItemContent, HTMLStencilElement {
     }
     var HTMLBdsListItemContentElement: {
@@ -9570,6 +10025,9 @@ declare global {
         prototype: HTMLBdsSidebarElement;
         new (): HTMLBdsSidebarElement;
     };
+    /**
+     * @deprecated Use uai-skeleton with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsSkeletonElement extends Components.BdsSkeleton, HTMLStencilElement {
     }
     var HTMLBdsSkeletonElement: {
@@ -9846,6 +10304,74 @@ declare global {
     var HTMLBdsWarningElement: {
         prototype: HTMLBdsWarningElement;
         new (): HTMLBdsWarningElement;
+    };
+    interface HTMLUaiAccordionElementEventMap {
+        "uaiToggle": { value: boolean };
+        "uaiAccordionOpen": void;
+        "uaiAccordionClose": void;
+    }
+    /**
+     * One expandable section: a uai-accordion-header that toggles a uai-accordion-body. Use it alone or inside
+     * uai-accordion-group; pair each item with one header and one body; avoid hiding content the user needs to compare.
+     * The open state lives here. The header and the body only show it: their own methods ask this element.
+     */
+    interface HTMLUaiAccordionElement extends Components.UaiAccordion, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiAccordionElementEventMap>(type: K, listener: (this: HTMLUaiAccordionElement, ev: UaiAccordionCustomEvent<HTMLUaiAccordionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiAccordionElementEventMap>(type: K, listener: (this: HTMLUaiAccordionElement, ev: UaiAccordionCustomEvent<HTMLUaiAccordionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiAccordionElement: {
+        prototype: HTMLUaiAccordionElement;
+        new (): HTMLUaiAccordionElement;
+    };
+    /**
+     * Content of a uai-accordion, shown while the item is open. Its height follows the content, also when the content
+     * changes while open, and its padding follows the size of the header. Use one per accordion, after the header; pair it with uai-accordion-header; avoid fixed heights.
+     */
+    interface HTMLUaiAccordionBodyElement extends Components.UaiAccordionBody, HTMLStencilElement {
+    }
+    var HTMLUaiAccordionBodyElement: {
+        prototype: HTMLUaiAccordionBodyElement;
+        new (): HTMLUaiAccordionBodyElement;
+    };
+    interface HTMLUaiAccordionGroupElementEventMap {
+        "uaiAccordionCloseAll": void;
+        "uaiAccordionOpenAll": void;
+    }
+    /**
+     * Stack of uai-accordion items that share the collapse rule and the divisor. Use it for two or more related
+     * sections; pair it with uai-accordion items; avoid nesting groups inside items.
+     * Its items are the uai-accordion elements whose closest group is this one, with no other accordion between them.
+     */
+    interface HTMLUaiAccordionGroupElement extends Components.UaiAccordionGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiAccordionGroupElementEventMap>(type: K, listener: (this: HTMLUaiAccordionGroupElement, ev: UaiAccordionGroupCustomEvent<HTMLUaiAccordionGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiAccordionGroupElementEventMap>(type: K, listener: (this: HTMLUaiAccordionGroupElement, ev: UaiAccordionGroupCustomEvent<HTMLUaiAccordionGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiAccordionGroupElement: {
+        prototype: HTMLUaiAccordionGroupElement;
+        new (): HTMLUaiAccordionGroupElement;
+    };
+    /**
+     * Heading of a uai-accordion. The toggle (leading, title and default slot) is the only element with role="button":
+     * click, Enter or Space toggle the item. The actions slot sits outside it, so its buttons are never nested
+     * interactive content. Use one per accordion, before the body; pair it with accordionTitle; avoid more than two actions.
+     */
+    interface HTMLUaiAccordionHeaderElement extends Components.UaiAccordionHeader, HTMLStencilElement {
+    }
+    var HTMLUaiAccordionHeaderElement: {
+        prototype: HTMLUaiAccordionHeaderElement;
+        new (): HTMLUaiAccordionHeaderElement;
     };
     interface HTMLUaiAutocompleteElementEventMap {
         "uaiChange": UaiAutocompleteChange;
@@ -10133,7 +10659,8 @@ declare global {
      * between them and previews the period under the pointer. The choice is a draft until Apply; Reset clears it and
      * closing without applying discards it. Dates are ISO YYYY-MM-DD. Use it for filters and reports over a period, or
      * when the choice should be confirmed. Pair with a visible label. Avoid it for a single date typed in a form (use
-     * uai-input-date). Wrap the app in UaiThemeProvider.
+     * uai-input-date). Wrap the app in UaiThemeProvider. To open only the panel from a button of the page (such as a
+     * "Custom" option of a uai-button-group), set trigger to the id of that button: the field is not shown.
      */
     interface HTMLUaiDatepickerElement extends Components.UaiDatepicker, HTMLStencilElement {
         addEventListener<K extends keyof HTMLUaiDatepickerElementEventMap>(type: K, listener: (this: HTMLUaiDatepickerElement, ev: UaiDatepickerCustomEvent<HTMLUaiDatepickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10180,6 +10707,17 @@ declare global {
     var HTMLUaiEmojiElement: {
         prototype: HTMLUaiEmojiElement;
         new (): HTMLUaiEmojiElement;
+    };
+    /**
+     * Empty or error state of a page, panel, card or list: a decorative icon, a title, a short description and optional actions.
+     * Use when a region has nothing to show or failed to load; pair with uai-button in the actions slot and uai-paper around a page state;
+     * avoid it for loading (use a skeleton) and for transient feedback (use a toast).
+     */
+    interface HTMLUaiEmptyStateElement extends Components.UaiEmptyState, HTMLStencilElement {
+    }
+    var HTMLUaiEmptyStateElement: {
+        prototype: HTMLUaiEmptyStateElement;
+        new (): HTMLUaiEmptyStateElement;
     };
     interface HTMLUaiFilterBarElementEventMap {
         "uaiPeriodChange": { id: string; label: string };
@@ -10495,6 +11033,69 @@ declare global {
         prototype: HTMLUaiLineChartElement;
         new (): HTMLUaiLineChartElement;
     };
+    interface HTMLUaiListElementEventMap {
+        "uaiListCheckboxChange": UaiListChangeDetail[];
+        "uaiListRadioChange": UaiListChangeDetail;
+        "uaiListSwitchChange": UaiListChangeDetail[];
+        "uaiClickActionsButtons": UaiListActionButtonDetail;
+        "uaiClickActionsButton": UaiListActionButtonDetail;
+    }
+    /**
+     * List of uai-list-item rows, from data or from child elements. Use for plain lists and for single (radio),
+     * multiple (checkbox) or on/off (switch) selection; pair with typeList; avoid it for tabular data (use uai-table).
+     * The host has the list role (radiogroup when typeList is radio) and each row the listitem role.
+     */
+    interface HTMLUaiListElement extends Components.UaiList, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiListElementEventMap>(type: K, listener: (this: HTMLUaiListElement, ev: UaiListCustomEvent<HTMLUaiListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiListElementEventMap>(type: K, listener: (this: HTMLUaiListElement, ev: UaiListCustomEvent<HTMLUaiListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiListElement: {
+        prototype: HTMLUaiListElement;
+        new (): HTMLUaiListElement;
+    };
+    interface HTMLUaiListItemElementEventMap {
+        "uaiChecked": UaiListItemCheckedDetail;
+        "uaiClickActionButtom": UaiListActionButtonDetail;
+        "uaiClickActionButton": UaiListActionButtonDetail;
+    }
+    /**
+     * One row of a uai-list: text with optional avatar or icon, chips, action buttons and a checkbox, radio or
+     * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
+     * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
+     * role; Enter and Space do the same as a click.
+     * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
+     * the DOM for screen readers and in the title attribute for a native tooltip.
+     */
+    interface HTMLUaiListItemElement extends Components.UaiListItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiListItemElementEventMap>(type: K, listener: (this: HTMLUaiListItemElement, ev: UaiListItemCustomEvent<HTMLUaiListItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiListItemElementEventMap>(type: K, listener: (this: HTMLUaiListItemElement, ev: UaiListItemCustomEvent<HTMLUaiListItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiListItemElement: {
+        prototype: HTMLUaiListItemElement;
+        new (): HTMLUaiListItemElement;
+    };
+    /**
+     * Flex wrapper for custom content inside a uai-list-item slot. Use to stack or align extra content; pair with
+     * the content-area or action-area slots; avoid it for whole page layouts (use uai-grid).
+     */
+    interface HTMLUaiListItemContentElement extends Components.UaiListItemContent, HTMLStencilElement {
+    }
+    var HTMLUaiListItemContentElement: {
+        prototype: HTMLUaiListItemContentElement;
+        new (): HTMLUaiListItemContentElement;
+    };
     /**
      * Brand logo from the versioned asset catalog in blip-tokens. Set the host width to control its size;
      * the SVG keeps the aspect ratio from its viewBox. Use aria-label for a meaningful logo, or omit it when decorative.
@@ -10748,6 +11349,18 @@ declare global {
     var HTMLUaiSelectOptionElement: {
         prototype: HTMLUaiSelectOptionElement;
         new (): HTMLUaiSelectOptionElement;
+    };
+    /**
+     * Placeholder shape shown while content loads. Use one per element that is still loading, sized like the
+     * final content; pair with a container that has role="status" and aria-busy="true"; avoid it for loading
+     * that has no layout to anticipate (use a spinner) and avoid nesting interactive content inside it.
+     * The host is aria-hidden: the skeleton is decorative and the loading state is announced by its container.
+     */
+    interface HTMLUaiSkeletonElement extends Components.UaiSkeleton, HTMLStencilElement {
+    }
+    var HTMLUaiSkeletonElement: {
+        prototype: HTMLUaiSkeletonElement;
+        new (): HTMLUaiSkeletonElement;
     };
     /**
      * Compact responsive trend sparkline rendered in SVG without axes.
@@ -11024,7 +11637,7 @@ declare global {
     };
     /**
      * Text with the UAI type scale. variant and bold are the Figma text styles (heading/lg/semibold is variant="heading-lg" bold="semibold");
-     * tag sets the HTML element, so use h1-h4 for titles. Default: body-base, regular, <p>. Wrap the app in UaiThemeProvider.
+     * tag sets the HTML element, so use h1-h6 for titles. Default: body-base, regular, <p>. Wrap the app in UaiThemeProvider.
      */
     interface HTMLUaiTypoElement extends Components.UaiTypo, HTMLStencilElement {
     }
@@ -11138,6 +11751,10 @@ declare global {
         "bds-typo": HTMLBdsTypoElement;
         "bds-upload": HTMLBdsUploadElement;
         "bds-warning": HTMLBdsWarningElement;
+        "uai-accordion": HTMLUaiAccordionElement;
+        "uai-accordion-body": HTMLUaiAccordionBodyElement;
+        "uai-accordion-group": HTMLUaiAccordionGroupElement;
+        "uai-accordion-header": HTMLUaiAccordionHeaderElement;
         "uai-autocomplete": HTMLUaiAutocompleteElement;
         "uai-avatar": HTMLUaiAvatarElement;
         "uai-badge": HTMLUaiBadgeElement;
@@ -11157,6 +11774,7 @@ declare global {
         "uai-datepicker": HTMLUaiDatepickerElement;
         "uai-dropdown": HTMLUaiDropdownElement;
         "uai-emoji": HTMLUaiEmojiElement;
+        "uai-empty-state": HTMLUaiEmptyStateElement;
         "uai-filter-bar": HTMLUaiFilterBarElement;
         "uai-grid": HTMLUaiGridElement;
         "uai-icon": HTMLUaiIconElement;
@@ -11170,6 +11788,9 @@ declare global {
         "uai-input-phone": HTMLUaiInputPhoneElement;
         "uai-input-time": HTMLUaiInputTimeElement;
         "uai-line-chart": HTMLUaiLineChartElement;
+        "uai-list": HTMLUaiListElement;
+        "uai-list-item": HTMLUaiListItemElement;
+        "uai-list-item-content": HTMLUaiListItemContentElement;
         "uai-logo": HTMLUaiLogoElement;
         "uai-modal": HTMLUaiModalElement;
         "uai-modal-action": HTMLUaiModalActionElement;
@@ -11186,6 +11807,7 @@ declare global {
         "uai-section-title": HTMLUaiSectionTitleElement;
         "uai-select": HTMLUaiSelectElement;
         "uai-select-option": HTMLUaiSelectOptionElement;
+        "uai-skeleton": HTMLUaiSkeletonElement;
         "uai-sparkline": HTMLUaiSparklineElement;
         "uai-step": HTMLUaiStepElement;
         "uai-stepper": HTMLUaiStepperElement;
@@ -11209,6 +11831,9 @@ declare global {
 declare namespace LocalJSX {
     type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
 
+    /**
+     * @deprecated Use uai-accordion with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordion {
         /**
           * @default true
@@ -11222,6 +11847,9 @@ declare namespace LocalJSX {
          */
         "startOpen"?: boolean;
     }
+    /**
+     * @deprecated Use uai-accordion-body with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordionBody {
         /**
           * Data test is the prop to specifically test the component action object.
@@ -11229,6 +11857,9 @@ declare namespace LocalJSX {
          */
         "dataTest"?: string;
     }
+    /**
+     * @deprecated Use uai-accordion-group with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordionGroup {
         /**
           * @default 'single'
@@ -11241,6 +11872,9 @@ declare namespace LocalJSX {
         "onBdsAccordionCloseAll"?: (event: BdsAccordionGroupCustomEvent<void>) => void;
         "onBdsAccordionOpenAll"?: (event: BdsAccordionGroupCustomEvent<void>) => void;
     }
+    /**
+     * @deprecated Use uai-accordion-header with UaiThemeProvider for tokenized styling.
+     */
     interface BdsAccordionHeader {
         /**
           * Accordion Title. Used to add title in header accordion.
@@ -13368,6 +14002,9 @@ declare namespace LocalJSX {
          */
         "value"?: string | null;
     }
+    /**
+     * @deprecated Use uai-list with UaiThemeProvider for tokenized styling.
+     */
     interface BdsList {
         /**
           * The Data of the list Should be passed this way: data='[{"value": "01","text": "Text","secondaryText": "Secondary Text","avatarName": "","avatarThumbnail": "","checked"="true","icon": "settings-builder"}, {"value": "02","text": "Text","secondaryText": "Secondary Text","avatarName": "","avatarThumbnail": "","checked"="false","icon": "settings-builder",}]' Data can also be passed as child by using bds-list-item component, but passing as a child you may have some compatibility problems with Angular.
@@ -13420,6 +14057,9 @@ declare namespace LocalJSX {
          */
         "value"?: string;
     }
+    /**
+     * @deprecated Use uai-list-item with UaiThemeProvider for tokenized styling.
+     */
     interface BdsListItem {
         /**
           * The actions buttons on the component Should be passed this way: actions-buttons='["copy", "settings-general", "more-options-horizontal"]'
@@ -13514,6 +14154,9 @@ declare namespace LocalJSX {
          */
         "value"?: string;
     }
+    /**
+     * @deprecated Use uai-list-item-content with UaiThemeProvider for tokenized styling.
+     */
     interface BdsListItemContent {
         /**
           * @default 'flex-start'
@@ -14510,6 +15153,9 @@ declare namespace LocalJSX {
          */
         "width"?: number;
     }
+    /**
+     * @deprecated Use uai-skeleton with UaiThemeProvider for tokenized styling.
+     */
     interface BdsSkeleton {
         /**
           * Data test is the prop to specifically test the component action object.
@@ -15121,6 +15767,133 @@ declare namespace LocalJSX {
     interface BdsWarning {
     }
     /**
+     * One expandable section: a uai-accordion-header that toggles a uai-accordion-body. Use it alone or inside
+     * uai-accordion-group; pair each item with one header and one body; avoid hiding content the user needs to compare.
+     * The open state lives here. The header and the body only show it: their own methods ask this element.
+     */
+    interface UaiAccordion {
+        /**
+          * Line below the item. Use to separate stacked items; pair with the group divisor, which is the default inside a group; set the attribute explicitly to override the group.
+          * @default true
+         */
+        "divisor"?: boolean;
+        /**
+          * Emitted whenever the item closes, also when a single group closes it. Use to release content; pair with uaiAccordionOpen; avoid opening other items from the handler.
+         */
+        "onUaiAccordionClose"?: (event: UaiAccordionCustomEvent<void>) => void;
+        /**
+          * Emitted whenever the item opens, startOpen included. Use to load content lazily; pair with uaiAccordionClose; avoid reopening the item from the handler.
+         */
+        "onUaiAccordionOpen"?: (event: UaiAccordionCustomEvent<void>) => void;
+        /**
+          * Emitted on every toggle: header click, Enter, Space and toggle(). Use to track the user's choice; pair with uaiAccordionOpen/Close for every change; avoid expecting it from open() or close().
+         */
+        "onUaiToggle"?: (event: UaiAccordionCustomEvent<{ value: boolean }>) => void;
+        /**
+          * Opens the item when it loads. Use for the section the user needs first; pair with collapse="single", where only the first item with startOpen opens; avoid changing it after load, which has no effect.
+          * @default false
+         */
+        "startOpen"?: boolean;
+    }
+    /**
+     * Content of a uai-accordion, shown while the item is open. Its height follows the content, also when the content
+     * changes while open, and its padding follows the size of the header. Use one per accordion, after the header; pair it with uai-accordion-header; avoid fixed heights.
+     */
+    interface UaiAccordionBody {
+        /**
+          * Test selector on the content box. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Open state mirrored from the owning uai-accordion.
+          * @default false
+         */
+        "expanded"?: boolean;
+        /**
+          * Size copied from the header by the owning uai-accordion; the body has no size of its own.
+          * @default 'standard'
+         */
+        "size"?: UaiAccordionHeaderSize;
+    }
+    /**
+     * Stack of uai-accordion items that share the collapse rule and the divisor. Use it for two or more related
+     * sections; pair it with uai-accordion items; avoid nesting groups inside items.
+     * Its items are the uai-accordion elements whose closest group is this one, with no other accordion between them.
+     */
+    interface UaiAccordionGroup {
+        /**
+          * single: opening an item closes the others; multiple: each item is independent. Use single for long sections; pair multiple with openAll and closeAll; avoid single when users compare sections.
+          * @default 'single'
+         */
+        "collapse"?: UaiAccordionCollapse;
+        /**
+          * Default line below every item. Use to separate stacked items; pair with the item divisor attribute, which overrides it; avoid turning it off without other separation.
+          * @default true
+         */
+        "divisor"?: boolean;
+        /**
+          * Emitted when closeAll() is called. Use to sync controls outside the group; pair with closeAll; avoid expecting it when a single group closes the other items.
+         */
+        "onUaiAccordionCloseAll"?: (event: UaiAccordionGroupCustomEvent<void>) => void;
+        /**
+          * Emitted when openAll() is called. Use to sync controls outside the group; pair with openAll; avoid opening items from the handler.
+         */
+        "onUaiAccordionOpenAll"?: (event: UaiAccordionGroupCustomEvent<void>) => void;
+    }
+    /**
+     * Heading of a uai-accordion. The toggle (leading, title and default slot) is the only element with role="button":
+     * click, Enter or Space toggle the item. The actions slot sits outside it, so its buttons are never nested
+     * interactive content. Use one per accordion, before the body; pair it with accordionTitle; avoid more than two actions.
+     */
+    interface UaiAccordionHeader {
+        /**
+          * Title of the section, on one line with ellipsis. Use a short name; pair with icon or avatar when it helps scanning; avoid long sentences.
+          * @default null
+         */
+        "accordionTitle"?: string;
+        /**
+          * Avatar name; the avatar takes priority over icon. Use for people or bots; pair with avatarThumb; avoid it together with icon.
+          * @default null
+         */
+        "avatarName"?: string;
+        /**
+          * Avatar image URL; the avatar takes priority over icon. Use with avatarName as fallback; pair with avatarName; avoid decorative images.
+          * @default null
+         */
+        "avatarThumb"?: string;
+        /**
+          * Ids of the bodies this header controls, set by the owning uai-accordion.
+          * @default null
+         */
+        "controls"?: string;
+        /**
+          * Test selector on the header row. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Open state mirrored from the owning uai-accordion.
+          * @default false
+         */
+        "expanded"?: boolean;
+        /**
+          * Leading UAI icon name, shown only without avatar. Use to identify the section; pair with accordionTitle; avoid icons without meaning.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Color of the icon and the arrow: 'inherit', a UAI icon color (e.g. content-secondary) or a CSS color. Use the content colors; pair with icon; avoid color as the only meaning.
+          * @default 'inherit'
+         */
+        "iconColor"?: string;
+        /**
+          * Header size: standard (64 pixels, default) or short (40 pixels, for dense UIs). The body follows it. Use short in inspectors and side panels; pair with size="short" actions; avoid mixing sizes in one group.
+          * @default 'standard'
+         */
+        "size"?: UaiAccordionHeaderSize;
+    }
+    /**
      * Field to choose from a long list by typing to search it. With selectionType "single" (default) the person picks one
      * option and the field shows its label; with "multiple" the options are checkboxes and the field shows how many are
      * checked. It takes part in native forms: give it a name to submit the value (each checked value in a multiple
@@ -15543,6 +16316,11 @@ declare namespace LocalJSX {
      */
     interface UaiButton {
         /**
+          * Ids of the elements the button controls, separated by spaces, such as the uai-datepicker it opens. Use on activators of a panel; pair with aria-expanded; avoid on buttons that do not control another element. The ids are looked up in the button's document or shadow root.
+          * @default null
+         */
+        "ariaControls"?: string;
+        /**
           * Expansion state of a controlled panel. Use on disclosure actions; pair with an overlay; avoid on unrelated buttons.
           * @default null
          */
@@ -15906,7 +16684,8 @@ declare namespace LocalJSX {
      * between them and previews the period under the pointer. The choice is a draft until Apply; Reset clears it and
      * closing without applying discards it. Dates are ISO YYYY-MM-DD. Use it for filters and reports over a period, or
      * when the choice should be confirmed. Pair with a visible label. Avoid it for a single date typed in a form (use
-     * uai-input-date). Wrap the app in UaiThemeProvider.
+     * uai-input-date). Wrap the app in UaiThemeProvider. To open only the panel from a button of the page (such as a
+     * "Custom" option of a uai-button-group), set trigger to the id of that button: the field is not shown.
      */
     interface UaiDatepicker {
         /**
@@ -16040,6 +16819,10 @@ declare namespace LocalJSX {
          */
         "startDateLimit"?: string;
         /**
+          * Id of an element of the page (in the same document or shadow root) that opens the panel, such as a uai-button or a native button. With it, the field, its label and its message are not shown: a click on that element opens and closes the panel, the panel is placed against it, the focus goes back to it on close, and it gets aria-haspopup, aria-expanded and aria-controls. Use it when the period is chosen from a button, such as the "Custom" option of a uai-button-group; pair it with an aria-label on the button. Avoid it for a form field (keep the field).
+         */
+        "trigger"?: string;
+        /**
           * One date or a period. Can be one of: 'single' (default), 'period'.
           * @default 'single'
          */
@@ -16118,6 +16901,48 @@ declare namespace LocalJSX {
           * Emoji name as listed in the blip-tokens asset catalog.
          */
         "name"?: string;
+    }
+    /**
+     * Empty or error state of a page, panel, card or list: a decorative icon, a title, a short description and optional actions.
+     * Use when a region has nothing to show or failed to load; pair with uai-button in the actions slot and uai-paper around a page state;
+     * avoid it for loading (use a skeleton) and for transient feedback (use a toast).
+     */
+    interface UaiEmptyState {
+        /**
+          * Test selector on the host (data-test). Use for automation; pair with semantic queries. Avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Short supporting text. Use it to say what the person can do now; the default slot replaces it. Avoid long paragraphs.
+          * @default null
+         */
+        "description"?: string;
+        /**
+          * Visible title (required). Use a short sentence that says what happened, without a final period; avoid generic titles such as "Erro".
+          * @default null
+         */
+        "heading"?: string;
+        /**
+          * Semantic element of the title; the look is always title-sm semibold. Use the level that fits the page outline; avoid choosing it by size.
+          * @default 'h2'
+         */
+        "headingTag"?: UaiEmptyStateHeadingTag;
+        /**
+          * UAI icon name, always decorative. Use one that matches the situation; without it, 'message-ballon' (neutral) or 'error' (error) is used. Avoid icons that carry meaning the text does not.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * 'error' tints the icon with feedback-error and announces the state with role="alert". Use it for load failures; pair the title with what failed; avoid color alone to convey it.
+          * @default 'neutral'
+         */
+        "tone"?: UaiEmptyStateTone;
+        /**
+          * Density: 'page' for a page or panel, 'inline' for a narrow column, card or side list. Use the one that fits the region; avoid 'page' in narrow columns.
+          * @default 'page'
+         */
+        "variant"?: UaiEmptyStateVariant;
     }
     /**
      * Composite analytical filter toolbar combining period presets, quick search, active filter chips, and a two-level category popover.
@@ -17745,6 +18570,173 @@ declare namespace LocalJSX {
         "xKey"?: string;
     }
     /**
+     * List of uai-list-item rows, from data or from child elements. Use for plain lists and for single (radio),
+     * multiple (checkbox) or on/off (switch) selection; pair with typeList; avoid it for tabular data (use uai-table).
+     * The host has the list role (radiogroup when typeList is radio) and each row the listitem role.
+     */
+    interface UaiList {
+        /**
+          * Rows as a JSON string or an array: data='[{"value": "01","text": "Text","secondaryText": "Secondary Text","avatarName": "","avatarThumbnail": "","checked": true,"icon": "settings-builder"}]'. Use for lists built from data, also in Angular; pair with typeList. When set, child uai-list-item elements are ignored.
+         */
+        "data"?: string | UaiListData[];
+        /**
+          * Same as uaiClickActionsButtons, with the corrected spelling; both are emitted with the same detail. Use in new code; avoid listening to both.
+         */
+        "onUaiClickActionsButton"?: (event: UaiListCustomEvent<UaiListActionButtonDetail>) => void;
+        /**
+          * An action button of a data row was clicked; name kept from bdsClickActionsButtons. detail: value, icon and elementButton. Use with data; pair with actionsButtons.
+         */
+        "onUaiClickActionsButtons"?: (event: UaiListCustomEvent<UaiListActionButtonDetail>) => void;
+        /**
+          * A checkbox row changed by user interaction. detail: every checked checkbox row. Use to keep the selection; pair with typeList checkbox.
+         */
+        "onUaiListCheckboxChange"?: (event: UaiListCustomEvent<UaiListChangeDetail[]>) => void;
+        /**
+          * A radio row was selected by user interaction. detail: the selected row. Use to keep the selection; pair with value.
+         */
+        "onUaiListRadioChange"?: (event: UaiListCustomEvent<UaiListChangeDetail>) => void;
+        /**
+          * A switch row changed by user interaction. detail: every switch row that is on. Use to keep the settings; pair with typeList switch.
+         */
+        "onUaiListSwitchChange"?: (event: UaiListCustomEvent<UaiListChangeDetail[]>) => void;
+        /**
+          * Control of every row: checkbox, radio, switch or default. Use to make the whole list selectable; pair with the change events. When null, each row keeps its own typeList.
+          * @default null
+         */
+        "typeList"?: UaiListTypeList;
+        /**
+          * Value of the selected radio row. Use to read or set the selection of a radio list; pair with uaiListRadioChange. Avoid it in other list types.
+         */
+        "value"?: string;
+    }
+    /**
+     * One row of a uai-list: text with optional avatar or icon, chips, action buttons and a checkbox, radio or
+     * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
+     * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
+     * role; Enter and Space do the same as a click.
+     * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
+     * the DOM for screen readers and in the title attribute for a native tooltip.
+     */
+    interface UaiListItem {
+        /**
+          * UAI icon names of the action buttons on the right, as a JSON string or an array: actions-buttons='["copy", "settings-general", "more-options-horizontal"]'. Use with typeList null or default; pair with uaiClickActionButtom. Avoid them with controls: they are not shown.
+          * @default []
+         */
+        "actionsButtons"?: string | string[];
+        /**
+          * Highlights the row as the current one: selected overlay, solid icon and bold text. Use for the current item; pair with navigation. Avoid it to mean checked.
+          * @default false
+         */
+        "active"?: boolean;
+        /**
+          * Name shown as avatar initials. Use for people or entities; pair with avatarThumbnail. Avoid it together with icon: the avatar wins.
+          * @default null
+         */
+        "avatarName"?: string;
+        /**
+          * Avatar photo URL. Use for people; pair with avatarName as fallback. Avoid decorative images.
+          * @default null
+         */
+        "avatarThumbnail"?: string;
+        /**
+          * Rounds the row corners with radius/md. Use for rows that float on a surface; pair with spacing between rows. Avoid it in full-bleed lists.
+          * @default false
+         */
+        "borderRadius"?: boolean;
+        /**
+          * Selected state of the control. Use with typeList checkbox, radio or switch; pair with uaiChecked. Avoid it on default rows, where it has no visual.
+          * @default false
+         */
+        "checked"?: boolean;
+        /**
+          * Chips shown after the text, as a JSON string or an array: chips='["chip1", "chip2"]'. Use for short tags; pair with text. Avoid long labels: they are cut with a tooltip.
+          * @default []
+         */
+        "chips"?: string | string[];
+        /**
+          * Shows the hover and pressed states and makes the row focusable. Use when the row does something on click; pair with a click handler. Controls are always clickable.
+          * @default false
+         */
+        "clickable"?: boolean;
+        /**
+          * Test selector on the row. Use for automation; pair with semantic queries. Avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * UAI icon name shown before the text; solid when active. Use to identify the row type; pair with text. Avoid it with an avatar, which takes priority.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Checked state changed by a click, Enter or Space. Use detail.checked; pair with checked. Not emitted for changes made by code.
+         */
+        "onUaiChecked"?: (event: UaiListItemCustomEvent<UaiListItemCheckedDetail>) => void;
+        /**
+          * Click on an action button; name kept from bdsClickActionButtom. Use detail.icon to know the button; pair with actionsButtons. Avoid toggling checked in it.
+         */
+        "onUaiClickActionButtom"?: (event: UaiListItemCustomEvent<UaiListActionButtonDetail>) => void;
+        /**
+          * Same as uaiClickActionButtom, with the corrected spelling; both are emitted with the same detail. Use in new code; pair with actionsButtons. Avoid listening to both.
+         */
+        "onUaiClickActionButton"?: (event: UaiListItemCustomEvent<UaiListActionButtonDetail>) => void;
+        /**
+          * Supporting text below the main text. Use for details; pair with text. Avoid repeating the main text.
+          * @default null
+         */
+        "secondaryText"?: string;
+        /**
+          * Row padding: tall, standard or short. Use standard by default; pair with the density of the screen. Avoid mixing sizes in one list.
+          * @default 'standard'
+         */
+        "size"?: UaiListItemSize;
+        /**
+          * Main text of the row. Use a short label; pair with secondaryText for details. Avoid long paragraphs.
+          * @default null
+         */
+        "text"?: string;
+        /**
+          * Control of the row: checkbox and radio on the left, switch on the right; default or null has none. Use the same value in every row of a list; pair with uai-list typeList. Avoid mixing controls in one list.
+          * @default null
+         */
+        "typeList"?: UaiListTypeList;
+        /**
+          * Row identifier sent in the events. Use a unique value per list; pair with uai-list value for radios. Avoid duplicates.
+          * @default null
+         */
+        "value"?: string;
+    }
+    /**
+     * Flex wrapper for custom content inside a uai-list-item slot. Use to stack or align extra content; pair with
+     * the content-area or action-area slots; avoid it for whole page layouts (use uai-grid).
+     */
+    interface UaiListItemContent {
+        /**
+          * Cross-axis alignment. Use flex-start by default; pair with direction. Avoid stretch with icons.
+          * @default 'flex-start'
+         */
+        "alignItems"?: alignItems;
+        /**
+          * Flex direction of the content. Use column for stacked text; pair with gap. Avoid reverse directions for reading order.
+          * @default 'column'
+         */
+        "direction"?: direction;
+        /**
+          * Wrapping of the content. Use wrap by default; pair with gap. Avoid nowrap with long content.
+          * @default 'wrap'
+         */
+        "flexWrap"?: flexWrap;
+        /**
+          * Space between children, in the uai-grid gap scale. Use for separated content; pair with direction. Avoid margins on the children.
+         */
+        "gap"?: gap1;
+        /**
+          * Main-axis alignment. Use flex-start by default; pair with direction. Avoid space-around in narrow rows.
+          * @default 'flex-start'
+         */
+        "justifyContent"?: justifyContent2;
+    }
+    /**
      * Brand logo from the versioned asset catalog in blip-tokens. Set the host width to control its size;
      * the SVG keeps the aspect ratio from its viewBox. Use aria-label for a meaningful logo, or omit it when decorative.
      */
@@ -18553,6 +19545,34 @@ declare namespace LocalJSX {
           * Value submitted and emitted when the option is chosen. Use a short stable string; pair with the label text; avoid duplicates inside one select.
          */
         "value": string;
+    }
+    /**
+     * Placeholder shape shown while content loads. Use one per element that is still loading, sized like the
+     * final content; pair with a container that has role="status" and aria-busy="true"; avoid it for loading
+     * that has no layout to anticipate (use a spinner) and avoid nesting interactive content inside it.
+     * The host is aria-hidden: the skeleton is decorative and the loading state is announced by its container.
+     */
+    interface UaiSkeleton {
+        /**
+          * Test selector on the placeholder surface. Use for automation; pair with semantic queries. Avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Height as any CSS length, applied inline. Defaults to the bds-skeleton height. Use the height of the content being loaded; pair with width; avoid lengths below the minimum size.
+          * @default `${BDS_DEFAULT_HEIGHT}px`
+         */
+        "height"?: string;
+        /**
+          * Corner shape: square (radius/md) or circle (radius/full). Use circle for avatars; pair with equal width and height; avoid other values, which render as square.
+          * @default 'square'
+         */
+        "shape"?: UaiSkeletonShape;
+        /**
+          * Width as any CSS length, applied inline. Use 100% for text lines and fixed sizes for media; pair with height; avoid widths below the minimum size.
+          * @default '100%'
+         */
+        "width"?: string;
     }
     /**
      * Compact responsive trend sparkline rendered in SVG without axes.
@@ -19364,7 +20384,7 @@ declare namespace LocalJSX {
     }
     /**
      * Text with the UAI type scale. variant and bold are the Figma text styles (heading/lg/semibold is variant="heading-lg" bold="semibold");
-     * tag sets the HTML element, so use h1-h4 for titles. Default: body-base, regular, <p>. Wrap the app in UaiThemeProvider.
+     * tag sets the HTML element, so use h1-h6 for titles. Default: body-base, regular, <p>. Wrap the app in UaiThemeProvider.
      */
     interface UaiTypo {
         /**
@@ -20267,6 +21287,30 @@ declare namespace LocalJSX {
         "dtButtonDelete": string;
         "showListPreview": boolean;
     }
+    interface UaiAccordionAttributes {
+        "startOpen": boolean;
+        "divisor": boolean;
+    }
+    interface UaiAccordionBodyAttributes {
+        "dataTest": string;
+        "expanded": boolean;
+        "size": UaiAccordionHeaderSize;
+    }
+    interface UaiAccordionGroupAttributes {
+        "collapse": UaiAccordionCollapse;
+        "divisor": boolean;
+    }
+    interface UaiAccordionHeaderAttributes {
+        "accordionTitle": string;
+        "icon": string;
+        "iconColor": string;
+        "avatarName": string;
+        "avatarThumb": string;
+        "size": UaiAccordionHeaderSize;
+        "dataTest": string;
+        "expanded": boolean;
+        "controls": string;
+    }
     interface UaiAutocompleteAttributes {
         "name": string;
         "options": string | UaiAutocompleteOption[];
@@ -20368,6 +21412,7 @@ declare namespace LocalJSX {
         "ariaLabel": string;
         "ariaExpanded": 'true' | 'false';
         "ariaHaspopup": 'true' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog';
+        "ariaControls": string;
         "dataTest": string;
     }
     interface UaiButtonGroupAttributes {
@@ -20437,6 +21482,7 @@ declare namespace LocalJSX {
         "danger": boolean;
         "errorMessage": string;
         "ariaLabel": string;
+        "trigger": string;
         "dtInputStart": string;
         "dtInputEnd": string;
         "dtOutzone": string;
@@ -20458,6 +21504,15 @@ declare namespace LocalJSX {
     interface UaiEmojiAttributes {
         "name": string;
         "ariaLabel": string;
+        "dataTest": string;
+    }
+    interface UaiEmptyStateAttributes {
+        "variant": UaiEmptyStateVariant;
+        "tone": UaiEmptyStateTone;
+        "icon": string;
+        "heading": string;
+        "headingTag": UaiEmptyStateHeadingTag;
+        "description": string;
         "dataTest": string;
     }
     interface UaiFilterBarAttributes {
@@ -20764,6 +21819,35 @@ declare namespace LocalJSX {
         "emptyText": string;
         "dataTest": string;
     }
+    interface UaiListAttributes {
+        "typeList": UaiListTypeList;
+        "value": string;
+        "data": string | UaiListData[];
+    }
+    interface UaiListItemAttributes {
+        "checked": boolean;
+        "typeList": UaiListTypeList;
+        "avatarName": string;
+        "avatarThumbnail": string;
+        "icon": string;
+        "value": string;
+        "text": string;
+        "secondaryText": string;
+        "chips": string | string[];
+        "actionsButtons": string | string[];
+        "clickable": boolean;
+        "active": boolean;
+        "borderRadius": boolean;
+        "size": UaiListItemSize;
+        "dataTest": string;
+    }
+    interface UaiListItemContentAttributes {
+        "direction": direction;
+        "justifyContent": justifyContent;
+        "flexWrap": flexWrap;
+        "alignItems": alignItems;
+        "gap": gap;
+    }
     interface UaiLogoAttributes {
         "name": string;
         "ariaLabel": string;
@@ -20917,6 +22001,12 @@ declare namespace LocalJSX {
         "value": string;
         "disabled": boolean;
         "icon": string;
+    }
+    interface UaiSkeletonAttributes {
+        "shape": UaiSkeletonShape;
+        "height": string;
+        "width": string;
+        "dataTest": string;
     }
     interface UaiSparklineAttributes {
         "data": number[] | string;
@@ -21195,6 +22285,10 @@ declare namespace LocalJSX {
         "bds-typo": Omit<BdsTypo, keyof BdsTypoAttributes> & { [K in keyof BdsTypo & keyof BdsTypoAttributes]?: BdsTypo[K] } & { [K in keyof BdsTypo & keyof BdsTypoAttributes as `attr:${K}`]?: BdsTypoAttributes[K] } & { [K in keyof BdsTypo & keyof BdsTypoAttributes as `prop:${K}`]?: BdsTypo[K] };
         "bds-upload": Omit<BdsUpload, keyof BdsUploadAttributes> & { [K in keyof BdsUpload & keyof BdsUploadAttributes]?: BdsUpload[K] } & { [K in keyof BdsUpload & keyof BdsUploadAttributes as `attr:${K}`]?: BdsUploadAttributes[K] } & { [K in keyof BdsUpload & keyof BdsUploadAttributes as `prop:${K}`]?: BdsUpload[K] };
         "bds-warning": BdsWarning;
+        "uai-accordion": Omit<UaiAccordion, keyof UaiAccordionAttributes> & { [K in keyof UaiAccordion & keyof UaiAccordionAttributes]?: UaiAccordion[K] } & { [K in keyof UaiAccordion & keyof UaiAccordionAttributes as `attr:${K}`]?: UaiAccordionAttributes[K] } & { [K in keyof UaiAccordion & keyof UaiAccordionAttributes as `prop:${K}`]?: UaiAccordion[K] };
+        "uai-accordion-body": Omit<UaiAccordionBody, keyof UaiAccordionBodyAttributes> & { [K in keyof UaiAccordionBody & keyof UaiAccordionBodyAttributes]?: UaiAccordionBody[K] } & { [K in keyof UaiAccordionBody & keyof UaiAccordionBodyAttributes as `attr:${K}`]?: UaiAccordionBodyAttributes[K] } & { [K in keyof UaiAccordionBody & keyof UaiAccordionBodyAttributes as `prop:${K}`]?: UaiAccordionBody[K] };
+        "uai-accordion-group": Omit<UaiAccordionGroup, keyof UaiAccordionGroupAttributes> & { [K in keyof UaiAccordionGroup & keyof UaiAccordionGroupAttributes]?: UaiAccordionGroup[K] } & { [K in keyof UaiAccordionGroup & keyof UaiAccordionGroupAttributes as `attr:${K}`]?: UaiAccordionGroupAttributes[K] } & { [K in keyof UaiAccordionGroup & keyof UaiAccordionGroupAttributes as `prop:${K}`]?: UaiAccordionGroup[K] };
+        "uai-accordion-header": Omit<UaiAccordionHeader, keyof UaiAccordionHeaderAttributes> & { [K in keyof UaiAccordionHeader & keyof UaiAccordionHeaderAttributes]?: UaiAccordionHeader[K] } & { [K in keyof UaiAccordionHeader & keyof UaiAccordionHeaderAttributes as `attr:${K}`]?: UaiAccordionHeaderAttributes[K] } & { [K in keyof UaiAccordionHeader & keyof UaiAccordionHeaderAttributes as `prop:${K}`]?: UaiAccordionHeader[K] };
         "uai-autocomplete": Omit<UaiAutocomplete, keyof UaiAutocompleteAttributes> & { [K in keyof UaiAutocomplete & keyof UaiAutocompleteAttributes]?: UaiAutocomplete[K] } & { [K in keyof UaiAutocomplete & keyof UaiAutocompleteAttributes as `attr:${K}`]?: UaiAutocompleteAttributes[K] } & { [K in keyof UaiAutocomplete & keyof UaiAutocompleteAttributes as `prop:${K}`]?: UaiAutocomplete[K] };
         "uai-avatar": Omit<UaiAvatar, keyof UaiAvatarAttributes> & { [K in keyof UaiAvatar & keyof UaiAvatarAttributes]?: UaiAvatar[K] } & { [K in keyof UaiAvatar & keyof UaiAvatarAttributes as `attr:${K}`]?: UaiAvatarAttributes[K] } & { [K in keyof UaiAvatar & keyof UaiAvatarAttributes as `prop:${K}`]?: UaiAvatar[K] };
         "uai-badge": Omit<UaiBadge, keyof UaiBadgeAttributes> & { [K in keyof UaiBadge & keyof UaiBadgeAttributes]?: UaiBadge[K] } & { [K in keyof UaiBadge & keyof UaiBadgeAttributes as `attr:${K}`]?: UaiBadgeAttributes[K] } & { [K in keyof UaiBadge & keyof UaiBadgeAttributes as `prop:${K}`]?: UaiBadge[K] };
@@ -21214,6 +22308,7 @@ declare namespace LocalJSX {
         "uai-datepicker": Omit<UaiDatepicker, keyof UaiDatepickerAttributes> & { [K in keyof UaiDatepicker & keyof UaiDatepickerAttributes]?: UaiDatepicker[K] } & { [K in keyof UaiDatepicker & keyof UaiDatepickerAttributes as `attr:${K}`]?: UaiDatepickerAttributes[K] } & { [K in keyof UaiDatepicker & keyof UaiDatepickerAttributes as `prop:${K}`]?: UaiDatepicker[K] };
         "uai-dropdown": Omit<UaiDropdown, keyof UaiDropdownAttributes> & { [K in keyof UaiDropdown & keyof UaiDropdownAttributes]?: UaiDropdown[K] } & { [K in keyof UaiDropdown & keyof UaiDropdownAttributes as `attr:${K}`]?: UaiDropdownAttributes[K] } & { [K in keyof UaiDropdown & keyof UaiDropdownAttributes as `prop:${K}`]?: UaiDropdown[K] };
         "uai-emoji": Omit<UaiEmoji, keyof UaiEmojiAttributes> & { [K in keyof UaiEmoji & keyof UaiEmojiAttributes]?: UaiEmoji[K] } & { [K in keyof UaiEmoji & keyof UaiEmojiAttributes as `attr:${K}`]?: UaiEmojiAttributes[K] } & { [K in keyof UaiEmoji & keyof UaiEmojiAttributes as `prop:${K}`]?: UaiEmoji[K] };
+        "uai-empty-state": Omit<UaiEmptyState, keyof UaiEmptyStateAttributes> & { [K in keyof UaiEmptyState & keyof UaiEmptyStateAttributes]?: UaiEmptyState[K] } & { [K in keyof UaiEmptyState & keyof UaiEmptyStateAttributes as `attr:${K}`]?: UaiEmptyStateAttributes[K] } & { [K in keyof UaiEmptyState & keyof UaiEmptyStateAttributes as `prop:${K}`]?: UaiEmptyState[K] };
         "uai-filter-bar": Omit<UaiFilterBar, keyof UaiFilterBarAttributes> & { [K in keyof UaiFilterBar & keyof UaiFilterBarAttributes]?: UaiFilterBar[K] } & { [K in keyof UaiFilterBar & keyof UaiFilterBarAttributes as `attr:${K}`]?: UaiFilterBarAttributes[K] } & { [K in keyof UaiFilterBar & keyof UaiFilterBarAttributes as `prop:${K}`]?: UaiFilterBar[K] };
         "uai-grid": Omit<UaiGrid, keyof UaiGridAttributes> & { [K in keyof UaiGrid & keyof UaiGridAttributes]?: UaiGrid[K] } & { [K in keyof UaiGrid & keyof UaiGridAttributes as `attr:${K}`]?: UaiGridAttributes[K] } & { [K in keyof UaiGrid & keyof UaiGridAttributes as `prop:${K}`]?: UaiGrid[K] };
         "uai-icon": Omit<UaiIcon, keyof UaiIconAttributes> & { [K in keyof UaiIcon & keyof UaiIconAttributes]?: UaiIcon[K] } & { [K in keyof UaiIcon & keyof UaiIconAttributes as `attr:${K}`]?: UaiIconAttributes[K] } & { [K in keyof UaiIcon & keyof UaiIconAttributes as `prop:${K}`]?: UaiIcon[K] };
@@ -21227,6 +22322,9 @@ declare namespace LocalJSX {
         "uai-input-phone": Omit<UaiInputPhone, keyof UaiInputPhoneAttributes> & { [K in keyof UaiInputPhone & keyof UaiInputPhoneAttributes]?: UaiInputPhone[K] } & { [K in keyof UaiInputPhone & keyof UaiInputPhoneAttributes as `attr:${K}`]?: UaiInputPhoneAttributes[K] } & { [K in keyof UaiInputPhone & keyof UaiInputPhoneAttributes as `prop:${K}`]?: UaiInputPhone[K] };
         "uai-input-time": Omit<UaiInputTime, keyof UaiInputTimeAttributes> & { [K in keyof UaiInputTime & keyof UaiInputTimeAttributes]?: UaiInputTime[K] } & { [K in keyof UaiInputTime & keyof UaiInputTimeAttributes as `attr:${K}`]?: UaiInputTimeAttributes[K] } & { [K in keyof UaiInputTime & keyof UaiInputTimeAttributes as `prop:${K}`]?: UaiInputTime[K] };
         "uai-line-chart": Omit<UaiLineChart, keyof UaiLineChartAttributes> & { [K in keyof UaiLineChart & keyof UaiLineChartAttributes]?: UaiLineChart[K] } & { [K in keyof UaiLineChart & keyof UaiLineChartAttributes as `attr:${K}`]?: UaiLineChartAttributes[K] } & { [K in keyof UaiLineChart & keyof UaiLineChartAttributes as `prop:${K}`]?: UaiLineChart[K] };
+        "uai-list": Omit<UaiList, keyof UaiListAttributes> & { [K in keyof UaiList & keyof UaiListAttributes]?: UaiList[K] } & { [K in keyof UaiList & keyof UaiListAttributes as `attr:${K}`]?: UaiListAttributes[K] } & { [K in keyof UaiList & keyof UaiListAttributes as `prop:${K}`]?: UaiList[K] };
+        "uai-list-item": Omit<UaiListItem, keyof UaiListItemAttributes> & { [K in keyof UaiListItem & keyof UaiListItemAttributes]?: UaiListItem[K] } & { [K in keyof UaiListItem & keyof UaiListItemAttributes as `attr:${K}`]?: UaiListItemAttributes[K] } & { [K in keyof UaiListItem & keyof UaiListItemAttributes as `prop:${K}`]?: UaiListItem[K] };
+        "uai-list-item-content": Omit<UaiListItemContent, keyof UaiListItemContentAttributes> & { [K in keyof UaiListItemContent & keyof UaiListItemContentAttributes]?: UaiListItemContent[K] } & { [K in keyof UaiListItemContent & keyof UaiListItemContentAttributes as `attr:${K}`]?: UaiListItemContentAttributes[K] } & { [K in keyof UaiListItemContent & keyof UaiListItemContentAttributes as `prop:${K}`]?: UaiListItemContent[K] };
         "uai-logo": Omit<UaiLogo, keyof UaiLogoAttributes> & { [K in keyof UaiLogo & keyof UaiLogoAttributes]?: UaiLogo[K] } & { [K in keyof UaiLogo & keyof UaiLogoAttributes as `attr:${K}`]?: UaiLogoAttributes[K] } & { [K in keyof UaiLogo & keyof UaiLogoAttributes as `prop:${K}`]?: UaiLogo[K] };
         "uai-modal": Omit<UaiModal, keyof UaiModalAttributes> & { [K in keyof UaiModal & keyof UaiModalAttributes]?: UaiModal[K] } & { [K in keyof UaiModal & keyof UaiModalAttributes as `attr:${K}`]?: UaiModalAttributes[K] } & { [K in keyof UaiModal & keyof UaiModalAttributes as `prop:${K}`]?: UaiModal[K] };
         "uai-modal-action": UaiModalAction;
@@ -21243,6 +22341,7 @@ declare namespace LocalJSX {
         "uai-section-title": Omit<UaiSectionTitle, keyof UaiSectionTitleAttributes> & { [K in keyof UaiSectionTitle & keyof UaiSectionTitleAttributes]?: UaiSectionTitle[K] } & { [K in keyof UaiSectionTitle & keyof UaiSectionTitleAttributes as `attr:${K}`]?: UaiSectionTitleAttributes[K] } & { [K in keyof UaiSectionTitle & keyof UaiSectionTitleAttributes as `prop:${K}`]?: UaiSectionTitle[K] };
         "uai-select": Omit<UaiSelect, keyof UaiSelectAttributes> & { [K in keyof UaiSelect & keyof UaiSelectAttributes]?: UaiSelect[K] } & { [K in keyof UaiSelect & keyof UaiSelectAttributes as `attr:${K}`]?: UaiSelectAttributes[K] } & { [K in keyof UaiSelect & keyof UaiSelectAttributes as `prop:${K}`]?: UaiSelect[K] };
         "uai-select-option": Omit<UaiSelectOption, keyof UaiSelectOptionAttributes> & { [K in keyof UaiSelectOption & keyof UaiSelectOptionAttributes]?: UaiSelectOption[K] } & { [K in keyof UaiSelectOption & keyof UaiSelectOptionAttributes as `attr:${K}`]?: UaiSelectOptionAttributes[K] } & { [K in keyof UaiSelectOption & keyof UaiSelectOptionAttributes as `prop:${K}`]?: UaiSelectOption[K] } & OneOf<"value", UaiSelectOption["value"], UaiSelectOptionAttributes["value"]>;
+        "uai-skeleton": Omit<UaiSkeleton, keyof UaiSkeletonAttributes> & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes]?: UaiSkeleton[K] } & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes as `attr:${K}`]?: UaiSkeletonAttributes[K] } & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes as `prop:${K}`]?: UaiSkeleton[K] };
         "uai-sparkline": Omit<UaiSparkline, keyof UaiSparklineAttributes> & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes]?: UaiSparkline[K] } & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes as `attr:${K}`]?: UaiSparklineAttributes[K] } & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes as `prop:${K}`]?: UaiSparkline[K] };
         "uai-step": Omit<UaiStep, keyof UaiStepAttributes> & { [K in keyof UaiStep & keyof UaiStepAttributes]?: UaiStep[K] } & { [K in keyof UaiStep & keyof UaiStepAttributes as `attr:${K}`]?: UaiStepAttributes[K] } & { [K in keyof UaiStep & keyof UaiStepAttributes as `prop:${K}`]?: UaiStep[K] };
         "uai-stepper": Omit<UaiStepper, keyof UaiStepperAttributes> & { [K in keyof UaiStepper & keyof UaiStepperAttributes]?: UaiStepper[K] } & { [K in keyof UaiStepper & keyof UaiStepperAttributes as `attr:${K}`]?: UaiStepperAttributes[K] } & { [K in keyof UaiStepper & keyof UaiStepperAttributes as `prop:${K}`]?: UaiStepper[K] };
@@ -21267,9 +22366,21 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            /**
+             * @deprecated Use uai-accordion with UaiThemeProvider for tokenized styling.
+             */
             "bds-accordion": LocalJSX.IntrinsicElements["bds-accordion"] & JSXBase.HTMLAttributes<HTMLBdsAccordionElement>;
+            /**
+             * @deprecated Use uai-accordion-body with UaiThemeProvider for tokenized styling.
+             */
             "bds-accordion-body": LocalJSX.IntrinsicElements["bds-accordion-body"] & JSXBase.HTMLAttributes<HTMLBdsAccordionBodyElement>;
+            /**
+             * @deprecated Use uai-accordion-group with UaiThemeProvider for tokenized styling.
+             */
             "bds-accordion-group": LocalJSX.IntrinsicElements["bds-accordion-group"] & JSXBase.HTMLAttributes<HTMLBdsAccordionGroupElement>;
+            /**
+             * @deprecated Use uai-accordion-header with UaiThemeProvider for tokenized styling.
+             */
             "bds-accordion-header": LocalJSX.IntrinsicElements["bds-accordion-header"] & JSXBase.HTMLAttributes<HTMLBdsAccordionHeaderElement>;
             "bds-alert": LocalJSX.IntrinsicElements["bds-alert"] & JSXBase.HTMLAttributes<HTMLBdsAlertElement>;
             "bds-alert-actions": LocalJSX.IntrinsicElements["bds-alert-actions"] & JSXBase.HTMLAttributes<HTMLBdsAlertActionsElement>;
@@ -21385,8 +22496,17 @@ declare module "@stencil/core" {
              * @deprecated Use `uai-input-phone` for new UAI experiences. This component remains supported for existing consumers.
              */
             "bds-input-phone-number": LocalJSX.IntrinsicElements["bds-input-phone-number"] & JSXBase.HTMLAttributes<HTMLBdsInputPhoneNumberElement>;
+            /**
+             * @deprecated Use uai-list with UaiThemeProvider for tokenized styling.
+             */
             "bds-list": LocalJSX.IntrinsicElements["bds-list"] & JSXBase.HTMLAttributes<HTMLBdsListElement>;
+            /**
+             * @deprecated Use uai-list-item with UaiThemeProvider for tokenized styling.
+             */
             "bds-list-item": LocalJSX.IntrinsicElements["bds-list-item"] & JSXBase.HTMLAttributes<HTMLBdsListItemElement>;
+            /**
+             * @deprecated Use uai-list-item-content with UaiThemeProvider for tokenized styling.
+             */
             "bds-list-item-content": LocalJSX.IntrinsicElements["bds-list-item-content"] & JSXBase.HTMLAttributes<HTMLBdsListItemContentElement>;
             "bds-loading-bar": LocalJSX.IntrinsicElements["bds-loading-bar"] & JSXBase.HTMLAttributes<HTMLBdsLoadingBarElement>;
             "bds-loading-page": LocalJSX.IntrinsicElements["bds-loading-page"] & JSXBase.HTMLAttributes<HTMLBdsLoadingPageElement>;
@@ -21445,6 +22565,9 @@ declare module "@stencil/core" {
              */
             "bds-select-option": LocalJSX.IntrinsicElements["bds-select-option"] & JSXBase.HTMLAttributes<HTMLBdsSelectOptionElement>;
             "bds-sidebar": LocalJSX.IntrinsicElements["bds-sidebar"] & JSXBase.HTMLAttributes<HTMLBdsSidebarElement>;
+            /**
+             * @deprecated Use uai-skeleton with UaiThemeProvider for tokenized styling.
+             */
             "bds-skeleton": LocalJSX.IntrinsicElements["bds-skeleton"] & JSXBase.HTMLAttributes<HTMLBdsSkeletonElement>;
             "bds-slider": LocalJSX.IntrinsicElements["bds-slider"] & JSXBase.HTMLAttributes<HTMLBdsSliderElement>;
             /**
@@ -21511,6 +22634,29 @@ declare module "@stencil/core" {
             "bds-typo": LocalJSX.IntrinsicElements["bds-typo"] & JSXBase.HTMLAttributes<HTMLBdsTypoElement>;
             "bds-upload": LocalJSX.IntrinsicElements["bds-upload"] & JSXBase.HTMLAttributes<HTMLBdsUploadElement>;
             "bds-warning": LocalJSX.IntrinsicElements["bds-warning"] & JSXBase.HTMLAttributes<HTMLBdsWarningElement>;
+            /**
+             * One expandable section: a uai-accordion-header that toggles a uai-accordion-body. Use it alone or inside
+             * uai-accordion-group; pair each item with one header and one body; avoid hiding content the user needs to compare.
+             * The open state lives here. The header and the body only show it: their own methods ask this element.
+             */
+            "uai-accordion": LocalJSX.IntrinsicElements["uai-accordion"] & JSXBase.HTMLAttributes<HTMLUaiAccordionElement>;
+            /**
+             * Content of a uai-accordion, shown while the item is open. Its height follows the content, also when the content
+             * changes while open, and its padding follows the size of the header. Use one per accordion, after the header; pair it with uai-accordion-header; avoid fixed heights.
+             */
+            "uai-accordion-body": LocalJSX.IntrinsicElements["uai-accordion-body"] & JSXBase.HTMLAttributes<HTMLUaiAccordionBodyElement>;
+            /**
+             * Stack of uai-accordion items that share the collapse rule and the divisor. Use it for two or more related
+             * sections; pair it with uai-accordion items; avoid nesting groups inside items.
+             * Its items are the uai-accordion elements whose closest group is this one, with no other accordion between them.
+             */
+            "uai-accordion-group": LocalJSX.IntrinsicElements["uai-accordion-group"] & JSXBase.HTMLAttributes<HTMLUaiAccordionGroupElement>;
+            /**
+             * Heading of a uai-accordion. The toggle (leading, title and default slot) is the only element with role="button":
+             * click, Enter or Space toggle the item. The actions slot sits outside it, so its buttons are never nested
+             * interactive content. Use one per accordion, before the body; pair it with accordionTitle; avoid more than two actions.
+             */
+            "uai-accordion-header": LocalJSX.IntrinsicElements["uai-accordion-header"] & JSXBase.HTMLAttributes<HTMLUaiAccordionHeaderElement>;
             /**
              * Field to choose from a long list by typing to search it. With selectionType "single" (default) the person picks one
              * option and the field shows its label; with "multiple" the options are checkboxes and the field shows how many are
@@ -21613,7 +22759,8 @@ declare module "@stencil/core" {
              * between them and previews the period under the pointer. The choice is a draft until Apply; Reset clears it and
              * closing without applying discards it. Dates are ISO YYYY-MM-DD. Use it for filters and reports over a period, or
              * when the choice should be confirmed. Pair with a visible label. Avoid it for a single date typed in a form (use
-             * uai-input-date). Wrap the app in UaiThemeProvider.
+             * uai-input-date). Wrap the app in UaiThemeProvider. To open only the panel from a button of the page (such as a
+             * "Custom" option of a uai-button-group), set trigger to the id of that button: the field is not shown.
              */
             "uai-datepicker": LocalJSX.IntrinsicElements["uai-datepicker"] & JSXBase.HTMLAttributes<HTMLUaiDatepickerElement>;
             /**
@@ -21627,6 +22774,12 @@ declare module "@stencil/core" {
              * the SVG keeps the aspect ratio from its viewBox. Use aria-label for a meaningful emoji, or omit it when decorative.
              */
             "uai-emoji": LocalJSX.IntrinsicElements["uai-emoji"] & JSXBase.HTMLAttributes<HTMLUaiEmojiElement>;
+            /**
+             * Empty or error state of a page, panel, card or list: a decorative icon, a title, a short description and optional actions.
+             * Use when a region has nothing to show or failed to load; pair with uai-button in the actions slot and uai-paper around a page state;
+             * avoid it for loading (use a skeleton) and for transient feedback (use a toast).
+             */
+            "uai-empty-state": LocalJSX.IntrinsicElements["uai-empty-state"] & JSXBase.HTMLAttributes<HTMLUaiEmptyStateElement>;
             /**
              * Composite analytical filter toolbar combining period presets, quick search, active filter chips, and a two-level category popover.
              * Use at the top of analytical pages and dashboards; pair with `UaiCard`, `UaiLineChart`, and `UaiBarChart`;
@@ -21720,6 +22873,26 @@ declare module "@stencil/core" {
              */
             "uai-line-chart": LocalJSX.IntrinsicElements["uai-line-chart"] & JSXBase.HTMLAttributes<HTMLUaiLineChartElement>;
             /**
+             * List of uai-list-item rows, from data or from child elements. Use for plain lists and for single (radio),
+             * multiple (checkbox) or on/off (switch) selection; pair with typeList; avoid it for tabular data (use uai-table).
+             * The host has the list role (radiogroup when typeList is radio) and each row the listitem role.
+             */
+            "uai-list": LocalJSX.IntrinsicElements["uai-list"] & JSXBase.HTMLAttributes<HTMLUaiListElement>;
+            /**
+             * One row of a uai-list: text with optional avatar or icon, chips, action buttons and a checkbox, radio or
+             * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
+             * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
+             * role; Enter and Space do the same as a click.
+             * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
+             * the DOM for screen readers and in the title attribute for a native tooltip.
+             */
+            "uai-list-item": LocalJSX.IntrinsicElements["uai-list-item"] & JSXBase.HTMLAttributes<HTMLUaiListItemElement>;
+            /**
+             * Flex wrapper for custom content inside a uai-list-item slot. Use to stack or align extra content; pair with
+             * the content-area or action-area slots; avoid it for whole page layouts (use uai-grid).
+             */
+            "uai-list-item-content": LocalJSX.IntrinsicElements["uai-list-item-content"] & JSXBase.HTMLAttributes<HTMLUaiListItemContentElement>;
+            /**
              * Brand logo from the versioned asset catalog in blip-tokens. Set the host width to control its size;
              * the SVG keeps the aspect ratio from its viewBox. Use aria-label for a meaningful logo, or omit it when decorative.
              */
@@ -21807,6 +22980,13 @@ declare module "@stencil/core" {
              * nothing by itself.
              */
             "uai-select-option": LocalJSX.IntrinsicElements["uai-select-option"] & JSXBase.HTMLAttributes<HTMLUaiSelectOptionElement>;
+            /**
+             * Placeholder shape shown while content loads. Use one per element that is still loading, sized like the
+             * final content; pair with a container that has role="status" and aria-busy="true"; avoid it for loading
+             * that has no layout to anticipate (use a spinner) and avoid nesting interactive content inside it.
+             * The host is aria-hidden: the skeleton is decorative and the loading state is announced by its container.
+             */
+            "uai-skeleton": LocalJSX.IntrinsicElements["uai-skeleton"] & JSXBase.HTMLAttributes<HTMLUaiSkeletonElement>;
             /**
              * Compact responsive trend sparkline rendered in SVG without axes.
              * Use inside KPI and summary cards to illustrate directional variation; pair with a visible metric and `label`;
@@ -21900,7 +23080,7 @@ declare module "@stencil/core" {
             "uai-tooltip": LocalJSX.IntrinsicElements["uai-tooltip"] & JSXBase.HTMLAttributes<HTMLUaiTooltipElement>;
             /**
              * Text with the UAI type scale. variant and bold are the Figma text styles (heading/lg/semibold is variant="heading-lg" bold="semibold");
-             * tag sets the HTML element, so use h1-h4 for titles. Default: body-base, regular, <p>. Wrap the app in UaiThemeProvider.
+             * tag sets the HTML element, so use h1-h6 for titles. Default: body-base, regular, <p>. Wrap the app in UaiThemeProvider.
              */
             "uai-typo": LocalJSX.IntrinsicElements["uai-typo"] & JSXBase.HTMLAttributes<HTMLUaiTypoElement>;
         }

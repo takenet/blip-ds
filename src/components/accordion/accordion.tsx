@@ -1,6 +1,9 @@
 import { Component, Element, Event, EventEmitter, h, Method, Prop, State, Watch } from '@stencil/core';
 import { isTag } from '../../utils/tag-name';
 
+/**
+ * @deprecated Use uai-accordion with UaiThemeProvider for tokenized styling.
+ */
 @Component({
   tag: 'bds-accordion',
   styleUrl: 'accordion.scss',

@@ -96,6 +96,7 @@ Type: `Promise<void>`
  - [uai-card-body](../uai-card-body)
  - [uai-card-footer](../uai-card-footer)
  - [uai-card-header](../uai-card-header)
+ - [uai-list-item-content](../uai-list-item)
 
 ### Depends on
 
@@ -108,6 +109,7 @@ graph TD;
   uai-card-body --> uai-grid
   uai-card-footer --> uai-grid
   uai-card-header --> uai-grid
+  uai-list-item-content --> uai-grid
   style uai-grid fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
