@@ -57,7 +57,7 @@ Use `clickable` quando o card inteiro for uma única ação (abrir um detalhe, n
 
 | Legado | UAI | Mudança |
 | --- | --- | --- |
-| `bds-card` / `BdsCard` | `uai-card` / `UaiCard` | Superfície fixa `--uai-surface-paper`; adiciona `size`, `heading`, `description` e slots nomeados. `clickable` mantém o nome (agora com hover elevado do Figma) e emite `uaiClick`; `selectable`, `bgColor` e `borderColor` foram removidas por não existirem no Figma |
+| `bds-card` / `BdsCard` | `uai-card` / `UaiCard` | Superfície fixa `--uai-surface-paper` e `width: 100%` por padrão (no `bds-card` era `fit-content`; passe `width="fit-content"` se precisar do comportamento antigo); adiciona `size`, `heading`, `headingTag`, `description` e slots nomeados. `clickable` mantém o nome (agora com hover elevado do Figma) e emite `uaiClick`; `selectable`, `selected`, `bgColor` e `borderColor` continuam aceitas como `@deprecated` sem efeito (emitem aviso em desenvolvimento) |
 | `bdsClick` | — | Removido: use controles internos para ações |
 | `bds-card-header`, `-body`, `-footer`, `-title`, `-subtitle` | `uai-card-header`, `-body`, `-footer`, `-title`, `-subtitle` | Mesmas props (`align`, `text`), roteadas automaticamente às regiões de header e footer |
 

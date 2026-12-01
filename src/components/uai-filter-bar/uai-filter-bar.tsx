@@ -246,13 +246,30 @@ export class UaiFilterBar implements ComponentInterface {
   @Event({ bubbles: true, composed: true }) uaiFilterOpenChange!: EventEmitter<{ open: boolean }>;
 
   private overlay?: UaiOverlay;
+  private overlayTriggerEl?: HTMLElement;
+  private barRef?: HTMLElement;
   private triggerWrapRef?: HTMLElement;
+  private filterButtonRef?: HTMLUaiButtonElement;
   private panelRef?: HTMLElement;
   private activeAnchorEl?: HTMLElement;
+  private pendingFocus:
+    | { type: 'category-options' }
+    | { type: 'category-row'; categoryId: string }
+    | { type: 'chip-after-remove'; nextCategoryId?: string }
+    | null = null;
 
   @Watch('appliedFilters')
   onAppliedFiltersChange(): void {
     this.syncInternalFilters();
+  }
+
+  @Watch('showFilterButton')
+  onShowFilterButtonChange(): void {
+    if (this.overlay && this.overlayTriggerEl && !this.overlayTriggerEl.isConnected) {
+      this.overlay.destroy();
+      this.overlay = undefined;
+      this.overlayTriggerEl = undefined;
+    }
   }
 
   componentWillLoad(): void {
@@ -263,15 +280,23 @@ export class UaiFilterBar implements ComponentInterface {
     this.setupOverlay();
   }
 
+  componentDidRender(): void {
+    if (this.isOpen) {
+      this.overlay?.update();
+    }
+    this.flushPendingFocus();
+  }
+
   disconnectedCallback(): void {
     this.overlay?.destroy();
     this.overlay = undefined;
+    this.overlayTriggerEl = undefined;
   }
 
   /** Opens the filter category popover anchored to the filter trigger. Use for programmatic focus flows; pair with `close()`; avoid opening when `categories` is empty. */
   @Method()
   async open(): Promise<void> {
-    this.openPopover(null, this.triggerWrapRef);
+    this.openPopover(null, this.resolveOverlayAnchor());
   }
 
   /** Closes the filter category popover if open. Use to dismiss programmatically; pair with `open()`; avoid skipping focus restoration on keyboard flows. */
@@ -313,10 +338,23 @@ export class UaiFilterBar implements ComponentInterface {
     return Array.isArray(parsed) && parsed.length > 0 ? parsed : i18n.periods;
   }
 
-  private setupOverlay(): void {
-    if (!this.triggerWrapRef || !this.panelRef || this.overlay) return;
+  private resolveOverlayAnchor(preferred?: HTMLElement): HTMLElement | undefined {
+    if (preferred && preferred.isConnected) return preferred;
+    if (this.triggerWrapRef && this.triggerWrapRef.isConnected) return this.triggerWrapRef;
+    return this.barRef;
+  }
+
+  private setupOverlay(anchor?: HTMLElement): void {
+    const trigger = this.resolveOverlayAnchor(anchor);
+    if (!trigger || !this.panelRef) return;
+    if (this.overlay && this.overlayTriggerEl === trigger) return;
+    if (this.overlay) {
+      this.overlay.destroy();
+      this.overlay = undefined;
+    }
+    this.overlayTriggerEl = trigger;
     this.overlay = new UaiOverlay({
-      trigger: this.triggerWrapRef,
+      trigger,
       panel: this.panelRef,
       onClose: (reason: UaiOverlayCloseReason) => {
         this.isOpen = false;
@@ -332,28 +370,78 @@ export class UaiFilterBar implements ComponentInterface {
   }
 
   private focusAnchor(): void {
-    const target = this.activeAnchorEl || this.triggerWrapRef;
-    if (!target) return;
-    const innerBtn = target.shadowRoot?.querySelector('button') || target.querySelector('button') || target;
-    (innerBtn as HTMLElement)?.focus?.({ preventScroll: true });
+    if (this.activeAnchorEl && this.activeAnchorEl.isConnected && this.activeAnchorEl !== this.triggerWrapRef && this.activeAnchorEl !== this.barRef) {
+      this.activeAnchorEl.focus?.({ preventScroll: true });
+      return;
+    }
+    if (this.filterButtonRef && this.filterButtonRef.isConnected) {
+      if (typeof this.filterButtonRef.setFocus === 'function') {
+        void this.filterButtonRef.setFocus();
+      } else {
+        const innerBtn = this.filterButtonRef.shadowRoot?.querySelector<HTMLElement>('button, a');
+        innerBtn?.focus?.({ preventScroll: true });
+      }
+      return;
+    }
+    const fallback = this.el.shadowRoot?.querySelector<HTMLElement>('.filter-bar__chip-edit, .filter-bar__period-btn');
+    fallback?.focus?.({ preventScroll: true });
+  }
+
+  private flushPendingFocus(): void {
+    if (!this.pendingFocus) return;
+    const intent = this.pendingFocus;
+    this.pendingFocus = null;
+    const root = this.el.shadowRoot;
+    if (!root) return;
+
+    if (intent.type === 'category-options') {
+      const target =
+        root.querySelector<HTMLElement>('.filter-panel__search-input') ||
+        root.querySelector<HTMLElement>('.filter-panel__option input[type="checkbox"]') ||
+        root.querySelector<HTMLElement>('.filter-panel__back');
+      target?.focus?.({ preventScroll: true });
+      return;
+    }
+
+    if (intent.type === 'category-row') {
+      const rows = Array.from(root.querySelectorAll<HTMLElement>('.filter-panel__category-row'));
+      const match = rows.find((row) => row.dataset.categoryId === intent.categoryId) || rows[0];
+      match?.focus?.({ preventScroll: true });
+      return;
+    }
+
+    if (intent.type === 'chip-after-remove') {
+      if (intent.nextCategoryId) {
+        const chips = Array.from(root.querySelectorAll<HTMLElement>('.filter-bar__chip-edit'));
+        const nextChip = chips.find((chip) => chip.dataset.categoryId === intent.nextCategoryId);
+        if (nextChip) {
+          nextChip.focus({ preventScroll: true });
+          return;
+        }
+      }
+      this.focusAnchor();
+    }
   }
 
   private openPopover(categoryId: string | null, anchor?: HTMLElement): void {
     const categories = this.parsedCategories;
     if (!categories.length) return;
-    this.setupOverlay();
-    if (!this.overlay) return;
+    const resolvedAnchor = this.resolveOverlayAnchor(anchor);
 
-    if (this.isOpen && categoryId === null && this.activeAnchorEl === anchor) {
-      this.overlay.close('api');
+    if (this.isOpen && categoryId === null && this.activeAnchorEl === resolvedAnchor) {
+      this.overlay?.close('api');
       return;
     }
 
-    this.activeAnchorEl = anchor || this.triggerWrapRef;
+    this.setupOverlay(resolvedAnchor);
+    if (!this.overlay) return;
+
+    this.activeAnchorEl = resolvedAnchor;
     if (categoryId) {
       this.activeCategoryId = categoryId;
       this.pendingValues = [...(this.internalFilters[categoryId] || [])];
       this.optionQuery = '';
+      this.pendingFocus = { type: 'category-options' };
     } else {
       this.activeCategoryId = null;
       this.pendingValues = [];
@@ -364,8 +452,6 @@ export class UaiFilterBar implements ComponentInterface {
       this.isOpen = true;
       this.overlay.open();
       this.uaiFilterOpenChange.emit({ open: true });
-    } else {
-      this.overlay.update();
     }
   }
 
@@ -373,8 +459,17 @@ export class UaiFilterBar implements ComponentInterface {
     this.activeCategoryId = categoryId;
     this.pendingValues = [...(this.internalFilters[categoryId] || [])];
     this.optionQuery = '';
-    this.overlay?.update();
+    this.pendingFocus = { type: 'category-options' };
   }
+
+  private goBackToCategories = (): void => {
+    const previousId = this.activeCategoryId;
+    this.activeCategoryId = null;
+    this.optionQuery = '';
+    if (previousId) {
+      this.pendingFocus = { type: 'category-row', categoryId: previousId };
+    }
+  };
 
   private togglePendingOption(value: string): void {
     if (this.pendingValues.includes(value)) {
@@ -412,9 +507,15 @@ export class UaiFilterBar implements ComponentInterface {
 
   private removeCategoryChip(categoryId: string, event: MouseEvent): void {
     event.stopPropagation();
+    const appliedIds = this.parsedCategories
+      .filter((cat) => (this.internalFilters[cat.id] || []).length > 0)
+      .map((cat) => cat.id);
+    const removedIdx = appliedIds.indexOf(categoryId);
+    const nextCategoryId = appliedIds[removedIdx + 1] ?? appliedIds[removedIdx - 1];
     const next: UaiAppliedFilters = { ...this.internalFilters };
     delete next[categoryId];
     this.internalFilters = next;
+    this.pendingFocus = { type: 'chip-after-remove', nextCategoryId };
     this.uaiFilterChange.emit({ filters: { ...next } });
     if (this.isOpen && this.activeCategoryId === categoryId) {
       this.overlay?.close('api');
@@ -459,7 +560,7 @@ export class UaiFilterBar implements ComponentInterface {
 
     return (
       <Host>
-        <div class="filter-bar" part="bar" data-test={this.dataTest}>
+        <div class="filter-bar" part="bar" data-test={this.dataTest} ref={(el) => (this.barRef = el)}>
           {this.showPeriods !== false && (
             <slot name="period">
               <div class="filter-bar__periods" part="periods" role="group" aria-label={i18n.periodGroupLabel}>
@@ -508,6 +609,7 @@ export class UaiFilterBar implements ComponentInterface {
                   <button
                     type="button"
                     class="filter-bar__chip-edit"
+                    data-category-id={cat.id}
                     aria-label={i18n.editChip(cat.label)}
                     aria-expanded={String(this.isOpen && this.activeCategoryId === cat.id)}
                     onClick={(ev) => this.openPopover(cat.id, ev.currentTarget as HTMLElement)}
@@ -535,6 +637,7 @@ export class UaiFilterBar implements ComponentInterface {
               ref={(el) => (this.triggerWrapRef = el)}
             >
               <uai-button
+                ref={(el) => (this.filterButtonRef = el)}
                 variant="outline"
                 color="content"
                 size="medium"
@@ -565,10 +668,7 @@ export class UaiFilterBar implements ComponentInterface {
                   type="button"
                   class="filter-panel__back"
                   aria-label={i18n.backLabel}
-                  onClick={() => {
-                    this.activeCategoryId = null;
-                    this.optionQuery = '';
-                  }}
+                  onClick={this.goBackToCategories}
                 >
                   <uai-icon name="arrow-left" size="small" />
                 </button>
@@ -587,6 +687,7 @@ export class UaiFilterBar implements ComponentInterface {
                       key={cat.id}
                       type="button"
                       class="filter-panel__category-row"
+                      data-category-id={cat.id}
                       onClick={() => this.selectCategory(cat.id)}
                     >
                       <span class="filter-panel__category-name">{cat.label}</span>

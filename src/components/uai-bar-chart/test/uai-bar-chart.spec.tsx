@@ -75,11 +75,13 @@ describe('uai-bar-chart', () => {
     page.root.addEventListener('uaiBarHover', onHover);
     page.root.addEventListener('uaiBarClick', onClick);
 
-    const bars = Array.from(shadow(page).querySelectorAll<HTMLElement>('.bar-chart__bar-item'));
-    expect(bars[0].getAttribute('role')).toBe('listitem');
-    expect(bars[0].getAttribute('tabindex')).toBe('0');
+    const listItems = Array.from(shadow(page).querySelectorAll<HTMLElement>('.bar-chart__bar-item'));
+    const barButtons = Array.from(shadow(page).querySelectorAll<HTMLButtonElement>('.bar-chart__bar-button'));
+    expect(listItems[0].getAttribute('role')).toBe('listitem');
+    expect(barButtons[0].tagName).toBe('BUTTON');
+    expect(barButtons[0].getAttribute('type')).toBe('button');
 
-    bars[0].dispatchEvent(new FocusEvent('focus'));
+    barButtons[0].dispatchEvent(new FocusEvent('focus'));
     await page.waitForChanges();
 
     let tooltip = shadow(page).querySelector('[part="tooltip"]');
@@ -89,19 +91,19 @@ describe('uai-bar-chart', () => {
       expect.objectContaining({ detail: expect.objectContaining({ label: 'Black Friday Wpp', value: 92000 }) }),
     );
 
-    bars[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+    barButtons[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
     await page.waitForChanges();
 
     tooltip = shadow(page).querySelector('[part="tooltip"]');
     expect(tooltip.textContent).toContain('Reativação de carrinho');
 
-    bars[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    barButtons[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
     await page.waitForChanges();
     expect(onClick).toHaveBeenCalledWith(
       expect.objectContaining({ detail: expect.objectContaining({ label: 'Reativação de carrinho', value: 75000 }) }),
     );
 
-    bars[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    barButtons[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await page.waitForChanges();
 
     expect(shadow(page).querySelector('[part="tooltip"]')).toBeNull();
@@ -117,12 +119,24 @@ describe('uai-bar-chart', () => {
       `<uai-bar-chart format="percent" max-value="100" data='${json}'></uai-bar-chart>`,
     );
 
-    const bars = Array.from(shadow(page).querySelectorAll<HTMLElement>('.bar-chart__bar-item'));
+    const barButtons = Array.from(shadow(page).querySelectorAll<HTMLElement>('.bar-chart__bar-button'));
     const fills = Array.from(shadow(page).querySelectorAll<HTMLElement>('.bar-chart__fill'));
 
-    expect(bars[0].getAttribute('aria-label')).toContain('40,0% conv.');
+    expect(barButtons[0].getAttribute('aria-label')).toContain('40,0% conv.');
     expect(fills[0].style.width).toBe('40%');
     expect(fills[1].style.width).toBe('80%');
+  });
+
+  it('preserves negative values in aria-label while clamping bar width to 0%', async () => {
+    const page = await render('<uai-bar-chart></uai-bar-chart>');
+    page.root.data = [{ label: 'Saldo', value: -15 }];
+    await page.waitForChanges();
+
+    const barButton = shadow(page).querySelector<HTMLElement>('.bar-chart__bar-button');
+    const fill = shadow(page).querySelector<HTMLElement>('.bar-chart__fill');
+
+    expect(barButton.getAttribute('aria-label')).toContain('-15');
+    expect(fill.style.width).toBe('0%');
   });
 
   it('renders localized empty state when data is empty', async () => {

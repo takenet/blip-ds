@@ -122,4 +122,20 @@ describe('uai-card family', () => {
     expect(warnSpy).toHaveBeenCalledTimes(1);
     warnSpy.mockRestore();
   });
+
+  it('ignores nested slot attributes inside body children and uses headingTag (default h3)', async () => {
+    const page = await newSpecPage({
+      components: [UaiCard],
+      html: `
+        <uai-card heading="Resumo" heading-tag="h2">
+          <div><span slot="header">interno</span><span slot="footer">rodapé interno</span><button slot="actions">ação</button></div>
+        </uai-card>
+      `,
+    });
+
+    const heading = page.root.shadowRoot.querySelector('.card__heading');
+    expect(heading.tagName).toBe('H2');
+    expect(page.root.shadowRoot.querySelector('.card__actions')).toBeNull();
+    expect(page.root.shadowRoot.querySelector('.card__footer')).toBeNull();
+  });
 });

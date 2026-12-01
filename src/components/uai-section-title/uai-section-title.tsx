@@ -28,21 +28,25 @@ export class UaiSectionTitle {
 
   /**
    * Main text of the section heading.
+   * Use a short phrase introducing the section; pair with `headingTag`; avoid leaving empty if no description or actions are present.
    */
   @Prop() heading?: string = '';
 
   /**
    * Optional supporting description rendered below the heading when non-empty.
+   * Use to clarify scope or time range; pair with `heading`; avoid long multi-sentence paragraphs.
    */
   @Prop() description?: string = '';
 
   /**
    * HTML heading element tag (`h2`, `h3`, or `h4`) to preserve document outline hierarchy.
+   * Use `h2` under `uai-page-header` (`h1`) and `h3`/`h4` for nested sections; pair with `uai-card` `headingTag`; avoid skipping heading levels.
    */
   @Prop() headingTag?: UaiSectionTitleHeadingTag = 'h2';
 
   /**
    * Selector attribute applied to the container for automated tests.
+   * Use in automated test suites; pair with accessible heading queries; avoid styling by this attribute.
    */
   @Prop() dataTest?: string = null;
 
@@ -79,6 +83,7 @@ export class UaiSectionTitle {
 
   render(): HTMLElement {
     const HeadingTag = this.resolveHeadingTag();
+    const hasHeading = Boolean(this.heading && this.heading.trim().length > 0);
     const hasDescription = Boolean(this.description && this.description.trim().length > 0);
 
     return (
@@ -89,9 +94,11 @@ export class UaiSectionTitle {
           data-test={this.dataTest}
         >
           <div class="section-title__content">
-            <HeadingTag class="section-title__heading" part="heading">
-              {this.heading}
-            </HeadingTag>
+            {hasHeading && (
+              <HeadingTag class="section-title__heading" part="heading">
+                {this.heading}
+              </HeadingTag>
+            )}
             {hasDescription && (
               <p class="section-title__description" part="description">
                 {this.description}

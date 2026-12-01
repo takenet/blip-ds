@@ -1,9 +1,11 @@
 import { Component, ComponentInterface, Element, Event, EventEmitter, Host, Prop, State, h } from '@stencil/core';
-import { warnLegacyValue } from '../../utils/deprecation';
+import { warnDeprecated, warnLegacyValue } from '../../utils/deprecation';
 
 export type UaiCardSize = 'sm' | 'md';
+export type UaiCardHeadingTag = 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p';
 
 const SIZES: readonly UaiCardSize[] = ['sm', 'md'];
+const HEADING_TAGS: readonly UaiCardHeadingTag[] = ['h2', 'h3', 'h4', 'h5', 'h6', 'p'];
 
 // Activations that start on these elements belong to the child control, not to the card.
 const INTERACTIVE_SELECTOR =
@@ -49,9 +51,15 @@ export class UaiCard implements ComponentInterface {
 
   /**
    * Primary title displayed in the card header.
-   * Use a short noun phrase; pair with `description` or `slot="actions"`; avoid duplicating a `uai-card-title` inside `slot="header"`.
+   * Use a short noun phrase; pair with `description`, `headingTag`, or `slot="actions"`; avoid duplicating a `uai-card-title` inside `slot="header"`.
    */
   @Prop() heading?: string = '';
+
+  /**
+   * Semantic HTML tag rendered for `heading` (`h2`, `h3`, `h4`, `h5`, `h6`, or `p`).
+   * Use to match the surrounding document outline (`h3` by default); pair with `uai-section-title`; avoid skipping heading levels.
+   */
+  @Prop() headingTag?: UaiCardHeadingTag = 'h3';
 
   /**
    * Supporting description displayed below `heading` in the card header.
@@ -96,13 +104,50 @@ export class UaiCard implements ComponentInterface {
   @Prop({ reflect: true }) clickable?: boolean = false;
 
   /**
+   * @deprecated Selection state does not exist in Figma UAI Card; use an explicit `uai-checkbox` or `uai-radio` inside the card instead.
+   */
+  @Prop() selectable?: boolean;
+
+  /**
+   * @deprecated Selection state does not exist in Figma UAI Card; manage selection with `uai-checkbox` or `uai-radio` instead.
+   */
+  @Prop() selected?: boolean;
+
+  /**
+   * @deprecated UAI Card always uses `--uai-surface-paper`; custom background colors are ignored.
+   */
+  @Prop() bgColor?: string;
+
+  /**
+   * @deprecated UAI Card always uses `--uai-border-default`; custom border colors are ignored.
+   */
+  @Prop() borderColor?: string;
+
+  /**
    * Emitted when a `clickable` card is activated by click, Enter or Space; not emitted when the activation starts on a control inside the card.
    */
   @Event({ bubbles: true, composed: true }) uaiClick!: EventEmitter<void>;
 
+
   componentWillLoad(): void {
+    this.warnLegacyProps();
     this.routeLegacySubcomponents();
     this.syncSlotFlags();
+  }
+
+  private warnLegacyProps(): void {
+    if (this.selectable !== undefined) {
+      warnDeprecated('uai-card', 'selectable', 'Use a uai-checkbox or uai-radio inside the card instead.');
+    }
+    if (this.selected !== undefined) {
+      warnDeprecated('uai-card', 'selected', 'Use a uai-checkbox or uai-radio inside the card instead.');
+    }
+    if (this.bgColor !== undefined) {
+      warnDeprecated('uai-card', 'bgColor', 'Surface color is fixed to --uai-surface-paper.');
+    }
+    if (this.borderColor !== undefined) {
+      warnDeprecated('uai-card', 'borderColor', 'Border color is fixed to --uai-border-default.');
+    }
   }
 
   private routeLegacySubcomponents(): void {
@@ -117,11 +162,13 @@ export class UaiCard implements ComponentInterface {
   private syncSlotFlags = (): void => {
     if (!this.el) return;
     this.routeLegacySubcomponents();
-    this.hasMediaSlot = Boolean(this.el.querySelector('[slot="media"]'));
-    this.hasIconSlot = Boolean(this.el.querySelector('[slot="icon"]'));
-    this.hasHeaderSlot = Boolean(this.el.querySelector('[slot="header"]'));
-    this.hasActionsSlot = Boolean(this.el.querySelector('[slot="actions"]'));
-    this.hasFooterSlot = Boolean(this.el.querySelector('[slot="footer"]'));
+    const children = Array.from(this.el.children);
+    const hasDirectSlot = (name: string) => children.some((child) => child.getAttribute('slot') === name);
+    this.hasMediaSlot = hasDirectSlot('media');
+    this.hasIconSlot = hasDirectSlot('icon');
+    this.hasHeaderSlot = hasDirectSlot('header');
+    this.hasActionsSlot = hasDirectSlot('actions');
+    this.hasFooterSlot = hasDirectSlot('footer');
   };
 
   private surfaceRef?: HTMLElement;
@@ -153,8 +200,16 @@ export class UaiCard implements ComponentInterface {
     return 'sm';
   }
 
+  private resolveHeadingTag(): UaiCardHeadingTag {
+    const candidate = String(this.headingTag ?? 'h3');
+    if ((HEADING_TAGS as readonly string[]).includes(candidate)) return candidate as UaiCardHeadingTag;
+    warnLegacyValue('uai-card', 'headingTag', candidate, 'h3');
+    return 'h3';
+  }
+
   render() {
     const size = this.resolveSize();
+    const HeadingTag = this.resolveHeadingTag();
     const hasMedia = Boolean(this.imageSrc) || this.hasMediaSlot;
     const hasHeadingText = Boolean(this.heading && this.heading.trim());
     const hasDescriptionText = Boolean(this.description && this.description.trim());
@@ -212,7 +267,7 @@ export class UaiCard implements ComponentInterface {
 
               <div class="card__header-main">
                 <slot name="header" onSlotchange={this.syncSlotFlags}>
-                  {hasHeadingText && <p class="card__heading">{this.heading}</p>}
+                  {hasHeadingText && <HeadingTag class="card__heading">{this.heading}</HeadingTag>}
                   {hasDescriptionText && <p class="card__description">{this.description}</p>}
                 </slot>
               </div>

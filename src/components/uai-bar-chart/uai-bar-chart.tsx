@@ -1,5 +1,5 @@
 import { Component, ComponentInterface, Element, Event, EventEmitter, Host, Prop, State, h } from '@stencil/core';
-import { warnLegacyValue } from '../../utils/deprecation';
+import { warnLegacyValue, warnOnce } from '../../utils/deprecation';
 
 export interface UaiBarChartItem {
   label: string;
@@ -60,9 +60,17 @@ const parseBarItems = (input: UaiBarChartItem[] | string | undefined): UaiBarCha
     .filter((entry): entry is Record<string, unknown> => Boolean(entry) && typeof entry === 'object')
     .map((entry) => {
       const numeric = Number(entry.value);
+      const value = Number.isFinite(numeric) ? numeric : 0;
+      if (value < 0) {
+        warnOnce(
+          TAG,
+          'negative-value',
+          'Negative values are clamped to 0 in bar width; original values are preserved in tooltips and assistive text.',
+        );
+      }
       return {
         label: String(entry.label ?? ''),
-        value: Number.isFinite(numeric) ? Math.max(0, numeric) : 0,
+        value,
         formattedValue: typeof entry.formattedValue === 'string' ? entry.formattedValue : undefined,
       };
     });
@@ -270,7 +278,7 @@ export class UaiBarChart implements ComponentInterface {
       else if (event.key === 'Home') nextIndex = 0;
       else if (event.key === 'End') nextIndex = items.length - 1;
 
-      const bars = Array.from(this.el.shadowRoot?.querySelectorAll<HTMLElement>('.bar-chart__bar-item') ?? []);
+      const bars = Array.from(this.el.shadowRoot?.querySelectorAll<HTMLElement>('.bar-chart__bar-button') ?? []);
       bars[nextIndex]?.focus?.();
       this.activateBar(nextIndex, items[nextIndex]);
     }
@@ -382,18 +390,22 @@ export class UaiBarChart implements ComponentInterface {
                         'bar-chart__bar-item--active': isActive,
                       }}
                       role="listitem"
-                      tabIndex={0}
-                      aria-label={ariaText}
-                      onMouseEnter={() => this.activateBar(idx, item)}
-                      onMouseLeave={() => this.clearActiveBar()}
-                      onFocus={() => this.activateBar(idx, item)}
-                      onBlur={this.handleBarBlur}
-                      onClick={() => this.uaiBarClick.emit(item)}
-                      onKeyDown={(event) => this.handleBarKeyDown(event, idx, items)}
                     >
-                      <div class="bar-chart__track">
-                        <div class="bar-chart__fill" style={{ width: `${pct}%` }} />
-                      </div>
+                      <button
+                        type="button"
+                        class="bar-chart__bar-button"
+                        aria-label={ariaText}
+                        onMouseEnter={() => this.activateBar(idx, item)}
+                        onMouseLeave={() => this.clearActiveBar()}
+                        onFocus={() => this.activateBar(idx, item)}
+                        onBlur={this.handleBarBlur}
+                        onClick={() => this.uaiBarClick.emit(item)}
+                        onKeyDown={(event) => this.handleBarKeyDown(event, idx, items)}
+                      >
+                        <div class="bar-chart__track">
+                          <div class="bar-chart__fill" style={{ width: `${pct}%` }} />
+                        </div>
+                      </button>
                     </div>
                   );
                 })}

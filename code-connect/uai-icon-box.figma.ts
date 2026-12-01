@@ -10,7 +10,15 @@ const size = instance.getEnum('Size', {
   lg: 'lg',
 });
 
-const nestedIcon = instance.findInstance('outline/bot/robot-2');
+const findGlyphInstance = () => {
+  for (const name of ['icon', 'UaiIcon', 'outline/bot/robot-2']) {
+    const candidate = instance.findInstance(name);
+    if (candidate && candidate.type === 'INSTANCE') return candidate;
+  }
+  return null;
+};
+
+const nestedIcon = findGlyphInstance();
 const glyph =
   nestedIcon &&
   nestedIcon.type === 'INSTANCE' &&

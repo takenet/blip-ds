@@ -10,7 +10,7 @@ import {
   Watch,
   h,
 } from '@stencil/core';
-import { warnLegacyValue } from '../../utils/deprecation';
+import { warnLegacyValue, warnOnce } from '../../utils/deprecation';
 
 export type UaiChartSeriesColor = 'ai-start' | 'ai-middle' | 'ai-end' | 'blue' | 'success' | 'warning' | 'error';
 
@@ -20,9 +20,11 @@ export interface UaiLineChartSeries {
   color?: UaiChartSeriesColor;
 }
 
-export type UaiLineChartDatum = Record<string, string | number>;
+export type UaiLineChartDatum = Record<string, string | number | null | undefined>;
 export type UaiLineChartFormat = 'number' | 'currency' | 'percent';
 export type UaiLineChartLanguage = 'pt_BR' | 'en_US' | 'es_ES';
+
+let lineChartIds = 0;
 
 const TAG = 'uai-line-chart';
 const DEFAULT_PALETTE: readonly UaiChartSeriesColor[] = ['ai-start', 'ai-middle', 'ai-end', 'blue'];
@@ -46,8 +48,8 @@ const TICK_COUNT = 5;
 
 interface PlotPoint {
   x: number;
-  y: number;
-  value: number;
+  y: number | null;
+  value: number | null;
 }
 
 const LOCALE_MAP: Record<UaiLineChartLanguage, string> = {
@@ -61,19 +63,30 @@ const TEXTS: Record<
   {
     empty: string;
     chartLabel: string;
+    missing: string;
+    instructions: (seriesCount: number, pointsCount: number) => string;
   }
 > = {
   pt_BR: {
     empty: 'Sem dados para exibir',
     chartLabel: 'Gráfico de linhas',
+    missing: 'sem valor',
+    instructions: (seriesCount, pointsCount) =>
+      `${seriesCount} série(s) e ${pointsCount} ponto(s). Use as setas esquerda e direita, Home ou End para inspecionar os pontos e Escape para limpar.`,
   },
   en_US: {
     empty: 'No data available',
     chartLabel: 'Line chart',
+    missing: 'no value',
+    instructions: (seriesCount, pointsCount) =>
+      `${seriesCount} series and ${pointsCount} data points. Use Left and Right arrows, Home, or End to inspect points, and Escape to clear.`,
   },
   es_ES: {
     empty: 'Sin datos para mostrar',
     chartLabel: 'Gráfico de líneas',
+    missing: 'sin valor',
+    instructions: (seriesCount, pointsCount) =>
+      `${seriesCount} serie(s) y ${pointsCount} punto(s). Use las flechas izquierda y derecha, Inicio o Fin para inspeccionar los puntos y Escape para limpiar.`,
   },
 };
 
@@ -169,11 +182,14 @@ const formatTooltipValue = (value: number, format: UaiLineChartFormat, locale: s
   }).format(value);
 };
 
-const buildSmoothCurve = (points: PlotPoint[]): string => {
+const buildSmoothCurve = (points: Array<{ x: number; y: number }>, totalCount: number): string => {
   const n = points.length;
   if (n === 0) return '';
   if (n === 1) {
-    return `M ${roundCoord(PAD_X)} ${roundCoord(points[0].y)} L ${roundCoord(VIEWBOX_WIDTH - PAD_X)} ${roundCoord(points[0].y)}`;
+    if (totalCount === 1) {
+      return `M ${roundCoord(PAD_X)} ${roundCoord(points[0].y)} L ${roundCoord(VIEWBOX_WIDTH - PAD_X)} ${roundCoord(points[0].y)}`;
+    }
+    return `M ${roundCoord(points[0].x)} ${roundCoord(points[0].y)} L ${roundCoord(points[0].x)} ${roundCoord(points[0].y)}`;
   }
   if (n === 2) {
     return `M ${roundCoord(points[0].x)} ${roundCoord(points[0].y)} L ${roundCoord(points[1].x)} ${roundCoord(points[1].y)}`;
@@ -230,6 +246,27 @@ const buildSmoothCurve = (points: PlotPoint[]): string => {
   return path;
 };
 
+const buildSegmentedCurve = (points: PlotPoint[]): string => {
+  const segments: Array<Array<{ x: number; y: number }>> = [];
+  let current: Array<{ x: number; y: number }> = [];
+
+  for (const pt of points) {
+    if (pt.y === null) {
+      if (current.length > 0) {
+        segments.push(current);
+        current = [];
+      }
+    } else {
+      current.push({ x: pt.x, y: pt.y });
+    }
+  }
+  if (current.length > 0) {
+    segments.push(current);
+  }
+
+  return segments.map((seg) => buildSmoothCurve(seg, points.length)).filter(Boolean).join(' ');
+};
+
 const resolveXLabel = (datum: UaiLineChartDatum, preferredKey: string, fallbackIndex: number): string => {
   const candidates = [preferredKey, 'key', 'label', 'name'];
   for (const key of candidates) {
@@ -260,12 +297,15 @@ export class UaiLineChart implements ComponentInterface {
   @Element() el!: HTMLElement;
 
   @State() activeIndex: number | null = null;
+  @State() activeSource: 'keyboard' | 'pointer' | null = null;
   @State() private revision = 0;
+
+  private readonly descriptionId = `uai-line-chart-desc-${++lineChartIds}`;
 
   /** Series definitions (`{ key, label, color? }`) as an array or a JSON-encoded array string. */
   @Prop() series?: UaiLineChartSeries[] | string = [];
 
-  /** Data points (`Record<string, string | number>`) as an array or a JSON-encoded array string. */
+  /** Data points (`Record<string, string | number | null | undefined>`) as an array or a JSON-encoded array string. Missing/null values render as gaps; negative values are clamped to 0 in line geometry while preserved in tooltips and assistive text. */
   @Prop() data?: UaiLineChartDatum[] | string = [];
 
   /** Property name in each datum used for horizontal axis labels (automatically falls back to `key`, `label`, or `name`). */
@@ -325,16 +365,21 @@ export class UaiLineChart implements ComponentInterface {
     return DEFAULT_PALETTE[index % DEFAULT_PALETTE.length];
   }
 
-  private setActivePoint(index: number, data: UaiLineChartDatum[]): void {
+  private setActivePoint(index: number, data: UaiLineChartDatum[], source: 'keyboard' | 'pointer'): void {
     if (index < 0 || index >= data.length) return;
-    if (this.activeIndex === index) return;
+    if (this.activeIndex === index && this.activeSource === source) return;
+    const indexChanged = this.activeIndex !== index;
     this.activeIndex = index;
-    this.uaiPointHover.emit({ index, datum: data[index] });
+    this.activeSource = source;
+    if (indexChanged) {
+      this.uaiPointHover.emit({ index, datum: data[index] });
+    }
   }
 
   private clearActivePoint = (): void => {
     if (this.activeIndex === null) return;
     this.activeIndex = null;
+    this.activeSource = null;
     this.uaiPointHover.emit(null);
   };
 
@@ -353,26 +398,26 @@ export class UaiLineChart implements ComponentInterface {
     if (event.key === 'ArrowRight') {
       event.preventDefault();
       const next = this.activeIndex === null ? 0 : Math.min(data.length - 1, this.activeIndex + 1);
-      this.setActivePoint(next, data);
+      this.setActivePoint(next, data, 'keyboard');
       return;
     }
 
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
       const next = this.activeIndex === null ? data.length - 1 : Math.max(0, this.activeIndex - 1);
-      this.setActivePoint(next, data);
+      this.setActivePoint(next, data, 'keyboard');
       return;
     }
 
     if (event.key === 'Home') {
       event.preventDefault();
-      this.setActivePoint(0, data);
+      this.setActivePoint(0, data, 'keyboard');
       return;
     }
 
     if (event.key === 'End') {
       event.preventDefault();
-      this.setActivePoint(data.length - 1, data);
+      this.setActivePoint(data.length - 1, data, 'keyboard');
     }
   }
 
@@ -436,18 +481,31 @@ export class UaiLineChart implements ComponentInterface {
 
     const seriesGeometry = resolvedSeries.map((s) => {
       const points: PlotPoint[] = data.map((datum, idx) => {
-        const raw = Number(datum[s.key]);
-        const val = Number.isFinite(raw) ? Math.max(0, raw) : 0;
+        const rawValue = datum[s.key];
+        if (rawValue === null || rawValue === undefined || rawValue === '') {
+          return { x: getX(idx), y: null, value: null };
+        }
+        const numeric = Number(rawValue);
+        if (!Number.isFinite(numeric)) {
+          return { x: getX(idx), y: null, value: null };
+        }
+        if (numeric < 0) {
+          warnOnce(
+            TAG,
+            'negative-value',
+            'Negative values are clamped to 0 in line geometry; original values are preserved in tooltips and assistive text.',
+          );
+        }
         return {
           x: getX(idx),
-          y: getY(val),
-          value: val,
+          y: getY(numeric),
+          value: numeric,
         };
       });
       return {
         ...s,
         points,
-        path: buildSmoothCurve(points),
+        path: buildSegmentedCurve(points),
       };
     });
 
@@ -466,9 +524,27 @@ export class UaiLineChart implements ComponentInterface {
       ? `${texts.chartLabel}: ${(this.tooltipTitle || '').trim()}`
       : texts.chartLabel;
 
+    const keyboardAnnouncement =
+      this.activeSource === 'keyboard' && validActiveIndex !== null
+        ? `${activeXLabel}: ${seriesGeometry
+            .map((s) => {
+              const pt = s.points[validActiveIndex];
+              const formatted =
+                pt.value === null ? texts.missing : formatTooltipValue(pt.value, format, locale, currencyCode);
+              return `${s.label} ${formatted}`;
+            })
+            .join(', ')}`
+        : '';
+
     return (
       <Host>
         <div class="line-chart" part="chart" data-test={this.dataTest}>
+          <div id={this.descriptionId} class="line-chart__sr-only">
+            {texts.instructions(resolvedSeries.length, data.length)}
+          </div>
+          <div class="line-chart__sr-only" role="status" aria-live="polite" aria-atomic="true">
+            {keyboardAnnouncement}
+          </div>
           <div class="line-chart__layout">
             <div class="line-chart__y-axis" aria-hidden="true">
               {yTicks.map((tick, idx) => (
@@ -484,6 +560,7 @@ export class UaiLineChart implements ComponentInterface {
               tabIndex={0}
               role="group"
               aria-label={accessibleTitle}
+              aria-describedby={this.descriptionId}
               onMouseLeave={this.clearActivePoint}
               onBlur={this.clearActivePoint}
               onKeyDown={(event) => this.handlePlotKeyDown(event, data)}
@@ -552,7 +629,7 @@ export class UaiLineChart implements ComponentInterface {
                       width={roundCoord(Math.max(1, nextX - prevX))}
                       height={VIEWBOX_HEIGHT}
                       fill="transparent"
-                      onMouseEnter={() => this.setActivePoint(idx, data)}
+                      onMouseEnter={() => this.setActivePoint(idx, data, 'pointer')}
                     />
                   );
                 })}
@@ -562,6 +639,7 @@ export class UaiLineChart implements ComponentInterface {
                 <div class="line-chart__points" aria-hidden="true">
                   {seriesGeometry.map((s) => {
                     const pt = s.points[validActiveIndex];
+                    if (pt.y === null) return null;
                     const leftPct = (pt.x / VIEWBOX_WIDTH) * 100;
                     const topPct = (pt.y / VIEWBOX_HEIGHT) * 100;
                     return (
@@ -582,8 +660,6 @@ export class UaiLineChart implements ComponentInterface {
                 <div
                   class="line-chart__tooltip"
                   part="tooltip"
-                  role="status"
-                  aria-live="polite"
                   style={{
                     left: `${activeXPct}%`,
                     transform: `translateX(-${roundCoord(activeXPct)}%)`,
@@ -601,7 +677,7 @@ export class UaiLineChart implements ComponentInterface {
                           <span class={`line-chart__dot line-chart__color--${s.color}`} aria-hidden="true" />
                           <span class="line-chart__tooltip-label">{s.label}</span>
                           <span class="line-chart__tooltip-value">
-                            {formatTooltipValue(pt.value, format, locale, currencyCode)}
+                            {pt.value === null ? '—' : formatTooltipValue(pt.value, format, locale, currencyCode)}
                           </span>
                         </div>
                       );

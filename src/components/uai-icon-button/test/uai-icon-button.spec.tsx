@@ -122,15 +122,17 @@ describe('uai-icon-button', () => {
   });
 
   describe('accessible name and states', () => {
-    it('forwards aria-label and aria-labelledby to the inner button', async () => {
+    it('forwards aria-label and resolves aria-labelledby text from light DOM to the inner button', async () => {
       const withLabel = await render('<uai-icon-button icon="close" aria-label="Fechar painel"></uai-icon-button>');
       expect(innerButton(withLabel).getAttribute('aria-label')).toBe('Fechar painel');
 
       const withLabelledby = await render(
-        '<uai-icon-button icon="close" aria-labelledby="heading-id" data-test="close-btn"></uai-icon-button>',
+        '<div><span id="heading-id">Fechar modal</span><uai-icon-button icon="close" aria-labelledby="heading-id" data-test="close-btn"></uai-icon-button></div>',
       );
-      expect(innerButton(withLabelledby).getAttribute('aria-labelledby')).toBe('heading-id');
-      expect(innerButton(withLabelledby).getAttribute('data-test')).toBe('close-btn');
+      const btn = withLabelledby.doc.querySelector('uai-icon-button').shadowRoot.querySelector('button');
+      expect(btn.getAttribute('aria-label')).toBe('Fechar modal');
+      expect(btn.hasAttribute('aria-labelledby')).toBe(false);
+      expect(btn.getAttribute('data-test')).toBe('close-btn');
       expect(warn).not.toHaveBeenCalled();
     });
 

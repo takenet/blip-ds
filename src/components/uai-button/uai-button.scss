@@ -196,12 +196,13 @@
   &--outline.button--color-content {
     --button-border: var(--uai-border-input, #{$uai-border-input});
 
-    &:hover:not(:disabled):not(.button--loading),
-    &:active:not(:disabled):not(.button--loading) {
+    &:hover:not(:disabled):not(.button--disabled):not(.button--loading),
+    &:active:not(:disabled):not(.button--disabled):not(.button--loading) {
       --button-border: var(--uai-content-secondary, #{$uai-content-secondary});
     }
 
-    &:disabled {
+    &:disabled,
+    &.button--disabled {
       --button-border: var(--uai-border-default, #{$uai-border-default});
     }
   }

@@ -24,7 +24,7 @@ describe('uai-bar-chart e2e', () => {
     );
 
     const barClick = await page.spyOnEvent('uaiBarClick');
-    const firstBar = await page.find('uai-bar-chart >>> .bar-chart__bar-item');
+    const firstBar = await page.find('uai-bar-chart >>> .bar-chart__bar-button');
     await firstBar.focus();
     await page.waitForChanges();
 

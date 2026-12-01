@@ -247,6 +247,12 @@ export class UaiGrid {
     this.dragHandleRef?.focus({ preventScroll: true });
   }
 
+  connectedCallback(): void {
+    if (this.sortable) {
+      this.attachSortableListeners();
+    }
+  }
+
   componentWillLoad(): void {
     this.syncSlotCount();
   }
@@ -531,7 +537,7 @@ export class UaiGrid {
     }
     this.el?.removeAttribute('data-uai-sorting');
     dragged?.removeAttribute('data-uai-dragging');
-    if (typeof document !== 'undefined') {
+    if (wasSorting && typeof document !== 'undefined') {
       document.body.style.cursor = '';
       document.body.style.userSelect = '';
     }

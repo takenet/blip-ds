@@ -179,7 +179,3 @@
     color: var(--uai-feedback-error, #{$uai-feedback-error});
   }
 }
-
-:host(.uai-textarea--disabled) .textarea__counter {
-  color: var(--uai-content-disabled, #{$uai-content-disabled});
-}

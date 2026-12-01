@@ -84,7 +84,7 @@
 
   &:focus-within,
   :host(.uai-select--open) & {
-    --input-border: var(--uai-action-primary-default, #{$uai-action-primary-default});
+    --input-border: var(--uai-border-ring, #{$uai-border-ring});
     box-shadow: 0 0 0 var(--uai-border-width-thick, #{$uai-border-width-thick}) var(--input-halo);
   }
 
@@ -102,7 +102,7 @@
 }
 
 :host(:not(.uai-select--disabled):not(.uai-select--danger):not(.uai-select--success)) .select__control:hover:not(:focus-within) {
-  --input-border: var(--uai-action-primary-default, #{$uai-action-primary-default});
+  --input-border: var(--uai-content-secondary, #{$uai-content-secondary});
 }
 
 .select__button {

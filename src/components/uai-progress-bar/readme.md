@@ -14,13 +14,15 @@ avoid using it to communicate critical status without accompanying text.
 
 ## Properties
 
-| Property         | Attribute         | Description                                                                            | Type     | Default |
-| ---------------- | ----------------- | -------------------------------------------------------------------------------------- | -------- | ------- |
-| `ariaLabel`      | `aria-label`      | Accessible name forwarded to the `progressbar` element when no visible `text` is used. | `string` | `null`  |
-| `ariaLabelledby` | `aria-labelledby` | ID reference forwarded to the `progressbar` element when labelled externally.          | `string` | `null`  |
-| `dataTest`       | `data-test`       | Selector attribute applied to the `progressbar` element for automated tests.           | `string` | `null`  |
-| `percent`        | `percent`         | Completion percentage clamped safely between 0 and 100 (`NaN` is treated as 0).        | `number` | `0`     |
-| `text`           | `text`            | Optional descriptive label rendered alongside the progress bar.                        | `string` | `''`    |
+| Property         | Attribute         | Description                                                                                                                                                                                                                     | Type     | Default     |
+| ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| `ariaLabel`      | `aria-label`      | Accessible name forwarded to the `progressbar` element when no visible `text` is used. Use when `text` is omitted; pair with `percent`; avoid duplicating visible `text`.                                                       | `string` | `null`      |
+| `ariaLabelledby` | `aria-labelledby` | External element ID(s) whose text is resolved as the accessible name of the `progressbar`. Use when an external heading or label describes the bar; pair with valid IDs in the light DOM; avoid pointing to hidden empty nodes. | `string` | `null`      |
+| `color`          | `color`           | <span style="color:red">**[DEPRECATED]**</span> UAI Progress Bar uses a single semantic fill (`accent/ai-start`) defined in Figma; communicate status with `text` or `uai-badge` instead.<br/><br/>                             | `string` | `undefined` |
+| `dataTest`       | `data-test`       | Selector attribute applied to the `progressbar` element for automated tests. Use in automated test suites; pair with `role="progressbar"` queries; avoid styling by this attribute.                                             | `string` | `null`      |
+| `percent`        | `percent`         | Completion percentage clamped safely between 0 and 100 (`NaN` is treated as 0). Use numeric progress values from 0 to 100; pair with `text` or `aria-label`; avoid passing unnormalized counts.                                 | `number` | `0`         |
+| `size`           | `size`            | <span style="color:red">**[DEPRECATED]**</span> UAI Progress Bar has a single height (`sizing/2xs`) defined in Figma; this prop has no effect.<br/><br/>                                                                        | `string` | `undefined` |
+| `text`           | `text`            | Optional descriptive label rendered alongside the progress bar. Use a short phrase such as `"64% concluído"`; pair with `percent`; avoid long explanations.                                                                     | `string` | `''`        |
 
 
 ## Shadow Parts
