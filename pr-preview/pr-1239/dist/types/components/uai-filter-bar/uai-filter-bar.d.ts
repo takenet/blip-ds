@@ -128,12 +128,18 @@ export declare class UaiFilterBar implements ComponentInterface {
         open: boolean;
     }>;
     private overlay?;
+    private overlayTriggerEl?;
+    private barRef?;
     private triggerWrapRef?;
+    private filterButtonRef?;
     private panelRef?;
     private activeAnchorEl?;
+    private pendingFocus;
     onAppliedFiltersChange(): void;
+    onShowFilterButtonChange(): void;
     componentWillLoad(): void;
     componentDidLoad(): void;
+    componentDidRender(): void;
     disconnectedCallback(): void;
     /** Opens the filter category popover anchored to the filter trigger. Use for programmatic focus flows; pair with `close()`; avoid opening when `categories` is empty. */
     open(): Promise<void>;
@@ -143,10 +149,13 @@ export declare class UaiFilterBar implements ComponentInterface {
     private syncInternalFilters;
     private get parsedCategories();
     private get resolvedPeriods();
+    private resolveOverlayAnchor;
     private setupOverlay;
     private focusAnchor;
+    private flushPendingFocus;
     private openPopover;
     private selectCategory;
+    private goBackToCategories;
     private togglePendingOption;
     private applyActiveCategory;
     private clearActiveCategoryPending;

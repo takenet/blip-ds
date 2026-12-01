@@ -1,6 +1,7 @@
 import { Host, h } from "@stencil/core";
-import { warnLegacyValue } from "../../utils/deprecation";
+import { warnDeprecated, warnLegacyValue } from "../../utils/deprecation";
 const SIZES = ['sm', 'md'];
+const HEADING_TAGS = ['h2', 'h3', 'h4', 'h5', 'h6', 'p'];
 // Activations that start on these elements belong to the child control, not to the card.
 const INTERACTIVE_SELECTOR = 'a[href], button, input, select, textarea, summary, label, [contenteditable="true"], ' +
     '[role="button"], [role="link"], [role="checkbox"], [role="radio"], [role="switch"], [role="menuitem"], [role="tab"], ' +
@@ -36,9 +37,14 @@ export class UaiCard {
         this.size = 'sm';
         /**
          * Primary title displayed in the card header.
-         * Use a short noun phrase; pair with `description` or `slot="actions"`; avoid duplicating a `uai-card-title` inside `slot="header"`.
+         * Use a short noun phrase; pair with `description`, `headingTag`, or `slot="actions"`; avoid duplicating a `uai-card-title` inside `slot="header"`.
          */
         this.heading = '';
+        /**
+         * Semantic HTML tag rendered for `heading` (`h2`, `h3`, `h4`, `h5`, `h6`, or `p`).
+         * Use to match the surrounding document outline (`h3` by default); pair with `uai-section-title`; avoid skipping heading levels.
+         */
+        this.headingTag = 'h3';
         /**
          * Supporting description displayed below `heading` in the card header.
          * Use to clarify metric scope or period; pair with `heading` and `size="md"`; avoid long paragraphs.
@@ -78,11 +84,13 @@ export class UaiCard {
             if (!this.el)
                 return;
             this.routeLegacySubcomponents();
-            this.hasMediaSlot = Boolean(this.el.querySelector('[slot="media"]'));
-            this.hasIconSlot = Boolean(this.el.querySelector('[slot="icon"]'));
-            this.hasHeaderSlot = Boolean(this.el.querySelector('[slot="header"]'));
-            this.hasActionsSlot = Boolean(this.el.querySelector('[slot="actions"]'));
-            this.hasFooterSlot = Boolean(this.el.querySelector('[slot="footer"]'));
+            const children = Array.from(this.el.children);
+            const hasDirectSlot = (name) => children.some((child) => child.getAttribute('slot') === name);
+            this.hasMediaSlot = hasDirectSlot('media');
+            this.hasIconSlot = hasDirectSlot('icon');
+            this.hasHeaderSlot = hasDirectSlot('header');
+            this.hasActionsSlot = hasDirectSlot('actions');
+            this.hasFooterSlot = hasDirectSlot('footer');
         };
         this.handleClick = (event) => {
             if (!this.clickable || this.startsOnChildControl(event))
@@ -99,8 +107,23 @@ export class UaiCard {
         };
     }
     componentWillLoad() {
+        this.warnLegacyProps();
         this.routeLegacySubcomponents();
         this.syncSlotFlags();
+    }
+    warnLegacyProps() {
+        if (this.selectable !== undefined) {
+            warnDeprecated('uai-card', 'selectable', 'Use a uai-checkbox or uai-radio inside the card instead.');
+        }
+        if (this.selected !== undefined) {
+            warnDeprecated('uai-card', 'selected', 'Use a uai-checkbox or uai-radio inside the card instead.');
+        }
+        if (this.bgColor !== undefined) {
+            warnDeprecated('uai-card', 'bgColor', 'Surface color is fixed to --uai-surface-paper.');
+        }
+        if (this.borderColor !== undefined) {
+            warnDeprecated('uai-card', 'borderColor', 'Border color is fixed to --uai-border-default.');
+        }
     }
     routeLegacySubcomponents() {
         var _a;
@@ -132,9 +155,18 @@ export class UaiCard {
         warnLegacyValue('uai-card', 'size', candidate, 'sm');
         return 'sm';
     }
+    resolveHeadingTag() {
+        var _a;
+        const candidate = String((_a = this.headingTag) !== null && _a !== void 0 ? _a : 'h3');
+        if (HEADING_TAGS.includes(candidate))
+            return candidate;
+        warnLegacyValue('uai-card', 'headingTag', candidate, 'h3');
+        return 'h3';
+    }
     render() {
         var _a;
         const size = this.resolveSize();
+        const HeadingTag = this.resolveHeadingTag();
         const hasMedia = Boolean(this.imageSrc) || this.hasMediaSlot;
         const hasHeadingText = Boolean(this.heading && this.heading.trim());
         const hasDescriptionText = Boolean(this.description && this.description.trim());
@@ -145,7 +177,7 @@ export class UaiCard {
             hostStyle.width = this.width;
         if (this.height)
             hostStyle.height = this.height;
-        return (h(Host, { key: 'f871c541554c09b7c475d3cc740f9712341dc21b', style: hostStyle, role: this.clickable ? 'button' : null, tabindex: this.clickable ? '0' : null, onKeyDown: this.handleKeyDown }, h("div", { key: '7b52c0ec84806564ff56fbab075ec6cad2afe7eb', part: "card", "data-test": this.dataTest, ref: (el) => (this.surfaceRef = el), onClick: this.handleClick, class: {
+        return (h(Host, { key: 'ddae2fd599b187693b67f6565ed88d6399554344', style: hostStyle, role: this.clickable ? 'button' : null, tabindex: this.clickable ? '0' : null, onKeyDown: this.handleKeyDown }, h("div", { key: '92cd496fd0ee17080dd5fd27b64d88ae042f99f9', part: "card", "data-test": this.dataTest, ref: (el) => (this.surfaceRef = el), onClick: this.handleClick, class: {
                 card: true,
                 'card--clickable': this.clickable,
                 [`card--size-${size}`]: true,
@@ -154,7 +186,7 @@ export class UaiCard {
             } }, hasMedia ? (h("div", { class: "card__media", part: "media" }, this.imageSrc ? h("img", { class: "card__image", src: this.imageSrc, alt: (_a = this.imageAlt) !== null && _a !== void 0 ? _a : '' }) : null, h("slot", { name: "media", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "media", onSlotchange: this.syncSlotFlags })), showHeader ? (h("div", { class: {
                 card__header: true,
                 'card__header--with-actions': this.hasActionsSlot,
-            }, part: "header" }, this.hasIconSlot ? (h("div", { class: "card__icon" }, h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "icon", onSlotchange: this.syncSlotFlags })), h("div", { class: "card__header-main" }, h("slot", { name: "header", onSlotchange: this.syncSlotFlags }, hasHeadingText && h("p", { class: "card__heading" }, this.heading), hasDescriptionText && h("p", { class: "card__description" }, this.description))), this.hasActionsSlot ? (h("div", { class: "card__actions" }, h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "actions", onSlotchange: this.syncSlotFlags })))) : (h("div", { class: "card__region--empty", hidden: true }, h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }), h("slot", { name: "header", onSlotchange: this.syncSlotFlags }), h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))), h("div", { key: '14d8c41790e5272cff3c8a92e17fe52b7ccd8ab9', class: "card__body", part: "body" }, h("slot", { key: '15a69e62bdc92817b89c4201e8a459ec56a80344', onSlotchange: this.syncSlotFlags })), showFooter ? (h("div", { class: "card__footer", part: "footer" }, h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))) : (h("div", { class: "card__region--empty", hidden: true }, h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))))));
+            }, part: "header" }, this.hasIconSlot ? (h("div", { class: "card__icon" }, h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "icon", onSlotchange: this.syncSlotFlags })), h("div", { class: "card__header-main" }, h("slot", { name: "header", onSlotchange: this.syncSlotFlags }, hasHeadingText && h(HeadingTag, { class: "card__heading" }, this.heading), hasDescriptionText && h("p", { class: "card__description" }, this.description))), this.hasActionsSlot ? (h("div", { class: "card__actions" }, h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "actions", onSlotchange: this.syncSlotFlags })))) : (h("div", { class: "card__region--empty", hidden: true }, h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }), h("slot", { name: "header", onSlotchange: this.syncSlotFlags }), h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))), h("div", { key: '02179d9e2fe6f9b5b53d9bdacd11072ba3b478ea', class: "card__body", part: "body" }, h("slot", { key: 'bd9e118de4465679d68972212e3e38d16fedf43e', onSlotchange: this.syncSlotFlags })), showFooter ? (h("div", { class: "card__footer", part: "footer" }, h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))) : (h("div", { class: "card__region--empty", hidden: true }, h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))))));
     }
     static get is() { return "uai-card"; }
     static get encapsulation() { return "shadow"; }
@@ -208,13 +240,39 @@ export class UaiCard {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Primary title displayed in the card header.\nUse a short noun phrase; pair with `description` or `slot=\"actions\"`; avoid duplicating a `uai-card-title` inside `slot=\"header\"`."
+                    "text": "Primary title displayed in the card header.\nUse a short noun phrase; pair with `description`, `headingTag`, or `slot=\"actions\"`; avoid duplicating a `uai-card-title` inside `slot=\"header\"`."
                 },
                 "getter": false,
                 "setter": false,
                 "reflect": false,
                 "attribute": "heading",
                 "defaultValue": "''"
+            },
+            "headingTag": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "UaiCardHeadingTag",
+                    "resolved": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\"",
+                    "references": {
+                        "UaiCardHeadingTag": {
+                            "location": "local",
+                            "path": "/home/runner/work/blip-ds/blip-ds/src/components/uai-card/uai-card.tsx",
+                            "id": "src/components/uai-card/uai-card.tsx::UaiCardHeadingTag"
+                        }
+                    }
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Semantic HTML tag rendered for `heading` (`h2`, `h3`, `h4`, `h5`, `h6`, or `p`).\nUse to match the surrounding document outline (`h3` by default); pair with `uai-section-title`; avoid skipping heading levels."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "heading-tag",
+                "defaultValue": "'h3'"
             },
             "description": {
                 "type": "string",
@@ -355,6 +413,94 @@ export class UaiCard {
                 "reflect": true,
                 "attribute": "clickable",
                 "defaultValue": "false"
+            },
+            "selectable": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [{
+                            "name": "deprecated",
+                            "text": "Selection state does not exist in Figma UAI Card; use an explicit `uai-checkbox` or `uai-radio` inside the card instead."
+                        }],
+                    "text": ""
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "selectable"
+            },
+            "selected": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [{
+                            "name": "deprecated",
+                            "text": "Selection state does not exist in Figma UAI Card; manage selection with `uai-checkbox` or `uai-radio` instead."
+                        }],
+                    "text": ""
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "selected"
+            },
+            "bgColor": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [{
+                            "name": "deprecated",
+                            "text": "UAI Card always uses `--uai-surface-paper`; custom background colors are ignored."
+                        }],
+                    "text": ""
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "bg-color"
+            },
+            "borderColor": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [{
+                            "name": "deprecated",
+                            "text": "UAI Card always uses `--uai-border-default`; custom border colors are ignored."
+                        }],
+                    "text": ""
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "border-color"
             }
         };
     }

@@ -15,18 +15,22 @@ export declare class UaiSectionTitle {
     hasActions: boolean;
     /**
      * Main text of the section heading.
+     * Use a short phrase introducing the section; pair with `headingTag`; avoid leaving empty if no description or actions are present.
      */
     heading?: string;
     /**
      * Optional supporting description rendered below the heading when non-empty.
+     * Use to clarify scope or time range; pair with `heading`; avoid long multi-sentence paragraphs.
      */
     description?: string;
     /**
      * HTML heading element tag (`h2`, `h3`, or `h4`) to preserve document outline hierarchy.
+     * Use `h2` under `uai-page-header` (`h1`) and `h3`/`h4` for nested sections; pair with `uai-card` `headingTag`; avoid skipping heading levels.
      */
     headingTag?: UaiSectionTitleHeadingTag;
     /**
      * Selector attribute applied to the container for automated tests.
+     * Use in automated test suites; pair with accessible heading queries; avoid styling by this attribute.
      */
     dataTest?: string;
     private childObserver?;

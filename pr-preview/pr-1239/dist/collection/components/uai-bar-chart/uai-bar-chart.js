@@ -1,5 +1,5 @@
 import { Host, h } from "@stencil/core";
-import { warnLegacyValue } from "../../utils/deprecation";
+import { warnLegacyValue, warnOnce } from "../../utils/deprecation";
 const TAG = 'uai-bar-chart';
 const FORMATS = ['number', 'currency', 'percent'];
 const LANGUAGES = ['pt_BR', 'en_US', 'es_ES'];
@@ -45,9 +45,13 @@ const parseBarItems = (input) => {
         .map((entry) => {
         var _a;
         const numeric = Number(entry.value);
+        const value = Number.isFinite(numeric) ? numeric : 0;
+        if (value < 0) {
+            warnOnce(TAG, 'negative-value', 'Negative values are clamped to 0 in bar width; original values are preserved in tooltips and assistive text.');
+        }
         return {
             label: String((_a = entry.label) !== null && _a !== void 0 ? _a : ''),
-            value: Number.isFinite(numeric) ? Math.max(0, numeric) : 0,
+            value,
             formattedValue: typeof entry.formattedValue === 'string' ? entry.formattedValue : undefined,
         };
     });
@@ -223,7 +227,7 @@ export class UaiBarChart {
                 nextIndex = 0;
             else if (event.key === 'End')
                 nextIndex = items.length - 1;
-            const bars = Array.from((_b = (_a = this.el.shadowRoot) === null || _a === void 0 ? void 0 : _a.querySelectorAll('.bar-chart__bar-item')) !== null && _b !== void 0 ? _b : []);
+            const bars = Array.from((_b = (_a = this.el.shadowRoot) === null || _a === void 0 ? void 0 : _a.querySelectorAll('.bar-chart__bar-button')) !== null && _b !== void 0 ? _b : []);
             (_d = (_c = bars[nextIndex]) === null || _c === void 0 ? void 0 : _c.focus) === null || _d === void 0 ? void 0 : _d.call(_c);
             this.activateBar(nextIndex, items[nextIndex]);
         }
@@ -263,7 +267,7 @@ export class UaiBarChart {
             return (h("div", { key: `${item.label}-${idx}`, class: {
                     'bar-chart__bar-item': true,
                     'bar-chart__bar-item--active': isActive,
-                }, role: "listitem", tabIndex: 0, "aria-label": ariaText, onMouseEnter: () => this.activateBar(idx, item), onMouseLeave: () => this.clearActiveBar(), onFocus: () => this.activateBar(idx, item), onBlur: this.handleBarBlur, onClick: () => this.uaiBarClick.emit(item), onKeyDown: (event) => this.handleBarKeyDown(event, idx, items) }, h("div", { class: "bar-chart__track" }, h("div", { class: "bar-chart__fill", style: { width: `${pct}%` } }))));
+                }, role: "listitem" }, h("button", { type: "button", class: "bar-chart__bar-button", "aria-label": ariaText, onMouseEnter: () => this.activateBar(idx, item), onMouseLeave: () => this.clearActiveBar(), onFocus: () => this.activateBar(idx, item), onBlur: this.handleBarBlur, onClick: () => this.uaiBarClick.emit(item), onKeyDown: (event) => this.handleBarKeyDown(event, idx, items) }, h("div", { class: "bar-chart__track" }, h("div", { class: "bar-chart__fill", style: { width: `${pct}%` } })))));
         })), activeItem && (h("div", { class: "bar-chart__tooltip", part: "tooltip", role: "status", "aria-live": "polite", style: {
                 left: `${tooltipLeftPct}%`,
                 top: `${activeRowTopPct}%`,

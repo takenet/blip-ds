@@ -5,7 +5,7 @@ export interface UaiLineChartSeries {
     label: string;
     color?: UaiChartSeriesColor;
 }
-export type UaiLineChartDatum = Record<string, string | number>;
+export type UaiLineChartDatum = Record<string, string | number | null | undefined>;
 export type UaiLineChartFormat = 'number' | 'currency' | 'percent';
 export type UaiLineChartLanguage = 'pt_BR' | 'en_US' | 'es_ES';
 /**
@@ -22,10 +22,12 @@ export type UaiLineChartLanguage = 'pt_BR' | 'en_US' | 'es_ES';
 export declare class UaiLineChart implements ComponentInterface {
     el: HTMLElement;
     activeIndex: number | null;
+    activeSource: 'keyboard' | 'pointer' | null;
     private revision;
+    private readonly descriptionId;
     /** Series definitions (`{ key, label, color? }`) as an array or a JSON-encoded array string. */
     series?: UaiLineChartSeries[] | string;
-    /** Data points (`Record<string, string | number>`) as an array or a JSON-encoded array string. */
+    /** Data points (`Record<string, string | number | null | undefined>`) as an array or a JSON-encoded array string. Missing/null values render as gaps; negative values are clamped to 0 in line geometry while preserved in tooltips and assistive text. */
     data?: UaiLineChartDatum[] | string;
     /** Property name in each datum used for horizontal axis labels (automatically falls back to `key`, `label`, or `name`). */
     xKey?: string;

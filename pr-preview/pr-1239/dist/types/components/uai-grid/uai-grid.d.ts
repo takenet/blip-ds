@@ -160,6 +160,7 @@ export declare class UaiGrid {
     private dragPreview;
     /** Focuses the internal drag handle when `type="draggable"`. Use after programmatic reorder in controlled layouts; pair with `controlledReorder`; avoid calling on non-draggable grids. */
     focusDragHandle(): Promise<void>;
+    connectedCallback(): void;
     componentWillLoad(): void;
     componentDidLoad(): void;
     handleSortableChange(next: boolean): void;

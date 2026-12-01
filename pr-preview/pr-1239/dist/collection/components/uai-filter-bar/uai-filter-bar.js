@@ -159,6 +159,15 @@ export class UaiFilterBar {
          * Use in automated tests; pair with semantic role queries; avoid styling by this attribute.
          */
         this.dataTest = null;
+        this.pendingFocus = null;
+        this.goBackToCategories = () => {
+            const previousId = this.activeCategoryId;
+            this.activeCategoryId = null;
+            this.optionQuery = '';
+            if (previousId) {
+                this.pendingFocus = { type: 'category-row', categoryId: previousId };
+            }
+        };
         this.applyActiveCategory = () => {
             var _a;
             if (!this.activeCategoryId)
@@ -198,20 +207,35 @@ export class UaiFilterBar {
     onAppliedFiltersChange() {
         this.syncInternalFilters();
     }
+    onShowFilterButtonChange() {
+        if (this.overlay && this.overlayTriggerEl && !this.overlayTriggerEl.isConnected) {
+            this.overlay.destroy();
+            this.overlay = undefined;
+            this.overlayTriggerEl = undefined;
+        }
+    }
     componentWillLoad() {
         this.syncInternalFilters();
     }
     componentDidLoad() {
         this.setupOverlay();
     }
+    componentDidRender() {
+        var _a;
+        if (this.isOpen) {
+            (_a = this.overlay) === null || _a === void 0 ? void 0 : _a.update();
+        }
+        this.flushPendingFocus();
+    }
     disconnectedCallback() {
         var _a;
         (_a = this.overlay) === null || _a === void 0 ? void 0 : _a.destroy();
         this.overlay = undefined;
+        this.overlayTriggerEl = undefined;
     }
     /** Opens the filter category popover anchored to the filter trigger. Use for programmatic focus flows; pair with `close()`; avoid opening when `categories` is empty. */
     async open() {
-        this.openPopover(null, this.triggerWrapRef);
+        this.openPopover(null, this.resolveOverlayAnchor());
     }
     /** Closes the filter category popover if open. Use to dismiss programmatically; pair with `open()`; avoid skipping focus restoration on keyboard flows. */
     async close() {
@@ -248,11 +272,26 @@ export class UaiFilterBar {
         const parsed = parseJsonOrValue(this.periods, i18n.periods);
         return Array.isArray(parsed) && parsed.length > 0 ? parsed : i18n.periods;
     }
-    setupOverlay() {
-        if (!this.triggerWrapRef || !this.panelRef || this.overlay)
+    resolveOverlayAnchor(preferred) {
+        if (preferred && preferred.isConnected)
+            return preferred;
+        if (this.triggerWrapRef && this.triggerWrapRef.isConnected)
+            return this.triggerWrapRef;
+        return this.barRef;
+    }
+    setupOverlay(anchor) {
+        const trigger = this.resolveOverlayAnchor(anchor);
+        if (!trigger || !this.panelRef)
             return;
+        if (this.overlay && this.overlayTriggerEl === trigger)
+            return;
+        if (this.overlay) {
+            this.overlay.destroy();
+            this.overlay = undefined;
+        }
+        this.overlayTriggerEl = trigger;
         this.overlay = new UaiOverlay({
-            trigger: this.triggerWrapRef,
+            trigger,
             panel: this.panelRef,
             onClose: (reason) => {
                 this.isOpen = false;
@@ -267,29 +306,77 @@ export class UaiFilterBar {
         });
     }
     focusAnchor() {
-        var _a, _b;
-        const target = this.activeAnchorEl || this.triggerWrapRef;
-        if (!target)
+        var _a, _b, _c, _d, _e, _f;
+        if (this.activeAnchorEl && this.activeAnchorEl.isConnected && this.activeAnchorEl !== this.triggerWrapRef && this.activeAnchorEl !== this.barRef) {
+            (_b = (_a = this.activeAnchorEl).focus) === null || _b === void 0 ? void 0 : _b.call(_a, { preventScroll: true });
             return;
-        const innerBtn = ((_a = target.shadowRoot) === null || _a === void 0 ? void 0 : _a.querySelector('button')) || target.querySelector('button') || target;
-        (_b = innerBtn === null || innerBtn === void 0 ? void 0 : innerBtn.focus) === null || _b === void 0 ? void 0 : _b.call(innerBtn, { preventScroll: true });
+        }
+        if (this.filterButtonRef && this.filterButtonRef.isConnected) {
+            if (typeof this.filterButtonRef.setFocus === 'function') {
+                void this.filterButtonRef.setFocus();
+            }
+            else {
+                const innerBtn = (_c = this.filterButtonRef.shadowRoot) === null || _c === void 0 ? void 0 : _c.querySelector('button, a');
+                (_d = innerBtn === null || innerBtn === void 0 ? void 0 : innerBtn.focus) === null || _d === void 0 ? void 0 : _d.call(innerBtn, { preventScroll: true });
+            }
+            return;
+        }
+        const fallback = (_e = this.el.shadowRoot) === null || _e === void 0 ? void 0 : _e.querySelector('.filter-bar__chip-edit, .filter-bar__period-btn');
+        (_f = fallback === null || fallback === void 0 ? void 0 : fallback.focus) === null || _f === void 0 ? void 0 : _f.call(fallback, { preventScroll: true });
+    }
+    flushPendingFocus() {
+        var _a, _b;
+        if (!this.pendingFocus)
+            return;
+        const intent = this.pendingFocus;
+        this.pendingFocus = null;
+        const root = this.el.shadowRoot;
+        if (!root)
+            return;
+        if (intent.type === 'category-options') {
+            const target = root.querySelector('.filter-panel__search-input') ||
+                root.querySelector('.filter-panel__option input[type="checkbox"]') ||
+                root.querySelector('.filter-panel__back');
+            (_a = target === null || target === void 0 ? void 0 : target.focus) === null || _a === void 0 ? void 0 : _a.call(target, { preventScroll: true });
+            return;
+        }
+        if (intent.type === 'category-row') {
+            const rows = Array.from(root.querySelectorAll('.filter-panel__category-row'));
+            const match = rows.find((row) => row.dataset.categoryId === intent.categoryId) || rows[0];
+            (_b = match === null || match === void 0 ? void 0 : match.focus) === null || _b === void 0 ? void 0 : _b.call(match, { preventScroll: true });
+            return;
+        }
+        if (intent.type === 'chip-after-remove') {
+            if (intent.nextCategoryId) {
+                const chips = Array.from(root.querySelectorAll('.filter-bar__chip-edit'));
+                const nextChip = chips.find((chip) => chip.dataset.categoryId === intent.nextCategoryId);
+                if (nextChip) {
+                    nextChip.focus({ preventScroll: true });
+                    return;
+                }
+            }
+            this.focusAnchor();
+        }
     }
     openPopover(categoryId, anchor) {
+        var _a;
         const categories = this.parsedCategories;
         if (!categories.length)
             return;
-        this.setupOverlay();
-        if (!this.overlay)
-            return;
-        if (this.isOpen && categoryId === null && this.activeAnchorEl === anchor) {
-            this.overlay.close('api');
+        const resolvedAnchor = this.resolveOverlayAnchor(anchor);
+        if (this.isOpen && categoryId === null && this.activeAnchorEl === resolvedAnchor) {
+            (_a = this.overlay) === null || _a === void 0 ? void 0 : _a.close('api');
             return;
         }
-        this.activeAnchorEl = anchor || this.triggerWrapRef;
+        this.setupOverlay(resolvedAnchor);
+        if (!this.overlay)
+            return;
+        this.activeAnchorEl = resolvedAnchor;
         if (categoryId) {
             this.activeCategoryId = categoryId;
             this.pendingValues = [...(this.internalFilters[categoryId] || [])];
             this.optionQuery = '';
+            this.pendingFocus = { type: 'category-options' };
         }
         else {
             this.activeCategoryId = null;
@@ -301,16 +388,12 @@ export class UaiFilterBar {
             this.overlay.open();
             this.uaiFilterOpenChange.emit({ open: true });
         }
-        else {
-            this.overlay.update();
-        }
     }
     selectCategory(categoryId) {
-        var _a;
         this.activeCategoryId = categoryId;
         this.pendingValues = [...(this.internalFilters[categoryId] || [])];
         this.optionQuery = '';
-        (_a = this.overlay) === null || _a === void 0 ? void 0 : _a.update();
+        this.pendingFocus = { type: 'category-options' };
     }
     togglePendingOption(value) {
         if (this.pendingValues.includes(value)) {
@@ -321,14 +404,20 @@ export class UaiFilterBar {
         }
     }
     removeCategoryChip(categoryId, event) {
-        var _a;
+        var _a, _b;
         event.stopPropagation();
+        const appliedIds = this.parsedCategories
+            .filter((cat) => (this.internalFilters[cat.id] || []).length > 0)
+            .map((cat) => cat.id);
+        const removedIdx = appliedIds.indexOf(categoryId);
+        const nextCategoryId = (_a = appliedIds[removedIdx + 1]) !== null && _a !== void 0 ? _a : appliedIds[removedIdx - 1];
         const next = Object.assign({}, this.internalFilters);
         delete next[categoryId];
         this.internalFilters = next;
+        this.pendingFocus = { type: 'chip-after-remove', nextCategoryId };
         this.uaiFilterChange.emit({ filters: Object.assign({}, next) });
         if (this.isOpen && this.activeCategoryId === categoryId) {
-            (_a = this.overlay) === null || _a === void 0 ? void 0 : _a.close('api');
+            (_b = this.overlay) === null || _b === void 0 ? void 0 : _b.close('api');
         }
     }
     handlePeriodSelect(period) {
@@ -353,25 +442,22 @@ export class UaiFilterBar {
                 ? opt.label.toLowerCase().includes(this.optionQuery.trim().toLowerCase())
                 : true)
             : [];
-        return (h(Host, { key: '4e2a870a2ce53b5a21296640e78bbd66780e6b40' }, h("div", { key: '10d613a98a2ea7d58fc54ecffdd21a853c56d5c1', class: "filter-bar", part: "bar", "data-test": this.dataTest }, this.showPeriods !== false && (h("slot", { key: '23d6e5c4dc47ca94170dc5452ddb7f78fdcd529c', name: "period" }, h("div", { key: 'ddea15eb16761215476d8c99dd503749fa83dc2a', class: "filter-bar__periods", part: "periods", role: "group", "aria-label": i18n.periodGroupLabel }, periods.map((period) => {
+        return (h(Host, { key: 'fe84be5e253f4afb363180caa143e07ac9328a5d' }, h("div", { key: 'afff17c393e7cc59f127c800253e07b66824113e', class: "filter-bar", part: "bar", "data-test": this.dataTest, ref: (el) => (this.barRef = el) }, this.showPeriods !== false && (h("slot", { key: '96a91e0fb9110bd9b2cf734fcc7247334888e756', name: "period" }, h("div", { key: 'c1c24ce8caac6f1d016b91ccee61916102c724e3', class: "filter-bar__periods", part: "periods", role: "group", "aria-label": i18n.periodGroupLabel }, periods.map((period) => {
             const selected = this.selectedPeriod === period.id;
             return (h("button", { key: period.id, type: "button", "aria-pressed": String(selected), onClick: () => this.handlePeriodSelect(period), class: {
                     'filter-bar__period-btn': true,
                     'filter-bar__period-btn--selected': selected,
                 } }, period.icon && h("uai-icon", { name: period.icon, size: "medium" }), h("span", null, period.label)));
-        })))), this.showSearch !== false && (h("div", { key: '603bab3db1ae0f150fdc0170639d15d3c517d4c8', class: "filter-bar__search", part: "search" }, h("slot", { key: '64a33242a3dd2b88b7946fd8f80dc4e79109d527', name: "search" }, h("uai-input", { key: '1e0eb5dca37169acb59d72565c8a52b91d63481b', size: "medium", icon: "search", value: this.searchValue, placeholder: resolvedSearchPlaceholder, "aria-label": resolvedSearchPlaceholder, onUaiInput: this.handleSearchInput })))), h("div", { key: 'cc35473d235da80f724072f2576cbe60b3aa4364', class: "filter-bar__chips", "aria-live": "polite" }, appliedCategoryEntries.map((cat) => {
+        })))), this.showSearch !== false && (h("div", { key: '9362bc942296a7605fe185d1d06414b42525c3ed', class: "filter-bar__search", part: "search" }, h("slot", { key: '8726b265ffe02086cdeb87030c70d3701c8aa8aa', name: "search" }, h("uai-input", { key: '2ede07380d0faf7dbc4a98c1addbec601e55c6a1', size: "medium", icon: "search", value: this.searchValue, placeholder: resolvedSearchPlaceholder, "aria-label": resolvedSearchPlaceholder, onUaiInput: this.handleSearchInput })))), h("div", { key: '1b3493f88bf0e4ed10385034d14bf99510809869', class: "filter-bar__chips", "aria-live": "polite" }, appliedCategoryEntries.map((cat) => {
             const selectedVals = this.internalFilters[cat.id] || [];
-            return (h("div", { key: cat.id, class: "filter-bar__chip" }, h("button", { type: "button", class: "filter-bar__chip-edit", "aria-label": i18n.editChip(cat.label), "aria-expanded": String(this.isOpen && this.activeCategoryId === cat.id), onClick: (ev) => this.openPopover(cat.id, ev.currentTarget) }, h("span", { class: "filter-bar__chip-count" }, selectedVals.length), h("span", { class: "filter-bar__chip-label" }, cat.label)), h("button", { type: "button", class: "filter-bar__chip-remove", "aria-label": i18n.removeChip(cat.label), onClick: (ev) => this.removeCategoryChip(cat.id, ev) }, h("uai-icon", { name: "close", size: "x-small" }))));
-        }), h("slot", { key: '8b20f46dbd70d0e5923639bade89129376bb45f8', name: "chips" })), this.showFilterButton !== false && (h("div", { key: 'b9d13859602eb5c1a3991e13f99f4400c533c40b', class: "filter-bar__trigger", ref: (el) => (this.triggerWrapRef = el) }, h("uai-button", { key: 'b65261059f3fb5e337dd4eaafe486ac795e09355', variant: "outline", color: "content", size: "medium", iconLeft: "filter", "aria-haspopup": categories.length > 0 ? 'dialog' : undefined, "aria-expanded": categories.length > 0 ? String(this.isOpen) : undefined, onUaiClick: () => this.openPopover(null, this.triggerWrapRef) }, resolvedFilterLabel))), h("slot", { key: 'e6f4a5b3e917b9a5dc9246746beff5a42a426ce4', name: "actions" })), h("div", { key: 'ec20e9382f8b5426dc2dfc46c56860c8b9b89f1a', ref: (el) => (this.panelRef = el), part: "panel", role: "dialog", "aria-label": activeCategory ? activeCategory.label : i18n.panelTitle, class: "filter-panel" }, h("div", { key: 'c4b8cacedbe7beb46c07d371b12ec4e8a9da1a3b', class: "filter-panel__surface" }, h("div", { key: 'b5c751374fe00f500f0429c966514b75b1c05cd3', class: "filter-panel__header" }, activeCategory && (h("button", { key: '2d29605a00a0e52ffce8df168ab689ea30d944ea', type: "button", class: "filter-panel__back", "aria-label": i18n.backLabel, onClick: () => {
-                this.activeCategoryId = null;
-                this.optionQuery = '';
-            } }, h("uai-icon", { key: '1e9ae5bfa010439f56f6001597eb5cfe40ad1758', name: "arrow-left", size: "small" }))), h("span", { key: 'afdef1dcc86a147ed7e564547f189cd6dd825899', class: "filter-panel__title" }, activeCategory ? activeCategory.label : i18n.panelTitle)), !activeCategory ? (h("div", { class: "filter-panel__categories" }, categories.map((cat) => {
+            return (h("div", { key: cat.id, class: "filter-bar__chip" }, h("button", { type: "button", class: "filter-bar__chip-edit", "data-category-id": cat.id, "aria-label": i18n.editChip(cat.label), "aria-expanded": String(this.isOpen && this.activeCategoryId === cat.id), onClick: (ev) => this.openPopover(cat.id, ev.currentTarget) }, h("span", { class: "filter-bar__chip-count" }, selectedVals.length), h("span", { class: "filter-bar__chip-label" }, cat.label)), h("button", { type: "button", class: "filter-bar__chip-remove", "aria-label": i18n.removeChip(cat.label), onClick: (ev) => this.removeCategoryChip(cat.id, ev) }, h("uai-icon", { name: "close", size: "x-small" }))));
+        }), h("slot", { key: '98f87011380f5cc51d9afbe00086bad0aee56c6b', name: "chips" })), this.showFilterButton !== false && (h("div", { key: 'e9312adde333e9f831e97200b50e7924ab398d25', class: "filter-bar__trigger", ref: (el) => (this.triggerWrapRef = el) }, h("uai-button", { key: '45b502332906123146f5482e0d8bff36abb76596', ref: (el) => (this.filterButtonRef = el), variant: "outline", color: "content", size: "medium", iconLeft: "filter", "aria-haspopup": categories.length > 0 ? 'dialog' : undefined, "aria-expanded": categories.length > 0 ? String(this.isOpen) : undefined, onUaiClick: () => this.openPopover(null, this.triggerWrapRef) }, resolvedFilterLabel))), h("slot", { key: 'b73cea327dd6d82e79f78eeacef7eae4a0adeb9a', name: "actions" })), h("div", { key: '15137633bc2b42e8ffffc2d0609a3ff2d52d56c0', ref: (el) => (this.panelRef = el), part: "panel", role: "dialog", "aria-label": activeCategory ? activeCategory.label : i18n.panelTitle, class: "filter-panel" }, h("div", { key: '3efd8817819576013e678215787965a2769efad1', class: "filter-panel__surface" }, h("div", { key: '67e54408623a92daa298495ea39426ba778a0c3f', class: "filter-panel__header" }, activeCategory && (h("button", { key: '1fb624491453fe19bcaf4bcd453f7e953a241daf', type: "button", class: "filter-panel__back", "aria-label": i18n.backLabel, onClick: this.goBackToCategories }, h("uai-icon", { key: '32540f909eb453b7aca1b3d2eaa75fa453fb2cf2', name: "arrow-left", size: "small" }))), h("span", { key: 'e220037c649be0212c1e74c5f8672a9ac92133c6', class: "filter-panel__title" }, activeCategory ? activeCategory.label : i18n.panelTitle)), !activeCategory ? (h("div", { class: "filter-panel__categories" }, categories.map((cat) => {
             const count = (this.internalFilters[cat.id] || []).length;
-            return (h("button", { key: cat.id, type: "button", class: "filter-panel__category-row", onClick: () => this.selectCategory(cat.id) }, h("span", { class: "filter-panel__category-name" }, cat.label), h("span", { class: "filter-panel__category-meta" }, count > 0 && h("span", { class: "filter-bar__chip-count" }, count), h("uai-icon", { name: "arrow-right", size: "x-small" }))));
+            return (h("button", { key: cat.id, type: "button", class: "filter-panel__category-row", "data-category-id": cat.id, onClick: () => this.selectCategory(cat.id) }, h("span", { class: "filter-panel__category-name" }, cat.label), h("span", { class: "filter-panel__category-meta" }, count > 0 && h("span", { class: "filter-bar__chip-count" }, count), h("uai-icon", { name: "arrow-right", size: "x-small" }))));
         }))) : (h("div", { class: "filter-panel__options-wrap" }, activeCategory.search && (h("div", { class: "filter-panel__search" }, h("input", { type: "search", class: "filter-panel__search-input", value: this.optionQuery, placeholder: activeCategory.searchPlaceholder || i18n.searchPlaceholder, "aria-label": activeCategory.searchPlaceholder || i18n.searchPlaceholder, onInput: (ev) => (this.optionQuery = ev.target.value) }))), h("div", { class: "filter-panel__options", role: "group", "aria-label": activeCategory.label }, normalizedOptions.length === 0 ? (h("p", { class: "filter-panel__empty" }, i18n.emptyOptions)) : (normalizedOptions.map((opt) => {
             const checked = this.pendingValues.includes(opt.value);
             return (h("label", { key: opt.value, class: "filter-panel__option" }, h("input", { type: "checkbox", checked: checked, onChange: () => this.togglePendingOption(opt.value) }), h("span", null, opt.label)));
-        }))))), h("div", { key: 'a5cb42c5e1898f29abc17ecf463929a4bed91839', class: "filter-panel__footer" }, !activeCategory ? (h("button", { type: "button", class: "filter-panel__action filter-panel__action--secondary", disabled: !hasAnyApplied, onClick: this.clearAllFilters }, i18n.clearAll)) : (h("div", { class: "filter-panel__footer-actions" }, h("button", { type: "button", class: "filter-panel__action filter-panel__action--secondary", disabled: this.pendingValues.length === 0, onClick: this.clearActiveCategoryPending }, i18n.clearCategory), h("button", { type: "button", class: "filter-panel__action filter-panel__action--primary", onClick: this.applyActiveCategory }, i18n.apply))))))));
+        }))))), h("div", { key: '91b2a3cc95a0a76ae1f0f33f305fa5b955366ad6', class: "filter-panel__footer" }, !activeCategory ? (h("button", { type: "button", class: "filter-panel__action filter-panel__action--secondary", disabled: !hasAnyApplied, onClick: this.clearAllFilters }, i18n.clearAll)) : (h("div", { class: "filter-panel__footer-actions" }, h("button", { type: "button", class: "filter-panel__action filter-panel__action--secondary", disabled: this.pendingValues.length === 0, onClick: this.clearActiveCategoryPending }, i18n.clearCategory), h("button", { type: "button", class: "filter-panel__action filter-panel__action--primary", onClick: this.applyActiveCategory }, i18n.apply))))))));
     }
     static get is() { return "uai-filter-bar"; }
     static get encapsulation() { return "shadow"; }
@@ -773,6 +859,9 @@ export class UaiFilterBar {
         return [{
                 "propName": "appliedFilters",
                 "methodName": "onAppliedFiltersChange"
+            }, {
+                "propName": "showFilterButton",
+                "methodName": "onShowFilterButtonChange"
             }];
     }
 }

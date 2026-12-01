@@ -16,22 +16,27 @@ const UaiIconBox = class {
         index.registerInstance(this, hostRef);
         /**
          * Name of the glyph from the UAI icon font. When omitted, renders the default slot content.
+         * Use a valid glyph name from `blip-tokens`; pair with `iconTheme`; avoid combining `icon` with slotted SVG children.
          */
         this.icon = null;
         /**
          * Style of the UAI icon glyph (`outline` or `solid`).
+         * Use `outline` for standard analytical headers and `solid` for emphasized indicators; pair with `icon`; avoid mixing themes in the same card group.
          */
         this.iconTheme = 'outline';
         /**
          * Scale of the icon container (`sm`, `md`, or `lg`).
+         * Use `sm` in compact rows, `md` in card headers, and `lg` in empty states; pair with `uai-card`; avoid custom pixel sizes.
          */
         this.size = 'md';
         /**
          * Accessible label when the icon box communicates standalone meaning; otherwise the box is decorative.
+         * Use only when no visible text describes the icon; pair with concise noun phrases; avoid repeating adjacent headings.
          */
         this.ariaLabel = null;
         /**
          * Selector attribute applied to the box container for automated tests.
+         * Use in automated test suites; pair with semantic queries; avoid styling by this attribute.
          */
         this.dataTest = null;
     }
@@ -55,7 +60,7 @@ const UaiIconBox = class {
         const size = this.resolveSize();
         const theme = this.resolveTheme();
         const ariaLabel = (this.ariaLabel || this.el.getAttribute('aria-label') || '').trim();
-        return (index.h(index.Host, { key: '6edd1907104e0c38c5bde22a6f67c63b0203faf6', role: ariaLabel ? 'img' : undefined, "aria-label": ariaLabel || undefined, "aria-hidden": ariaLabel ? undefined : 'true' }, index.h("div", { key: 'dd81b04b8b9c4980343cc63c2a1b48b4738a8b45', class: {
+        return (index.h(index.Host, { key: 'c5771cfd1dd8344f4d1f3cc41903639b7e250018', role: ariaLabel ? 'img' : undefined, "aria-label": ariaLabel || undefined, "aria-hidden": ariaLabel ? undefined : 'true' }, index.h("div", { key: '48df8b373164ed161505144e0bd2c1f415fc9673', class: {
                 'icon-box': true,
                 [`icon-box--size-${size}`]: true,
             }, part: "box", "data-test": this.dataTest }, this.icon ? (index.h("uai-icon", { class: "icon-box__icon", name: this.icon, theme: theme, size: ICON_SIZE[size], "aria-hidden": "true" })) : (index.h("slot", null)))));

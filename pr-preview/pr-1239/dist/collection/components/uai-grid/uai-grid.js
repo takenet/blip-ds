@@ -213,6 +213,11 @@ export class UaiGrid {
         var _a;
         (_a = this.dragHandleRef) === null || _a === void 0 ? void 0 : _a.focus({ preventScroll: true });
     }
+    connectedCallback() {
+        if (this.sortable) {
+            this.attachSortableListeners();
+        }
+    }
     componentWillLoad() {
         this.syncSlotCount();
     }
@@ -402,7 +407,7 @@ export class UaiGrid {
         }
         (_a = this.el) === null || _a === void 0 ? void 0 : _a.removeAttribute('data-uai-sorting');
         dragged === null || dragged === void 0 ? void 0 : dragged.removeAttribute('data-uai-dragging');
-        if (typeof document !== 'undefined') {
+        if (wasSorting && typeof document !== 'undefined') {
             document.body.style.cursor = '';
             document.body.style.userSelect = '';
         }

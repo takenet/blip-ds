@@ -173,10 +173,6 @@
   color: var(--uai-content-secondary, #5f676d);
 }
 
-:host(.uai-input-chips--disabled) .input__counter {
-  color: var(--uai-content-disabled, #848e94);
-}
-
 .chips {
   display: contents;
   margin: 0;
@@ -211,10 +207,6 @@
   .chip {
     border-color: CanvasText;
   }
-}
-
-:host(.uai-input-chips--disabled) .chip {
-  color: var(--uai-content-disabled, #848e94);
 }
 
 .chip__label {

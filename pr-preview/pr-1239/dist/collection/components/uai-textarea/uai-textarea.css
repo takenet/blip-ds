@@ -194,7 +194,3 @@
 .textarea__counter--delete {
   color: var(--uai-feedback-error, #cf0022);
 }
-
-:host(.uai-textarea--disabled) .textarea__counter {
-  color: var(--uai-content-disabled, #848e94);
-}

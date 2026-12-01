@@ -87,7 +87,7 @@ import { UaiBreadcrumbEditDetail, UaiBreadcrumbItem, UaiBreadcrumbLabels, UaiBre
 import { UaiButtonColor, UaiButtonDirection, UaiButtonIconTheme, UaiButtonIconType, UaiButtonJustifyContent, UaiButtonPosition, UaiButtonSize, UaiButtonType, UaiButtonVariant } from "./components/uai-button/uai-button";
 import { UaiButtonColor as UaiButtonColor1, UaiButtonDirection as UaiButtonDirection1, UaiButtonSize as UaiButtonSize1 } from "./components/uai-button/uai-button";
 import { UaiButtonGroupSelectedDetail } from "./components/uai-button-group/uai-button-group";
-import { UaiCardSize } from "./components/uai-card/uai-card";
+import { UaiCardHeadingTag, UaiCardSize } from "./components/uai-card/uai-card";
 import { UaiCardJustifyContent } from "./components/uai-card-header/uai-card-header";
 import { UaiCardJustifyContent as UaiCardJustifyContent1 } from "./components/uai-card-header/uai-card-header";
 import { UaiDatepickerBannerVariant, UaiDatepickerConclude, UaiDatepickerLanguage, UaiDatepickerPosition, UaiDatepickerType } from "./components/uai-datepicker/uai-datepicker-interface";
@@ -213,7 +213,7 @@ export { UaiBreadcrumbEditDetail, UaiBreadcrumbItem, UaiBreadcrumbLabels, UaiBre
 export { UaiButtonColor, UaiButtonDirection, UaiButtonIconTheme, UaiButtonIconType, UaiButtonJustifyContent, UaiButtonPosition, UaiButtonSize, UaiButtonType, UaiButtonVariant } from "./components/uai-button/uai-button";
 export { UaiButtonColor as UaiButtonColor1, UaiButtonDirection as UaiButtonDirection1, UaiButtonSize as UaiButtonSize1 } from "./components/uai-button/uai-button";
 export { UaiButtonGroupSelectedDetail } from "./components/uai-button-group/uai-button-group";
-export { UaiCardSize } from "./components/uai-card/uai-card";
+export { UaiCardHeadingTag, UaiCardSize } from "./components/uai-card/uai-card";
 export { UaiCardJustifyContent } from "./components/uai-card-header/uai-card-header";
 export { UaiCardJustifyContent as UaiCardJustifyContent1 } from "./components/uai-card-header/uai-card-header";
 export { UaiDatepickerBannerVariant, UaiDatepickerConclude, UaiDatepickerLanguage, UaiDatepickerPosition, UaiDatepickerType } from "./components/uai-datepicker/uai-datepicker-interface";
@@ -4662,6 +4662,14 @@ export namespace Components {
      */
     interface UaiCard {
         /**
+          * @deprecated UAI Card always uses `--uai-surface-paper`; custom background colors are ignored.
+         */
+        "bgColor"?: string;
+        /**
+          * @deprecated UAI Card always uses `--uai-border-default`; custom border colors are ignored.
+         */
+        "borderColor"?: string;
+        /**
           * Makes the whole card a single action: focusable, activated by click, Enter or Space, and lifted on hover. Use when the card opens a detail or navigates; pair with `onUaiClick` and a descriptive `heading`; avoid placing other controls inside a clickable card (nested interactive elements); use a passive card with actions instead.
           * @default false
          */
@@ -4677,10 +4685,15 @@ export namespace Components {
          */
         "description"?: string;
         /**
-          * Primary title displayed in the card header. Use a short noun phrase; pair with `description` or `slot="actions"`; avoid duplicating a `uai-card-title` inside `slot="header"`.
+          * Primary title displayed in the card header. Use a short noun phrase; pair with `description`, `headingTag`, or `slot="actions"`; avoid duplicating a `uai-card-title` inside `slot="header"`.
           * @default ''
          */
         "heading"?: string;
+        /**
+          * Semantic HTML tag rendered for `heading` (`h2`, `h3`, `h4`, `h5`, `h6`, or `p`). Use to match the surrounding document outline (`h3` by default); pair with `uai-section-title`; avoid skipping heading levels.
+          * @default 'h3'
+         */
+        "headingTag"?: UaiCardHeadingTag;
         /**
           * Explicit CSS height applied to the card host. Use token-based values or `100%` when stretching in a grid; pair with `width`; avoid hardcoded pixel heights that clip dynamic content.
           * @default null
@@ -4696,6 +4709,14 @@ export namespace Components {
           * @default null
          */
         "imageSrc"?: string;
+        /**
+          * @deprecated Selection state does not exist in Figma UAI Card; use an explicit `uai-checkbox` or `uai-radio` inside the card instead.
+         */
+        "selectable"?: boolean;
+        /**
+          * @deprecated Selection state does not exist in Figma UAI Card; manage selection with `uai-checkbox` or `uai-radio` instead.
+         */
+        "selected"?: boolean;
         /**
           * Spacing preset of the card layout (`sm` or `md`). Use `sm` for compact KPI/indicator cards and `md` for cards with subtitle or full charts; pair with `heading` and `description`; avoid arbitrary padding overrides.
           * @default 'sm'
@@ -5399,27 +5420,27 @@ export namespace Components {
      */
     interface UaiIconBox {
         /**
-          * Accessible label when the icon box communicates standalone meaning; otherwise the box is decorative.
+          * Accessible label when the icon box communicates standalone meaning; otherwise the box is decorative. Use only when no visible text describes the icon; pair with concise noun phrases; avoid repeating adjacent headings.
           * @default null
          */
         "ariaLabel": string | null;
         /**
-          * Selector attribute applied to the box container for automated tests.
+          * Selector attribute applied to the box container for automated tests. Use in automated test suites; pair with semantic queries; avoid styling by this attribute.
           * @default null
          */
         "dataTest"?: string;
         /**
-          * Name of the glyph from the UAI icon font. When omitted, renders the default slot content.
+          * Name of the glyph from the UAI icon font. When omitted, renders the default slot content. Use a valid glyph name from `blip-tokens`; pair with `iconTheme`; avoid combining `icon` with slotted SVG children.
           * @default null
          */
         "icon"?: string;
         /**
-          * Style of the UAI icon glyph (`outline` or `solid`).
+          * Style of the UAI icon glyph (`outline` or `solid`). Use `outline` for standard analytical headers and `solid` for emphasized indicators; pair with `icon`; avoid mixing themes in the same card group.
           * @default 'outline'
          */
         "iconTheme"?: UaiIconBoxTheme;
         /**
-          * Scale of the icon container (`sm`, `md`, or `lg`).
+          * Scale of the icon container (`sm`, `md`, or `lg`). Use `sm` in compact rows, `md` in card headers, and `lg` in empty states; pair with `uai-card`; avoid custom pixel sizes.
           * @default 'md'
          */
         "size"?: UaiIconBoxSize;
@@ -5431,37 +5452,37 @@ export namespace Components {
      */
     interface UaiIconButton {
         /**
-          * Accessible name forwarded to the inner `<button>`. Required when `aria-labelledby` is not set.
+          * Accessible name forwarded to the inner `<button>`. Required when `aria-labelledby` is not set. Use a concise verb phrase (e.g. `"Mais opções"`); pair with icon-only triggers; avoid leaving empty.
           * @default null
          */
         "ariaLabel": string | null;
         /**
-          * ID reference forwarded to the inner `<button>` when labelled by an external element.
+          * External element ID(s) whose text is resolved from the light DOM and forwarded as the button's accessible name. Use when a visible label already describes the button; pair with valid IDs; avoid pointing to empty elements.
           * @default null
          */
         "ariaLabelledby"?: string;
         /**
-          * Semantic color of the action (`primary`, `content`, `positive`, or `negative`).
+          * Semantic color of the action (`primary`, `content`, `positive`, or `negative`). Use `content` for neutral outline/ghost actions and `negative` for destructive actions; pair with `variant`; avoid `positive`/`negative` for navigation.
           * @default 'primary'
          */
         "color"?: UaiIconButtonColor;
         /**
-          * Selector attribute forwarded to the inner `<button>` for automated tests.
+          * Selector attribute forwarded to the inner `<button>` for automated tests. Use in automated test suites; pair with accessible role/name queries; avoid styling by this attribute.
           * @default null
          */
         "dataTest"?: string;
         /**
-          * If true, disables the native button and prevents `uaiClick` emission.
+          * If true, disables the native button and prevents `uaiClick` emission. Use when the action is temporarily unavailable; pair with contextual explanation or tooltip; avoid disabling without clear reason.
           * @default false
          */
         "disabled"?: boolean;
         /**
-          * Name of the glyph from the UAI icon font. When omitted, nothing is rendered.
+          * Name of the glyph from the UAI icon font. When omitted, nothing is rendered. Use a valid glyph name from `blip-tokens`; pair with `aria-label` or `aria-labelledby`; avoid omitting `icon`.
           * @default null
          */
         "icon"?: string;
         /**
-          * Style of the UAI icon glyph (`outline` or `solid`).
+          * Style of the UAI icon glyph (`outline` or `solid`). Use `outline` by default and `solid` for active/filled states; pair with `icon`; avoid mixing styles in the same toolbar.
           * @default 'outline'
          */
         "iconTheme"?: UaiIconButtonIconTheme;
@@ -5470,22 +5491,22 @@ export namespace Components {
          */
         "isActive": (value: boolean) => Promise<void>;
         /**
-          * If true, renders a loading spinner instead of the icon and prevents `uaiClick` emission.
+          * If true, renders a loading spinner instead of the icon and prevents `uaiClick` emission. Use during async submission; pair with `aria-label` describing the action; avoid combining with `disabled`.
           * @default false
          */
         "loading"?: boolean;
         /**
-          * Control size (`compact`, `short`, `medium`, or `large`), mapped to `control-height/*` tokens.
+          * Control size (`compact`, `short`, `medium`, or `large`), mapped to `control-height/*` tokens. Use `compact` or `short` in cards/tables and `medium` alongside inputs; pair with adjacent controls of matching height; avoid arbitrary CSS sizes.
           * @default 'medium'
          */
         "size"?: UaiIconButtonSize;
         /**
-          * Native button type (`button`, `submit`, or `reset`).
+          * Native button type (`button`, `submit`, or `reset`). Use `button` for UI actions and `submit` inside forms; pair with form handlers; avoid `reset` unless explicitly needed.
           * @default 'button'
          */
         "type"?: UaiIconButtonType;
         /**
-          * Visual emphasis of the button (`solid`, `outline`, or `ghost`).
+          * Visual emphasis of the button (`solid`, `outline`, or `ghost`). Use `ghost` in card headers and toolbars, `outline` for secondary controls, and `solid` for primary actions; pair with `color`; avoid `loading` on `ghost`.
           * @default 'solid'
          */
         "variant"?: UaiIconButtonVariant;
@@ -6651,7 +6672,7 @@ export namespace Components {
          */
         "currency"?: string;
         /**
-          * Data points (`Record<string, string | number>`) as an array or a JSON-encoded array string.
+          * Data points (`Record<string, string | number | null | undefined>`) as an array or a JSON-encoded array string. Missing/null values render as gaps; negative values are clamped to 0 in line geometry while preserved in tooltips and assistive text.
           * @default []
          */
         "data"?: UaiLineChartDatum[] | string;
@@ -7134,27 +7155,35 @@ export namespace Components {
      */
     interface UaiProgressBar {
         /**
-          * Accessible name forwarded to the `progressbar` element when no visible `text` is used.
+          * Accessible name forwarded to the `progressbar` element when no visible `text` is used. Use when `text` is omitted; pair with `percent`; avoid duplicating visible `text`.
           * @default null
          */
         "ariaLabel": string | null;
         /**
-          * ID reference forwarded to the `progressbar` element when labelled externally.
+          * External element ID(s) whose text is resolved as the accessible name of the `progressbar`. Use when an external heading or label describes the bar; pair with valid IDs in the light DOM; avoid pointing to hidden empty nodes.
           * @default null
          */
         "ariaLabelledby"?: string;
         /**
-          * Selector attribute applied to the `progressbar` element for automated tests.
+          * @deprecated UAI Progress Bar uses a single semantic fill (`accent/ai-start`) defined in Figma; communicate status with `text` or `uai-badge` instead.
+         */
+        "color"?: string;
+        /**
+          * Selector attribute applied to the `progressbar` element for automated tests. Use in automated test suites; pair with `role="progressbar"` queries; avoid styling by this attribute.
           * @default null
          */
         "dataTest"?: string;
         /**
-          * Completion percentage clamped safely between 0 and 100 (`NaN` is treated as 0).
+          * Completion percentage clamped safely between 0 and 100 (`NaN` is treated as 0). Use numeric progress values from 0 to 100; pair with `text` or `aria-label`; avoid passing unnormalized counts.
           * @default 0
          */
         "percent"?: number;
         /**
-          * Optional descriptive label rendered alongside the progress bar.
+          * @deprecated UAI Progress Bar has a single height (`sizing/2xs`) defined in Figma; this prop has no effect.
+         */
+        "size"?: string;
+        /**
+          * Optional descriptive label rendered alongside the progress bar. Use a short phrase such as `"64% concluído"`; pair with `percent`; avoid long explanations.
           * @default ''
          */
         "text"?: string;
@@ -7467,22 +7496,22 @@ export namespace Components {
      */
     interface UaiSectionTitle {
         /**
-          * Selector attribute applied to the container for automated tests.
+          * Selector attribute applied to the container for automated tests. Use in automated test suites; pair with accessible heading queries; avoid styling by this attribute.
           * @default null
          */
         "dataTest"?: string;
         /**
-          * Optional supporting description rendered below the heading when non-empty.
+          * Optional supporting description rendered below the heading when non-empty. Use to clarify scope or time range; pair with `heading`; avoid long multi-sentence paragraphs.
           * @default ''
          */
         "description"?: string;
         /**
-          * Main text of the section heading.
+          * Main text of the section heading. Use a short phrase introducing the section; pair with `headingTag`; avoid leaving empty if no description or actions are present.
           * @default ''
          */
         "heading"?: string;
         /**
-          * HTML heading element tag (`h2`, `h3`, or `h4`) to preserve document outline hierarchy.
+          * HTML heading element tag (`h2`, `h3`, or `h4`) to preserve document outline hierarchy. Use `h2` under `uai-page-header` (`h1`) and `h3`/`h4` for nested sections; pair with `uai-card` `headingTag`; avoid skipping heading levels.
           * @default 'h2'
          */
         "headingTag"?: UaiSectionTitleHeadingTag;
@@ -16489,6 +16518,14 @@ declare namespace LocalJSX {
      */
     interface UaiCard {
         /**
+          * @deprecated UAI Card always uses `--uai-surface-paper`; custom background colors are ignored.
+         */
+        "bgColor"?: string;
+        /**
+          * @deprecated UAI Card always uses `--uai-border-default`; custom border colors are ignored.
+         */
+        "borderColor"?: string;
+        /**
           * Makes the whole card a single action: focusable, activated by click, Enter or Space, and lifted on hover. Use when the card opens a detail or navigates; pair with `onUaiClick` and a descriptive `heading`; avoid placing other controls inside a clickable card (nested interactive elements); use a passive card with actions instead.
           * @default false
          */
@@ -16504,10 +16541,15 @@ declare namespace LocalJSX {
          */
         "description"?: string;
         /**
-          * Primary title displayed in the card header. Use a short noun phrase; pair with `description` or `slot="actions"`; avoid duplicating a `uai-card-title` inside `slot="header"`.
+          * Primary title displayed in the card header. Use a short noun phrase; pair with `description`, `headingTag`, or `slot="actions"`; avoid duplicating a `uai-card-title` inside `slot="header"`.
           * @default ''
          */
         "heading"?: string;
+        /**
+          * Semantic HTML tag rendered for `heading` (`h2`, `h3`, `h4`, `h5`, `h6`, or `p`). Use to match the surrounding document outline (`h3` by default); pair with `uai-section-title`; avoid skipping heading levels.
+          * @default 'h3'
+         */
+        "headingTag"?: UaiCardHeadingTag;
         /**
           * Explicit CSS height applied to the card host. Use token-based values or `100%` when stretching in a grid; pair with `width`; avoid hardcoded pixel heights that clip dynamic content.
           * @default null
@@ -16527,6 +16569,14 @@ declare namespace LocalJSX {
           * Emitted when a `clickable` card is activated by click, Enter or Space; not emitted when the activation starts on a control inside the card.
          */
         "onUaiClick"?: (event: UaiCardCustomEvent<void>) => void;
+        /**
+          * @deprecated Selection state does not exist in Figma UAI Card; use an explicit `uai-checkbox` or `uai-radio` inside the card instead.
+         */
+        "selectable"?: boolean;
+        /**
+          * @deprecated Selection state does not exist in Figma UAI Card; manage selection with `uai-checkbox` or `uai-radio` instead.
+         */
+        "selected"?: boolean;
         /**
           * Spacing preset of the card layout (`sm` or `md`). Use `sm` for compact KPI/indicator cards and `md` for cards with subtitle or full charts; pair with `heading` and `description`; avoid arbitrary padding overrides.
           * @default 'sm'
@@ -17242,27 +17292,27 @@ declare namespace LocalJSX {
      */
     interface UaiIconBox {
         /**
-          * Accessible label when the icon box communicates standalone meaning; otherwise the box is decorative.
+          * Accessible label when the icon box communicates standalone meaning; otherwise the box is decorative. Use only when no visible text describes the icon; pair with concise noun phrases; avoid repeating adjacent headings.
           * @default null
          */
         "ariaLabel"?: string | null;
         /**
-          * Selector attribute applied to the box container for automated tests.
+          * Selector attribute applied to the box container for automated tests. Use in automated test suites; pair with semantic queries; avoid styling by this attribute.
           * @default null
          */
         "dataTest"?: string;
         /**
-          * Name of the glyph from the UAI icon font. When omitted, renders the default slot content.
+          * Name of the glyph from the UAI icon font. When omitted, renders the default slot content. Use a valid glyph name from `blip-tokens`; pair with `iconTheme`; avoid combining `icon` with slotted SVG children.
           * @default null
          */
         "icon"?: string;
         /**
-          * Style of the UAI icon glyph (`outline` or `solid`).
+          * Style of the UAI icon glyph (`outline` or `solid`). Use `outline` for standard analytical headers and `solid` for emphasized indicators; pair with `icon`; avoid mixing themes in the same card group.
           * @default 'outline'
          */
         "iconTheme"?: UaiIconBoxTheme;
         /**
-          * Scale of the icon container (`sm`, `md`, or `lg`).
+          * Scale of the icon container (`sm`, `md`, or `lg`). Use `sm` in compact rows, `md` in card headers, and `lg` in empty states; pair with `uai-card`; avoid custom pixel sizes.
           * @default 'md'
          */
         "size"?: UaiIconBoxSize;
@@ -17274,42 +17324,42 @@ declare namespace LocalJSX {
      */
     interface UaiIconButton {
         /**
-          * Accessible name forwarded to the inner `<button>`. Required when `aria-labelledby` is not set.
+          * Accessible name forwarded to the inner `<button>`. Required when `aria-labelledby` is not set. Use a concise verb phrase (e.g. `"Mais opções"`); pair with icon-only triggers; avoid leaving empty.
           * @default null
          */
         "ariaLabel"?: string | null;
         /**
-          * ID reference forwarded to the inner `<button>` when labelled by an external element.
+          * External element ID(s) whose text is resolved from the light DOM and forwarded as the button's accessible name. Use when a visible label already describes the button; pair with valid IDs; avoid pointing to empty elements.
           * @default null
          */
         "ariaLabelledby"?: string;
         /**
-          * Semantic color of the action (`primary`, `content`, `positive`, or `negative`).
+          * Semantic color of the action (`primary`, `content`, `positive`, or `negative`). Use `content` for neutral outline/ghost actions and `negative` for destructive actions; pair with `variant`; avoid `positive`/`negative` for navigation.
           * @default 'primary'
          */
         "color"?: UaiIconButtonColor;
         /**
-          * Selector attribute forwarded to the inner `<button>` for automated tests.
+          * Selector attribute forwarded to the inner `<button>` for automated tests. Use in automated test suites; pair with accessible role/name queries; avoid styling by this attribute.
           * @default null
          */
         "dataTest"?: string;
         /**
-          * If true, disables the native button and prevents `uaiClick` emission.
+          * If true, disables the native button and prevents `uaiClick` emission. Use when the action is temporarily unavailable; pair with contextual explanation or tooltip; avoid disabling without clear reason.
           * @default false
          */
         "disabled"?: boolean;
         /**
-          * Name of the glyph from the UAI icon font. When omitted, nothing is rendered.
+          * Name of the glyph from the UAI icon font. When omitted, nothing is rendered. Use a valid glyph name from `blip-tokens`; pair with `aria-label` or `aria-labelledby`; avoid omitting `icon`.
           * @default null
          */
         "icon"?: string;
         /**
-          * Style of the UAI icon glyph (`outline` or `solid`).
+          * Style of the UAI icon glyph (`outline` or `solid`). Use `outline` by default and `solid` for active/filled states; pair with `icon`; avoid mixing styles in the same toolbar.
           * @default 'outline'
          */
         "iconTheme"?: UaiIconButtonIconTheme;
         /**
-          * If true, renders a loading spinner instead of the icon and prevents `uaiClick` emission.
+          * If true, renders a loading spinner instead of the icon and prevents `uaiClick` emission. Use during async submission; pair with `aria-label` describing the action; avoid combining with `disabled`.
           * @default false
          */
         "loading"?: boolean;
@@ -17318,17 +17368,17 @@ declare namespace LocalJSX {
          */
         "onUaiClick"?: (event: UaiIconButtonCustomEvent<MouseEvent>) => void;
         /**
-          * Control size (`compact`, `short`, `medium`, or `large`), mapped to `control-height/*` tokens.
+          * Control size (`compact`, `short`, `medium`, or `large`), mapped to `control-height/*` tokens. Use `compact` or `short` in cards/tables and `medium` alongside inputs; pair with adjacent controls of matching height; avoid arbitrary CSS sizes.
           * @default 'medium'
          */
         "size"?: UaiIconButtonSize;
         /**
-          * Native button type (`button`, `submit`, or `reset`).
+          * Native button type (`button`, `submit`, or `reset`). Use `button` for UI actions and `submit` inside forms; pair with form handlers; avoid `reset` unless explicitly needed.
           * @default 'button'
          */
         "type"?: UaiIconButtonType;
         /**
-          * Visual emphasis of the button (`solid`, `outline`, or `ghost`).
+          * Visual emphasis of the button (`solid`, `outline`, or `ghost`). Use `ghost` in card headers and toolbars, `outline` for secondary controls, and `solid` for primary actions; pair with `color`; avoid `loading` on `ghost`.
           * @default 'solid'
          */
         "variant"?: UaiIconButtonVariant;
@@ -18530,7 +18580,7 @@ declare namespace LocalJSX {
          */
         "currency"?: string;
         /**
-          * Data points (`Record<string, string | number>`) as an array or a JSON-encoded array string.
+          * Data points (`Record<string, string | number | null | undefined>`) as an array or a JSON-encoded array string. Missing/null values render as gaps; negative values are clamped to 0 in line geometry while preserved in tooltips and assistive text.
           * @default []
          */
         "data"?: UaiLineChartDatum[] | string;
@@ -19065,27 +19115,35 @@ declare namespace LocalJSX {
      */
     interface UaiProgressBar {
         /**
-          * Accessible name forwarded to the `progressbar` element when no visible `text` is used.
+          * Accessible name forwarded to the `progressbar` element when no visible `text` is used. Use when `text` is omitted; pair with `percent`; avoid duplicating visible `text`.
           * @default null
          */
         "ariaLabel"?: string | null;
         /**
-          * ID reference forwarded to the `progressbar` element when labelled externally.
+          * External element ID(s) whose text is resolved as the accessible name of the `progressbar`. Use when an external heading or label describes the bar; pair with valid IDs in the light DOM; avoid pointing to hidden empty nodes.
           * @default null
          */
         "ariaLabelledby"?: string;
         /**
-          * Selector attribute applied to the `progressbar` element for automated tests.
+          * @deprecated UAI Progress Bar uses a single semantic fill (`accent/ai-start`) defined in Figma; communicate status with `text` or `uai-badge` instead.
+         */
+        "color"?: string;
+        /**
+          * Selector attribute applied to the `progressbar` element for automated tests. Use in automated test suites; pair with `role="progressbar"` queries; avoid styling by this attribute.
           * @default null
          */
         "dataTest"?: string;
         /**
-          * Completion percentage clamped safely between 0 and 100 (`NaN` is treated as 0).
+          * Completion percentage clamped safely between 0 and 100 (`NaN` is treated as 0). Use numeric progress values from 0 to 100; pair with `text` or `aria-label`; avoid passing unnormalized counts.
           * @default 0
          */
         "percent"?: number;
         /**
-          * Optional descriptive label rendered alongside the progress bar.
+          * @deprecated UAI Progress Bar has a single height (`sizing/2xs`) defined in Figma; this prop has no effect.
+         */
+        "size"?: string;
+        /**
+          * Optional descriptive label rendered alongside the progress bar. Use a short phrase such as `"64% concluído"`; pair with `percent`; avoid long explanations.
           * @default ''
          */
         "text"?: string;
@@ -19402,22 +19460,22 @@ declare namespace LocalJSX {
      */
     interface UaiSectionTitle {
         /**
-          * Selector attribute applied to the container for automated tests.
+          * Selector attribute applied to the container for automated tests. Use in automated test suites; pair with accessible heading queries; avoid styling by this attribute.
           * @default null
          */
         "dataTest"?: string;
         /**
-          * Optional supporting description rendered below the heading when non-empty.
+          * Optional supporting description rendered below the heading when non-empty. Use to clarify scope or time range; pair with `heading`; avoid long multi-sentence paragraphs.
           * @default ''
          */
         "description"?: string;
         /**
-          * Main text of the section heading.
+          * Main text of the section heading. Use a short phrase introducing the section; pair with `headingTag`; avoid leaving empty if no description or actions are present.
           * @default ''
          */
         "heading"?: string;
         /**
-          * HTML heading element tag (`h2`, `h3`, or `h4`) to preserve document outline hierarchy.
+          * HTML heading element tag (`h2`, `h3`, or `h4`) to preserve document outline hierarchy. Use `h2` under `uai-page-header` (`h1`) and `h3`/`h4` for nested sections; pair with `uai-card` `headingTag`; avoid skipping heading levels.
           * @default 'h2'
          */
         "headingTag"?: UaiSectionTitleHeadingTag;
@@ -21430,6 +21488,7 @@ declare namespace LocalJSX {
     interface UaiCardAttributes {
         "size": UaiCardSize;
         "heading": string;
+        "headingTag": UaiCardHeadingTag;
         "description": string;
         "imageSrc": string;
         "imageAlt": string;
@@ -21437,6 +21496,10 @@ declare namespace LocalJSX {
         "width": string;
         "dataTest": string;
         "clickable": boolean;
+        "selectable": boolean;
+        "selected": boolean;
+        "bgColor": string;
+        "borderColor": string;
     }
     interface UaiCardFooterAttributes {
         "align": UaiCardJustifyContent;
@@ -21921,6 +21984,8 @@ declare namespace LocalJSX {
         "ariaLabel": string | null;
         "ariaLabelledby": string;
         "dataTest": string;
+        "size": string;
+        "color": string;
     }
     interface UaiRadioAttributes {
         "refer": string;

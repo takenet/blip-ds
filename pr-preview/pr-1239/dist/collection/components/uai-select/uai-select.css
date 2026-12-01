@@ -107,7 +107,7 @@
   }
 }
 .select__control:focus-within, :host(.uai-select--open) .select__control {
-  --input-border: var(--uai-action-primary-default, #242729);
+  --input-border: var(--uai-border-ring, #242729);
   box-shadow: 0 0 0 var(--uai-border-width-thick, 2px) var(--input-halo);
 }
 @media (forced-colors: active) {
@@ -123,7 +123,7 @@
 }
 
 :host(:not(.uai-select--disabled):not(.uai-select--danger):not(.uai-select--success)) .select__control:hover:not(:focus-within) {
-  --input-border: var(--uai-action-primary-default, #242729);
+  --input-border: var(--uai-content-secondary, #5f676d);
 }
 
 .select__button {

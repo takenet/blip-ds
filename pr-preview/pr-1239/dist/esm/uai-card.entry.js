@@ -3,6 +3,7 @@ import { r as registerInstance, c as createEvent, h, H as Host, g as getElement 
 const uaiCardCss = () => `:host{display:-ms-flexbox;display:flex;-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;min-width:0}.card{position:relative;display:-ms-flexbox;display:flex;-ms-flex:1 1 auto;flex:1 1 auto;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:stretch;align-items:stretch;-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;min-width:0;overflow:hidden;border:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);border-radius:var(--uai-radius-xl, 1rem);background-color:var(--uai-surface-paper, #ffffff);color:var(--uai-content-primary, #242729);font-family:var(--uai-font-family-sans, Figtree);text-align:start}:host([clickable]){outline:none;cursor:var(--uai-card-interactive-cursor, pointer)}:host([clickable]) .card{-webkit-transition:-webkit-transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:-webkit-transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){:host([clickable]) .card{-webkit-transition:none;transition:none}}:host([clickable]:hover) .card{-webkit-transform:var(--uai-card-hover-transform, translateY(calc(-1 * var(--uai-spacing-2xs, 0.25rem))));transform:var(--uai-card-hover-transform, translateY(calc(-1 * var(--uai-spacing-2xs, 0.25rem))));-webkit-box-shadow:var(--uai-card-hover-shadow, var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16)));box-shadow:var(--uai-card-hover-shadow, var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16)))}:host([clickable]:active) .card{-webkit-transform:none;transform:none;-webkit-box-shadow:none;box-shadow:none}:host([clickable]:focus-visible) .card{outline:var(--uai-border-width-thick, 2px) solid var(--uai-border-ring, #242729);outline-offset:var(--uai-spacing-3xs, 0.125rem)}@media (prefers-reduced-motion: reduce){:host([clickable]:hover) .card{-webkit-transform:none;transform:none}}.card__media{position:relative;width:100%;overflow:hidden;-ms-flex-negative:0;flex-shrink:0}.card__image{display:block;width:100%;max-height:calc(var(--uai-sizing-4xl, 4rem) * 2.5);-o-object-fit:cover;object-fit:cover}.card__header{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:justify;justify-content:space-between;gap:var(--uai-spacing-md, 1rem);-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;padding-top:var(--uai-spacing-lg, 1.5rem);padding-right:var(--uai-spacing-lg, 1.5rem);padding-bottom:var(--uai-spacing-xs, 0.5rem);padding-left:var(--uai-spacing-lg, 1.5rem);-ms-flex-negative:0;flex-shrink:0}.card__header--with-actions{gap:var(--uai-spacing-xs, 0.5rem);padding-top:var(--uai-spacing-md, 1rem);padding-right:var(--uai-spacing-md, 1rem)}.card--size-md .card__header{gap:var(--uai-spacing-lg, 1.5rem);padding-top:var(--uai-spacing-lg, 1.5rem);padding-right:var(--uai-spacing-lg, 1.5rem);padding-bottom:var(--uai-spacing-md, 1rem);padding-left:var(--uai-spacing-lg, 1.5rem)}.card--size-md .card__header--with-actions{padding-right:var(--uai-spacing-md, 1rem)}.card__icon{display:-ms-inline-flexbox;display:inline-flex;-ms-flex-align:center;align-items:center;-ms-flex-negative:0;flex-shrink:0}.card__header-main{display:-ms-flexbox;display:flex;-ms-flex:1 1 0%;flex:1 1 0%;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:start;align-items:flex-start;-ms-flex-pack:center;justify-content:center;gap:var(--uai-spacing-2xs, 0.25rem);min-width:0}.card__heading{margin:0;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--uai-content-primary, #242729);font-family:var(--uai-font-family-sans, Figtree);font-size:var(--uai-title-font-size, 1rem);font-weight:var(--uai-font-weight-medium, 500);line-height:var(--uai-title-line-height, 1.5rem);letter-spacing:var(--uai-letter-spacing-normal, 0px)}.card__description{margin:0;width:100%;color:var(--uai-content-secondary, #5f676d);font-family:var(--uai-font-family-sans, Figtree);font-size:var(--uai-body-base-font-size, 0.875rem);font-weight:var(--uai-font-weight-regular, 400);line-height:var(--uai-body-base-line-height, 1.375rem);letter-spacing:var(--uai-letter-spacing-normal, 0px)}.card__actions{display:-ms-inline-flexbox;display:inline-flex;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem);-ms-flex-negative:0;flex-shrink:0}.card__body{display:-ms-flexbox;display:flex;-ms-flex:1 1 auto;flex:1 1 auto;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:stretch;align-items:stretch;gap:var(--uai-spacing-xs, 0.5rem);-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;min-width:0;padding-top:var(--uai-spacing-lg, 1.5rem);padding-right:var(--uai-spacing-lg, 1.5rem);padding-bottom:var(--uai-spacing-lg, 1.5rem);padding-left:var(--uai-spacing-lg, 1.5rem)}.card--has-header .card__body{padding-top:var(--uai-spacing-xs, 0.5rem)}.card--size-md.card--has-header .card__body{padding-top:var(--uai-spacing-md, 1rem)}.card--has-footer .card__body{padding-bottom:var(--uai-spacing-xs, 0.5rem)}.card--size-md.card--has-footer .card__body{padding-bottom:var(--uai-spacing-md, 1rem)}.card__footer{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:justify;justify-content:space-between;gap:var(--uai-spacing-xs, 0.5rem);-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;padding-top:var(--uai-spacing-xs, 0.5rem);padding-right:var(--uai-spacing-lg, 1.5rem);padding-bottom:var(--uai-spacing-lg, 1.5rem);padding-left:var(--uai-spacing-lg, 1.5rem);color:var(--uai-content-secondary, #5f676d);font-family:var(--uai-font-family-sans, Figtree);font-size:var(--uai-body-base-font-size, 0.875rem);font-weight:var(--uai-font-weight-regular, 400);line-height:var(--uai-body-base-line-height, 1.375rem);-ms-flex-negative:0;flex-shrink:0}.card--size-md .card__footer{padding-top:var(--uai-spacing-md, 1rem)}.card__region--empty,.card [hidden]{display:none}`;
 
 const SIZES = ['sm', 'md'];
+const HEADING_TAGS = ['h2', 'h3', 'h4', 'h5', 'h6', 'p'];
 // Activations that start on these elements belong to the child control, not to the card.
 const INTERACTIVE_SELECTOR = 'a[href], button, input, select, textarea, summary, label, [contenteditable="true"], ' +
     '[role="button"], [role="link"], [role="checkbox"], [role="radio"], [role="switch"], [role="menuitem"], [role="tab"], ' +
@@ -23,9 +24,14 @@ const UaiCard = class {
         this.size = 'sm';
         /**
          * Primary title displayed in the card header.
-         * Use a short noun phrase; pair with `description` or `slot="actions"`; avoid duplicating a `uai-card-title` inside `slot="header"`.
+         * Use a short noun phrase; pair with `description`, `headingTag`, or `slot="actions"`; avoid duplicating a `uai-card-title` inside `slot="header"`.
          */
         this.heading = '';
+        /**
+         * Semantic HTML tag rendered for `heading` (`h2`, `h3`, `h4`, `h5`, `h6`, or `p`).
+         * Use to match the surrounding document outline (`h3` by default); pair with `uai-section-title`; avoid skipping heading levels.
+         */
+        this.headingTag = 'h3';
         /**
          * Supporting description displayed below `heading` in the card header.
          * Use to clarify metric scope or period; pair with `heading` and `size="md"`; avoid long paragraphs.
@@ -65,11 +71,13 @@ const UaiCard = class {
             if (!this.el)
                 return;
             this.routeLegacySubcomponents();
-            this.hasMediaSlot = Boolean(this.el.querySelector('[slot="media"]'));
-            this.hasIconSlot = Boolean(this.el.querySelector('[slot="icon"]'));
-            this.hasHeaderSlot = Boolean(this.el.querySelector('[slot="header"]'));
-            this.hasActionsSlot = Boolean(this.el.querySelector('[slot="actions"]'));
-            this.hasFooterSlot = Boolean(this.el.querySelector('[slot="footer"]'));
+            const children = Array.from(this.el.children);
+            const hasDirectSlot = (name) => children.some((child) => child.getAttribute('slot') === name);
+            this.hasMediaSlot = hasDirectSlot('media');
+            this.hasIconSlot = hasDirectSlot('icon');
+            this.hasHeaderSlot = hasDirectSlot('header');
+            this.hasActionsSlot = hasDirectSlot('actions');
+            this.hasFooterSlot = hasDirectSlot('footer');
         };
         this.handleClick = (event) => {
             if (!this.clickable || this.startsOnChildControl(event))
@@ -86,8 +94,11 @@ const UaiCard = class {
         };
     }
     componentWillLoad() {
+        this.warnLegacyProps();
         this.routeLegacySubcomponents();
         this.syncSlotFlags();
+    }
+    warnLegacyProps() {
     }
     routeLegacySubcomponents() {
         var _a;
@@ -118,9 +129,17 @@ const UaiCard = class {
             return candidate;
         return 'sm';
     }
+    resolveHeadingTag() {
+        var _a;
+        const candidate = String((_a = this.headingTag) !== null && _a !== void 0 ? _a : 'h3');
+        if (HEADING_TAGS.includes(candidate))
+            return candidate;
+        return 'h3';
+    }
     render() {
         var _a;
         const size = this.resolveSize();
+        const HeadingTag = this.resolveHeadingTag();
         const hasMedia = Boolean(this.imageSrc) || this.hasMediaSlot;
         const hasHeadingText = Boolean(this.heading && this.heading.trim());
         const hasDescriptionText = Boolean(this.description && this.description.trim());
@@ -131,7 +150,7 @@ const UaiCard = class {
             hostStyle.width = this.width;
         if (this.height)
             hostStyle.height = this.height;
-        return (h(Host, { key: 'f871c541554c09b7c475d3cc740f9712341dc21b', style: hostStyle, role: this.clickable ? 'button' : null, tabindex: this.clickable ? '0' : null, onKeyDown: this.handleKeyDown }, h("div", { key: '7b52c0ec84806564ff56fbab075ec6cad2afe7eb', part: "card", "data-test": this.dataTest, ref: (el) => (this.surfaceRef = el), onClick: this.handleClick, class: {
+        return (h(Host, { key: 'ddae2fd599b187693b67f6565ed88d6399554344', style: hostStyle, role: this.clickable ? 'button' : null, tabindex: this.clickable ? '0' : null, onKeyDown: this.handleKeyDown }, h("div", { key: '92cd496fd0ee17080dd5fd27b64d88ae042f99f9', part: "card", "data-test": this.dataTest, ref: (el) => (this.surfaceRef = el), onClick: this.handleClick, class: {
                 card: true,
                 'card--clickable': this.clickable,
                 [`card--size-${size}`]: true,
@@ -140,7 +159,7 @@ const UaiCard = class {
             } }, hasMedia ? (h("div", { class: "card__media", part: "media" }, this.imageSrc ? h("img", { class: "card__image", src: this.imageSrc, alt: (_a = this.imageAlt) !== null && _a !== void 0 ? _a : '' }) : null, h("slot", { name: "media", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "media", onSlotchange: this.syncSlotFlags })), showHeader ? (h("div", { class: {
                 card__header: true,
                 'card__header--with-actions': this.hasActionsSlot,
-            }, part: "header" }, this.hasIconSlot ? (h("div", { class: "card__icon" }, h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "icon", onSlotchange: this.syncSlotFlags })), h("div", { class: "card__header-main" }, h("slot", { name: "header", onSlotchange: this.syncSlotFlags }, hasHeadingText && h("p", { class: "card__heading" }, this.heading), hasDescriptionText && h("p", { class: "card__description" }, this.description))), this.hasActionsSlot ? (h("div", { class: "card__actions" }, h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "actions", onSlotchange: this.syncSlotFlags })))) : (h("div", { class: "card__region--empty", hidden: true }, h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }), h("slot", { name: "header", onSlotchange: this.syncSlotFlags }), h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))), h("div", { key: '14d8c41790e5272cff3c8a92e17fe52b7ccd8ab9', class: "card__body", part: "body" }, h("slot", { key: '15a69e62bdc92817b89c4201e8a459ec56a80344', onSlotchange: this.syncSlotFlags })), showFooter ? (h("div", { class: "card__footer", part: "footer" }, h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))) : (h("div", { class: "card__region--empty", hidden: true }, h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))))));
+            }, part: "header" }, this.hasIconSlot ? (h("div", { class: "card__icon" }, h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "icon", onSlotchange: this.syncSlotFlags })), h("div", { class: "card__header-main" }, h("slot", { name: "header", onSlotchange: this.syncSlotFlags }, hasHeadingText && h(HeadingTag, { class: "card__heading" }, this.heading), hasDescriptionText && h("p", { class: "card__description" }, this.description))), this.hasActionsSlot ? (h("div", { class: "card__actions" }, h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "actions", onSlotchange: this.syncSlotFlags })))) : (h("div", { class: "card__region--empty", hidden: true }, h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }), h("slot", { name: "header", onSlotchange: this.syncSlotFlags }), h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))), h("div", { key: '02179d9e2fe6f9b5b53d9bdacd11072ba3b478ea', class: "card__body", part: "body" }, h("slot", { key: 'bd9e118de4465679d68972212e3e38d16fedf43e', onSlotchange: this.syncSlotFlags })), showFooter ? (h("div", { class: "card__footer", part: "footer" }, h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))) : (h("div", { class: "card__region--empty", hidden: true }, h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))))));
     }
     get el() { return getElement(this); }
 };

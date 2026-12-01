@@ -17,46 +17,57 @@ export declare class UaiIconButton {
     active?: boolean;
     /**
      * Name of the glyph from the UAI icon font. When omitted, nothing is rendered.
+     * Use a valid glyph name from `blip-tokens`; pair with `aria-label` or `aria-labelledby`; avoid omitting `icon`.
      */
     icon?: string;
     /**
      * Style of the UAI icon glyph (`outline` or `solid`).
+     * Use `outline` by default and `solid` for active/filled states; pair with `icon`; avoid mixing styles in the same toolbar.
      */
     iconTheme?: UaiIconButtonIconTheme;
     /**
      * Visual emphasis of the button (`solid`, `outline`, or `ghost`).
+     * Use `ghost` in card headers and toolbars, `outline` for secondary controls, and `solid` for primary actions; pair with `color`; avoid `loading` on `ghost`.
      */
     variant?: UaiIconButtonVariant;
     /**
      * Semantic color of the action (`primary`, `content`, `positive`, or `negative`).
+     * Use `content` for neutral outline/ghost actions and `negative` for destructive actions; pair with `variant`; avoid `positive`/`negative` for navigation.
      */
     color?: UaiIconButtonColor;
     /**
      * Control size (`compact`, `short`, `medium`, or `large`), mapped to `control-height/*` tokens.
+     * Use `compact` or `short` in cards/tables and `medium` alongside inputs; pair with adjacent controls of matching height; avoid arbitrary CSS sizes.
      */
     size?: UaiIconButtonSize;
     /**
      * If true, disables the native button and prevents `uaiClick` emission.
+     * Use when the action is temporarily unavailable; pair with contextual explanation or tooltip; avoid disabling without clear reason.
      */
     disabled?: boolean;
     /**
      * If true, renders a loading spinner instead of the icon and prevents `uaiClick` emission.
+     * Use during async submission; pair with `aria-label` describing the action; avoid combining with `disabled`.
      */
     loading?: boolean;
     /**
      * Native button type (`button`, `submit`, or `reset`).
+     * Use `button` for UI actions and `submit` inside forms; pair with form handlers; avoid `reset` unless explicitly needed.
      */
     type?: UaiIconButtonType;
     /**
      * Accessible name forwarded to the inner `<button>`. Required when `aria-labelledby` is not set.
+     * Use a concise verb phrase (e.g. `"Mais opções"`); pair with icon-only triggers; avoid leaving empty.
      */
     ariaLabel: string | null;
     /**
-     * ID reference forwarded to the inner `<button>` when labelled by an external element.
+     * External element ID(s) whose text is resolved from the light DOM and forwarded as the button's accessible name.
+     * Use when a visible label already describes the button; pair with valid IDs; avoid pointing to empty elements.
      */
     ariaLabelledby?: string;
     /**
      * Selector attribute forwarded to the inner `<button>` for automated tests.
+     * Use in automated test suites; pair with accessible role/name queries; avoid styling by this attribute.
      */
     dataTest?: string;
     /**

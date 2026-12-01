@@ -26,52 +26,81 @@ const ICON_SIZE = {
     medium: 'medium',
     large: 'medium',
 };
+const resolveLabelledbyText = (el, ids) => {
+    if (!ids)
+        return '';
+    const root = typeof el.getRootNode === 'function' ? el.getRootNode() : null;
+    const lookup = (id) => {
+        if (root && 'getElementById' in root && typeof root.getElementById === 'function') {
+            const found = root.getElementById(id);
+            if (found)
+                return found;
+        }
+        return typeof document !== 'undefined' ? document.getElementById(id) : null;
+    };
+    return ids
+        .split(/\s+/)
+        .map((id) => { var _a, _b; return ((_b = (_a = lookup(id)) === null || _a === void 0 ? void 0 : _a.textContent) === null || _b === void 0 ? void 0 : _b.trim()) || ''; })
+        .filter(Boolean)
+        .join(' ');
+};
 const UaiIconButton = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
         this.uaiClick = createEvent(this, "uaiClick");
         /**
          * Name of the glyph from the UAI icon font. When omitted, nothing is rendered.
+         * Use a valid glyph name from `blip-tokens`; pair with `aria-label` or `aria-labelledby`; avoid omitting `icon`.
          */
         this.icon = null;
         /**
          * Style of the UAI icon glyph (`outline` or `solid`).
+         * Use `outline` by default and `solid` for active/filled states; pair with `icon`; avoid mixing styles in the same toolbar.
          */
         this.iconTheme = 'outline';
         /**
          * Visual emphasis of the button (`solid`, `outline`, or `ghost`).
+         * Use `ghost` in card headers and toolbars, `outline` for secondary controls, and `solid` for primary actions; pair with `color`; avoid `loading` on `ghost`.
          */
         this.variant = 'solid';
         /**
          * Semantic color of the action (`primary`, `content`, `positive`, or `negative`).
+         * Use `content` for neutral outline/ghost actions and `negative` for destructive actions; pair with `variant`; avoid `positive`/`negative` for navigation.
          */
         this.color = 'primary';
         /**
          * Control size (`compact`, `short`, `medium`, or `large`), mapped to `control-height/*` tokens.
+         * Use `compact` or `short` in cards/tables and `medium` alongside inputs; pair with adjacent controls of matching height; avoid arbitrary CSS sizes.
          */
         this.size = 'medium';
         /**
          * If true, disables the native button and prevents `uaiClick` emission.
+         * Use when the action is temporarily unavailable; pair with contextual explanation or tooltip; avoid disabling without clear reason.
          */
         this.disabled = false;
         /**
          * If true, renders a loading spinner instead of the icon and prevents `uaiClick` emission.
+         * Use during async submission; pair with `aria-label` describing the action; avoid combining with `disabled`.
          */
         this.loading = false;
         /**
          * Native button type (`button`, `submit`, or `reset`).
+         * Use `button` for UI actions and `submit` inside forms; pair with form handlers; avoid `reset` unless explicitly needed.
          */
         this.type = 'button';
         /**
          * Accessible name forwarded to the inner `<button>`. Required when `aria-labelledby` is not set.
+         * Use a concise verb phrase (e.g. `"Mais opções"`); pair with icon-only triggers; avoid leaving empty.
          */
         this.ariaLabel = null;
         /**
-         * ID reference forwarded to the inner `<button>` when labelled by an external element.
+         * External element ID(s) whose text is resolved from the light DOM and forwarded as the button's accessible name.
+         * Use when a visible label already describes the button; pair with valid IDs; avoid pointing to empty elements.
          */
         this.ariaLabelledby = null;
         /**
          * Selector attribute forwarded to the inner `<button>` for automated tests.
+         * Use in automated test suites; pair with accessible role/name queries; avoid styling by this attribute.
          */
         this.dataTest = null;
         this.handleClick = (ev) => {
@@ -160,7 +189,8 @@ const UaiIconButton = class {
         const theme = this.resolveIconTheme();
         const ariaLabel = (this.ariaLabel || this.el.getAttribute('aria-label') || '').trim();
         const ariaLabelledby = (this.ariaLabelledby || this.el.getAttribute('aria-labelledby') || '').trim();
-        if (!ariaLabel && !ariaLabelledby) {
+        const resolvedAriaLabel = ariaLabel || resolveLabelledbyText(this.el, ariaLabelledby);
+        if (!resolvedAriaLabel) {
             warnOnce('uai-icon-button', 'missing-accessible-name', 'Icon buttons require an accessible name via aria-label or aria-labelledby.');
         }
         return (h(Host, null, h("button", { part: "button", type: buttonType, class: {
@@ -171,7 +201,7 @@ const UaiIconButton = class {
                 'icon-button--active': !!this.active,
                 active: !!this.active,
                 'icon-button--loading': !!this.loading,
-            }, disabled: this.disabled, "aria-disabled": this.loading ? 'true' : undefined, "aria-busy": this.loading ? 'true' : undefined, "aria-label": ariaLabel || undefined, "aria-labelledby": ariaLabelledby || undefined, "aria-pressed": this.active === undefined ? undefined : String(this.active), "data-test": this.dataTest, onClick: this.handleClick }, this.loading ? (h("span", { class: "icon-button__spinner", "aria-hidden": "true" })) : (h("uai-icon", { class: "icon-button__icon", name: this.icon, theme: theme, size: ICON_SIZE[size], "aria-hidden": "true" })))));
+            }, disabled: this.disabled, "aria-disabled": this.loading ? 'true' : undefined, "aria-busy": this.loading ? 'true' : undefined, "aria-label": resolvedAriaLabel || undefined, "aria-pressed": this.active === undefined ? undefined : String(this.active), "data-test": this.dataTest, onClick: this.handleClick }, this.loading ? (h("span", { class: "icon-button__spinner", "aria-hidden": "true" })) : (h("uai-icon", { class: "icon-button__icon", name: this.icon, theme: theme, size: ICON_SIZE[size], "aria-hidden": "true" })))));
     }
     get el() { return getElement(this); }
 };

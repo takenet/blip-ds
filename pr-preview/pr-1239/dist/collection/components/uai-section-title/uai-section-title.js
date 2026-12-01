@@ -17,18 +17,22 @@ export class UaiSectionTitle {
         this.hasActions = false;
         /**
          * Main text of the section heading.
+         * Use a short phrase introducing the section; pair with `headingTag`; avoid leaving empty if no description or actions are present.
          */
         this.heading = '';
         /**
          * Optional supporting description rendered below the heading when non-empty.
+         * Use to clarify scope or time range; pair with `heading`; avoid long multi-sentence paragraphs.
          */
         this.description = '';
         /**
          * HTML heading element tag (`h2`, `h3`, or `h4`) to preserve document outline hierarchy.
+         * Use `h2` under `uai-page-header` (`h1`) and `h3`/`h4` for nested sections; pair with `uai-card` `headingTag`; avoid skipping heading levels.
          */
         this.headingTag = 'h2';
         /**
          * Selector attribute applied to the container for automated tests.
+         * Use in automated test suites; pair with accessible heading queries; avoid styling by this attribute.
          */
         this.dataTest = null;
         this.syncActionsSlot = () => {
@@ -61,8 +65,9 @@ export class UaiSectionTitle {
     }
     render() {
         const HeadingTag = this.resolveHeadingTag();
+        const hasHeading = Boolean(this.heading && this.heading.trim().length > 0);
         const hasDescription = Boolean(this.description && this.description.trim().length > 0);
-        return (h(Host, { key: '9ef5ee63fb7b3fb6e9778bf993ad9c18cbd93323' }, h("div", { key: '2176f2c740968e782c7d21833e8f9cab3f711b84', class: "section-title", part: "container", "data-test": this.dataTest }, h("div", { key: '77177f5694e40d49d8ae506d1f47319a95db3e5f', class: "section-title__content" }, h(HeadingTag, { key: 'f3c5e424041991e9bf4b0eeefd9815e060ac4b58', class: "section-title__heading", part: "heading" }, this.heading), hasDescription && (h("p", { key: 'fdedd607222e32d05a793e26138254f55d6bece1', class: "section-title__description", part: "description" }, this.description))), this.hasActions && (h("div", { key: '0c4be58bf3a231633a30e93408e7776d4dccdfa0', class: "section-title__actions", part: "actions" }, h("slot", { key: 'd4d14887e7d493385570b7db4cae2e3159512f25', name: "actions", onSlotchange: this.syncActionsSlot }))))));
+        return (h(Host, { key: '653cab25c3c35e33b53d3e306c71cdef23a99a54' }, h("div", { key: '6ce9da43857af05cbabb04969176b2cc047c3c5d', class: "section-title", part: "container", "data-test": this.dataTest }, h("div", { key: 'f21f712af057f36010c9fba65b80ec848c4d9d70', class: "section-title__content" }, hasHeading && (h(HeadingTag, { key: 'd9f14cef664f75016ccb67d403eef1d25738298b', class: "section-title__heading", part: "heading" }, this.heading)), hasDescription && (h("p", { key: '76edefed338cfc6d3282296e94866662b1c1661c', class: "section-title__description", part: "description" }, this.description))), this.hasActions && (h("div", { key: '77ebb6823b99d2b42c21095eb13dd030755ffbab', class: "section-title__actions", part: "actions" }, h("slot", { key: '165e3136318614652a7736aa01e006a4634d8e25', name: "actions", onSlotchange: this.syncActionsSlot }))))));
     }
     static get is() { return "uai-section-title"; }
     static get encapsulation() { return "shadow"; }
@@ -90,7 +95,7 @@ export class UaiSectionTitle {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Main text of the section heading."
+                    "text": "Main text of the section heading.\nUse a short phrase introducing the section; pair with `headingTag`; avoid leaving empty if no description or actions are present."
                 },
                 "getter": false,
                 "setter": false,
@@ -110,7 +115,7 @@ export class UaiSectionTitle {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Optional supporting description rendered below the heading when non-empty."
+                    "text": "Optional supporting description rendered below the heading when non-empty.\nUse to clarify scope or time range; pair with `heading`; avoid long multi-sentence paragraphs."
                 },
                 "getter": false,
                 "setter": false,
@@ -136,7 +141,7 @@ export class UaiSectionTitle {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "HTML heading element tag (`h2`, `h3`, or `h4`) to preserve document outline hierarchy."
+                    "text": "HTML heading element tag (`h2`, `h3`, or `h4`) to preserve document outline hierarchy.\nUse `h2` under `uai-page-header` (`h1`) and `h3`/`h4` for nested sections; pair with `uai-card` `headingTag`; avoid skipping heading levels."
                 },
                 "getter": false,
                 "setter": false,
@@ -156,7 +161,7 @@ export class UaiSectionTitle {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Selector attribute applied to the container for automated tests."
+                    "text": "Selector attribute applied to the container for automated tests.\nUse in automated test suites; pair with accessible heading queries; avoid styling by this attribute."
                 },
                 "getter": false,
                 "setter": false,

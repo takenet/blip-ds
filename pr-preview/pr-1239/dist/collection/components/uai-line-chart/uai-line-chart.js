@@ -1,5 +1,6 @@
 import { Host, h, } from "@stencil/core";
-import { warnLegacyValue } from "../../utils/deprecation";
+import { warnLegacyValue, warnOnce } from "../../utils/deprecation";
+let lineChartIds = 0;
 const TAG = 'uai-line-chart';
 const DEFAULT_PALETTE = ['ai-start', 'ai-middle', 'ai-end', 'blue'];
 const SERIES_COLORS = [
@@ -27,14 +28,20 @@ const TEXTS = {
     pt_BR: {
         empty: 'Sem dados para exibir',
         chartLabel: 'Gráfico de linhas',
+        missing: 'sem valor',
+        instructions: (seriesCount, pointsCount) => `${seriesCount} série(s) e ${pointsCount} ponto(s). Use as setas esquerda e direita, Home ou End para inspecionar os pontos e Escape para limpar.`,
     },
     en_US: {
         empty: 'No data available',
         chartLabel: 'Line chart',
+        missing: 'no value',
+        instructions: (seriesCount, pointsCount) => `${seriesCount} series and ${pointsCount} data points. Use Left and Right arrows, Home, or End to inspect points, and Escape to clear.`,
     },
     es_ES: {
         empty: 'Sin datos para mostrar',
         chartLabel: 'Gráfico de líneas',
+        missing: 'sin valor',
+        instructions: (seriesCount, pointsCount) => `${seriesCount} serie(s) y ${pointsCount} punto(s). Use las flechas izquierda y derecha, Inicio o Fin para inspeccionar los puntos y Escape para limpiar.`,
     },
 };
 const roundCoord = (value) => Math.round(value * 100) / 100;
@@ -130,12 +137,15 @@ const formatTooltipValue = (value, format, locale, currency) => {
         maximumFractionDigits: Number.isInteger(value) ? 0 : 2,
     }).format(value);
 };
-const buildSmoothCurve = (points) => {
+const buildSmoothCurve = (points, totalCount) => {
     const n = points.length;
     if (n === 0)
         return '';
     if (n === 1) {
-        return `M ${roundCoord(PAD_X)} ${roundCoord(points[0].y)} L ${roundCoord(VIEWBOX_WIDTH - PAD_X)} ${roundCoord(points[0].y)}`;
+        if (totalCount === 1) {
+            return `M ${roundCoord(PAD_X)} ${roundCoord(points[0].y)} L ${roundCoord(VIEWBOX_WIDTH - PAD_X)} ${roundCoord(points[0].y)}`;
+        }
+        return `M ${roundCoord(points[0].x)} ${roundCoord(points[0].y)} L ${roundCoord(points[0].x)} ${roundCoord(points[0].y)}`;
     }
     if (n === 2) {
         return `M ${roundCoord(points[0].x)} ${roundCoord(points[0].y)} L ${roundCoord(points[1].x)} ${roundCoord(points[1].y)}`;
@@ -187,6 +197,25 @@ const buildSmoothCurve = (points) => {
     }
     return path;
 };
+const buildSegmentedCurve = (points) => {
+    const segments = [];
+    let current = [];
+    for (const pt of points) {
+        if (pt.y === null) {
+            if (current.length > 0) {
+                segments.push(current);
+                current = [];
+            }
+        }
+        else {
+            current.push({ x: pt.x, y: pt.y });
+        }
+    }
+    if (current.length > 0) {
+        segments.push(current);
+    }
+    return segments.map((seg) => buildSmoothCurve(seg, points.length)).filter(Boolean).join(' ');
+};
 const resolveXLabel = (datum, preferredKey, fallbackIndex) => {
     const candidates = [preferredKey, 'key', 'label', 'name'];
     for (const key of candidates) {
@@ -210,10 +239,12 @@ const resolveXLabel = (datum, preferredKey, fallbackIndex) => {
 export class UaiLineChart {
     constructor() {
         this.activeIndex = null;
+        this.activeSource = null;
         this.revision = 0;
+        this.descriptionId = `uai-line-chart-desc-${++lineChartIds}`;
         /** Series definitions (`{ key, label, color? }`) as an array or a JSON-encoded array string. */
         this.series = [];
-        /** Data points (`Record<string, string | number>`) as an array or a JSON-encoded array string. */
+        /** Data points (`Record<string, string | number | null | undefined>`) as an array or a JSON-encoded array string. Missing/null values render as gaps; negative values are clamped to 0 in line geometry while preserved in tooltips and assistive text. */
         this.data = [];
         /** Property name in each datum used for horizontal axis labels (automatically falls back to `key`, `label`, or `name`). */
         this.xKey = 'key';
@@ -233,6 +264,7 @@ export class UaiLineChart {
             if (this.activeIndex === null)
                 return;
             this.activeIndex = null;
+            this.activeSource = null;
             this.uaiPointHover.emit(null);
         };
     }
@@ -264,13 +296,17 @@ export class UaiLineChart {
         }
         return DEFAULT_PALETTE[index % DEFAULT_PALETTE.length];
     }
-    setActivePoint(index, data) {
+    setActivePoint(index, data, source) {
         if (index < 0 || index >= data.length)
             return;
-        if (this.activeIndex === index)
+        if (this.activeIndex === index && this.activeSource === source)
             return;
+        const indexChanged = this.activeIndex !== index;
         this.activeIndex = index;
-        this.uaiPointHover.emit({ index, datum: data[index] });
+        this.activeSource = source;
+        if (indexChanged) {
+            this.uaiPointHover.emit({ index, datum: data[index] });
+        }
     }
     handlePlotKeyDown(event, data) {
         if (!data.length)
@@ -286,23 +322,23 @@ export class UaiLineChart {
         if (event.key === 'ArrowRight') {
             event.preventDefault();
             const next = this.activeIndex === null ? 0 : Math.min(data.length - 1, this.activeIndex + 1);
-            this.setActivePoint(next, data);
+            this.setActivePoint(next, data, 'keyboard');
             return;
         }
         if (event.key === 'ArrowLeft') {
             event.preventDefault();
             const next = this.activeIndex === null ? data.length - 1 : Math.max(0, this.activeIndex - 1);
-            this.setActivePoint(next, data);
+            this.setActivePoint(next, data, 'keyboard');
             return;
         }
         if (event.key === 'Home') {
             event.preventDefault();
-            this.setActivePoint(0, data);
+            this.setActivePoint(0, data, 'keyboard');
             return;
         }
         if (event.key === 'End') {
             event.preventDefault();
-            this.setActivePoint(data.length - 1, data);
+            this.setActivePoint(data.length - 1, data, 'keyboard');
         }
     }
     render() {
@@ -344,15 +380,24 @@ export class UaiLineChart {
         };
         const seriesGeometry = resolvedSeries.map((s) => {
             const points = data.map((datum, idx) => {
-                const raw = Number(datum[s.key]);
-                const val = Number.isFinite(raw) ? Math.max(0, raw) : 0;
+                const rawValue = datum[s.key];
+                if (rawValue === null || rawValue === undefined || rawValue === '') {
+                    return { x: getX(idx), y: null, value: null };
+                }
+                const numeric = Number(rawValue);
+                if (!Number.isFinite(numeric)) {
+                    return { x: getX(idx), y: null, value: null };
+                }
+                if (numeric < 0) {
+                    warnOnce(TAG, 'negative-value', 'Negative values are clamped to 0 in line geometry; original values are preserved in tooltips and assistive text.');
+                }
                 return {
                     x: getX(idx),
-                    y: getY(val),
-                    value: val,
+                    y: getY(numeric),
+                    value: numeric,
                 };
             });
-            return Object.assign(Object.assign({}, s), { points, path: buildSmoothCurve(points) });
+            return Object.assign(Object.assign({}, s), { points, path: buildSegmentedCurve(points) });
         });
         const preferredXKey = (this.xKey || 'key').trim() || 'key';
         const xLabels = data.map((datum, idx) => resolveXLabel(datum, preferredXKey, idx));
@@ -365,27 +410,38 @@ export class UaiLineChart {
         const accessibleTitle = (this.tooltipTitle || '').trim()
             ? `${texts.chartLabel}: ${(this.tooltipTitle || '').trim()}`
             : texts.chartLabel;
-        return (h(Host, null, h("div", { class: "line-chart", part: "chart", "data-test": this.dataTest }, h("div", { class: "line-chart__layout" }, h("div", { class: "line-chart__y-axis", "aria-hidden": "true" }, yTicks.map((tick, idx) => (h("span", { key: `ytick-${idx}`, class: "line-chart__y-tick" }, formatAxisTick(tick, format, locale, currencyCode))))), h("div", { class: "line-chart__plot", part: "plot", tabIndex: 0, role: "group", "aria-label": accessibleTitle, onMouseLeave: this.clearActivePoint, onBlur: this.clearActivePoint, onKeyDown: (event) => this.handlePlotKeyDown(event, data) }, h("svg", { class: "line-chart__svg", viewBox: `0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`, preserveAspectRatio: "none", "aria-hidden": "true" }, yTicks.map((_, idx) => {
+        const keyboardAnnouncement = this.activeSource === 'keyboard' && validActiveIndex !== null
+            ? `${activeXLabel}: ${seriesGeometry
+                .map((s) => {
+                const pt = s.points[validActiveIndex];
+                const formatted = pt.value === null ? texts.missing : formatTooltipValue(pt.value, format, locale, currencyCode);
+                return `${s.label} ${formatted}`;
+            })
+                .join(', ')}`
+            : '';
+        return (h(Host, null, h("div", { class: "line-chart", part: "chart", "data-test": this.dataTest }, h("div", { id: this.descriptionId, class: "line-chart__sr-only" }, texts.instructions(resolvedSeries.length, data.length)), h("div", { class: "line-chart__sr-only", role: "status", "aria-live": "polite", "aria-atomic": "true" }, keyboardAnnouncement), h("div", { class: "line-chart__layout" }, h("div", { class: "line-chart__y-axis", "aria-hidden": "true" }, yTicks.map((tick, idx) => (h("span", { key: `ytick-${idx}`, class: "line-chart__y-tick" }, formatAxisTick(tick, format, locale, currencyCode))))), h("div", { class: "line-chart__plot", part: "plot", tabIndex: 0, role: "group", "aria-label": accessibleTitle, "aria-describedby": this.descriptionId, onMouseLeave: this.clearActivePoint, onBlur: this.clearActivePoint, onKeyDown: (event) => this.handlePlotKeyDown(event, data) }, h("svg", { class: "line-chart__svg", viewBox: `0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`, preserveAspectRatio: "none", "aria-hidden": "true" }, yTicks.map((_, idx) => {
             const y = PAD_Y + (idx / (TICK_COUNT - 1)) * usableHeight;
             return (h("line", { key: `hgrid-${idx}`, class: "line-chart__grid-line", x1: 0, y1: roundCoord(y), x2: VIEWBOX_WIDTH, y2: roundCoord(y), "stroke-width": "1", "vector-effect": "non-scaling-stroke" }));
         }), validActiveIndex !== null && (h("line", { class: "line-chart__guide-line", x1: roundCoord(activeX), y1: PAD_Y, x2: roundCoord(activeX), y2: VIEWBOX_HEIGHT - PAD_Y, "stroke-width": "1", "stroke-dasharray": "4 4", "vector-effect": "non-scaling-stroke" })), h("g", { key: `series-${this.revision}`, class: "line-chart__series" }, seriesGeometry.map((s) => (h("path", { key: `curve-${s.key}`, class: `line-chart__curve line-chart__color--${s.color}`, d: s.path, fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" })))), data.map((_, idx) => {
             const prevX = idx === 0 ? 0 : (getX(idx - 1) + getX(idx)) / 2;
             const nextX = idx === data.length - 1 ? VIEWBOX_WIDTH : (getX(idx) + getX(idx + 1)) / 2;
-            return (h("rect", { key: `hit-${idx}`, class: "line-chart__hit", "data-index": String(idx), x: roundCoord(prevX), y: 0, width: roundCoord(Math.max(1, nextX - prevX)), height: VIEWBOX_HEIGHT, fill: "transparent", onMouseEnter: () => this.setActivePoint(idx, data) }));
+            return (h("rect", { key: `hit-${idx}`, class: "line-chart__hit", "data-index": String(idx), x: roundCoord(prevX), y: 0, width: roundCoord(Math.max(1, nextX - prevX)), height: VIEWBOX_HEIGHT, fill: "transparent", onMouseEnter: () => this.setActivePoint(idx, data, 'pointer') }));
         })), validActiveIndex !== null && (h("div", { class: "line-chart__points", "aria-hidden": "true" }, seriesGeometry.map((s) => {
             const pt = s.points[validActiveIndex];
+            if (pt.y === null)
+                return null;
             const leftPct = (pt.x / VIEWBOX_WIDTH) * 100;
             const topPct = (pt.y / VIEWBOX_HEIGHT) * 100;
             return (h("span", { key: `pt-${s.key}`, class: `line-chart__point line-chart__color--${s.color}`, style: {
                     left: `${leftPct}%`,
                     top: `${topPct}%`,
                 } }));
-        }))), validActiveIndex !== null && (h("div", { class: "line-chart__tooltip", part: "tooltip", role: "status", "aria-live": "polite", style: {
+        }))), validActiveIndex !== null && (h("div", { class: "line-chart__tooltip", part: "tooltip", style: {
                 left: `${activeXPct}%`,
                 transform: `translateX(-${roundCoord(activeXPct)}%)`,
             } }, h("div", { class: "line-chart__tooltip-header" }, h("span", { class: "line-chart__tooltip-title" }, headerTitle), showPeriodBadge && h("span", { class: "line-chart__tooltip-period" }, activeXLabel)), h("div", { class: "line-chart__tooltip-rows" }, seriesGeometry.map((s) => {
             const pt = s.points[validActiveIndex];
-            return (h("div", { key: `trow-${s.key}`, class: "line-chart__tooltip-row" }, h("span", { class: `line-chart__dot line-chart__color--${s.color}`, "aria-hidden": "true" }), h("span", { class: "line-chart__tooltip-label" }, s.label), h("span", { class: "line-chart__tooltip-value" }, formatTooltipValue(pt.value, format, locale, currencyCode))));
+            return (h("div", { key: `trow-${s.key}`, class: "line-chart__tooltip-row" }, h("span", { class: `line-chart__dot line-chart__color--${s.color}`, "aria-hidden": "true" }), h("span", { class: "line-chart__tooltip-label" }, s.label), h("span", { class: "line-chart__tooltip-value" }, pt.value === null ? '—' : formatTooltipValue(pt.value, format, locale, currencyCode))));
         }))))), h("div", { class: "line-chart__corner", "aria-hidden": "true" }), h("div", { class: "line-chart__x-axis", "aria-hidden": "true" }, xLabels.map((label, idx) => {
             const xPct = (getX(idx) / VIEWBOX_WIDTH) * 100;
             return (h("span", { key: `xtick-${idx}`, class: {
@@ -453,7 +509,7 @@ export class UaiLineChart {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Data points (`Record<string, string | number>`) as an array or a JSON-encoded array string."
+                    "text": "Data points (`Record<string, string | number | null | undefined>`) as an array or a JSON-encoded array string. Missing/null values render as gaps; negative values are clamped to 0 in line geometry while preserved in tooltips and assistive text."
                 },
                 "getter": false,
                 "setter": false,
@@ -637,6 +693,7 @@ export class UaiLineChart {
     static get states() {
         return {
             "activeIndex": {},
+            "activeSource": {},
             "revision": {}
         };
     }
