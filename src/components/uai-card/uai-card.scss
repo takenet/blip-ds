@@ -26,6 +26,36 @@
   text-align: start;
 }
 
+// Only a clickable card lifts on hover (Figma State=Hover); passive cards and cards inside a draggable grid stay put.
+:host([clickable]) {
+  outline: none;
+  cursor: var(--uai-card-interactive-cursor, pointer);
+}
+
+:host([clickable]) .card {
+  @include uai-transition((transform, box-shadow));
+}
+
+:host([clickable]:hover) .card {
+  transform: var(--uai-card-hover-transform, translateY(calc(-1 * var(--uai-spacing-2xs, #{$uai-spacing-2xs}))));
+  box-shadow: var(--uai-card-hover-shadow, var(--uai-elevation-2, #{$uai-elevation-2}));
+}
+
+:host([clickable]:active) .card {
+  transform: none;
+  box-shadow: none;
+}
+
+:host([clickable]:focus-visible) .card {
+  @include uai-focus-ring;
+}
+
+@include uai-reduced-motion {
+  :host([clickable]:hover) .card {
+    transform: none;
+  }
+}
+
 .card__media {
   position: relative;
   width: 100%;

@@ -1,6 +1,6 @@
 import React from 'react';
 import DocumentationTemplate from './uai-grid.mdx';
-import { UaiGrid } from '../../../blip-ds-react/dist/components';
+import { UaiGrid, UaiCard, UaiTypo } from '../../../blip-ds-react/dist/components';
 
 export default {
   title: 'UAI Components/Grid',
@@ -282,18 +282,11 @@ export const DraggableRows = () => {
             onUaiAddClick={() => handleAdd(row.id)}
           >
             {row.items.map((label) => (
-              <div
-                key={label}
-                style={{
-                  ...cellStyle,
-                  backgroundColor: 'var(--uai-surface-paper)',
-                  border: 'var(--uai-border-width-default) solid var(--uai-border-default)',
-                  borderRadius: 'var(--uai-radius-xl)',
-                  color: 'var(--uai-content-primary)',
-                }}
-              >
-                {label}
-              </div>
+              <UaiCard key={label} heading={label} clickable>
+                <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
+                  1.284
+                </UaiTypo>
+              </UaiCard>
             ))}
           </UaiGrid>
         ))}

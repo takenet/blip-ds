@@ -60,16 +60,26 @@ describe('uai-card family', () => {
     expect(image.getAttribute('alt')).toBe('Capa');
   });
 
-  it('renders a static surface without button semantics or tab stop', async () => {
+  it('renders a passive card without button semantics or tab stop', async () => {
     const page = await newSpecPage({
       components: [UaiCard],
-      html: `<uai-card heading="Estático" clickable selectable selected>Corpo</uai-card>`,
+      html: `<uai-card heading="Estático">Corpo</uai-card>`,
     });
-    const surface = page.root.shadowRoot.querySelector('.card') as HTMLElement;
 
-    expect(surface.hasAttribute('role')).toBe(false);
-    expect(surface.hasAttribute('tabindex')).toBe(false);
-    expect(surface.hasAttribute('aria-pressed')).toBe(false);
+    expect(page.root.hasAttribute('role')).toBe(false);
+    expect(page.root.hasAttribute('tabindex')).toBe(false);
+    expect(page.root.shadowRoot.querySelector('.card').classList.contains('card--clickable')).toBe(false);
+  });
+
+  it('exposes a single button with a tab stop when clickable', async () => {
+    const page = await newSpecPage({
+      components: [UaiCard],
+      html: `<uai-card heading="Clicável" clickable>Corpo</uai-card>`,
+    });
+
+    expect(page.root.getAttribute('role')).toBe('button');
+    expect(page.root.getAttribute('tabindex')).toBe('0');
+    expect(page.root.shadowRoot.querySelector('.card').classList.contains('card--clickable')).toBe(true);
   });
 
   it('routes legacy subcomponents uai-card-header and uai-card-footer automatically', async () => {

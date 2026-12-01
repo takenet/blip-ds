@@ -10,7 +10,7 @@ Superfícies analíticas UAI, padronização de bordas e estados desabilitados d
 
 ### Novos componentes UAI
 
-- **UaiCard** (`uai-card`, com `uai-card-header`, `-body`, `-footer`, `-title` e `-subtitle`): superfície com `heading`, `description` e slots `media`, `icon`, `header`, `actions`, padrão e `footer`; tamanhos `sm` e `md` do Figma.
+- **UaiCard** (`uai-card`, com `uai-card-header`, `-body`, `-footer`, `-title` e `-subtitle`): superfície com `heading`, `description` e slots `media`, `icon`, `header`, `actions`, padrão e `footer`; tamanhos `sm` e `md` do Figma. Repouso sem sombra; com `clickable`, o card vira uma única ação (`uaiClick` em clique, Enter e Space) e no hover sobe `spacing/2xs` com `elevation-2` (`State=Hover` do Figma), sem deslocamento em movimento reduzido e desativado dentro de `UaiGrid` com `type="draggable"`.
 - **UaiFilterBar** (`uai-filter-bar`): períodos, busca e painel de filtros em dois níveis com chips de filtros aplicados.
 - **UaiIconButton** (`uai-icon-button`): variantes `solid`, `outline` e `ghost`, tamanhos `compact`, `short`, `medium` e `large`.
 - **UaiIconBox** (`uai-icon-box`), **UaiSectionTitle** (`uai-section-title`) e **UaiProgressBar** (`uai-progress-bar`).
@@ -18,7 +18,7 @@ Superfícies analíticas UAI, padronização de bordas e estados desabilitados d
 
 ### Melhorias
 
-- **UaiGrid**: `type="draggable"` com alça de arrastar e botão de adicionar, `sortable` no pai (arrastar e `Alt` + setas), `maxItems` e eventos `uaiReorder` e `uaiAddClick`.
+- **UaiGrid**: `type="draggable"` com alça de arrastar e botão de adicionar, `sortable` no pai (arrastar e `Alt` + setas), `maxItems` e eventos `uaiReorder` e `uaiAddClick`. O slot não tem padding interno (os cards mantêm a largura) e o botão `+` só aparece no hover ou no foco de teclado, nunca durante o arraste.
 - **Animação de entrada dos gráficos**: sparkline e line chart se revelam da esquerda para a direita; barras e progress bar crescem a partir do início. Usa `duration/loop` e `easing/standard` e respeita `prefers-reduced-motion`.
 - **Code Connect**: 23 componentes UAI conectados ao Figma UAI Core, incluindo Checkbox, Radio e Switch nos nós UAI.
 - **Documentação**: anatomia de página do MFE (Shell ↔ conteúdo) em UAI Foundation/Layout, snippets de cards, analytics e borda de controle, e template de página analítica.

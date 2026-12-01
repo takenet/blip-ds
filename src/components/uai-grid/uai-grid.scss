@@ -570,15 +570,12 @@ $uai-grid-backgrounds: (
 :host(.row-draggable) {
   isolation: isolate;
   align-items: stretch;
-  border-radius: var(--uai-radius-md, #{$uai-radius-md});
   background-color: transparent;
-  @include uai-transition((background-color, opacity), fast);
-}
-
-:host(.row-draggable:hover),
-:host(.row-draggable:focus-within),
-:host(.row-draggable[data-uai-dragging='true']) {
-  background-color: var(--uai-surface-contrast, #{$uai-surface-contrast});
+  // In layout/organization mode, cards inside a draggable row do not trigger hover lift/elevation.
+  --uai-card-interactive-cursor: default;
+  --uai-card-hover-transform: none;
+  --uai-card-hover-shadow: none;
+  @include uai-transition(opacity, fast);
 }
 
 :host(.row-draggable[data-uai-dragging='true']) {
@@ -596,7 +593,7 @@ $uai-grid-backgrounds: (
     var(--uai-fixed-blue, #{$uai-fixed-blue});
   border-radius: var(--uai-radius-full, #{$uai-radius-full});
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
 }
 
 :host(.row-draggable[data-uai-drop='before'])::before {
@@ -608,35 +605,57 @@ $uai-grid-backgrounds: (
 }
 
 .grid-draggable__body {
+  position: relative;
   display: flex;
   flex: 1 1 0%;
   flex-direction: column;
   align-items: stretch;
   min-width: 0;
   width: 100%;
-  padding-top: var(--uai-spacing-none, #{$uai-spacing-none});
-  padding-bottom: var(--uai-spacing-none, #{$uai-spacing-none});
-  @include uai-transition(padding, fast);
-}
-
-:host(.row-draggable:hover) .grid-draggable__body,
-:host(.row-draggable:focus-within) .grid-draggable__body,
-:host(.row-draggable[data-uai-dragging='true']) .grid-draggable__body {
   padding-top: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
   padding-bottom: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
+  z-index: 0;
+
+  // Single continuous surface spanning the row and both lateral ears (no subpixel seam).
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(-1 * var(--uai-spacing-lg, #{$uai-spacing-lg}));
+    right: calc(-1 * var(--uai-spacing-lg, #{$uai-spacing-lg}));
+    border-radius: var(--uai-radius-xl, #{$uai-radius-xl});
+    background-color: transparent;
+    pointer-events: none;
+    z-index: 0;
+    @include uai-transition(background-color, fast);
+  }
+}
+
+:host(.row-draggable:hover) .grid-draggable__body::before,
+:host(.row-draggable:focus-within) .grid-draggable__body::before,
+:host(.row-draggable[data-uai-dragging='true']) .grid-draggable__body::before {
+  background-color: var(--uai-surface-contrast, #{$uai-surface-contrast});
+}
+
+:host(.row-draggable--no-add) .grid-draggable__body::before {
+  right: 0;
 }
 
 .grid-draggable__slot {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: 1 1 auto;
   align-items: stretch;
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  border-radius: var(--uai-radius-md, #{$uai-radius-md});
+  overflow: hidden;
+  border-radius: var(--uai-radius-xl, #{$uai-radius-xl});
   background-color: transparent;
   padding: var(--uai-spacing-none, #{$uai-spacing-none});
-  @include uai-transition((background-color, padding), fast);
+  @include uai-transition(background-color, fast);
 
   ::slotted(*) {
     flex: 1 1 0%;
@@ -644,11 +663,11 @@ $uai-grid-backgrounds: (
   }
 }
 
+// Figma Type=Draggable: the slot never gets inner padding, so projected cards keep their width.
 :host(.row-draggable:hover) .grid-draggable__slot,
 :host(.row-draggable:focus-within) .grid-draggable__slot,
 :host(.row-draggable[data-uai-dragging='true']) .grid-draggable__slot {
   background-color: var(--uai-surface-background, #{$uai-surface-background});
-  padding: var(--uai-spacing-md, #{$uai-spacing-md});
 }
 
 @each $legacy-spacing, $uai-spacing in $uai-grid-spacing {
@@ -673,11 +692,11 @@ $uai-grid-backgrounds: (
   margin: 0;
   padding: 0 var(--uai-spacing-2xs, #{$uai-spacing-2xs});
   border: var(--uai-border-width-none, #{$uai-border-width-none}) solid transparent;
-  background-color: var(--uai-surface-contrast, #{$uai-surface-contrast});
+  background-color: transparent;
   color: var(--uai-content-primary, #{$uai-content-primary});
   opacity: 0;
   appearance: none;
-  z-index: 1;
+  z-index: 2;
   @include uai-transition((opacity, background-color), fast);
   @include uai-focus-visible;
 }
@@ -718,15 +737,20 @@ $uai-grid-backgrounds: (
   opacity: 1;
 }
 
-:host(.row-draggable:hover) .grid-draggable__add:not(.grid-draggable__add--disabled),
-:host(.row-draggable:focus-within) .grid-draggable__add:not(.grid-draggable__add--disabled),
-:host(.row-draggable[data-uai-dragging='true']) .grid-draggable__add:not(.grid-draggable__add--disabled) {
+// The add button only shows on hover or keyboard focus, never while a block is being dragged.
+:host(.row-draggable:hover:not([data-uai-dragging='true'])) .grid-draggable__add:not(.grid-draggable__add--disabled),
+:host(.row-draggable:focus-within:not([data-uai-dragging='true'])) .grid-draggable__add:not(.grid-draggable__add--disabled) {
   opacity: 1;
 }
 
-:host(.row-draggable:hover) .grid-draggable__add--disabled,
-:host(.row-draggable:focus-within) .grid-draggable__add--disabled {
+:host(.row-draggable:hover:not([data-uai-dragging='true'])) .grid-draggable__add--disabled,
+:host(.row-draggable:focus-within:not([data-uai-dragging='true'])) .grid-draggable__add--disabled {
   opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
+}
+
+// While the list sorts, the other blocks ignore the pointer (no hover surface, handle or add button).
+:host(.sortable-list[data-uai-sorting='true']) ::slotted(.row-draggable:not([data-uai-dragging='true'])) {
+  pointer-events: none;
 }
 
 .grid-sr-only {

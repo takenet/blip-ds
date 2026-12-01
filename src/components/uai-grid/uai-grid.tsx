@@ -586,6 +586,7 @@ export class UaiGrid {
       host: true,
       'row-mode': isDefaultRow || isDraggableRow,
       'row-draggable': isDraggableRow,
+      'row-draggable--no-add': isDraggableRow && this.addable === false,
       'sortable-list': Boolean(this.sortable),
     };
     const addValueClass = (prefix: string, value?: string) => {

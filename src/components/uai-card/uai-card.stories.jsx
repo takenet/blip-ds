@@ -43,6 +43,7 @@ Playground.args = {
   size: 'sm',
   heading: 'Investimentos',
   description: '',
+  clickable: false,
 };
 
 Playground.argTypes = {
@@ -53,6 +54,7 @@ Playground.argTypes = {
   },
   heading: { control: 'text' },
   description: { control: 'text' },
+  clickable: { control: 'boolean', table: { defaultValue: { summary: 'false' } } },
 };
 
 export const Usage = () => (
@@ -92,3 +94,34 @@ export const States = () => (
     </UaiCard>
   </div>
 );
+
+export const Clickable = () => (
+  <div
+    style={{
+      display: 'grid',
+      gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+      gap: 'var(--uai-spacing-lg)',
+      maxWidth: `calc(${CARD_DEMO_WIDTH} * 2)`,
+      padding: 'var(--uai-spacing-md)',
+    }}
+  >
+    <UaiCard size="md" heading="Passivo" description="Repouso sem sombra; não sobe no hover">
+      <UaiTypo variant="body-base" margin={false}>
+        Ações ficam em controles internos.
+      </UaiTypo>
+    </UaiCard>
+    <UaiCard
+      size="md"
+      heading="Clicável"
+      description="Hover: sobe spacing/2xs e usa elevation-2"
+      clickable
+      onUaiClick={() => console.log('uaiClick')}
+    >
+      <UaiTypo variant="body-base" margin={false}>
+        O card inteiro é uma única ação: clique, Enter ou Space emitem uaiClick.
+      </UaiTypo>
+    </UaiCard>
+  </div>
+);
+
+Clickable.storyName = 'Clicável';

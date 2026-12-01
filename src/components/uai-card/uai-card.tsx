@@ -1,13 +1,19 @@
-import { Component, ComponentInterface, Element, Host, Prop, State, h } from '@stencil/core';
+import { Component, ComponentInterface, Element, Event, EventEmitter, Host, Prop, State, h } from '@stencil/core';
 import { warnLegacyValue } from '../../utils/deprecation';
 
 export type UaiCardSize = 'sm' | 'md';
 
 const SIZES: readonly UaiCardSize[] = ['sm', 'md'];
+
+// Activations that start on these elements belong to the child control, not to the card.
+const INTERACTIVE_SELECTOR =
+  'a[href], button, input, select, textarea, summary, label, [contenteditable="true"], ' +
+  '[role="button"], [role="link"], [role="checkbox"], [role="radio"], [role="switch"], [role="menuitem"], [role="tab"], ' +
+  '[tabindex]:not([tabindex="-1"])';
 /**
  * Structured surface for grouping related information, metrics, charts, and actions.
  * Use with `heading`, `description`, and named slots (`icon`, `actions`, `media`, `footer`) or `uai-card-*` subcomponents;
- * pair with `UaiGrid` for multi-card rows; to make a whole card navigable, wrap it in a link or button instead of making the card itself interactive.
+ * pair with `UaiGrid` for multi-card rows; set `clickable` when the whole card triggers one action (hover lifts the card); cards with their own controls stay passive.
  *
  * @slot - Main body content of the card (metrics, progress bars, charts, text, or `uai-card-body`).
  * @slot media - Optional top media or cover image.
@@ -83,6 +89,16 @@ export class UaiCard implements ComponentInterface {
    */
   @Prop() dataTest?: string = null;
 
+  /**
+   * Makes the whole card a single action: focusable, activated by click, Enter or Space, and lifted on hover.
+   * Use when the card opens a detail or navigates; pair with `onUaiClick` and a descriptive `heading`; avoid placing other controls inside a clickable card (nested interactive elements); use a passive card with actions instead.
+   */
+  @Prop({ reflect: true }) clickable?: boolean = false;
+
+  /**
+   * Emitted when a `clickable` card is activated by click, Enter or Space; not emitted when the activation starts on a control inside the card.
+   */
+  @Event({ bubbles: true, composed: true }) uaiClick!: EventEmitter<void>;
 
   componentWillLoad(): void {
     this.routeLegacySubcomponents();
@@ -108,6 +124,28 @@ export class UaiCard implements ComponentInterface {
     this.hasFooterSlot = Boolean(this.el.querySelector('[slot="footer"]'));
   };
 
+  private surfaceRef?: HTMLElement;
+
+  private startsOnChildControl(event: Event): boolean {
+    for (const node of event.composedPath()) {
+      if (node === this.surfaceRef) return false;
+      if ((node as Node).nodeType === 1 && (node as HTMLElement).matches(INTERACTIVE_SELECTOR)) return true;
+    }
+    return false;
+  }
+
+  private handleClick = (event: MouseEvent): void => {
+    if (!this.clickable || this.startsOnChildControl(event)) return;
+    this.uaiClick.emit();
+  };
+
+  private handleKeyDown = (event: KeyboardEvent): void => {
+    if (!this.clickable || event.target !== this.el) return;
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    this.uaiClick.emit();
+  };
+
   private resolveSize(): UaiCardSize {
     const candidate = this.size ?? 'sm';
     if ((SIZES as readonly string[]).includes(candidate)) return candidate as UaiCardSize;
@@ -128,12 +166,20 @@ export class UaiCard implements ComponentInterface {
     if (this.height) hostStyle.height = this.height;
 
     return (
-      <Host style={hostStyle}>
+      <Host
+        style={hostStyle}
+        role={this.clickable ? 'button' : null}
+        tabindex={this.clickable ? '0' : null}
+        onKeyDown={this.handleKeyDown}
+      >
         <div
           part="card"
           data-test={this.dataTest}
+          ref={(el) => (this.surfaceRef = el)}
+          onClick={this.handleClick}
           class={{
             card: true,
+            'card--clickable': this.clickable,
             [`card--size-${size}`]: true,
             'card--has-header': showHeader,
             'card--has-footer': showFooter,

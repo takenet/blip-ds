@@ -7,6 +7,7 @@ const instance = figma.selectedInstance;
 const size = instance.getEnum('Size', { sm: 'sm', md: 'md' });
 const showFooter = instance.getBoolean('Show Footer?');
 const showImage = instance.getBoolean('Show Imagem?');
+const clickable = instance.getBoolean('Clickable?');
 
 const header = instance.findInstance('_PaperHeader');
 const showTitle = header && header.type !== 'ERROR' ? header.getBoolean('Show Title?') : true;
@@ -21,6 +22,7 @@ const attrs = [
   showTitle && title ? ` heading={${str(title)}}` : '',
   showDescription && description ? ` description={${str(description)}}` : '',
   showImage ? ' imageSrc="https://placehold.co/720x320" imageAlt=""' : '',
+  clickable ? ' clickable onUaiClick={() => {}}' : '',
 ].join('');
 
 const imports = ['import { UaiCard } from "blip-ds-react/dist/components"'];

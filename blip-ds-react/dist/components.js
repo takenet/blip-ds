@@ -1266,7 +1266,7 @@ export const UaiCard = createComponent({
     tagName: 'uai-card',
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: 'uaiClick' },
     defineCustomElement: defineUaiCard,
     transformTag
 });
