@@ -1,5 +1,8 @@
 import { h } from "@stencil/core";
 import { isTag } from "../../utils/tag-name";
+/**
+ * @deprecated Use uai-accordion with UaiThemeProvider for tokenized styling.
+ */
 export class Accordion {
     constructor() {
         this.accGroup = null;
@@ -73,7 +76,7 @@ export class Accordion {
         }
     }
     render() {
-        return (h("div", { key: 'ffa81854f9c1ad585b423733a898e48d388f382e', class: "accordion_group" }, h("slot", { key: 'abf85212fc48afad2e043e6d9e6cc1c34ee5cebb' })));
+        return (h("div", { key: '92ae10bbe3bd7d13ec957a910f309b1f6a0239c3', class: "accordion_group" }, h("slot", { key: 'e871af8a2939bb904f874d4852db919c186b0ef3' })));
     }
     static get is() { return "bds-accordion"; }
     static get encapsulation() { return "shadow"; }

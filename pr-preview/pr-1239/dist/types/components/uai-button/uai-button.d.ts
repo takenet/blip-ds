@@ -133,6 +133,12 @@ export declare class UaiButton {
      */
     ariaHaspopup: 'true' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog';
     /**
+     * Ids of the elements the button controls, separated by spaces, such as the uai-datepicker it opens. Use on
+     * activators of a panel; pair with aria-expanded; avoid on buttons that do not control another element. The ids are
+     * looked up in the button's document or shadow root.
+     */
+    ariaControls: string;
+    /**
      * Data test is the prop to specifically test the component action object.
      */
     dataTest?: string;
@@ -172,6 +178,12 @@ export declare class UaiButton {
     protected warnDeprecated(): void;
     componentWillLoad(): void;
     componentDidLoad(): void;
+    componentDidRender(): void;
+    /**
+     * aria-controls on the native button, inside the shadow root, cannot name ids of the page, so the controlled elements
+     * are linked by element reference (ARIA element reflection), which may point to elements of an ancestor tree.
+     */
+    private linkControls;
     private updateHasLabel;
     private handleClick;
     private actOnForm;

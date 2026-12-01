@@ -55,7 +55,7 @@ const UaiIconBox = class {
         const size = this.resolveSize();
         const theme = this.resolveTheme();
         const ariaLabel = (this.ariaLabel || this.el.getAttribute('aria-label') || '').trim();
-        return (index.h(index.Host, { key: '285f1eb9d5acd1d99fbc8290650a6912e1d5d1e3', role: ariaLabel ? 'img' : undefined, "aria-label": ariaLabel || undefined, "aria-hidden": ariaLabel ? undefined : 'true' }, index.h("div", { key: 'e8c631384032ee65cba6bd5e5f9bbaf15acd8ad3', class: {
+        return (index.h(index.Host, { key: '6edd1907104e0c38c5bde22a6f67c63b0203faf6', role: ariaLabel ? 'img' : undefined, "aria-label": ariaLabel || undefined, "aria-hidden": ariaLabel ? undefined : 'true' }, index.h("div", { key: 'dd81b04b8b9c4980343cc63c2a1b48b4738a8b45', class: {
                 'icon-box': true,
                 [`icon-box--size-${size}`]: true,
             }, part: "box", "data-test": this.dataTest }, this.icon ? (index.h("uai-icon", { class: "icon-box__icon", name: this.icon, theme: theme, size: ICON_SIZE[size], "aria-hidden": "true" })) : (index.h("slot", null)))));

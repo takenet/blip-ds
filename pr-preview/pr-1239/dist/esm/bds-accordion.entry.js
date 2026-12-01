@@ -80,7 +80,7 @@ const Accordion = class {
         }
     }
     render() {
-        return (h("div", { key: 'ffa81854f9c1ad585b423733a898e48d388f382e', class: "accordion_group" }, h("slot", { key: 'abf85212fc48afad2e043e6d9e6cc1c34ee5cebb' })));
+        return (h("div", { key: '92ae10bbe3bd7d13ec957a910f309b1f6a0239c3', class: "accordion_group" }, h("slot", { key: 'e871af8a2939bb904f874d4852db919c186b0ef3' })));
     }
     get element() { return getElement(this); }
     static get watchers() { return {

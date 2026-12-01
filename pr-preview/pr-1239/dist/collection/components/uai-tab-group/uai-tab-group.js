@@ -50,8 +50,16 @@ export class UaiTabGroup {
         this.updateOverflow = () => {
             if (!this.viewport)
                 return;
-            this.canScrollPrev = this.viewport.scrollLeft > 0;
-            this.canScrollNext = Math.ceil(this.viewport.scrollLeft + this.viewport.clientWidth) < this.viewport.scrollWidth;
+            const canScrollPrev = this.viewport.scrollLeft > 0;
+            const canScrollNext = Math.ceil(this.viewport.scrollLeft + this.viewport.clientWidth) < this.viewport.scrollWidth;
+            // Each arrow only renders while its side overflows; keep keyboard focus when the focused one goes away.
+            const active = document.activeElement;
+            if (!canScrollPrev && canScrollNext && active && active === this.prevButton)
+                this.arrowFocusPending = 'next';
+            if (!canScrollNext && canScrollPrev && active && active === this.nextButton)
+                this.arrowFocusPending = 'prev';
+            this.canScrollPrev = canScrollPrev;
+            this.canScrollNext = canScrollNext;
         };
         this.updateIndicator = () => {
             if (!this.indicator || !this.track)
@@ -107,6 +115,11 @@ export class UaiTabGroup {
         if (this.revealPending) {
             this.revealPending = false;
             this.revealFocusedTab();
+        }
+        if (this.arrowFocusPending) {
+            const target = this.arrowFocusPending === 'prev' ? this.prevButton : this.nextButton;
+            this.arrowFocusPending = undefined;
+            void (target === null || target === void 0 ? void 0 : target.setFocus());
         }
     }
     disconnectedCallback() {
@@ -290,8 +303,9 @@ export class UaiTabGroup {
         const language = supported('language', this.language, ['pt_BR', 'en_US', 'es_ES'], 'pt_BR');
         const labels = LABELS[language];
         const selected = this.items.find((item) => item.open);
-        const overflow = this.canScrollPrev || this.canScrollNext;
-        return (h(Host, { key: '16edc1f8d5f8c429265ce6873aca5364eec57576' }, h("div", { key: '94d83ac62b7b96d33c8cd4acfa9b3b7e5b3cc08c', class: "uai-tabs" }, h("div", { key: '2da4f51b833112bc180d66e6b4c603fb42291903', class: { 'uai-tabs__header': true, [`uai-tabs__header--${align}`]: true }, style: this.styles(selected === null || selected === void 0 ? void 0 : selected.headerStyle) }, h("div", { key: '1e9aa748bd1697bcd9abee85f39a456e0f72a014', class: { 'uai-tabs__navigation': true, 'uai-tabs__navigation--overflow': overflow } }, overflow && h("uai-button", { key: '9a12fea02391f2a32f7da01199685b8e7412958f', variant: "text", color: "content", size: "short", icon: "arrow-left", "aria-label": labels.previous, disabled: !this.canScrollPrev, dataTest: this.dtButtonPrev, onUaiClick: () => this.scroll(-1) }), h("div", { key: '9890608337cd5e0dbf87f198682e46e40988fb41', class: "uai-tabs__viewport", ref: (el) => this.viewport = el, onScroll: this.updateOverflow }, h("div", { key: '0ac4351a49d4fa747f1c915e4c0f01ba29a0fee4', class: "uai-tabs__list", role: "tablist", "aria-label": this.ariaLabel || undefined, "aria-labelledby": this.ariaLabelledBy || undefined, ref: (el) => this.track = el }, h("span", { key: '779a189ff1ff60131087d5b8972d30f4c75aa83a', "aria-hidden": "true", class: "uai-tabs__indicator", ref: (el) => this.indicator = el }), this.items.map((item, index) => {
+        return (h(Host, { key: '3205f7ef04795956268d073d77c56656e4e47c92' }, h("div", { key: 'be6f17f7391e44ca1502cbe46d23e99b3449be0b', class: "uai-tabs" }, h("div", { key: '76766f99c9c22c4c93b61e5f0488261292c9135a', class: { 'uai-tabs__header': true, [`uai-tabs__header--${align}`]: true }, style: this.styles(selected === null || selected === void 0 ? void 0 : selected.headerStyle) }, h("div", { key: '75c9646cc6bd141f3aff07f14304bb63011d6280', class: { 'uai-tabs__navigation': true,
+                'uai-tabs__navigation--overflow': this.canScrollPrev || this.canScrollNext,
+                'uai-tabs__navigation--prev': this.canScrollPrev, 'uai-tabs__navigation--next': this.canScrollNext } }, h("uai-button", { key: '587fa8691d46296254754ae7792cf6b8f9ffef2d', class: { 'uai-tabs__arrow': true, 'uai-tabs__arrow--hidden': !this.canScrollPrev }, variant: "text", color: "content", size: "short", icon: "arrow-left", "aria-label": labels.previous, dataTest: this.dtButtonPrev, ref: (el) => this.prevButton = el, onUaiClick: () => this.scroll(-1) }), h("div", { key: 'ffc40dd602dbb62a7a6097c8357af5b7c470c3a0', class: "uai-tabs__viewport", ref: (el) => this.viewport = el, onScroll: this.updateOverflow }, h("div", { key: '1e0494e9ab518428da1b5b8fa824b3bcce840ced', class: "uai-tabs__list", role: "tablist", "aria-label": this.ariaLabel || undefined, "aria-labelledby": this.ariaLabelledBy || undefined, ref: (el) => this.track = el }, h("span", { key: 'bcdc41fe2653aeb9ea95314c8bbcde2686d7c1ee', "aria-hidden": "true", class: "uai-tabs__indicator", ref: (el) => this.indicator = el }), this.items.map((item, index) => {
             var _a;
             if (!((_a = (item.ariaLabel || item.label)) === null || _a === void 0 ? void 0 : _a.trim())) {
                 warnOnce('uai-tab-group', `unnamed:${item.element.id}`, 'Each tab requires label or aria-label, including icon-only tabs.');
@@ -302,7 +316,7 @@ export class UaiTabGroup {
                     if (!item.disable)
                         this.focusedItem = item.element;
                 }, onClick: () => this.activate(item), onKeyDown: (event) => this.handleKeyDown(event, item) }, item.icon && item.iconPosition === 'left' && this.renderIcon(item.icon, item.iconTheme), item.badge && item.badgePosition === 'left' && this.renderBadge(item), !item.iconOnly && h("uai-typo", { tag: "span", variant: "body-base", bold: "medium", margin: false, noWrap: true }, item.label), item.error && h("uai-icon", { class: "uai-tabs__icon", name: "warning", size: "small", "aria-hidden": "true" }), item.icon && item.iconPosition === 'right' && this.renderIcon(item.icon, item.iconTheme), item.badge && item.badgePosition === 'right' && this.renderBadge(item)));
-        }))), overflow && h("uai-button", { key: 'b79c155648f13ac0cbad1aa28c2d3154ecbf47a1', variant: "text", color: "content", size: "short", icon: "arrow-right", "aria-label": labels.next, disabled: !this.canScrollNext, dataTest: this.dtButtonNext, onUaiClick: () => this.scroll(1) }))), h("div", { key: 'bc9f63f600861c11dfe22ce20f2f602b058325ec', class: { 'uai-tabs__content': true, 'uai-tabs__content--scrollable': this.contentScrollable }, style: this.styles(selected === null || selected === void 0 ? void 0 : selected.contentStyle) }, h("slot", { key: '84ffffa455c0247d4b17d164b72e4ee9769a7692', onSlotchange: () => this.loaded && this.syncItems() })))));
+        }))), h("uai-button", { key: '5321ca0d4be7bdc83c431511c85889a74430c95e', class: { 'uai-tabs__arrow': true, 'uai-tabs__arrow--hidden': !this.canScrollNext }, variant: "text", color: "content", size: "short", icon: "arrow-right", "aria-label": labels.next, dataTest: this.dtButtonNext, ref: (el) => this.nextButton = el, onUaiClick: () => this.scroll(1) }))), h("div", { key: '932d84afe51109d63a3669fe5737a4d2b3de91db', class: { 'uai-tabs__content': true, 'uai-tabs__content--scrollable': this.contentScrollable }, style: this.styles(selected === null || selected === void 0 ? void 0 : selected.contentStyle) }, h("slot", { key: 'f443a1564a9b158382cc6f3cf64abad150c7685a', onSlotchange: () => this.loaded && this.syncItems() })))));
     }
     static get is() { return "uai-tab-group"; }
     static get encapsulation() { return "scoped"; }

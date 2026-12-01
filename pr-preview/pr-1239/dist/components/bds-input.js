@@ -1,1 +1,1 @@
-import{I as o,d as s}from"./p-Bee6-tWw.js";const t=o,e=s;export{t as BdsInput,e as defineCustomElement}
+import{I as o,d as s}from"./p-COGUM_he.js";const p=o,r=s;export{p as BdsInput,r as defineCustomElement}

@@ -61,8 +61,18 @@
 .uai-tabs__navigation--overflow {
   width: 100%;
 }
+.uai-tabs__navigation--prev > .uai-tabs__viewport {
+  margin-left: 0;
+}
+.uai-tabs__navigation--next > .uai-tabs__viewport {
+  margin-right: 0;
+}
 .uai-tabs__navigation > uai-button {
   flex-shrink: 0;
+}
+
+.uai-tabs__arrow--hidden {
+  display: none;
 }
 
 .uai-tabs__viewport {

@@ -1,6 +1,6 @@
 import { r as registerInstance, h, H as Host } from './index-DUwG7Zwx.js';
-import { g as getAssetUrl } from './asset-loader-BG87Jd1l.js';
-import './asset-config-DjyCVRUn.js';
+import { g as getAssetUrl } from './asset-loader-CDpK9XBo.js';
+import './asset-config-DI6K2lIz.js';
 
 const illustrationCss = () => `:host .illustration{display:-ms-flexbox;display:flex;height:100%;width:auto}:host(.bds-illustration) img{width:100%;height:100%}`;
 
@@ -28,7 +28,7 @@ const BdsIllustration = class {
         }
     }
     render() {
-        return (h(Host, { key: '3803d31c53d394a986118c7cd79c8c954c6b94aa', role: "img", class: {
+        return (h(Host, { key: '14606b8775c2a97bf2fa82907896d86ec0bf4bd7', role: "img", class: {
                 'bds-illustration': true,
             } }, this.IllustrationContent ? (h("img", { draggable: false, src: this.IllustrationContent, onError: () => { this.IllustrationContent = undefined; }, alt: this.alt, "data-test": this.dataTest })) : (h("div", { class: "default", "data-test": this.dataTest }))));
     }
@@ -58,21 +58,21 @@ const Skeleton = class {
         this.dataTest = null;
     }
     render() {
-        return (h(Host, { key: '197291536f4f1040c6fb84d04de1eefb93bff169', style: {
+        return (h(Host, { key: '187e4b047bc7fc3bc2f6a8f96af40b37f41d23fa', style: {
                 display: 'flex',
                 position: 'relative',
                 overflow: 'hidden',
                 width: this.width,
                 height: this.height,
                 borderRadius: this.shape === 'circle' ? '50%' : '8px',
-            } }, h("bds-grid", { key: '1b80d31d9e4e39c6f855662bcfced011523e1a91', xxs: "12", class: { skeleton: true, [`skeleton_shape--${this.shape}`]: true } }), h("div", { key: 'e92b287da270706d9d25efcde0fcf2da8af254b9', style: {
+            } }, h("bds-grid", { key: '8615f70a2b8cec72ac9dfb610a65813586a09e0a', xxs: "12", class: { skeleton: true, [`skeleton_shape--${this.shape}`]: true } }), h("div", { key: '5077ffb487767e836436720e866f5af5bc6f4b93', style: {
                 display: 'flex',
                 width: '100%',
                 height: '100%',
                 position: 'absolute',
                 borderRadius: this.shape === 'circle' ? '50%' : '8px',
                 overflow: 'hidden',
-            }, "data-test": this.dataTest }, h("div", { key: '174969e6c92034eab3e42afd40b5c199583c4413', class: "animation" }))));
+            }, "data-test": this.dataTest }, h("div", { key: 'aa8c77615412a9e6a8ef12b3fee56dd5b440f9da', class: "animation" }))));
     }
 };
 Skeleton.style = skeletonCss();

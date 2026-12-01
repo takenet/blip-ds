@@ -2,4 +2,4 @@ import{r as registerInstance,h,H as Host}from"./index-DUwG7Zwx.js";var uaiCardTi
 /**
          * Text rendered as the card title.
          * Use a concise label; pair with `UaiCardHeader`; avoid duplicating the default slot content.
-         */this.text=""}t.prototype.render=function(){return h(Host,{key:"d3d5ee76ec5151df8b8e96f0c6ad850cb518baa7"},h("uai-typo",{key:"24dba5df9e40efe3b48964ad1fa9fe4d7dc54200",class:"card-title__text",variant:"title",tag:"h4",bold:"medium",margin:false},this.text?this.text:h("slot",null)))};return t}();UaiCardTitle.style=uaiCardTitleCss();export{UaiCardTitle as uai_card_title};
+         */this.text=""}t.prototype.render=function(){return h(Host,{key:"5215a8f608aed8f332c9f816c91e76a1bd9cc5a1"},h("uai-typo",{key:"85256762f7354c0a6137b1bfb516a56fa82bebb8",class:"card-title__text",variant:"title",tag:"h4",bold:"medium",margin:false},this.text?this.text:h("slot",null)))};return t}();UaiCardTitle.style=uaiCardTitleCss();export{UaiCardTitle as uai_card_title};

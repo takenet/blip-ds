@@ -146,10 +146,11 @@ export class UaiOverlay {
         style.minWidth = style.maxWidth = style.maxHeight = '';
         const maxHeight = getComputedStyle(panel).maxHeight;
         style.top = style.left = '0';
-        const size = panel.getBoundingClientRect();
+        // The layout size, not the box on screen: a panel that grows in with a transform (scale) would measure smaller and
+        // land off its edge when aligned to the end of the trigger.
         const layout = computeOverlayLayout({
             trigger: trigger.getBoundingClientRect(),
-            panel: { width: size.width, height: size.height },
+            panel: { width: panel.offsetWidth, height: panel.offsetHeight },
             viewport: { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight },
             gap: readLength(panel, '--uai-overlay-gap'),
             margin: readLength(panel, '--uai-overlay-margin'),

@@ -1,4 +1,7 @@
 import { h } from "@stencil/core";
+/**
+ * @deprecated Use uai-accordion-group with UaiThemeProvider for tokenized styling.
+ */
 export class AccordionGroup {
     constructor() {
         this.accordionsElement = null;
@@ -44,7 +47,7 @@ export class AccordionGroup {
         }
     }
     render() {
-        return (h("div", { key: '2340a98ebbc6fc125052be06ca9aff17c8d503c7', class: "accordion_group" }, h("slot", { key: '3c322b73b2e4a7b6c83d453d95bc9e105c478dd3' })));
+        return (h("div", { key: '5c77ff8d25da38b866cf0e23e2ec504ff6760dc5', class: "accordion_group" }, h("slot", { key: '862031c6c764e2af588d8b2cefbc5cb99291d369' })));
     }
     static get is() { return "bds-accordion-group"; }
     static get encapsulation() { return "shadow"; }

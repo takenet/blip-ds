@@ -29,8 +29,8 @@ const UaiTableTh = class {
     }
     render() {
         const direction = DIRECTIONS.find((candidate) => candidate === this.sortDirection) || 'none';
-        const title = (index.h("uai-typo", { key: '6303c535a65ee4eedfbb871b6870e654e89cdd15', tag: "span", variant: "body-lg", bold: "semibold", margin: false }, index.h("slot", { key: '2d068c1fa4ce51a919d12400d38c9bf6a0314f03' })));
-        return (index.h(index.Host, { key: '4ea34d98540c8ac7d90dab93d83e9e1dddbe4c11', role: "columnheader", "aria-sort": this.sortable ? direction : undefined }, this.sortable ? (index.h("button", { type: "button", class: "th__button", "aria-label": this.sortLabel, onClick: this.onSort }, title, index.h("uai-icon", { class: {
+        const title = (index.h("uai-typo", { key: 'd61ac169d717eaa5d874cd8e0326c1a7ddc42030', tag: "span", variant: "body-lg", bold: "semibold", margin: false }, index.h("slot", { key: '98c4a7e7486949aaa399a1a5b529cc3f464a3128' })));
+        return (index.h(index.Host, { key: '6f429a0b3cbdf7ab470aa4f0e2ddf07d04bfce86', role: "columnheader", "aria-sort": this.sortable ? direction : undefined }, this.sortable ? (index.h("button", { type: "button", class: "th__button", "aria-label": this.sortLabel, onClick: this.onSort }, title, index.h("uai-icon", { class: {
                 th__icon: true,
                 'th__icon--active': direction !== 'none',
                 'th__icon--descending': direction === 'descending',

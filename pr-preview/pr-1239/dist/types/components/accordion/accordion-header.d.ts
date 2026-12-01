@@ -1,3 +1,6 @@
+/**
+ * @deprecated Use uai-accordion-header with UaiThemeProvider for tokenized styling.
+ */
 export declare class AccordionHeader {
     private accordionElement?;
     private element;

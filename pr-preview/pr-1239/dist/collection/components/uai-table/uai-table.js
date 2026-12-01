@@ -13,7 +13,7 @@ export class UaiTable {
         this.label = null;
     }
     render() {
-        return (h(Host, { key: '604d857fcc58796d018b599164a81bce53cd3648', role: "table", "aria-label": this.label, style: this.columns ? { '--uai-table-columns': this.columns } : undefined }, h("slot", { key: 'caee8153d4ac834e9b0e88c08e3ffc7fb72ef158' })));
+        return (h(Host, { key: '20cba751bfe92dad2b2a253cf3512bdefb8a093b', role: "table", "aria-label": this.label, style: this.columns ? { '--uai-table-columns': this.columns } : undefined }, h("slot", { key: '6f8f14536dd489aa85fef3b015e1b7310cf3ba56' })));
     }
     static get is() { return "uai-table"; }
     static get encapsulation() { return "shadow"; }

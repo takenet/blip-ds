@@ -1,5 +1,8 @@
 import { EventEmitter } from '../../stencil-public-runtime';
 export type collapses = 'single' | 'multiple';
+/**
+ * @deprecated Use uai-accordion-group with UaiThemeProvider for tokenized styling.
+ */
 export declare class AccordionGroup {
     private accordionsElement?;
     private element;

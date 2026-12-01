@@ -14,10 +14,12 @@ const VARIANTS = [
     'body-sm',
     'caption',
     'overline',
+    'code-caption',
+    'code-body-sm',
 ];
 const BOLDS = ['regular', 'medium', 'semibold', 'bold'];
 const LETTER_SPACINGS = ['normal', 'expanded'];
-const TAGS = ['p', 'h1', 'h2', 'h3', 'h4', 'span'];
+const TAGS = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'span'];
 const MARGIN_VARIANTS = ['display', 'heading-xl', 'heading-lg', 'heading-md'];
 const supported = (prop, value, allowed, fallback) => {
     if (allowed.includes(value))
@@ -36,7 +38,7 @@ const hasThemeRoot = (el) => {
 };
 /**
  * Text with the UAI type scale. variant and bold are the Figma text styles (heading/lg/semibold is variant="heading-lg" bold="semibold");
- * tag sets the HTML element, so use h1-h4 for titles. Default: body-base, regular, <p>. Wrap the app in UaiThemeProvider.
+ * tag sets the HTML element, so use h1-h6 for titles. Default: body-base, regular, <p>. Wrap the app in UaiThemeProvider.
  *
  * @slot - Text content.
  * @part uai-typo__text - The text element.
@@ -46,7 +48,8 @@ export class UaiTypo {
         /**
          * Text style role from the UAI typography scale. Can be one of:
          * 'display', 'heading-xl', 'heading-lg', 'heading-md', 'title-lg', 'title-md', 'title-sm', 'title',
-         * 'body-lg', 'body-base', 'body-sm', 'caption', 'overline'.
+         * 'body-lg', 'body-base', 'body-sm', 'caption', 'overline', 'code-caption', 'code-body-sm'.
+         * The code variants use the mono font with ligatures off, for JSON, ids, log lines and code snippets.
          */
         this.variant = 'body-base';
         /**
@@ -100,7 +103,7 @@ export class UaiTypo {
         const bold = supported('bold', this.bold, BOLDS, 'regular');
         const letterSpacing = supported('letterSpacing', this.letterSpacing, LETTER_SPACINGS, 'normal');
         const Tag = supported('tag', this.tag, TAGS, 'p');
-        return (h(Host, { key: '7886213692277765c2cdef2868011c37c19244c6', class: { 'uai-typo--no-wrap': this.noWrap } }, h(Tag, { key: 'd3baae9fb5f175a74a184f8e9f7def9a5fe19243', class: {
+        return (h(Host, { key: '699630ab15b9d7ba11b8f74b4e11f8bcb266aab3', class: { 'uai-typo--no-wrap': this.noWrap } }, h(Tag, { key: 'c1f27e70219e485050edc6c60d5b3b6dec92e97a', class: {
                 typo: true,
                 [`typo--variant-${variant}`]: true,
                 [`typo--bold-${bold}`]: true,
@@ -109,7 +112,7 @@ export class UaiTypo {
                 'typo--paragraph': this.paragraph,
                 'typo--italic': this.italic,
                 'typo--no-wrap': this.noWrap,
-            }, part: "uai-typo__text", "data-test": this.dataTest }, h("slot", { key: 'b4394791c39705d0a095bd87c2471a981d8d6815' }))));
+            }, part: "uai-typo__text", "data-test": this.dataTest }, h("slot", { key: '328aed1cc77c326e43163ca7be786eaea0777ee6' }))));
     }
     static get is() { return "uai-typo"; }
     static get encapsulation() { return "shadow"; }
@@ -130,7 +133,7 @@ export class UaiTypo {
                 "mutable": false,
                 "complexType": {
                     "original": "UaiTypoVariant",
-                    "resolved": "\"body-base\" | \"body-lg\" | \"body-sm\" | \"caption\" | \"display\" | \"heading-lg\" | \"heading-md\" | \"heading-xl\" | \"overline\" | \"title\" | \"title-lg\" | \"title-md\" | \"title-sm\"",
+                    "resolved": "\"body-base\" | \"body-lg\" | \"body-sm\" | \"caption\" | \"code-body-sm\" | \"code-caption\" | \"display\" | \"heading-lg\" | \"heading-md\" | \"heading-xl\" | \"overline\" | \"title\" | \"title-lg\" | \"title-md\" | \"title-sm\"",
                     "references": {
                         "UaiTypoVariant": {
                             "location": "local",
@@ -143,7 +146,7 @@ export class UaiTypo {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Text style role from the UAI typography scale. Can be one of:\n'display', 'heading-xl', 'heading-lg', 'heading-md', 'title-lg', 'title-md', 'title-sm', 'title',\n'body-lg', 'body-base', 'body-sm', 'caption', 'overline'."
+                    "text": "Text style role from the UAI typography scale. Can be one of:\n'display', 'heading-xl', 'heading-lg', 'heading-md', 'title-lg', 'title-md', 'title-sm', 'title',\n'body-lg', 'body-base', 'body-sm', 'caption', 'overline', 'code-caption', 'code-body-sm'.\nThe code variants use the mono font with ligatures off, for JSON, ids, log lines and code snippets."
                 },
                 "getter": false,
                 "setter": false,
@@ -316,7 +319,7 @@ export class UaiTypo {
                 "mutable": false,
                 "complexType": {
                     "original": "UaiTypoTag",
-                    "resolved": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"p\" | \"span\"",
+                    "resolved": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"span\"",
                     "references": {
                         "UaiTypoTag": {
                             "location": "local",

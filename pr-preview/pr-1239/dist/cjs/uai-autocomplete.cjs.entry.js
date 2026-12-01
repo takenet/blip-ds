@@ -3,7 +3,7 @@
 var index = require('./index-JW9Yq-qX.js');
 var deprecation = require('./deprecation-DQqFZBv-.js');
 var uaiFormControl = require('./uai-form-control-B_Rr3WRq.js');
-var uaiOverlay = require('./uai-overlay-DRE75ayC.js');
+var uaiOverlay = require('./uai-overlay-7jqHd5u2.js');
 
 const TERMS = {
     pt_BR: {

@@ -1,10 +1,10 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
-var assetLoader = require('./asset-loader-CO6wtD2Y.js');
+var assetLoader = require('./asset-loader-_KSdXk0A.js');
 var deprecation = require('./deprecation-DQqFZBv-.js');
 var utils = require('./utils-Glf6a2vm.js');
-require('./asset-config-CKVSo2i2.js');
+require('./asset-config-Bl2dBQ8o.js');
 
 const uaiLogoCss = () => `:host{display:inline-block;vertical-align:middle}.asset{display:block}.asset svg{display:block;width:100%;height:auto}`;
 
@@ -44,7 +44,7 @@ const UaiLogo = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: 'd5e25c58665ba402cc9599bfdca9d35d938f3aab', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, index.h("div", { key: 'ce265bb29d569e449a17f5ef0dc08159756eb617', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
+        return (index.h(index.Host, { key: 'e58ccb25325a858bfe97211e7ff8a3450be46d26', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, index.h("div", { key: '720a44fb8897dee082de1f8d3c8c69ecd185bcf6', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
     }
     static get watchers() { return {
         "name": [{
