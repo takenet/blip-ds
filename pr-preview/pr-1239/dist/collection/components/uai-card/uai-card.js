@@ -1,10 +1,14 @@
 import { Host, h } from "@stencil/core";
 import { warnLegacyValue } from "../../utils/deprecation";
 const SIZES = ['sm', 'md'];
+// Activations that start on these elements belong to the child control, not to the card.
+const INTERACTIVE_SELECTOR = 'a[href], button, input, select, textarea, summary, label, [contenteditable="true"], ' +
+    '[role="button"], [role="link"], [role="checkbox"], [role="radio"], [role="switch"], [role="menuitem"], [role="tab"], ' +
+    '[tabindex]:not([tabindex="-1"])';
 /**
  * Structured surface for grouping related information, metrics, charts, and actions.
  * Use with `heading`, `description`, and named slots (`icon`, `actions`, `media`, `footer`) or `uai-card-*` subcomponents;
- * pair with `UaiGrid` for multi-card rows; to make a whole card navigable, wrap it in a link or button instead of making the card itself interactive.
+ * pair with `UaiGrid` for multi-card rows; set `clickable` when the whole card triggers one action (hover lifts the card); cards with their own controls stay passive.
  *
  * @slot - Main body content of the card (metrics, progress bars, charts, text, or `uai-card-body`).
  * @slot media - Optional top media or cover image.
@@ -65,6 +69,11 @@ export class UaiCard {
          * Use in automated tests; pair with accessible role queries; avoid styling by this attribute.
          */
         this.dataTest = null;
+        /**
+         * Makes the whole card a single action: focusable, activated by click, Enter or Space, and lifted on hover.
+         * Use when the card opens a detail or navigates; pair with `onUaiClick` and a descriptive `heading`; avoid placing other controls inside a clickable card (nested interactive elements); use a passive card with actions instead.
+         */
+        this.clickable = false;
         this.syncSlotFlags = () => {
             if (!this.el)
                 return;
@@ -74,6 +83,19 @@ export class UaiCard {
             this.hasHeaderSlot = Boolean(this.el.querySelector('[slot="header"]'));
             this.hasActionsSlot = Boolean(this.el.querySelector('[slot="actions"]'));
             this.hasFooterSlot = Boolean(this.el.querySelector('[slot="footer"]'));
+        };
+        this.handleClick = (event) => {
+            if (!this.clickable || this.startsOnChildControl(event))
+                return;
+            this.uaiClick.emit();
+        };
+        this.handleKeyDown = (event) => {
+            if (!this.clickable || event.target !== this.el)
+                return;
+            if (event.key !== 'Enter' && event.key !== ' ')
+                return;
+            event.preventDefault();
+            this.uaiClick.emit();
         };
     }
     componentWillLoad() {
@@ -92,6 +114,15 @@ export class UaiCard {
             if (child.tagName === 'UAI-CARD-FOOTER')
                 child.setAttribute('slot', 'footer');
         });
+    }
+    startsOnChildControl(event) {
+        for (const node of event.composedPath()) {
+            if (node === this.surfaceRef)
+                return false;
+            if (node.nodeType === 1 && node.matches(INTERACTIVE_SELECTOR))
+                return true;
+        }
+        return false;
     }
     resolveSize() {
         var _a;
@@ -114,15 +145,16 @@ export class UaiCard {
             hostStyle.width = this.width;
         if (this.height)
             hostStyle.height = this.height;
-        return (h(Host, { key: '3af7aa090065824d20a1ce3d594c605733176999', style: hostStyle }, h("div", { key: 'ad9c8962626bc83deb67050bcd476199fd4ab830', part: "card", "data-test": this.dataTest, class: {
+        return (h(Host, { key: 'f871c541554c09b7c475d3cc740f9712341dc21b', style: hostStyle, role: this.clickable ? 'button' : null, tabindex: this.clickable ? '0' : null, onKeyDown: this.handleKeyDown }, h("div", { key: '7b52c0ec84806564ff56fbab075ec6cad2afe7eb', part: "card", "data-test": this.dataTest, ref: (el) => (this.surfaceRef = el), onClick: this.handleClick, class: {
                 card: true,
+                'card--clickable': this.clickable,
                 [`card--size-${size}`]: true,
                 'card--has-header': showHeader,
                 'card--has-footer': showFooter,
             } }, hasMedia ? (h("div", { class: "card__media", part: "media" }, this.imageSrc ? h("img", { class: "card__image", src: this.imageSrc, alt: (_a = this.imageAlt) !== null && _a !== void 0 ? _a : '' }) : null, h("slot", { name: "media", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "media", onSlotchange: this.syncSlotFlags })), showHeader ? (h("div", { class: {
                 card__header: true,
                 'card__header--with-actions': this.hasActionsSlot,
-            }, part: "header" }, this.hasIconSlot ? (h("div", { class: "card__icon" }, h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "icon", onSlotchange: this.syncSlotFlags })), h("div", { class: "card__header-main" }, h("slot", { name: "header", onSlotchange: this.syncSlotFlags }, hasHeadingText && h("p", { class: "card__heading" }, this.heading), hasDescriptionText && h("p", { class: "card__description" }, this.description))), this.hasActionsSlot ? (h("div", { class: "card__actions" }, h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "actions", onSlotchange: this.syncSlotFlags })))) : (h("div", { class: "card__region--empty", hidden: true }, h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }), h("slot", { name: "header", onSlotchange: this.syncSlotFlags }), h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))), h("div", { key: '048295bb3204b0f79617b29a3ebbd061f97a5aea', class: "card__body", part: "body" }, h("slot", { key: 'c3058352a8c39f04f4f81dda9a7b5459d47bed57', onSlotchange: this.syncSlotFlags })), showFooter ? (h("div", { class: "card__footer", part: "footer" }, h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))) : (h("div", { class: "card__region--empty", hidden: true }, h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))))));
+            }, part: "header" }, this.hasIconSlot ? (h("div", { class: "card__icon" }, h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "icon", onSlotchange: this.syncSlotFlags })), h("div", { class: "card__header-main" }, h("slot", { name: "header", onSlotchange: this.syncSlotFlags }, hasHeadingText && h("p", { class: "card__heading" }, this.heading), hasDescriptionText && h("p", { class: "card__description" }, this.description))), this.hasActionsSlot ? (h("div", { class: "card__actions" }, h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))) : (h("slot", { name: "actions", onSlotchange: this.syncSlotFlags })))) : (h("div", { class: "card__region--empty", hidden: true }, h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }), h("slot", { name: "header", onSlotchange: this.syncSlotFlags }), h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))), h("div", { key: '14d8c41790e5272cff3c8a92e17fe52b7ccd8ab9', class: "card__body", part: "body" }, h("slot", { key: '15a69e62bdc92817b89c4201e8a459ec56a80344', onSlotchange: this.syncSlotFlags })), showFooter ? (h("div", { class: "card__footer", part: "footer" }, h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))) : (h("div", { class: "card__region--empty", hidden: true }, h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))))));
     }
     static get is() { return "uai-card"; }
     static get encapsulation() { return "shadow"; }
@@ -303,6 +335,26 @@ export class UaiCard {
                 "reflect": false,
                 "attribute": "data-test",
                 "defaultValue": "null"
+            },
+            "clickable": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Makes the whole card a single action: focusable, activated by click, Enter or Space, and lifted on hover.\nUse when the card opens a detail or navigates; pair with `onUaiClick` and a descriptive `heading`; avoid placing other controls inside a clickable card (nested interactive elements); use a passive card with actions instead."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "clickable",
+                "defaultValue": "false"
             }
         };
     }
@@ -314,6 +366,24 @@ export class UaiCard {
             "hasActionsSlot": {},
             "hasFooterSlot": {}
         };
+    }
+    static get events() {
+        return [{
+                "method": "uaiClick",
+                "name": "uaiClick",
+                "bubbles": true,
+                "cancelable": true,
+                "composed": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Emitted when a `clickable` card is activated by click, Enter or Space; not emitted when the activation starts on a control inside the card."
+                },
+                "complexType": {
+                    "original": "void",
+                    "resolved": "void",
+                    "references": {}
+                }
+            }];
     }
     static get elementRef() { return "el"; }
 }

@@ -1,9 +1,9 @@
-import { ComponentInterface } from '../../stencil-public-runtime';
+import { ComponentInterface, EventEmitter } from '../../stencil-public-runtime';
 export type UaiCardSize = 'sm' | 'md';
 /**
  * Structured surface for grouping related information, metrics, charts, and actions.
  * Use with `heading`, `description`, and named slots (`icon`, `actions`, `media`, `footer`) or `uai-card-*` subcomponents;
- * pair with `UaiGrid` for multi-card rows; to make a whole card navigable, wrap it in a link or button instead of making the card itself interactive.
+ * pair with `UaiGrid` for multi-card rows; set `clickable` when the whole card triggers one action (hover lifts the card); cards with their own controls stay passive.
  *
  * @slot - Main body content of the card (metrics, progress bars, charts, text, or `uai-card-body`).
  * @slot media - Optional top media or cover image.
@@ -64,9 +64,22 @@ export declare class UaiCard implements ComponentInterface {
      * Use in automated tests; pair with accessible role queries; avoid styling by this attribute.
      */
     dataTest?: string;
+    /**
+     * Makes the whole card a single action: focusable, activated by click, Enter or Space, and lifted on hover.
+     * Use when the card opens a detail or navigates; pair with `onUaiClick` and a descriptive `heading`; avoid placing other controls inside a clickable card (nested interactive elements); use a passive card with actions instead.
+     */
+    clickable?: boolean;
+    /**
+     * Emitted when a `clickable` card is activated by click, Enter or Space; not emitted when the activation starts on a control inside the card.
+     */
+    uaiClick: EventEmitter<void>;
     componentWillLoad(): void;
     private routeLegacySubcomponents;
     private syncSlotFlags;
+    private surfaceRef?;
+    private startsOnChildControl;
+    private handleClick;
+    private handleKeyDown;
     private resolveSize;
     render(): any;
 }

@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">120/120 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">120/120 infos</a><span class="filter-pill ok" aria-disabled="true">540 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/540 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">29 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">120/120 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">120/120 infos</a><span class="filter-pill ok" aria-disabled="true">541 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/541 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">29 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.7s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.6s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -33121,7 +33121,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -35345,7 +35345,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -37446,7 +37446,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -39593,7 +39593,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -41720,7 +41720,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -43774,7 +43774,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -45786,7 +45786,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -47882,7 +47882,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -50002,7 +50002,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -50839,7 +50839,7 @@ export const UaiTypo = createComponent({
       <div class="badges">
         <label for="c-76-uai-components-card-err" class="badge err as-toggle">API error</label>
         <label for="c-76-uai-components-card-info" class="badge info as-toggle">1 info</label>
-        <label for="c-76-uai-components-card-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-76-uai-components-card-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -52137,7 +52137,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -52786,7 +52786,7 @@ export const UaiTypo = createComponent({
               
               
               <pre><code>const Playground = () =&gt; &lt;div style={{ maxWidth: CARD_DEMO_WIDTH }}&gt;
-    &lt;UaiCard size=&quot;sm&quot; heading=&quot;Investimentos&quot; description=&quot;&quot;&gt;
+    &lt;UaiCard size=&quot;sm&quot; heading=&quot;Investimentos&quot; description=&quot;&quot; clickable={false}&gt;
         &lt;UaiIconButton
             slot=&quot;actions&quot;
             icon=&quot;more-options-vertical&quot;
@@ -52855,6 +52855,43 @@ export const UaiTypo = createComponent({
           Detalhes
         &lt;/UaiButton&gt;
       &lt;/UaiCardFooter&gt;
+    &lt;/UaiCard&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Clicável</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Clickable = () =&gt; (
+  &lt;div
+    style={{
+      display: &#39;grid&#39;,
+      gridTemplateColumns: &#39;repeat(2, minmax(0, 1fr))&#39;,
+      gap: &#39;var(--uai-spacing-lg)&#39;,
+      maxWidth: `calc(${CARD_DEMO_WIDTH} * 2)`,
+      padding: &#39;var(--uai-spacing-md)&#39;,
+    }}
+  &gt;
+    &lt;UaiCard size=&quot;md&quot; heading=&quot;Passivo&quot; description=&quot;Repouso sem sombra; não sobe no hover&quot;&gt;
+      &lt;UaiTypo variant=&quot;body-base&quot; margin={false}&gt;
+        Ações ficam em controles internos.
+      &lt;/UaiTypo&gt;
+    &lt;/UaiCard&gt;
+    &lt;UaiCard
+      size=&quot;md&quot;
+      heading=&quot;Clicável&quot;
+      description=&quot;Hover: sobe spacing/2xs e usa elevation-2&quot;
+      clickable
+      onUaiClick={() =&gt; console.log(&#39;uaiClick&#39;)}
+    &gt;
+      &lt;UaiTypo variant=&quot;body-base&quot; margin={false}&gt;
+        O card inteiro é uma única ação: clique, Enter ou Space emitem uaiClick.
+      &lt;/UaiTypo&gt;
     &lt;/UaiCard&gt;
   &lt;/div&gt;
 );</code></pre>
@@ -54180,7 +54217,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -56214,7 +56251,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -58211,7 +58248,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -60344,7 +60381,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -62466,7 +62503,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -64511,7 +64548,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -66581,7 +66618,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -68597,7 +68634,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -69224,7 +69261,7 @@ export const UaiTypo = createComponent({
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { UaiGrid } from 'blip-ds-react';</code></pre>
+                <pre><code>import { UaiCard, UaiGrid, UaiTypo } from 'blip-ds-react';</code></pre>
               </div>
           
           
@@ -69394,18 +69431,11 @@ export const UaiTypo = createComponent({
             onUaiAddClick={() =&gt; handleAdd(row.id)}
           &gt;
             {row.items.map((label) =&gt; (
-              &lt;div
-                key={label}
-                style={{
-                  ...cellStyle,
-                  backgroundColor: &#39;var(--uai-surface-paper)&#39;,
-                  border: &#39;var(--uai-border-width-default) solid var(--uai-border-default)&#39;,
-                  borderRadius: &#39;var(--uai-radius-xl)&#39;,
-                  color: &#39;var(--uai-content-primary)&#39;,
-                }}
-              &gt;
-                {label}
-              &lt;/div&gt;
+              &lt;UaiCard key={label} heading={label} clickable&gt;
+                &lt;UaiTypo variant=&quot;heading-xl&quot; bold=&quot;semibold&quot; margin={false}&gt;
+                  1.284
+                &lt;/UaiTypo&gt;
+              &lt;/UaiCard&gt;
             ))}
           &lt;/UaiGrid&gt;
         ))}
@@ -70735,7 +70765,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -72814,7 +72844,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -74807,7 +74837,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -76854,7 +76884,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -79081,7 +79111,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -81297,7 +81327,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -83498,7 +83528,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -85688,7 +85718,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -87842,7 +87872,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -90044,7 +90074,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -92159,7 +92189,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -94180,7 +94210,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -96273,7 +96303,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -98326,7 +98356,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -100408,7 +100438,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -102386,7 +102416,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -104524,7 +104554,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -106619,7 +106649,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -108584,7 +108614,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -110555,7 +110585,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -112576,7 +112606,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -114699,7 +114729,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -116689,7 +116719,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -118816,7 +118846,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -120814,7 +120844,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -122813,7 +122843,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -124988,7 +125018,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -127033,7 +127063,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -129103,7 +129133,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -131254,7 +131284,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -133388,7 +133418,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -135363,7 +135393,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -137537,7 +137567,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -139551,7 +139581,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -173352,7 +173382,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -175576,7 +175606,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -177677,7 +177707,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -179824,7 +179854,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -181951,7 +181981,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -184005,7 +184035,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -186017,7 +186047,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -188113,7 +188143,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -190233,7 +190263,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -191070,7 +191100,7 @@ export const UaiTypo = createComponent({
       <div class="badges">
         <label for="c-error-9-uai-components-card-err" class="badge err as-toggle">API error</label>
         <label for="c-error-9-uai-components-card-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-9-uai-components-card-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-9-uai-components-card-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -192368,7 +192398,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -193017,7 +193047,7 @@ export const UaiTypo = createComponent({
               
               
               <pre><code>const Playground = () =&gt; &lt;div style={{ maxWidth: CARD_DEMO_WIDTH }}&gt;
-    &lt;UaiCard size=&quot;sm&quot; heading=&quot;Investimentos&quot; description=&quot;&quot;&gt;
+    &lt;UaiCard size=&quot;sm&quot; heading=&quot;Investimentos&quot; description=&quot;&quot; clickable={false}&gt;
         &lt;UaiIconButton
             slot=&quot;actions&quot;
             icon=&quot;more-options-vertical&quot;
@@ -193086,6 +193116,43 @@ export const UaiTypo = createComponent({
           Detalhes
         &lt;/UaiButton&gt;
       &lt;/UaiCardFooter&gt;
+    &lt;/UaiCard&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Clicável</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Clickable = () =&gt; (
+  &lt;div
+    style={{
+      display: &#39;grid&#39;,
+      gridTemplateColumns: &#39;repeat(2, minmax(0, 1fr))&#39;,
+      gap: &#39;var(--uai-spacing-lg)&#39;,
+      maxWidth: `calc(${CARD_DEMO_WIDTH} * 2)`,
+      padding: &#39;var(--uai-spacing-md)&#39;,
+    }}
+  &gt;
+    &lt;UaiCard size=&quot;md&quot; heading=&quot;Passivo&quot; description=&quot;Repouso sem sombra; não sobe no hover&quot;&gt;
+      &lt;UaiTypo variant=&quot;body-base&quot; margin={false}&gt;
+        Ações ficam em controles internos.
+      &lt;/UaiTypo&gt;
+    &lt;/UaiCard&gt;
+    &lt;UaiCard
+      size=&quot;md&quot;
+      heading=&quot;Clicável&quot;
+      description=&quot;Hover: sobe spacing/2xs e usa elevation-2&quot;
+      clickable
+      onUaiClick={() =&gt; console.log(&#39;uaiClick&#39;)}
+    &gt;
+      &lt;UaiTypo variant=&quot;body-base&quot; margin={false}&gt;
+        O card inteiro é uma única ação: clique, Enter ou Space emitem uaiClick.
+      &lt;/UaiTypo&gt;
     &lt;/UaiCard&gt;
   &lt;/div&gt;
 );</code></pre>
@@ -194411,7 +194478,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -196445,7 +196512,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -198442,7 +198509,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -200575,7 +200642,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -202697,7 +202764,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -204742,7 +204809,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -206812,7 +206879,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -208828,7 +208895,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -209455,7 +209522,7 @@ export const UaiTypo = createComponent({
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { UaiGrid } from 'blip-ds-react';</code></pre>
+                <pre><code>import { UaiCard, UaiGrid, UaiTypo } from 'blip-ds-react';</code></pre>
               </div>
           
           
@@ -209625,18 +209692,11 @@ export const UaiTypo = createComponent({
             onUaiAddClick={() =&gt; handleAdd(row.id)}
           &gt;
             {row.items.map((label) =&gt; (
-              &lt;div
-                key={label}
-                style={{
-                  ...cellStyle,
-                  backgroundColor: &#39;var(--uai-surface-paper)&#39;,
-                  border: &#39;var(--uai-border-width-default) solid var(--uai-border-default)&#39;,
-                  borderRadius: &#39;var(--uai-radius-xl)&#39;,
-                  color: &#39;var(--uai-content-primary)&#39;,
-                }}
-              &gt;
-                {label}
-              &lt;/div&gt;
+              &lt;UaiCard key={label} heading={label} clickable&gt;
+                &lt;UaiTypo variant=&quot;heading-xl&quot; bold=&quot;semibold&quot; margin={false}&gt;
+                  1.284
+                &lt;/UaiTypo&gt;
+              &lt;/UaiCard&gt;
             ))}
           &lt;/UaiGrid&gt;
         ))}
@@ -210966,7 +211026,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -213045,7 +213105,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -215038,7 +215098,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -217085,7 +217145,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -219312,7 +219372,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -221528,7 +221588,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -223729,7 +223789,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -225919,7 +225979,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -228073,7 +228133,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -230275,7 +230335,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -232390,7 +232450,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -234411,7 +234471,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -236504,7 +236564,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -238557,7 +238617,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -240639,7 +240699,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -242617,7 +242677,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -244755,7 +244815,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -246850,7 +246910,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -248815,7 +248875,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -250786,7 +250846,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -252807,7 +252867,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -254930,7 +254990,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -256920,7 +256980,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -259047,7 +259107,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -261045,7 +261105,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -263044,7 +263104,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -265219,7 +265279,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -267264,7 +267324,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -269334,7 +269394,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -271485,7 +271545,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -273619,7 +273679,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -275594,7 +275654,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -277768,7 +277828,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -279782,7 +279842,7 @@ export const UaiCard = createComponent({
     tagName: &#39;uai-card&#39;,
     elementClass: UaiCardElement,
     react: React,
-    events: {},
+    events: { onUaiClick: &#39;uaiClick&#39; },
     defineCustomElement: defineUaiCard,
     transformTag
 });
@@ -280711,7 +280771,7 @@ Superfícies analíticas UAI, padronização de bordas e estados desabilitados d
 
 ### Novos componentes UAI
 
-- **UaiCard** (`uai-card`, com `uai-card-header`, `-body`, `-footer`, `-title` e `-subtitle`): superfície com `heading`, `description` e slots `media`, `icon`, `header`, `actions`, padrão e `footer`; tamanhos `sm` e `md` do Figma.
+- **UaiCard** (`uai-card`, com `uai-card-header`, `-body`, `-footer`, `-title` e `-subtitle`): superfície com `heading`, `description` e slots `media`, `icon`, `header`, `actions`, padrão e `footer`; tamanhos `sm` e `md` do Figma. Repouso sem sombra; com `clickable`, o card vira uma única ação (`uaiClick` em clique, Enter e Space) e no hover sobe `spacing/2xs` com `elevation-2` (`State=Hover` do Figma), sem deslocamento em movimento reduzido e desativado dentro de `UaiGrid` com `type=&quot;draggable&quot;`.
 - **UaiFilterBar** (`uai-filter-bar`): períodos, busca e painel de filtros em dois níveis com chips de filtros aplicados.
 - **UaiIconButton** (`uai-icon-button`): variantes `solid`, `outline` e `ghost`, tamanhos `compact`, `short`, `medium` e `large`.
 - **UaiIconBox** (`uai-icon-box`), **UaiSectionTitle** (`uai-section-title`) e **UaiProgressBar** (`uai-progress-bar`).
@@ -280719,7 +280779,7 @@ Superfícies analíticas UAI, padronização de bordas e estados desabilitados d
 
 ### Melhorias
 
-- **UaiGrid**: `type=&quot;draggable&quot;` com alça de arrastar e botão de adicionar, `sortable` no pai (arrastar e `Alt` + setas), `maxItems` e eventos `uaiReorder` e `uaiAddClick`.
+- **UaiGrid**: `type=&quot;draggable&quot;` com alça de arrastar e botão de adicionar, `sortable` no pai (arrastar e `Alt` + setas), `maxItems` e eventos `uaiReorder` e `uaiAddClick`. O slot não tem padding interno (os cards mantêm a largura) e o botão `+` só aparece no hover ou no foco de teclado, nunca durante o arraste.
 - **Animação de entrada dos gráficos**: sparkline e line chart se revelam da esquerda para a direita; barras e progress bar crescem a partir do início. Usa `duration/loop` e `easing/standard` e respeita `prefers-reduced-motion`.
 - **Code Connect**: 23 componentes UAI conectados ao Figma UAI Core, incluindo Checkbox, Radio e Switch nos nós UAI.
 - **Documentação**: anatomia de página do MFE (Shell ↔ conteúdo) em UAI Foundation/Layout, snippets de cards, analytics e borda de controle, e template de página analítica.

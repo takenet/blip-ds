@@ -1972,20 +1972,16 @@
 :host(.row-draggable) {
   isolation: isolate;
   align-items: stretch;
-  border-radius: var(--uai-radius-md, 0.5rem);
   background-color: transparent;
-  transition: background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), opacity var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
+  --uai-card-interactive-cursor: default;
+  --uai-card-hover-transform: none;
+  --uai-card-hover-shadow: none;
+  transition: opacity var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
 }
 @media (prefers-reduced-motion: reduce) {
   :host(.row-draggable) {
     transition: none;
   }
-}
-
-:host(.row-draggable:hover),
-:host(.row-draggable:focus-within),
-:host(.row-draggable[data-uai-dragging=true]) {
-  background-color: var(--uai-surface-contrast, #e4e6e7);
 }
 
 :host(.row-draggable[data-uai-dragging=true]) {
@@ -2002,7 +1998,7 @@
   border-top: var(--uai-border-width-thick, 2px) solid var(--uai-fixed-blue, #1e6bf1);
   border-radius: var(--uai-radius-full, 624.9375rem);
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
 }
 
 :host(.row-draggable[data-uai-drop=before])::before {
@@ -2014,40 +2010,60 @@
 }
 
 .grid-draggable__body {
+  position: relative;
   display: flex;
   flex: 1 1 0%;
   flex-direction: column;
   align-items: stretch;
   min-width: 0;
   width: 100%;
-  padding-top: var(--uai-spacing-none, 0rem);
-  padding-bottom: var(--uai-spacing-none, 0rem);
-  transition: padding var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
+  padding-top: var(--uai-spacing-2xs, 0.25rem);
+  padding-bottom: var(--uai-spacing-2xs, 0.25rem);
+  z-index: 0;
+}
+.grid-draggable__body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--uai-spacing-lg, 1.5rem));
+  right: calc(-1 * var(--uai-spacing-lg, 1.5rem));
+  border-radius: var(--uai-radius-xl, 1rem);
+  background-color: transparent;
+  pointer-events: none;
+  z-index: 0;
+  transition: background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
 }
 @media (prefers-reduced-motion: reduce) {
-  .grid-draggable__body {
+  .grid-draggable__body::before {
     transition: none;
   }
 }
 
-:host(.row-draggable:hover) .grid-draggable__body,
-:host(.row-draggable:focus-within) .grid-draggable__body,
-:host(.row-draggable[data-uai-dragging=true]) .grid-draggable__body {
-  padding-top: var(--uai-spacing-2xs, 0.25rem);
-  padding-bottom: var(--uai-spacing-2xs, 0.25rem);
+:host(.row-draggable:hover) .grid-draggable__body::before,
+:host(.row-draggable:focus-within) .grid-draggable__body::before,
+:host(.row-draggable[data-uai-dragging=true]) .grid-draggable__body::before {
+  background-color: var(--uai-surface-contrast, #e4e6e7);
+}
+
+:host(.row-draggable--no-add) .grid-draggable__body::before {
+  right: 0;
 }
 
 .grid-draggable__slot {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: 1 1 auto;
   align-items: stretch;
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  border-radius: var(--uai-radius-md, 0.5rem);
+  overflow: hidden;
+  border-radius: var(--uai-radius-xl, 1rem);
   background-color: transparent;
   padding: var(--uai-spacing-none, 0rem);
-  transition: background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), padding var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
+  transition: background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
 }
 @media (prefers-reduced-motion: reduce) {
   .grid-draggable__slot {
@@ -2063,7 +2079,6 @@
 :host(.row-draggable:focus-within) .grid-draggable__slot,
 :host(.row-draggable[data-uai-dragging=true]) .grid-draggable__slot {
   background-color: var(--uai-surface-background, #f2f3f3);
-  padding: var(--uai-spacing-md, 1rem);
 }
 
 .grid-draggable__slot--gap-none {
@@ -2135,11 +2150,11 @@
   margin: 0;
   padding: 0 var(--uai-spacing-2xs, 0.25rem);
   border: var(--uai-border-width-none, 0px) solid transparent;
-  background-color: var(--uai-surface-contrast, #e4e6e7);
+  background-color: transparent;
   color: var(--uai-content-primary, #242729);
   opacity: 0;
   appearance: none;
-  z-index: 1;
+  z-index: 2;
   transition: opacity var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2186,15 +2201,18 @@
   opacity: 1;
 }
 
-:host(.row-draggable:hover) .grid-draggable__add:not(.grid-draggable__add--disabled),
-:host(.row-draggable:focus-within) .grid-draggable__add:not(.grid-draggable__add--disabled),
-:host(.row-draggable[data-uai-dragging=true]) .grid-draggable__add:not(.grid-draggable__add--disabled) {
+:host(.row-draggable:hover:not([data-uai-dragging=true])) .grid-draggable__add:not(.grid-draggable__add--disabled),
+:host(.row-draggable:focus-within:not([data-uai-dragging=true])) .grid-draggable__add:not(.grid-draggable__add--disabled) {
   opacity: 1;
 }
 
-:host(.row-draggable:hover) .grid-draggable__add--disabled,
-:host(.row-draggable:focus-within) .grid-draggable__add--disabled {
+:host(.row-draggable:hover:not([data-uai-dragging=true])) .grid-draggable__add--disabled,
+:host(.row-draggable:focus-within:not([data-uai-dragging=true])) .grid-draggable__add--disabled {
   opacity: var(--uai-opacity-disabled, 0.5);
+}
+
+:host(.sortable-list[data-uai-sorting=true]) ::slotted(.row-draggable:not([data-uai-dragging=true])) {
+  pointer-events: none;
 }
 
 .grid-sr-only {

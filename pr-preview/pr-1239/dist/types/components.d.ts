@@ -4658,9 +4658,14 @@ export namespace Components {
     /**
      * Structured surface for grouping related information, metrics, charts, and actions.
      * Use with `heading`, `description`, and named slots (`icon`, `actions`, `media`, `footer`) or `uai-card-*` subcomponents;
-     * pair with `UaiGrid` for multi-card rows; to make a whole card navigable, wrap it in a link or button instead of making the card itself interactive.
+     * pair with `UaiGrid` for multi-card rows; set `clickable` when the whole card triggers one action (hover lifts the card); cards with their own controls stay passive.
      */
     interface UaiCard {
+        /**
+          * Makes the whole card a single action: focusable, activated by click, Enter or Space, and lifted on hover. Use when the card opens a detail or navigates; pair with `onUaiClick` and a descriptive `heading`; avoid placing other controls inside a clickable card (nested interactive elements); use a passive card with actions instead.
+          * @default false
+         */
+        "clickable"?: boolean;
         /**
           * Automation selector applied to the inner card surface. Use in automated tests; pair with accessible role queries; avoid styling by this attribute.
           * @default null
@@ -8725,6 +8730,10 @@ export interface UaiButtonGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiButtonGroupElement;
 }
+export interface UaiCardCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiCardElement;
+}
 export interface UaiCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiCheckboxElement;
@@ -10549,12 +10558,23 @@ declare global {
         prototype: HTMLUaiButtonGroupElement;
         new (): HTMLUaiButtonGroupElement;
     };
+    interface HTMLUaiCardElementEventMap {
+        "uaiClick": void;
+    }
     /**
      * Structured surface for grouping related information, metrics, charts, and actions.
      * Use with `heading`, `description`, and named slots (`icon`, `actions`, `media`, `footer`) or `uai-card-*` subcomponents;
-     * pair with `UaiGrid` for multi-card rows; to make a whole card navigable, wrap it in a link or button instead of making the card itself interactive.
+     * pair with `UaiGrid` for multi-card rows; set `clickable` when the whole card triggers one action (hover lifts the card); cards with their own controls stay passive.
      */
     interface HTMLUaiCardElement extends Components.UaiCard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiCardElementEventMap>(type: K, listener: (this: HTMLUaiCardElement, ev: UaiCardCustomEvent<HTMLUaiCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiCardElementEventMap>(type: K, listener: (this: HTMLUaiCardElement, ev: UaiCardCustomEvent<HTMLUaiCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLUaiCardElement: {
         prototype: HTMLUaiCardElement;
@@ -16465,9 +16485,14 @@ declare namespace LocalJSX {
     /**
      * Structured surface for grouping related information, metrics, charts, and actions.
      * Use with `heading`, `description`, and named slots (`icon`, `actions`, `media`, `footer`) or `uai-card-*` subcomponents;
-     * pair with `UaiGrid` for multi-card rows; to make a whole card navigable, wrap it in a link or button instead of making the card itself interactive.
+     * pair with `UaiGrid` for multi-card rows; set `clickable` when the whole card triggers one action (hover lifts the card); cards with their own controls stay passive.
      */
     interface UaiCard {
+        /**
+          * Makes the whole card a single action: focusable, activated by click, Enter or Space, and lifted on hover. Use when the card opens a detail or navigates; pair with `onUaiClick` and a descriptive `heading`; avoid placing other controls inside a clickable card (nested interactive elements); use a passive card with actions instead.
+          * @default false
+         */
+        "clickable"?: boolean;
         /**
           * Automation selector applied to the inner card surface. Use in automated tests; pair with accessible role queries; avoid styling by this attribute.
           * @default null
@@ -16498,6 +16523,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "imageSrc"?: string;
+        /**
+          * Emitted when a `clickable` card is activated by click, Enter or Space; not emitted when the activation starts on a control inside the card.
+         */
+        "onUaiClick"?: (event: UaiCardCustomEvent<void>) => void;
         /**
           * Spacing preset of the card layout (`sm` or `md`). Use `sm` for compact KPI/indicator cards and `md` for cards with subtitle or full charts; pair with `heading` and `description`; avoid arbitrary padding overrides.
           * @default 'sm'
@@ -21407,6 +21436,7 @@ declare namespace LocalJSX {
         "height": string;
         "width": string;
         "dataTest": string;
+        "clickable": boolean;
     }
     interface UaiCardFooterAttributes {
         "align": UaiCardJustifyContent;
@@ -22686,7 +22716,7 @@ declare module "@stencil/core" {
             /**
              * Structured surface for grouping related information, metrics, charts, and actions.
              * Use with `heading`, `description`, and named slots (`icon`, `actions`, `media`, `footer`) or `uai-card-*` subcomponents;
-             * pair with `UaiGrid` for multi-card rows; to make a whole card navigable, wrap it in a link or button instead of making the card itself interactive.
+             * pair with `UaiGrid` for multi-card rows; set `clickable` when the whole card triggers one action (hover lifts the card); cards with their own controls stay passive.
              */
             "uai-card": LocalJSX.IntrinsicElements["uai-card"] & JSXBase.HTMLAttributes<HTMLUaiCardElement>;
             /**

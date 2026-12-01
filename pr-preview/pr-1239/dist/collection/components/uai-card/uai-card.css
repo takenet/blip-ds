@@ -46,6 +46,40 @@
   text-align: start;
 }
 
+:host([clickable]) {
+  outline: none;
+  cursor: var(--uai-card-interactive-cursor, pointer);
+}
+
+:host([clickable]) .card {
+  transition: transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
+}
+@media (prefers-reduced-motion: reduce) {
+  :host([clickable]) .card {
+    transition: none;
+  }
+}
+
+:host([clickable]:hover) .card {
+  transform: var(--uai-card-hover-transform, translateY(calc(-1 * var(--uai-spacing-2xs, 0.25rem))));
+  box-shadow: var(--uai-card-hover-shadow, var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16)));
+}
+
+:host([clickable]:active) .card {
+  transform: none;
+  box-shadow: none;
+}
+
+:host([clickable]:focus-visible) .card {
+  outline: var(--uai-border-width-thick, 2px) solid var(--uai-border-ring, #242729);
+  outline-offset: var(--uai-spacing-3xs, 0.125rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host([clickable]:hover) .card {
+    transform: none;
+  }
+}
 .card__media {
   position: relative;
   width: 100%;
