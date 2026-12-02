@@ -1,9 +1,9 @@
 import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-B3G05Lxx.js';
-import { g as getAssetUrl } from './asset-loader-CDpK9XBo.js';
+import { g as getAssetUrl } from './asset-loader-Be6-1IlA.js';
 import { U as UaiFormControl } from './uai-form-control-BkRP7pRQ.js';
 import { U as UaiOverlay } from './uai-overlay-bjQqTWyB.js';
 import { c as countriesEs_ES, a as countriesEn_US, b as countriesPt_BR } from './countries-es_ES-AKkjmS9M.js';
-import './asset-config-DI6K2lIz.js';
+import './asset-config-DzjWyJFB.js';
 
 // Country keys whose official flag artwork (blip-tokens) is published under another name.
 const FLAG_ALIASES = {

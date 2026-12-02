@@ -2,6 +2,7 @@
 export const UAI_OUTLINE_ICONS = [
     '123',
     'ab',
+    'academy',
     'add',
     'add-persistent-menu',
     'agent',
@@ -164,6 +165,7 @@ export const UAI_OUTLINE_ICONS = [
     'h5',
     'h6',
     'heart',
+    'heartbeat',
     'heat-map',
     'home',
     'http',
@@ -334,11 +336,13 @@ export const UAI_OUTLINE_ICONS = [
     'wallet',
     'warning',
     'whatsapp',
+    'wifi',
     'xml',
 ];
 export const UAI_SOLID_ICONS = [
     '123',
     'ab',
+    'academy',
     'add',
     'add-persistent-menu',
     'agent',
@@ -501,6 +505,7 @@ export const UAI_SOLID_ICONS = [
     'h5',
     'h6',
     'heart',
+    'heartbeat',
     'heat-map',
     'home',
     'http',
@@ -671,6 +676,7 @@ export const UAI_SOLID_ICONS = [
     'wallet',
     'warning',
     'whatsapp',
+    'wifi',
     'xml',
 ];
 const UAI_ICONS = {

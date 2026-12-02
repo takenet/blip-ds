@@ -1,11 +1,11 @@
 'use strict';
 
 var index = require('./index-GTJCA4wH.js');
-var assetLoader = require('./asset-loader-_KSdXk0A.js');
+var assetLoader = require('./asset-loader-V9VOI_DA.js');
 var uaiFormControl = require('./uai-form-control-B_Rr3WRq.js');
 var uaiOverlay = require('./uai-overlay-7jqHd5u2.js');
 var countriesEs_ES = require('./countries-es_ES-BrZr75bu.js');
-require('./asset-config-Bl2dBQ8o.js');
+require('./asset-config-DPL1kaez.js');
 
 // Country keys whose official flag artwork (blip-tokens) is published under another name.
 const FLAG_ALIASES = {
