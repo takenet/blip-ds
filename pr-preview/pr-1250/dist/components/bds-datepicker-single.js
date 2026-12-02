@@ -1,1 +1,0 @@
-import{B as o,d as s}from"./p-DhEggTmc.js";const m=o,p=s;export{m as BdsDatepickerSingle,p as defineCustomElement}
