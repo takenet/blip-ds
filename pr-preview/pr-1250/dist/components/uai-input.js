@@ -1,0 +1,1 @@
+import{U as r,d as o}from"./p-crYrOu19.js";const s=r,p=o;export{s as UaiInput,p as defineCustomElement}

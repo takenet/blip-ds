@@ -1,0 +1,1 @@
+import{S as o,d as s}from"./p-DolcT0GK.js";const p=o,r=s;export{p as BdsSelect,r as defineCustomElement}

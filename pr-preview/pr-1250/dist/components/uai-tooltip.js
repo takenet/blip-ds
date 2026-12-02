@@ -1,0 +1,1 @@
+import{U as o,d as s}from"./p-iDlU_eik.js";const i=o,p=s;export{i as UaiTooltip,p as defineCustomElement}
