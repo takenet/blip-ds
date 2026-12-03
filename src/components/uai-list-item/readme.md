@@ -38,6 +38,7 @@ the content-area or action-area slots; avoid it for whole page layouts (use uai-
 ```mermaid
 graph TD;
   uai-list-item-content --> uai-grid
+  uai-grid --> uai-icon
   style uai-list-item-content fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

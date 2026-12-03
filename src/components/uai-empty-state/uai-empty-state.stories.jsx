@@ -8,7 +8,7 @@ import {
 import DocumentationTemplate from './uai-empty-state.mdx';
 
 export default {
-  title: 'UAI/Empty State',
+  title: 'UAI Components/Empty State',
   component: UaiEmptyState,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

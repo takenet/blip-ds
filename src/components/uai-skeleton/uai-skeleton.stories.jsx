@@ -3,7 +3,7 @@ import { UaiSkeleton, UaiThemeProvider } from '../../../blip-ds-react/dist/compo
 import DocumentationTemplate from './uai-skeleton.mdx';
 
 export default {
-  title: 'UAI/Skeleton',
+  title: 'UAI Components/Skeleton',
   component: UaiSkeleton,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

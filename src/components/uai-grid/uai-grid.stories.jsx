@@ -1,9 +1,9 @@
 import React from 'react';
 import DocumentationTemplate from './uai-grid.mdx';
-import { UaiGrid } from '../../../blip-ds-react/dist/components';
+import { UaiGrid, UaiCard, UaiTypo } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'UAI/Grid',
+  title: 'UAI Components/Grid',
   component: UaiGrid,
   parameters: {
     docs: {
@@ -243,3 +243,54 @@ export const FluidContainer = () => (
     </UaiGrid>
   </UaiGrid>
 );
+
+export const DraggableRows = () => {
+  const [rows, setRows] = React.useState([
+    { id: 'row-1', items: ['Investimentos', 'Leads Engajados', 'ROAS'] },
+    { id: 'row-2', items: ['Anúncios', 'Disparos'] },
+  ]);
+
+  const handleReorder = (ev) => {
+    const { fromIndex, toIndex } = ev.detail;
+    setRows((prev) => {
+      const next = [...prev];
+      const [moved] = next.splice(fromIndex, 1);
+      next.splice(toIndex, 0, moved);
+      return next;
+    });
+  };
+
+  const handleAdd = (rowId) => {
+    setRows((prev) =>
+      prev.map((row) =>
+        row.id === rowId && row.items.length < 4
+          ? { ...row, items: [...row.items, `Novo bloco ${row.items.length + 1}`] }
+          : row,
+      ),
+    );
+  };
+
+  return (
+    <div style={{ padding: 'var(--uai-spacing-xl) var(--uai-spacing-6xl)' }}>
+      <UaiGrid direction="column" gap="2" sortable controlledReorder onUaiReorder={handleReorder}>
+        {rows.map((row) => (
+          <UaiGrid
+            key={row.id}
+            type="draggable"
+            gap="2"
+            maxItems={4}
+            onUaiAddClick={() => handleAdd(row.id)}
+          >
+            {row.items.map((label) => (
+              <UaiCard key={label} heading={label} clickable>
+                <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
+                  1.284
+                </UaiTypo>
+              </UaiCard>
+            ))}
+          </UaiGrid>
+        ))}
+      </UaiGrid>
+    </div>
+  );
+};
