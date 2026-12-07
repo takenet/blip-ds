@@ -36,4 +36,34 @@ describe('uai-table-row', () => {
     page.root.querySelector('#b').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     expect(onClick).not.toHaveBeenCalled();
   });
+
+  it('applies default and large sizes and falls back on unknown size', async () => {
+    const largePage = await newSpecPage({
+      components: [UaiTableRow],
+      html: '<uai-table-row size="large"></uai-table-row>',
+    });
+    expect(largePage.root.getAttribute('data-size')).toBe('large');
+
+    const fallbackPage = await newSpecPage({
+      components: [UaiTableRow],
+      html: '<uai-table-row size="huge"></uai-table-row>',
+    });
+    expect(fallbackPage.root.getAttribute('data-size')).toBe('default');
+  });
+
+  it('emits uaiRowClick on row click but ignores clicks on nested checkbox or button', async () => {
+    const page = await newSpecPage({
+      components: [UaiTableRow],
+      html: '<uai-table-row clickable><uai-checkbox id="cb"></uai-checkbox><button id="btn">Ação</button><span id="txt">Texto</span></uai-table-row>',
+    });
+    const onRowClick = jest.fn();
+    page.root.addEventListener('uaiRowClick', onRowClick);
+
+    page.root.querySelector('#cb').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    page.root.querySelector('#btn').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(onRowClick).not.toHaveBeenCalled();
+
+    page.root.querySelector('#txt').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+  });
 });

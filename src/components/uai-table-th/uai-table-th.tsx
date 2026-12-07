@@ -33,6 +33,9 @@ export class UaiTableTh {
   /** Horizontal alignment of the title. Use right for numbers and center for controls; avoid mixing alignments in one column. */
   @Prop({ reflect: true }) justifyContent?: UaiTableThJustify = 'left';
 
+  /** Pins the header cell to the left or right edge during horizontal scroll. Use left for the select-all checkbox and right for the actions column. */
+  @Prop({ reflect: true }) sticky?: 'left' | 'right' = null;
+
   /** Accessible name of the sort button when the title is not enough. Use a short action; pair with sortable; avoid repeating the direction. */
   @Prop() sortLabel?: string = null;
 

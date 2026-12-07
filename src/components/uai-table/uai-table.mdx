@@ -6,11 +6,21 @@ import * as TableStories from './uai-table.stories';
 # Table
 
 Tabela de dados composta por primitivas: `uai-table`, `uai-table-header`, `uai-table-body`, `uai-table-row`, `uai-table-th` e `uai-table-cell`.
-A tabela cuida de layout, tokens `--uai-*` e semântica (`role="table"`, `row`, `columnheader`, `cell`). Controles como checkbox, avatar e botões ficam por conta de quem usa, compostos dentro das células.
+A composição completa inclui `slot="toolbar"` (busca e filtros), `slot="footer"` (`uai-pagination`), altura fixa de linha (`default` e `large`) e colunas laterais fixas (`sticky="left"` e `sticky="right"`) em scroll horizontal.
+
+<Canvas of={TableStories.CompleteWithToolbarAndPagination} />
+
+<Source of={TableStories.CompleteWithToolbarAndPagination} />
+
+## Playground
 
 <Canvas of={TableStories.Playground} />
 
 <Controls of={TableStories.Playground} />
+
+## Scroll horizontal com colunas fixas
+
+<Canvas of={TableStories.NarrowScrollStickyColumns} />
 
 ## Colunas
 
@@ -24,9 +34,15 @@ Com `sortable`, `uai-table-th` vira um botão e emite `uaiTableSort` com a próx
 
 ## Linhas clicáveis
 
-`clickable` dá hover, foco por teclado e ativação com Enter ou Espaço. O evento é o `click` nativo da linha.
+`clickable` dá hover, foco por teclado e ativação com Enter ou Espaço. Use o evento `uaiRowClick`, que ignora automaticamente cliques em controles interativos internos (checkbox, botões e links).
 
 <Canvas of={TableStories.Clickable} />
+
+## Densidade (`default` e `large`)
+
+As linhas possuem altura fixa por token (`default` usa `--uai-sizing-5xl`; `large` usa `calc(--uai-sizing-5xl + --uai-sizing-sm)`).
+
+<Canvas of={TableStories.LargeDensity} />
 
 ## Seleção em massa
 

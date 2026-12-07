@@ -1663,7 +1663,7 @@ export const UaiTableRow = createComponent({
     tagName: 'uai-table-row',
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: 'uaiRowClick' },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
