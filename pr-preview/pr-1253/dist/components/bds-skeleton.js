@@ -1,0 +1,1 @@
+import{S as o,d as s}from"./p-DaDeQcnm.js";const a=o,m=s;export{a as BdsSkeleton,m as defineCustomElement}

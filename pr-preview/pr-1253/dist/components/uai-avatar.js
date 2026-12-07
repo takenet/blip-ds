@@ -1,0 +1,1 @@
+import{U as o,d as s}from"./p-CtZAAIh_.js";const t=o,p=s;export{t as UaiAvatar,p as defineCustomElement}

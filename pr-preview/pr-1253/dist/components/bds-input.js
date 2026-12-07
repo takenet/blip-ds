@@ -1,0 +1,1 @@
+import{I as e,d as o}from"./p-Ldxzekee.js";const s=e,p=o;export{s as BdsInput,p as defineCustomElement}

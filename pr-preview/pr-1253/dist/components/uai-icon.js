@@ -1,0 +1,1 @@
+import{U as o,d as p}from"./p-BcV8ihpA.js";const s=o,r=p;export{s as UaiIcon,r as defineCustomElement}

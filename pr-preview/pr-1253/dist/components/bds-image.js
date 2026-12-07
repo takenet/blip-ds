@@ -1,0 +1,1 @@
+import{I as o,d as s}from"./p-DLU3ahc2.js";const a=o,p=s;export{a as BdsImage,p as defineCustomElement}
