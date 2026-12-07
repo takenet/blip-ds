@@ -16,6 +16,7 @@
   position: sticky;
   left: 0;
   z-index: 1;
+  overflow: visible;
   background-color: var(--uai-surface-paper, #{$uai-surface-paper});
   background-image: linear-gradient(
     var(--uai-table-row-overlay, transparent),
@@ -27,6 +28,7 @@
   position: sticky;
   right: 0;
   z-index: 1;
+  overflow: visible;
   background-color: var(--uai-surface-paper, #{$uai-surface-paper});
   background-image: linear-gradient(
     var(--uai-table-row-overlay, transparent),
@@ -40,6 +42,10 @@
 
 :host([justify-content='right']) {
   justify-content: flex-end;
+
+  .th__button {
+    flex-direction: row-reverse;
+  }
 }
 
 .th {

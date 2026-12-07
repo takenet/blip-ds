@@ -21,17 +21,20 @@ export default {
   title: 'UAI/Table',
   component: UaiTable,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
   decorators: [
     (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
+      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'} style={{ display: 'block', width: '100%' }}>
         <Story />
       </UaiThemeProvider>
     ),
   ],
 };
 
-const COLUMNS = 'var(--uai-spacing-8xl) repeat(4, minmax(0, 1fr)) var(--uai-spacing-8xl)';
+const COLUMNS = 'var(--uai-spacing-8xl) minmax(0, 2.2fr) minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 1fr) var(--uai-spacing-8xl)';
 const ROWS = [
   { id: 1, name: 'Ana Souza', created: '01/01/2000, 00:00:00', updated: '02/01/2000, 10:30:00', status: 'system', label: 'Info' },
   { id: 2, name: 'Bruno Lima', created: '03/01/2000, 08:15:00', updated: '04/01/2000, 18:00:00', status: 'success', label: 'Success' },
@@ -355,18 +358,18 @@ const CompleteTableDemo = ({ columns }) => {
 };
 
 export const CompleteWithToolbarAndPagination = () => (
-  <CompleteTableDemo columns="var(--uai-spacing-8xl) repeat(4, minmax(0, 1fr)) var(--uai-spacing-8xl)" />
+  <CompleteTableDemo columns="var(--uai-spacing-8xl) minmax(0, 2.5fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) var(--uai-spacing-8xl)" />
 );
 
 export const NarrowScrollStickyColumns = () => (
   <div
     style={{
-      maxWidth: 'var(--uai-width-sidebar)',
+      maxWidth: 'calc(var(--uai-width-sidebar) * 2)',
       border: 'var(--uai-border-width-default) solid var(--uai-border-default)',
       '--uai-table-min-width': 'var(--uai-width-content)',
     }}
   >
-    <CompleteTableDemo columns="var(--uai-spacing-8xl) 2fr 1fr 1fr 1fr var(--uai-spacing-8xl)" />
+    <CompleteTableDemo columns="var(--uai-spacing-8xl) 2.5fr 1.5fr 1fr 1fr var(--uai-spacing-8xl)" />
   </div>
 );
 
