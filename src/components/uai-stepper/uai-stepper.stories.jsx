@@ -14,11 +14,19 @@ export default {
   component: UaiStepper,
   subcomponents: { UaiStep },
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
   decorators: [
     (Story, context) => (
+<<<<<<< HEAD
       <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
         <div style={{ maxWidth: 'calc(var(--uai-sizing-5xl) * 12)' }}>
+=======
+      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'} style={{ display: 'block', width: '100%' }}>
+        <div style={{ width: '100%', maxWidth: 'calc(var(--uai-sizing-5xl) * 8)' }}>
+>>>>>>> 1ca9eb3e3 (docs(storybook): use padded full-width layout for block UAI components AB#000000)
           <Story />
         </div>
       </UaiThemeProvider>

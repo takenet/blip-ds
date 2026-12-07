@@ -6,11 +6,14 @@ export default {
   title: 'UAI Components/Pagination',
   component: UaiPagination,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
   decorators: [
     (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div style={{ minHeight: 'calc(8 * var(--uai-control-height-medium))' }}>
+      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'} style={{ display: 'block', width: '100%' }}>
+        <div style={{ minHeight: 'calc(8 * var(--uai-control-height-medium))', width: '100%' }}>
           <Story />
         </div>
       </UaiThemeProvider>

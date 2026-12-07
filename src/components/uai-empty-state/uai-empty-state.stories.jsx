@@ -11,10 +11,13 @@ export default {
   title: 'UAI Components/Empty State',
   component: UaiEmptyState,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
   decorators: [
     (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
+      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'} style={{ display: 'block', width: '100%' }}>
         <Story />
       </UaiThemeProvider>
     ),

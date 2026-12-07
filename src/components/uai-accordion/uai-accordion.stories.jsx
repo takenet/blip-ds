@@ -15,11 +15,14 @@ export default {
   component: UaiAccordionGroup,
   subcomponents: { UaiAccordion, UaiAccordionHeader, UaiAccordionBody },
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
   decorators: [
     (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div style={{ padding: 'var(--uai-spacing-xl)', maxWidth: 'var(--uai-width-content)' }}>
+      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'} style={{ display: 'block', width: '100%' }}>
+        <div style={{ padding: 'var(--uai-spacing-xl)', width: '100%', maxWidth: 'var(--uai-width-content)' }}>
           <Story />
         </div>
       </UaiThemeProvider>
