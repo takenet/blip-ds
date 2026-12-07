@@ -1,0 +1,1 @@
+import{C as o,d as s}from"./p-CoIsNrLR.js";const r=o,p=s;export{r as BdsChipTag,p as defineCustomElement}

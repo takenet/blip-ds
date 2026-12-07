@@ -1,0 +1,1 @@
+import{B as o,d as r}from"./p-BfWo-SrD.js";const s=o,p=r;export{s as BdsLoadingSpinner,p as defineCustomElement}
