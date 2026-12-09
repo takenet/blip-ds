@@ -1,4 +1,4 @@
-import { r as registerInstance, t as transformTag, h, H as Host } from './index-B3G05Lxx.js';
+import { r as registerInstance, t as transformTag, h, H as Host } from './index-DUwG7Zwx.js';
 import { l as loadAssetSvg } from './asset-loader-Be6-1IlA.js';
 import './asset-config-DzjWyJFB.js';
 
@@ -34,7 +34,7 @@ const BdsLoading = class {
         this.setSvgContent();
     }
     render() {
-        return (h(Host, { key: '391f28727416e5bf75b3593e397ada753fab0388' }, h("div", { key: '5bce0304d9296a86879f14d55248f7fd5431c190', class: "loading-container", "data-test": this.dataTest }, h("div", { key: '542ef50bfbd87c63e2979ba69febab8171bb43d5', class: { page_loading: true }, innerHTML: this.svgContent }))));
+        return (h(Host, { key: '981f4208c8ce2195aef5d9bacce837d7be5ae3b6' }, h("div", { key: 'bfb5f25f3566554fff64a1002da55bb7caf1fa5c', class: "loading-container", "data-test": this.dataTest }, h("div", { key: '4276196fab841f6919f4d3ee47438664c9494816', class: { page_loading: true }, innerHTML: this.svgContent }))));
     }
 };
 BdsLoading.style = loadingPageCss();

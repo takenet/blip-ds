@@ -57,27 +57,53 @@
   --chip-fg: var(--uai-content-primary, #242729);
   --chip-icon: var(--uai-content-primary, #242729);
 }
-.chip--info, .chip--success, .chip--warning, .chip--danger {
-  --chip-fg: var(--uai-content-primary, #242729);
-}
 .chip--info {
   --chip-bg: var(--uai-feedback-info-subtle, #eff6ff);
+  --chip-border: color-mix(
+    in srgb,
+    var(--uai-feedback-info, #0073e5) 30%,
+    var(--uai-surface-paper, #ffffff) 70%
+  );
+  --chip-fg: var(--uai-feedback-info, #0073e5);
   --chip-icon: var(--uai-feedback-info, #0073e5);
 }
 .chip--success {
   --chip-bg: var(--uai-feedback-success-subtle, #ecfdf5);
+  --chip-border: color-mix(
+    in srgb,
+    var(--uai-feedback-success, #3da329) 30%,
+    var(--uai-surface-paper, #ffffff) 70%
+  );
+  --chip-fg: var(--uai-feedback-success, #3da329);
   --chip-icon: var(--uai-feedback-success, #3da329);
 }
 .chip--warning {
   --chip-bg: var(--uai-feedback-warning-subtle, #fff7ed);
+  --chip-border: color-mix(
+    in srgb,
+    var(--uai-feedback-warning, #ff8000) 30%,
+    var(--uai-surface-paper, #ffffff) 70%
+  );
+  --chip-fg: var(--uai-feedback-warning, #ff8000);
   --chip-icon: var(--uai-feedback-warning, #ff8000);
 }
 .chip--danger {
   --chip-bg: var(--uai-feedback-error-subtle, #fef2f2);
+  --chip-border: color-mix(
+    in srgb,
+    var(--uai-feedback-error, #cf0022) 30%,
+    var(--uai-surface-paper, #ffffff) 70%
+  );
+  --chip-fg: var(--uai-feedback-error, #cf0022);
   --chip-icon: var(--uai-feedback-error, #cf0022);
 }
 .chip--disabled {
   --chip-bg: var(--uai-action-outline-pressed, #e4e6e7);
+  --chip-border: color-mix(
+    in srgb,
+    var(--uai-border-ring, #242729) 30%,
+    var(--uai-surface-paper, #ffffff) 70%
+  );
   --chip-fg: var(--uai-content-disabled, #848e94);
   --chip-icon: var(--uai-content-disabled, #848e94);
 }
@@ -88,27 +114,47 @@
   --chip-icon: var(--uai-content-primary, #242729);
 }
 .chip--variant-outline.chip--info {
-  --chip-border: var(--uai-feedback-info, #0073e5);
+  --chip-border: color-mix(
+    in srgb,
+    var(--uai-feedback-info, #0073e5) 30%,
+    var(--uai-surface-paper, #ffffff) 70%
+  );
   --chip-fg: var(--uai-feedback-info, #0073e5);
   --chip-icon: var(--uai-feedback-info, #0073e5);
 }
 .chip--variant-outline.chip--success {
-  --chip-border: var(--uai-feedback-success, #3da329);
+  --chip-border: color-mix(
+    in srgb,
+    var(--uai-feedback-success, #3da329) 30%,
+    var(--uai-surface-paper, #ffffff) 70%
+  );
   --chip-fg: var(--uai-feedback-success, #3da329);
   --chip-icon: var(--uai-feedback-success, #3da329);
 }
 .chip--variant-outline.chip--warning {
-  --chip-border: var(--uai-feedback-warning, #ff8000);
+  --chip-border: color-mix(
+    in srgb,
+    var(--uai-feedback-warning, #ff8000) 30%,
+    var(--uai-surface-paper, #ffffff) 70%
+  );
   --chip-fg: var(--uai-feedback-warning, #ff8000);
   --chip-icon: var(--uai-feedback-warning, #ff8000);
 }
 .chip--variant-outline.chip--danger {
-  --chip-border: var(--uai-feedback-error, #cf0022);
+  --chip-border: color-mix(
+    in srgb,
+    var(--uai-feedback-error, #cf0022) 30%,
+    var(--uai-surface-paper, #ffffff) 70%
+  );
   --chip-fg: var(--uai-feedback-error, #cf0022);
   --chip-icon: var(--uai-feedback-error, #cf0022);
 }
 .chip--variant-outline.chip--disabled {
-  --chip-border: var(--uai-border-input, #adb4b8);
+  --chip-border: color-mix(
+    in srgb,
+    var(--uai-border-input, #adb4b8) 30%,
+    var(--uai-surface-paper, #ffffff) 70%
+  );
   --chip-fg: var(--uai-content-disabled, #848e94);
   --chip-icon: var(--uai-content-disabled, #848e94);
 }

@@ -1,4 +1,4 @@
-import { r as registerInstance, t as transformTag, h, H as Host } from './index-B3G05Lxx.js';
+import { r as registerInstance, t as transformTag, h, H as Host } from './index-DUwG7Zwx.js';
 import { l as loadAssetSvg } from './asset-loader-Be6-1IlA.js';
 import './asset-config-DzjWyJFB.js';
 

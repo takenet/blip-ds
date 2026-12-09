@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const expansionPanelHeaderCss = () => `:host{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center}.header{width:70px;padding-right:6px}`;
 
@@ -9,7 +9,7 @@ const ExpansionPanelHeader = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '55b10078e934d04f266167ea3e7530f7acc576fd' }, index.h("div", { key: 'd062a12722932ce12ef4e311ae5658f4cf06dc80', class: "header" }, index.h("slot", { key: 'a0b719b3f9100f8b3a8a123a1703dfd3f07bf042' })), index.h("bds-typo", { key: '56c4bfb757aa1597e6d09ad1f27efd4c4aa55f50', tag: "p", variant: "fs-12" }, this.text)));
+        return (index.h(index.Host, { key: '6bc253b299ce649d037f06aa19b72e225ccf693f' }, index.h("div", { key: '51e59cb126d4d254ff885b1c72ec546e53b1deff', class: "header" }, index.h("slot", { key: '373e38c0eff701810e48fdfccd631ad8fde11dce' })), index.h("bds-typo", { key: 'e9436b98a1e9fe95ba32fea282e6f7041fdbbea5', tag: "p", variant: "fs-12" }, this.text)));
     }
 };
 ExpansionPanelHeader.style = expansionPanelHeaderCss();

@@ -1,8 +1,8 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
-var uaiAccordionDom = require('./uai-accordion-dom-CkeV0Dsc.js');
-require('./tag-name-f2wnNW4a.js');
+var index = require('./index-JW9Yq-qX.js');
+var uaiAccordionDom = require('./uai-accordion-dom-Dmph-6YU.js');
+require('./tag-name-Iv4NZpK2.js');
 
 const uaiAccordionGroupCss = () => `:host{display:block}`;
 
@@ -39,7 +39,7 @@ const UaiAccordionGroup = class {
         uaiAccordionDom.itemsOf(this.el).forEach((item, index) => item.reciveNumber(index));
     }
     render() {
-        return (index.h(index.Host, { key: '1715d78e7d657c686e8ed80bfe4873ca7508452c' }, index.h("slot", { key: '2082f159ef5dd8370cf8b1e055be7af114679b93' })));
+        return (index.h(index.Host, { key: '9a83c959399bfcd8612e9368cdd0fd6878658c3d' }, index.h("slot", { key: '861c64dfafae47fbb633159bb5ce372255710cdd' })));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

@@ -1,6 +1,6 @@
-import { r as registerInstance, c as createEvent, f as forceUpdate, h, H as Host, g as getElement } from './index-B3G05Lxx.js';
-import { i as itemsOf } from './uai-accordion-dom-N8UR4vd7.js';
-import './tag-name-C_DDxI_a.js';
+import { r as registerInstance, c as createEvent, f as forceUpdate, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
+import { i as itemsOf } from './uai-accordion-dom-DWfWlqbY.js';
+import './tag-name-rZFUllgd.js';
 
 const uaiAccordionGroupCss = () => `:host{display:block}`;
 
@@ -37,7 +37,7 @@ const UaiAccordionGroup = class {
         itemsOf(this.el).forEach((item, index) => item.reciveNumber(index));
     }
     render() {
-        return (h(Host, { key: '1715d78e7d657c686e8ed80bfe4873ca7508452c' }, h("slot", { key: '2082f159ef5dd8370cf8b1e055be7af114679b93' })));
+        return (h(Host, { key: '9a83c959399bfcd8612e9368cdd0fd6878658c3d' }, h("slot", { key: '861c64dfafae47fbb633159bb5ce372255710cdd' })));
     }
     get el() { return getElement(this); }
     static get watchers() { return {

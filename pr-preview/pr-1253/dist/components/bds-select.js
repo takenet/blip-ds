@@ -1,1 +1,1 @@
-import{S as o,d as s}from"./p-CZDOGgOZ.js";const p=o,r=s;export{p as BdsSelect,r as defineCustomElement}
+import{S as o,d as s}from"./p-oxYzyK-l.js";const p=o,r=s;export{p as BdsSelect,r as defineCustomElement}

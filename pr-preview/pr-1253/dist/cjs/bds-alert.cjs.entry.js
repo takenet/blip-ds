@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const alertCss = () => `.alert__dialog{opacity:0;visibility:hidden;background-color:rgba(0, 0, 0, 0.7);width:100%;height:100%;position:fixed;top:0;left:0;-webkit-transition:opacity 0.3s ease-in-out;transition:opacity 0.3s ease-in-out;z-index:80000}.alert__dialog .alert{position:relative;margin:48px auto 0;overflow:hidden;max-width:424px;border-radius:8px;background:var(--color-surface-1, rgb(246, 246, 246));-webkit-box-shadow:0px 8px 4px -4px var(--color-shadow-0, rgba(0, 0, 0, 0.04)), 0px 12px 12px -4px var(--color-shadow-1, rgba(0, 0, 0, 0.16));box-shadow:0px 8px 4px -4px var(--color-shadow-0, rgba(0, 0, 0, 0.04)), 0px 12px 12px -4px var(--color-shadow-1, rgba(0, 0, 0, 0.16))}.alert__dialog--open{opacity:1;visibility:visible}.alert__dialog--fixed{position:fixed}.alert__dialog--contain{position:absolute}`;
 
@@ -46,11 +46,11 @@ const BdsAlert = class {
             document.removeEventListener('keydown', this.listener, false);
     }
     render() {
-        return (index.h("div", { key: '0be874ea344bc5171ff71c824d8973a730a51ba6', class: {
+        return (index.h("div", { key: '53df6a3c6d52a11fbbaae5ecef2683f0d7cb6c0d', class: {
                 alert__dialog: true,
                 'alert__dialog--open': this.open,
                 [`alert__dialog--${this.position}`]: true,
-            } }, index.h("div", { key: '0e74f0d1d6929e8a9743dc0921a035edb333e9a3', class: "alert", "data-test": this.dataTest }, index.h("slot", { key: '868db6beb41095cf012bfd42c631b57b2a850e65' }))));
+            } }, index.h("div", { key: 'c9f2b98559c3eeb9eb7f0014d55ef6d7db3e003b', class: "alert", "data-test": this.dataTest }, index.h("slot", { key: 'ea025057c5f6825e6ea54be5c1c2062c4e7460a5' }))));
     }
     static get watchers() { return {
         "open": [{

@@ -1,1 +1,1 @@
-import{L as o,d as s}from"./p-DSHRLay2.js";const a=o,p=s;export{a as BdsListItem,p as defineCustomElement}
+import{L as o,d as s}from"./p--Pvlj857.js";const p=o,r=s;export{p as BdsListItem,r as defineCustomElement}

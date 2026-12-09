@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const tabsCss = () => `.bds-tabs{width:100%;display:-ms-flexbox;display:flex;z-index:1100;-webkit-box-sizing:border-box;box-sizing:border-box;-ms-flex-negative:0;flex-shrink:0;-ms-flex-direction:row;flex-direction:row;-ms-flex-align:center;align-items:center;height:48px;padding:0 10px 0 10px}.bds-tabs--center{-ms-flex-pack:center;justify-content:center}.bds-tabs--left{-ms-flex-pack:start;justify-content:flex-start}.bds-tabs--right{-ms-flex-pack:end;justify-content:flex-end}.bds-tabs .bds-tabs__header{display:-ms-flexbox;display:flex;-ms-flex-direction:row;flex-direction:row;overflow:hidden;-ms-flex-align:stretch;align-items:stretch;width:-webkit-fit-content;width:-moz-fit-content;width:fit-content}.bds-tabs .bds-tabs__header-button-container{padding:0px;min-width:40px}`;
 
@@ -123,10 +123,10 @@ const Tabs = class {
             : (options.left = this.tabsHeaderChildElement.scrollLeft - this.tabsHeaderChildElement.clientWidth);
     }
     render() {
-        return (index.h(index.Host, { key: '5d0abcc5ec98af4b267ac0a5f8e01822d144f4fd', class: {
+        return (index.h(index.Host, { key: '6b6cf1c9525582b6abf773b7bb5e2ef150b06715', class: {
                 'bds-tabs': true,
                 [`bds-tabs--${this.align}`]: true,
-            } }, index.h("div", { key: 'b0853af16d1ffee274d6a8568d49144bc0383248', class: "bds-tabs__header-button-container" }, index.h("bds-button-icon", { key: '609aff6832e29bedf5a1aa0d4452c7a64caeb4bb', class: "bds-tabs__header-button", icon: "arrow-left", size: "short", id: "bds-tabs-button-left", onClick: () => this.handleScrollButtonClick("left" /* ScrollDirection.LEFT */), variant: "secondary" })), index.h("div", { key: '00e5ff5e24891ccc8ac105973ed3be201b0c3c17', class: "bds-tabs__header" }, index.h("slot", { key: 'fd2ec5bcf990d8a19416de064e6e3f330919ed2a' })), index.h("div", { key: 'f0ddc422fe7cbd4dfdff9e6d477216a8b03c6e50', class: "bds-tabs__header-button-container" }, index.h("bds-button-icon", { key: 'ce02bbaea19e8beed8c88d3cf2d75549d2796b5f', class: "bds-tabs__header-button", icon: "arrow-right", size: "short", id: "bds-tabs-button-right", onClick: () => this.handleScrollButtonClick("right" /* ScrollDirection.RIGHT */), variant: "secondary" }))));
+            } }, index.h("div", { key: 'e76baa5af870afa6414089515a6e517b6e06faa8', class: "bds-tabs__header-button-container" }, index.h("bds-button-icon", { key: '1f6691916d40cba8db7c7834eceb6f489994c50e', class: "bds-tabs__header-button", icon: "arrow-left", size: "short", id: "bds-tabs-button-left", onClick: () => this.handleScrollButtonClick("left" /* ScrollDirection.LEFT */), variant: "secondary" })), index.h("div", { key: '713440682ad052a1a9b9df22e104fe59384231d6', class: "bds-tabs__header" }, index.h("slot", { key: 'a99fef4dffd30ad3f302d5037fb20beceaa43508' })), index.h("div", { key: '6e15d413f9fdda3f2f25828120f4a0f2e8908ea2', class: "bds-tabs__header-button-container" }, index.h("bds-button-icon", { key: '5697de08a4e6786c1957ec72b5e86dbc282d0237', class: "bds-tabs__header-button", icon: "arrow-right", size: "short", id: "bds-tabs-button-right", onClick: () => this.handleScrollButtonClick("right" /* ScrollDirection.RIGHT */), variant: "secondary" }))));
     }
     get el() { return index.getElement(this); }
 };

@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-B3G05Lxx.js';
+import { r as registerInstance, h, H as Host } from './index-DUwG7Zwx.js';
 
 const tableCss = () => `.sc-bds-table-h{width:100%;border-radius:8px;background-color:var(--color-surface-1, rgb(246, 246, 246));border:1px solid var(--color-border-3, rgba(0, 0, 0, 0.06))}.bds-table.sc-bds-table{display:table;width:100%;border-spacing:0px;-webkit-box-sizing:border-box;box-sizing:border-box;border-collapse:collapse}.scrollable.sc-bds-table-h{overflow-x:auto}.dense-table.sc-bds-table-h{height:-webkit-fit-content;height:-moz-fit-content;height:fit-content}`;
 
@@ -7,7 +7,7 @@ const Table = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h(Host, { key: '0f3df770f7510406aace2f463583105f634f2fb6', class: { scrollable: this.scrollable, 'dense-table': this.denseTable } }, h("div", { key: '6c150b84e93e5a54ad27366f6b08b86fa4f4d88b', class: "bds-table" }, h("slot", { key: 'bb47fcf61abaeac9e81754665f62a0338b66ce59' }))));
+        return (h(Host, { key: '281167cd2e1af71cf5c48734fc61f5f8cfe8f26b', class: { scrollable: this.scrollable, 'dense-table': this.denseTable } }, h("div", { key: '9d4bfef275e063f08e38d4cb766f43badfe3bf37', class: "bds-table" }, h("slot", { key: 'a90129fa219aa4c69947e7f0822855bf67927be1' }))));
     }
 };
 Table.style = tableCss();

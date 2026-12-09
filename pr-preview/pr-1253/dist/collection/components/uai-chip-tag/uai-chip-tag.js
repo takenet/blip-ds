@@ -49,12 +49,12 @@ export class UaiChipTag {
         const variant = this.resolveVariant();
         const size = this.resolveSize();
         const isMd = size === 'md';
-        return (h(Host, { key: 'd05d47914afd37a00c7843dbbc5c9ecffbd57346' }, h("div", { key: '1c24064c47bd83b43902308678b94f31903a49b8', class: {
+        return (h(Host, { key: '6d48e23e274d06dc26fe508387106004cef36336' }, h("div", { key: '9822afa27085eff3bf2a3e1b4ae88fa4bdcce2e9', class: {
                 chip: true,
                 [`chip--${color}`]: true,
                 [`chip--variant-${variant}`]: true,
                 [`chip--size-${size}`]: true,
-            }, part: "chip", "data-test": this.dataTest }, this.icon && h("uai-icon", { key: '520bb01c6cd0e931685da84e8183e5e0ac4ee33c', class: "chip__icon", size: isMd ? 'small' : 'x-small', name: this.icon }), h("uai-typo", { key: '7ff7b06be739fbaeabd6ebaa4245e05a54fcfad8', class: "chip__text", tag: "span", variant: isMd ? 'body-base' : 'caption', bold: isMd ? 'medium' : undefined, margin: false, noWrap: true }, h("slot", { key: 'bdd3d05c0ed34b1e9a7c55297014cb498189259e' })))));
+            }, part: "chip", "data-test": this.dataTest }, this.icon && h("uai-icon", { key: '4f26d2ad56072f38dfa193516ceb2c53ef29f876', class: "chip__icon", size: isMd ? 'small' : 'x-small', name: this.icon }), h("uai-typo", { key: '8f022871bd3e50db669946ec08e63377e6079d75', class: "chip__text", tag: "span", variant: isMd ? 'body-base' : 'caption', bold: isMd ? 'medium' : undefined, margin: false, noWrap: true }, h("slot", { key: 'b57de2c4ac9ab3590c4de283e86370e46bf04a6f' })))));
     }
     static get is() { return "uai-chip-tag"; }
     static get encapsulation() { return "shadow"; }

@@ -58,12 +58,8 @@
 }
 
 :host(.uai-textarea--disabled) {
-  --textarea-background: var(--uai-surface-muted, #f2f3f3);
   --textarea-border: var(--uai-border-default, #e4e6e7);
-  --textarea-content: var(--uai-content-disabled, #848e94);
-  --textarea-label: var(--uai-content-disabled, #848e94);
-  --textarea-message: var(--uai-content-disabled, #848e94);
-  --textarea-feedback: var(--uai-content-disabled, #848e94);
+  opacity: var(--uai-opacity-disabled, 0.5);
 }
 
 .textarea {
@@ -168,9 +164,6 @@
   opacity: 1;
   -webkit-text-fill-color: currentColor;
 }
-.textarea__native:disabled::placeholder {
-  color: var(--uai-content-disabled, #848e94);
-}
 
 :host(.uai-textarea--auto-resize) .textarea__native {
   overflow-y: auto;
@@ -200,8 +193,4 @@
 }
 .textarea__counter--delete {
   color: var(--uai-feedback-error, #cf0022);
-}
-
-:host(.uai-textarea--disabled) .textarea__counter {
-  color: var(--uai-content-disabled, #848e94);
 }

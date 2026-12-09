@@ -10,10 +10,10 @@ export class TabPanel {
         this.isActive = event.detail == this.group;
     }
     render() {
-        return (h(Host, { key: 'd7fc37cc024dc4ac01aecc84127967f3941021c7', class: {
+        return (h(Host, { key: '4ff99242ff302fa3b051938e38d820f1fc9d9b6e', class: {
                 'bds-tab-panel': true,
                 ['bds-tab-panel--selected']: this.isActive,
-            } }, h("slot", { key: 'fa33a7b05def9c7461fbcd3f0a6053211551dbf2' })));
+            } }, h("slot", { key: 'f2e1c52dc0e8eca17be75adf3a5dfa539f9da282' })));
     }
     static get is() { return "bds-tab-panel"; }
     static get originalStyleUrls() {

@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host, g as getElement } from './index-B3G05Lxx.js';
+import { r as registerInstance, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
 
 const uaiListItemContentCss = () => `.sc-uai-list-item-content-h{display:-ms-flexbox;display:flex;width:-webkit-fit-content;width:-moz-fit-content;width:fit-content}`;
 
@@ -15,7 +15,7 @@ const UaiListItemContent = class {
         this.alignItems = 'flex-start';
     }
     render() {
-        return (h(Host, { key: '5103d3715fd31265f776937a7ea2ff4355102254', class: { list_item_content: true } }, h("uai-grid", { key: '8273bb73a5b418980eac64e18943836f4d250270', direction: this.direction, flexWrap: this.flexWrap, justifyContent: this.justifyContent, alignItems: this.alignItems, gap: this.gap }, h("slot", { key: 'd0842224e71dbf5bd7b1d21be1a7159fa933eb4c' }))));
+        return (h(Host, { key: '5c71e4a34eb2d6b35abe0f12fa28fae91149cdd6', class: { list_item_content: true } }, h("uai-grid", { key: 'f0555c9653a1443adba639f34d27cf23f7166230', direction: this.direction, flexWrap: this.flexWrap, justifyContent: this.justifyContent, alignItems: this.alignItems, gap: this.gap }, h("slot", { key: '8e14adad2e7d72d2fbe4ec6731e0e8886035c79d' }))));
     }
     get hostElement() { return getElement(this); }
 };

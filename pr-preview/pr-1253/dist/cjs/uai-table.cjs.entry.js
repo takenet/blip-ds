@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const uaiTableCss = () => `:host{display:block;-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;background-color:var(--uai-surface-paper, #ffffff);color:var(--uai-content-primary, #242729);font-family:var(--uai-font-family-sans, Figtree), sans-serif}:host([data-size=large]){--uai-table-row-height:calc(     var(--uai-sizing-5xl, 4.5rem) + var(--uai-sizing-sm, 1rem)   )}.table__toolbar{display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem);padding:var(--uai-spacing-md, 1rem) var(--uai-spacing-lg, 1.5rem);border-bottom:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7)}.table__toolbar--empty{display:none}.table__scroll{container-type:inline-size;width:100%;overflow-x:auto}.table__footer{padding:var(--uai-spacing-md, 1rem) var(--uai-spacing-lg, 1.5rem) var(--uai-spacing-lg, 1.5rem)}.table__footer--empty{display:none}`;
 
@@ -36,7 +36,7 @@ const UaiTable = class {
     }
     render() {
         const size = SIZES.find((candidate) => candidate === this.size) || 'default';
-        return (index.h(index.Host, { key: 'd199f32e2542909d91a8e0e066a778c6aea2b996', role: "table", "aria-label": this.label, "data-size": size, style: this.columns ? { '--uai-table-columns': this.columns } : undefined }, index.h("div", { key: 'd956abb84b49592b05d92e2e1e359568bef9eca7', class: { table__toolbar: true, 'table__toolbar--empty': !this.hasToolbar }, part: "toolbar" }, index.h("slot", { key: 'eedcc3800f71f8172272b7f735c1902471690ac0', name: "toolbar", onSlotchange: this.onToolbarSlotChange })), index.h("div", { key: 'cf59b574a306d184e543d8f919ccc353406d7693', class: "table__scroll", part: "scroll" }, index.h("slot", { key: '615b888b47e299e7a044b0d38354ace7b2493f22' })), index.h("div", { key: '8615d265ac60d4283ca3b705da03df9ced19c1d7', class: { table__footer: true, 'table__footer--empty': !this.hasFooter }, part: "footer" }, index.h("slot", { key: '7731766b71ca6f4db965a64f623eae526bdbe9b6', name: "footer", onSlotchange: this.onFooterSlotChange }))));
+        return (index.h(index.Host, { key: '3b8ac3d6e727858f9949a01559b9b05d5c5018ad', "data-size": size, style: this.columns ? { '--uai-table-columns': this.columns } : undefined }, index.h("div", { key: '46676ee2fdcd1ddcbd18e2507c88737d5bc41bef', class: { table__toolbar: true, 'table__toolbar--empty': !this.hasToolbar }, part: "toolbar" }, index.h("slot", { key: 'd470058c51b6094d48f871f055be34d25b65838f', name: "toolbar", onSlotchange: this.onToolbarSlotChange })), index.h("div", { key: '5904f4989e4fd55684effd6a221034dbb1b5764d', class: "table__scroll", part: "scroll", role: "table", "aria-label": this.label }, index.h("slot", { key: '9cd0dc3a40683566591061074c137ebb180ebcc8' })), index.h("div", { key: '9c69000243161cea64d712e7b7af3fba6d42f214', class: { table__footer: true, 'table__footer--empty': !this.hasFooter }, part: "footer" }, index.h("slot", { key: '3ee1fd7b6b5631f8bfa6ea7416d3f6916875be6a', name: "footer", onSlotchange: this.onFooterSlotChange }))));
     }
     get el() { return index.getElement(this); }
 };

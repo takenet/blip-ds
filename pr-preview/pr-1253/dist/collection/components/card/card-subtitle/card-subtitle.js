@@ -1,7 +1,10 @@
 import { h } from "@stencil/core";
+/**
+ * @deprecated Use `uai-card-subtitle` instead.
+ */
 export class CardSubtitle {
     render() {
-        return (h("bds-typo", { key: '2ef5bd279a81a0297b42d459abc2ec3a4c5c265e', variant: "fs-12", tag: "p", bold: "regular", margin: false }, this.text));
+        return (h("bds-typo", { key: '5fd6e6d4ba71cec4766fd39c4569e7b5cd6603d9', variant: "fs-12", tag: "p", bold: "regular", margin: false }, this.text));
     }
     static get is() { return "bds-card-subtitle"; }
     static get encapsulation() { return "shadow"; }

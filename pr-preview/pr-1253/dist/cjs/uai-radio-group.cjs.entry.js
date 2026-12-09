@@ -1,8 +1,8 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 var uaiFormControl = require('./uai-form-control-B_Rr3WRq.js');
-var tagName = require('./tag-name-f2wnNW4a.js');
+var tagName = require('./tag-name-Iv4NZpK2.js');
 
 const uaiRadioGroupCss = () => `:host{display:-ms-inline-flexbox;display:inline-flex;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem);color:var(--uai-content-primary, #242729);font-family:var(--uai-font-family-sans, Figtree), sans-serif}:host([aria-disabled=true]){cursor:not-allowed}.validation-proxy{position:absolute;width:0;height:0;overflow:hidden;-webkit-clip-path:inset(50%);clip-path:inset(50%);white-space:nowrap}@media (forced-colors: active){:host(:focus-within){outline:var(--uai-border-width-thick, 2px) solid CanvasText}}`;
 
@@ -213,7 +213,7 @@ const UaiRadioGroup = class {
     }
     render() {
         const disabled = this.effectiveDisabled;
-        return (index.h(index.Host, { key: '574d5917e765674fe2206b36e43ecaec93970307', role: "radiogroup", tabIndex: -1, part: "group", "aria-label": this.ariaLabel || null, "aria-labelledby": this.ariaLabelledBy || null, "aria-disabled": disabled ? 'true' : null, "aria-required": this.required ? 'true' : null, "aria-invalid": this.invalid ? 'true' : null, onKeyDown: this.onKeyDown }, index.h("slot", { key: '7690b0b8fc4fccc0ad983026dc424be1ff1fd58a', onSlotchange: this.onSlotChange }), index.h("input", { key: 'd3632e6900fd56cccc922013bf5044bd93a5b73b', class: "validation-proxy", type: "checkbox", required: this.required && !disabled, checked: this.value !== undefined && this.value !== null, "aria-hidden": "true", tabIndex: -1, ref: (input) => (this.validationProxy = input) })));
+        return (index.h(index.Host, { key: 'd54c59d1c3737ea2d9b36f0dc339d414053ea2d6', role: "radiogroup", tabIndex: -1, part: "group", "aria-label": this.ariaLabel || null, "aria-labelledby": this.ariaLabelledBy || null, "aria-disabled": disabled ? 'true' : null, "aria-required": this.required ? 'true' : null, "aria-invalid": this.invalid ? 'true' : null, onKeyDown: this.onKeyDown }, index.h("slot", { key: 'd7dd2856ae7b6c2159df338773ad67b067ee2f7a', onSlotchange: this.onSlotChange }), index.h("input", { key: 'ac0d54a888cd0be33196adf4dd5593c223173505', class: "validation-proxy", type: "checkbox", required: this.required && !disabled, checked: this.value !== undefined && this.value !== null, "aria-hidden": "true", tabIndex: -1, ref: (input) => (this.validationProxy = input) })));
     }
     static get formAssociated() { return true; }
     get el() { return index.getElement(this); }

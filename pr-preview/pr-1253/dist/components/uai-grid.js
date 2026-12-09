@@ -1,1 +1,1 @@
-import{U as o,d as s}from"./p-CIZEHgRl.js";const p=o,r=s;export{p as UaiGrid,r as defineCustomElement}
+import{U as o,d as s}from"./p-BaGtd1cH.js";const t=o,a=s;export{t as UaiGrid,a as defineCustomElement}

@@ -60,12 +60,8 @@
 }
 
 :host(.uai-input-phone--disabled) {
-  --input-background: var(--uai-surface-muted, #f2f3f3);
   --input-border: var(--uai-border-default, #e4e6e7);
-  --input-content: var(--uai-content-disabled, #848e94);
-  --input-label: var(--uai-content-disabled, #848e94);
-  --input-message: var(--uai-content-disabled, #848e94);
-  --input-feedback: var(--uai-content-disabled, #848e94);
+  opacity: var(--uai-opacity-disabled, 0.5);
 }
 
 .input {
@@ -221,9 +217,6 @@
   cursor: not-allowed;
   opacity: 1;
   -webkit-text-fill-color: currentColor;
-}
-.input__native:disabled::placeholder {
-  color: var(--uai-content-disabled, #848e94);
 }
 
 .list {

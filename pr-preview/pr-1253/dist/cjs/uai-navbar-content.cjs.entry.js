@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const uaiNavbarContentCss = () => `:host{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem)}`;
 
@@ -9,7 +9,7 @@ const UaiNavbarContent = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '2b1f6dfd9afad93a2d34d8291e818f84ef8c9478', class: { NavbarContent: true } }, index.h("slot", { key: '1c299ed633a810378edf296b22b17d1c2d428acd' })));
+        return (index.h(index.Host, { key: '1588bb7c526b19158e36d4fc702194a495b5891a', class: { NavbarContent: true } }, index.h("slot", { key: '21dda8128d598aa332fd10f64dcfa01c84103165' })));
     }
     get hostElement() { return index.getElement(this); }
 };

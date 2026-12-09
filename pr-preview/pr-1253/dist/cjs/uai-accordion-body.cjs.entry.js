@@ -1,8 +1,8 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
-var uaiAccordionDom = require('./uai-accordion-dom-CkeV0Dsc.js');
-require('./tag-name-f2wnNW4a.js');
+var index = require('./index-JW9Yq-qX.js');
+var uaiAccordionDom = require('./uai-accordion-dom-Dmph-6YU.js');
+require('./tag-name-Iv4NZpK2.js');
 
 const uaiAccordionBodyCss = () => `:host{display:block;color:var(--uai-content-primary, #242729);font-family:var(--uai-font-family-sans, Figtree);font-size:var(--uai-body-base-font-size, 0.875rem);font-weight:var(--uai-font-weight-regular, 400);line-height:var(--uai-body-base-line-height, 1.375rem)}:host(.uai-accordion-body--divisor){border-bottom:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7)}.body{display:grid;grid-template-rows:0fr;visibility:hidden;-webkit-transition:grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility 0s var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) var(--uai-duration-moderate, 200ms);transition:grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility 0s var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) var(--uai-duration-moderate, 200ms);transition:grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility 0s var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) var(--uai-duration-moderate, 200ms), -ms-grid-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.body{-webkit-transition:none;transition:none}}:host(.uai-accordion-body--open) .body{grid-template-rows:1fr;visibility:visible;-webkit-transition:grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility 0s;transition:grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility 0s;transition:grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility 0s, -ms-grid-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){:host(.uai-accordion-body--open) .body{-webkit-transition:none;transition:none}}.body__clip{min-height:0;overflow:hidden}.body__content{padding:var(--uai-spacing-xs, 0.5rem) var(--uai-spacing-lg, 1.5rem) var(--uai-spacing-lg, 1.5rem)}:host(.uai-accordion-body--short) .body__content{padding:var(--uai-spacing-2xs, 0.25rem) var(--uai-spacing-sm, 0.75rem) var(--uai-spacing-sm, 0.75rem)}`;
 
@@ -52,11 +52,11 @@ const UaiAccordionBody = class {
         this.hasDivisor = value !== false;
     }
     render() {
-        return (index.h(index.Host, { key: 'e9efdb5933150735551f170711d36181a4f8f866', role: "region", class: {
+        return (index.h(index.Host, { key: '4956518b07df4becff9ff9dd25516450b1d8d35d', role: "region", class: {
                 'uai-accordion-body--open': this.expanded,
                 'uai-accordion-body--divisor': this.hasDivisor,
                 'uai-accordion-body--short': this.size === 'short',
-            } }, index.h("div", { key: '5fd1529c11cb1af558fef93e11c14f7f0f6583c0', class: "body", part: "body" }, index.h("div", { key: '2e2e23eb7fe59cf5012f2a1f094e965a752b113b', class: "body__clip" }, index.h("div", { key: '365605ba92f4b0d39ac5288fa0423e3651632e8e', class: "body__content", part: "content", "data-test": this.dataTest }, index.h("slot", { key: '88cd71effd6595d3b837221db3ee8004c22275b9' }))))));
+            } }, index.h("div", { key: '73815a194ddde12a4886363fe3f0504f40b5f4e8', class: "body", part: "body" }, index.h("div", { key: 'dc5dbef425891d30a1226c53b7d3e18227cc17a6', class: "body__clip" }, index.h("div", { key: '87a9cd78c40edbb439072330989dfd1d4c83765f', class: "body__content", part: "content", "data-test": this.dataTest }, index.h("slot", { key: '0306df4586d3d844665a644e9ad706d6203ba904' }))))));
     }
     get el() { return index.getElement(this); }
 };

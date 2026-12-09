@@ -1,9 +1,9 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
-var uaiToast = require('./uai-toast-D1WUYP7I.js');
+var index = require('./index-JW9Yq-qX.js');
+var uaiToast = require('./uai-toast-BcPOdDHw.js');
 
-const prefix = "ds-bc2a93c2";
+const prefix = "ds-e03368bb";
 var scope = {
 	prefix: prefix
 };

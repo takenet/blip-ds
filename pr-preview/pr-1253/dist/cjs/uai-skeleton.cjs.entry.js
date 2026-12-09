@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const uaiSkeletonCss = () => `:host{display:-ms-flexbox;display:flex;position:relative;overflow:hidden;min-width:var(--uai-sizing-2xs, 0.5rem);min-height:var(--uai-sizing-2xs, 0.5rem);border-radius:var(--uai-radius-md, 0.5rem)}:host(.uai-skeleton--circle){border-radius:var(--uai-radius-full, 624.9375rem)}.skeleton{position:relative;width:100%;height:100%;overflow:hidden;border-radius:inherit;background-color:var(--uai-surface-contrast, #e4e6e7)}.skeleton__shine{--skeleton-shine-duration:calc(var(--uai-duration-loop, 800ms) * 3.125);--skeleton-shine-easing:ease-out;position:absolute;inset:0;background:-webkit-gradient(linear, left top, right top, from(transparent), color-stop(50%, var(--uai-overlay-hover, rgba(0, 0, 0, 0.08))), to(transparent));background:linear-gradient(90deg, transparent 0%, var(--uai-overlay-hover, rgba(0, 0, 0, 0.08)) 50%, transparent 100%);-webkit-transform:translateX(-100%);transform:translateX(-100%);-webkit-animation:uai-skeleton-shine var(--skeleton-shine-duration) var(--skeleton-shine-easing) infinite;animation:uai-skeleton-shine var(--skeleton-shine-duration) var(--skeleton-shine-easing) infinite}@media (prefers-reduced-motion: reduce){.skeleton__shine{display:none;-webkit-animation:none;animation:none}}@-webkit-keyframes uai-skeleton-shine{0%{-webkit-transform:translateX(-100%);transform:translateX(-100%)}20%{-webkit-transform:translateX(100%);transform:translateX(100%)}100%{-webkit-transform:translateX(100%);transform:translateX(100%)}}@keyframes uai-skeleton-shine{0%{-webkit-transform:translateX(-100%);transform:translateX(-100%)}20%{-webkit-transform:translateX(100%);transform:translateX(100%)}100%{-webkit-transform:translateX(100%);transform:translateX(100%)}}@media (forced-colors: active){.skeleton{border:var(--uai-border-width-default, 1px) solid CanvasText}}`;
 
@@ -21,7 +21,7 @@ const UaiSkeleton = class {
     }
     render() {
         const shape = this.shape === 'circle' ? 'circle' : 'square';
-        return (index.h(index.Host, { key: '628a38fe8866fe06c24fb01f96a1f7ac70fb9696', "aria-hidden": "true", class: { [`uai-skeleton--${shape}`]: true }, style: { width: this.width, height: this.height } }, index.h("div", { key: '94d068a150fc0f235344cc4c03858c91004fbce4', class: "skeleton", part: "skeleton", "data-test": this.dataTest }, index.h("div", { key: '8266e7d7390347649fa50409617d0b49ecaf894a', class: "skeleton__shine", part: "shine" }))));
+        return (index.h(index.Host, { key: '9b3c1b15d28e2f61494485736ae814287ae0c7b8', "aria-hidden": "true", class: { [`uai-skeleton--${shape}`]: true }, style: { width: this.width, height: this.height } }, index.h("div", { key: 'f0854dea04a09a6cc61db1f1813f3522dfb0d1aa', class: "skeleton", part: "skeleton", "data-test": this.dataTest }, index.h("div", { key: '24cfdd182689f2ed40e54f374910fdf8d75e3c36', class: "skeleton__shine", part: "shine" }))));
     }
 };
 UaiSkeleton.style = uaiSkeletonCss();

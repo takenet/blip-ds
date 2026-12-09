@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-B3G05Lxx.js';
+import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
 
 const uaiTabItemCss = () => `:host{display:none}:host(.is-open){display:block;height:100%}:host([hidden]){display:none}.uai-tab-item__content{height:100%}`;
 
@@ -74,7 +74,7 @@ const UaiTabItem = class {
         }
     }
     render() {
-        return (h(Host, { key: '28ed816339d4e0b76af3a6db0ea16f93e9df4a0c', class: { 'is-open': this.open && !this.disable }, hidden: !this.open || this.disable }, h("div", { key: '41c3892829d4e10abed0fff8e49aa02a591b616c', class: "uai-tab-item__content", "data-test": this.dataTest }, h("slot", { key: '4eb53ed38d46dcdbd6b0ef689181aef7e7a918ac' }))));
+        return (h(Host, { key: 'a85026bef4766f74f9c5c7c4e7aaabd705e9e407', class: { 'is-open': this.open && !this.disable }, hidden: !this.open || this.disable }, h("div", { key: '43ca35d080c54d5b7d078124df03784224c595db', class: "uai-tab-item__content", "data-test": this.dataTest }, h("slot", { key: 'e096472bb8043f5daa4dc4008de38dc2215bec9f' }))));
     }
     get el() { return getElement(this); }
     static get watchers() { return {

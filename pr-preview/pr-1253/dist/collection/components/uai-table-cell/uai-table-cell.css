@@ -82,3 +82,10 @@ uai-typo::part(uai-typo__text) {
   min-width: 0;
   max-width: 100%;
 }
+
+::slotted(uai-avatar),
+::slotted(uai-icon),
+::slotted(uai-checkbox),
+::slotted(uai-icon-button) {
+  flex: none;
+}

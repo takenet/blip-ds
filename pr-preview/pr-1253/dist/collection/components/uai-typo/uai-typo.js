@@ -103,7 +103,7 @@ export class UaiTypo {
         const bold = supported('bold', this.bold, BOLDS, 'regular');
         const letterSpacing = supported('letterSpacing', this.letterSpacing, LETTER_SPACINGS, 'normal');
         const Tag = supported('tag', this.tag, TAGS, 'p');
-        return (h(Host, { key: '5460e393bcb8d62d75f52bd2d4d128a8312394cc', class: { 'uai-typo--no-wrap': this.noWrap } }, h(Tag, { key: 'a324a90ef8c7cbeb7b6942374f8caafbd9afa723', class: {
+        return (h(Host, { key: 'c36f7f4c76ccc2418d7c31107fd884d0725a6059', class: { 'uai-typo--no-wrap': this.noWrap } }, h(Tag, { key: '913e83d20cd0e4a9eef1effd2e19cbfb20ab632d', class: {
                 typo: true,
                 [`typo--variant-${variant}`]: true,
                 [`typo--bold-${bold}`]: true,
@@ -112,7 +112,7 @@ export class UaiTypo {
                 'typo--paragraph': this.paragraph,
                 'typo--italic': this.italic,
                 'typo--no-wrap': this.noWrap,
-            }, part: "uai-typo__text", "data-test": this.dataTest }, h("slot", { key: 'b68554c9e3ffa613fe63928667305a692cb44398' }))));
+            }, part: "uai-typo__text", "data-test": this.dataTest }, h("slot", { key: '5bdeed4448f454a9c0b3cecbba0d5a4c37795d1d' }))));
     }
     static get is() { return "uai-typo"; }
     static get encapsulation() { return "shadow"; }

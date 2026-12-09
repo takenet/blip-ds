@@ -1,4 +1,4 @@
-import { r as registerInstance, h } from './index-B3G05Lxx.js';
+import { r as registerInstance, h } from './index-DUwG7Zwx.js';
 
 const cardTitleCss = () => ``;
 
@@ -7,7 +7,7 @@ const CardTitle = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h("bds-typo", { key: '01e1b14e4d653378a09e9cc50b15545ad0a584a7', variant: "fs-20", tag: "h4", margin: false, bold: "bold" }, this.text));
+        return (h("bds-typo", { key: '3a291f3d23ee988797c0d4faef32707ed550f7c9', variant: "fs-20", tag: "h4", margin: false, bold: "bold" }, this.text));
     }
 };
 CardTitle.style = cardTitleCss();

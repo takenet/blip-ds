@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const uaiTableHeaderCss = () => `:host{display:block;width:100%;min-width:var(--uai-table-min-width, 100%)}::slotted(${index.transformTag("uai-table-row")}:not([variant=bar])){height:var(--uai-sizing-3xl, 3rem)}`;
 
@@ -9,7 +9,7 @@ const UaiTableHeader = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '7c154356aa59d8706dae442513aa8f91539d4541', role: "rowgroup" }, index.h("slot", { key: '771f4c6bed89f34c6dcf839db986f9e19564d1db' })));
+        return (index.h(index.Host, { key: 'ab24f9eb956e3350bdaca38018ce62991b20275a', role: "rowgroup" }, index.h("slot", { key: '3e6b4afd798c86e0948620160176dfff11b05749' })));
     }
 };
 UaiTableHeader.style = uaiTableHeaderCss();

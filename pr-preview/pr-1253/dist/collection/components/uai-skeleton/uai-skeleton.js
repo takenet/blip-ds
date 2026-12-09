@@ -25,7 +25,7 @@ export class UaiSkeleton {
     }
     render() {
         const shape = this.shape === 'circle' ? 'circle' : 'square';
-        return (h(Host, { key: '628a38fe8866fe06c24fb01f96a1f7ac70fb9696', "aria-hidden": "true", class: { [`uai-skeleton--${shape}`]: true }, style: { width: this.width, height: this.height } }, h("div", { key: '94d068a150fc0f235344cc4c03858c91004fbce4', class: "skeleton", part: "skeleton", "data-test": this.dataTest }, h("div", { key: '8266e7d7390347649fa50409617d0b49ecaf894a', class: "skeleton__shine", part: "shine" }))));
+        return (h(Host, { key: '9b3c1b15d28e2f61494485736ae814287ae0c7b8', "aria-hidden": "true", class: { [`uai-skeleton--${shape}`]: true }, style: { width: this.width, height: this.height } }, h("div", { key: 'f0854dea04a09a6cc61db1f1813f3522dfb0d1aa', class: "skeleton", part: "skeleton", "data-test": this.dataTest }, h("div", { key: '24cfdd182689f2ed40e54f374910fdf8d75e3c36', class: "skeleton__shine", part: "shine" }))));
     }
     static get is() { return "uai-skeleton"; }
     static get encapsulation() { return "shadow"; }

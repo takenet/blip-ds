@@ -1,9 +1,9 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 var assetLoader = require('./asset-loader-V9VOI_DA.js');
 var deprecation = require('./deprecation-DQqFZBv-.js');
-var utils = require('./utils-DJUziBnK.js');
+var utils = require('./utils-Glf6a2vm.js');
 require('./asset-config-DPL1kaez.js');
 
 const uaiEmojiCss = () => `:host{display:inline-block;vertical-align:middle}.asset{display:block}.asset svg{display:block;width:100%;height:auto}`;
@@ -44,7 +44,7 @@ const UaiEmoji = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: '0580222d0036718bc5b407776ae5ee68737e3168', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, index.h("div", { key: '2f7a697b29307daeb5351bc509ccfe8f8a3460b4', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
+        return (index.h(index.Host, { key: '2e4e0bbd914ce07e7c5ea801d3c6386331d24675', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, index.h("div", { key: 'fb5f57a27e777a6606e8bbb37ebfbd7df275e9c3', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
     }
     static get watchers() { return {
         "name": [{
