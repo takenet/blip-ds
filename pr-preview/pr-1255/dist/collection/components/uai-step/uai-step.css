@@ -61,25 +61,31 @@
 }
 
 .step--active .step__marker {
-  border-color: var(--uai-content-secondary, #5f676d);
-  background: var(--uai-content-secondary, #5f676d);
-  color: var(--uai-content-inverse, #ffffff);
-}
-
-.step--completed .step__marker {
   border-color: var(--uai-content-primary, #242729);
   background: var(--uai-content-primary, #242729);
   color: var(--uai-content-inverse, #ffffff);
 }
 
+.step--completed .step__marker {
+  border-color: var(--uai-content-secondary, #5f676d);
+  background: var(--uai-content-secondary, #5f676d);
+  color: var(--uai-content-inverse, #ffffff);
+}
+
 .step--active {
-  --step-line: var(--uai-content-secondary, #5f676d);
-  --step-accent: var(--uai-content-disabled, #848e94);
+  --step-line: var(--uai-content-primary, #242729);
+  --step-accent: var(--uai-content-secondary, #5f676d);
+}
+.step--active .step__description {
+  color: var(--uai-content-primary, #242729);
 }
 
 .step--completed {
-  --step-line: var(--uai-content-primary, #242729);
-  --step-accent: var(--uai-content-primary, #242729);
+  --step-line: var(--uai-content-disabled, #848e94);
+  --step-accent: var(--uai-content-disabled, #848e94);
+}
+.step--completed .step__heading {
+  color: var(--uai-content-secondary, #5f676d);
 }
 
 .step__content {
@@ -128,14 +134,18 @@
 :host([orientation=vertical]) .step__content {
   justify-content: flex-start;
   gap: var(--uai-spacing-xs, 0.5rem);
-  padding-bottom: var(--uai-spacing-lg, 1.5rem);
+  padding-bottom: var(--uai-spacing-md, 1rem);
 }
 :host([orientation=vertical]) .step__heading {
-  padding: var(--uai-spacing-2xs, 0.25rem) 0;
+  padding: 0;
 }
 
 :host([orientation=vertical][size=short]) .step__content {
   gap: 0;
+  padding-bottom: var(--uai-spacing-lg, 1.5rem);
+}
+:host([orientation=vertical][size=short]) .step__heading {
+  padding: var(--uai-spacing-2xs, 0.25rem) 0;
 }
 
 :host([orientation=horizontal]) .step {
