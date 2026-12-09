@@ -43,25 +43,33 @@
 }
 
 .step--active .step__marker {
-  border-color: var(--uai-content-secondary, #{$uai-content-secondary});
-  background: var(--uai-content-secondary, #{$uai-content-secondary});
-  color: var(--uai-content-inverse, #{$uai-content-inverse});
-}
-
-.step--completed .step__marker {
   border-color: var(--uai-content-primary, #{$uai-content-primary});
   background: var(--uai-content-primary, #{$uai-content-primary});
   color: var(--uai-content-inverse, #{$uai-content-inverse});
 }
 
+.step--completed .step__marker {
+  border-color: var(--uai-content-secondary, #{$uai-content-secondary});
+  background: var(--uai-content-secondary, #{$uai-content-secondary});
+  color: var(--uai-content-inverse, #{$uai-content-inverse});
+}
+
 .step--active {
-  --step-line: var(--uai-content-secondary, #{$uai-content-secondary});
-  --step-accent: var(--uai-content-disabled, #{$uai-content-disabled});
+  --step-line: var(--uai-content-primary, #{$uai-content-primary});
+  --step-accent: var(--uai-content-secondary, #{$uai-content-secondary});
+
+  .step__description {
+    color: var(--uai-content-primary, #{$uai-content-primary});
+  }
 }
 
 .step--completed {
-  --step-line: var(--uai-content-primary, #{$uai-content-primary});
-  --step-accent: var(--uai-content-primary, #{$uai-content-primary});
+  --step-line: var(--uai-content-disabled, #{$uai-content-disabled});
+  --step-accent: var(--uai-content-disabled, #{$uai-content-disabled});
+
+  .step__heading {
+    color: var(--uai-content-secondary, #{$uai-content-secondary});
+  }
 }
 
 .step__content {
@@ -117,17 +125,22 @@
   .step__content {
     justify-content: flex-start;
     gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
-    padding-bottom: var(--uai-spacing-lg, #{$uai-spacing-lg});
+    padding-bottom: var(--uai-spacing-md, #{$uai-spacing-md});
   }
 
   .step__heading {
-    padding: var(--uai-spacing-2xs, #{$uai-spacing-2xs}) 0;
+    padding: 0;
   }
 }
 
 :host([orientation='vertical'][size='short']) {
   .step__content {
     gap: 0;
+    padding-bottom: var(--uai-spacing-lg, #{$uai-spacing-lg});
+  }
+
+  .step__heading {
+    padding: var(--uai-spacing-2xs, #{$uai-spacing-2xs}) 0;
   }
 }
 
