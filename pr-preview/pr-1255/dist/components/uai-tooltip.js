@@ -1,0 +1,1 @@
+import{U as s,d as o}from"./p-hlashIj4.js";const a=s,p=o;export{a as UaiTooltip,p as defineCustomElement}

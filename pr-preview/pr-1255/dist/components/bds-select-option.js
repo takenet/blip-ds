@@ -1,0 +1,1 @@
+import{S as o,d as r}from"./p-Djirtakq.js";const s=o,t=r;export{s as BdsSelectOption,t as defineCustomElement}

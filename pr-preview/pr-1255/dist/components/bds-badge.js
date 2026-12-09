@@ -1,0 +1,1 @@
+import{B as o,d as s}from"./p-DjGZNEU7.js";const p=o,r=s;export{p as BdsBadge,r as defineCustomElement}

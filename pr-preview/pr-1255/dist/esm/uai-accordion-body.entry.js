@@ -1,0 +1,63 @@
+import { r as registerInstance, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
+import { a as accordionOf } from './uai-accordion-dom-DWfWlqbY.js';
+import './tag-name-rZFUllgd.js';
+
+const uaiAccordionBodyCss = () => `:host{display:block;color:var(--uai-content-primary, #242729);font-family:var(--uai-font-family-sans, Figtree);font-size:var(--uai-body-base-font-size, 0.875rem);font-weight:var(--uai-font-weight-regular, 400);line-height:var(--uai-body-base-line-height, 1.375rem)}:host(.uai-accordion-body--divisor){border-bottom:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7)}.body{display:grid;grid-template-rows:0fr;visibility:hidden;-webkit-transition:grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility 0s var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) var(--uai-duration-moderate, 200ms);transition:grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility 0s var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) var(--uai-duration-moderate, 200ms);transition:grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility 0s var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) var(--uai-duration-moderate, 200ms), -ms-grid-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.body{-webkit-transition:none;transition:none}}:host(.uai-accordion-body--open) .body{grid-template-rows:1fr;visibility:visible;-webkit-transition:grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility 0s;transition:grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility 0s;transition:grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility 0s, -ms-grid-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){:host(.uai-accordion-body--open) .body{-webkit-transition:none;transition:none}}.body__clip{min-height:0;overflow:hidden}.body__content{padding:var(--uai-spacing-xs, 0.5rem) var(--uai-spacing-lg, 1.5rem) var(--uai-spacing-lg, 1.5rem)}:host(.uai-accordion-body--short) .body__content{padding:var(--uai-spacing-2xs, 0.25rem) var(--uai-spacing-sm, 0.75rem) var(--uai-spacing-sm, 0.75rem)}`;
+
+const UaiAccordionBody = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.hasDivisor = true;
+        /** Test selector on the content box. Use for automation; pair with semantic queries; avoid styling by it. */
+        this.dataTest = null;
+        /**
+         * Open state mirrored from the owning uai-accordion.
+         * @internal
+         */
+        this.expanded = false;
+        /**
+         * Size copied from the header by the owning uai-accordion; the body has no size of its own.
+         * @internal
+         */
+        this.size = 'standard';
+    }
+    /** Toggles the owning uai-accordion, which emits uaiToggle. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion. */
+    async toggle() {
+        const accordion = accordionOf(this.el);
+        if (accordion)
+            await accordion.toggle();
+        else
+            this.expanded = !this.expanded;
+    }
+    /** Opens the owning uai-accordion. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion. */
+    async open() {
+        const accordion = accordionOf(this.el);
+        if (accordion)
+            await accordion.open();
+        else
+            this.expanded = true;
+    }
+    /** Closes the owning uai-accordion. Use the accordion methods instead; kept for bds-accordion parity; avoid it outside an accordion. */
+    async close() {
+        const accordion = accordionOf(this.el);
+        if (accordion)
+            await accordion.close();
+        else
+            this.expanded = false;
+    }
+    /** Shows or hides the line below the item. Set by uai-accordion from its divisor; use the accordion or group divisor instead; avoid calling it directly. */
+    async divisor(value) {
+        this.hasDivisor = value !== false;
+    }
+    render() {
+        return (h(Host, { key: 'eab88a5ecd93f67dca69c393331d046e3c1b75e5', role: "region", class: {
+                'uai-accordion-body--open': this.expanded,
+                'uai-accordion-body--divisor': this.hasDivisor,
+                'uai-accordion-body--short': this.size === 'short',
+            } }, h("div", { key: '4e46afcfdbcdc086d6a014176184a3b091b1a068', class: "body", part: "body" }, h("div", { key: '0aa3995ecc6eab07107291685ab4ce8880a73c87', class: "body__clip" }, h("div", { key: '1c0aa88dc284f6bbd5eef20703fc10d5a72a16c5', class: "body__content", part: "content", "data-test": this.dataTest }, h("slot", { key: 'a329c915d233fdadbab03c4d785b94f1a642577b' }))))));
+    }
+    get el() { return getElement(this); }
+};
+UaiAccordionBody.style = uaiAccordionBodyCss();
+
+export { UaiAccordionBody as uai_accordion_body };
