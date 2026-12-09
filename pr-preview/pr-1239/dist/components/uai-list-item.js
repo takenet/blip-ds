@@ -1,1 +1,0 @@
-import{U as m,d as o}from"./p-DYbDmjmU.js";const s=m,p=o;export{s as UaiListItem,p as defineCustomElement}

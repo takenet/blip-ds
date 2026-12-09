@@ -1,1 +1,0 @@
-import{G as s,d as o}from"./p-CQaPrBts.js";const r=s,t=o;export{r as BdsGrid,t as defineCustomElement}
