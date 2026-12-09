@@ -1,5 +1,6 @@
 import { Component, Element, Event, EventEmitter, Host, Method, Prop, State, Watch, h } from '@stencil/core';
 import { warnLegacyValue } from '../../utils/deprecation';
+import { lockScroll, unlockScroll } from '../../utils/scroll-lock';
 
 export type UaiDialogVariant = 'system' | 'info' | 'success' | 'warning' | 'error';
 
@@ -11,23 +12,6 @@ const ICONS: Record<UaiDialogVariant, string> = {
   success: 'checkball',
   warning: 'warning',
   error: 'error',
-};
-
-let scrollLocks = 0;
-let previousOverflow = '';
-
-const lockScroll = (): void => {
-  if (scrollLocks++ === 0) {
-    previousOverflow = document.body.style.getPropertyValue('overflow');
-    document.body.style.setProperty('overflow', 'hidden');
-  }
-};
-
-const unlockScroll = (): void => {
-  if (scrollLocks > 0 && --scrollLocks === 0) {
-    if (previousOverflow) document.body.style.setProperty('overflow', previousOverflow);
-    else document.body.style.removeProperty('overflow');
-  }
 };
 
 /**

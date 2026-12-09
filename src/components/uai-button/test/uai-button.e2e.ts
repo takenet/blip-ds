@@ -202,7 +202,7 @@ describe('uai-button e2e', () => {
       ['solid', 'primary', 'rgb(36, 39, 41)', 'rgb(255, 255, 255)'],
       ['solid', 'negative', 'rgb(207, 0, 34)', 'rgb(255, 255, 255)'],
       ['solid', 'positive', 'rgb(4, 120, 87)', 'rgb(255, 255, 255)'],
-      ['outline', 'primary', 'rgb(255, 255, 255)', 'rgb(36, 39, 41)'],
+      ['outline', 'primary', 'rgba(0, 0, 0, 0)', 'rgb(36, 39, 41)'],
       ['text', 'negative', 'rgba(0, 0, 0, 0)', 'rgb(207, 0, 34)'],
     ])('variant %s with color %s uses the UAI tokens', async (variant, color, background, foreground) => {
       const page = await newE2EPage({

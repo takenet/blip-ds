@@ -1,4 +1,5 @@
 import { newSpecPage, SpecPage } from '@stencil/core/testing';
+import { UaiDialog } from '../../uai-dialog/uai-dialog';
 import { UaiModal } from '../uai-modal';
 
 // The stack of open modals and the document scroll lock are module state shared by every modal on the page. They live
@@ -8,13 +9,14 @@ describe('uai-modal stack and scroll lock', () => {
   const overflow = () => document.body.style.getPropertyValue('overflow');
   const press = (key: string) => document.dispatchEvent(new KeyboardEvent('keydown', { key }));
   const modal = (id: string) => page.body.querySelector(`#${id}`) as HTMLUaiModalElement;
+  const dialog = (id: string) => page.body.querySelector(`#${id}`) as HTMLUaiDialogElement;
 
   const create = async (html: string) => {
-    page = await newSpecPage({ components: [UaiModal], html });
+    page = await newSpecPage({ components: [UaiModal, UaiDialog], html });
   };
 
   afterEach(async () => {
-    page.body.querySelectorAll('uai-modal').forEach((element) => element.remove());
+    page.body.querySelectorAll('uai-modal, uai-dialog').forEach((element) => element.remove());
     await page.waitForChanges();
   });
 
@@ -73,6 +75,27 @@ describe('uai-modal stack and scroll lock', () => {
       modal('a').remove();
       await page.waitForChanges();
       expect(overflow()).not.toBe('hidden');
+    });
+
+    it('shares the scroll lock with uai-dialog when closed out of order', async () => {
+      await create('<uai-modal id="m"></uai-modal><uai-dialog id="d"></uai-dialog>');
+      document.body.style.setProperty('overflow', 'auto');
+      modal('m').open = true;
+      await page.waitForChanges();
+      expect(overflow()).toBe('hidden');
+
+      dialog('d').open = true;
+      await page.waitForChanges();
+      expect(overflow()).toBe('hidden');
+
+      // Modal closes before dialog: scroll stays locked until dialog also closes.
+      modal('m').open = false;
+      await page.waitForChanges();
+      expect(overflow()).toBe('hidden');
+
+      dialog('d').open = false;
+      await page.waitForChanges();
+      expect(overflow()).toBe('auto');
     });
   });
 });
