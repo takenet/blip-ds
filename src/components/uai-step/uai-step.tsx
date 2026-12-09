@@ -105,7 +105,13 @@ export class UaiStep {
             {vertical && !this.last && <span class="step__line" aria-hidden="true"></span>}
           </div>
           <div class="step__content">
-            <uai-typo tag="span" variant="title-md" bold="semibold" margin={false} class="step__heading">
+            <uai-typo
+              tag="span"
+              variant={short ? 'title-sm' : 'title-md'}
+              bold="semibold"
+              margin={false}
+              class="step__heading"
+            >
               <slot name="heading">{this.heading}</slot>
             </uai-typo>
             {!short && (

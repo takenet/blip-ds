@@ -49,11 +49,15 @@ describe('uai-step', () => {
     expect(last.root.querySelector('.step__line')).toBeNull();
   });
 
-  it('omits the description in short size for both orientations', async () => {
+  it('omits the description and uses title-sm heading in short size for both orientations', async () => {
+    const standard = await render('<uai-step heading="One"></uai-step>');
+    expect(standard.root.querySelector('.step__heading').getAttribute('variant')).toBe('title-md');
     const horizontal = await render('<uai-step size="short" heading="One" description="Hidden"></uai-step>');
     expect(horizontal.root.querySelector('.step__description')).toBeNull();
+    expect(horizontal.root.querySelector('.step__heading').getAttribute('variant')).toBe('title-sm');
     const vertical = await render('<uai-step orientation="vertical" size="short" heading="One" description="Hidden"></uai-step>');
     expect(vertical.root.querySelector('.step__description')).toBeNull();
+    expect(vertical.root.querySelector('.step__heading').getAttribute('variant')).toBe('title-sm');
   });
 
   it('draws the horizontal inline connector only in horizontal short layout and not on the last step', async () => {
