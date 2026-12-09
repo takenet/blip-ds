@@ -15,10 +15,10 @@ const UaiModalCloseButton = class {
         this.dtButton = null;
     }
     render() {
-        return (index.h(index.Host, { key: '864b9290a5c50766b51551044a82f561eb74be67' }, index.h("div", { key: 'e01c22be890ee99fc905372a692a14311b13c730', class: {
+        return (index.h(index.Host, { key: 'e8671818fd5f84c8c8d862208cb214897c905952' }, index.h("div", { key: 'cb1a76dafe9e40240d7c716acc9a510babd17a3d', class: {
                 'modal__close__button-icon': true,
                 'modal__close__button-icon--active': this.active,
-            } }, index.h("button", { key: 'bc460d81a23d282461fc8368017bf89ef211c7a6', type: "button", class: "modal__close__button", part: "button", "aria-label": this.label, "data-test": this.dtButton, disabled: !this.active }, index.h("uai-icon", { key: '2f7b203ebc6ac3e3de68bcf480d3408feab03997', name: "close", size: "medium", "aria-hidden": "true" })))));
+            } }, index.h("button", { key: '0acac334d5cd0c3efa461f8ee3172a5f1208c9a5', type: "button", class: "modal__close__button", part: "button", "aria-label": this.label, "data-test": this.dtButton, disabled: !this.active }, index.h("uai-icon", { key: '86380dff425bc7ec9fbcbf1b57368ebd0566c362', name: "close", size: "medium", "aria-hidden": "true" })))));
     }
 };
 UaiModalCloseButton.style = uaiModalCloseButtonCss();

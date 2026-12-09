@@ -90,6 +90,7 @@ import { UaiButtonGroupSelectedDetail } from "./components/uai-button-group/uai-
 import { UaiCardHeadingTag, UaiCardSize } from "./components/uai-card/uai-card";
 import { UaiCardJustifyContent } from "./components/uai-card-header/uai-card-header";
 import { UaiCardJustifyContent as UaiCardJustifyContent1 } from "./components/uai-card-header/uai-card-header";
+import { UaiChipTagSize, UaiChipTagVariant } from "./components/uai-chip-tag/uai-chip-tag";
 import { UaiDatepickerBannerVariant, UaiDatepickerConclude, UaiDatepickerLanguage, UaiDatepickerPosition, UaiDatepickerType } from "./components/uai-datepicker/uai-datepicker-interface";
 import { UaiDatepickerSize } from "./components/uai-datepicker/uai-datepicker";
 import { UaiDropdownActiveMode, UaiDropdownPosition } from "./components/uai-dropdown/uai-dropdown";
@@ -124,8 +125,9 @@ import { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
 import { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
 import { UaiStepOrientation } from "./components/uai-step/uai-step";
 import { UaiSwitchSize } from "./components/uai-switch/uai-switch";
-import { UaiTableJustify } from "./components/uai-table-cell/uai-table-cell";
-import { UaiTableRowVariant } from "./components/uai-table-row/uai-table-row";
+import { UaiTableSize } from "./components/uai-table/uai-table";
+import { UaiTableJustify, UaiTableSticky } from "./components/uai-table-cell/uai-table-cell";
+import { UaiTableRowSize, UaiTableRowVariant } from "./components/uai-table-row/uai-table-row";
 import { UaiTableSortDirection, UaiTableThJustify } from "./components/uai-table-th/uai-table-th";
 import { UaiTheme } from "./components/uai-theme-provider/uai-theme-provider";
 import { UaiToastCloseReason, UaiToastOptions, UaiToastPosition, UaiToastVariant } from "./utils/uai-toast";
@@ -216,6 +218,7 @@ export { UaiButtonGroupSelectedDetail } from "./components/uai-button-group/uai-
 export { UaiCardHeadingTag, UaiCardSize } from "./components/uai-card/uai-card";
 export { UaiCardJustifyContent } from "./components/uai-card-header/uai-card-header";
 export { UaiCardJustifyContent as UaiCardJustifyContent1 } from "./components/uai-card-header/uai-card-header";
+export { UaiChipTagSize, UaiChipTagVariant } from "./components/uai-chip-tag/uai-chip-tag";
 export { UaiDatepickerBannerVariant, UaiDatepickerConclude, UaiDatepickerLanguage, UaiDatepickerPosition, UaiDatepickerType } from "./components/uai-datepicker/uai-datepicker-interface";
 export { UaiDatepickerSize } from "./components/uai-datepicker/uai-datepicker";
 export { UaiDropdownActiveMode, UaiDropdownPosition } from "./components/uai-dropdown/uai-dropdown";
@@ -250,8 +253,9 @@ export { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
 export { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
 export { UaiStepOrientation } from "./components/uai-step/uai-step";
 export { UaiSwitchSize } from "./components/uai-switch/uai-switch";
-export { UaiTableJustify } from "./components/uai-table-cell/uai-table-cell";
-export { UaiTableRowVariant } from "./components/uai-table-row/uai-table-row";
+export { UaiTableSize } from "./components/uai-table/uai-table";
+export { UaiTableJustify, UaiTableSticky } from "./components/uai-table-cell/uai-table-cell";
+export { UaiTableRowSize, UaiTableRowVariant } from "./components/uai-table-row/uai-table-row";
 export { UaiTableSortDirection, UaiTableThJustify } from "./components/uai-table-th/uai-table-th";
 export { UaiTheme } from "./components/uai-theme-provider/uai-theme-provider";
 export { UaiToastCloseReason, UaiToastOptions, UaiToastPosition, UaiToastVariant } from "./utils/uai-toast";
@@ -4876,6 +4880,16 @@ export namespace Components {
           * Icon name shown before the text. Use to reinforce the meaning; pair with the text; avoid decorative icons.
          */
         "icon"?: string;
+        /**
+          * Vertical density: sm (compact) or md (short). Use md when the tag stands alone or pairs with larger controls; avoid mixing sizes in the same list.
+          * @default 'sm'
+         */
+        "size"?: UaiChipTagSize;
+        /**
+          * Visual treatment: filled (soft/solid surface) or outline (transparent surface with semantic border). Use outline for lower visual weight; pair with color; avoid mixing styles arbitrarily in one table column.
+          * @default 'filled'
+         */
+        "variant"?: UaiChipTagVariant;
     }
     /**
      * Field to choose a date or a period in the UAI calendar. With typeOfDate "single" (default) the panel shows a month
@@ -8012,7 +8026,8 @@ export namespace Components {
     }
     /**
      * Container of a data table. Use it with UaiTableHeader, UaiTableBody, UaiTableRow, UaiTableTh and UaiTableCell;
-     * pair with UaiThemeProvider and compose selection controls inside the cells; avoid using it for page layout.
+     * pair with UaiThemeProvider, toolbar controls (search/filter) in the `toolbar` slot and UaiPagination in the `footer` slot;
+     * avoid using it for page layout.
      */
     interface UaiTable {
         /**
@@ -8025,6 +8040,11 @@ export namespace Components {
           * @default null
          */
         "label"?: string;
+        /**
+          * Row density shared by every data row inside the table: default or large. Use large for taller content; avoid mixing sizes within the same table.
+          * @default 'default'
+         */
+        "size"?: UaiTableSize;
     }
     /**
      * Table body group. Use it inside UaiTable; pair with UaiTableRow; avoid placing other content here.
@@ -8033,8 +8053,8 @@ export namespace Components {
     }
     /**
      * Data cell of UaiTableRow. Use it for text or composed content such as avatars, badges and buttons;
-     * pair with UaiTableRow. The content stays in its column: text wraps, even a long word such as an e-mail or a URL; a UaiTypo
-     * with noWrap, a chip or a button ends with an ellipsis. Avoid long paragraphs, which make tall rows.
+     * pair with UaiTableRow. The cell stays fixed to its row height and clips overflow; use sticky="left"
+     * for the selection column and sticky="right" for the actions column when the table scrolls horizontally.
      */
     interface UaiTableCell {
         /**
@@ -8042,6 +8062,11 @@ export namespace Components {
           * @default 'left'
          */
         "justifyContent"?: UaiTableJustify;
+        /**
+          * Pins the cell to the left or right edge during horizontal scroll. Use left for the checkbox column and right for the actions column; avoid pinning data columns.
+          * @default null
+         */
+        "sticky"?: UaiTableSticky;
     }
     /**
      * Table header group. Use it inside UaiTable; pair with UaiTableRow; avoid placing other content here.
@@ -8054,7 +8079,7 @@ export namespace Components {
      */
     interface UaiTableRow {
         /**
-          * Makes the whole row interactive: hover style, keyboard focus and Enter or Space activation. Use for rows that open details; avoid it when the cells already hold controls.
+          * Makes the whole row interactive: hover style, keyboard focus and Enter or Space activation. Use for rows that open details; clicks on nested controls (checkbox, buttons) do not trigger uaiRowClick.
           * @default false
          */
         "clickable"?: boolean;
@@ -8064,10 +8089,15 @@ export namespace Components {
          */
         "dataTest"?: string;
         /**
-          * Marks the row as selected and sets aria-selected, with no visual change of its own. Use when the row's selection control is checked; pair with that control; avoid using it as the only selection signal.
+          * Marks the row as selected, sets aria-selected and applies the overlay/selected tint. Use when the row's selection control is checked; pair with that control; avoid using it as the only selection signal.
           * @default false
          */
         "selected"?: boolean;
+        /**
+          * Row height density: default or large. Use large for taller multi-line content; pair with UaiTable size; avoid mixing sizes in the same table.
+          * @default 'default'
+         */
+        "size"?: UaiTableRowSize;
         /**
           * Row appearance. row is a data or header row; bar is a full-width strip for bulk actions. Use bar above the rows; avoid bar for data.
           * @default 'row'
@@ -8099,6 +8129,11 @@ export namespace Components {
           * @default false
          */
         "sortable"?: boolean;
+        /**
+          * Pins the header cell to the left or right edge during horizontal scroll. Use left for the select-all checkbox and right for the actions column.
+          * @default null
+         */
+        "sticky"?: 'left' | 'right';
     }
     /**
      * Multiline text field. Use it for longer free text with an optional label, helper, error or success message.
@@ -8874,6 +8909,10 @@ export interface UaiTabGroupCustomEvent<T> extends CustomEvent<T> {
 export interface UaiTabItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiTabItemElement;
+}
+export interface UaiTableRowCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiTableRowElement;
 }
 export interface UaiTableThCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11530,7 +11569,8 @@ declare global {
     };
     /**
      * Container of a data table. Use it with UaiTableHeader, UaiTableBody, UaiTableRow, UaiTableTh and UaiTableCell;
-     * pair with UaiThemeProvider and compose selection controls inside the cells; avoid using it for page layout.
+     * pair with UaiThemeProvider, toolbar controls (search/filter) in the `toolbar` slot and UaiPagination in the `footer` slot;
+     * avoid using it for page layout.
      */
     interface HTMLUaiTableElement extends Components.UaiTable, HTMLStencilElement {
     }
@@ -11549,8 +11589,8 @@ declare global {
     };
     /**
      * Data cell of UaiTableRow. Use it for text or composed content such as avatars, badges and buttons;
-     * pair with UaiTableRow. The content stays in its column: text wraps, even a long word such as an e-mail or a URL; a UaiTypo
-     * with noWrap, a chip or a button ends with an ellipsis. Avoid long paragraphs, which make tall rows.
+     * pair with UaiTableRow. The cell stays fixed to its row height and clips overflow; use sticky="left"
+     * for the selection column and sticky="right" for the actions column when the table scrolls horizontally.
      */
     interface HTMLUaiTableCellElement extends Components.UaiTableCell, HTMLStencilElement {
     }
@@ -11567,11 +11607,22 @@ declare global {
         prototype: HTMLUaiTableHeaderElement;
         new (): HTMLUaiTableHeaderElement;
     };
+    interface HTMLUaiTableRowElementEventMap {
+        "uaiRowClick": void;
+    }
     /**
      * Table row laid out on the columns of UaiTable. Use it for header, data and bulk-action rows; pair with
      * UaiTableCell or UaiTableTh; avoid nesting rows.
      */
     interface HTMLUaiTableRowElement extends Components.UaiTableRow, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiTableRowElementEventMap>(type: K, listener: (this: HTMLUaiTableRowElement, ev: UaiTableRowCustomEvent<HTMLUaiTableRowElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiTableRowElementEventMap>(type: K, listener: (this: HTMLUaiTableRowElement, ev: UaiTableRowCustomEvent<HTMLUaiTableRowElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLUaiTableRowElement: {
         prototype: HTMLUaiTableRowElement;
@@ -16736,6 +16787,16 @@ declare namespace LocalJSX {
           * Icon name shown before the text. Use to reinforce the meaning; pair with the text; avoid decorative icons.
          */
         "icon"?: string;
+        /**
+          * Vertical density: sm (compact) or md (short). Use md when the tag stands alone or pairs with larger controls; avoid mixing sizes in the same list.
+          * @default 'sm'
+         */
+        "size"?: UaiChipTagSize;
+        /**
+          * Visual treatment: filled (soft/solid surface) or outline (transparent surface with semantic border). Use outline for lower visual weight; pair with color; avoid mixing styles arbitrarily in one table column.
+          * @default 'filled'
+         */
+        "variant"?: UaiChipTagVariant;
     }
     /**
      * Field to choose a date or a period in the UAI calendar. With typeOfDate "single" (default) the panel shows a month
@@ -19982,7 +20043,8 @@ declare namespace LocalJSX {
     }
     /**
      * Container of a data table. Use it with UaiTableHeader, UaiTableBody, UaiTableRow, UaiTableTh and UaiTableCell;
-     * pair with UaiThemeProvider and compose selection controls inside the cells; avoid using it for page layout.
+     * pair with UaiThemeProvider, toolbar controls (search/filter) in the `toolbar` slot and UaiPagination in the `footer` slot;
+     * avoid using it for page layout.
      */
     interface UaiTable {
         /**
@@ -19995,6 +20057,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "label"?: string;
+        /**
+          * Row density shared by every data row inside the table: default or large. Use large for taller content; avoid mixing sizes within the same table.
+          * @default 'default'
+         */
+        "size"?: UaiTableSize;
     }
     /**
      * Table body group. Use it inside UaiTable; pair with UaiTableRow; avoid placing other content here.
@@ -20003,8 +20070,8 @@ declare namespace LocalJSX {
     }
     /**
      * Data cell of UaiTableRow. Use it for text or composed content such as avatars, badges and buttons;
-     * pair with UaiTableRow. The content stays in its column: text wraps, even a long word such as an e-mail or a URL; a UaiTypo
-     * with noWrap, a chip or a button ends with an ellipsis. Avoid long paragraphs, which make tall rows.
+     * pair with UaiTableRow. The cell stays fixed to its row height and clips overflow; use sticky="left"
+     * for the selection column and sticky="right" for the actions column when the table scrolls horizontally.
      */
     interface UaiTableCell {
         /**
@@ -20012,6 +20079,11 @@ declare namespace LocalJSX {
           * @default 'left'
          */
         "justifyContent"?: UaiTableJustify;
+        /**
+          * Pins the cell to the left or right edge during horizontal scroll. Use left for the checkbox column and right for the actions column; avoid pinning data columns.
+          * @default null
+         */
+        "sticky"?: UaiTableSticky;
     }
     /**
      * Table header group. Use it inside UaiTable; pair with UaiTableRow; avoid placing other content here.
@@ -20024,7 +20096,7 @@ declare namespace LocalJSX {
      */
     interface UaiTableRow {
         /**
-          * Makes the whole row interactive: hover style, keyboard focus and Enter or Space activation. Use for rows that open details; avoid it when the cells already hold controls.
+          * Makes the whole row interactive: hover style, keyboard focus and Enter or Space activation. Use for rows that open details; clicks on nested controls (checkbox, buttons) do not trigger uaiRowClick.
           * @default false
          */
         "clickable"?: boolean;
@@ -20034,10 +20106,19 @@ declare namespace LocalJSX {
          */
         "dataTest"?: string;
         /**
-          * Marks the row as selected and sets aria-selected, with no visual change of its own. Use when the row's selection control is checked; pair with that control; avoid using it as the only selection signal.
+          * Emitted when a clickable row is activated by click, Enter or Space outside nested interactive controls (such as checkbox or action buttons).
+         */
+        "onUaiRowClick"?: (event: UaiTableRowCustomEvent<void>) => void;
+        /**
+          * Marks the row as selected, sets aria-selected and applies the overlay/selected tint. Use when the row's selection control is checked; pair with that control; avoid using it as the only selection signal.
           * @default false
          */
         "selected"?: boolean;
+        /**
+          * Row height density: default or large. Use large for taller multi-line content; pair with UaiTable size; avoid mixing sizes in the same table.
+          * @default 'default'
+         */
+        "size"?: UaiTableRowSize;
         /**
           * Row appearance. row is a data or header row; bar is a full-width strip for bulk actions. Use bar above the rows; avoid bar for data.
           * @default 'row'
@@ -20073,6 +20154,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "sortable"?: boolean;
+        /**
+          * Pins the header cell to the left or right edge during horizontal scroll. Use left for the select-all checkbox and right for the actions column.
+          * @default null
+         */
+        "sticky"?: 'left' | 'right';
     }
     /**
      * Multiline text field. Use it for longer free text with an optional label, helper, error or success message.
@@ -21530,6 +21616,8 @@ declare namespace LocalJSX {
     interface UaiChipTagAttributes {
         "icon": string;
         "color": string;
+        "variant": UaiChipTagVariant;
+        "size": UaiChipTagSize;
         "dataTest": string;
     }
     interface UaiDatepickerAttributes {
@@ -22148,21 +22236,25 @@ declare namespace LocalJSX {
     }
     interface UaiTableAttributes {
         "columns": string;
+        "size": UaiTableSize;
         "label": string;
     }
     interface UaiTableCellAttributes {
         "justifyContent": UaiTableJustify;
+        "sticky": UaiTableSticky;
     }
     interface UaiTableRowAttributes {
         "selected": boolean;
         "clickable": boolean;
         "variant": UaiTableRowVariant;
+        "size": UaiTableRowSize;
         "dataTest": string;
     }
     interface UaiTableThAttributes {
         "sortable": boolean;
         "sortDirection": UaiTableSortDirection;
         "justifyContent": UaiTableThJustify;
+        "sticky": 'left' | 'right';
         "sortLabel": string;
     }
     interface UaiTextareaAttributes {
@@ -23091,7 +23183,8 @@ declare module "@stencil/core" {
             "uai-tab-item": LocalJSX.IntrinsicElements["uai-tab-item"] & JSXBase.HTMLAttributes<HTMLUaiTabItemElement>;
             /**
              * Container of a data table. Use it with UaiTableHeader, UaiTableBody, UaiTableRow, UaiTableTh and UaiTableCell;
-             * pair with UaiThemeProvider and compose selection controls inside the cells; avoid using it for page layout.
+             * pair with UaiThemeProvider, toolbar controls (search/filter) in the `toolbar` slot and UaiPagination in the `footer` slot;
+             * avoid using it for page layout.
              */
             "uai-table": LocalJSX.IntrinsicElements["uai-table"] & JSXBase.HTMLAttributes<HTMLUaiTableElement>;
             /**
@@ -23100,8 +23193,8 @@ declare module "@stencil/core" {
             "uai-table-body": LocalJSX.IntrinsicElements["uai-table-body"] & JSXBase.HTMLAttributes<HTMLUaiTableBodyElement>;
             /**
              * Data cell of UaiTableRow. Use it for text or composed content such as avatars, badges and buttons;
-             * pair with UaiTableRow. The content stays in its column: text wraps, even a long word such as an e-mail or a URL; a UaiTypo
-             * with noWrap, a chip or a button ends with an ellipsis. Avoid long paragraphs, which make tall rows.
+             * pair with UaiTableRow. The cell stays fixed to its row height and clips overflow; use sticky="left"
+             * for the selection column and sticky="right" for the actions column when the table scrolls horizontally.
              */
             "uai-table-cell": LocalJSX.IntrinsicElements["uai-table-cell"] & JSXBase.HTMLAttributes<HTMLUaiTableCellElement>;
             /**

@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">120/120 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">120/120 infos</a><span class="filter-pill ok" aria-disabled="true">541 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/541 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">29 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">120/120 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">120/120 infos</a><span class="filter-pill ok" aria-disabled="true">545 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/545 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">29 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.6s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.5s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -33655,7 +33655,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -35879,7 +35879,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -37980,7 +37980,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -40127,7 +40127,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -42254,7 +42254,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -44308,7 +44308,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -46320,7 +46320,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -48416,7 +48416,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -50536,7 +50536,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -52671,7 +52671,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -54751,7 +54751,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -54953,7 +54953,7 @@ export const UaiTypo = createComponent({
       <div class="badges">
         <label for="c-78-uai-components-chip-tag-err" class="badge err as-toggle">API error</label>
         <label for="c-78-uai-components-chip-tag-info" class="badge info as-toggle">1 info</label>
-        <label for="c-78-uai-components-chip-tag-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-78-uai-components-chip-tag-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -56785,7 +56785,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -56889,7 +56889,34 @@ export const UaiTypo = createComponent({
               </div>
               
               
-              <pre><code>const Playground = () =&gt; &lt;UaiChipTag color=&quot;system&quot; icon=&quot;info&quot;&gt;Texto&lt;/UaiChipTag&gt;;</code></pre>
+              <pre><code>const Playground = () =&gt; &lt;UaiChipTag color=&quot;system&quot; variant=&quot;filled&quot; size=&quot;sm&quot; icon=&quot;info&quot;&gt;Texto&lt;/UaiChipTag&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variants And Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const VariantsAndSizes = () =&gt; (
+  &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--uai-spacing-md)&#39; }}&gt;
+    {[&#39;filled&#39;, &#39;outline&#39;].map((variant) =&gt;
+      [&#39;sm&#39;, &#39;md&#39;].map((size) =&gt; (
+        &lt;div
+          key={`${variant}-${size}`}
+          style={{ display: &#39;flex&#39;, flexWrap: &#39;wrap&#39;, alignItems: &#39;center&#39;, gap: &#39;var(--uai-spacing-md)&#39; }}
+        &gt;
+          {COLORS.map((color) =&gt; (
+            &lt;UaiChipTag key={`${variant}-${size}-${color}`} color={color} variant={variant} size={size} icon=&quot;info&quot;&gt;
+              {`${color} · ${size}`}
+            &lt;/UaiChipTag&gt;
+          ))}
+        &lt;/div&gt;
+      )),
+    )}
+  &lt;/div&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -58782,7 +58809,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -60915,7 +60942,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -63037,7 +63064,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -65082,7 +65109,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -67152,7 +67179,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -69168,7 +69195,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -71299,7 +71326,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -73378,7 +73405,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -75371,7 +75398,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -77418,7 +77445,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -79645,7 +79672,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -81861,7 +81888,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -84062,7 +84089,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -86252,7 +86279,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -88406,7 +88433,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -90608,7 +90635,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -92723,7 +92750,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -94744,7 +94771,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -96837,7 +96864,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -98890,7 +98917,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -100972,7 +100999,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -102950,7 +102977,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -105088,7 +105115,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -107183,7 +107210,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -109148,7 +109175,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -111119,7 +111146,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -113140,7 +113167,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -115263,7 +115290,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -117253,7 +117280,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -119380,7 +119407,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -121378,7 +121405,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -123377,7 +123404,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -125552,7 +125579,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -127597,7 +127624,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -127835,7 +127862,7 @@ export const UaiTypo = createComponent({
       <div class="badges">
         <label for="c-113-uai-components-table-err" class="badge err as-toggle">API error</label>
         <label for="c-113-uai-components-table-info" class="badge info as-toggle">1 info</label>
-        <label for="c-113-uai-components-table-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-113-uai-components-table-stories" class="badge ok as-toggle">8 stories</label>
         <label for="c-113-uai-components-table-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
@@ -129667,7 +129694,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -129762,9 +129789,12 @@ export const UaiTypo = createComponent({
                 </div>
                 <pre><code>import {
   UaiAvatar,
-  UaiBadge,
   UaiButton,
   UaiCheckbox,
+  UaiChipTag,
+  UaiIconButton,
+  UaiInput,
+  UaiPagination,
   UaiTable,
   UaiTableBody,
   UaiTableCell,
@@ -129784,7 +129814,7 @@ export const UaiTypo = createComponent({
               </div>
               
               
-              <pre><code>const Playground = () =&gt; &lt;UaiTable columns=&quot;2fr 2fr 1fr&quot; label=&quot;Usuários&quot;&gt;
+              <pre><code>const Playground = () =&gt; &lt;UaiTable columns=&quot;2fr 2fr 1fr&quot; label=&quot;Usuários&quot; size=&quot;default&quot;&gt;
     &lt;UaiTableHeader&gt;
         &lt;UaiTableRow&gt;
             &lt;UaiTableTh&gt;Nome&lt;/UaiTableTh&gt;
@@ -129856,26 +129886,36 @@ export const UaiTypo = createComponent({
               </div>
               
               
-              <pre><code>const Clickable = () =&gt; (
-  &lt;UaiTable columns=&quot;2fr 2fr 1fr&quot; label=&quot;Linhas clicáveis&quot;&gt;
-    &lt;UaiTableHeader&gt;
-      &lt;UaiTableRow&gt;
-        &lt;UaiTableTh&gt;Nome&lt;/UaiTableTh&gt;
-        &lt;UaiTableTh&gt;Criado em&lt;/UaiTableTh&gt;
-        &lt;UaiTableTh justifyContent=&quot;right&quot;&gt;Itens&lt;/UaiTableTh&gt;
-      &lt;/UaiTableRow&gt;
-    &lt;/UaiTableHeader&gt;
-    &lt;UaiTableBody&gt;
-      {ROWS.map((row) =&gt; (
-        &lt;UaiTableRow key={row.id} clickable onClick={() =&gt; alert(row.name)}&gt;
-          &lt;UaiTableCell&gt;{row.name}&lt;/UaiTableCell&gt;
-          &lt;UaiTableCell&gt;{row.created}&lt;/UaiTableCell&gt;
-          &lt;UaiTableCell justifyContent=&quot;right&quot;&gt;{row.id * 10}&lt;/UaiTableCell&gt;
-        &lt;/UaiTableRow&gt;
-      ))}
-    &lt;/UaiTableBody&gt;
-  &lt;/UaiTable&gt;
-);</code></pre>
+              <pre><code>const Clickable = () =&gt; {
+  const [lastClicked, setLastClicked] = useState(null);
+  return (
+    &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--uai-spacing-xs)&#39; }}&gt;
+      &lt;UaiTable columns=&quot;2fr 2fr 1fr&quot; label=&quot;Linhas clicáveis&quot;&gt;
+        &lt;UaiTableHeader&gt;
+          &lt;UaiTableRow&gt;
+            &lt;UaiTableTh&gt;Nome&lt;/UaiTableTh&gt;
+            &lt;UaiTableTh&gt;Criado em&lt;/UaiTableTh&gt;
+            &lt;UaiTableTh justifyContent=&quot;right&quot;&gt;Itens&lt;/UaiTableTh&gt;
+          &lt;/UaiTableRow&gt;
+        &lt;/UaiTableHeader&gt;
+        &lt;UaiTableBody&gt;
+          {ROWS.map((row) =&gt; (
+            &lt;UaiTableRow key={row.id} clickable onUaiRowClick={() =&gt; setLastClicked(row.name)}&gt;
+              &lt;UaiTableCell&gt;{row.name}&lt;/UaiTableCell&gt;
+              &lt;UaiTableCell&gt;{row.created}&lt;/UaiTableCell&gt;
+              &lt;UaiTableCell justifyContent=&quot;right&quot;&gt;{row.id * 10}&lt;/UaiTableCell&gt;
+            &lt;/UaiTableRow&gt;
+          ))}
+        &lt;/UaiTableBody&gt;
+      &lt;/UaiTable&gt;
+      {lastClicked &amp;&amp; (
+        &lt;UaiTypo tag=&quot;p&quot; variant=&quot;body-sm&quot; margin={false}&gt;
+          Última linha clicada via &lt;code&gt;uaiRowClick&lt;/code&gt;: {lastClicked}
+        &lt;/UaiTypo&gt;
+      )}
+    &lt;/div&gt;
+  );
+};</code></pre>
               
             </div>
             <div class="note ok">
@@ -129898,6 +129938,67 @@ export const UaiTypo = createComponent({
               <pre><code>const WithSelectionNoBulkBar = () =&gt; &lt;SelectionTable bulk={false} /&gt;;</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Complete With Toolbar And Pagination</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const CompleteWithToolbarAndPagination = () =&gt; (
+  &lt;CompleteTableDemo columns=&quot;var(--uai-spacing-8xl) minmax(0, 2.5fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) var(--uai-spacing-8xl)&quot; /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Narrow Scroll Sticky Columns</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NarrowScrollStickyColumns = () =&gt; (
+  &lt;div
+    style={{
+      maxWidth: &#39;calc(var(--uai-width-sidebar) * 2)&#39;,
+      border: &#39;var(--uai-border-width-default) solid var(--uai-border-default)&#39;,
+      &#39;--uai-table-min-width&#39;: &#39;var(--uai-width-content)&#39;,
+    }}
+  &gt;
+    &lt;CompleteTableDemo columns=&quot;var(--uai-spacing-8xl) 2.5fr 1.5fr 1fr 1fr var(--uai-spacing-8xl)&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Large Density</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const LargeDensity = () =&gt; (
+  &lt;UaiTable columns=&quot;2fr 2fr 1fr&quot; size=&quot;large&quot; label=&quot;Tabela em densidade large&quot;&gt;
+    &lt;UaiTableHeader&gt;
+      &lt;UaiTableRow&gt;
+        &lt;UaiTableTh&gt;Nome&lt;/UaiTableTh&gt;
+        &lt;UaiTableTh&gt;Criado em&lt;/UaiTableTh&gt;
+        &lt;UaiTableTh justifyContent=&quot;right&quot;&gt;Itens&lt;/UaiTableTh&gt;
+      &lt;/UaiTableRow&gt;
+    &lt;/UaiTableHeader&gt;
+    &lt;UaiTableBody&gt;
+      {ROWS.map((row) =&gt; (
+        &lt;UaiTableRow key={row.id} clickable&gt;
+          &lt;UaiTableCell&gt;{row.name}&lt;/UaiTableCell&gt;
+          &lt;UaiTableCell&gt;{row.created}&lt;/UaiTableCell&gt;
+          &lt;UaiTableCell justifyContent=&quot;right&quot;&gt;{row.id * 10}&lt;/UaiTableCell&gt;
+        &lt;/UaiTableRow&gt;
+      ))}
+    &lt;/UaiTableBody&gt;
+  &lt;/UaiTable&gt;
+);</code></pre>
+              
+            </div>
         </div>
     
         <div class="panel panel-docs">
@@ -129918,11 +130019,21 @@ import * as TableStories from &#39;./uai-table.stories&#39;;
 # Table
 
 Tabela de dados composta por primitivas: `uai-table`, `uai-table-header`, `uai-table-body`, `uai-table-row`, `uai-table-th` e `uai-table-cell`.
-A tabela cuida de layout, tokens `--uai-*` e semântica (`role=&quot;table&quot;`, `row`, `columnheader`, `cell`). Controles como checkbox, avatar e botões ficam por conta de quem usa, compostos dentro das células.
+A composição completa inclui `slot=&quot;toolbar&quot;` (busca e filtros), `slot=&quot;footer&quot;` (`uai-pagination`), altura fixa de linha (`default` e `large`) e colunas laterais fixas (`sticky=&quot;left&quot;` e `sticky=&quot;right&quot;`) em scroll horizontal.
+
+&lt;Canvas of={TableStories.CompleteWithToolbarAndPagination} /&gt;
+
+&lt;Source of={TableStories.CompleteWithToolbarAndPagination} /&gt;
+
+## Playground
 
 &lt;Canvas of={TableStories.Playground} /&gt;
 
 &lt;Controls of={TableStories.Playground} /&gt;
+
+## Scroll horizontal com colunas fixas
+
+&lt;Canvas of={TableStories.NarrowScrollStickyColumns} /&gt;
 
 ## Colunas
 
@@ -129936,9 +130047,15 @@ Com `sortable`, `uai-table-th` vira um botão e emite `uaiTableSort` com a próx
 
 ## Linhas clicáveis
 
-`clickable` dá hover, foco por teclado e ativação com Enter ou Espaço. O evento é o `click` nativo da linha.
+`clickable` dá hover, foco por teclado e ativação com Enter ou Espaço. Use o evento `uaiRowClick`, que ignora automaticamente cliques em controles interativos internos (checkbox, botões e links).
 
 &lt;Canvas of={TableStories.Clickable} /&gt;
+
+## Densidade (`default` e `large`)
+
+As linhas possuem altura fixa por token (`default` usa `--uai-sizing-5xl`; `large` usa `calc(--uai-sizing-5xl + --uai-sizing-sm)`).
+
+&lt;Canvas of={TableStories.LargeDensity} /&gt;
 
 ## Seleção em massa
 
@@ -131818,7 +131935,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -133952,7 +134069,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -135927,7 +136044,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -138101,7 +138218,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -140115,7 +140232,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -173916,7 +174033,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -176140,7 +176257,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -178241,7 +178358,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -180388,7 +180505,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -182515,7 +182632,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -184569,7 +184686,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -186581,7 +186698,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -188677,7 +188794,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -190797,7 +190914,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -192932,7 +193049,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -195012,7 +195129,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -195214,7 +195331,7 @@ export const UaiTypo = createComponent({
       <div class="badges">
         <label for="c-error-11-uai-components-chip-tag-err" class="badge err as-toggle">API error</label>
         <label for="c-error-11-uai-components-chip-tag-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-11-uai-components-chip-tag-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-11-uai-components-chip-tag-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -197046,7 +197163,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -197150,7 +197267,34 @@ export const UaiTypo = createComponent({
               </div>
               
               
-              <pre><code>const Playground = () =&gt; &lt;UaiChipTag color=&quot;system&quot; icon=&quot;info&quot;&gt;Texto&lt;/UaiChipTag&gt;;</code></pre>
+              <pre><code>const Playground = () =&gt; &lt;UaiChipTag color=&quot;system&quot; variant=&quot;filled&quot; size=&quot;sm&quot; icon=&quot;info&quot;&gt;Texto&lt;/UaiChipTag&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variants And Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const VariantsAndSizes = () =&gt; (
+  &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--uai-spacing-md)&#39; }}&gt;
+    {[&#39;filled&#39;, &#39;outline&#39;].map((variant) =&gt;
+      [&#39;sm&#39;, &#39;md&#39;].map((size) =&gt; (
+        &lt;div
+          key={`${variant}-${size}`}
+          style={{ display: &#39;flex&#39;, flexWrap: &#39;wrap&#39;, alignItems: &#39;center&#39;, gap: &#39;var(--uai-spacing-md)&#39; }}
+        &gt;
+          {COLORS.map((color) =&gt; (
+            &lt;UaiChipTag key={`${variant}-${size}-${color}`} color={color} variant={variant} size={size} icon=&quot;info&quot;&gt;
+              {`${color} · ${size}`}
+            &lt;/UaiChipTag&gt;
+          ))}
+        &lt;/div&gt;
+      )),
+    )}
+  &lt;/div&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -199043,7 +199187,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -201176,7 +201320,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -203298,7 +203442,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -205343,7 +205487,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -207413,7 +207557,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -209429,7 +209573,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -211560,7 +211704,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -213639,7 +213783,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -215632,7 +215776,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -217679,7 +217823,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -219906,7 +220050,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -222122,7 +222266,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -224323,7 +224467,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -226513,7 +226657,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -228667,7 +228811,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -230869,7 +231013,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -232984,7 +233128,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -235005,7 +235149,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -237098,7 +237242,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -239151,7 +239295,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -241233,7 +241377,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -243211,7 +243355,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -245349,7 +245493,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -247444,7 +247588,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -249409,7 +249553,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -251380,7 +251524,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -253401,7 +253545,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -255524,7 +255668,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -257514,7 +257658,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -259641,7 +259785,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -261639,7 +261783,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -263638,7 +263782,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -265813,7 +265957,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -267858,7 +268002,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -268096,7 +268240,7 @@ export const UaiTypo = createComponent({
       <div class="badges">
         <label for="c-error-46-uai-components-table-err" class="badge err as-toggle">API error</label>
         <label for="c-error-46-uai-components-table-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-46-uai-components-table-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-error-46-uai-components-table-stories" class="badge ok as-toggle">8 stories</label>
         <label for="c-error-46-uai-components-table-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
@@ -269928,7 +270072,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -270023,9 +270167,12 @@ export const UaiTypo = createComponent({
                 </div>
                 <pre><code>import {
   UaiAvatar,
-  UaiBadge,
   UaiButton,
   UaiCheckbox,
+  UaiChipTag,
+  UaiIconButton,
+  UaiInput,
+  UaiPagination,
   UaiTable,
   UaiTableBody,
   UaiTableCell,
@@ -270045,7 +270192,7 @@ export const UaiTypo = createComponent({
               </div>
               
               
-              <pre><code>const Playground = () =&gt; &lt;UaiTable columns=&quot;2fr 2fr 1fr&quot; label=&quot;Usuários&quot;&gt;
+              <pre><code>const Playground = () =&gt; &lt;UaiTable columns=&quot;2fr 2fr 1fr&quot; label=&quot;Usuários&quot; size=&quot;default&quot;&gt;
     &lt;UaiTableHeader&gt;
         &lt;UaiTableRow&gt;
             &lt;UaiTableTh&gt;Nome&lt;/UaiTableTh&gt;
@@ -270117,26 +270264,36 @@ export const UaiTypo = createComponent({
               </div>
               
               
-              <pre><code>const Clickable = () =&gt; (
-  &lt;UaiTable columns=&quot;2fr 2fr 1fr&quot; label=&quot;Linhas clicáveis&quot;&gt;
-    &lt;UaiTableHeader&gt;
-      &lt;UaiTableRow&gt;
-        &lt;UaiTableTh&gt;Nome&lt;/UaiTableTh&gt;
-        &lt;UaiTableTh&gt;Criado em&lt;/UaiTableTh&gt;
-        &lt;UaiTableTh justifyContent=&quot;right&quot;&gt;Itens&lt;/UaiTableTh&gt;
-      &lt;/UaiTableRow&gt;
-    &lt;/UaiTableHeader&gt;
-    &lt;UaiTableBody&gt;
-      {ROWS.map((row) =&gt; (
-        &lt;UaiTableRow key={row.id} clickable onClick={() =&gt; alert(row.name)}&gt;
-          &lt;UaiTableCell&gt;{row.name}&lt;/UaiTableCell&gt;
-          &lt;UaiTableCell&gt;{row.created}&lt;/UaiTableCell&gt;
-          &lt;UaiTableCell justifyContent=&quot;right&quot;&gt;{row.id * 10}&lt;/UaiTableCell&gt;
-        &lt;/UaiTableRow&gt;
-      ))}
-    &lt;/UaiTableBody&gt;
-  &lt;/UaiTable&gt;
-);</code></pre>
+              <pre><code>const Clickable = () =&gt; {
+  const [lastClicked, setLastClicked] = useState(null);
+  return (
+    &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--uai-spacing-xs)&#39; }}&gt;
+      &lt;UaiTable columns=&quot;2fr 2fr 1fr&quot; label=&quot;Linhas clicáveis&quot;&gt;
+        &lt;UaiTableHeader&gt;
+          &lt;UaiTableRow&gt;
+            &lt;UaiTableTh&gt;Nome&lt;/UaiTableTh&gt;
+            &lt;UaiTableTh&gt;Criado em&lt;/UaiTableTh&gt;
+            &lt;UaiTableTh justifyContent=&quot;right&quot;&gt;Itens&lt;/UaiTableTh&gt;
+          &lt;/UaiTableRow&gt;
+        &lt;/UaiTableHeader&gt;
+        &lt;UaiTableBody&gt;
+          {ROWS.map((row) =&gt; (
+            &lt;UaiTableRow key={row.id} clickable onUaiRowClick={() =&gt; setLastClicked(row.name)}&gt;
+              &lt;UaiTableCell&gt;{row.name}&lt;/UaiTableCell&gt;
+              &lt;UaiTableCell&gt;{row.created}&lt;/UaiTableCell&gt;
+              &lt;UaiTableCell justifyContent=&quot;right&quot;&gt;{row.id * 10}&lt;/UaiTableCell&gt;
+            &lt;/UaiTableRow&gt;
+          ))}
+        &lt;/UaiTableBody&gt;
+      &lt;/UaiTable&gt;
+      {lastClicked &amp;&amp; (
+        &lt;UaiTypo tag=&quot;p&quot; variant=&quot;body-sm&quot; margin={false}&gt;
+          Última linha clicada via &lt;code&gt;uaiRowClick&lt;/code&gt;: {lastClicked}
+        &lt;/UaiTypo&gt;
+      )}
+    &lt;/div&gt;
+  );
+};</code></pre>
               
             </div>
             <div class="note ok">
@@ -270159,6 +270316,67 @@ export const UaiTypo = createComponent({
               <pre><code>const WithSelectionNoBulkBar = () =&gt; &lt;SelectionTable bulk={false} /&gt;;</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Complete With Toolbar And Pagination</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const CompleteWithToolbarAndPagination = () =&gt; (
+  &lt;CompleteTableDemo columns=&quot;var(--uai-spacing-8xl) minmax(0, 2.5fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) var(--uai-spacing-8xl)&quot; /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Narrow Scroll Sticky Columns</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NarrowScrollStickyColumns = () =&gt; (
+  &lt;div
+    style={{
+      maxWidth: &#39;calc(var(--uai-width-sidebar) * 2)&#39;,
+      border: &#39;var(--uai-border-width-default) solid var(--uai-border-default)&#39;,
+      &#39;--uai-table-min-width&#39;: &#39;var(--uai-width-content)&#39;,
+    }}
+  &gt;
+    &lt;CompleteTableDemo columns=&quot;var(--uai-spacing-8xl) 2.5fr 1.5fr 1fr 1fr var(--uai-spacing-8xl)&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Large Density</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const LargeDensity = () =&gt; (
+  &lt;UaiTable columns=&quot;2fr 2fr 1fr&quot; size=&quot;large&quot; label=&quot;Tabela em densidade large&quot;&gt;
+    &lt;UaiTableHeader&gt;
+      &lt;UaiTableRow&gt;
+        &lt;UaiTableTh&gt;Nome&lt;/UaiTableTh&gt;
+        &lt;UaiTableTh&gt;Criado em&lt;/UaiTableTh&gt;
+        &lt;UaiTableTh justifyContent=&quot;right&quot;&gt;Itens&lt;/UaiTableTh&gt;
+      &lt;/UaiTableRow&gt;
+    &lt;/UaiTableHeader&gt;
+    &lt;UaiTableBody&gt;
+      {ROWS.map((row) =&gt; (
+        &lt;UaiTableRow key={row.id} clickable&gt;
+          &lt;UaiTableCell&gt;{row.name}&lt;/UaiTableCell&gt;
+          &lt;UaiTableCell&gt;{row.created}&lt;/UaiTableCell&gt;
+          &lt;UaiTableCell justifyContent=&quot;right&quot;&gt;{row.id * 10}&lt;/UaiTableCell&gt;
+        &lt;/UaiTableRow&gt;
+      ))}
+    &lt;/UaiTableBody&gt;
+  &lt;/UaiTable&gt;
+);</code></pre>
+              
+            </div>
         </div>
     
         <div class="panel panel-docs">
@@ -270179,11 +270397,21 @@ import * as TableStories from &#39;./uai-table.stories&#39;;
 # Table
 
 Tabela de dados composta por primitivas: `uai-table`, `uai-table-header`, `uai-table-body`, `uai-table-row`, `uai-table-th` e `uai-table-cell`.
-A tabela cuida de layout, tokens `--uai-*` e semântica (`role=&quot;table&quot;`, `row`, `columnheader`, `cell`). Controles como checkbox, avatar e botões ficam por conta de quem usa, compostos dentro das células.
+A composição completa inclui `slot=&quot;toolbar&quot;` (busca e filtros), `slot=&quot;footer&quot;` (`uai-pagination`), altura fixa de linha (`default` e `large`) e colunas laterais fixas (`sticky=&quot;left&quot;` e `sticky=&quot;right&quot;`) em scroll horizontal.
+
+&lt;Canvas of={TableStories.CompleteWithToolbarAndPagination} /&gt;
+
+&lt;Source of={TableStories.CompleteWithToolbarAndPagination} /&gt;
+
+## Playground
 
 &lt;Canvas of={TableStories.Playground} /&gt;
 
 &lt;Controls of={TableStories.Playground} /&gt;
+
+## Scroll horizontal com colunas fixas
+
+&lt;Canvas of={TableStories.NarrowScrollStickyColumns} /&gt;
 
 ## Colunas
 
@@ -270197,9 +270425,15 @@ Com `sortable`, `uai-table-th` vira um botão e emite `uaiTableSort` com a próx
 
 ## Linhas clicáveis
 
-`clickable` dá hover, foco por teclado e ativação com Enter ou Espaço. O evento é o `click` nativo da linha.
+`clickable` dá hover, foco por teclado e ativação com Enter ou Espaço. Use o evento `uaiRowClick`, que ignora automaticamente cliques em controles interativos internos (checkbox, botões e links).
 
 &lt;Canvas of={TableStories.Clickable} /&gt;
+
+## Densidade (`default` e `large`)
+
+As linhas possuem altura fixa por token (`default` usa `--uai-sizing-5xl`; `large` usa `calc(--uai-sizing-5xl + --uai-sizing-sm)`).
+
+&lt;Canvas of={TableStories.LargeDensity} /&gt;
 
 ## Seleção em massa
 
@@ -272079,7 +272313,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -274213,7 +274447,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -276188,7 +276422,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -278362,7 +278596,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });
@@ -280376,7 +280610,7 @@ export const UaiTableRow = createComponent({
     tagName: &#39;uai-table-row&#39;,
     elementClass: UaiTableRowElement,
     react: React,
-    events: {},
+    events: { onUaiRowClick: &#39;uaiRowClick&#39; },
     defineCustomElement: defineUaiTableRow,
     transformTag
 });

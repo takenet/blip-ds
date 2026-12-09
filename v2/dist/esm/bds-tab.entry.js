@@ -23,10 +23,10 @@ const Tab = class {
     }
     render() {
         const bold = this.isActive ? 'bold' : 'regular';
-        return (h(Host, { key: 'c95b4b93375b6646eaa11d5cd015848af910e1b6', class: {
+        return (h(Host, { key: '4756d0526ed5f8e5bc57a2c2905605331417a2f5', class: {
                 'bds-tab': true,
                 ['bds-tab--selected']: this.isActive,
-            }, onClick: this.onClick.bind(this) }, h("div", { key: '29037b5c3f64dc989e904119a35897babb67a01a', class: "bds-tab__text" }, h("bds-typo", { key: '197ae1fa6dbf2e417b241ed8d3ce93381ed81dab', variant: "fs-16", bold: bold }, this.label))));
+            }, onClick: this.onClick.bind(this) }, h("div", { key: 'b652eeebea6838450fbd65fe3b95762147034359', class: "bds-tab__text" }, h("bds-typo", { key: 'f374fcda97a94b852b7eddef5ece404b1d4207d4', variant: "fs-16", bold: bold }, this.label))));
     }
 };
 Tab.style = tabCss();

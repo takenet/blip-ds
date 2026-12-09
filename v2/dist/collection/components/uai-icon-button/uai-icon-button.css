@@ -178,8 +178,14 @@
 }
 .icon-button--ghost {
   --icon-button-bg: transparent;
-  --icon-button-bg-hover: var(--uai-action-outline-hover, #f2f3f3);
-  --icon-button-bg-pressed: var(--uai-action-outline-pressed, #e4e6e7);
+  --icon-button-bg-hover: var(
+    --uai-icon-button-ghost-hover-bg,
+    var(--uai-action-outline-hover, #f2f3f3)
+  );
+  --icon-button-bg-pressed: var(
+    --uai-icon-button-ghost-pressed-bg,
+    var(--uai-action-outline-pressed, #e4e6e7)
+  );
 }
 .icon-button--ghost.icon-button--color-primary, .icon-button--ghost.icon-button--color-content {
   --icon-button-fg: var(--uai-content-primary, #242729);

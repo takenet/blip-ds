@@ -9,7 +9,7 @@ const ExpansionPanel = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '87ed91f3f37290f163e981d2f5ee23566f225e2b' }, index.h("slot", { key: '1a2cf949784bba7434f0a6d8af19e1cd04ec10f7' })));
+        return (index.h(index.Host, { key: '0fe5cc4612a70ee90b85d6e91c381e0b20ae330f' }, index.h("slot", { key: '902809c3f52c8c94dddf6a9071759481d7b7eb00' })));
     }
 };
 ExpansionPanel.style = expansionPanelCss();

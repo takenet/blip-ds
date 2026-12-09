@@ -105,7 +105,7 @@ const Icon = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: '836ba8f6e892035da206d393a5f8acb3b140c71a', role: "img", class: {
+        return (index.h(index.Host, { key: '73ede39fe2bf030f68a2ee1a05a9e2899c490c1a', role: "img", class: {
                 'bds-icon': true,
                 [`bds-icon__size--${this.size}`]: true,
             } }, this.svgContent ? (index.h("div", { class: {

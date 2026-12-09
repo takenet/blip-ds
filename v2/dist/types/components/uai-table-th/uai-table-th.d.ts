@@ -14,6 +14,8 @@ export declare class UaiTableTh {
     sortDirection?: UaiTableSortDirection;
     /** Horizontal alignment of the title. Use right for numbers and center for controls; avoid mixing alignments in one column. */
     justifyContent?: UaiTableThJustify;
+    /** Pins the header cell to the left or right edge during horizontal scroll. Use left for the select-all checkbox and right for the actions column. */
+    sticky?: 'left' | 'right';
     /** Accessible name of the sort button when the title is not enough. Use a short action; pair with sortable; avoid repeating the direction. */
     sortLabel?: string;
     /** Emitted when the sort button is activated. detail: the next direction, ascending or descending. The consumer updates sortDirection. */

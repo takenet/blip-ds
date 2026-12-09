@@ -596,7 +596,7 @@ const BdsdatepickerSingle = class {
             }, onClick: () => this.selectDate(item), variant: "fs-14" }, item.date))))));
     }
     render() {
-        return (h("div", { key: '776d81b4d2f4c237f0cf25355a192100fbb8cd8c', class: { datepicker__calendar: true } }, h("div", { key: 'f4f1093d419bcb80023afa15229ee60c1f20a129', class: { datepicker__calendar__selectDate: true } }, h("bds-icon", { key: '6eec62af77c26e5264a6a40eb3d1078fef04f649', class: {
+        return (h("div", { key: 'cce72622f1ab92ae206c6857b1574326517c8b45', class: { datepicker__calendar: true } }, h("div", { key: '3b63a5bdbe0ccefac1e3915559895e6312c78c88', class: { datepicker__calendar__selectDate: true } }, h("bds-icon", { key: 'c83a16a064052c6d44ca96f97a9c46943003c0d1', class: {
                 [`arrow-left`]: true,
                 [`arrow-left__disable`]: fillDayList(this.monthsSlide[0].days[this.monthsSlide[0].days.length - 1]) <
                     fillDayList(this.startDate),
@@ -604,11 +604,11 @@ const BdsdatepickerSingle = class {
             }, name: "arrow-left", theme: "outline", size: "small", onClick: () => this.prevMonth(), dataTest: this.dtButtonPrev }), [
             this.renderSelectData(this.months, this.monthActivated, 'months'),
             this.renderSelectData(this.years, this.yearActivated, 'years'),
-        ], h("bds-icon", { key: 'f23dfa7d3d36232d62eb997f8c2a7468e967fbf0', class: {
+        ], h("bds-icon", { key: 'a62996ea226d3239c01f0942cea06558f0804c13', class: {
                 [`arrow-right`]: true,
                 [`arrow-right__disable`]: fillDayList(this.monthsSlide[2].days[0]) > fillDayList(this.endDate),
                 datepicker__calendar__selectDate__icon: true,
-            }, name: "arrow-right", theme: "outline", size: "small", onClick: () => this.nextMonth(), dataTest: this.dtButtonNext })), h("div", { key: 'c343c57fb93f60616c8bcc82e9474a19da84322b' }, h("div", { key: '83c5083ff2e16c002e7c4ca0a5e42e8f980e6e38', class: { datepicker__calendar__week: true } }, this.week.map((item, idx) => (h("bds-typo", { variant: "fs-14", key: idx, class: `datepicker__calendar__week__day` }, item.charAt(0))))), h("div", { key: '05f2b736327717126dd048cbd9dabd4df6536be2', class: { datepicker__calendar__car: true } }, h("div", { key: 'a67951eae876ba247837ec20b9ade048edf4909b', class: {
+            }, name: "arrow-right", theme: "outline", size: "small", onClick: () => this.nextMonth(), dataTest: this.dtButtonNext })), h("div", { key: '5596d1fbb4494428a68c23bfc266922a7ecef8cc' }, h("div", { key: '451a56ec8e60e59dc447909a03c27a1e32400c4a', class: { datepicker__calendar__week: true } }, this.week.map((item, idx) => (h("bds-typo", { variant: "fs-14", key: idx, class: `datepicker__calendar__week__day` }, item.charAt(0))))), h("div", { key: 'def4d62a3d722dd9c80e87c197291802dc1a694f', class: { datepicker__calendar__car: true } }, h("div", { key: '7a6b85d4b3fdb4ab23d760f750a122ac46b276a5', class: {
                 datepicker__calendar__car__slide: true,
                 animate__prev: this.animatePrev,
                 animate__next: this.animateNext,

@@ -4,7 +4,7 @@ import { h } from "@stencil/core";
  */
 export class BdsModalAction {
     render() {
-        return (h("div", { key: '132717e5822ff9998d31e2ecfcc273874956fe60', class: "modal__action" }, h("slot", { key: 'a81e8da7e168fb7f2ed6d35963ce8e4fd4ce4483' })));
+        return (h("div", { key: '5d63399eb5ddcedf17e8ac3e64db323bb35cb4a8', class: "modal__action" }, h("slot", { key: '61f87f7d2d46a1860a0fd14ce73e9260960360f8' })));
     }
     static get is() { return "bds-modal-action"; }
     static get encapsulation() { return "shadow"; }

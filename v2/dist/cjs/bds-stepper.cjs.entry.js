@@ -79,7 +79,7 @@ const BdsStepper = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: '5f7f109e1f7992b0a8e2af59b0869b919bedafe5', class: "stepper__container" }, index.h("slot", { key: 'ad68cccc44aa66e004b49371ed34e3c4a1d80b4d' })));
+        return (index.h(index.Host, { key: 'c19d5a9adf84d34d8642847b92d118410c906d0f', class: "stepper__container" }, index.h("slot", { key: '0c0cbebb68f1a50ee6aaf90ceade7d114f9aff61' })));
     }
     get el() { return index.getElement(this); }
 };

@@ -67,7 +67,7 @@ const AccordionHeader = class {
         }
     }
     render() {
-        return (h("div", { key: 'ce8c98427b02db6c68007f16f160df27b55ca430', onClick: this.toggleHeader, class: { accordion_header: true }, "data-test": this.dataTest }, this.avatarName || this.avatarThumb ? (h("bds-avatar", { name: this.avatarName, thumbnail: this.avatarThumb, size: "extra-small" })) : (this.icon && h("bds-icon", { size: "x-large", name: this.icon, color: this.iconColor })), this.accordionTitle && (h("bds-typo", { key: '645d31efd75f7929b96ede9547fe855884e68672', bold: "bold", variant: "fs-16", "line-height": "double" }, this.accordionTitle)), h("slot", { key: '6478d204145ff0d43afc798ce44f81f74d9b96e7' }), h("bds-icon", { key: 'd27140d9179655a4f882736fc9b422dd27fa98ee', class: {
+        return (h("div", { key: '221a2b64b8b8a933e041afa8ac134f04d01a4908', onClick: this.toggleHeader, class: { accordion_header: true }, "data-test": this.dataTest }, this.avatarName || this.avatarThumb ? (h("bds-avatar", { name: this.avatarName, thumbnail: this.avatarThumb, size: "extra-small" })) : (this.icon && h("bds-icon", { size: "x-large", name: this.icon, color: this.iconColor })), this.accordionTitle && (h("bds-typo", { key: '092f0fb04ed7791426f2d84bc3e6c4effedbcc8c', bold: "bold", variant: "fs-16", "line-height": "double" }, this.accordionTitle)), h("slot", { key: 'c793f18926ba74fdca778ec1257e3f3c1e7896bc' }), h("bds-icon", { key: '82c7bd70efa8783a04c195121d32186f1f1a2bf4', class: {
                 accButton: true,
                 accButton__isopen: this.isOpen,
                 accButton__isfocus: this.btToggleIsfocus,

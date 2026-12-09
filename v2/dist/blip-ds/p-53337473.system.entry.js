@@ -1,5 +1,0 @@
-System.register(["./p-DuRf6Kv_.system.js"],(function(t){"use strict";var n,a,e;return{setters:[function(t){n=t.r;a=t.h;e=t.H}],execute:function(){var i=function(){return":host{display:block;width:100%;min-width:0;color:var(--uai-content-secondary, #5f676d)}"};var r=t("uai_card_subtitle",/** @class */function(){function t(t){n(this,t);
-/**
-                     * Text rendered as the card subtitle.
-                     * Use for secondary context such as timestamps or scope; pair with `UaiCardTitle`; avoid duplicating the default slot.
-                     */this.text=""}t.prototype.render=function(){return a(e,{key:"4b95583b519abada2903e47405020edd1e42739b"},a("uai-typo",{key:"1cafa6299d049b2a3960b6b5552b7ad1015c798d",variant:"body-base",tag:"p",bold:"regular",margin:false},this.text?this.text:a("slot",null)))};return t}());r.style=i()}}}));

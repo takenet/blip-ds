@@ -15,7 +15,7 @@ export class UaiCardTitle {
         this.text = '';
     }
     render() {
-        return (h(Host, { key: '5215a8f608aed8f332c9f816c91e76a1bd9cc5a1' }, h("uai-typo", { key: '85256762f7354c0a6137b1bfb516a56fa82bebb8', class: "card-title__text", variant: "title", tag: "h4", bold: "medium", margin: false }, this.text ? this.text : h("slot", null))));
+        return (h(Host, { key: 'ac431ddaa61686435bc750895a40dd924304f79f' }, h("uai-typo", { key: '0461755d051588a7c3a2fa49b269e5a56391c4e1', class: "card-title__text", variant: "title", tag: "h4", bold: "medium", margin: false }, this.text ? this.text : h("slot", null))));
     }
     static get is() { return "uai-card-title"; }
     static get encapsulation() { return "shadow"; }
