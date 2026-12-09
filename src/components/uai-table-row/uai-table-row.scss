@@ -23,10 +23,14 @@
 
 :host([selected]) {
   --uai-table-row-overlay: var(--uai-overlay-selected, #{$uai-overlay-selected});
+  --uai-icon-button-ghost-hover-bg: var(--uai-overlay-hover, #{$uai-overlay-hover});
+  --uai-icon-button-ghost-pressed-bg: var(--uai-overlay-pressed, #{$uai-overlay-pressed});
 }
 
 :host(:hover[clickable]) {
   --uai-table-row-overlay: var(--uai-action-outline-hover, #{$uai-action-outline-hover});
+  --uai-icon-button-ghost-hover-bg: var(--uai-overlay-hover, #{$uai-overlay-hover});
+  --uai-icon-button-ghost-pressed-bg: var(--uai-overlay-pressed, #{$uai-overlay-pressed});
   cursor: pointer;
 }
 
@@ -36,6 +40,8 @@
 
 :host([variant='bar']) {
   --uai-table-row-overlay: transparent;
+  --uai-icon-button-ghost-hover-bg: var(--uai-overlay-hover, #{$uai-overlay-hover});
+  --uai-icon-button-ghost-pressed-bg: var(--uai-overlay-pressed, #{$uai-overlay-pressed});
 
   position: sticky;
   left: 0;
