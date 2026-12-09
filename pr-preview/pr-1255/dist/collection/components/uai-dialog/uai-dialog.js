@@ -1,5 +1,6 @@
 import { Host, h } from "@stencil/core";
 import { warnLegacyValue } from "../../utils/deprecation";
+import { lockScroll, unlockScroll } from "../../utils/scroll-lock";
 const VARIANTS = ['system', 'info', 'success', 'warning', 'error'];
 const ICONS = {
     system: 'message-ballon',
@@ -7,22 +8,6 @@ const ICONS = {
     success: 'checkball',
     warning: 'warning',
     error: 'error',
-};
-let scrollLocks = 0;
-let previousOverflow = '';
-const lockScroll = () => {
-    if (scrollLocks++ === 0) {
-        previousOverflow = document.body.style.getPropertyValue('overflow');
-        document.body.style.setProperty('overflow', 'hidden');
-    }
-};
-const unlockScroll = () => {
-    if (scrollLocks > 0 && --scrollLocks === 0) {
-        if (previousOverflow)
-            document.body.style.setProperty('overflow', previousOverflow);
-        else
-            document.body.style.removeProperty('overflow');
-    }
 };
 /**
  * Feedback and confirmation dialog with a semantic header, concise message and action buttons.
@@ -138,10 +123,10 @@ export class UaiDialog {
         const variant = VARIANTS.includes(this.variant) ? this.variant : 'system';
         const iconName = this.icon || ICONS[variant];
         const urgent = variant === 'warning' || variant === 'error';
-        return (h(Host, { key: '7ff8405e135c7d2cff8e6f67c6be9b9d6b6b17b7' }, h("dialog", { key: '5efd186f1651e0fef647545128a8cae5cfaeb0fa', ref: (el) => (this.dialogEl = el), class: {
+        return (h(Host, { key: '5a999e7a3ad52481e9eff45f817595f111986e84' }, h("dialog", { key: '81560f0765959efb928ae740d733075da139abbe', ref: (el) => (this.dialogEl = el), class: {
                 dialog__backdrop: true,
                 'dialog__backdrop--open': this.open,
-            }, part: "dialog", role: urgent ? 'alertdialog' : undefined, "aria-label": this.heading ? undefined : this.label, "aria-labelledby": this.heading ? 'dialog-title' : undefined, "aria-describedby": "dialog-message", onCancel: this.onCancel, onClose: this.onNativeClose }, h("div", { key: 'c521f41fc894300196986c9a249b40b41e83297b', class: "outzone", onClick: this.onOutzoneClick, "data-test": this.dtOutzone }), h("div", { key: '9d20f684fda84735db34a486efbb8e016bfe5378', class: "dialog", part: "panel", "data-test": this.dataTest }, h("div", { key: '822abbf23a47e19cc4c36006822e8c0afa4e497c', class: { dialog__header: true, [`dialog__header--${variant}`]: true }, part: "header" }, h("uai-icon", { key: '60e171e376676fdadf5b3a724759f4a97b966fa7', class: "dialog__icon", part: "icon", name: iconName, size: "medium", "aria-hidden": "true" }), this.heading && (h("uai-typo", { key: 'ab97c3637bb0b7bd79d10b49b7af780a00e60735', id: "dialog-title", class: "dialog__title", part: "title", tag: "h2", variant: "title-md", bold: "semibold", margin: false }, this.heading))), h("div", { key: '137d678e5ed877af402bf994cdf2679665278b1d', id: "dialog-message", class: "dialog__body", part: "body" }, h("uai-typo", { key: '0fb2b7c2ed0f6a770c22ff887020d694abcc8076', class: "dialog__message", tag: "p", variant: "body-base", margin: false }, h("slot", { key: 'ce89b5d5fbf7d84415dacc060c706df1a2a55ee1' }, this.message))), h("div", { key: '74593df8cb495286532e0246bcd8ef4acf5faac3', class: { dialog__actions: true, 'dialog__actions--empty': !this.hasActions }, part: "actions" }, h("slot", { key: 'c3ae1c025d3dc6c64c8fe8e65586dd14a5aea3b2', name: "actions", onSlotchange: this.onActionsSlotChange }))))));
+            }, part: "dialog", role: urgent ? 'alertdialog' : undefined, "aria-label": this.heading ? undefined : this.label, "aria-labelledby": this.heading ? 'dialog-title' : undefined, "aria-describedby": "dialog-message", onCancel: this.onCancel, onClose: this.onNativeClose }, h("div", { key: '0346df162de325732688fa44170c44f7f974a239', class: "outzone", onClick: this.onOutzoneClick, "data-test": this.dtOutzone }), h("div", { key: '5c434e818b5f4b96df90af24b820b5aedac9892f', class: "dialog", part: "panel", "data-test": this.dataTest }, h("div", { key: '9cb7508fe157023a0f7ca74ac54463102f0a0fb3', class: { dialog__header: true, [`dialog__header--${variant}`]: true }, part: "header" }, h("uai-icon", { key: '45681f74ef661e7c7a9280749284b602b8b51572', class: "dialog__icon", part: "icon", name: iconName, size: "medium", "aria-hidden": "true" }), this.heading && (h("uai-typo", { key: 'f52513ba38e7ed43544923ae2bc55facec43018b', id: "dialog-title", class: "dialog__title", part: "title", tag: "h2", variant: "title-md", bold: "semibold", margin: false }, this.heading))), h("div", { key: 'caa2ded1eebfab06283825ec868f4efd29d3280d', id: "dialog-message", class: "dialog__body", part: "body" }, h("uai-typo", { key: 'ac089693af4fa61c0b442d81b92613630b8c1eba', class: "dialog__message", tag: "p", variant: "body-base", margin: false }, h("slot", { key: 'bb43e2b4e801dd9c7da55bb597f1b3c1bf63238c' }, this.message))), h("div", { key: '7fea699709524ba1717cba3717a33ab699c46bbe', class: { dialog__actions: true, 'dialog__actions--empty': !this.hasActions }, part: "actions" }, h("slot", { key: '21d9a89177f6c5a220f47c6a77be027ca5f13cb5', name: "actions", onSlotchange: this.onActionsSlotChange }))))));
     }
     static get is() { return "uai-dialog"; }
     static get encapsulation() { return "shadow"; }
