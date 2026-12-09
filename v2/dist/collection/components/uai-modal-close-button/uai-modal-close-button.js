@@ -16,10 +16,10 @@ export class UaiModalCloseButton {
         this.dtButton = null;
     }
     render() {
-        return (h(Host, { key: '1f3d238df4932d687b769bd3c5966b99955dcf7d' }, h("div", { key: 'c46405658166308349614ee3a59818cf01e1c649', class: {
+        return (h(Host, { key: '864b9290a5c50766b51551044a82f561eb74be67' }, h("div", { key: 'e01c22be890ee99fc905372a692a14311b13c730', class: {
                 'modal__close__button-icon': true,
                 'modal__close__button-icon--active': this.active,
-            } }, h("button", { key: '2a0818196b3681644991df63a62059b102c53aa7', type: "button", class: "modal__close__button", part: "button", "aria-label": this.label, "data-test": this.dtButton, disabled: !this.active }, h("uai-icon", { key: '105a7a9e60f3b70c632fc7e19eed04dccb7d88ca', name: "close", size: "medium", "aria-hidden": "true" })))));
+            } }, h("button", { key: 'bc460d81a23d282461fc8368017bf89ef211c7a6', type: "button", class: "modal__close__button", part: "button", "aria-label": this.label, "data-test": this.dtButton, disabled: !this.active }, h("uai-icon", { key: '2f7b203ebc6ac3e3de68bcf480d3408feab03997', name: "close", size: "medium", "aria-hidden": "true" })))));
     }
     static get is() { return "uai-modal-close-button"; }
     static get encapsulation() { return "shadow"; }

@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 var deprecation = require('./deprecation-DQqFZBv-.js');
 var uaiFormControl = require('./uai-form-control-B_Rr3WRq.js');
 
@@ -31382,12 +31382,12 @@ const UaiRichText = class {
         const success = this.success && !invalid;
         const message = this.message();
         const enabled = this.features();
-        return (index.h(index.Host, { key: '6de3226e2596368f724745065a2f895618eb5767', "aria-disabled": disabled ? 'true' : null, class: {
+        return (index.h(index.Host, { key: '8ce0a86898d3f1f494353f016d49d5507ba6d353', "aria-disabled": disabled ? 'true' : null, class: {
                 'uai-rich-text--danger': invalid,
                 'uai-rich-text--success': success,
                 'uai-rich-text--disabled': disabled,
                 'uai-rich-text--readonly': this.readonly && !disabled,
-            } }, index.h("div", { key: '4ddef55038cb5d485d486a61c51d2ce5821b4635', class: "rich-text" }, this.label && (index.h("span", { key: 'd764f4278982502a0f5d6a1e25486c910ab9e621', id: `${this.id}-label`, class: "rich-text__label" }, index.h("uai-typo", { key: '6199d68ee45e61511062ac59b8810f7d5d96bb3a', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), index.h("div", { key: 'e2667e419e63c5b1f2bb4d9eec59183b7fe9e4d4', class: "rich-text__control", part: "input-container" }, !this.readonly && enabled.size > 0 && this.renderToolbar(enabled, disabled), index.h("div", { key: 'b1096ccd9eca7915a65d0d0ab85aebe7737ef282', class: "rich-text__editor", part: "editor", ref: (element) => (this.editorEl = element), style: Object.assign(Object.assign({}, (this.minHeight !== undefined ? { minHeight: `${this.minHeight}px` } : {})), (this.maxHeight !== undefined ? { maxHeight: `${this.maxHeight}px` } : {})) })), message && (index.h("div", { key: 'caec6fd9003dac36ec07c03b048ebb23ae3c00e9', id: `${this.id}-message`, class: "rich-text__message", part: "input__message" }, index.h("uai-typo", { key: '207f41c1cd6f6e93eec4c439cb7513e6b33be70d', variant: "caption", tag: "span", margin: false }, message))))));
+            } }, index.h("div", { key: 'eca77245afbec6cbdebdf886e51e831d07a423ed', class: "rich-text" }, this.label && (index.h("span", { key: 'ef7946519f89da417fb4e6e1770d866f4bd6c0c7', id: `${this.id}-label`, class: "rich-text__label" }, index.h("uai-typo", { key: '83014f5fbf34884a8b158cc43e4431e5910b2a58', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), index.h("div", { key: '36276de7cf981f357741f84191f2e61ef4227da6', class: "rich-text__control", part: "input-container" }, !this.readonly && enabled.size > 0 && this.renderToolbar(enabled, disabled), index.h("div", { key: '8adaf91df85d67277e404b0c2aeb1cce25dbb6b7', class: "rich-text__editor", part: "editor", ref: (element) => (this.editorEl = element), style: Object.assign(Object.assign({}, (this.minHeight !== undefined ? { minHeight: `${this.minHeight}px` } : {})), (this.maxHeight !== undefined ? { maxHeight: `${this.maxHeight}px` } : {})) })), message && (index.h("div", { key: '0d72b39616fe8e74fb7b9a4632f1310a9dea4517', id: `${this.id}-message`, class: "rich-text__message", part: "input__message" }, index.h("uai-typo", { key: '2da3b929e451d90cbd74a179958fdcca3afb6959', variant: "caption", tag: "span", margin: false }, message))))));
     }
     static get delegatesFocus() { return true; }
     static get formAssociated() { return true; }

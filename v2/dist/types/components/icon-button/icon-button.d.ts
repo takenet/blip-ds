@@ -9,6 +9,9 @@ export type IconButtonVariantMap = {
     [key in IconButtonVariant]: string;
 };
 export type ButtonIconTheme = 'outline' | 'solid';
+/**
+ * @deprecated Use `uai-icon-button` instead.
+ */
 export declare class IconButton {
     /**
      * 	If true, the base button will be disabled.

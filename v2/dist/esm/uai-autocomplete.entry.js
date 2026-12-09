@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-B3G05Lxx.js';
+import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
 import { w as warnOnce } from './deprecation-B4L0JRQZ.js';
 import { U as UaiFormControl } from './uai-form-control-BkRP7pRQ.js';
 import { U as UaiOverlay } from './uai-overlay-bjQqTWyB.js';

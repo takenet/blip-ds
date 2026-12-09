@@ -1,1 +1,1 @@
-import{T as o,d as s}from"./p-BHNh31_D.js";const p=o,r=s;export{p as BdsTypo,r as defineCustomElement}
+import{T as o,d as p}from"./p-pfo-0zr-.js";const r=o,s=p;export{r as BdsTypo,s as defineCustomElement}

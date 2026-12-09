@@ -103,7 +103,7 @@ export class Icon {
         }
     }
     render() {
-        return (h(Host, { key: '736f97a99d0c02127590a5899a12af14da182ae4', role: "img", class: {
+        return (h(Host, { key: '836ba8f6e892035da206d393a5f8acb3b140c71a', role: "img", class: {
                 'bds-icon': true,
                 [`bds-icon__size--${this.size}`]: true,
             } }, this.svgContent ? (h("div", { class: {

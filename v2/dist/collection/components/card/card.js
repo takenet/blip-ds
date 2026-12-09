@@ -1,4 +1,7 @@
 import { Host, h } from "@stencil/core";
+/**
+ * @deprecated Use `uai-card` instead.
+ */
 export class Card {
     constructor() {
         /**
@@ -80,12 +83,12 @@ export class Card {
         const styleHost = {
             width: this.width,
         };
-        return (h(Host, { key: '0d46f0f2c52a3e30de85387b21541723274a1578', style: styleHost }, h("bds-paper", { key: 'b2c1ba8f7614c9e9e0015adc6c4dab3662c5b534', border: this.clickable ? false : true, elevation: this.elevation, class: {
+        return (h(Host, { key: 'd644613b7484786d4b6b18d2e390e94031b6ff9b', style: styleHost }, h("bds-paper", { key: 'd99b8229daec036ab5846a2c9f0f067d55e68733', border: this.clickable ? false : true, elevation: this.elevation, class: {
                 card: true,
                 card_hover: this.clickable,
                 card_hover_selectable: this.isHovered && this.selectable ? true : false,
                 card_hover_pressed: this.isHovered && this.selectable ? true : false
-            }, height: this.height, width: this.width, bgColor: this.bgColor, "data-test": this.dataTest, "border-color": this.borderColor ? this.borderColor : 'border-1' }, h("div", { key: 'f3dc914187c3d3cffcdfd5a8c5af6549848c7f0a', tabindex: "0", class: "focus", onKeyDown: this.handleKeyDown.bind(this) }), h("bds-grid", { key: '4c6f8440a29a9f3ebec8db85724fd23cc4c18174', xxs: "12", direction: "column", gap: "2", padding: "2" }, h("slot", { key: '9e5e25fa2d45089149aa34d9f2de6fb4af6d4e9d' })))));
+            }, height: this.height, width: this.width, bgColor: this.bgColor, "data-test": this.dataTest, "border-color": this.borderColor ? this.borderColor : 'border-1' }, h("div", { key: 'f6bf0067bc2da46ca47aa05f23dda2ff11a6e6a3', tabindex: "0", class: "focus", onKeyDown: this.handleKeyDown.bind(this) }), h("bds-grid", { key: 'ecd9efb85ed428171a7a5a4d41de076a5a7bb81d', xxs: "12", direction: "column", gap: "2", padding: "2" }, h("slot", { key: '60f4f153e5d81d642f2909cb445101a75879258b' })))));
     }
     static get is() { return "bds-card"; }
     static get encapsulation() { return "shadow"; }

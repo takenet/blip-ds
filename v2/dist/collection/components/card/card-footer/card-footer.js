@@ -1,4 +1,7 @@
 import { h } from "@stencil/core";
+/**
+ * @deprecated Use `uai-card-footer` instead.
+ */
 export class CardFooter {
     constructor() {
         /**
@@ -7,7 +10,7 @@ export class CardFooter {
         this.align = 'flex-end';
     }
     render() {
-        return (h("bds-grid", { key: '4876073805454a16fd854ea5903be4e8592d14d1', xxs: "12", direction: "row", gap: "2", justifyContent: this.align }, h("slot", { key: 'dbfd35937fbf0c4b28dec8aab2116cbcc6dbcfaa' })));
+        return (h("bds-grid", { key: '2da58e4e3268c34f9011fd5c5456581ce2702c85', xxs: "12", direction: "row", gap: "2", justifyContent: this.align }, h("slot", { key: 'b88611e9875c7fc44966c1773107b65a9d141259' })));
     }
     static get is() { return "bds-card-footer"; }
     static get encapsulation() { return "shadow"; }

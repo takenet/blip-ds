@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 var assetLoader = require('./asset-loader-V9VOI_DA.js');
 require('./asset-config-DPL1kaez.js');
 

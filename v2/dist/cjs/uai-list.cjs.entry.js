@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const uaiListCss = () => `:host{display:block;width:100%}`;
 
@@ -119,7 +119,7 @@ const UaiList = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: '774b1e424e7b248eda02afe3e8b9e7a49ac27cd0', role: this.typeList == 'radio' ? 'radiogroup' : 'list' }, index.h("div", { key: 'f6d44d46ef8cfb06c248d49a9486b8dd4299beae', class: "list" }, this.internalData ? (this.internalData.map((item, idx) => (index.h("uai-list-item", { key: idx, role: this.itemRole, value: item.value, text: item.text, typeList: this.typeList ? this.typeList : item.typeList, secondaryText: item.secondaryText, avatarName: item.avatarName, avatarThumbnail: item.avatarThumbnail, checked: item.checked, icon: item.icon, chips: item.chips, actionsButtons: item.actionsButtons, onUaiChecked: this.changedOptions, onUaiClickActionButtom: this.onClickActionsButtons, dataTest: item.dataTest })))) : (index.h("slot", null)))));
+        return (index.h(index.Host, { key: 'd9d30931412606be57b96468ba11758cc9323bfa', role: this.typeList == 'radio' ? 'radiogroup' : 'list' }, index.h("div", { key: '21a5dd6fdad68ff0046a5971b6040493237af384', class: "list" }, this.internalData ? (this.internalData.map((item, idx) => (index.h("uai-list-item", { key: idx, role: this.itemRole, value: item.value, text: item.text, typeList: this.typeList ? this.typeList : item.typeList, secondaryText: item.secondaryText, avatarName: item.avatarName, avatarThumbnail: item.avatarThumbnail, checked: item.checked, icon: item.icon, chips: item.chips, actionsButtons: item.actionsButtons, onUaiChecked: this.changedOptions, onUaiClickActionButtom: this.onClickActionsButtons, dataTest: item.dataTest })))) : (index.h("slot", null)))));
     }
     get element() { return index.getElement(this); }
     static get watchers() { return {

@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 var assetLoader = require('./asset-loader-V9VOI_DA.js');
 require('./asset-config-DPL1kaez.js');
 
@@ -36,7 +36,7 @@ const BdsLoading = class {
         this.setSvgContent();
     }
     render() {
-        return (index.h(index.Host, { key: '24d037b235de53c0608a34d6c5ba9caafdec183a' }, index.h("div", { key: '587c03a1cdff15384137cd25d236c84f24ba632d', class: "loading-container", "data-test": this.dataTest }, index.h("div", { key: '44be87949c0cb7688fa60b8e3e76c1a71b2d7a36', class: { page_loading: true }, innerHTML: this.svgContent }))));
+        return (index.h(index.Host, { key: '2858e7e3599afd9667191e2a936165844f4120e2' }, index.h("div", { key: 'f097a8cdd6f9fbae965a2d3f4bab99d969901528', class: "loading-container", "data-test": this.dataTest }, index.h("div", { key: '904a3a3e51c7ca9824b46f303257ef14033cb897', class: { page_loading: true }, innerHTML: this.svgContent }))));
     }
 };
 BdsLoading.style = loadingPageCss();

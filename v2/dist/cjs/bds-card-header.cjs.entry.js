@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const cardHeaderCss = () => `:host{width:100%}`;
 
@@ -13,7 +13,7 @@ const CardHeader = class {
         this.align = 'space-between';
     }
     render() {
-        return (index.h("bds-grid", { key: '35e82fd0bef4b8b877ba5872e4e67fe488f361ea', xxs: "12", direction: "row", gap: "1", justifyContent: this.align, alignItems: "center" }, index.h("slot", { key: '23dccd08124c47a7dc509aaf5c6259fd2addac48' })));
+        return (index.h("bds-grid", { key: '9d0392b56f287a7516e46816173f23ae6fe4eca1', xxs: "12", direction: "row", gap: "1", justifyContent: this.align, alignItems: "center" }, index.h("slot", { key: '8665a7b594a760361525d8353858c8fe2ff6749b' })));
     }
 };
 CardHeader.style = cardHeaderCss();

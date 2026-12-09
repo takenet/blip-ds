@@ -1,4 +1,7 @@
 import { h } from "@stencil/core";
+/**
+ * @deprecated Use `uai-card-header` instead.
+ */
 export class CardHeader {
     constructor() {
         /**
@@ -7,7 +10,7 @@ export class CardHeader {
         this.align = 'space-between';
     }
     render() {
-        return (h("bds-grid", { key: '35e82fd0bef4b8b877ba5872e4e67fe488f361ea', xxs: "12", direction: "row", gap: "1", justifyContent: this.align, alignItems: "center" }, h("slot", { key: '23dccd08124c47a7dc509aaf5c6259fd2addac48' })));
+        return (h("bds-grid", { key: '9d0392b56f287a7516e46816173f23ae6fe4eca1', xxs: "12", direction: "row", gap: "1", justifyContent: this.align, alignItems: "center" }, h("slot", { key: '8665a7b594a760361525d8353858c8fe2ff6749b' })));
     }
     static get is() { return "bds-card-header"; }
     static get encapsulation() { return "shadow"; }

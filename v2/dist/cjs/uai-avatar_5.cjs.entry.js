@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 var colorLetter = require('./color-letter-DjbbLSXC.js');
 var uaiFormControl = require('./uai-form-control-B_Rr3WRq.js');
 
@@ -359,11 +359,11 @@ const UaiCheckbox = class {
     }
     render() {
         const disabled = this.effectiveDisabled;
-        return (index.h(index.Host, { key: '086bf883a168aad4654e50dc5298f5ced30e9ffb', "aria-disabled": disabled ? 'true' : null, "aria-invalid": this.invalid ? 'true' : null, class: {
+        return (index.h(index.Host, { key: '9ed38ec6eaf1e607248fb6af5507589462c82aef', "aria-disabled": disabled ? 'true' : null, "aria-invalid": this.invalid ? 'true' : null, class: {
                 'uai-checkbox--disabled': disabled,
                 'uai-checkbox--short': this.size === 'short',
                 'uai-checkbox--tall': this.size === 'tall',
-            } }, index.h("label", { key: '873d2885c1da61675e6433744e70fa1968e62879', class: "checkbox", part: "label" }, index.h("span", { key: 'a72d082c5ebee30e7de3b01ae56617bc22999e45', class: "checkbox__box" }, index.h("input", { key: '20e61db5be79d12ec9c8edd2369890117526334f', id: this.inputId, class: "checkbox__control", part: "control", type: "checkbox", name: this.name, value: this.value, checked: this.checked, disabled: disabled, required: this.required, "aria-checked": this.indeterminate ? 'mixed' : String(this.checked), "aria-required": this.required ? 'true' : null, "aria-label": this.label ? null : this.ariaLabel, "data-test": this.dataTest, onChange: this.onChange, onKeyDown: this.onKeyDown, ref: (input) => (this.nativeInput = input) }), index.h("span", { key: '8bbc8722c7b039d25793061af5ff754c126ca916', class: "checkbox__indicator", part: "indicator", "aria-hidden": "true" })), this.label && index.h("span", { key: 'a916edc2510c3a3eeca5f1fd73488966433706a6', class: "checkbox__text" }, this.label))));
+            } }, index.h("label", { key: '2108568df1225442d6db70c854cf196ca5a2bb8e', class: "checkbox", part: "label" }, index.h("span", { key: '73ba4a927d6d86affa7c35a35bfac89423a13dfe', class: "checkbox__box" }, index.h("input", { key: '9d4069dde79a7b69e6e755127065e156799bfd26', id: this.inputId, class: "checkbox__control", part: "control", type: "checkbox", name: this.name, value: this.value, checked: this.checked, disabled: disabled, required: this.required, "aria-checked": this.indeterminate ? 'mixed' : String(this.checked), "aria-required": this.required ? 'true' : null, "aria-label": this.label ? null : this.ariaLabel, "data-test": this.dataTest, onChange: this.onChange, onKeyDown: this.onKeyDown, ref: (input) => (this.nativeInput = input) }), index.h("span", { key: 'c9439bbf0d8da473bd7fbcd8250942d0679df402', class: "checkbox__indicator", part: "indicator", "aria-hidden": "true" })), this.label && index.h("span", { key: '8c54523503148ac80d417169038b00aa99ccc0f5', class: "checkbox__text" }, this.label))));
     }
     static get delegatesFocus() { return true; }
     static get formAssociated() { return true; }
@@ -574,12 +574,12 @@ const UaiRadio = class {
         var _a;
         const disabled = this.effectiveDisabled;
         const hasVisibleName = !!(this.label || ((_a = this.el.textContent) === null || _a === void 0 ? void 0 : _a.trim()));
-        return (index.h(index.Host, { key: '39bc6a03a226fada4c88e0509f2dcd72aa49e7bb', "aria-disabled": disabled ? 'true' : null, class: {
+        return (index.h(index.Host, { key: '7267327fb06c89f7eda845d209f1e53fc2b358d7', "aria-disabled": disabled ? 'true' : null, class: {
                 'uai-radio--disabled': disabled,
                 'uai-radio--checked': this.checked,
                 'uai-radio--short': this.size === 'short',
                 'uai-radio--tall': this.size === 'tall',
-            } }, index.h("label", { key: '946d73b15ade3ddae4269871c9aa54dec33c3975', class: "radio", part: "label" }, index.h("span", { key: '830edc0e6e96f4804afc1066fd4ad0803ad9a135', class: "radio__control", part: "control" }, index.h("input", { key: '84c4e3901a93cf9f227ab64f2442b8f499732bb9', id: this.inputId, class: "radio__input", part: "input", type: "radio", value: this.value, name: this.isGrouped ? undefined : this.name, checked: this.checked, disabled: disabled, tabIndex: this.groupTabIndex, "aria-label": hasVisibleName ? null : this.ariaLabel, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: this.onKeyDown, ref: (input) => (this.nativeInput = input) }), index.h("span", { key: '5ffcbd76832b84480e5f5ab98523992cadf013d6', class: "radio__dot", "aria-hidden": "true" })), index.h("span", { key: 'ef1382f3397ecf801903f7ea731061bb2136ad6f', class: "radio__text" }, this.label, index.h("slot", { key: '5652d39dbd251c38aa186d79c3f590e8156146dd' })))));
+            } }, index.h("label", { key: '811ccf5feb88498619e3ae7e94a231e7598e056c', class: "radio", part: "label" }, index.h("span", { key: 'cfd6cb6bcc30cf0616c9f25bf2c2ebb138a607bb', class: "radio__control", part: "control" }, index.h("input", { key: 'b341cfb9189943cdba6ee6c02481fda4bb38d1ec', id: this.inputId, class: "radio__input", part: "input", type: "radio", value: this.value, name: this.isGrouped ? undefined : this.name, checked: this.checked, disabled: disabled, tabIndex: this.groupTabIndex, "aria-label": hasVisibleName ? null : this.ariaLabel, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: this.onKeyDown, ref: (input) => (this.nativeInput = input) }), index.h("span", { key: '27e708f68b962e449681f384657fe4478296bc92', class: "radio__dot", "aria-hidden": "true" })), index.h("span", { key: '3cf08c53507f88fef2ff0ee69f0e845df4ad2c0e', class: "radio__text" }, this.label, index.h("slot", { key: '7a14ab239171b7dedd5e004d92a5625eb3b08869' })))));
     }
     static get delegatesFocus() { return true; }
     static get formAssociated() { return true; }
@@ -689,7 +689,7 @@ const UaiSwitch = class {
     }
     render() {
         const size = ['short', 'standard', 'tall'].includes(this.size) ? this.size : 'standard';
-        return (index.h(index.Host, { key: 'f39b4e6c8a75b046a72fad505c73adc38db1cbec', "aria-disabled": this.effectiveDisabled ? 'true' : null }, index.h("label", { key: '25b7c52f485301cce641d0d9d8f1e30738b66dda', class: "switch__label", part: "label" }, index.h("span", { key: 'e8c4d5bc76b2f7f750be08ac4b549e94fb7c3d7b', class: `switch switch--${size}` }, index.h("input", { key: '88ef6b81c1e7de3418de89fa256578feabf0ef90', ref: (input) => (this.nativeInput = input), id: this.refer || this.generatedId, class: "switch__input", part: "control", type: "checkbox", name: this.name, value: this.value, role: "switch", checked: this.checked, disabled: this.effectiveDisabled, "aria-checked": String(this.checked), "aria-label": this.ariaLabel, "data-test": this.dataTest, onChange: this.onChange, onKeyDown: this.onKeyDown }), index.h("span", { key: '55b68cbe3c6147a5f5696ae03532d1b7ca4207ff', class: "switch__track", part: "track", "aria-hidden": "true" }, index.h("span", { key: 'fa8f1b65757897b7656b1251fe47d81dc8ddb3fb', class: "switch__handle", part: "handle" }))), this.label && index.h("span", { key: 'cf055fd29486d92b2073058f401ca5d578014bc4', class: "switch__text" }, this.label))));
+        return (index.h(index.Host, { key: '6643ca16f06f100b04225b7eb3feb4ad82bae4f7', "aria-disabled": this.effectiveDisabled ? 'true' : null }, index.h("label", { key: '99d1738df45b35b40eef74b85aeda4a56ab5d0c6', class: "switch__label", part: "label" }, index.h("span", { key: 'c1f47ed18923b35fc0edcefe31b101a9eb6e22aa', class: `switch switch--${size}` }, index.h("input", { key: '8b9f3a5dbb4a050fead8f0164645674205313fd7', ref: (input) => (this.nativeInput = input), id: this.refer || this.generatedId, class: "switch__input", part: "control", type: "checkbox", name: this.name, value: this.value, role: "switch", checked: this.checked, disabled: this.effectiveDisabled, "aria-checked": String(this.checked), "aria-label": this.ariaLabel, "data-test": this.dataTest, onChange: this.onChange, onKeyDown: this.onKeyDown }), index.h("span", { key: '1b5ec0bee8245f6a8f5ba661055c9d9efc50f2dc', class: "switch__track", part: "track", "aria-hidden": "true" }, index.h("span", { key: '0af7c535be78380f389e17e10a249e182f46aba5', class: "switch__handle", part: "handle" }))), this.label && index.h("span", { key: 'b841b16d5e97a184a3615b84da858e21699552ca', class: "switch__text" }, this.label))));
     }
     static get delegatesFocus() { return true; }
     static get formAssociated() { return true; }
@@ -770,11 +770,11 @@ const UaiTooltip = class {
     }
     render() {
         const position = POSITIONS.find((candidate) => candidate === this.position) || 'left-center';
-        return (index.h(index.Host, { key: '27ca0415b7655dec5581e54df60963d64cd2f8c3' }, index.h("div", { key: '28c4532dfe92ca0c3306de0ffd9bacd66604faf9', class: "tooltip__wrapper" }, index.h("div", { key: 'b4ec27af49ed06aa6fefc1bf8082c414f236e0b7', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), onKeyDown: this.onKeyDown, "data-test": this.dataTest, "aria-describedby": this.tipId }, index.h("slot", { key: '08cadd0293261e03f6c9dc48468d910daef0d6ec' })), index.h("div", { key: '135f2a5c092928bfa3c80f1fe4698006d9457910', id: this.tipId, part: "tip", role: "tooltip", class: {
+        return (index.h(index.Host, { key: '6c30a4836886c38dcd93ebf14b7415453a94a65d' }, index.h("div", { key: 'd1c4d60a0e001318098f0b0f60ad9487a9fb2fff', class: "tooltip__wrapper" }, index.h("div", { key: '87482e34e2c50d0c45be08e67aac6b690ab212a6', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), onKeyDown: this.onKeyDown, "data-test": this.dataTest, "aria-describedby": this.tipId }, index.h("slot", { key: 'd6138885cfc35a70acd0a13824f1a657afd4a765' })), index.h("div", { key: '3eb49353aba6cee9366dfbe11f6c17e245fe1a39', id: this.tipId, part: "tip", role: "tooltip", class: {
                 tooltip__tip: true,
                 [`tooltip__tip--${position}`]: true,
                 'tooltip__tip--visible': this.isVisible,
-            }, style: { maxWidth: this.maxWidthTooltip } }, index.h("uai-typo", { key: 'e81f9763a3f4d33c0ce9c6df5a8d49f6ca270ed0', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify)))));
+            }, style: { maxWidth: this.maxWidthTooltip } }, index.h("uai-typo", { key: 'da01da56ba3ae4076484f49b9d6a6cf8fbe96493', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify)))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

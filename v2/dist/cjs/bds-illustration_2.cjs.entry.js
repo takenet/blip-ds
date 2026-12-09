@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 var assetLoader = require('./asset-loader-V9VOI_DA.js');
 require('./asset-config-DPL1kaez.js');
 
@@ -30,7 +30,7 @@ const BdsIllustration = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: 'de16b8f19d23ac42ad8cd559b6b1734c5254f32d', role: "img", class: {
+        return (index.h(index.Host, { key: '14606b8775c2a97bf2fa82907896d86ec0bf4bd7', role: "img", class: {
                 'bds-illustration': true,
             } }, this.IllustrationContent ? (index.h("img", { draggable: false, src: this.IllustrationContent, onError: () => { this.IllustrationContent = undefined; }, alt: this.alt, "data-test": this.dataTest })) : (index.h("div", { class: "default", "data-test": this.dataTest }))));
     }

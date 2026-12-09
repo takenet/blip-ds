@@ -1,1 +1,1 @@
-import{P as s,d as o}from"./p-604assgj.js";const a=s,p=o;export{a as BdsPaper,p as defineCustomElement}
+import{P as m,d as o}from"./p-C6m-BLZm.js";const s=m,p=o;export{s as BdsPaper,p as defineCustomElement}

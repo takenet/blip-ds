@@ -26,7 +26,7 @@ export class UaiChipTag {
     }
     render() {
         const color = this.resolveColor();
-        return (h(Host, { key: 'da6a551f6873b1e9a54f79ab61a8d12c98ac20c8' }, h("div", { key: '1b37ee1e2760a152df4d8c211ee978fa9a879412', class: { chip: true, [`chip--${color}`]: true }, part: "chip", "data-test": this.dataTest }, this.icon && h("uai-icon", { key: '86584e294e40c5480a6b067a41c6428210481251', class: "chip__icon", size: "x-small", name: this.icon }), h("uai-typo", { key: '97cede61ffb94cf80f71dab98d7c437c8d5c554b', class: "chip__text", tag: "span", variant: "caption", margin: false, noWrap: true }, h("slot", { key: '5ff84c2991a7dfb772327304c6e12c073b0f3290' })))));
+        return (h(Host, { key: 'e1c0f1a59b294fca256525d1b7557307872a2f87' }, h("div", { key: '1cbd74d124fd1b35e40c70df56debd6a1a8e0765', class: { chip: true, [`chip--${color}`]: true }, part: "chip", "data-test": this.dataTest }, this.icon && h("uai-icon", { key: 'c049cf965df6a2b67e1d4112688f7d9709e3a293', class: "chip__icon", size: "x-small", name: this.icon }), h("uai-typo", { key: '520f659e044931c2ce2d1186d46f3b64f8b05e01', class: "chip__text", tag: "span", variant: "caption", margin: false, noWrap: true }, h("slot", { key: '302d685249d7c08493f804ce2c23e91e514ccb49' })))));
     }
     static get is() { return "uai-chip-tag"; }
     static get encapsulation() { return "shadow"; }

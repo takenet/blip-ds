@@ -1,9 +1,9 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 var validations = require('./validations-BrQ_igDv.js');
 var countriesEs_ES = require('./countries-es_ES-BrZr75bu.js');
-var tagName = require('./tag-name-f2wnNW4a.js');
+var tagName = require('./tag-name-Iv4NZpK2.js');
 
 var countries = {
 	"brazil-flag": {

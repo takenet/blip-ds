@@ -17,7 +17,7 @@ export class UaiTableCell {
         const justify = JUSTIFY.find((candidate) => candidate === this.justifyContent) || 'left';
         if (justify !== this.justifyContent)
             warnLegacyValue('uai-table-cell', 'justifyContent', this.justifyContent, justify);
-        return (h(Host, { key: '899f71b5554fe2de1b688990b5396398bf2888bb', role: "cell" }, h("uai-typo", { key: 'fb19788a6f53a22369cf2dac5f71e755131a52c3', tag: "span", variant: "body-base", margin: false }, h("slot", { key: '2aa4791b99dc69c202fec9f5fbbb9940d797f37d' }))));
+        return (h(Host, { key: '153cd6c143ea0825202333571ba9926eaffdc29b', role: "cell" }, h("uai-typo", { key: '7428380b72f1b0aa7abcfcda470205b11ddb84d7', tag: "span", variant: "body-base", margin: false }, h("slot", { key: 'd5fb550d620841025ad07856df1a9401f6b22c1c' }))));
     }
     static get is() { return "uai-table-cell"; }
     static get encapsulation() { return "shadow"; }

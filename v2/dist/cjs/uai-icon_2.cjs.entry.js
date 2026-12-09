@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 var uaiIcons = require('./uai-icons-ccPWG-eM.js');
 var deprecation = require('./deprecation-DQqFZBv-.js');
 var assetConfig = require('./asset-config-DPL1kaez.js');
@@ -88,7 +88,7 @@ const UaiIcon = class {
         if (!known) {
             deprecation.warnOnce('uai-icon', `name:${theme}:${this.name}`, `"${this.name}" is not a ${theme} icon of the UAI icon font.`);
         }
-        return (index.h(index.Host, { key: 'eb1240bd140d69d9273ccc359f55348c47797bd9', class: { [`uai-icon--size-${size}`]: true, [`uai-icon--color-${color}`]: !!color }, role: this.ariaLabel ? 'img' : undefined, "aria-hidden": this.ariaLabel ? undefined : 'true' }, index.h("span", { key: '0cfa6fd0c908f0f559ec50ebb4f83e57c643950b', class: { 'uai-icon': true, [`uai-icon-${theme}-${this.name}`]: known }, style: { '--uai-icon-font-family': `"${ICON_FONT_FAMILY}"` }, part: "glyph", "data-test": this.dataTest })));
+        return (index.h(index.Host, { key: '496c557e8a8bd01ff3ffdb14d289e7cc4b7c7067', class: { [`uai-icon--size-${size}`]: true, [`uai-icon--color-${color}`]: !!color }, role: this.ariaLabel ? 'img' : undefined, "aria-hidden": this.ariaLabel ? undefined : 'true' }, index.h("span", { key: 'a9e74cf698edf71b5a0fb7f751242447e6a49fef', class: { 'uai-icon': true, [`uai-icon-${theme}-${this.name}`]: known }, style: { '--uai-icon-font-family': `"${ICON_FONT_FAMILY}"` }, part: "glyph", "data-test": this.dataTest })));
     }
 };
 UaiIcon.style = uaiIconCss();
@@ -188,7 +188,7 @@ const UaiTypo = class {
         const bold = supported('bold', this.bold, BOLDS, 'regular');
         const letterSpacing = supported('letterSpacing', this.letterSpacing, LETTER_SPACINGS, 'normal');
         const Tag = supported('tag', this.tag, TAGS, 'p');
-        return (index.h(index.Host, { key: '3990e750669d1a0eb7bb537066386a8a294269b4', class: { 'uai-typo--no-wrap': this.noWrap } }, index.h(Tag, { key: 'aac257a3431ac1ccfc6044f0b935b64942006527', class: {
+        return (index.h(index.Host, { key: '699630ab15b9d7ba11b8f74b4e11f8bcb266aab3', class: { 'uai-typo--no-wrap': this.noWrap } }, index.h(Tag, { key: 'c1f27e70219e485050edc6c60d5b3b6dec92e97a', class: {
                 typo: true,
                 [`typo--variant-${variant}`]: true,
                 [`typo--bold-${bold}`]: true,
@@ -197,7 +197,7 @@ const UaiTypo = class {
                 'typo--paragraph': this.paragraph,
                 'typo--italic': this.italic,
                 'typo--no-wrap': this.noWrap,
-            }, part: "uai-typo__text", "data-test": this.dataTest }, index.h("slot", { key: '1a779f38e2aa9a3d6ba4e33604e5dafe160ffabd' }))));
+            }, part: "uai-typo__text", "data-test": this.dataTest }, index.h("slot", { key: '328aed1cc77c326e43163ca7be786eaea0777ee6' }))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

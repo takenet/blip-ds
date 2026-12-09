@@ -4,7 +4,7 @@ import { h, Host } from "@stencil/core";
  */
 export class BdsToastContainer {
     render() {
-        return (h(Host, { key: 'b9a5909f3a0bd89eaccd727a6479bf19e4aa5650' }, h("slot", { key: 'c9fc9b9d9286ecadd95565c6991873abef680213' })));
+        return (h(Host, { key: 'c01b61825595bddadb8cf86278b9fb53e983bdfd' }, h("slot", { key: '3a6141ae51a69338b225821c183696fb4a432155' })));
     }
     static get is() { return "bds-toast-container"; }
     static get encapsulation() { return "scoped"; }

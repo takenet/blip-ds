@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, t as transformTag, h, H as Host, g as getElement } from './index-B3G05Lxx.js';
+import { r as registerInstance, c as createEvent, t as transformTag, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
 
 const uaiListCss = () => `:host{display:block;width:100%}`;
 
@@ -117,7 +117,7 @@ const UaiList = class {
         }
     }
     render() {
-        return (h(Host, { key: '774b1e424e7b248eda02afe3e8b9e7a49ac27cd0', role: this.typeList == 'radio' ? 'radiogroup' : 'list' }, h("div", { key: 'f6d44d46ef8cfb06c248d49a9486b8dd4299beae', class: "list" }, this.internalData ? (this.internalData.map((item, idx) => (h("uai-list-item", { key: idx, role: this.itemRole, value: item.value, text: item.text, typeList: this.typeList ? this.typeList : item.typeList, secondaryText: item.secondaryText, avatarName: item.avatarName, avatarThumbnail: item.avatarThumbnail, checked: item.checked, icon: item.icon, chips: item.chips, actionsButtons: item.actionsButtons, onUaiChecked: this.changedOptions, onUaiClickActionButtom: this.onClickActionsButtons, dataTest: item.dataTest })))) : (h("slot", null)))));
+        return (h(Host, { key: 'd9d30931412606be57b96468ba11758cc9323bfa', role: this.typeList == 'radio' ? 'radiogroup' : 'list' }, h("div", { key: '21a5dd6fdad68ff0046a5971b6040493237af384', class: "list" }, this.internalData ? (this.internalData.map((item, idx) => (h("uai-list-item", { key: idx, role: this.itemRole, value: item.value, text: item.text, typeList: this.typeList ? this.typeList : item.typeList, secondaryText: item.secondaryText, avatarName: item.avatarName, avatarThumbnail: item.avatarThumbnail, checked: item.checked, icon: item.icon, chips: item.chips, actionsButtons: item.actionsButtons, onUaiChecked: this.changedOptions, onUaiClickActionButtom: this.onClickActionsButtons, dataTest: item.dataTest })))) : (h("slot", null)))));
     }
     get element() { return getElement(this); }
     static get watchers() { return {

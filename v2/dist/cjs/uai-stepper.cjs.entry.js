@@ -1,7 +1,7 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
-var tagName = require('./tag-name-f2wnNW4a.js');
+var index = require('./index-JW9Yq-qX.js');
+var tagName = require('./tag-name-Iv4NZpK2.js');
 
 const uaiStepperCss = () => `:host{display:-ms-flexbox;display:flex;-webkit-box-sizing:border-box;box-sizing:border-box;width:100%}:host([orientation=horizontal]){-ms-flex-align:start;align-items:flex-start;border-bottom:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7)}:host([orientation=horizontal]) ::slotted(${index.transformTag("uai-step")}){-ms-flex:1 1 0px;flex:1 1 0}:host([orientation=vertical]){-ms-flex-direction:column;flex-direction:column;-ms-flex-align:stretch;align-items:stretch}`;
 
@@ -85,7 +85,7 @@ const UaiStepper = class {
         this.steps.forEach((step) => (step.completed = false));
     }
     render() {
-        return (index.h(index.Host, { key: '4049a34929bfc4cf3c6c58c4cb8cd75fe40c8eaf', role: "list" }, index.h("slot", { key: 'f5e2ff85d77dd7a5d795edeead3de52215c6255e', onSlotchange: this.syncSteps })));
+        return (index.h(index.Host, { key: '5f967e69c6e100f2eddbdbfbe1473814874093a2', role: "list" }, index.h("slot", { key: '26558c5e0b8ed6bac27333bec38421856ecdbef6', onSlotchange: this.syncSteps })));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

@@ -1,4 +1,7 @@
 import { Host, h } from "@stencil/core";
+/**
+ * @deprecated Use `uai-progress-bar` instead.
+ */
 export class BdsProgressBar {
     constructor() {
         /**
@@ -24,7 +27,7 @@ export class BdsProgressBar {
     }
     render() {
         const styles = { width: `${this.percent ? (this.percent > 100 ? 100 : this.percent) : 0}%` };
-        return (h(Host, { key: '83a0dca9c5306c29fef89c394af061832bc8fb62' }, h("div", { key: 'c95357c03d71648179434121335f01b51ecada31', class: { progress_bar: true, [`size_${this.size}`]: true }, "data-test": this.dataTest }, h("div", { key: '60f0a1139d9ca107d02c2514feab63ce9a81493b', class: { bar_behind: true } }, h("div", { key: '0d6b5702d1c8bfc66845a558d0fa61763ed9acff', class: { progress: true, [`color_${this.color}`]: true }, style: styles }))), this.text && (h("div", { key: 'a558820f57d99b4a2aa6bebb35f018d985f70d40', class: { typo_progress: true } }, h("bds-typo", { key: 'e18e8633adc0068606fa38880dc583b07ffcd539', variant: "fs-14" }, this.text)))));
+        return (h(Host, { key: 'd3253d3ecab0d3126df9b834dcb49df1a316bd30' }, h("div", { key: '8a2fec9ffbfd8dc9fca1f434604d613bffbacf07', class: { progress_bar: true, [`size_${this.size}`]: true }, "data-test": this.dataTest }, h("div", { key: 'd563863ac7d21d268af45a4791eb23081c68491c', class: { bar_behind: true } }, h("div", { key: 'f078fe0f6e35de5c964e915a241023ed9ec02684', class: { progress: true, [`color_${this.color}`]: true }, style: styles }))), this.text && (h("div", { key: 'bd070f915d02e5bbeab22ec954a8ddc155ee03f5', class: { typo_progress: true } }, h("bds-typo", { key: 'bc1d11e0eed6e36d1593835b4087b049d4dda613', variant: "fs-14" }, this.text)))));
     }
     static get is() { return "bds-progress-bar"; }
     static get encapsulation() { return "shadow"; }

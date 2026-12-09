@@ -1,10 +1,10 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 var deprecation = require('./deprecation-DQqFZBv-.js');
 var uaiFormControl = require('./uai-form-control-B_Rr3WRq.js');
 var uaiOverlay = require('./uai-overlay-7jqHd5u2.js');
-var uaiInputDateFormat = require('./uai-input-date-format-CSGVLRoU.js');
+var uaiInputDateFormat = require('./uai-input-date-format-DivMrW4Y.js');
 
 const TEXTS = {
     pt_BR: {
@@ -636,19 +636,19 @@ const UaiDatepicker = class {
         const placeholder = (_b = this.placeholder) !== null && _b !== void 0 ? _b : (this.isPeriod ? `${uaiInputDateFormat.regionalDateFormat().placeholder} – ${uaiInputDateFormat.regionalDateFormat().placeholder}` : uaiInputDateFormat.regionalDateFormat().placeholder);
         const message = this.danger ? this.errorMessage : this.helperMessage;
         const panelId = `${this.baseId}-panel`;
-        return (index.h(index.Host, { key: '1b301191da2d5d96c3f80b5883c1b726c187e748', "aria-disabled": disabled ? 'true' : null, class: {
+        return (index.h(index.Host, { key: 'cc34178f64325e05b5a020bbb18bb98b7914ea12', "aria-disabled": disabled ? 'true' : null, class: {
                 [`uai-datepicker--size-${this.sizeValue}`]: true,
                 'uai-datepicker--danger': this.danger,
                 'uai-datepicker--disabled': disabled,
                 'uai-datepicker--open': this.isOpen,
                 'uai-datepicker--period': this.isPeriod,
                 'uai-datepicker--external': !!this.trigger,
-            } }, !this.trigger && (index.h("div", { key: 'b4ac4a32447444a167c0eed49e97f77610d45301', class: "input" }, label && (index.h("label", { key: '5d31279a489c2f1c97fbbf64aa43b1773bb85019', class: "input__label", for: `${this.baseId}-trigger` }, index.h("uai-typo", { key: '3958496b28c06fb8480cc228f26fedb449820b98', variant: "caption", bold: "semibold", tag: "span", margin: false }, label))), index.h("button", { key: '093e6819c94851f36728c3a41b877adde500db90', id: `${this.baseId}-trigger`, type: "button", ref: (field) => (this.field = field), class: "input__control", part: "input-container", "aria-haspopup": "dialog", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": panelId, "aria-label": this.ariaLabel || null, "aria-invalid": this.danger ? 'true' : null, "aria-describedby": message ? `${this.baseId}-message` : null, disabled: disabled, "data-test": this.dtOutzone, onClick: () => (this.isOpen ? this.closePanel() : this.openPanel(false)), onKeyDown: (event) => {
+            } }, !this.trigger && (index.h("div", { key: 'a5ebe19f7acc3e47d6ac3e6919e4ee969aad4ba9', class: "input" }, label && (index.h("label", { key: '7a8be02ec2c4aaee136ab970dbc037b256fc2c12', class: "input__label", for: `${this.baseId}-trigger` }, index.h("uai-typo", { key: 'ba3e2d8cbf16c07e62bb223fc8870712bd34b8c5', variant: "caption", bold: "semibold", tag: "span", margin: false }, label))), index.h("button", { key: '8d6353e11ac1544268d1806030017a77d623facc', id: `${this.baseId}-trigger`, type: "button", ref: (field) => (this.field = field), class: "input__control", part: "input-container", "aria-haspopup": "dialog", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": panelId, "aria-label": this.ariaLabel || null, "aria-invalid": this.danger ? 'true' : null, "aria-describedby": message ? `${this.baseId}-message` : null, disabled: disabled, "data-test": this.dtOutzone, onClick: () => (this.isOpen ? this.closePanel() : this.openPanel(false)), onKeyDown: (event) => {
                 if (event.key === 'ArrowDown') {
                     event.preventDefault();
                     this.openPanel(true);
                 }
-            } }, index.h("uai-typo", { key: 'feb935fd1e0ee007b03a026d3cba9fd7a04b9b96', class: { input__value: true, 'input__value--placeholder': !shown }, variant: "body-base", tag: "span", margin: false }, shown || placeholder), this.danger && index.h("uai-icon", { key: 'e2776f2f4a5b11c6c5284f0ccf1d2cccd94c4566', class: "input__feedback", name: "error", theme: "outline", size: "medium" }), index.h("uai-icon", { key: 'e31739c0c2d03a313ba2824f28708223ae6612af', class: "input__icon", name: "calendar", size: "medium", "aria-hidden": "true" })), message && (index.h("div", { key: '6f9b52c511684586cc7a521418b893243240cd81', id: `${this.baseId}-message`, class: "input__message", part: "input__message" }, index.h("uai-typo", { key: 'a8d200d9e24843f55a95d1c000d687fa922b492c', variant: "caption", tag: "span", margin: false }, message))))), index.h("div", { key: 'f5552302ad9c14ed51981756c7ef1e64de7702c1', id: panelId, ref: (panel) => (this.panel = panel), class: "panel", part: "panel", role: "dialog", "aria-label": texts.dialog, onPointerDown: (event) => {
+            } }, index.h("uai-typo", { key: '8d27a5626be703e6bd4e3376d144ae1c67fc1e28', class: { input__value: true, 'input__value--placeholder': !shown }, variant: "body-base", tag: "span", margin: false }, shown || placeholder), this.danger && index.h("uai-icon", { key: '3e16769a288a74c4ea659890d08bbd02bcce76fc', class: "input__feedback", name: "error", theme: "outline", size: "medium" }), index.h("uai-icon", { key: '757a695ccb17ea383f846c7a4d8ad15a5f3988cc', class: "input__icon", name: "calendar", size: "medium", "aria-hidden": "true" })), message && (index.h("div", { key: '2b59e602702969ab8fefceeff1c4a12b849c05b8', id: `${this.baseId}-message`, class: "input__message", part: "input__message" }, index.h("uai-typo", { key: '866d150ffe29832d12b6e165b58e1480ce497f42', variant: "caption", tag: "span", margin: false }, message))))), index.h("div", { key: '3a590de0acd7486cc3d7871dbf97dc5dfabafd38', id: panelId, ref: (panel) => (this.panel = panel), class: "panel", part: "panel", role: "dialog", "aria-label": texts.dialog, onPointerDown: (event) => {
                 var _a, _b;
                 if (!((_b = (_a = event.target) === null || _a === void 0 ? void 0 : _a.closest) === null || _b === void 0 ? void 0 : _b.call(_a, 'button, input, uai-button')))
                     event.preventDefault();

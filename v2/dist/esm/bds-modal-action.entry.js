@@ -1,4 +1,4 @@
-import { r as registerInstance, h } from './index-B3G05Lxx.js';
+import { r as registerInstance, h } from './index-DUwG7Zwx.js';
 
 const modalActionCss = () => `.modal__action{display:-ms-flexbox;display:flex;padding-top:16px;bottom:32px;right:32px}`;
 
@@ -7,7 +7,7 @@ const BdsModalAction = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h("div", { key: 'a14032defacf755fffe8787ebffa9034d95fd7da', class: "modal__action" }, h("slot", { key: '128de45fb5c19a5960447697e33b45ac1963f6b8' })));
+        return (h("div", { key: '132717e5822ff9998d31e2ecfcc273874956fe60', class: "modal__action" }, h("slot", { key: 'a81e8da7e168fb7f2ed6d35963ce8e4fd4ce4483' })));
     }
 };
 BdsModalAction.style = modalActionCss();

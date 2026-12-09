@@ -29,7 +29,7 @@ export class BdsLoading {
         this.setSvgContent();
     }
     render() {
-        return (h(Host, { key: '24d037b235de53c0608a34d6c5ba9caafdec183a' }, h("div", { key: '587c03a1cdff15384137cd25d236c84f24ba632d', class: "loading-container", "data-test": this.dataTest }, h("div", { key: '44be87949c0cb7688fa60b8e3e76c1a71b2d7a36', class: { page_loading: true }, innerHTML: this.svgContent }))));
+        return (h(Host, { key: '2858e7e3599afd9667191e2a936165844f4120e2' }, h("div", { key: 'f097a8cdd6f9fbae965a2d3f4bab99d969901528', class: "loading-container", "data-test": this.dataTest }, h("div", { key: '904a3a3e51c7ca9824b46f303257ef14033cb897', class: { page_loading: true }, innerHTML: this.svgContent }))));
     }
     static get is() { return "bds-loading-page"; }
     static get encapsulation() { return "shadow"; }

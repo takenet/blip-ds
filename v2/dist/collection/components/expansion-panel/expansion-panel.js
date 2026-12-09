@@ -1,7 +1,7 @@
 import { Host, h } from "@stencil/core";
 export class ExpansionPanel {
     render() {
-        return (h(Host, { key: '0ef7da00e8924f5840a90bc5fd035072071daed6' }, h("slot", { key: '585c89eecb79fbe4d837cec8418257304a1533e0' })));
+        return (h(Host, { key: '87ed91f3f37290f163e981d2f5ee23566f225e2b' }, h("slot", { key: '1a2cf949784bba7434f0a6d8af19e1cd04ec10f7' })));
     }
     static get is() { return "bds-expansion-panel"; }
     static get encapsulation() { return "shadow"; }

@@ -1,7 +1,7 @@
 import { Host, h } from "@stencil/core";
 export class MenuList {
     render() {
-        return (h(Host, { key: '81c2bce44681b70d83976eba17f41acbec0f9aa8' }, h("div", { key: 'dfa7ae852d51ed4281043f419f9271e55154bba1', class: "menu-list" }, h("div", { key: 'e362dc0fc4456415dd0db20a0f530bb3c0b47914', class: "menu-list__left" }), h("slot", { key: '45bfd4630ee95d5428cbd0b9525dd7b1862f7084' }), h("div", { key: '89d784faf993b538f52c63a3c8599fc9dfcea158', class: "menu-list__right" }))));
+        return (h(Host, { key: '99c61806ee5aabf246407ef3226cb73face13015' }, h("div", { key: 'f3579701407a237c290112d859d553a088f652ca', class: "menu-list" }, h("div", { key: 'f1a1bb0162939085d0c18cc3c920fd171cef4f6f', class: "menu-list__left" }), h("slot", { key: '6d27f70c4123f946ce714c87b1acefeb45516bd0' }), h("div", { key: 'd4dac8173e2407646ecd5a7852b0185ed2ebff6e', class: "menu-list__right" }))));
     }
     static get is() { return "bds-menu-list"; }
     static get encapsulation() { return "shadow"; }
