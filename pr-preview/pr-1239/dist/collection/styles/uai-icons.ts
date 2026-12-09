@@ -2,6 +2,7 @@
 export const UAI_OUTLINE_ICONS: readonly string[] = [
   '123',
   'ab',
+  'academy',
   'add',
   'add-persistent-menu',
   'agent',
@@ -164,6 +165,7 @@ export const UAI_OUTLINE_ICONS: readonly string[] = [
   'h5',
   'h6',
   'heart',
+  'heartbeat',
   'heat-map',
   'home',
   'http',
@@ -334,12 +336,14 @@ export const UAI_OUTLINE_ICONS: readonly string[] = [
   'wallet',
   'warning',
   'whatsapp',
+  'wifi',
   'xml',
 ];
 
 export const UAI_SOLID_ICONS: readonly string[] = [
   '123',
   'ab',
+  'academy',
   'add',
   'add-persistent-menu',
   'agent',
@@ -502,6 +506,7 @@ export const UAI_SOLID_ICONS: readonly string[] = [
   'h5',
   'h6',
   'heart',
+  'heartbeat',
   'heat-map',
   'home',
   'http',
@@ -672,6 +677,7 @@ export const UAI_SOLID_ICONS: readonly string[] = [
   'wallet',
   'warning',
   'whatsapp',
+  'wifi',
   'xml',
 ];
 

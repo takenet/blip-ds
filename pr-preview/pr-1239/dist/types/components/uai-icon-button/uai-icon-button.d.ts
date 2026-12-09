@@ -78,6 +78,11 @@ export declare class UaiIconButton {
      * Controls the visual active/pressed state of the button programmatically.
      */
     isActive(value: boolean): Promise<void>;
+    private labelledbyText;
+    private stopObservingLabelledby?;
+    protected syncLabelledby(): void;
+    connectedCallback(): void;
+    disconnectedCallback(): void;
     private resolveVariantAndColor;
     private resolveSize;
     private resolveType;

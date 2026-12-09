@@ -1,1 +1,1 @@
-import{L as o,d as s}from"./p-CDvsK0op.js";const p=o,r=s;export{p as BdsListItem,r as defineCustomElement}
+import{L as o,d as s}from"./p-D89hc-OT.js";const p=o,r=s;export{p as BdsListItem,r as defineCustomElement}

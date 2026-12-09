@@ -1,5 +1,6 @@
 import { Host, h } from "@stencil/core";
 import { warnLegacyValue, warnOnce } from "../../utils/deprecation";
+import { observeLabelledbyTargets, resolveLabelledbyText } from "../../utils/uai-a11y";
 const VARIANTS = ['solid', 'outline', 'ghost'];
 const COLORS = ['primary', 'content', 'positive', 'negative'];
 const SIZES = ['compact', 'short', 'medium', 'large'];
@@ -22,24 +23,6 @@ const ICON_SIZE = {
     short: 'small',
     medium: 'medium',
     large: 'medium',
-};
-const resolveLabelledbyText = (el, ids) => {
-    if (!ids)
-        return '';
-    const root = typeof el.getRootNode === 'function' ? el.getRootNode() : null;
-    const lookup = (id) => {
-        if (root && 'getElementById' in root && typeof root.getElementById === 'function') {
-            const found = root.getElementById(id);
-            if (found)
-                return found;
-        }
-        return typeof document !== 'undefined' ? document.getElementById(id) : null;
-    };
-    return ids
-        .split(/\s+/)
-        .map((id) => { var _a, _b; return ((_b = (_a = lookup(id)) === null || _a === void 0 ? void 0 : _a.textContent) === null || _b === void 0 ? void 0 : _b.trim()) || ''; })
-        .filter(Boolean)
-        .join(' ');
 };
 /**
  * Square icon-only action button for toolbars, card headers, and compact controls.
@@ -105,6 +88,7 @@ export class UaiIconButton {
          * Use in automated test suites; pair with accessible role/name queries; avoid styling by this attribute.
          */
         this.dataTest = null;
+        this.labelledbyText = '';
         this.handleClick = (ev) => {
             if (this.disabled || this.loading) {
                 ev.preventDefault();
@@ -120,6 +104,24 @@ export class UaiIconButton {
      */
     async isActive(value) {
         this.active = value;
+    }
+    syncLabelledby() {
+        var _a;
+        (_a = this.stopObservingLabelledby) === null || _a === void 0 ? void 0 : _a.call(this);
+        const ids = (this.ariaLabelledby || this.el.getAttribute('aria-labelledby') || '').trim();
+        const update = () => {
+            this.labelledbyText = resolveLabelledbyText(this.el, ids);
+        };
+        update();
+        this.stopObservingLabelledby = observeLabelledbyTargets(this.el, ids, update);
+    }
+    connectedCallback() {
+        this.syncLabelledby();
+    }
+    disconnectedCallback() {
+        var _a;
+        (_a = this.stopObservingLabelledby) === null || _a === void 0 ? void 0 : _a.call(this);
+        this.stopObservingLabelledby = undefined;
     }
     resolveVariantAndColor() {
         var _a, _b, _c;
@@ -200,7 +202,7 @@ export class UaiIconButton {
         const theme = this.resolveIconTheme();
         const ariaLabel = (this.ariaLabel || this.el.getAttribute('aria-label') || '').trim();
         const ariaLabelledby = (this.ariaLabelledby || this.el.getAttribute('aria-labelledby') || '').trim();
-        const resolvedAriaLabel = ariaLabel || resolveLabelledbyText(this.el, ariaLabelledby);
+        const resolvedAriaLabel = ariaLabel || this.labelledbyText || resolveLabelledbyText(this.el, ariaLabelledby);
         if (!resolvedAriaLabel) {
             warnOnce('uai-icon-button', 'missing-accessible-name', 'Icon buttons require an accessible name via aria-label or aria-labelledby.');
         }
@@ -482,7 +484,8 @@ export class UaiIconButton {
     }
     static get states() {
         return {
-            "active": {}
+            "active": {},
+            "labelledbyText": {}
         };
     }
     static get events() {
@@ -534,4 +537,10 @@ export class UaiIconButton {
         };
     }
     static get elementRef() { return "el"; }
+    static get watchers() {
+        return [{
+                "propName": "ariaLabelledby",
+                "methodName": "syncLabelledby"
+            }];
+    }
 }

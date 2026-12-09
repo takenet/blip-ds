@@ -1,1 +1,1 @@
-import{B as o,d as p}from"./p-fpfP-vM0.js";const s=o,f=p;export{s as BdsDatepickerSingle,f as defineCustomElement}
+import{B as o,d as s}from"./p-C9DR6n8n.js";const n=o,p=s;export{n as BdsDatepickerSingle,p as defineCustomElement}

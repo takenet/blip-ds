@@ -1,8 +1,8 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
-var assetLoader = require('./asset-loader-_KSdXk0A.js');
-require('./asset-config-Bl2dBQ8o.js');
+var assetLoader = require('./asset-loader-V9VOI_DA.js');
+require('./asset-config-DPL1kaez.js');
 
 const ptTerms = [
     {

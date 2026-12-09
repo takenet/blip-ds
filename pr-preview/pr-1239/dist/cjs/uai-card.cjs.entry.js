@@ -92,6 +92,8 @@ const UaiCard = class {
             if (event.key !== 'Enter' && event.key !== ' ')
                 return;
             event.preventDefault();
+            if (event.repeat)
+                return;
             this.uaiClick.emit();
         };
     }
@@ -152,7 +154,7 @@ const UaiCard = class {
             hostStyle.width = this.width;
         if (this.height)
             hostStyle.height = this.height;
-        return (index.h(index.Host, { key: 'ddae2fd599b187693b67f6565ed88d6399554344', style: hostStyle, role: this.clickable ? 'button' : null, tabindex: this.clickable ? '0' : null, onKeyDown: this.handleKeyDown }, index.h("div", { key: '92cd496fd0ee17080dd5fd27b64d88ae042f99f9', part: "card", "data-test": this.dataTest, ref: (el) => (this.surfaceRef = el), onClick: this.handleClick, class: {
+        return (index.h(index.Host, { key: 'a0122712526ce75dbc9760c82a1673885d8034cd', style: hostStyle, role: this.clickable ? 'button' : null, tabindex: this.clickable ? '0' : null, onKeyDown: this.handleKeyDown }, index.h("div", { key: '9fcb4e1cac4a1b6e5f2fed6359e3d3414cad9a6d', part: "card", "data-test": this.dataTest, ref: (el) => (this.surfaceRef = el), onClick: this.handleClick, class: {
                 card: true,
                 'card--clickable': this.clickable,
                 [`card--size-${size}`]: true,
@@ -161,7 +163,7 @@ const UaiCard = class {
             } }, hasMedia ? (index.h("div", { class: "card__media", part: "media" }, this.imageSrc ? index.h("img", { class: "card__image", src: this.imageSrc, alt: (_a = this.imageAlt) !== null && _a !== void 0 ? _a : '' }) : null, index.h("slot", { name: "media", onSlotchange: this.syncSlotFlags }))) : (index.h("slot", { name: "media", onSlotchange: this.syncSlotFlags })), showHeader ? (index.h("div", { class: {
                 card__header: true,
                 'card__header--with-actions': this.hasActionsSlot,
-            }, part: "header" }, this.hasIconSlot ? (index.h("div", { class: "card__icon" }, index.h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }))) : (index.h("slot", { name: "icon", onSlotchange: this.syncSlotFlags })), index.h("div", { class: "card__header-main" }, index.h("slot", { name: "header", onSlotchange: this.syncSlotFlags }, hasHeadingText && index.h(HeadingTag, { class: "card__heading" }, this.heading), hasDescriptionText && index.h("p", { class: "card__description" }, this.description))), this.hasActionsSlot ? (index.h("div", { class: "card__actions" }, index.h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))) : (index.h("slot", { name: "actions", onSlotchange: this.syncSlotFlags })))) : (index.h("div", { class: "card__region--empty", hidden: true }, index.h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }), index.h("slot", { name: "header", onSlotchange: this.syncSlotFlags }), index.h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))), index.h("div", { key: '02179d9e2fe6f9b5b53d9bdacd11072ba3b478ea', class: "card__body", part: "body" }, index.h("slot", { key: 'bd9e118de4465679d68972212e3e38d16fedf43e', onSlotchange: this.syncSlotFlags })), showFooter ? (index.h("div", { class: "card__footer", part: "footer" }, index.h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))) : (index.h("div", { class: "card__region--empty", hidden: true }, index.h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))))));
+            }, part: "header" }, this.hasIconSlot ? (index.h("div", { class: "card__icon" }, index.h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }))) : (index.h("slot", { name: "icon", onSlotchange: this.syncSlotFlags })), index.h("div", { class: "card__header-main" }, index.h("slot", { name: "header", onSlotchange: this.syncSlotFlags }, hasHeadingText && index.h(HeadingTag, { class: "card__heading" }, this.heading), hasDescriptionText && index.h("p", { class: "card__description" }, this.description))), this.hasActionsSlot ? (index.h("div", { class: "card__actions" }, index.h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))) : (index.h("slot", { name: "actions", onSlotchange: this.syncSlotFlags })))) : (index.h("div", { class: "card__region--empty", hidden: true }, index.h("slot", { name: "icon", onSlotchange: this.syncSlotFlags }), index.h("slot", { name: "header", onSlotchange: this.syncSlotFlags }), index.h("slot", { name: "actions", onSlotchange: this.syncSlotFlags }))), index.h("div", { key: '32d1b8f228d24471064de8f46b8bd6538e89c2f1', class: "card__body", part: "body" }, index.h("slot", { key: '17593b20b8cce8439ee7398eebc7af0468d72a46', onSlotchange: this.syncSlotFlags })), showFooter ? (index.h("div", { class: "card__footer", part: "footer" }, index.h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))) : (index.h("div", { class: "card__region--empty", hidden: true }, index.h("slot", { name: "footer", onSlotchange: this.syncSlotFlags }))))));
     }
     get el() { return index.getElement(this); }
 };

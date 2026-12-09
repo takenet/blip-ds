@@ -11,7 +11,9 @@ import { ComponentInterface } from '../../stencil-public-runtime';
 export declare class UaiProgressBar implements ComponentInterface {
     el: HTMLElement;
     isRegression: boolean;
+    private labelledbyText;
     private readonly textId;
+    private stopObservingLabelledby?;
     /**
      * Completion percentage clamped safely between 0 and 100 (`NaN` is treated as 0).
      * Use numeric progress values from 0 to 100; pair with `text` or `aria-label`; avoid passing unnormalized counts.
@@ -46,6 +48,9 @@ export declare class UaiProgressBar implements ComponentInterface {
      */
     color?: string;
     componentWillLoad(): void;
+    protected syncLabelledby(): void;
+    connectedCallback(): void;
+    disconnectedCallback(): void;
     protected handlePercentChange(newValue: number, oldValue: number): void;
     render(): HTMLElement;
 }
