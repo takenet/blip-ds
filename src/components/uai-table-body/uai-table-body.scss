@@ -2,4 +2,6 @@
 
 :host {
   display: block;
+  width: 100%;
+  min-width: var(--uai-table-min-width, 100%);
 }

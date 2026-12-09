@@ -12,11 +12,13 @@ pair with a text label; avoid using color alone to convey meaning or using it as
 
 ## Properties
 
-| Property   | Attribute   | Description                                                                                                                                                                       | Type     | Default     |
-| ---------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
-| `color`    | `color`     | Semantic color: system, outline, info, success, warning, danger or disabled. Use for status; pair with the text; avoid arbitrary colors. The legacy default value maps to system. | `string` | `'system'`  |
-| `dataTest` | `data-test` | Test selector on the chip. Use for automation; pair with semantic queries. Avoid styling by it.                                                                                   | `string` | `null`      |
-| `icon`     | `icon`      | Icon name shown before the text. Use to reinforce the meaning; pair with the text; avoid decorative icons.                                                                        | `string` | `undefined` |
+| Property   | Attribute   | Description                                                                                                                                                                                                     | Type                    | Default     |
+| ---------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ----------- |
+| `color`    | `color`     | Semantic color: system, outline, info, success, warning, danger or disabled. Use for status; pair with the text; avoid arbitrary colors. The legacy default value maps to system.                               | `string`                | `'system'`  |
+| `dataTest` | `data-test` | Test selector on the chip. Use for automation; pair with semantic queries. Avoid styling by it.                                                                                                                 | `string`                | `null`      |
+| `icon`     | `icon`      | Icon name shown before the text. Use to reinforce the meaning; pair with the text; avoid decorative icons.                                                                                                      | `string`                | `undefined` |
+| `size`     | `size`      | Vertical density: sm (compact) or md (short). Use md when the tag stands alone or pairs with larger controls; avoid mixing sizes in the same list.                                                              | `"md" \| "sm"`          | `'sm'`      |
+| `variant`  | `variant`   | Visual treatment: filled (soft/solid surface) or outline (transparent surface with semantic border). Use outline for lower visual weight; pair with color; avoid mixing styles arbitrarily in one table column. | `"filled" \| "outline"` | `'filled'`  |
 
 
 ## Slots

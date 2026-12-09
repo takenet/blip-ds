@@ -22,9 +22,13 @@ No React, importe `UaiChipTag` e `UaiThemeProvider` de `blip-ds-react/dist/compo
 <Canvas of={ChipTagStories.Playground} />
 <Controls of={ChipTagStories.Playground} />
 
-## Cores
+## Cores, variantes e tamanhos
 
-`system`, `outline`, `info`, `success`, `warning`, `danger` e `disabled`. Não use só a cor para comunicar o significado: o texto deve dizer o estado.
+- **Cores:** `system`, `info`, `success`, `warning`, `danger` e `disabled` (além do legado `outline` preservado).
+- **Variantes (`variant`):** `filled` (preenchido sutil/sólido, padrão) e `outline` (fundo transparente com borda semântica).
+- **Tamanhos (`size`):** `sm` (compacto, padrão, com `caption` e ícone `x-small`) e `md` (maior, com `body-base` `medium` e ícone `small`).
+
+<Canvas of={ChipTagStories.VariantsAndSizes} />
 
 <Canvas of={ChipTagStories.Colors} />
 
@@ -40,4 +44,4 @@ No React, importe `UaiChipTag` e `UaiThemeProvider` de `blip-ds-react/dist/compo
 | `color="danger"`    | `color="danger"`                  |
 | demais cores, `icon`, `data-test` | iguais                |
 
-O texto usa `uai-typo` `caption`; ícones usam `uai-icon` `x-small`.
+No tamanho `sm` (padrão), o texto usa `uai-typo` `caption` e ícones usam `uai-icon` `x-small`; no tamanho `md`, o texto usa `uai-typo` `body-base` (`medium`) e ícones usam `uai-icon` `small`.

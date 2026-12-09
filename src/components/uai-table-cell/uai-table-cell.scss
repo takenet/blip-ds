@@ -6,10 +6,35 @@
   align-items: center;
   justify-content: flex-start;
   box-sizing: border-box;
+  height: 100%;
   min-width: 0;
-  padding: var(--uai-spacing-lg, #{$uai-spacing-lg}) var(--uai-spacing-md, #{$uai-spacing-md});
-  // A word with nowhere to break (an id, an e-mail, a URL) breaks inside its column instead of crossing into the next one.
-  overflow-wrap: anywhere;
+  padding: 0 var(--uai-spacing-md, #{$uai-spacing-md});
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+:host([sticky='left']) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  overflow: visible;
+  background-color: var(--uai-surface-paper, #{$uai-surface-paper});
+  background-image: linear-gradient(
+    var(--uai-table-row-overlay, transparent),
+    var(--uai-table-row-overlay, transparent)
+  );
+}
+
+:host([sticky='right']) {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  overflow: visible;
+  background-color: var(--uai-surface-paper, #{$uai-surface-paper});
+  background-image: linear-gradient(
+    var(--uai-table-row-overlay, transparent),
+    var(--uai-table-row-overlay, transparent)
+  );
 }
 
 :host([justify-content='center']) {
@@ -34,14 +59,27 @@ uai-typo {
   overflow: hidden;
 }
 
-// The text box of the cell's typo is the flex item: it shrinks to the column, so what it holds can be measured against it.
+// The text box of the cell's typo is the flex container for slotted children, giving --uai-spacing-xs between items
+// (such as an avatar and text, or multiple chips/buttons) while shrinking to the column width. Slotted uai-typo[no-wrap]
+// instances keep their own shadow block container, so text-overflow: ellipsis continues working inside them.
 uai-typo::part(uai-typo__text) {
+  display: inline-flex;
+  gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
+  align-items: center;
   min-width: 0;
   max-width: 100%;
 }
 
-// What is put in the cell fits its column and may shrink: a text with noWrap ends with an ellipsis, a tag or a button is clipped.
+// What is put in the cell fits its column and may shrink: a slotted uai-typo with noWrap ends with an ellipsis, while
+// leading media/controls (avatars, icons, checkboxes) keep their intrinsic size.
 ::slotted(*) {
   min-width: 0;
   max-width: 100%;
+}
+
+::slotted(uai-avatar),
+::slotted(uai-icon),
+::slotted(uai-checkbox),
+::slotted(uai-icon-button) {
+  flex: none;
 }
