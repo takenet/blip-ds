@@ -53,6 +53,7 @@
 }
 
 .input__label {
+  padding: 0 var(--uai-spacing-xs, #{$uai-spacing-xs});
   color: var(--input-label);
 }
 
@@ -183,7 +184,7 @@
 
 .field__label {
   --uai-typo-color: currentColor;
-  padding-left: var(--uai-spacing-xs, #{$uai-spacing-xs});
+  padding: 0 var(--uai-spacing-xs, #{$uai-spacing-xs});
   color: var(--uai-content-primary, #{$uai-content-primary});
 }
 

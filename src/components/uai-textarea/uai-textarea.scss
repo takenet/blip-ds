@@ -54,6 +54,7 @@
 }
 
 .textarea__label {
+  padding: 0 var(--uai-spacing-xs, #{$uai-spacing-xs});
   color: var(--textarea-label);
 }
 

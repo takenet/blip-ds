@@ -17,9 +17,28 @@ Indica em que etapa de um processo sequencial a pessoa está. O `uai-stepper` ag
 
 <Canvas of={StepperStories.Vertical} />
 
+## Densidade (`size`)
+
+`size="standard"` (padrão) exibe marcador, título e descrição. `size="short"` oferece uma versão compacta sem descrição — ideal para cabeçalhos estreitos ou assistentes diretos onde o título da etapa basta:
+
+- Em `orientation="horizontal"`, remove a borda inferior e desenha um conector linear inline à direita de cada título até o último passo.
+- Em `orientation="vertical"`, mantém apenas marcador, título e conector vertical com espaçamento reduzido.
+
+Não misture etapas `standard` e `short` no mesmo fluxo; a prop `size` no `uai-stepper` sincroniza todos os `uai-step` filhos automaticamente.
+
+<Canvas of={StepperStories.ShortHorizontal} />
+
+<Canvas of={StepperStories.ShortVertical} />
+
+## Quando usar e quando evitar
+
+- **Use `uai-stepper`** para fluxos sequenciais com etapas ordenadas (ex.: onboarding, criação de canal, configuração em passos).
+- **Prefira `uai-tab-group`** quando a pessoa puder alternar livremente entre visões independentes sem ordem obrigatória.
+- **Prefira `uai-progress-bar`** quando quiser indicar progresso contínuo ou percentual sem etapas nomeadas.
+
 ## Título e descrição
 
-Use as props `heading` e `description` para texto simples ou os slots `heading` e `description` para conteúdo mais rico. Os dois slots têm as props como conteúdo padrão.
+Use as props `heading` e `description` para texto simples ou os slots `heading` e `description` para conteúdo mais rico. Os dois slots têm as props como conteúdo padrão. No modo `size="short"`, o bloco de descrição não é renderizado.
 
 ## Estados
 
@@ -50,6 +69,13 @@ O stepper não avança sozinho. Em HTML puro, use os métodos para refletir o es
 Em React (e em qualquer wrapper que reaplica as props a cada render), derive `active` e `completed` do estado em vez de misturar props fixas com os métodos: uma prop como `active={index === 0}` é regravada a cada render e desfaz o `setActiveStep`. O exemplo abaixo guia os passos só pelo estado.
 
 <Canvas of={StepperStories.Controlled} />
+
+## Acessibilidade
+
+- `uai-stepper` expõe `role="list"` e cada `uai-step` expõe `role="listitem"`.
+- A etapa atual declara `aria-current="step"` e etapas indisponíveis declaram `aria-disabled="true"`.
+- Quando `navigable` (ou `pointer`) está ativo em uma etapa habilitada, o elemento interno recebe `role="button"`, `tabindex="0"` e responde a clique, `Enter` e `Espaço`, com anel de foco visível (`--uai-border-ring`).
+- O estado nunca depende apenas de cor: etapas concluídas substituem o número por um ícone de check (`check`) e o marcador altera preenchimento, borda e contraste.
 
 ## Migração de `bds-stepper` / `bds-step`
 

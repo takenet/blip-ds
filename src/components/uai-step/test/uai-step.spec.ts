@@ -49,6 +49,25 @@ describe('uai-step', () => {
     expect(last.root.querySelector('.step__line')).toBeNull();
   });
 
+  it('omits the description in short size for both orientations', async () => {
+    const horizontal = await render('<uai-step size="short" heading="One" description="Hidden"></uai-step>');
+    expect(horizontal.root.querySelector('.step__description')).toBeNull();
+    const vertical = await render('<uai-step orientation="vertical" size="short" heading="One" description="Hidden"></uai-step>');
+    expect(vertical.root.querySelector('.step__description')).toBeNull();
+  });
+
+  it('draws the horizontal inline connector only in horizontal short layout and not on the last step', async () => {
+    const standard = await render('<uai-step heading="One"></uai-step>');
+    expect(standard.root.querySelector('.step__connector')).toBeNull();
+    const short = await render('<uai-step size="short" heading="One"></uai-step>');
+    expect(short.root.querySelector('.step__connector')).not.toBeNull();
+    const shortLast = await render('<uai-step size="short" last heading="One"></uai-step>');
+    expect(shortLast.root.querySelector('.step__connector')).toBeNull();
+    const verticalShort = await render('<uai-step orientation="vertical" size="short" heading="One"></uai-step>');
+    expect(verticalShort.root.querySelector('.step__connector')).toBeNull();
+    expect(verticalShort.root.querySelector('.step__line')).not.toBeNull();
+  });
+
   it('only shows the pointer on enabled steps', async () => {
     const { root } = await render('<uai-step pointer disabled heading="One"></uai-step>');
     expect(root.querySelector('.step--pointer')).toBeNull();

@@ -148,7 +148,7 @@
 
   // Outline
   &--outline {
-    --icon-button-bg: var(--uai-action-outline-default, #{$uai-action-outline-default});
+    --icon-button-bg: transparent;
     --icon-button-bg-hover: var(--uai-action-outline-hover, #{$uai-action-outline-hover});
     --icon-button-bg-pressed: var(--uai-action-outline-pressed, #{$uai-action-outline-pressed});
   }

@@ -18,7 +18,7 @@ export default {
   decorators: [
     (Story, context) => (
       <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div style={{ maxWidth: 'calc(var(--uai-sizing-5xl) * 8)' }}>
+        <div style={{ maxWidth: 'calc(var(--uai-sizing-5xl) * 12)' }}>
           <Story />
         </div>
       </UaiThemeProvider>
@@ -27,20 +27,40 @@ export default {
 };
 
 const STEPS = [
-  { heading: 'Dados', description: 'Informe os dados básicos para começar.' },
-  { heading: 'Revisão', description: 'Confira as informações antes de continuar.' },
-  { heading: 'Confirmação', description: 'Finalize o processo e receba o comprovante.' },
+  { heading: 'Dados iniciais', description: 'Informe nome e canal de atendimento.' },
+  { heading: 'Configuração', description: 'Defina regras de roteamento e horários.' },
+  { heading: 'Revisão e publicação', description: 'Confira os dados antes de ativar.' },
 ];
 
 export const Playground = (args) => (
-  <UaiStepper orientation={args.orientation}>
+  <UaiStepper orientation={args.orientation} size={args.size} navigable={args.navigable}>
     <UaiStep completed heading={STEPS[0].heading} description={STEPS[0].description} />
     <UaiStep active heading={STEPS[1].heading} description={STEPS[1].description} />
     <UaiStep heading={STEPS[2].heading} description={STEPS[2].description} />
   </UaiStepper>
 );
-Playground.args = { orientation: 'horizontal' };
-Playground.argTypes = { orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] } };
+Playground.args = { orientation: 'horizontal', size: 'standard', navigable: false };
+Playground.argTypes = {
+  orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
+  size: { control: 'inline-radio', options: ['standard', 'short'] },
+  navigable: { control: 'boolean' },
+};
+
+export const ShortHorizontal = () => (
+  <UaiStepper orientation="horizontal" size="short">
+    <UaiStep completed heading={STEPS[0].heading} />
+    <UaiStep active heading={STEPS[1].heading} />
+    <UaiStep heading={STEPS[2].heading} />
+  </UaiStepper>
+);
+
+export const ShortVertical = () => (
+  <UaiStepper orientation="vertical" size="short">
+    <UaiStep completed heading={STEPS[0].heading} />
+    <UaiStep active heading={STEPS[1].heading} />
+    <UaiStep heading={STEPS[2].heading} />
+  </UaiStepper>
+);
 
 export const Vertical = () => (
   <UaiStepper orientation="vertical">

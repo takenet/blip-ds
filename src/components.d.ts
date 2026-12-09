@@ -92,6 +92,7 @@ import { UaiCardJustifyContent } from "./components/uai-card-header/uai-card-hea
 import { UaiCardJustifyContent as UaiCardJustifyContent1 } from "./components/uai-card-header/uai-card-header";
 import { UaiDatepickerBannerVariant, UaiDatepickerConclude, UaiDatepickerLanguage, UaiDatepickerPosition, UaiDatepickerType } from "./components/uai-datepicker/uai-datepicker-interface";
 import { UaiDatepickerSize } from "./components/uai-datepicker/uai-datepicker";
+import { UaiDialogVariant } from "./components/uai-dialog/uai-dialog";
 import { UaiDropdownActiveMode, UaiDropdownPosition } from "./components/uai-dropdown/uai-dropdown";
 import { UaiEmptyStateHeadingTag, UaiEmptyStateTone, UaiEmptyStateVariant } from "./components/uai-empty-state/uai-empty-state";
 import { UaiAppliedFilters, UaiFilterBarLanguage, UaiFilterCategory, UaiFilterPeriodPreset } from "./components/uai-filter-bar/uai-filter-bar";
@@ -122,7 +123,8 @@ import { UaiSectionTitleHeadingTag } from "./components/uai-section-title/uai-se
 import { UaiSelectChange, UaiSelectOptionData, UaiSelectSize, UaiSelectValue } from "./components/uai-select/uai-select";
 import { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
 import { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
-import { UaiStepOrientation } from "./components/uai-step/uai-step";
+import { UaiStepOrientation, UaiStepSize } from "./components/uai-step/uai-step";
+import { UaiStepperSize } from "./components/uai-stepper/uai-stepper";
 import { UaiSwitchSize } from "./components/uai-switch/uai-switch";
 import { UaiTableJustify } from "./components/uai-table-cell/uai-table-cell";
 import { UaiTableRowVariant } from "./components/uai-table-row/uai-table-row";
@@ -218,6 +220,7 @@ export { UaiCardJustifyContent } from "./components/uai-card-header/uai-card-hea
 export { UaiCardJustifyContent as UaiCardJustifyContent1 } from "./components/uai-card-header/uai-card-header";
 export { UaiDatepickerBannerVariant, UaiDatepickerConclude, UaiDatepickerLanguage, UaiDatepickerPosition, UaiDatepickerType } from "./components/uai-datepicker/uai-datepicker-interface";
 export { UaiDatepickerSize } from "./components/uai-datepicker/uai-datepicker";
+export { UaiDialogVariant } from "./components/uai-dialog/uai-dialog";
 export { UaiDropdownActiveMode, UaiDropdownPosition } from "./components/uai-dropdown/uai-dropdown";
 export { UaiEmptyStateHeadingTag, UaiEmptyStateTone, UaiEmptyStateVariant } from "./components/uai-empty-state/uai-empty-state";
 export { UaiAppliedFilters, UaiFilterBarLanguage, UaiFilterCategory, UaiFilterPeriodPreset } from "./components/uai-filter-bar/uai-filter-bar";
@@ -248,7 +251,8 @@ export { UaiSectionTitleHeadingTag } from "./components/uai-section-title/uai-se
 export { UaiSelectChange, UaiSelectOptionData, UaiSelectSize, UaiSelectValue } from "./components/uai-select/uai-select";
 export { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
 export { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
-export { UaiStepOrientation } from "./components/uai-step/uai-step";
+export { UaiStepOrientation, UaiStepSize } from "./components/uai-step/uai-step";
+export { UaiStepperSize } from "./components/uai-stepper/uai-stepper";
 export { UaiSwitchSize } from "./components/uai-switch/uai-switch";
 export { UaiTableJustify } from "./components/uai-table-cell/uai-table-cell";
 export { UaiTableRowVariant } from "./components/uai-table-row/uai-table-row";
@@ -343,6 +347,9 @@ export namespace Components {
         "open": () => Promise<void>;
         "toggle": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-dialog with UaiThemeProvider for tokenized styling and accessible modal dialog semantics.
+     */
     interface BdsAlert {
         /**
           * Data test is the prop to specifically test the component action object.
@@ -364,10 +371,19 @@ export namespace Components {
          */
         "toggle": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-dialog with slot="actions" instead of bds-alert-actions.
+     */
     interface BdsAlertActions {
     }
+    /**
+     * @deprecated Use uai-dialog with message prop or default slot instead of bds-alert-body.
+     */
     interface BdsAlertBody {
     }
+    /**
+     * @deprecated Use uai-dialog with variant and heading props instead of bds-alert-header.
+     */
     interface BdsAlertHeader {
         /**
           * used for add icon the header. Uses the bds-icon component.
@@ -5035,6 +5051,64 @@ export namespace Components {
         "variantBanner"?: UaiDatepickerBannerVariant;
     }
     /**
+     * Feedback and confirmation dialog with a semantic header, concise message and action buttons.
+     * Built on the native dialog in modal mode: focus moves into it, stays trapped inside, the background becomes inert and focus returns on close.
+     * Use for confirmations, alerts and short decisions; pair with uai-button in the actions slot and UaiThemeProvider;
+     * avoid it for long forms or rich content (use uai-modal) or non-blocking notices (use uai-banner or uai-toast).
+     */
+    interface UaiDialog {
+        /**
+          * Test selector on the dialog panel. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Test selector on the backdrop. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dtOutzone"?: string;
+        /**
+          * Closes the dialog when Escape is pressed. Use false only for mandatory choices; pair with outzoneClose false.
+          * @default true
+         */
+        "escapeClose"?: boolean;
+        /**
+          * Short one-line title shown in the header. Also names the dialog for assistive technology; avoid multi-line headings.
+         */
+        "heading"?: string;
+        /**
+          * Optional icon name overriding the default icon for the variant. Use a UAI icon name; omit to keep the semantic default.
+         */
+        "icon"?: string;
+        /**
+          * Accessible name of the dialog when no heading is provided. Use a short sentence; omit when heading is set.
+         */
+        "label"?: string;
+        /**
+          * Concise body text (up to three lines) explaining the context or consequence. Overridden when default slot content is provided.
+         */
+        "message"?: string;
+        /**
+          * Opens or closes the dialog. Use for declarative control; pair with uaiDialogChanged; avoid toggling it on every render.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Closes the dialog when the backdrop is clicked. Use false when the person must pick an explicit action.
+          * @default true
+         */
+        "outzoneClose"?: boolean;
+        /**
+          * Opens the dialog when closed and closes it when open. Use for imperative control; pair with uaiDialogChanged.
+         */
+        "toggle": () => Promise<void>;
+        /**
+          * Semantic variant of the header: system, info, success, warning or error. Use the one that matches the consequence; avoid color alone to convey meaning.
+          * @default 'system'
+         */
+        "variant"?: UaiDialogVariant;
+    }
+    /**
      * Floating panel opened by an activator, with an optional fixed header, a scrollable body and an optional fixed footer.
      * Use for filters, pickers and short forms next to a trigger; pair with uai-button as the activator and
      * UaiThemeProvider; avoid it for a plain list of choices (use uai-select) or for blocking tasks (use uai-modal).
@@ -7762,10 +7836,15 @@ export namespace Components {
           * @default false
          */
         "pointer"?: boolean;
+        /**
+          * Density of the step. Set by the stepper from its size; avoid setting it by hand.
+          * @default 'standard'
+         */
+        "size"?: UaiStepSize;
     }
     /**
      * Sequential steps of a process. Use for flows with ordered stages; pair with UaiStep; avoid it for free navigation between views (use uai-tab-group).
-     * The stepper numbers the steps, marks the last one and sets their orientation.
+     * The stepper numbers the steps, marks the last one and sets their orientation and size.
      */
     interface UaiStepper {
         /**
@@ -7800,6 +7879,11 @@ export namespace Components {
           * @param index Zero-based index of the step.
          */
         "setCompletedStep": (index: number) => Promise<void>;
+        /**
+          * Density of the steps: standard shows title and description, while short omits descriptions and draws inline horizontal connectors. Use short for compact headers; pair with orientation; avoid mixing sizes in the same flow.
+          * @default 'standard'
+         */
+        "size": UaiStepperSize;
     }
     /**
      * Binary setting applied immediately. Use an accessible name; pair with UaiThemeProvider.
@@ -8771,6 +8855,10 @@ export interface UaiDatepickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiDatepickerElement;
 }
+export interface UaiDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiDialogElement;
+}
 export interface UaiDropdownCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiDropdownElement;
@@ -8952,6 +9040,9 @@ declare global {
     interface HTMLBdsAlertElementEventMap {
         "bdsAlertChanged": { alertStatus: string };
     }
+    /**
+     * @deprecated Use uai-dialog with UaiThemeProvider for tokenized styling and accessible modal dialog semantics.
+     */
     interface HTMLBdsAlertElement extends Components.BdsAlert, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsAlertElementEventMap>(type: K, listener: (this: HTMLBdsAlertElement, ev: BdsAlertCustomEvent<HTMLBdsAlertElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8966,18 +9057,27 @@ declare global {
         prototype: HTMLBdsAlertElement;
         new (): HTMLBdsAlertElement;
     };
+    /**
+     * @deprecated Use uai-dialog with slot="actions" instead of bds-alert-actions.
+     */
     interface HTMLBdsAlertActionsElement extends Components.BdsAlertActions, HTMLStencilElement {
     }
     var HTMLBdsAlertActionsElement: {
         prototype: HTMLBdsAlertActionsElement;
         new (): HTMLBdsAlertActionsElement;
     };
+    /**
+     * @deprecated Use uai-dialog with message prop or default slot instead of bds-alert-body.
+     */
     interface HTMLBdsAlertBodyElement extends Components.BdsAlertBody, HTMLStencilElement {
     }
     var HTMLBdsAlertBodyElement: {
         prototype: HTMLBdsAlertBodyElement;
         new (): HTMLBdsAlertBodyElement;
     };
+    /**
+     * @deprecated Use uai-dialog with variant and heading props instead of bds-alert-header.
+     */
     interface HTMLBdsAlertHeaderElement extends Components.BdsAlertHeader, HTMLStencilElement {
     }
     var HTMLBdsAlertHeaderElement: {
@@ -10725,6 +10825,29 @@ declare global {
         prototype: HTMLUaiDatepickerElement;
         new (): HTMLUaiDatepickerElement;
     };
+    interface HTMLUaiDialogElementEventMap {
+        "uaiDialogChanged": { dialogStatus: 'opened' | 'closed' };
+    }
+    /**
+     * Feedback and confirmation dialog with a semantic header, concise message and action buttons.
+     * Built on the native dialog in modal mode: focus moves into it, stays trapped inside, the background becomes inert and focus returns on close.
+     * Use for confirmations, alerts and short decisions; pair with uai-button in the actions slot and UaiThemeProvider;
+     * avoid it for long forms or rich content (use uai-modal) or non-blocking notices (use uai-banner or uai-toast).
+     */
+    interface HTMLUaiDialogElement extends Components.UaiDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiDialogElementEventMap>(type: K, listener: (this: HTMLUaiDialogElement, ev: UaiDialogCustomEvent<HTMLUaiDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiDialogElementEventMap>(type: K, listener: (this: HTMLUaiDialogElement, ev: UaiDialogCustomEvent<HTMLUaiDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiDialogElement: {
+        prototype: HTMLUaiDialogElement;
+        new (): HTMLUaiDialogElement;
+    };
     interface HTMLUaiDropdownElementEventMap {
         "uaiToggle": { value: boolean };
     }
@@ -11448,7 +11571,7 @@ declare global {
     }
     /**
      * Sequential steps of a process. Use for flows with ordered stages; pair with UaiStep; avoid it for free navigation between views (use uai-tab-group).
-     * The stepper numbers the steps, marks the last one and sets their orientation.
+     * The stepper numbers the steps, marks the last one and sets their orientation and size.
      */
     interface HTMLUaiStepperElement extends Components.UaiStepper, HTMLStencilElement {
         addEventListener<K extends keyof HTMLUaiStepperElementEventMap>(type: K, listener: (this: HTMLUaiStepperElement, ev: UaiStepperCustomEvent<HTMLUaiStepperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11821,6 +11944,7 @@ declare global {
         "uai-checkbox": HTMLUaiCheckboxElement;
         "uai-chip-tag": HTMLUaiChipTagElement;
         "uai-datepicker": HTMLUaiDatepickerElement;
+        "uai-dialog": HTMLUaiDialogElement;
         "uai-dropdown": HTMLUaiDropdownElement;
         "uai-emoji": HTMLUaiEmojiElement;
         "uai-empty-state": HTMLUaiEmptyStateElement;
@@ -11956,6 +12080,9 @@ declare namespace LocalJSX {
          */
         "iconColor"?: string;
     }
+    /**
+     * @deprecated Use uai-dialog with UaiThemeProvider for tokenized styling and accessible modal dialog semantics.
+     */
     interface BdsAlert {
         /**
           * Data test is the prop to specifically test the component action object.
@@ -11977,10 +12104,19 @@ declare namespace LocalJSX {
          */
         "position"?: string;
     }
+    /**
+     * @deprecated Use uai-dialog with slot="actions" instead of bds-alert-actions.
+     */
     interface BdsAlertActions {
     }
+    /**
+     * @deprecated Use uai-dialog with message prop or default slot instead of bds-alert-body.
+     */
     interface BdsAlertBody {
     }
+    /**
+     * @deprecated Use uai-dialog with variant and heading props instead of bds-alert-header.
+     */
     interface BdsAlertHeader {
         /**
           * used for add icon the header. Uses the bds-icon component.
@@ -16923,6 +17059,64 @@ declare namespace LocalJSX {
         "variantBanner"?: UaiDatepickerBannerVariant;
     }
     /**
+     * Feedback and confirmation dialog with a semantic header, concise message and action buttons.
+     * Built on the native dialog in modal mode: focus moves into it, stays trapped inside, the background becomes inert and focus returns on close.
+     * Use for confirmations, alerts and short decisions; pair with uai-button in the actions slot and UaiThemeProvider;
+     * avoid it for long forms or rich content (use uai-modal) or non-blocking notices (use uai-banner or uai-toast).
+     */
+    interface UaiDialog {
+        /**
+          * Test selector on the dialog panel. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Test selector on the backdrop. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dtOutzone"?: string;
+        /**
+          * Closes the dialog when Escape is pressed. Use false only for mandatory choices; pair with outzoneClose false.
+          * @default true
+         */
+        "escapeClose"?: boolean;
+        /**
+          * Short one-line title shown in the header. Also names the dialog for assistive technology; avoid multi-line headings.
+         */
+        "heading"?: string;
+        /**
+          * Optional icon name overriding the default icon for the variant. Use a UAI icon name; omit to keep the semantic default.
+         */
+        "icon"?: string;
+        /**
+          * Accessible name of the dialog when no heading is provided. Use a short sentence; omit when heading is set.
+         */
+        "label"?: string;
+        /**
+          * Concise body text (up to three lines) explaining the context or consequence. Overridden when default slot content is provided.
+         */
+        "message"?: string;
+        /**
+          * Emitted when the dialog opens or closes. Use to sync external state; avoid duplicate handlers.
+         */
+        "onUaiDialogChanged"?: (event: UaiDialogCustomEvent<{ dialogStatus: 'opened' | 'closed' }>) => void;
+        /**
+          * Opens or closes the dialog. Use for declarative control; pair with uaiDialogChanged; avoid toggling it on every render.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Closes the dialog when the backdrop is clicked. Use false when the person must pick an explicit action.
+          * @default true
+         */
+        "outzoneClose"?: boolean;
+        /**
+          * Semantic variant of the header: system, info, success, warning or error. Use the one that matches the consequence; avoid color alone to convey meaning.
+          * @default 'system'
+         */
+        "variant"?: UaiDialogVariant;
+    }
+    /**
      * Floating panel opened by an activator, with an optional fixed header, a scrollable body and an optional fixed footer.
      * Use for filters, pickers and short forms next to a trigger; pair with uai-button as the activator and
      * UaiThemeProvider; avoid it for a plain list of choices (use uai-select) or for blocking tasks (use uai-modal).
@@ -19762,10 +19956,15 @@ declare namespace LocalJSX {
           * @default false
          */
         "pointer"?: boolean;
+        /**
+          * Density of the step. Set by the stepper from its size; avoid setting it by hand.
+          * @default 'standard'
+         */
+        "size"?: UaiStepSize;
     }
     /**
      * Sequential steps of a process. Use for flows with ordered stages; pair with UaiStep; avoid it for free navigation between views (use uai-tab-group).
-     * The stepper numbers the steps, marks the last one and sets their orientation.
+     * The stepper numbers the steps, marks the last one and sets their orientation and size.
      */
     interface UaiStepper {
         /**
@@ -19782,6 +19981,11 @@ declare namespace LocalJSX {
           * @default 'horizontal'
          */
         "orientation"?: 'horizontal' | 'vertical';
+        /**
+          * Density of the steps: standard shows title and description, while short omits descriptions and draws inline horizontal connectors. Use short for compact headers; pair with orientation; avoid mixing sizes in the same flow.
+          * @default 'standard'
+         */
+        "size"?: UaiStepperSize;
     }
     /**
      * Binary setting applied immediately. Use an accessible name; pair with UaiThemeProvider.
@@ -21586,6 +21790,18 @@ declare namespace LocalJSX {
         "dtButtonClear": string;
         "dtButtonConfirm": string;
     }
+    interface UaiDialogAttributes {
+        "variant": UaiDialogVariant;
+        "heading": string;
+        "message": string;
+        "icon": string;
+        "open": boolean;
+        "outzoneClose": boolean;
+        "escapeClose": boolean;
+        "label": string;
+        "dataTest": string;
+        "dtOutzone": string;
+    }
     interface UaiDropdownAttributes {
         "open": boolean;
         "position": UaiDropdownPosition;
@@ -22116,6 +22332,7 @@ declare namespace LocalJSX {
         "heading": string;
         "description": string;
         "orientation": UaiStepOrientation;
+        "size": UaiStepSize;
         "last": boolean;
         "completed": boolean;
         "active": boolean;
@@ -22126,6 +22343,7 @@ declare namespace LocalJSX {
     }
     interface UaiStepperAttributes {
         "orientation": 'horizontal' | 'vertical';
+        "size": UaiStepperSize;
         "navigable": boolean;
     }
     interface UaiSwitchAttributes {
@@ -22401,6 +22619,7 @@ declare namespace LocalJSX {
         "uai-checkbox": Omit<UaiCheckbox, keyof UaiCheckboxAttributes> & { [K in keyof UaiCheckbox & keyof UaiCheckboxAttributes]?: UaiCheckbox[K] } & { [K in keyof UaiCheckbox & keyof UaiCheckboxAttributes as `attr:${K}`]?: UaiCheckboxAttributes[K] } & { [K in keyof UaiCheckbox & keyof UaiCheckboxAttributes as `prop:${K}`]?: UaiCheckbox[K] };
         "uai-chip-tag": Omit<UaiChipTag, keyof UaiChipTagAttributes> & { [K in keyof UaiChipTag & keyof UaiChipTagAttributes]?: UaiChipTag[K] } & { [K in keyof UaiChipTag & keyof UaiChipTagAttributes as `attr:${K}`]?: UaiChipTagAttributes[K] } & { [K in keyof UaiChipTag & keyof UaiChipTagAttributes as `prop:${K}`]?: UaiChipTag[K] };
         "uai-datepicker": Omit<UaiDatepicker, keyof UaiDatepickerAttributes> & { [K in keyof UaiDatepicker & keyof UaiDatepickerAttributes]?: UaiDatepicker[K] } & { [K in keyof UaiDatepicker & keyof UaiDatepickerAttributes as `attr:${K}`]?: UaiDatepickerAttributes[K] } & { [K in keyof UaiDatepicker & keyof UaiDatepickerAttributes as `prop:${K}`]?: UaiDatepicker[K] };
+        "uai-dialog": Omit<UaiDialog, keyof UaiDialogAttributes> & { [K in keyof UaiDialog & keyof UaiDialogAttributes]?: UaiDialog[K] } & { [K in keyof UaiDialog & keyof UaiDialogAttributes as `attr:${K}`]?: UaiDialogAttributes[K] } & { [K in keyof UaiDialog & keyof UaiDialogAttributes as `prop:${K}`]?: UaiDialog[K] };
         "uai-dropdown": Omit<UaiDropdown, keyof UaiDropdownAttributes> & { [K in keyof UaiDropdown & keyof UaiDropdownAttributes]?: UaiDropdown[K] } & { [K in keyof UaiDropdown & keyof UaiDropdownAttributes as `attr:${K}`]?: UaiDropdownAttributes[K] } & { [K in keyof UaiDropdown & keyof UaiDropdownAttributes as `prop:${K}`]?: UaiDropdown[K] };
         "uai-emoji": Omit<UaiEmoji, keyof UaiEmojiAttributes> & { [K in keyof UaiEmoji & keyof UaiEmojiAttributes]?: UaiEmoji[K] } & { [K in keyof UaiEmoji & keyof UaiEmojiAttributes as `attr:${K}`]?: UaiEmojiAttributes[K] } & { [K in keyof UaiEmoji & keyof UaiEmojiAttributes as `prop:${K}`]?: UaiEmoji[K] };
         "uai-empty-state": Omit<UaiEmptyState, keyof UaiEmptyStateAttributes> & { [K in keyof UaiEmptyState & keyof UaiEmptyStateAttributes]?: UaiEmptyState[K] } & { [K in keyof UaiEmptyState & keyof UaiEmptyStateAttributes as `attr:${K}`]?: UaiEmptyStateAttributes[K] } & { [K in keyof UaiEmptyState & keyof UaiEmptyStateAttributes as `prop:${K}`]?: UaiEmptyState[K] };
@@ -22477,9 +22696,21 @@ declare module "@stencil/core" {
              * @deprecated Use uai-accordion-header with UaiThemeProvider for tokenized styling.
              */
             "bds-accordion-header": LocalJSX.IntrinsicElements["bds-accordion-header"] & JSXBase.HTMLAttributes<HTMLBdsAccordionHeaderElement>;
+            /**
+             * @deprecated Use uai-dialog with UaiThemeProvider for tokenized styling and accessible modal dialog semantics.
+             */
             "bds-alert": LocalJSX.IntrinsicElements["bds-alert"] & JSXBase.HTMLAttributes<HTMLBdsAlertElement>;
+            /**
+             * @deprecated Use uai-dialog with slot="actions" instead of bds-alert-actions.
+             */
             "bds-alert-actions": LocalJSX.IntrinsicElements["bds-alert-actions"] & JSXBase.HTMLAttributes<HTMLBdsAlertActionsElement>;
+            /**
+             * @deprecated Use uai-dialog with message prop or default slot instead of bds-alert-body.
+             */
             "bds-alert-body": LocalJSX.IntrinsicElements["bds-alert-body"] & JSXBase.HTMLAttributes<HTMLBdsAlertBodyElement>;
+            /**
+             * @deprecated Use uai-dialog with variant and heading props instead of bds-alert-header.
+             */
             "bds-alert-header": LocalJSX.IntrinsicElements["bds-alert-header"] & JSXBase.HTMLAttributes<HTMLBdsAlertHeaderElement>;
             /**
              * @deprecated Use uai-autocomplete with UaiThemeProvider for tokenized styling.
@@ -22859,6 +23090,13 @@ declare module "@stencil/core" {
              */
             "uai-datepicker": LocalJSX.IntrinsicElements["uai-datepicker"] & JSXBase.HTMLAttributes<HTMLUaiDatepickerElement>;
             /**
+             * Feedback and confirmation dialog with a semantic header, concise message and action buttons.
+             * Built on the native dialog in modal mode: focus moves into it, stays trapped inside, the background becomes inert and focus returns on close.
+             * Use for confirmations, alerts and short decisions; pair with uai-button in the actions slot and UaiThemeProvider;
+             * avoid it for long forms or rich content (use uai-modal) or non-blocking notices (use uai-banner or uai-toast).
+             */
+            "uai-dialog": LocalJSX.IntrinsicElements["uai-dialog"] & JSXBase.HTMLAttributes<HTMLUaiDialogElement>;
+            /**
              * Floating panel opened by an activator, with an optional fixed header, a scrollable body and an optional fixed footer.
              * Use for filters, pickers and short forms next to a trigger; pair with uai-button as the activator and
              * UaiThemeProvider; avoid it for a plain list of choices (use uai-select) or for blocking tasks (use uai-modal).
@@ -23095,7 +23333,7 @@ declare module "@stencil/core" {
             "uai-step": LocalJSX.IntrinsicElements["uai-step"] & JSXBase.HTMLAttributes<HTMLUaiStepElement>;
             /**
              * Sequential steps of a process. Use for flows with ordered stages; pair with UaiStep; avoid it for free navigation between views (use uai-tab-group).
-             * The stepper numbers the steps, marks the last one and sets their orientation.
+             * The stepper numbers the steps, marks the last one and sets their orientation and size.
              */
             "uai-stepper": LocalJSX.IntrinsicElements["uai-stepper"] & JSXBase.HTMLAttributes<HTMLUaiStepperElement>;
             /**

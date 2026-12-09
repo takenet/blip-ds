@@ -1,6 +1,9 @@
 import { Component, ComponentInterface, h, Method, Prop, Event, EventEmitter, Watch } from '@stencil/core';
 
 export type collapses = 'fixed' | 'contain';
+/**
+ * @deprecated Use uai-dialog with UaiThemeProvider for tokenized styling and accessible modal dialog semantics.
+ */
 @Component({
   tag: 'bds-alert',
   styleUrl: 'alert.scss',

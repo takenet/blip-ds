@@ -53,6 +53,7 @@ tag sets the HTML element, so use h1-h6 for titles. Default: body-base, regular,
  - [uai-card-title](../uai-card-title)
  - [uai-chip-tag](../uai-chip-tag)
  - [uai-datepicker](../uai-datepicker)
+ - [uai-dialog](../uai-dialog)
  - [uai-empty-state](../uai-empty-state)
  - [uai-input](../uai-input)
  - [uai-input-chips](../uai-input-chips)
@@ -87,6 +88,7 @@ graph TD;
   uai-card-title --> uai-typo
   uai-chip-tag --> uai-typo
   uai-datepicker --> uai-typo
+  uai-dialog --> uai-typo
   uai-empty-state --> uai-typo
   uai-input --> uai-typo
   uai-input-chips --> uai-typo

@@ -5,6 +5,8 @@
 <!-- Auto Generated Below -->
 
 
+> **[DEPRECATED]** Use uai-dialog with variant and heading props instead of bds-alert-header.
+
 ## Properties
 
 | Property  | Attribute | Description                                                                                    | Type                                           | Default    |

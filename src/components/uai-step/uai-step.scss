@@ -125,10 +125,17 @@
   }
 }
 
+:host([orientation='vertical'][size='short']) {
+  .step__content {
+    gap: 0;
+  }
+}
+
 // Horizontal: every step is a tab-like cell with a state bar underneath.
 :host([orientation='horizontal']) {
   .step {
     align-items: center;
+    height: 100%;
     padding: var(--uai-spacing-lg, #{$uai-spacing-lg});
     border-bottom: var(--uai-border-width-thick, #{$uai-border-width-thick}) solid var(--step-accent);
   }
@@ -139,5 +146,27 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
+  }
+}
+
+// Horizontal short: compact step without description, with an inline connector to the next step.
+:host([orientation='horizontal'][size='short']) {
+  .step {
+    padding: var(--uai-spacing-sm, #{$uai-spacing-sm}) var(--uai-spacing-md, #{$uai-spacing-md});
+    border-bottom: none;
+  }
+
+  .step__content {
+    flex: 0 0 auto;
+  }
+
+  .step__heading {
+    white-space: nowrap;
+  }
+
+  .step__connector {
+    flex: 1 1 0;
+    min-width: var(--uai-sizing-lg, #{$uai-sizing-lg});
+    border-top: var(--uai-border-width-default, #{$uai-border-width-default}) solid var(--step-line);
   }
 }
