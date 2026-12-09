@@ -64,15 +64,13 @@ export class UaiTable {
 
     return (
       <Host
-        role="table"
-        aria-label={this.label}
         data-size={size}
         style={this.columns ? { '--uai-table-columns': this.columns } : undefined}
       >
         <div class={{ table__toolbar: true, 'table__toolbar--empty': !this.hasToolbar }} part="toolbar">
           <slot name="toolbar" onSlotchange={this.onToolbarSlotChange} />
         </div>
-        <div class="table__scroll" part="scroll">
+        <div class="table__scroll" part="scroll" role="table" aria-label={this.label}>
           <slot />
         </div>
         <div class={{ table__footer: true, 'table__footer--empty': !this.hasFooter }} part="footer">

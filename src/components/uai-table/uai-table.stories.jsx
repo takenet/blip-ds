@@ -4,6 +4,7 @@ import {
   UaiButton,
   UaiCheckbox,
   UaiChipTag,
+  UaiIconButton,
   UaiInput,
   UaiPagination,
   UaiTable,
@@ -18,7 +19,7 @@ import {
 import DocumentationTemplate from './uai-table.mdx';
 
 export default {
-  title: 'UAI/Table',
+  title: 'UAI Components/Table',
   component: UaiTable,
   tags: ['autodocs'],
   parameters: {
@@ -165,9 +166,15 @@ const SelectionTable = ({ bulk }) => {
             <UaiTypo tag="span" variant="body-base" margin={false} style={{ flex: 1 }}>
               {selected.length} {selected.length === 1 ? 'item selecionado' : 'itens selecionados'}
             </UaiTypo>
-            <UaiButton variant="text" color="content" icon="trash" aria-label="Excluir" />
-            <UaiButton variant="text" color="content" icon="lock" aria-label="Bloquear" />
-            <UaiButton variant="text" color="content" icon="close" aria-label="Limpar seleção" onClick={() => setSelected([])} />
+            <UaiIconButton variant="ghost" color="content" size="short" icon="lock" aria-label="Bloquear" />
+            <UaiIconButton
+              variant="ghost"
+              color="content"
+              size="short"
+              icon="trash"
+              aria-label="Excluir selecionados"
+              onUaiClick={() => setSelected([])}
+            />
           </UaiTableRow>
         )}
       </UaiTableHeader>
@@ -188,7 +195,9 @@ const SelectionTable = ({ bulk }) => {
             </UaiTableCell>
             <UaiTableCell>
               <UaiAvatar name={row.name} size="extra-small" />
-              {row.name}
+              <UaiTypo tag="span" variant="body-base" margin={false} noWrap>
+                {row.name}
+              </UaiTypo>
             </UaiTableCell>
             <UaiTableCell>{row.created}</UaiTableCell>
             <UaiTableCell>{row.updated}</UaiTableCell>
@@ -198,7 +207,13 @@ const SelectionTable = ({ bulk }) => {
               </UaiChipTag>
             </UaiTableCell>
             <UaiTableCell justifyContent="center">
-              <UaiButton variant="text" color="content" icon="more-options-vertical" aria-label={`Mais opções de ${row.name}`} />
+              <UaiIconButton
+                variant="ghost"
+                color="content"
+                size="short"
+                icon="more-options-vertical"
+                aria-label={`Mais opções de ${row.name}`}
+              />
             </UaiTableCell>
           </UaiTableRow>
         ))}
@@ -294,14 +309,15 @@ const CompleteTableDemo = ({ columns }) => {
             <UaiTypo tag="span" variant="body-base" margin={false} style={{ flex: 1 }}>
               {selected.length} {selected.length === 1 ? 'item selecionado' : 'itens selecionados'}
             </UaiTypo>
-            <UaiButton variant="text" color="content" icon="download" aria-label="Exportar" />
-            <UaiButton variant="text" color="content" icon="copy" aria-label="Duplicar" />
-            <UaiButton
-              variant="text"
+            <UaiIconButton variant="ghost" color="content" size="short" icon="download" aria-label="Exportar" />
+            <UaiIconButton variant="ghost" color="content" size="short" icon="copy" aria-label="Duplicar" />
+            <UaiIconButton
+              variant="ghost"
               color="content"
-              icon="close"
-              aria-label="Limpar seleção"
-              onClick={() => setSelected([])}
+              size="short"
+              icon="trash"
+              aria-label="Excluir selecionados"
+              onUaiClick={() => setSelected([])}
             />
           </UaiTableRow>
         )}
@@ -324,7 +340,9 @@ const CompleteTableDemo = ({ columns }) => {
             </UaiTableCell>
             <UaiTableCell>
               <UaiAvatar name={row.name} size="extra-small" />
-              {row.name}
+              <UaiTypo tag="span" variant="body-base" margin={false} noWrap>
+                {row.name}
+              </UaiTypo>
             </UaiTableCell>
             <UaiTableCell>{row.created}</UaiTableCell>
             <UaiTableCell>
@@ -334,7 +352,13 @@ const CompleteTableDemo = ({ columns }) => {
             </UaiTableCell>
             <UaiTableCell justifyContent="right">{row.total.toLocaleString('pt-BR')}</UaiTableCell>
             <UaiTableCell sticky="right" justifyContent="center">
-              <UaiButton variant="text" color="content" icon="more-options-vertical" aria-label={`Mais opções de ${row.name}`} />
+              <UaiIconButton
+                variant="ghost"
+                color="content"
+                size="short"
+                icon="more-options-vertical"
+                aria-label={`Mais opções de ${row.name}`}
+              />
             </UaiTableCell>
           </UaiTableRow>
         ))}

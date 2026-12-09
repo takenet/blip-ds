@@ -39,35 +39,57 @@
     --chip-icon: var(--uai-content-primary, #{$uai-content-primary});
   }
 
-  &--info,
-  &--success,
-  &--warning,
-  &--danger {
-    --chip-fg: var(--uai-content-primary, #{$uai-content-primary});
-  }
-
   &--info {
     --chip-bg: var(--uai-feedback-info-subtle, #{$uai-feedback-info-subtle});
+    --chip-border: color-mix(
+      in srgb,
+      var(--uai-feedback-info, #{$uai-feedback-info}) 30%,
+      var(--uai-surface-paper, #{$uai-surface-paper}) 70%
+    );
+    --chip-fg: var(--uai-feedback-info, #{$uai-feedback-info});
     --chip-icon: var(--uai-feedback-info, #{$uai-feedback-info});
   }
 
   &--success {
     --chip-bg: var(--uai-feedback-success-subtle, #{$uai-feedback-success-subtle});
+    --chip-border: color-mix(
+      in srgb,
+      var(--uai-feedback-success, #{$uai-feedback-success}) 30%,
+      var(--uai-surface-paper, #{$uai-surface-paper}) 70%
+    );
+    --chip-fg: var(--uai-feedback-success, #{$uai-feedback-success});
     --chip-icon: var(--uai-feedback-success, #{$uai-feedback-success});
   }
 
   &--warning {
     --chip-bg: var(--uai-feedback-warning-subtle, #{$uai-feedback-warning-subtle});
+    --chip-border: color-mix(
+      in srgb,
+      var(--uai-feedback-warning, #{$uai-feedback-warning}) 30%,
+      var(--uai-surface-paper, #{$uai-surface-paper}) 70%
+    );
+    --chip-fg: var(--uai-feedback-warning, #{$uai-feedback-warning});
     --chip-icon: var(--uai-feedback-warning, #{$uai-feedback-warning});
   }
 
   &--danger {
     --chip-bg: var(--uai-feedback-error-subtle, #{$uai-feedback-error-subtle});
+    --chip-border: color-mix(
+      in srgb,
+      var(--uai-feedback-error, #{$uai-feedback-error}) 30%,
+      var(--uai-surface-paper, #{$uai-surface-paper}) 70%
+    );
+    --chip-fg: var(--uai-feedback-error, #{$uai-feedback-error});
     --chip-icon: var(--uai-feedback-error, #{$uai-feedback-error});
   }
 
   &--disabled {
     --chip-bg: var(--uai-action-outline-pressed, #{$uai-action-outline-pressed});
+    --chip-border: color-mix(
+      in srgb,
+      var(--uai-border-ring, #{$uai-border-ring}) 30%,
+      var(--uai-surface-paper, #{$uai-surface-paper}) 70%
+    );
     --chip-fg: var(--uai-content-disabled, #{$uai-content-disabled});
     --chip-icon: var(--uai-content-disabled, #{$uai-content-disabled});
   }
@@ -79,31 +101,51 @@
     --chip-icon: var(--uai-content-primary, #{$uai-content-primary});
 
     &.chip--info {
-      --chip-border: var(--uai-feedback-info, #{$uai-feedback-info});
+      --chip-border: color-mix(
+        in srgb,
+        var(--uai-feedback-info, #{$uai-feedback-info}) 30%,
+        var(--uai-surface-paper, #{$uai-surface-paper}) 70%
+      );
       --chip-fg: var(--uai-feedback-info, #{$uai-feedback-info});
       --chip-icon: var(--uai-feedback-info, #{$uai-feedback-info});
     }
 
     &.chip--success {
-      --chip-border: var(--uai-feedback-success, #{$uai-feedback-success});
+      --chip-border: color-mix(
+        in srgb,
+        var(--uai-feedback-success, #{$uai-feedback-success}) 30%,
+        var(--uai-surface-paper, #{$uai-surface-paper}) 70%
+      );
       --chip-fg: var(--uai-feedback-success, #{$uai-feedback-success});
       --chip-icon: var(--uai-feedback-success, #{$uai-feedback-success});
     }
 
     &.chip--warning {
-      --chip-border: var(--uai-feedback-warning, #{$uai-feedback-warning});
+      --chip-border: color-mix(
+        in srgb,
+        var(--uai-feedback-warning, #{$uai-feedback-warning}) 30%,
+        var(--uai-surface-paper, #{$uai-surface-paper}) 70%
+      );
       --chip-fg: var(--uai-feedback-warning, #{$uai-feedback-warning});
       --chip-icon: var(--uai-feedback-warning, #{$uai-feedback-warning});
     }
 
     &.chip--danger {
-      --chip-border: var(--uai-feedback-error, #{$uai-feedback-error});
+      --chip-border: color-mix(
+        in srgb,
+        var(--uai-feedback-error, #{$uai-feedback-error}) 30%,
+        var(--uai-surface-paper, #{$uai-surface-paper}) 70%
+      );
       --chip-fg: var(--uai-feedback-error, #{$uai-feedback-error});
       --chip-icon: var(--uai-feedback-error, #{$uai-feedback-error});
     }
 
     &.chip--disabled {
-      --chip-border: var(--uai-border-input, #{$uai-border-input});
+      --chip-border: color-mix(
+        in srgb,
+        var(--uai-border-input, #{$uai-border-input}) 30%,
+        var(--uai-surface-paper, #{$uai-surface-paper}) 70%
+      );
       --chip-fg: var(--uai-content-disabled, #{$uai-content-disabled});
       --chip-icon: var(--uai-content-disabled, #{$uai-content-disabled});
     }

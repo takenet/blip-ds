@@ -11,7 +11,7 @@ import {
 import DocumentationTemplate from './uai-accordion.mdx';
 
 export default {
-  title: 'UAI/Accordion',
+  title: 'UAI Components/Accordion',
   component: UaiAccordionGroup,
   subcomponents: { UaiAccordion, UaiAccordionHeader, UaiAccordionBody },
   tags: ['autodocs'],
