@@ -1,1 +1,0 @@
-import{U as o,d as s}from"./p-DZkXSn2H.js";const p=o,r=s;export{p as UaiSwitch,r as defineCustomElement}

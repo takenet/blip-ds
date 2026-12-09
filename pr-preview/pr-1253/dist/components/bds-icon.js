@@ -1,1 +1,0 @@
-import{I as o,d as s}from"./p-CfV_fuP0.js";const f=o,p=s;export{f as BdsIcon,p as defineCustomElement}

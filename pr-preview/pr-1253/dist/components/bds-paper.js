@@ -1,1 +1,0 @@
-import{P as o,d as r}from"./p-Bnt5___r.js";const s=o,t=r;export{s as BdsPaper,t as defineCustomElement}

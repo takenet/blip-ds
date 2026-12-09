@@ -1,1 +1,0 @@
-import{B as o,d as p}from"./p-BzCpkF0M.js";const s=o,r=p;export{s as BdsIllustration,r as defineCustomElement}

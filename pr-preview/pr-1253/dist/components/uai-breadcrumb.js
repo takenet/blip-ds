@@ -1,1 +1,0 @@
-import{U as s,d as o}from"./p-BslMGOrE.js";const r=s,p=o;export{r as UaiBreadcrumb,p as defineCustomElement}
