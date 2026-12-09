@@ -47,10 +47,14 @@
 
 :host([selected]) {
   --uai-table-row-overlay: var(--uai-overlay-selected, rgba(0, 0, 0, 0.06));
+  --uai-icon-button-ghost-hover-bg: var(--uai-overlay-hover, rgba(0, 0, 0, 0.08));
+  --uai-icon-button-ghost-pressed-bg: var(--uai-overlay-pressed, rgba(0, 0, 0, 0.16));
 }
 
 :host(:hover[clickable]) {
   --uai-table-row-overlay: var(--uai-action-outline-hover, #f2f3f3);
+  --uai-icon-button-ghost-hover-bg: var(--uai-overlay-hover, rgba(0, 0, 0, 0.08));
+  --uai-icon-button-ghost-pressed-bg: var(--uai-overlay-pressed, rgba(0, 0, 0, 0.16));
   cursor: pointer;
 }
 
@@ -61,6 +65,8 @@
 
 :host([variant=bar]) {
   --uai-table-row-overlay: transparent;
+  --uai-icon-button-ghost-hover-bg: var(--uai-overlay-hover, rgba(0, 0, 0, 0.08));
+  --uai-icon-button-ghost-pressed-bg: var(--uai-overlay-pressed, rgba(0, 0, 0, 0.16));
   position: sticky;
   left: 0;
   z-index: 2;
