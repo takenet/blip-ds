@@ -4,7 +4,7 @@ import DocumentationTemplate from './accordion.mdx';
 import { BdsAccordion, BdsAccordionBody, BdsAccordionHeader, BdsTypo } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'Components/[deprecated] Accordion',
+  title: 'BDS Components/[deprecated] Accordion',
   tags: ['autodocs'],
   parameters: {
     docs: {

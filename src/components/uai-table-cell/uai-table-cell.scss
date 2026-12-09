@@ -22,7 +22,8 @@
 
 // The content stays in its column: clipped at the column's edge, so it never covers the next column nor widens the table into a
 // scroll. The clip keeps --uai-spacing-xs around the content (padding, taken back by the margin) for the halo that controls such
-// as the checkbox draw outside their own box.
+// as the checkbox draw outside their own box. As a flex item with min-width: 0, the typo already shrinks to the column plus the
+// negative margins, so it needs no max-width.
 uai-typo {
   display: flex;
   gap: var(--uai-spacing-xs, #{$uai-spacing-xs});

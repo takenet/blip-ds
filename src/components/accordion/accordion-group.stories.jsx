@@ -10,7 +10,7 @@ import {
 } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'Components/[deprecated] Accordion Group',
+  title: 'BDS Components/[deprecated] Accordion Group',
   tags: ['autodocs'],
   parameters: {
     docs: {

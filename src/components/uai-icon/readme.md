@@ -52,6 +52,10 @@ without the FontFace API.
  - [uai-chip-tag](../uai-chip-tag)
  - [uai-datepicker](../uai-datepicker)
  - [uai-empty-state](../uai-empty-state)
+ - [uai-filter-bar](../uai-filter-bar)
+ - [uai-grid](../uai-grid)
+ - [uai-icon-box](../uai-icon-box)
+ - [uai-icon-button](../uai-icon-button)
  - [uai-input](../uai-input)
  - [uai-input-chips](../uai-input-chips)
  - [uai-input-date](../uai-input-date)
@@ -82,6 +86,10 @@ graph TD;
   uai-chip-tag --> uai-icon
   uai-datepicker --> uai-icon
   uai-empty-state --> uai-icon
+  uai-filter-bar --> uai-icon
+  uai-grid --> uai-icon
+  uai-icon-box --> uai-icon
+  uai-icon-button --> uai-icon
   uai-input --> uai-icon
   uai-input-chips --> uai-icon
   uai-input-date --> uai-icon
