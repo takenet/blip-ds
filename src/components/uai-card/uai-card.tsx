@@ -190,6 +190,7 @@ export class UaiCard implements ComponentInterface {
     if (!this.clickable || event.target !== this.el) return;
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
+    if (event.repeat) return;
     this.uaiClick.emit();
   };
 

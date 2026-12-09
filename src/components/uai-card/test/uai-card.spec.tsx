@@ -138,4 +138,22 @@ describe('uai-card family', () => {
     expect(page.root.shadowRoot.querySelector('.card__actions')).toBeNull();
     expect(page.root.shadowRoot.querySelector('.card__footer')).toBeNull();
   });
+
+  it('ignores repeated keydown events while holding Space or Enter on a clickable card', async () => {
+    const page = await newSpecPage({
+      components: [UaiCard],
+      html: `<uai-card clickable heading="Resumo">Conteúdo</uai-card>`,
+    });
+
+    const spy = jest.fn();
+    page.root.addEventListener('uaiClick', spy);
+
+    const first = new KeyboardEvent('keydown', { key: ' ', repeat: false, cancelable: true });
+    const repeated = new KeyboardEvent('keydown', { key: ' ', repeat: true, cancelable: true });
+    page.root.dispatchEvent(first);
+    page.root.dispatchEvent(repeated);
+
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(repeated.defaultPrevented).toBe(true);
+  });
 });

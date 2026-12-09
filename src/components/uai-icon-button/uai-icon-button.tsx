@@ -1,7 +1,8 @@
-import { Component, Element, Event, EventEmitter, Host, Method, Prop, State, h } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, Method, Prop, State, Watch, h } from '@stencil/core';
 import { UaiIconSize } from '../uai-icon/uai-icon';
 import { UaiIconTheme } from '../../globals/uai-icons';
 import { warnLegacyValue, warnOnce } from '../../utils/deprecation';
+import { observeLabelledbyTargets, resolveLabelledbyText } from '../../utils/uai-a11y';
 
 export type UaiIconButtonVariant = 'solid' | 'outline' | 'ghost';
 export type UaiIconButtonColor = 'primary' | 'content' | 'positive' | 'negative';
@@ -34,23 +35,6 @@ const ICON_SIZE: Record<UaiIconButtonSize, UaiIconSize> = {
   short: 'small',
   medium: 'medium',
   large: 'medium',
-};
-
-const resolveLabelledbyText = (el: HTMLElement, ids: string): string => {
-  if (!ids) return '';
-  const root = typeof el.getRootNode === 'function' ? el.getRootNode() : null;
-  const lookup = (id: string): Element | null => {
-    if (root && 'getElementById' in root && typeof (root as Document | ShadowRoot).getElementById === 'function') {
-      const found = (root as Document | ShadowRoot).getElementById(id);
-      if (found) return found;
-    }
-    return typeof document !== 'undefined' ? document.getElementById(id) : null;
-  };
-  return ids
-    .split(/\s+/)
-    .map((id) => lookup(id)?.textContent?.trim() || '')
-    .filter(Boolean)
-    .join(' ');
 };
 
 /**
@@ -149,6 +133,30 @@ export class UaiIconButton {
     this.active = value;
   }
 
+  @State() private labelledbyText = '';
+
+  private stopObservingLabelledby?: () => void;
+
+  @Watch('ariaLabelledby')
+  protected syncLabelledby(): void {
+    this.stopObservingLabelledby?.();
+    const ids = (this.ariaLabelledby || this.el.getAttribute('aria-labelledby') || '').trim();
+    const update = (): void => {
+      this.labelledbyText = resolveLabelledbyText(this.el, ids);
+    };
+    update();
+    this.stopObservingLabelledby = observeLabelledbyTargets(this.el, ids, update);
+  }
+
+  connectedCallback(): void {
+    this.syncLabelledby();
+  }
+
+  disconnectedCallback(): void {
+    this.stopObservingLabelledby?.();
+    this.stopObservingLabelledby = undefined;
+  }
+
   private resolveVariantAndColor(): { variant: UaiIconButtonVariant; color: UaiIconButtonColor } {
     const rawColor = String(this.color ?? 'primary');
     let resolvedColor: UaiIconButtonColor = 'primary';
@@ -240,7 +248,7 @@ export class UaiIconButton {
 
     const ariaLabel = (this.ariaLabel || this.el.getAttribute('aria-label') || '').trim();
     const ariaLabelledby = (this.ariaLabelledby || this.el.getAttribute('aria-labelledby') || '').trim();
-    const resolvedAriaLabel = ariaLabel || resolveLabelledbyText(this.el, ariaLabelledby);
+    const resolvedAriaLabel = ariaLabel || this.labelledbyText || resolveLabelledbyText(this.el, ariaLabelledby);
 
     if (!resolvedAriaLabel) {
       warnOnce(

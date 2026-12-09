@@ -1,24 +1,8 @@
 import { Component, ComponentInterface, Element, Host, Prop, State, Watch, h } from '@stencil/core';
 import { warnDeprecated } from '../../utils/deprecation';
+import { observeLabelledbyTargets, resolveLabelledbyText } from '../../utils/uai-a11y';
 
 let progressBarIds = 0;
-
-const resolveLabelledbyText = (el: HTMLElement, ids: string): string => {
-  if (!ids) return '';
-  const root = typeof el.getRootNode === 'function' ? el.getRootNode() : null;
-  const lookup = (id: string): Element | null => {
-    if (root && 'getElementById' in root && typeof (root as Document | ShadowRoot).getElementById === 'function') {
-      const found = (root as Document | ShadowRoot).getElementById(id);
-      if (found) return found;
-    }
-    return typeof document !== 'undefined' ? document.getElementById(id) : null;
-  };
-  return ids
-    .split(/\s+/)
-    .map((id) => lookup(id)?.textContent?.trim() || '')
-    .filter(Boolean)
-    .join(' ');
-};
 
 const clampPercent = (value: unknown): number => {
   if (value === null || value === undefined || value === '') return 0;
@@ -48,7 +32,11 @@ export class UaiProgressBar implements ComponentInterface {
 
   @State() isRegression = false;
 
+  @State() private labelledbyText = '';
+
   private readonly textId = `uai-progress-bar-text-${++progressBarIds}`;
+
+  private stopObservingLabelledby?: () => void;
 
   /**
    * Completion percentage clamped safely between 0 and 100 (`NaN` is treated as 0).
@@ -99,6 +87,26 @@ export class UaiProgressBar implements ComponentInterface {
     }
   }
 
+  @Watch('ariaLabelledby')
+  protected syncLabelledby(): void {
+    this.stopObservingLabelledby?.();
+    const ids = (this.ariaLabelledby || this.el.getAttribute('aria-labelledby') || '').trim();
+    const update = (): void => {
+      this.labelledbyText = resolveLabelledbyText(this.el, ids);
+    };
+    update();
+    this.stopObservingLabelledby = observeLabelledbyTargets(this.el, ids, update);
+  }
+
+  connectedCallback(): void {
+    this.syncLabelledby();
+  }
+
+  disconnectedCallback(): void {
+    this.stopObservingLabelledby?.();
+    this.stopObservingLabelledby = undefined;
+  }
+
   @Watch('percent')
   protected handlePercentChange(newValue: number, oldValue: number): void {
     const next = clampPercent(newValue);
@@ -111,7 +119,7 @@ export class UaiProgressBar implements ComponentInterface {
     const hasText = Boolean(this.text && this.text.trim().length > 0);
     const ariaLabel = (this.ariaLabel || this.el.getAttribute('aria-label') || '').trim();
     const ariaLabelledby = (this.ariaLabelledby || this.el.getAttribute('aria-labelledby') || '').trim();
-    const resolvedAriaLabel = ariaLabel || resolveLabelledbyText(this.el, ariaLabelledby);
+    const resolvedAriaLabel = ariaLabel || this.labelledbyText || resolveLabelledbyText(this.el, ariaLabelledby);
     const resolvedLabelledby = !resolvedAriaLabel && hasText ? this.textId : '';
 
     return (
