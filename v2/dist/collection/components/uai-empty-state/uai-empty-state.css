@@ -51,8 +51,8 @@
 }
 
 :host(.empty-state--error) {
-  --empty-state-icon-color: var(--uai-feedback-error, #cf0022);
-  --empty-state-box-bg: var(--uai-feedback-error-subtle, #fef2f2);
+  --empty-state-icon-color: var(--uai-feedback-error, #b91c1c);
+  --empty-state-box-bg: var(--uai-feedback-error-subtle, #fee2e2);
 }
 
 [hidden] {

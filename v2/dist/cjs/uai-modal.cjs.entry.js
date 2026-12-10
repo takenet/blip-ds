@@ -1,6 +1,7 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
+var scrollLock = require('./scroll-lock-DvKIxA4D.js');
 
 const uaiModalCss = () => `:host{display:contents}.modal__dialog{position:fixed;inset:0;-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:inherit;overflow:visible;display:none;opacity:0;-webkit-transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), display var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, overlay var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete;transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), display var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, overlay var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete}@media (prefers-reduced-motion: reduce){.modal__dialog{-webkit-transition:none;transition:none}}.modal__dialog .outzone{position:fixed;inset:0;background-color:var(--uai-overlay-default, rgba(0, 0, 0, 0.72));-webkit-backdrop-filter:blur(var(--uai-spacing-2xs, 0.25rem));backdrop-filter:blur(var(--uai-spacing-2xs, 0.25rem))}.modal__dialog--dynamic{overflow-y:auto;padding-top:var(--uai-spacing-2xl, 2.5rem);padding-bottom:var(--uai-spacing-2xl, 2.5rem)}.modal__dialog--open{display:-ms-flexbox;display:flex;opacity:1}@starting-style{.modal__dialog--open{opacity:0}}.modal__dialog--open .modal{opacity:1;-webkit-transform:none;transform:none}@starting-style{.modal__dialog--open .modal{opacity:0;-webkit-transform:translateY(var(--uai-spacing-md, 1rem));transform:translateY(var(--uai-spacing-md, 1rem))}}.modal{position:relative;-webkit-box-sizing:border-box;box-sizing:border-box;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;margin:auto;--modal-default-width:calc(     var(--uai-width-dialog, 26.5rem) + var(--uai-sizing-5xl, 4.5rem) +       var(--uai-sizing-4xl, 4rem) + var(--uai-sizing-2xl, 2.5rem) +       var(--uai-sizing-xl, 2rem) + var(--uai-sizing-lg, 1.5rem)   );width:var(--modal-width, var(--modal-default-width));max-width:calc(100% - var(--uai-sizing-xl, 2rem));max-height:calc(100% - var(--uai-sizing-xl, 2rem));overflow:hidden;border:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);border-radius:var(--uai-radius-xl, 1rem);background:var(--uai-surface-paper, #ffffff);color:var(--uai-content-primary, #242729);-webkit-box-shadow:var(--uai-elevation-dialog, 0px 32px 32px -20px rgba(0, 0, 0, 0.1));box-shadow:var(--uai-elevation-dialog, 0px 32px 32px -20px rgba(0, 0, 0, 0.1));opacity:0;-webkit-transform:translateY(var(--uai-spacing-md, 1rem));transform:translateY(var(--uai-spacing-md, 1rem));-webkit-transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.modal{-webkit-transition:none;transition:none}}.modal--dynamic{width:auto;max-width:min(var(--modal-width, var(--modal-default-width)), 100% - var(--uai-sizing-xl, 2rem));max-height:none}.modal__header{display:-ms-flexbox;display:flex;-ms-flex-negative:0;flex-shrink:0;-ms-flex-align:center;align-items:center;-ms-flex-pack:justify;justify-content:space-between;gap:var(--uai-spacing-xs, 0.5rem);padding:var(--uai-spacing-lg, 1.5rem);border-bottom:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7)}.modal__title{-ms-flex:1 1 0px;flex:1 1 0;min-width:0;overflow-wrap:anywhere}.modal__close{display:-ms-inline-flexbox;display:inline-flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;-ms-flex-negative:0;flex-shrink:0;-webkit-margin-start:auto;margin-inline-start:auto;width:var(--uai-control-height-medium, 2.5rem);height:var(--uai-control-height-medium, 2.5rem);padding:0;border:0;border-radius:var(--uai-radius-lg, 0.75rem);background:transparent;color:var(--uai-content-primary, #242729);cursor:pointer;-webkit-transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.modal__close{-webkit-transition:none;transition:none}}.modal__close:hover{background:var(--uai-overlay-hover, rgba(0, 0, 0, 0.08))}.modal__close:focus-visible{outline:var(--uai-border-width-thick, 2px) solid var(--uai-border-ring, #242729);outline-offset:var(--uai-spacing-3xs, 0.125rem)}.modal__body{-ms-flex:1 1 auto;flex:1 1 auto;min-height:0;overflow-y:auto;padding:var(--uai-spacing-lg, 1.5rem)}.modal--fixed .modal__body{min-height:calc(var(--uai-width-dialog, 26.5rem) - var(--uai-sizing-5xl, 4.5rem) - var(--uai-sizing-4xl, 4rem) - var(--uai-sizing-xl, 2rem))}.modal__footer{display:-ms-flexbox;display:flex;-ms-flex-negative:0;flex-shrink:0;-ms-flex-pack:end;justify-content:flex-end;gap:var(--uai-spacing-xs, 0.5rem);padding:var(--uai-spacing-lg, 1.5rem)}.modal__footer--empty{display:none}`;
 
@@ -21,24 +22,8 @@ const usesEnter = (event) => {
     });
 };
 // Open modals, in the order they opened. Only the last one (the top) reacts to the keyboard, so a confirmation
-// stacked over a form closes alone. The document scroll stays locked while at least one modal is open.
+// stacked over a form closes alone. The document scroll stays locked while at least one modal or dialog is open.
 const openModals = [];
-let scrollLocks = 0;
-let previousOverflow = '';
-const lockScroll = () => {
-    if (scrollLocks++ === 0) {
-        previousOverflow = document.body.style.getPropertyValue('overflow');
-        document.body.style.setProperty('overflow', 'hidden');
-    }
-};
-const unlockScroll = () => {
-    if (scrollLocks > 0 && --scrollLocks === 0) {
-        if (previousOverflow)
-            document.body.style.setProperty('overflow', previousOverflow);
-        else
-            document.body.style.removeProperty('overflow');
-    }
-};
 const UaiModal = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
@@ -128,7 +113,7 @@ const UaiModal = class {
             return;
         this.registered = true;
         openModals.push(this);
-        lockScroll();
+        scrollLock.lockScroll();
         document.addEventListener('keydown', this.onKeydown, false);
     }
     unregister() {
@@ -138,7 +123,7 @@ const UaiModal = class {
         const index = openModals.indexOf(this);
         if (index >= 0)
             openModals.splice(index, 1);
-        unlockScroll();
+        scrollLock.unlockScroll();
         document.removeEventListener('keydown', this.onKeydown, false);
     }
     // The browser stacks modal dialogs in the order of showModal(), which can differ from the order the components were
@@ -185,11 +170,11 @@ const UaiModal = class {
     render() {
         const size = SIZES.includes(this.size) ? this.size : 'fixed';
         const width = this.panelWidth();
-        return (index.h(index.Host, { key: 'ef9ee6f7078ef116bc2c1c6d2afd2a74b51b90f2' }, index.h("dialog", { key: '3654bf95fd71ed440040cd2b3231428a41888bc7', ref: (el) => (this.dialogEl = el), class: {
+        return (index.h(index.Host, { key: '02f1f0a058d597b4f78750805c3b9d859797aafd' }, index.h("dialog", { key: '05cc98fd2ff8007c08995336727845f3cc413d87', ref: (el) => (this.dialogEl = el), class: {
                 modal__dialog: true,
                 'modal__dialog--open': this.open,
                 [`modal__dialog--${size}`]: true,
-            }, part: "dialog", "aria-label": this.heading ? undefined : this.label, "aria-labelledby": this.heading ? 'modal-title' : undefined, onCancel: this.onCancel, onClose: this.onNativeClose }, index.h("div", { key: '0188693a67ed68565a3c8637451103d2125ddbaf', class: "outzone", onClick: this.onOutzoneClick, "data-test": this.dtOutzone }), index.h("div", { key: '4195b6bf24d48e654106ff0223687ff4669fe4c1', class: { modal: true, [`modal--${size}`]: true }, part: "modal", style: width ? { '--modal-width': `${width}rem` } : undefined }, (this.heading || this.closeButton) && (index.h("div", { key: 'f451b3123231c5d964fcb56d955d6ff1fc417a26', class: "modal__header", part: "header" }, this.heading && (index.h("uai-typo", { key: 'f59f38702ba97f1798633167bc14f352f340d405', id: "modal-title", class: "modal__title", part: "title", tag: "h2", variant: "title-md", bold: "semibold", margin: false }, this.heading)), this.closeButton && (index.h("button", { key: '51cfe1f97a7312444637067dba4e836200a6aa4f', type: "button", class: "modal__close", part: "close", "aria-label": this.closeLabel, "data-test": this.dtButtonClose, onClick: () => this.setOpen(false) }, index.h("uai-icon", { key: '872d0376f556cebd66cf30235dbe003700df5dae', name: "close", size: "medium", "aria-hidden": "true" }))))), index.h("div", { key: '7a1f3dbd99a9650daf9eee84655d8638429aa345', class: "modal__body", part: "body" }, index.h("slot", { key: '08982daacfd1d2caede195045bc999cf4012d68f' })), index.h("div", { key: '71324622c71838a89a2ffdd5f369d3091c55efac', class: { modal__footer: true, 'modal__footer--empty': !this.hasFooter }, part: "footer" }, index.h("slot", { key: 'ec7fc3b8cf7f2ea1ae66fc6134de5ef4357a8aa7', name: "footer", onSlotchange: this.onFooterSlotChange }))))));
+            }, part: "dialog", "aria-label": this.heading ? undefined : this.label, "aria-labelledby": this.heading ? 'modal-title' : undefined, onCancel: this.onCancel, onClose: this.onNativeClose }, index.h("div", { key: '5d5ee2732332210d49755694e1773025ed06797a', class: "outzone", onClick: this.onOutzoneClick, "data-test": this.dtOutzone }), index.h("div", { key: '204a3344a66ef5628e558b02c39219dfd5089000', class: { modal: true, [`modal--${size}`]: true }, part: "modal", style: width ? { '--modal-width': `${width}rem` } : undefined }, (this.heading || this.closeButton) && (index.h("div", { key: 'eede111d21203a3078b36be71085196fe088bd59', class: "modal__header", part: "header" }, this.heading && (index.h("uai-typo", { key: '5ef2ceed8cf64c2d62ee5766dd823e5f6b673039', id: "modal-title", class: "modal__title", part: "title", tag: "h2", variant: "title-md", bold: "semibold", margin: false }, this.heading)), this.closeButton && (index.h("button", { key: '786f8e754dcbd58eca7efccf1568c05a16bcbdeb', type: "button", class: "modal__close", part: "close", "aria-label": this.closeLabel, "data-test": this.dtButtonClose, onClick: () => this.setOpen(false) }, index.h("uai-icon", { key: '26866ca8fb964f060932b70ef288c5750bc1bccb', name: "close", size: "medium", "aria-hidden": "true" }))))), index.h("div", { key: '0909dfff2a048501a043aca4c11fddbca016b36a', class: "modal__body", part: "body" }, index.h("slot", { key: '94e94c771fd1acc681851ff86c08cdcc93682bec' })), index.h("div", { key: 'abead737f407b10a6faf51878d692a480cabca6f', class: { modal__footer: true, 'modal__footer--empty': !this.hasFooter }, part: "footer" }, index.h("slot", { key: '26cf33c1ef08fdd044db82628e5d6bb1fc3b6ff5', name: "footer", onSlotchange: this.onFooterSlotChange }))))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

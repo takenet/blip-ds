@@ -1,5 +1,6 @@
 import { Host, h } from "@stencil/core";
 import { warnLegacyValue } from "../../utils/deprecation";
+import { lockScroll, unlockScroll } from "../../utils/scroll-lock";
 const SIZES = ['fixed', 'dynamic'];
 // Controls that use Enter themselves: pressing Enter on them must never close the modal.
 const ENTER_CONTROLS = new Set(['a', 'button', 'input', 'select', 'summary', 'textarea']);
@@ -17,24 +18,8 @@ const usesEnter = (event) => {
     });
 };
 // Open modals, in the order they opened. Only the last one (the top) reacts to the keyboard, so a confirmation
-// stacked over a form closes alone. The document scroll stays locked while at least one modal is open.
+// stacked over a form closes alone. The document scroll stays locked while at least one modal or dialog is open.
 const openModals = [];
-let scrollLocks = 0;
-let previousOverflow = '';
-const lockScroll = () => {
-    if (scrollLocks++ === 0) {
-        previousOverflow = document.body.style.getPropertyValue('overflow');
-        document.body.style.setProperty('overflow', 'hidden');
-    }
-};
-const unlockScroll = () => {
-    if (scrollLocks > 0 && --scrollLocks === 0) {
-        if (previousOverflow)
-            document.body.style.setProperty('overflow', previousOverflow);
-        else
-            document.body.style.removeProperty('overflow');
-    }
-};
 /**
  * Dialog that blocks the page behind a backdrop to ask for a decision or show focused content.
  * Built on the native dialog in modal mode: the focus moves into it, stays inside it, the page behind becomes inert and the focus returns on close.
@@ -197,11 +182,11 @@ export class UaiModal {
     render() {
         const size = SIZES.includes(this.size) ? this.size : 'fixed';
         const width = this.panelWidth();
-        return (h(Host, { key: 'ef9ee6f7078ef116bc2c1c6d2afd2a74b51b90f2' }, h("dialog", { key: '3654bf95fd71ed440040cd2b3231428a41888bc7', ref: (el) => (this.dialogEl = el), class: {
+        return (h(Host, { key: '02f1f0a058d597b4f78750805c3b9d859797aafd' }, h("dialog", { key: '05cc98fd2ff8007c08995336727845f3cc413d87', ref: (el) => (this.dialogEl = el), class: {
                 modal__dialog: true,
                 'modal__dialog--open': this.open,
                 [`modal__dialog--${size}`]: true,
-            }, part: "dialog", "aria-label": this.heading ? undefined : this.label, "aria-labelledby": this.heading ? 'modal-title' : undefined, onCancel: this.onCancel, onClose: this.onNativeClose }, h("div", { key: '0188693a67ed68565a3c8637451103d2125ddbaf', class: "outzone", onClick: this.onOutzoneClick, "data-test": this.dtOutzone }), h("div", { key: '4195b6bf24d48e654106ff0223687ff4669fe4c1', class: { modal: true, [`modal--${size}`]: true }, part: "modal", style: width ? { '--modal-width': `${width}rem` } : undefined }, (this.heading || this.closeButton) && (h("div", { key: 'f451b3123231c5d964fcb56d955d6ff1fc417a26', class: "modal__header", part: "header" }, this.heading && (h("uai-typo", { key: 'f59f38702ba97f1798633167bc14f352f340d405', id: "modal-title", class: "modal__title", part: "title", tag: "h2", variant: "title-md", bold: "semibold", margin: false }, this.heading)), this.closeButton && (h("button", { key: '51cfe1f97a7312444637067dba4e836200a6aa4f', type: "button", class: "modal__close", part: "close", "aria-label": this.closeLabel, "data-test": this.dtButtonClose, onClick: () => this.setOpen(false) }, h("uai-icon", { key: '872d0376f556cebd66cf30235dbe003700df5dae', name: "close", size: "medium", "aria-hidden": "true" }))))), h("div", { key: '7a1f3dbd99a9650daf9eee84655d8638429aa345', class: "modal__body", part: "body" }, h("slot", { key: '08982daacfd1d2caede195045bc999cf4012d68f' })), h("div", { key: '71324622c71838a89a2ffdd5f369d3091c55efac', class: { modal__footer: true, 'modal__footer--empty': !this.hasFooter }, part: "footer" }, h("slot", { key: 'ec7fc3b8cf7f2ea1ae66fc6134de5ef4357a8aa7', name: "footer", onSlotchange: this.onFooterSlotChange }))))));
+            }, part: "dialog", "aria-label": this.heading ? undefined : this.label, "aria-labelledby": this.heading ? 'modal-title' : undefined, onCancel: this.onCancel, onClose: this.onNativeClose }, h("div", { key: '5d5ee2732332210d49755694e1773025ed06797a', class: "outzone", onClick: this.onOutzoneClick, "data-test": this.dtOutzone }), h("div", { key: '204a3344a66ef5628e558b02c39219dfd5089000', class: { modal: true, [`modal--${size}`]: true }, part: "modal", style: width ? { '--modal-width': `${width}rem` } : undefined }, (this.heading || this.closeButton) && (h("div", { key: 'eede111d21203a3078b36be71085196fe088bd59', class: "modal__header", part: "header" }, this.heading && (h("uai-typo", { key: '5ef2ceed8cf64c2d62ee5766dd823e5f6b673039', id: "modal-title", class: "modal__title", part: "title", tag: "h2", variant: "title-md", bold: "semibold", margin: false }, this.heading)), this.closeButton && (h("button", { key: '786f8e754dcbd58eca7efccf1568c05a16bcbdeb', type: "button", class: "modal__close", part: "close", "aria-label": this.closeLabel, "data-test": this.dtButtonClose, onClick: () => this.setOpen(false) }, h("uai-icon", { key: '26866ca8fb964f060932b70ef288c5750bc1bccb', name: "close", size: "medium", "aria-hidden": "true" }))))), h("div", { key: '0909dfff2a048501a043aca4c11fddbca016b36a', class: "modal__body", part: "body" }, h("slot", { key: '94e94c771fd1acc681851ff86c08cdcc93682bec' })), h("div", { key: 'abead737f407b10a6faf51878d692a480cabca6f', class: { modal__footer: true, 'modal__footer--empty': !this.hasFooter }, part: "footer" }, h("slot", { key: '26cf33c1ef08fdd044db82628e5d6bb1fc3b6ff5', name: "footer", onSlotchange: this.onFooterSlotChange }))))));
     }
     static get is() { return "uai-modal"; }
     static get encapsulation() { return "shadow"; }

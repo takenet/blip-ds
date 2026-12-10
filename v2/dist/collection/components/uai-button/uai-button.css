@@ -161,11 +161,9 @@
   --button-fg: var(--uai-action-destructive-foreground, #ffffff);
 }
 .button--outline, .button--text {
+  --button-bg: transparent;
   --button-bg-hover: var(--uai-action-outline-hover, #f2f3f3);
   --button-bg-pressed: var(--uai-action-outline-pressed, #e4e6e7);
-}
-.button--outline {
-  --button-bg: var(--uai-action-outline-default, #ffffff);
 }
 .button--outline.button--color-primary, .button--text.button--color-primary {
   --button-fg: var(--uai-action-primary-default, #242729);
@@ -174,7 +172,7 @@
   --button-fg: var(--uai-content-primary, #242729);
 }
 .button--outline.button--color-positive, .button--text.button--color-positive {
-  --button-fg: var(--uai-feedback-success, #3da329);
+  --button-fg: var(--uai-feedback-success, #047857);
 }
 .button--outline.button--color-negative, .button--text.button--color-negative {
   --button-fg: var(--uai-action-destructive, #cf0022);

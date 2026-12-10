@@ -33,10 +33,10 @@
   color: var(--uai-content-disabled, #848e94);
 }
 .sparkline--positive {
-  color: var(--uai-feedback-success, #3da329);
+  color: var(--uai-feedback-success, #047857);
 }
 .sparkline--negative {
-  color: var(--uai-feedback-error, #cf0022);
+  color: var(--uai-feedback-error, #b91c1c);
 }
 
 .sparkline__svg {

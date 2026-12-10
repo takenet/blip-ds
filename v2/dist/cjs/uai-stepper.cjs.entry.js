@@ -3,7 +3,7 @@
 var index = require('./index-JW9Yq-qX.js');
 var tagName = require('./tag-name-Iv4NZpK2.js');
 
-const uaiStepperCss = () => `:host{display:-ms-flexbox;display:flex;-webkit-box-sizing:border-box;box-sizing:border-box;width:100%}:host([orientation=horizontal]){-ms-flex-align:start;align-items:flex-start;border-bottom:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7)}:host([orientation=horizontal]) ::slotted(${index.transformTag("uai-step")}){-ms-flex:1 1 0px;flex:1 1 0}:host([orientation=vertical]){-ms-flex-direction:column;flex-direction:column;-ms-flex-align:stretch;align-items:stretch}`;
+const uaiStepperCss = () => `:host{display:-ms-flexbox;display:flex;-webkit-box-sizing:border-box;box-sizing:border-box;width:100%}:host([orientation=horizontal]){-ms-flex-align:stretch;align-items:stretch;border-bottom:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7)}:host([orientation=horizontal]) ::slotted(${index.transformTag("uai-step")}){-ms-flex:1 1 0px;flex:1 1 0}:host([orientation=horizontal][size=short]){-ms-flex-align:center;align-items:center;border-bottom:none}:host([orientation=horizontal][size=short]) ::slotted(${index.transformTag("uai-step")}:not([last])){-ms-flex:1 0 auto;flex:1 0 auto}:host([orientation=horizontal][size=short]) ::slotted(${index.transformTag("uai-step")}[last]){-ms-flex:0 0 auto;flex:0 0 auto}:host([orientation=vertical]){-ms-flex-direction:column;flex-direction:column;-ms-flex-align:stretch;align-items:stretch}:host([orientation=vertical][size=short]){gap:var(--uai-spacing-xs, 0.5rem)}`;
 
 const UaiStepper = class {
     constructor(hostRef) {
@@ -11,6 +11,8 @@ const UaiStepper = class {
         this.uaiStepChange = index.createEvent(this, "uaiStepChange");
         /** Layout of the steps: a row with a state bar under each step, or a column with connectors. Use vertical for long labels or narrow areas; avoid unsupported values. */
         this.orientation = 'horizontal';
+        /** Density of the steps: standard shows title and description, while short omits descriptions and draws inline horizontal connectors. Use short for compact headers; pair with orientation; avoid mixing sizes in the same flow. */
+        this.size = 'standard';
         /** Lets the person click any enabled step, completed or not, to go back or jump. Use for flows where earlier answers can be reviewed; pair with disabled on unreachable steps; avoid it when order is mandatory. */
         this.navigable = false;
         this.syncSteps = () => {
@@ -21,6 +23,7 @@ const UaiStepper = class {
                 if (this.navigable)
                     step.pointer = true;
                 step.orientation = this.orientation === 'vertical' ? 'vertical' : 'horizontal';
+                step.size = this.size === 'short' ? 'short' : 'standard';
             });
         };
     }
@@ -39,6 +42,9 @@ const UaiStepper = class {
             await this.setActiveStep(event.detail);
     }
     orientationChanged() {
+        this.syncSteps();
+    }
+    sizeChanged() {
         this.syncSteps();
     }
     get steps() {
@@ -85,7 +91,7 @@ const UaiStepper = class {
         this.steps.forEach((step) => (step.completed = false));
     }
     render() {
-        return (index.h(index.Host, { key: 'd7045c3382f2524061f30a5076453b1845564647', role: "list" }, index.h("slot", { key: 'a28281e7421d2d5bddc4edd0a6af95d8c181402a', onSlotchange: this.syncSteps })));
+        return (index.h(index.Host, { key: 'c7fc59e503fc3c0671f0bfcde092142263c8965e', role: "list" }, index.h("slot", { key: '980d5f6b43c54fa55e341bb8f1da6fd5ce37560f', onSlotchange: this.syncSteps })));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {
@@ -94,6 +100,9 @@ const UaiStepper = class {
             }],
         "orientation": [{
                 "orientationChanged": 0
+            }],
+        "size": [{
+                "sizeChanged": 0
             }]
     }; }
 };

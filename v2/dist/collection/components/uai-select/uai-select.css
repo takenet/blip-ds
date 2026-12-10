@@ -46,21 +46,21 @@
 }
 
 :host(.uai-select--danger) {
-  --input-border: var(--uai-feedback-error, #cf0022);
-  --input-label: var(--uai-feedback-error, #cf0022);
-  --input-message: var(--uai-feedback-error, #cf0022);
-  --input-feedback: var(--uai-feedback-error, #cf0022);
+  --input-border: var(--uai-feedback-error, #b91c1c);
+  --input-label: var(--uai-feedback-error, #b91c1c);
+  --input-message: var(--uai-feedback-error, #b91c1c);
+  --input-feedback: var(--uai-feedback-error, #b91c1c);
   --input-halo: color-mix(
     in srgb,
-    var(--uai-feedback-error, #cf0022) calc(var(--uai-opacity-focus-ring, 0.3) * 100%),
+    var(--uai-feedback-error, #b91c1c) calc(var(--uai-opacity-focus-ring, 0.3) * 100%),
     transparent
   );
 }
 
 :host(.uai-select--success) {
-  --input-border: var(--uai-feedback-success, #3da329);
-  --input-message: var(--uai-feedback-success, #3da329);
-  --input-feedback: var(--uai-feedback-success, #3da329);
+  --input-border: var(--uai-feedback-success, #047857);
+  --input-message: var(--uai-feedback-success, #047857);
+  --input-feedback: var(--uai-feedback-success, #047857);
 }
 
 :host(.uai-select--disabled) {
@@ -119,7 +119,7 @@
 
 :host(.uai-select--danger) .select__control:focus-within,
 :host(.uai-select--danger.uai-select--open) .select__control {
-  --input-border: var(--uai-feedback-error, #cf0022);
+  --input-border: var(--uai-feedback-error, #b91c1c);
 }
 
 :host(:not(.uai-select--disabled):not(.uai-select--danger):not(.uai-select--success)) .select__control:hover:not(:focus-within) {

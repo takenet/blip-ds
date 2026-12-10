@@ -28,14 +28,29 @@
 }
 
 :host([orientation=horizontal]) {
-  align-items: flex-start;
+  align-items: stretch;
   border-bottom: var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);
 }
 :host([orientation=horizontal]) ::slotted(uai-step) {
   flex: 1 1 0;
 }
 
+:host([orientation=horizontal][size=short]) {
+  align-items: center;
+  border-bottom: none;
+}
+:host([orientation=horizontal][size=short]) ::slotted(uai-step:not([last])) {
+  flex: 1 0 auto;
+}
+:host([orientation=horizontal][size=short]) ::slotted(uai-step[last]) {
+  flex: 0 0 auto;
+}
+
 :host([orientation=vertical]) {
   flex-direction: column;
   align-items: stretch;
+}
+
+:host([orientation=vertical][size=short]) {
+  gap: var(--uai-spacing-xs, 0.5rem);
 }

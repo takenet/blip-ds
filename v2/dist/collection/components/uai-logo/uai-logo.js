@@ -43,7 +43,7 @@ export class UaiLogo {
         });
     }
     render() {
-        return (h(Host, { key: '2989c6e2b52319af9851995d9a3213e1a8bb41ef', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, h("div", { key: '07dc1cc2653b6f0e87e99f222180b3f635220858', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
+        return (h(Host, { key: 'e5c63229f2f3d507308b0a4009fb8e03d0583cda', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, h("div", { key: '79b2b7802b29901b320352c6c31164b0567e5e2d', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
     }
     static get is() { return "uai-logo"; }
     static get encapsulation() { return "shadow"; }

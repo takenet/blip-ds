@@ -82,10 +82,10 @@ const UaiProgressBar = class {
         const ariaLabelledby = (this.ariaLabelledby || this.el.getAttribute('aria-labelledby') || '').trim();
         const resolvedAriaLabel = ariaLabel || this.labelledbyText || uaiA11y.resolveLabelledbyText(this.el, ariaLabelledby);
         const resolvedLabelledby = !resolvedAriaLabel && hasText ? this.textId : '';
-        return (index.h(index.Host, { key: '7c59ba6d7d6e63cb8edabc643001705c0743d30b' }, index.h("div", { key: 'cff7460224798b5ea0121bbae504456fde209319', class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(clamped), "aria-label": resolvedAriaLabel || undefined, "aria-labelledby": resolvedLabelledby || undefined, "data-test": this.dataTest }, index.h("div", { key: '9b84048f13ddebc1f3f41084d2b465872b415561', class: "progress__track", part: "track" }, index.h("div", { key: '510c36d86de6a644986830e0d1be25bd1d339b6b', class: {
+        return (index.h(index.Host, { key: '152a31cb1ead6683a0c7466b83f93b835c449665' }, index.h("div", { key: 'f41913115fd610b88007fbb532528270b4051c36', class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(clamped), "aria-label": resolvedAriaLabel || undefined, "aria-labelledby": resolvedLabelledby || undefined, "data-test": this.dataTest }, index.h("div", { key: '48e4bde22d7e669d06cc76445b8a5150c45a3b69', class: "progress__track", part: "track" }, index.h("div", { key: '06277b730d0ffdd04522678b5e033c421c6c5a16', class: {
                 progress__fill: true,
                 'progress__fill--instant': this.isRegression,
-            }, part: "fill", style: { width: `${clamped}%` } })), hasText && (index.h("p", { key: '9b51df3699136efae094f9d27ddcdd13d968e6ff', id: this.textId, class: "progress__text" }, this.text)))));
+            }, part: "fill", style: { width: `${clamped}%` } })), hasText && (index.h("p", { key: '80bdedb03fa5baf8c5c069bc14708fedf3f23bd9', id: this.textId, class: "progress__text" }, this.text)))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

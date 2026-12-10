@@ -109,10 +109,10 @@ export class Checkbox {
     }
     render() {
         const styleState = this.getStyleState();
-        return (h("div", { key: '3a05441c1d1474a005aa8e8a637929d52a2d1221', class: {
+        return (h("div", { key: '102eacba711396324d84088e519e25dc7210800d', class: {
                 checkbox: true,
                 [styleState]: true,
-            } }, h("input", { key: 'e510771dbdb67a54e1512796afc55785d9adaed4', type: "checkbox", ref: this.refNativeInput, id: this.checkBoxId, name: this.name, onClick: (ev) => this.onClick(ev), checked: this.checked, disabled: this.disabled, "data-test": this.dataTest }), h("label", { key: '9692154fe400ff07f1f8247b9d1753d34593299f', class: "checkbox__label", htmlFor: this.checkBoxId }, h("div", { key: '70f1df31e0b521b93618bc6a43047585e11673a5', class: "checkbox__icon", tabindex: "0", onKeyDown: this.handleKeyDown.bind(this) }, h("bds-icon", { key: '1c09431a7ea3d4498ea3d2ba2c3e125ef7b6e08a', class: "checkbox__icon__svg", size: "x-small", name: this.getIconName(), color: "inherit" })), this.label && (h("bds-typo", { key: '9329f1ba4fccfbfa68040b6f50992c111f279ded', class: "checkbox__text", variant: "fs-14", tag: "span" }, this.label)))));
+            } }, h("input", { key: '71025bee03d9a68b12c95617389aaec7185ba73a', type: "checkbox", ref: this.refNativeInput, id: this.checkBoxId, name: this.name, onClick: (ev) => this.onClick(ev), checked: this.checked, disabled: this.disabled, "data-test": this.dataTest }), h("label", { key: '9eafc606c894f1674038edb052285db2abee0984', class: "checkbox__label", htmlFor: this.checkBoxId }, h("div", { key: '57d9ccce4dbce4a1ca82c3d05fa7130d047300d1', class: "checkbox__icon", tabindex: "0", onKeyDown: this.handleKeyDown.bind(this) }, h("bds-icon", { key: '052a647ac528604a79b513a3124bdf23aed8e810', class: "checkbox__icon__svg", size: "x-small", name: this.getIconName(), color: "inherit" })), this.label && (h("bds-typo", { key: 'f21b6d728b85f23158c0fe66d61cdf49e6e4ed6e', class: "checkbox__text", variant: "fs-14", tag: "span" }, this.label)))));
     }
     static get is() { return "bds-checkbox"; }
     static get encapsulation() { return "shadow"; }

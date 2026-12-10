@@ -1,5 +1,8 @@
 import { ComponentInterface, EventEmitter } from '../../stencil-public-runtime';
 export type collapses = 'fixed' | 'contain';
+/**
+ * @deprecated Use uai-dialog with UaiThemeProvider for tokenized styling and accessible modal dialog semantics.
+ */
 export declare class BdsAlert implements ComponentInterface {
     /**
      * Used to open/close the alert

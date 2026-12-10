@@ -483,6 +483,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-datepicker.entry.js').then(processMod, consoleError);
+                case 'uai-dialog':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-dialog.entry.js').then(processMod, consoleError);
                 case 'uai-emoji':
                     return import(
                       /* webpackMode: "lazy" */

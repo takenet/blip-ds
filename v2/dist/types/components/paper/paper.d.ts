@@ -1,5 +1,8 @@
 import { ComponentInterface } from '../../stencil-public-runtime';
 import { PaperElevation, PaperBackground, BorderColor } from './paper-interface';
+/**
+ * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+ */
 export declare class Paper implements ComponentInterface {
     hasBorder: boolean;
     constElevation: string;

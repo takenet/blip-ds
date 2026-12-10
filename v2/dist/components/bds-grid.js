@@ -1,1 +1,1 @@
-import{G as s,d as o}from"./p-sYpzhC2q.js";const p=s,r=o;export{p as BdsGrid,r as defineCustomElement}
+import{G as o,d as s}from"./p-CykclhNW.js";const p=o,r=s;export{p as BdsGrid,r as defineCustomElement}

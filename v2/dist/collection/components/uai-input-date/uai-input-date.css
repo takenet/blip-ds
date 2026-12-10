@@ -46,16 +46,16 @@
 }
 
 :host(.uai-input-date--danger) {
-  --input-border: var(--uai-feedback-error, #cf0022);
-  --input-label: var(--uai-feedback-error, #cf0022);
-  --input-message: var(--uai-feedback-error, #cf0022);
-  --input-feedback: var(--uai-feedback-error, #cf0022);
+  --input-border: var(--uai-feedback-error, #b91c1c);
+  --input-label: var(--uai-feedback-error, #b91c1c);
+  --input-message: var(--uai-feedback-error, #b91c1c);
+  --input-feedback: var(--uai-feedback-error, #b91c1c);
 }
 
 :host(.uai-input-date--success) {
-  --input-border: var(--uai-feedback-success, #3da329);
-  --input-message: var(--uai-feedback-success, #3da329);
-  --input-feedback: var(--uai-feedback-success, #3da329);
+  --input-border: var(--uai-feedback-success, #047857);
+  --input-message: var(--uai-feedback-success, #047857);
+  --input-feedback: var(--uai-feedback-success, #047857);
 }
 
 :host(.uai-input-date--disabled) {
@@ -75,6 +75,7 @@
 }
 
 .input__label {
+  padding: 0 var(--uai-spacing-xs, 0.5rem);
   color: var(--input-label);
 }
 

@@ -9,7 +9,7 @@ export class BdsCarouselItem {
         this.bgImageBrightness = 1;
     }
     render() {
-        return (h(Host, { key: '0c454250c08bbfe964d731453085e7cbffd8b0eb', class: "carrosel-item" }, h("bds-theme-provider", { key: 'a4afa5ef47392388a41d489076590eb8e3cc282b', theme: this.theme, class: "carrosel-item-frame", style: { background: this.bgColor } }, this.bgImage && (h("bds-image", { key: '50d1687a0dbabf800b8c94ebd89f0957aca463ca', class: "image-bg", alt: "Example of a image", width: "100%", height: "100%", brightness: this.bgImageBrightness, "object-fit": "cover", src: this.bgImage })), h("slot", { key: '92116e22126086f72f59686a7a1939da18b7f63a' }))));
+        return (h(Host, { key: '6502a9f5624a00ac090ab02d4f6e45d4324a30c2', class: "carrosel-item" }, h("bds-theme-provider", { key: '8855f6d5f6955b9ce861ebe212acd4b92d755329', theme: this.theme, class: "carrosel-item-frame", style: { background: this.bgColor } }, this.bgImage && (h("bds-image", { key: '550ec247b70689f6fac2395d68c903cf2ce3ead5', class: "image-bg", alt: "Example of a image", width: "100%", height: "100%", brightness: this.bgImageBrightness, "object-fit": "cover", src: this.bgImage })), h("slot", { key: 'b1602fd004f6191dd887ef838415be619fc73601' }))));
     }
     static get is() { return "bds-carousel-item"; }
     static get encapsulation() { return "shadow"; }

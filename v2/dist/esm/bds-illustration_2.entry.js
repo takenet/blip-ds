@@ -1,6 +1,6 @@
 import { r as registerInstance, h, H as Host } from './index-DUwG7Zwx.js';
-import { g as getAssetUrl } from './asset-loader-Be6-1IlA.js';
-import './asset-config-DzjWyJFB.js';
+import { g as getAssetUrl } from './asset-loader-DRDJ0KLa.js';
+import './asset-config-v1hBuOFp.js';
 
 const illustrationCss = () => `:host .illustration{display:-ms-flexbox;display:flex;height:100%;width:auto}:host(.bds-illustration) img{width:100%;height:100%}`;
 
@@ -28,7 +28,7 @@ const BdsIllustration = class {
         }
     }
     render() {
-        return (h(Host, { key: '3f83bb4b5c021922463a101e452c86b9fa8cfc27', role: "img", class: {
+        return (h(Host, { key: '7781f84aa8c216516a4e6d1fc3bb69f58e5d03c1', role: "img", class: {
                 'bds-illustration': true,
             } }, this.IllustrationContent ? (h("img", { draggable: false, src: this.IllustrationContent, onError: () => { this.IllustrationContent = undefined; }, alt: this.alt, "data-test": this.dataTest })) : (h("div", { class: "default", "data-test": this.dataTest }))));
     }

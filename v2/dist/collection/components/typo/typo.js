@@ -1,4 +1,7 @@
 import { h } from "@stencil/core";
+/**
+ * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+ */
 export class Typo {
     constructor() {
         /**
@@ -43,7 +46,7 @@ export class Typo {
     }
     render() {
         const Element = this.tag;
-        return (h(Element, { key: 'fc26ef24e6f4b1946d971efc3003fb6d549c3e67', class: {
+        return (h(Element, { key: 'a323a657b9bfa5c2d7e47c4e8b5383db622b0db9', class: {
                 typo: true,
                 [`typo__variant--${this.variant}`]: true,
                 [`typo__margin--${this.variant}`]: this.margin,
@@ -52,7 +55,7 @@ export class Typo {
                 'typo--italic': this.italic,
                 [`typo__line-height--${this.lineHeight}`]: !!this.lineHeight,
                 [`typo__bold--${this.bold}`]: !!this.bold,
-            }, part: "bds-typo__text", "data-test": this.dataTest }, h("slot", { key: '4ab6c5e8ab4c9213961fd45d02fc9e1cd002a070' })));
+            }, part: "bds-typo__text", "data-test": this.dataTest }, h("slot", { key: '5dbc0030b1bbd1af552e164e423d6da47079e3c6' })));
     }
     static get is() { return "bds-typo"; }
     static get encapsulation() { return "shadow"; }

@@ -9,7 +9,7 @@ const ExpansionPanelHeader = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '6bc253b299ce649d037f06aa19b72e225ccf693f' }, index.h("div", { key: '51e59cb126d4d254ff885b1c72ec546e53b1deff', class: "header" }, index.h("slot", { key: '373e38c0eff701810e48fdfccd631ad8fde11dce' })), index.h("bds-typo", { key: 'e9436b98a1e9fe95ba32fea282e6f7041fdbbea5', tag: "p", variant: "fs-12" }, this.text)));
+        return (index.h(index.Host, { key: '153883a8b5f7692137352a3160c6c84650ce8263' }, index.h("div", { key: 'd236a5e41f3a74c6b7d88c7e05993521b1a65e32', class: "header" }, index.h("slot", { key: 'dc7d7825986d00ba0a6db0b2857befa48cb03673' })), index.h("bds-typo", { key: 'e4b0b8033db047df07ef128fc45c0731e4037756', tag: "p", variant: "fs-12" }, this.text)));
     }
 };
 ExpansionPanelHeader.style = expansionPanelHeaderCss();

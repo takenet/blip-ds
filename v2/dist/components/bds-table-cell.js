@@ -1,1 +1,1 @@
-import{T as a,d as o}from"./p-OavDY72a.js";const s=a,p=o;export{s as BdsTableCell,p as defineCustomElement}
+import{T as s,d as o}from"./p-CJsqziTC.js";const p=s,r=o;export{p as BdsTableCell,r as defineCustomElement}

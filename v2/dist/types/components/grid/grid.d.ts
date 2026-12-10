@@ -1,5 +1,8 @@
 import { direction, justifyContent, flexWrap, alignItems, breakpoint, gap, padding, margin } from './grid-interface';
 import { Color } from './color-grid-interface';
+/**
+ * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+ */
 export declare class Grid {
     height?: string;
     direction?: direction;

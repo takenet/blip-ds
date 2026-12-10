@@ -117,7 +117,7 @@ const UaiList = class {
         }
     }
     render() {
-        return (h(Host, { key: '1f7761966c860885f4762d0383e42c7807f2bc83', role: this.typeList == 'radio' ? 'radiogroup' : 'list' }, h("div", { key: '0f94f71fb429ea55d4866e6dba3eda9a9b2eaa67', class: "list" }, this.internalData ? (this.internalData.map((item, idx) => (h("uai-list-item", { key: idx, role: this.itemRole, value: item.value, text: item.text, typeList: this.typeList ? this.typeList : item.typeList, secondaryText: item.secondaryText, avatarName: item.avatarName, avatarThumbnail: item.avatarThumbnail, checked: item.checked, icon: item.icon, chips: item.chips, actionsButtons: item.actionsButtons, onUaiChecked: this.changedOptions, onUaiClickActionButtom: this.onClickActionsButtons, dataTest: item.dataTest })))) : (h("slot", null)))));
+        return (h(Host, { key: '05b5058ef5003fb1481da8077e1a418f9e1e7bf9', role: this.typeList == 'radio' ? 'radiogroup' : 'list' }, h("div", { key: '27e2ed7e72ee1eb2f681cfab6b3974e696b33426', class: "list" }, this.internalData ? (this.internalData.map((item, idx) => (h("uai-list-item", { key: idx, role: this.itemRole, value: item.value, text: item.text, typeList: this.typeList ? this.typeList : item.typeList, secondaryText: item.secondaryText, avatarName: item.avatarName, avatarThumbnail: item.avatarThumbnail, checked: item.checked, icon: item.icon, chips: item.chips, actionsButtons: item.actionsButtons, onUaiChecked: this.changedOptions, onUaiClickActionButtom: this.onClickActionsButtons, dataTest: item.dataTest })))) : (h("slot", null)))));
     }
     get element() { return getElement(this); }
     static get watchers() { return {

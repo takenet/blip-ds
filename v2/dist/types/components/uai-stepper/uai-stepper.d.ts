@@ -1,7 +1,8 @@
 import { EventEmitter } from '../../stencil-public-runtime';
+export type UaiStepperSize = 'standard' | 'short';
 /**
  * Sequential steps of a process. Use for flows with ordered stages; pair with UaiStep; avoid it for free navigation between views (use uai-tab-group).
- * The stepper numbers the steps, marks the last one and sets their orientation.
+ * The stepper numbers the steps, marks the last one and sets their orientation and size.
  *
  * @slot - UaiStep items, in order.
  */
@@ -9,6 +10,8 @@ export declare class UaiStepper {
     el: HTMLUaiStepperElement;
     /** Layout of the steps: a row with a state bar under each step, or a column with connectors. Use vertical for long labels or narrow areas; avoid unsupported values. */
     orientation: 'horizontal' | 'vertical';
+    /** Density of the steps: standard shows title and description, while short omits descriptions and draws inline horizontal connectors. Use short for compact headers; pair with orientation; avoid mixing sizes in the same flow. */
+    size: UaiStepperSize;
     /** Lets the person click any enabled step, completed or not, to go back or jump. Use for flows where earlier answers can be reviewed; pair with disabled on unreachable steps; avoid it when order is mandatory. */
     navigable: boolean;
     /**
@@ -23,6 +26,7 @@ export declare class UaiStepper {
     protected navigableChanged(): void;
     protected stepSelected(event: CustomEvent<number>): Promise<void>;
     protected orientationChanged(): void;
+    protected sizeChanged(): void;
     private get steps();
     connectedCallback(): void;
     componentDidLoad(): void;

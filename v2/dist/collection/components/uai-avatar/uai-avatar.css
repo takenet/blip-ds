@@ -75,22 +75,22 @@
 }
 
 :host(.uai-avatar--color-info) {
-  --avatar-background: var(--uai-feedback-info-subtle, #eff6ff);
+  --avatar-background: var(--uai-feedback-info-subtle, #dbeafe);
   --avatar-content: var(--uai-content-primary, #242729);
 }
 
 :host(.uai-avatar--color-success) {
-  --avatar-background: var(--uai-feedback-success-subtle, #ecfdf5);
+  --avatar-background: var(--uai-feedback-success-subtle, #d1fae5);
   --avatar-content: var(--uai-content-primary, #242729);
 }
 
 :host(.uai-avatar--color-warning) {
-  --avatar-background: var(--uai-feedback-warning-subtle, #fff7ed);
+  --avatar-background: var(--uai-feedback-warning-subtle, #ffedd5);
   --avatar-content: var(--uai-content-primary, #242729);
 }
 
 :host(.uai-avatar--color-error) {
-  --avatar-background: var(--uai-feedback-error-subtle, #fef2f2);
+  --avatar-background: var(--uai-feedback-error-subtle, #fee2e2);
   --avatar-content: var(--uai-content-primary, #242729);
 }
 

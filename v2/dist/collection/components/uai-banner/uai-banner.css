@@ -31,7 +31,7 @@
 }
 
 .banner__holder {
-  --banner-tint: var(--uai-feedback-info, #0073e5);
+  --banner-tint: var(--uai-feedback-info, #1550b8);
   --banner-base: var(--uai-surface-paper, #ffffff);
   --banner-fg: var(--uai-content-primary, #242729);
   --banner-bg: color-mix(in srgb, var(--banner-tint) 20%, var(--banner-base));
@@ -54,16 +54,16 @@
   border-radius: var(--uai-radius-xl, 1rem);
 }
 .banner__holder--info {
-  --banner-tint: var(--uai-feedback-info, #0073e5);
+  --banner-tint: var(--uai-feedback-info, #1550b8);
 }
 .banner__holder--success {
-  --banner-tint: var(--uai-feedback-success, #3da329);
+  --banner-tint: var(--uai-feedback-success, #047857);
 }
 .banner__holder--warning {
-  --banner-tint: var(--uai-feedback-warning, #ff8000);
+  --banner-tint: var(--uai-feedback-warning, #ea580c);
 }
 .banner__holder--error {
-  --banner-tint: var(--uai-feedback-error, #cf0022);
+  --banner-tint: var(--uai-feedback-error, #b91c1c);
 }
 .banner__holder--system {
   --banner-base: var(--uai-action-primary-default, #242729);
