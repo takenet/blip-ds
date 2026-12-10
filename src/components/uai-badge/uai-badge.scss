@@ -28,16 +28,15 @@
     --badge-bg: var(--uai-feedback-error, #{$uai-feedback-error});
   }
 
-  &--warning,
-  &--success {
-    --badge-fg: light-dark(
-      var(--uai-content-primary, #{$uai-content-primary}),
-      var(--uai-content-inverse, #{$dark-uai-content-inverse})
-    );
-  }
-
   &--warning {
-    --badge-bg: var(--uai-feedback-warning, #{$uai-feedback-warning});
+    --badge-bg: light-dark(
+      color-mix(
+        in srgb,
+        var(--uai-feedback-warning, #{$uai-feedback-warning}) 80%,
+        var(--uai-content-primary, #{$uai-content-primary})
+      ),
+      var(--uai-feedback-warning, #{$uai-feedback-warning})
+    );
   }
 
   &--success {
