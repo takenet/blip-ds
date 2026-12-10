@@ -175,8 +175,8 @@ export const WAVE_3: ComponentEntry[] = [
   {
     tag: 'bds-badge',
     name: 'Badge',
-    primaryStory: 'bds-components-badge--properties',
-    stories: [{ storyId: 'bds-components-badge--properties', label: 'Properties' }],
+    primaryStory: 'bds-components-deprecated-badge--properties',
+    stories: [{ storyId: 'bds-components-deprecated-badge--properties', label: 'Properties' }],
   },
   {
     tag: 'bds-avatar',
@@ -193,8 +193,8 @@ export const WAVE_3: ComponentEntry[] = [
   {
     tag: 'bds-alert',
     name: 'Alert',
-    primaryStory: 'bds-components-alert--properties',
-    stories: [{ storyId: 'bds-components-alert--properties', label: 'Properties' }],
+    primaryStory: 'bds-components-deprecated-alert--properties',
+    stories: [{ storyId: 'bds-components-deprecated-alert--properties', label: 'Properties' }],
   },
   {
     tag: 'bds-tooltip',
@@ -235,8 +235,8 @@ export const WAVE_4: ComponentEntry[] = [
   {
     tag: 'bds-typo',
     name: 'Typography',
-    primaryStory: 'bds-components-typo--properties',
-    stories: [{ storyId: 'bds-components-typo--properties', label: 'Properties' }],
+    primaryStory: 'bds-components-deprecated-typo--properties',
+    stories: [{ storyId: 'bds-components-deprecated-typo--properties', label: 'Properties' }],
   },
   {
     tag: 'bds-progress-bar',

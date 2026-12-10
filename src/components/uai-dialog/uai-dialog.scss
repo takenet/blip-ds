@@ -80,20 +80,20 @@
 }
 
 .dialog__header {
-  --dialog-header-bg: var(--uai-surface-inverse, #{$uai-surface-inverse});
-  --dialog-header-fg: var(--uai-content-inverse, #{$uai-content-inverse});
+  --dialog-header-bg: var(--uai-action-primary-default, #{$uai-action-primary-default});
+  --dialog-header-fg: var(--uai-action-primary-foreground, #{$uai-action-primary-foreground});
 
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: var(--uai-spacing-sm, #{$uai-spacing-sm});
-  padding: var(--uai-spacing-md, #{$uai-spacing-md}) var(--uai-spacing-lg, #{$uai-spacing-lg});
+  gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
+  padding: var(--uai-spacing-md, #{$uai-spacing-md});
   background: var(--dialog-header-bg);
   color: var(--dialog-header-fg);
 
   &--system {
-    --dialog-header-bg: var(--uai-surface-inverse, #{$uai-surface-inverse});
-    --dialog-header-fg: var(--uai-content-inverse, #{$uai-content-inverse});
+    --dialog-header-bg: var(--uai-action-primary-default, #{$uai-action-primary-default});
+    --dialog-header-fg: var(--uai-action-primary-foreground, #{$uai-action-primary-foreground});
   }
 
   &--info {
@@ -118,7 +118,7 @@
 }
 
 .dialog__icon {
-  --uai-icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
+  --uai-icon-size: var(--uai-sizing-xl, #{$uai-sizing-xl});
 
   flex-shrink: 0;
   color: var(--dialog-header-fg);
@@ -136,12 +136,11 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--uai-spacing-lg, #{$uai-spacing-lg}) var(--uai-spacing-lg, #{$uai-spacing-lg})
-    var(--uai-spacing-md, #{$uai-spacing-md});
+  padding: var(--uai-spacing-md, #{$uai-spacing-md});
 }
 
 .dialog__message {
-  --uai-typo-color: var(--uai-content-secondary, #{$uai-content-secondary});
+  --uai-typo-color: var(--uai-content-primary, #{$uai-content-primary});
 
   display: block;
 }
@@ -149,10 +148,10 @@
 .dialog__actions {
   display: flex;
   flex-shrink: 0;
+  align-items: center;
   justify-content: flex-end;
   gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
-  padding: var(--uai-spacing-xs, #{$uai-spacing-xs}) var(--uai-spacing-lg, #{$uai-spacing-lg})
-    var(--uai-spacing-lg, #{$uai-spacing-lg});
+  padding: var(--uai-spacing-md, #{$uai-spacing-md});
 
   &--empty {
     display: none;
