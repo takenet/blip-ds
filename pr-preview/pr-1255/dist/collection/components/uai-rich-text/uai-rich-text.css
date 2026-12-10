@@ -37,14 +37,14 @@
 }
 
 :host(.uai-rich-text--danger) {
-  --rich-text-border: var(--uai-feedback-error, #cf0022);
-  --rich-text-label: var(--uai-feedback-error, #cf0022);
-  --rich-text-message: var(--uai-feedback-error, #cf0022);
+  --rich-text-border: var(--uai-feedback-error, #b91c1c);
+  --rich-text-label: var(--uai-feedback-error, #b91c1c);
+  --rich-text-message: var(--uai-feedback-error, #b91c1c);
 }
 
 :host(.uai-rich-text--success) {
-  --rich-text-border: var(--uai-feedback-success, #3da329);
-  --rich-text-message: var(--uai-feedback-success, #3da329);
+  --rich-text-border: var(--uai-feedback-success, #047857);
+  --rich-text-message: var(--uai-feedback-success, #047857);
 }
 
 :host(.uai-rich-text--disabled) {
@@ -102,7 +102,7 @@
 }
 
 :host(.uai-rich-text--danger) .rich-text__control:focus-within {
-  border-color: var(--uai-feedback-error, #cf0022);
+  border-color: var(--uai-feedback-error, #b91c1c);
 }
 
 .rich-text__toolbar {

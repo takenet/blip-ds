@@ -1,6 +1,6 @@
 import { r as registerInstance, h, H as Host } from './index-DUwG7Zwx.js';
-import { g as getAssetUrl } from './asset-loader-Be6-1IlA.js';
-import './asset-config-DzjWyJFB.js';
+import { g as getAssetUrl } from './asset-loader-DRDJ0KLa.js';
+import './asset-config-v1hBuOFp.js';
 
 const illustrationCss = () => `:host .illustration{display:-ms-flexbox;display:flex;height:100%;width:auto}:host(.bds-illustration) img{width:100%;height:100%}`;
 

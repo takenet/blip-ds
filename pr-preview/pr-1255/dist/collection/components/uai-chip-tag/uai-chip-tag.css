@@ -58,84 +58,84 @@
   --chip-icon: var(--uai-content-primary, #242729);
 }
 .chip--info {
-  --chip-bg: var(--uai-feedback-info-subtle, #eff6ff);
+  --chip-bg: var(--uai-feedback-info-subtle, #dbeafe);
   --chip-border: color-mix(
     in srgb,
-    var(--uai-feedback-info, #0073e5) 30%,
+    var(--uai-feedback-info, #1550b8) 30%,
     var(--uai-surface-paper, #ffffff) 70%
   );
   --chip-fg: light-dark(
     color-mix(
       in srgb,
-      var(--uai-feedback-info, #0073e5) 85%,
+      var(--uai-feedback-info, #1550b8) 85%,
       var(--uai-content-primary, #242729) 15%
     ),
     color-mix(
       in srgb,
-      var(--uai-feedback-info, #0073e5) 80%,
+      var(--uai-feedback-info, #1550b8) 80%,
       var(--uai-content-primary, #242729) 20%
     )
   );
   --chip-icon: var(--chip-fg);
 }
 .chip--success {
-  --chip-bg: var(--uai-feedback-success-subtle, #ecfdf5);
+  --chip-bg: var(--uai-feedback-success-subtle, #d1fae5);
   --chip-border: color-mix(
     in srgb,
-    var(--uai-feedback-success, #3da329) 30%,
+    var(--uai-feedback-success, #047857) 30%,
     var(--uai-surface-paper, #ffffff) 70%
   );
   --chip-fg: light-dark(
     color-mix(
       in srgb,
-      var(--uai-feedback-success, #3da329) 65%,
+      var(--uai-feedback-success, #047857) 65%,
       var(--uai-content-primary, #242729) 35%
     ),
     color-mix(
       in srgb,
-      var(--uai-feedback-success, #3da329) 80%,
+      var(--uai-feedback-success, #047857) 80%,
       var(--uai-content-primary, #242729) 20%
     )
   );
   --chip-icon: var(--chip-fg);
 }
 .chip--warning {
-  --chip-bg: var(--uai-feedback-warning-subtle, #fff7ed);
+  --chip-bg: var(--uai-feedback-warning-subtle, #ffedd5);
   --chip-border: color-mix(
     in srgb,
-    var(--uai-feedback-warning, #ff8000) 30%,
+    var(--uai-feedback-warning, #ea580c) 30%,
     var(--uai-surface-paper, #ffffff) 70%
   );
   --chip-fg: light-dark(
     color-mix(
       in srgb,
-      var(--uai-feedback-warning, #ff8000) 55%,
+      var(--uai-feedback-warning, #ea580c) 55%,
       var(--uai-content-primary, #242729) 45%
     ),
     color-mix(
       in srgb,
-      var(--uai-feedback-warning, #ff8000) 80%,
+      var(--uai-feedback-warning, #ea580c) 80%,
       var(--uai-content-primary, #242729) 20%
     )
   );
   --chip-icon: var(--chip-fg);
 }
 .chip--danger {
-  --chip-bg: var(--uai-feedback-error-subtle, #fef2f2);
+  --chip-bg: var(--uai-feedback-error-subtle, #fee2e2);
   --chip-border: color-mix(
     in srgb,
-    var(--uai-feedback-error, #cf0022) 30%,
+    var(--uai-feedback-error, #b91c1c) 30%,
     var(--uai-surface-paper, #ffffff) 70%
   );
   --chip-fg: light-dark(
     color-mix(
       in srgb,
-      var(--uai-feedback-error, #cf0022) 85%,
+      var(--uai-feedback-error, #b91c1c) 85%,
       var(--uai-content-primary, #242729) 15%
     ),
     color-mix(
       in srgb,
-      var(--uai-feedback-error, #cf0022) 80%,
+      var(--uai-feedback-error, #b91c1c) 80%,
       var(--uai-content-primary, #242729) 20%
     )
   );
@@ -160,18 +160,18 @@
 .chip--variant-outline.chip--info {
   --chip-border: color-mix(
     in srgb,
-    var(--uai-feedback-info, #0073e5) 30%,
+    var(--uai-feedback-info, #1550b8) 30%,
     var(--uai-surface-paper, #ffffff) 70%
   );
   --chip-fg: light-dark(
     color-mix(
       in srgb,
-      var(--uai-feedback-info, #0073e5) 85%,
+      var(--uai-feedback-info, #1550b8) 85%,
       var(--uai-content-primary, #242729) 15%
     ),
     color-mix(
       in srgb,
-      var(--uai-feedback-info, #0073e5) 80%,
+      var(--uai-feedback-info, #1550b8) 80%,
       var(--uai-content-primary, #242729) 20%
     )
   );
@@ -180,18 +180,18 @@
 .chip--variant-outline.chip--success {
   --chip-border: color-mix(
     in srgb,
-    var(--uai-feedback-success, #3da329) 30%,
+    var(--uai-feedback-success, #047857) 30%,
     var(--uai-surface-paper, #ffffff) 70%
   );
   --chip-fg: light-dark(
     color-mix(
       in srgb,
-      var(--uai-feedback-success, #3da329) 65%,
+      var(--uai-feedback-success, #047857) 65%,
       var(--uai-content-primary, #242729) 35%
     ),
     color-mix(
       in srgb,
-      var(--uai-feedback-success, #3da329) 80%,
+      var(--uai-feedback-success, #047857) 80%,
       var(--uai-content-primary, #242729) 20%
     )
   );
@@ -200,18 +200,18 @@
 .chip--variant-outline.chip--warning {
   --chip-border: color-mix(
     in srgb,
-    var(--uai-feedback-warning, #ff8000) 30%,
+    var(--uai-feedback-warning, #ea580c) 30%,
     var(--uai-surface-paper, #ffffff) 70%
   );
   --chip-fg: light-dark(
     color-mix(
       in srgb,
-      var(--uai-feedback-warning, #ff8000) 55%,
+      var(--uai-feedback-warning, #ea580c) 55%,
       var(--uai-content-primary, #242729) 45%
     ),
     color-mix(
       in srgb,
-      var(--uai-feedback-warning, #ff8000) 80%,
+      var(--uai-feedback-warning, #ea580c) 80%,
       var(--uai-content-primary, #242729) 20%
     )
   );
@@ -220,18 +220,18 @@
 .chip--variant-outline.chip--danger {
   --chip-border: color-mix(
     in srgb,
-    var(--uai-feedback-error, #cf0022) 30%,
+    var(--uai-feedback-error, #b91c1c) 30%,
     var(--uai-surface-paper, #ffffff) 70%
   );
   --chip-fg: light-dark(
     color-mix(
       in srgb,
-      var(--uai-feedback-error, #cf0022) 85%,
+      var(--uai-feedback-error, #b91c1c) 85%,
       var(--uai-content-primary, #242729) 15%
     ),
     color-mix(
       in srgb,
-      var(--uai-feedback-error, #cf0022) 80%,
+      var(--uai-feedback-error, #b91c1c) 80%,
       var(--uai-content-primary, #242729) 20%
     )
   );

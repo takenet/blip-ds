@@ -46,16 +46,16 @@
 }
 
 :host(.uai-input--danger) {
-  --input-border: var(--uai-feedback-error, #cf0022);
-  --input-label: var(--uai-feedback-error, #cf0022);
-  --input-message: var(--uai-feedback-error, #cf0022);
-  --input-feedback: var(--uai-feedback-error, #cf0022);
+  --input-border: var(--uai-feedback-error, #b91c1c);
+  --input-label: var(--uai-feedback-error, #b91c1c);
+  --input-message: var(--uai-feedback-error, #b91c1c);
+  --input-feedback: var(--uai-feedback-error, #b91c1c);
 }
 
 :host(.uai-input--success) {
-  --input-border: var(--uai-feedback-success, #3da329);
-  --input-message: var(--uai-feedback-success, #3da329);
-  --input-feedback: var(--uai-feedback-success, #3da329);
+  --input-border: var(--uai-feedback-success, #047857);
+  --input-message: var(--uai-feedback-success, #047857);
+  --input-feedback: var(--uai-feedback-success, #047857);
 }
 
 :host(.uai-input--disabled) {
@@ -182,8 +182,8 @@
   color: var(--uai-content-secondary, #5f676d);
 }
 .input__counter--warning {
-  color: var(--uai-feedback-warning, #ff8000);
+  color: var(--uai-feedback-warning, #ea580c);
 }
 .input__counter--delete {
-  color: var(--uai-feedback-error, #cf0022);
+  color: var(--uai-feedback-error, #b91c1c);
 }

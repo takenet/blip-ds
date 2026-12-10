@@ -45,9 +45,9 @@
 }
 
 :host(.uai-datepicker--danger) {
-  --input-border: var(--uai-feedback-error, #cf0022);
-  --input-label: var(--uai-feedback-error, #cf0022);
-  --input-message: var(--uai-feedback-error, #cf0022);
+  --input-border: var(--uai-feedback-error, #b91c1c);
+  --input-label: var(--uai-feedback-error, #b91c1c);
+  --input-message: var(--uai-feedback-error, #b91c1c);
 }
 
 :host(.uai-datepicker--disabled) {
@@ -122,7 +122,7 @@
 }
 
 :host(.uai-datepicker--danger) .input__control:hover:not(:disabled) {
-  --input-border: var(--uai-feedback-error, #cf0022);
+  --input-border: var(--uai-feedback-error, #b91c1c);
 }
 
 .input__value {
@@ -146,7 +146,7 @@
 }
 
 .input__feedback {
-  color: var(--uai-feedback-error, #cf0022);
+  color: var(--uai-feedback-error, #b91c1c);
 }
 
 .panel {
@@ -289,7 +289,7 @@
   box-shadow: 0 0 0 var(--uai-border-width-thick, 2px) var(--input-halo);
 }
 .field--danger .field__input {
-  border-color: var(--uai-feedback-error, #cf0022);
+  border-color: var(--uai-feedback-error, #b91c1c);
 }
 
 .panel__message {
@@ -301,16 +301,16 @@
   color: var(--uai-content-secondary, #5f676d);
 }
 .panel__message--info {
-  color: var(--uai-feedback-info, #0073e5);
+  color: var(--uai-feedback-info, #1550b8);
 }
 .panel__message--success {
-  color: var(--uai-feedback-success, #3da329);
+  color: var(--uai-feedback-success, #047857);
 }
 .panel__message--warning {
-  color: var(--uai-feedback-warning, #ff8000);
+  color: var(--uai-feedback-warning, #ea580c);
 }
 .panel__message--error {
-  color: var(--uai-feedback-error, #cf0022);
+  color: var(--uai-feedback-error, #b91c1c);
 }
 
 .panel__footer {

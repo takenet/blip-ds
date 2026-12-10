@@ -169,7 +169,7 @@
   --icon-button-border: var(--uai-border-default, #e4e6e7);
 }
 .icon-button--outline.icon-button--color-positive {
-  --icon-button-fg: var(--uai-feedback-success, #3da329);
+  --icon-button-fg: var(--uai-feedback-success, #047857);
   --icon-button-border: var(--icon-button-fg);
 }
 .icon-button--outline.icon-button--color-negative {
@@ -191,7 +191,7 @@
   --icon-button-fg: var(--uai-content-primary, #242729);
 }
 .icon-button--ghost.icon-button--color-positive {
-  --icon-button-fg: var(--uai-feedback-success, #3da329);
+  --icon-button-fg: var(--uai-feedback-success, #047857);
 }
 .icon-button--ghost.icon-button--color-negative {
   --icon-button-fg: var(--uai-action-destructive, #cf0022);

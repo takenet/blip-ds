@@ -46,16 +46,16 @@
 }
 
 :host(.uai-input-chips--danger) {
-  --input-border: var(--uai-feedback-error, #cf0022);
-  --input-label: var(--uai-feedback-error, #cf0022);
-  --input-message: var(--uai-feedback-error, #cf0022);
-  --input-feedback: var(--uai-feedback-error, #cf0022);
+  --input-border: var(--uai-feedback-error, #b91c1c);
+  --input-label: var(--uai-feedback-error, #b91c1c);
+  --input-message: var(--uai-feedback-error, #b91c1c);
+  --input-feedback: var(--uai-feedback-error, #b91c1c);
 }
 
 :host(.uai-input-chips--success) {
-  --input-border: var(--uai-feedback-success, #3da329);
-  --input-message: var(--uai-feedback-success, #3da329);
-  --input-feedback: var(--uai-feedback-success, #3da329);
+  --input-border: var(--uai-feedback-success, #047857);
+  --input-message: var(--uai-feedback-success, #047857);
+  --input-feedback: var(--uai-feedback-success, #047857);
 }
 
 :host(.uai-input-chips--disabled) {
@@ -201,8 +201,8 @@
   border-color: var(--uai-border-input, #adb4b8);
 }
 .chip--invalid {
-  border-color: var(--uai-feedback-error, #cf0022);
-  color: var(--uai-feedback-error, #cf0022);
+  border-color: var(--uai-feedback-error, #b91c1c);
+  color: var(--uai-feedback-error, #b91c1c);
 }
 @media (forced-colors: active) {
   .chip {

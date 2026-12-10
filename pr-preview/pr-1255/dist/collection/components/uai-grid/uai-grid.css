@@ -108,11 +108,11 @@
 }
 
 :host(.bg-color--color-surface-positive) {
-  background-color: var(--uai-feedback-success-subtle, #ecfdf5);
+  background-color: var(--uai-feedback-success-subtle, #d1fae5);
 }
 
 :host(.bg-color--color-surface-negative) {
-  background-color: var(--uai-feedback-error-subtle, #fef2f2);
+  background-color: var(--uai-feedback-error-subtle, #fee2e2);
 }
 
 :host(.bg-color--color-surface-primary) {
@@ -152,11 +152,11 @@
 }
 
 :host(.bg-color--color-info) {
-  background-color: var(--uai-feedback-info-subtle, #eff6ff);
+  background-color: var(--uai-feedback-info-subtle, #dbeafe);
 }
 
 :host(.bg-color--color-system) {
-  background-color: var(--uai-feedback-info-subtle, #eff6ff);
+  background-color: var(--uai-feedback-info-subtle, #dbeafe);
 }
 
 :host(.bg-color--color-focus) {
@@ -164,15 +164,15 @@
 }
 
 :host(.bg-color--color-success) {
-  background-color: var(--uai-feedback-success-subtle, #ecfdf5);
+  background-color: var(--uai-feedback-success-subtle, #d1fae5);
 }
 
 :host(.bg-color--color-warning) {
-  background-color: var(--uai-feedback-warning-subtle, #fff7ed);
+  background-color: var(--uai-feedback-warning-subtle, #ffedd5);
 }
 
 :host(.bg-color--color-error) {
-  background-color: var(--uai-feedback-error-subtle, #fef2f2);
+  background-color: var(--uai-feedback-error-subtle, #fee2e2);
 }
 
 :host(.bg-color--color-delete) {

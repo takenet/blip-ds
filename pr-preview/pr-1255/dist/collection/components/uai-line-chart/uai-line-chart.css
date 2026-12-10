@@ -124,13 +124,13 @@
   color: var(--uai-fixed-blue, #1e6bf1);
 }
 .line-chart__color--success {
-  color: var(--uai-feedback-success, #3da329);
+  color: var(--uai-feedback-success, #047857);
 }
 .line-chart__color--warning {
-  color: var(--uai-feedback-warning, #ff8000);
+  color: var(--uai-feedback-warning, #ea580c);
 }
 .line-chart__color--error {
-  color: var(--uai-feedback-error, #cf0022);
+  color: var(--uai-feedback-error, #b91c1c);
 }
 
 .line-chart__points {

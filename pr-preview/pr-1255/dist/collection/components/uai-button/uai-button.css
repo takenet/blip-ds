@@ -172,7 +172,7 @@
   --button-fg: var(--uai-content-primary, #242729);
 }
 .button--outline.button--color-positive, .button--text.button--color-positive {
-  --button-fg: var(--uai-feedback-success, #3da329);
+  --button-fg: var(--uai-feedback-success, #047857);
 }
 .button--outline.button--color-negative, .button--text.button--color-negative {
   --button-fg: var(--uai-action-destructive, #cf0022);

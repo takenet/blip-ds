@@ -100,39 +100,39 @@
 }
 
 .dialog__header {
-  --dialog-header-bg: var(--uai-surface-inverse, #242729);
-  --dialog-header-fg: var(--uai-content-inverse, #ffffff);
+  --dialog-header-bg: var(--uai-action-primary-default, #242729);
+  --dialog-header-fg: var(--uai-action-primary-foreground, #ffffff);
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: var(--uai-spacing-sm, 0.75rem);
-  padding: var(--uai-spacing-md, 1rem) var(--uai-spacing-lg, 1.5rem);
+  gap: var(--uai-spacing-xs, 0.5rem);
+  padding: var(--uai-spacing-md, 1rem);
   background: var(--dialog-header-bg);
   color: var(--dialog-header-fg);
 }
 .dialog__header--system {
-  --dialog-header-bg: var(--uai-surface-inverse, #242729);
-  --dialog-header-fg: var(--uai-content-inverse, #ffffff);
+  --dialog-header-bg: var(--uai-action-primary-default, #242729);
+  --dialog-header-fg: var(--uai-action-primary-foreground, #ffffff);
 }
 .dialog__header--info {
-  --dialog-header-bg: var(--uai-feedback-info-subtle, #eff6ff);
+  --dialog-header-bg: var(--uai-feedback-info-subtle, #dbeafe);
   --dialog-header-fg: var(--uai-content-primary, #242729);
 }
 .dialog__header--success {
-  --dialog-header-bg: var(--uai-feedback-success-subtle, #ecfdf5);
+  --dialog-header-bg: var(--uai-feedback-success-subtle, #d1fae5);
   --dialog-header-fg: var(--uai-content-primary, #242729);
 }
 .dialog__header--warning {
-  --dialog-header-bg: var(--uai-feedback-warning-subtle, #fff7ed);
+  --dialog-header-bg: var(--uai-feedback-warning-subtle, #ffedd5);
   --dialog-header-fg: var(--uai-content-primary, #242729);
 }
 .dialog__header--error {
-  --dialog-header-bg: var(--uai-feedback-error-subtle, #fef2f2);
+  --dialog-header-bg: var(--uai-feedback-error-subtle, #fee2e2);
   --dialog-header-fg: var(--uai-content-primary, #242729);
 }
 
 .dialog__icon {
-  --uai-icon-size: var(--uai-sizing-lg, 1.5rem);
+  --uai-icon-size: var(--uai-sizing-xl, 2rem);
   flex-shrink: 0;
   color: var(--dialog-header-fg);
 }
@@ -148,20 +148,21 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--uai-spacing-lg, 1.5rem) var(--uai-spacing-lg, 1.5rem) var(--uai-spacing-md, 1rem);
+  padding: var(--uai-spacing-md, 1rem);
 }
 
 .dialog__message {
-  --uai-typo-color: var(--uai-content-secondary, #5f676d);
+  --uai-typo-color: var(--uai-content-primary, #242729);
   display: block;
 }
 
 .dialog__actions {
   display: flex;
   flex-shrink: 0;
+  align-items: center;
   justify-content: flex-end;
   gap: var(--uai-spacing-xs, 0.5rem);
-  padding: var(--uai-spacing-xs, 0.5rem) var(--uai-spacing-lg, 1.5rem) var(--uai-spacing-lg, 1.5rem);
+  padding: var(--uai-spacing-md, 1rem);
 }
 .dialog__actions--empty {
   display: none;

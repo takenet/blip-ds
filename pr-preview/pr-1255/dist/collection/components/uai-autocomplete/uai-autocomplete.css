@@ -46,16 +46,16 @@
 }
 
 :host(.uai-autocomplete--danger) {
-  --input-border: var(--uai-feedback-error, #cf0022);
-  --input-label: var(--uai-feedback-error, #cf0022);
-  --input-message: var(--uai-feedback-error, #cf0022);
-  --input-feedback: var(--uai-feedback-error, #cf0022);
+  --input-border: var(--uai-feedback-error, #b91c1c);
+  --input-label: var(--uai-feedback-error, #b91c1c);
+  --input-message: var(--uai-feedback-error, #b91c1c);
+  --input-feedback: var(--uai-feedback-error, #b91c1c);
 }
 
 :host(.uai-autocomplete--success) {
-  --input-border: var(--uai-feedback-success, #3da329);
-  --input-message: var(--uai-feedback-success, #3da329);
-  --input-feedback: var(--uai-feedback-success, #3da329);
+  --input-border: var(--uai-feedback-success, #047857);
+  --input-message: var(--uai-feedback-success, #047857);
+  --input-feedback: var(--uai-feedback-success, #047857);
 }
 
 :host(.uai-autocomplete--disabled) {
@@ -123,7 +123,7 @@
 
 :host(.uai-autocomplete--danger) .input__control:focus-within,
 :host(.uai-autocomplete--danger.uai-autocomplete--open) .input__control {
-  --input-border: var(--uai-feedback-error, #cf0022);
+  --input-border: var(--uai-feedback-error, #b91c1c);
 }
 
 :host(:not(.uai-autocomplete--disabled):not(.uai-autocomplete--danger):not(.uai-autocomplete--success)) .input__control:hover:not(:focus-within) {
