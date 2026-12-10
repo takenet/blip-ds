@@ -1,1 +1,0 @@
-import{S as o,d as s}from"./p-CofLfimF.js";const f=o,m=s;export{f as BdsSelectOption,m as defineCustomElement}

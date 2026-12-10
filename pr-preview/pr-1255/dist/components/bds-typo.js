@@ -1,1 +1,0 @@
-import{T as o,d as s}from"./p-B3RXuAWk.js";const p=o,r=s;export{p as BdsTypo,r as defineCustomElement}

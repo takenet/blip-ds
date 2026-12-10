@@ -1,1 +1,0 @@
-import{I as s,d as o}from"./p-Bcj-Mssv.js";const p=s,r=o;export{p as BdsInput,r as defineCustomElement}

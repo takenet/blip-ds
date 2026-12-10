@@ -1,1 +1,0 @@
-import{T as s,d as o}from"./p-rs5C0HzW.js";const r=s,p=o;export{r as BdsThemeProvider,p as defineCustomElement}
