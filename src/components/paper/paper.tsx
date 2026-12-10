@@ -1,6 +1,9 @@
 import { Component, ComponentInterface, Host, h, Prop, State } from '@stencil/core';
 import { PaperElevation, PaperBackground, BorderColor } from './paper-interface';
 
+/**
+ * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+ */
 @Component({
   tag: 'bds-paper',
   styleUrl: 'paper.scss',

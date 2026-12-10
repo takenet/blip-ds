@@ -1,0 +1,206 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="UAI Foundation/Guia de migração BDS → UAI" />
+
+# Guia de migração BDS → UAI
+
+Playbook oficial para migrar telas, fluxos e estilos do **BDS v1 (`bds-*`)** para o **UAI v2 (`uai-*`)** no Blip Design System. Este guia é indexado pelo **Storybook MCP (`storybook-blipds`)** para que times e agentes de IA migrem componentes, variantes, eventos e tokens sem adivinhar decisões visuais.
+
+---
+
+## 1. Pré-requisitos e regras de ouro
+
+1. **Tema obrigatório (`UaiThemeProvider`)**: envolva a aplicação ou a subárvore migrada em `<UaiThemeProvider theme="light">` (ou `"dark"`). Sem o provider, os componentes caem no tema claro e emitem aviso no console.
+2. **Fontes e ícones**: carregue **Figtree** (interface), **Geist Mono** (código/dados técnicos) e o CSS dos ícones UAI (`blip-tokens/uai-icons/css`) uma vez na aplicação.
+3. **Convivência gradual**: `bds-*` e `uai-*` coexistem no mesmo pacote sem conflito. Migre tela a tela ou seção a seção.
+4. **Eventos**: o prefixo `bds*` vira `uai*` preservando o payload (`bdsChange` → `uaiChange`, `bdsClick` → `uaiClick`, `bdsModalChanged` → `uaiModalChanged`). Em React: `onBds*` → `onUai*`.
+5. **Ordem de decisão**: **Componente UAI** → **Token semântico (`--uai-*`)** → nunca hex/px literal nem token de fundação direto.
+
+---
+
+## 2. Migração de Tokens (`--color-*` → `--uai-*`)
+
+Escolha sempre pelo **papel semântico**, não pelo valor em hex (os valores mudam automaticamente entre Light e Dark e em futuras atualizações do `blip-tokens`).
+
+### Cores de superfície, texto, borda e feedback
+
+| Papel na interface | Legado BDS v1 (`--color-*`) | Token semântico UAI (`--uai-*`) | Onde usar |
+| --- | --- | --- | --- |
+| Fundo da página | `--color-surface-1`, `--color-surface-2` | `var(--uai-surface-background)` | Canvas principal da tela |
+| Superfície de cards, inputs, modais | `--color-surface-0` | `var(--uai-surface-paper)` | Cards (`uai-card`), `uai-paper`, inputs, diálogos |
+| Faixa secundária / destaque suave | `--color-surface-3` | `var(--uai-surface-muted)` | Rodapés de seção (ex.: bloco "Recursos"), badges neutras |
+| Superfície invertida | `--color-content-default` (como fundo) | `var(--uai-surface-inverse)` + `var(--uai-content-inverse)` | Tooltips, snackbars, header `system` do `uai-dialog` |
+| Texto principal | `--color-content-default` | `var(--uai-content-primary)` | Títulos, valores de KPI, labels, corpo principal |
+| Texto de apoio / subtítulo | `--color-content-disable`, `--color-content-din` | `var(--uai-content-secondary)` | Descrições, legendas, metas, metadados |
+| Texto desabilitado | `--color-content-ghost` | `var(--uai-content-disabled)` | Controles ou etapas indisponíveis |
+| Borda de containers e divisores | `--color-border-1`, `--color-border-2` | `var(--uai-border-default)` | Cards, linhas de tabela, divisores |
+| Borda de inputs e botões outline | `--color-border-2` | `var(--uai-border-input)` | Campos de formulário e `uai-button` `outline` `content` |
+| Anel de foco (teclado) | `--color-primary` | `var(--uai-border-ring)` | `:focus-visible` de controles interativos |
+| Sucesso (texto/ícone e fundo suave) | `--color-positive` / `--color-success` | `var(--uai-feedback-success)` / `var(--uai-feedback-success-subtle)` | Variações positivas (`+12%`), validações, headers `success` |
+| Erro (texto/ícone e fundo suave) | `--color-error` / `--color-delete` | `var(--uai-feedback-error)` / `var(--uai-feedback-error-subtle)` | Variações negativas (`-11%`), erros de campo, headers `error` |
+| Aviso (texto/ícone e fundo suave) | `--color-warning` | `var(--uai-feedback-warning)` / `var(--uai-feedback-warning-subtle)` | Alertas preventivos, banners e headers `warning` |
+| Informação (texto/ícone e fundo suave) | `--color-info` | `var(--uai-feedback-info)` / `var(--uai-feedback-info-subtle)` | Dicas, banners e headers `info` |
+
+### Espaçamentos, tamanhos, raios e sombras
+
+| Categoria | Regra UAI | Tokens principais |
+| --- | --- | --- |
+| **Padding e gap** | Use **apenas** `spacing/*` | `--uai-spacing-2xs` (4), `--uai-spacing-xs` (8), `--uai-spacing-sm` (12), `--uai-spacing-md` (16), `--uai-spacing-lg` (24), `--uai-spacing-xl` (32) |
+| **Width / height** | Use **apenas** `sizing/*`, `control-height/*` ou `width/*` (nunca `spacing/*`) | `--uai-control-height-compact` (24), `short` (32), `medium` (40), `large` (56); `--uai-width-dialog` (424) |
+| **Cantos arredondados** | Use `radius/*` | `--uai-radius-md` (8), `--uai-radius-lg` (12), `--uai-radius-xl` (16), `--uai-radius-full` |
+| **Elevação** | Use `elevation/*` | `--uai-elevation-xs`, `--uai-elevation-sm`, `--uai-elevation-md`, `--uai-elevation-dialog` |
+
+---
+
+## 3. Como migrar os componentes mais críticos (variantes e props)
+
+### 3.1 `bds-button` → `uai-button` e `bds-button-icon` → `uai-icon-button`
+
+O `uai-button` separa **hierarquia visual** (`variant`: `solid`, `outline`, `text`) de **intenção de cor** (`color`: `primary`, `content`, `positive`, `negative`). Variantes legadas (`primary`, `secondary`, `tertiary`, `ghost`, `delete`, `dashed`, `secondary--white`) **não são aceitas**.
+
+| `bds-button` (v1) | `uai-button` (v2) | Quando escolher |
+| --- | --- | --- |
+| `variant="primary"` | `variant="solid" color="primary"` | **Ação principal da tela ou seção** (ex.: "Criar campanha", "Salvar"). Use no máximo 1 por contexto. |
+| `variant="secondary"` ou `secondary--white` | `variant="outline" color="content"` | **Ação secundária** ao lado da principal (ex.: "Exportar relatório", "Voltar", "Filtrar"). No estado default o fundo é **transparente**. |
+| `variant="tertiary"` ou `ghost` | `variant="text" color="content"` | **Ação terciária** ou de baixo peso visual dentro de cards, toolbars e tabelas. |
+| `variant="delete"` (destaque) | `variant="solid" color="negative"` | **Confirmação destrutiva irreversível** (ex.: botão "Excluir" dentro de um `uai-dialog`). |
+| `variant="delete"` (secundário) | `variant="outline" color="negative"` | Ação destrutiva secundária fora de confirmação final. |
+| Ação de aprovação / sucesso | `variant="solid" color="positive"` ou `variant="outline" color="positive"` | Ações explicitamente positivas (ex.: "Aprovar"). |
+| `bds-button-icon` (menu `⋮`, ações em card/tabela) | `<uai-icon-button variant="ghost" color="content" aria-label="...">` | Ações somente com ícone; use `variant="outline"` (fundo transparente no default) quando precisar de contorno. |
+| `bdsLoading` / `onBdsClick` | `loading` / `onUaiClick` | Mesma semântica; `loading` mantém foco acessível e bloqueia cliques. |
+| `size="tall"` / `standard` | `size="large"` (56px) / `size="medium"` (40px, padrão) | `compact` (24px), `short` (32px), `medium` (40px), `large` (56px). |
+
+```jsx
+// Antes (BDS v1)
+<bds-button variant="secondary" onBdsClick={onExport}>Exportar relatório</bds-button>
+<bds-button variant="primary" onBdsClick={onCreate}>Criar campanha</bds-button>
+
+// Depois (UAI v2)
+<UaiButton variant="outline" color="content" onUaiClick={onExport}>Exportar relatório</UaiButton>
+<UaiButton variant="solid" color="primary" onUaiClick={onCreate}>Criar campanha</UaiButton>
+```
+
+### 3.2 `bds-typo` → `uai-typo`
+
+Substitua tamanhos fixos (`fs-*`) por papéis semânticos da escala UAI. `lineHeight` não é mais necessário (vem acoplado ao `variant`).
+
+| `bds-typo` (v1) | `uai-typo` (v2) | Papel típico na tela |
+| --- | --- | --- |
+| `variant="fs-40"` | `variant="display"` | Hero / destaque principal |
+| `variant="fs-32"` | `variant="heading-xl"` | Título principal da página / KPI grande |
+| `variant="fs-24"` | `variant="heading-lg"` | Títulos de seção |
+| `variant="fs-20"` | `variant="heading-md"` | Subseções |
+| `variant="fs-16"` | `variant="title-md"` (títulos/cards) ou `variant="body-lg"` (texto corrido) | Título de card, rótulo forte |
+| `variant="fs-14"` | `variant="body-base"` (padrão) ou `variant="title-sm"` (título compacto) | Texto padrão da interface |
+| `variant="fs-12"` | `variant="caption"` (apoio/badges) ou `variant="body-sm"` (texto corrido menor) | Metadados, textos de apoio, deltas |
+| `variant="fs-10"` | `variant="overline"` | Tags / eyebrow |
+| `bold="semi-bold"` / `"extra-bold"` | `bold="semibold"` / `"bold"` | Pesos aceitos: `regular`, `medium`, `semibold`, `bold` |
+| Dados técnicos / JSON / IDs | `variant="code-caption"` ou `variant="code-body-sm"` | Fonte `Geist Mono` sem ligaduras |
+
+### 3.3 Inputs, Selects e Campos de Formulário
+
+- `bds-input` (linha única) → **`uai-input`**; `bds-input is-textarea` → **`uai-textarea`** (componente dedicado).
+- `bds-input-phone-number` → **`uai-input-phone`**; `bds-input-password` → **`uai-input-password`**; `bds-input-chips` → **`uai-input-chips`**; `bds-input-editable` → **`uai-input-editable`**.
+- `bds-select` / `bds-select-option` → **`uai-select`** / **`uai-select-option`**; `bds-autocomplete` → **`uai-autocomplete`**; `bds-datepicker*` → **`uai-datepicker`**.
+- **Padrão visual UAI**: todas as labels de inputs e selects recebem `padding: 0 var(--uai-spacing-xs)` alinhadas ao controle.
+
+### 3.4 Alertas e Modais (`bds-alert*` → `uai-dialog`, `bds-modal*` → `uai-modal`)
+
+- **`bds-alert` + `bds-alert-header` + `bds-alert-body` + `bds-alert-actions`** → consolidado em um único **`<uai-dialog>`**:
+  - `variant`: `system` | `info` | `success` | `warning` | `error`
+  - `heading` (1 linha), `message` (até 3 linhas ou slot padrão) e `slot="actions"` com `<uai-button>`
+  - Construído sobre `<dialog>` nativo (`showModal()`), `role="alertdialog"` em `warning`/`error`, focus trap e scroll lock compartilhado com `uai-modal`.
+- **`bds-modal*`** → **`uai-modal`** (para formulários, listas extensas e conteúdo customizado com rolagem e botão fechar).
+
+### 3.5 Tabelas (`bds-table*` e `bds-data-table` → `uai-table`)
+
+- **`bds-table*`** → troca direta por **`uai-table`**, **`uai-table-header`**, **`uai-table-th`**, **`uai-table-body`**, **`uai-table-row`**, **`uai-table-cell`**.
+- **`bds-data-table`** (orientado a JSON `column`/`options`) → migre para composição controlada em **`uai-table`**:
+  - Ordenação: `sortable`, `sortDirection` e evento `uaiTableSort` no `uai-table-th`.
+  - Avatares, chips e ações: componha `<uai-avatar>`, `<uai-chip-tag>` e `<uai-icon-button>` diretamente dentro do `uai-table-cell`.
+  - Ações em massa e seleção: `selected` e `variant="bar"` no `uai-table-row`.
+
+### 3.6 Stepper (`bds-stepper` / `bds-step` → `uai-stepper` / `uai-step`)
+
+- Suporta `orientation="horizontal" | "vertical"`, `size="standard" | "short"` (compacto sem descrição com conector linear inline no horizontal) e `navigable` (`uaiStepChange` cancelável).
+
+---
+
+## 4. Anatomia de uma tela UAI completa (referência `UaiTemplate`)
+
+Ao migrar uma tela inteira do BDS v1 para o padrão UAI (referência no Figma `UaiTemplate`, nó `4884:10928`), organize os blocos com os componentes UAI abaixo:
+
+| Bloco da tela | Componentes UAI recomendados |
+| --- | --- |
+| **Topo / Cabeçalho da página** | `uai-page-header` + ações à direita (`uai-button variant="outline" color="content"` + `uai-button variant="solid" color="primary"`) |
+| **Barra de filtros e busca** | `uai-filter-bar` + `uai-datepicker` + `uai-button-group` (presets de período) + `uai-input` (busca) + `uai-button variant="outline"` ("Filtrar") |
+| **Metas e progresso** | `uai-card` + `uai-typo` (`heading-xl` para métrica) + `uai-progress-bar` + `uai-icon-button variant="ghost"` (`⋮`) |
+| **Títulos de seção** | `uai-section-title` (título + subtítulo descritivo) |
+| **Grid de KPIs e gráficos** | `uai-grid` + `uai-card` + `uai-sparkline` + `uai-line-chart` + `uai-bar-chart` |
+| **Cards de apoio / recursos** | `uai-card` + `uai-icon-box` + `uai-typo` sobre faixa `--uai-surface-muted` |
+| **Listagens e fluxos** | `uai-table*`, `uai-list*`, `uai-pagination`, `uai-stepper`, `uai-empty-state` |
+| **Feedbacks e confirmações** | `uai-dialog` (decisão bloqueante), `uai-modal` (tarefa/formulário), `uai-banner` (aviso persistente), `uai-toast` (feedback passageiro) |
+
+---
+
+## 5. Mapa rápido completo (`bds-*` → `uai-*`)
+
+| Legado (`bds-*`) | UAI (`uai-*`) | Status |
+| --- | --- | --- |
+| `bds-accordion*` | `uai-accordion*` | Depreciado (1:1) |
+| `bds-alert*` | `uai-dialog` | Depreciado (renomeado + consolidado) |
+| `bds-autocomplete` | `uai-autocomplete` | Depreciado (1:1) |
+| `bds-avatar` | `uai-avatar` | Depreciado (1:1) |
+| `bds-badge` | `uai-badge` | Depreciado (1:1) |
+| `bds-banner` | `uai-banner` | Depreciado (1:1; `slot="link"`) |
+| `bds-breadcrumb` | `uai-breadcrumb` | Depreciado (1:1) |
+| `bds-button` | `uai-button` | Depreciado (`variant` + `color`) |
+| `bds-button-group` | `uai-button-group` | Depreciado (1:1) |
+| `bds-button-icon` | `uai-icon-button` | Depreciado (renomeado) |
+| `bds-card*` | `uai-card*` | Depreciado (1:1) |
+| `bds-checkbox` | `uai-checkbox` | Depreciado (1:1) |
+| `bds-chip-tag` | `uai-chip-tag` | Depreciado (1:1) |
+| `bds-data-table` | `uai-table*` | Depreciado (composicional) |
+| `bds-datepicker*` | `uai-datepicker` | Depreciado (unificado) |
+| `bds-dropdown` | `uai-dropdown` | Depreciado (1:1) |
+| `bds-emoji` | `uai-emoji` | Depreciado (1:1) |
+| `bds-grid` | `uai-grid` | Depreciado (1:1) |
+| `bds-icon` | `uai-icon` | Depreciado (1:1) |
+| `bds-input` (`isTextarea`) | `uai-input` (`uai-textarea`) | Depreciado (textarea separado) |
+| `bds-input-chips` | `uai-input-chips` | Depreciado (1:1) |
+| `bds-input-editable` | `uai-input-editable` | Depreciado (1:1) |
+| `bds-input-password` | `uai-input-password` | Depreciado (1:1) |
+| `bds-input-phone-number` | `uai-input-phone` | Depreciado (renomeado) |
+| `bds-list*` | `uai-list*` | Depreciado (1:1) |
+| `bds-logo` | `uai-logo` | Depreciado (1:1) |
+| `bds-modal*` | `uai-modal*` | Depreciado (1:1; `<dialog>` nativo) |
+| `bds-navbar*` | `uai-navbar*` | Depreciado (1:1) |
+| `bds-pagination` | `uai-pagination` | Depreciado (1:1) |
+| `bds-paper` | `uai-paper` | Depreciado (1:1) |
+| `bds-progress-bar` | `uai-progress-bar` | Depreciado (1:1) |
+| `bds-radio*` | `uai-radio*` | Depreciado (1:1) |
+| `bds-rich-text` | `uai-rich-text` | Depreciado (1:1) |
+| `bds-select*` | `uai-select*` | Depreciado (1:1) |
+| `bds-skeleton` | `uai-skeleton` | Depreciado (1:1) |
+| `bds-stepper` / `bds-step` | `uai-stepper` / `uai-step` | Depreciado (1:1 + `size="short"`) |
+| `bds-switch` | `uai-switch` | Depreciado (1:1) |
+| `bds-tab-group` / `bds-tab-item` | `uai-tab-group` / `uai-tab-item` | Depreciado (1:1) |
+| `bds-table*` | `uai-table*` | Depreciado (1:1) |
+| `bds-theme-provider` | `uai-theme-provider` | Depreciado (1:1) |
+| `bds-toast*` | `uai-toast*` | Depreciado (1:1) |
+| `bds-tooltip` | `uai-tooltip` | Depreciado (1:1) |
+| `bds-typo` | `uai-typo` | Depreciado (`fs-*` → escala semântica) |
+
+### Componentes ainda no BDS v1 (sem substituto UAI ainda)
+
+Permanecem suportados até a respectiva onda UAI: `bds-avatar-group`, `bds-carousel*`, `bds-chip`, `bds-chip-clickable`, `bds-chip-selected`, `bds-counter-text`, `bds-divider`, `bds-expansion-panel*`, `bds-illustration`, `bds-image`, `bds-loading-bar`, `bds-loading-page`, `bds-loading-spinner`, `bds-menu*`, `bds-menu-list*`, `bds-nav-tree*`, `bds-select-chips`, `bds-sidebar`, `bds-slider`, `bds-upload`, `bds-warning`.
+
+---
+
+## 6. Checklist para agentes e times (via Storybook MCP)
+
+1. Consultar este guia (`UAI Foundation/Guia de migração BDS → UAI`) e `UAI Foundation/Tokens` no MCP antes de iniciar a migração.
+2. Envolver a tela em `<UaiThemeProvider theme="light">` (ou `"dark"`).
+3. Migrar tokens CSS de `--color-*` para `--uai-*` pelo papel semântico.
+4. Trocar componentes `bds-*` pelos equivalentes `uai-*`, ajustando `variant`/`color` em `uai-button`, escala em `uai-typo`, `uai-dialog` para `bds-alert*` e composição em `uai-table` para `bds-data-table`.
+5. Atualizar listeners `onBds*` → `onUai*` e validar Light/Dark + navegação por teclado.

@@ -5,6 +5,8 @@
 <!-- Auto Generated Below -->
 
 
+> **[DEPRECATED]** Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+
 ## Properties
 
 | Property     | Attribute     | Description                                                                                                                              | Type                                                                                   | Default   |

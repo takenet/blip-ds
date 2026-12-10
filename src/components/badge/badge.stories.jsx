@@ -3,7 +3,7 @@ import DocumentationTemplate from './badge.mdx';
 import { BdsBadge } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'BDS Components/Badge',
+  title: 'BDS Components/[deprecated] Badge',
   parameters: {
     docs: {
       page: DocumentationTemplate,

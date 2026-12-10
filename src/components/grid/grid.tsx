@@ -1,6 +1,9 @@
 import { Component, h, Host, Prop } from '@stencil/core';
 import { direction, justifyContent, flexWrap, alignItems, breakpoint, gap, padding, margin } from './grid-interface';
 import { Color } from './color-grid-interface';
+/**
+ * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+ */
 @Component({
   tag: 'bds-grid',
   styleUrl: 'grid.scss',

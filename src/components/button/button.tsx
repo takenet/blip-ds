@@ -25,6 +25,9 @@ export type IconTheme = 'outline' | 'solid';
 
 export type ButtonJustifyContent = 'center' | 'space-between';
 
+/**
+ * @deprecated Use uai-button with UaiThemeProvider for tokenized styling.
+ */
 @Component({
   tag: 'bds-button',
   styleUrl: 'button.scss',

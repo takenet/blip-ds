@@ -561,6 +561,9 @@ export namespace Components {
          */
         "users"?: string | AvatarDataList[];
     }
+    /**
+     * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
+     */
     interface BdsBadge {
         /**
           * If true, actived the pulse animation.
@@ -652,6 +655,9 @@ export namespace Components {
          */
         "wrapItems": boolean;
     }
+    /**
+     * @deprecated Use uai-button with UaiThemeProvider for tokenized styling.
+     */
     interface BdsButton {
         /**
           * The arrow button
@@ -1204,6 +1210,9 @@ export namespace Components {
          */
         "warning"?: CounterTextRule;
     }
+    /**
+     * @deprecated Use uai-table with UaiTableHeader, UaiTableTh, UaiTableBody, UaiTableRow, UaiTableCell and UaiThemeProvider for tokenized styling and accessible table semantics.
+     */
     interface BdsDataTable {
         /**
           * Prop to activate the possibility of use chip in any column.
@@ -1501,6 +1510,9 @@ export namespace Components {
     interface BdsExpansionPanelHeader {
         "text"?: string;
     }
+    /**
+     * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+     */
     interface BdsGrid {
         "alignItems"?: alignItems;
         "bgColor"?: Color;
@@ -2710,6 +2722,9 @@ export namespace Components {
         "text": string;
         "toggle": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-navbar with UaiNavbarContent and UaiThemeProvider for tokenized styling.
+     */
     interface BdsNavbar {
         /**
           * Width, number to define navbar width.
@@ -2732,6 +2747,9 @@ export namespace Components {
          */
         "orientation"?: orientation;
     }
+    /**
+     * @deprecated Use uai-navbar-content inside uai-navbar with UaiThemeProvider.
+     */
     interface BdsNavbarContent {
     }
     /**
@@ -2787,6 +2805,9 @@ export namespace Components {
          */
         "startedPage"?: number;
     }
+    /**
+     * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+     */
     interface BdsPaper {
         /**
           * Prop for set the background color.
@@ -3695,6 +3716,9 @@ export namespace Components {
     }
     interface BdsTestComponent {
     }
+    /**
+     * @deprecated Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+     */
     interface BdsThemeProvider {
         /**
           * Set what theme will be aplyed inside the component. 'light', 'dark';
@@ -3820,6 +3844,9 @@ export namespace Components {
          */
         "visible": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+     */
     interface BdsTypo {
         /**
           * Bold. Entered as one of the bold. Can be one of: 'regular', 'semi-bold', 'bold', 'extra-bold';
@@ -9148,6 +9175,9 @@ declare global {
         prototype: HTMLBdsAvatarGroupElement;
         new (): HTMLBdsAvatarGroupElement;
     };
+    /**
+     * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsBadgeElement extends Components.BdsBadge, HTMLStencilElement {
     }
     var HTMLBdsBadgeElement: {
@@ -9203,6 +9233,9 @@ declare global {
     interface HTMLBdsButtonElementEventMap {
         "bdsClick": PointerEvent|KeyboardEvent;
     }
+    /**
+     * @deprecated Use uai-button with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsButtonElement extends Components.BdsButton, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsButtonElementEventMap>(type: K, listener: (this: HTMLBdsButtonElement, ev: BdsButtonCustomEvent<HTMLBdsButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9452,6 +9485,9 @@ declare global {
     [key: string]: any;
   }[];
     }
+    /**
+     * @deprecated Use uai-table with UaiTableHeader, UaiTableTh, UaiTableBody, UaiTableRow, UaiTableCell and UaiThemeProvider for tokenized styling and accessible table semantics.
+     */
     interface HTMLBdsDataTableElement extends Components.BdsDataTable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsDataTableElementEventMap>(type: K, listener: (this: HTMLBdsDataTableElement, ev: BdsDataTableCustomEvent<HTMLBdsDataTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9569,6 +9605,9 @@ declare global {
         prototype: HTMLBdsExpansionPanelHeaderElement;
         new (): HTMLBdsExpansionPanelHeaderElement;
     };
+    /**
+     * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+     */
     interface HTMLBdsGridElement extends Components.BdsGrid, HTMLStencilElement {
     }
     var HTMLBdsGridElement: {
@@ -9967,12 +10006,18 @@ declare global {
         prototype: HTMLBdsNavTreeItemElement;
         new (): HTMLBdsNavTreeItemElement;
     };
+    /**
+     * @deprecated Use uai-navbar with UaiNavbarContent and UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsNavbarElement extends Components.BdsNavbar, HTMLStencilElement {
     }
     var HTMLBdsNavbarElement: {
         prototype: HTMLBdsNavbarElement;
         new (): HTMLBdsNavbarElement;
     };
+    /**
+     * @deprecated Use uai-navbar-content inside uai-navbar with UaiThemeProvider.
+     */
     interface HTMLBdsNavbarContentElement extends Components.BdsNavbarContent, HTMLStencilElement {
     }
     var HTMLBdsNavbarContentElement: {
@@ -10000,6 +10045,9 @@ declare global {
         prototype: HTMLBdsPaginationElement;
         new (): HTMLBdsPaginationElement;
     };
+    /**
+     * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+     */
     interface HTMLBdsPaperElement extends Components.BdsPaper, HTMLStencilElement {
     }
     var HTMLBdsPaperElement: {
@@ -10369,6 +10417,9 @@ declare global {
         prototype: HTMLBdsTestComponentElement;
         new (): HTMLBdsTestComponentElement;
     };
+    /**
+     * @deprecated Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+     */
     interface HTMLBdsThemeProviderElement extends Components.BdsThemeProvider, HTMLStencilElement {
     }
     var HTMLBdsThemeProviderElement: {
@@ -10413,6 +10464,9 @@ declare global {
         prototype: HTMLBdsTooltipElement;
         new (): HTMLBdsTooltipElement;
     };
+    /**
+     * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+     */
     interface HTMLBdsTypoElement extends Components.BdsTypo, HTMLStencilElement {
     }
     var HTMLBdsTypoElement: {
@@ -12324,6 +12378,9 @@ declare namespace LocalJSX {
          */
         "users"?: string | AvatarDataList[];
     }
+    /**
+     * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
+     */
     interface BdsBadge {
         /**
           * If true, actived the pulse animation.
@@ -12422,6 +12479,9 @@ declare namespace LocalJSX {
          */
         "wrapItems"?: boolean;
     }
+    /**
+     * @deprecated Use uai-button with UaiThemeProvider for tokenized styling.
+     */
     interface BdsButton {
         /**
           * The arrow button
@@ -12993,6 +13053,9 @@ declare namespace LocalJSX {
          */
         "warning"?: CounterTextRule;
     }
+    /**
+     * @deprecated Use uai-table with UaiTableHeader, UaiTableTh, UaiTableBody, UaiTableRow, UaiTableCell and UaiThemeProvider for tokenized styling and accessible table semantics.
+     */
     interface BdsDataTable {
         /**
           * Prop to activate the possibility of use chip in any column.
@@ -13325,6 +13388,9 @@ declare namespace LocalJSX {
     interface BdsExpansionPanelHeader {
         "text"?: string;
     }
+    /**
+     * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+     */
     interface BdsGrid {
         "alignItems"?: alignItems;
         "bgColor"?: Color;
@@ -14686,6 +14752,9 @@ declare namespace LocalJSX {
          */
         "text": string;
     }
+    /**
+     * @deprecated Use uai-navbar with UaiNavbarContent and UaiThemeProvider for tokenized styling.
+     */
     interface BdsNavbar {
         /**
           * Width, number to define navbar width.
@@ -14708,6 +14777,9 @@ declare namespace LocalJSX {
          */
         "orientation"?: orientation;
     }
+    /**
+     * @deprecated Use uai-navbar-content inside uai-navbar with UaiThemeProvider.
+     */
     interface BdsNavbarContent {
     }
     /**
@@ -14771,6 +14843,9 @@ declare namespace LocalJSX {
          */
         "startedPage"?: number;
     }
+    /**
+     * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+     */
     interface BdsPaper {
         /**
           * Prop for set the background color.
@@ -15729,6 +15804,9 @@ declare namespace LocalJSX {
     }
     interface BdsTestComponent {
     }
+    /**
+     * @deprecated Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+     */
     interface BdsThemeProvider {
         /**
           * Set what theme will be aplyed inside the component. 'light', 'dark';
@@ -15842,6 +15920,9 @@ declare namespace LocalJSX {
          */
         "tooltipText"?: string;
     }
+    /**
+     * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+     */
     interface BdsTypo {
         /**
           * Bold. Entered as one of the bold. Can be one of: 'regular', 'semi-bold', 'bold', 'extra-bold';
@@ -22721,6 +22802,9 @@ declare module "@stencil/core" {
              */
             "bds-avatar": LocalJSX.IntrinsicElements["bds-avatar"] & JSXBase.HTMLAttributes<HTMLBdsAvatarElement>;
             "bds-avatar-group": LocalJSX.IntrinsicElements["bds-avatar-group"] & JSXBase.HTMLAttributes<HTMLBdsAvatarGroupElement>;
+            /**
+             * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
+             */
             "bds-badge": LocalJSX.IntrinsicElements["bds-badge"] & JSXBase.HTMLAttributes<HTMLBdsBadgeElement>;
             /**
              * @deprecated Use uai-banner with UaiThemeProvider for tokenized styling and accessible roles.
@@ -22731,6 +22815,9 @@ declare module "@stencil/core" {
              * @deprecated Use uai-breadcrumb for UAI tokens and optional current-item editing.
              */
             "bds-breadcrumb": LocalJSX.IntrinsicElements["bds-breadcrumb"] & JSXBase.HTMLAttributes<HTMLBdsBreadcrumbElement>;
+            /**
+             * @deprecated Use uai-button with UaiThemeProvider for tokenized styling.
+             */
             "bds-button": LocalJSX.IntrinsicElements["bds-button"] & JSXBase.HTMLAttributes<HTMLBdsButtonElement>;
             /**
              * @deprecated Use uai-button-group with uai-button and UaiThemeProvider for tokenized styling.
@@ -22779,6 +22866,9 @@ declare module "@stencil/core" {
              */
             "bds-chip-tag": LocalJSX.IntrinsicElements["bds-chip-tag"] & JSXBase.HTMLAttributes<HTMLBdsChipTagElement>;
             "bds-counter-text": LocalJSX.IntrinsicElements["bds-counter-text"] & JSXBase.HTMLAttributes<HTMLBdsCounterTextElement>;
+            /**
+             * @deprecated Use uai-table with UaiTableHeader, UaiTableTh, UaiTableBody, UaiTableRow, UaiTableCell and UaiThemeProvider for tokenized styling and accessible table semantics.
+             */
             "bds-data-table": LocalJSX.IntrinsicElements["bds-data-table"] & JSXBase.HTMLAttributes<HTMLBdsDataTableElement>;
             /**
              * @deprecated Use uai-datepicker (or uai-input-date for a single typed date) with UaiThemeProvider for tokenized styling.
@@ -22794,6 +22884,9 @@ declare module "@stencil/core" {
             "bds-expansion-panel": LocalJSX.IntrinsicElements["bds-expansion-panel"] & JSXBase.HTMLAttributes<HTMLBdsExpansionPanelElement>;
             "bds-expansion-panel-body": LocalJSX.IntrinsicElements["bds-expansion-panel-body"] & JSXBase.HTMLAttributes<HTMLBdsExpansionPanelBodyElement>;
             "bds-expansion-panel-header": LocalJSX.IntrinsicElements["bds-expansion-panel-header"] & JSXBase.HTMLAttributes<HTMLBdsExpansionPanelHeaderElement>;
+            /**
+             * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+             */
             "bds-grid": LocalJSX.IntrinsicElements["bds-grid"] & JSXBase.HTMLAttributes<HTMLBdsGridElement>;
             /**
              * @deprecated Use `uai-icon` for interface icons, `uai-emoji` for emojis, and `uai-logo` for logos in new UAI experiences.
@@ -22858,12 +22951,21 @@ declare module "@stencil/core" {
             "bds-nav-tree": LocalJSX.IntrinsicElements["bds-nav-tree"] & JSXBase.HTMLAttributes<HTMLBdsNavTreeElement>;
             "bds-nav-tree-group": LocalJSX.IntrinsicElements["bds-nav-tree-group"] & JSXBase.HTMLAttributes<HTMLBdsNavTreeGroupElement>;
             "bds-nav-tree-item": LocalJSX.IntrinsicElements["bds-nav-tree-item"] & JSXBase.HTMLAttributes<HTMLBdsNavTreeItemElement>;
+            /**
+             * @deprecated Use uai-navbar with UaiNavbarContent and UaiThemeProvider for tokenized styling.
+             */
             "bds-navbar": LocalJSX.IntrinsicElements["bds-navbar"] & JSXBase.HTMLAttributes<HTMLBdsNavbarElement>;
+            /**
+             * @deprecated Use uai-navbar-content inside uai-navbar with UaiThemeProvider.
+             */
             "bds-navbar-content": LocalJSX.IntrinsicElements["bds-navbar-content"] & JSXBase.HTMLAttributes<HTMLBdsNavbarContentElement>;
             /**
              * @deprecated Use uai-pagination with UaiThemeProvider for tokenized styling, accessible navigation and a controlled page.
              */
             "bds-pagination": LocalJSX.IntrinsicElements["bds-pagination"] & JSXBase.HTMLAttributes<HTMLBdsPaginationElement>;
+            /**
+             * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+             */
             "bds-paper": LocalJSX.IntrinsicElements["bds-paper"] & JSXBase.HTMLAttributes<HTMLBdsPaperElement>;
             /**
              * @deprecated Use `uai-progress-bar` instead.
@@ -22944,6 +23046,9 @@ declare module "@stencil/core" {
             "bds-table-th": LocalJSX.IntrinsicElements["bds-table-th"] & JSXBase.HTMLAttributes<HTMLBdsTableThElement>;
             "bds-tabs": LocalJSX.IntrinsicElements["bds-tabs"] & JSXBase.HTMLAttributes<HTMLBdsTabsElement>;
             "bds-test-component": LocalJSX.IntrinsicElements["bds-test-component"] & JSXBase.HTMLAttributes<HTMLBdsTestComponentElement>;
+            /**
+             * @deprecated Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+             */
             "bds-theme-provider": LocalJSX.IntrinsicElements["bds-theme-provider"] & JSXBase.HTMLAttributes<HTMLBdsThemeProviderElement>;
             /**
              * @deprecated Use uai-toast (or showToast) with UaiThemeProvider for tokenized styling.
@@ -22957,6 +23062,9 @@ declare module "@stencil/core" {
              * @deprecated Use uai-tooltip with UaiThemeProvider for tokenized styling and keyboard focus support.
              */
             "bds-tooltip": LocalJSX.IntrinsicElements["bds-tooltip"] & JSXBase.HTMLAttributes<HTMLBdsTooltipElement>;
+            /**
+             * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+             */
             "bds-typo": LocalJSX.IntrinsicElements["bds-typo"] & JSXBase.HTMLAttributes<HTMLBdsTypoElement>;
             "bds-upload": LocalJSX.IntrinsicElements["bds-upload"] & JSXBase.HTMLAttributes<HTMLBdsUploadElement>;
             "bds-warning": LocalJSX.IntrinsicElements["bds-warning"] & JSXBase.HTMLAttributes<HTMLBdsWarningElement>;

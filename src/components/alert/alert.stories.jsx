@@ -10,7 +10,7 @@ import {
 import DocumentationTemplate from './alert.mdx';
 
 export default {
-  title: 'BDS Components/Alert',
+  title: 'BDS Components/[deprecated] Alert',
   parameters: {
     docs: {
       page: DocumentationTemplate

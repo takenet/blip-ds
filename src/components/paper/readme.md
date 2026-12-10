@@ -5,6 +5,8 @@
 <!-- Auto Generated Below -->
 
 
+> **[DEPRECATED]** Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+
 ## Properties
 
 | Property      | Attribute      | Description                                                                        | Type                                                                                                                                | Default       |
