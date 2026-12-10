@@ -1,9 +1,9 @@
 {
   "image": {
-    "tag": "2.0.0-rc.73"
+    "tag": "2.0.0-rc.74"
   },
   "env": {
-    "RELEASE_VERSION": "2.0.0-rc.73",
-    "RELEASE_REVISION": "f6a289e6c26923257f9f2a9b7862ccf9fd0474f9"
+    "RELEASE_VERSION": "2.0.0-rc.74",
+    "RELEASE_REVISION": "cf8ef59be0c0b9551615df27d18f9c7c471ec333"
   }
 }
