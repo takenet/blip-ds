@@ -2,9 +2,11 @@
 
 :host {
   display: block;
+  width: 100%;
+  min-width: var(--uai-table-min-width, 100%);
 }
 
-// Header rows take their height from the cells' padding, not from the data row's minimum.
+// Header rows use a fixed compact height (sizing/3xl) instead of the data row height.
 ::slotted(uai-table-row:not([variant='bar'])) {
-  min-height: 0;
+  height: var(--uai-sizing-3xl, #{$uai-sizing-3xl});
 }

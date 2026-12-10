@@ -18,6 +18,7 @@ columns; avoid sortable on columns the consumer cannot sort.
 | `sortDirection`  | `sort-direction`  | Current sort of the column, sets aria-sort. Use none, ascending or descending; pair with sortable; avoid setting it on several columns.                     | `"ascending" \| "descending" \| "none"` | `'none'` |
 | `sortLabel`      | `sort-label`      | Accessible name of the sort button when the title is not enough. Use a short action; pair with sortable; avoid repeating the direction.                     | `string`                                | `null`   |
 | `sortable`       | `sortable`        | Turns the title into a button that asks for sorting. Use only when the consumer sorts on uaiTableSort; pair with sortDirection; avoid it without a handler. | `boolean`                               | `false`  |
+| `sticky`         | `sticky`          | Pins the header cell to the left or right edge during horizontal scroll. Use left for the select-all checkbox and right for the actions column.             | `"left" \| "right"`                     | `null`   |
 
 
 ## Events

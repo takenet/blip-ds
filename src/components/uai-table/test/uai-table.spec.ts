@@ -2,10 +2,12 @@ import { newSpecPage } from '@stencil/core/testing';
 import { UaiTable } from '../uai-table';
 
 describe('uai-table', () => {
-  it('renders the table role and no column style by default', async () => {
+  it('renders the table role on the scroll region and keeps toolbar/footer outside role=table', async () => {
     const page = await newSpecPage({ components: [UaiTable], html: '<uai-table label="Dados"></uai-table>' });
-    expect(page.root.getAttribute('role')).toBe('table');
-    expect(page.root.getAttribute('aria-label')).toBe('Dados');
+    const scroll = page.root.shadowRoot.querySelector('.table__scroll');
+    expect(page.root.getAttribute('role')).toBeNull();
+    expect(scroll.getAttribute('role')).toBe('table');
+    expect(scroll.getAttribute('aria-label')).toBe('Dados');
     expect(page.root.style.getPropertyValue('--uai-table-columns')).toBe('');
   });
 

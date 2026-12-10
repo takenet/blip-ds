@@ -5,10 +5,35 @@
   align-items: center;
   justify-content: flex-start;
   box-sizing: border-box;
+  height: 100%;
   min-width: 0;
-  padding: var(--uai-spacing-sm, #{$uai-spacing-sm}) var(--uai-spacing-md, #{$uai-spacing-md});
-  // A long column name breaks inside its column instead of crossing into the next one.
-  overflow-wrap: anywhere;
+  padding: 0 var(--uai-spacing-md, #{$uai-spacing-md});
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+:host([sticky='left']) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  overflow: visible;
+  background-color: var(--uai-surface-paper, #{$uai-surface-paper});
+  background-image: linear-gradient(
+    var(--uai-table-row-overlay, transparent),
+    var(--uai-table-row-overlay, transparent)
+  );
+}
+
+:host([sticky='right']) {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  overflow: visible;
+  background-color: var(--uai-surface-paper, #{$uai-surface-paper});
+  background-image: linear-gradient(
+    var(--uai-table-row-overlay, transparent),
+    var(--uai-table-row-overlay, transparent)
+  );
 }
 
 :host([justify-content='center']) {
@@ -17,6 +42,10 @@
 
 :host([justify-content='right']) {
   justify-content: flex-end;
+
+  .th__button {
+    flex-direction: row-reverse;
+  }
 }
 
 .th {

@@ -186,8 +186,14 @@
   // Ghost
   &--ghost {
     --icon-button-bg: transparent;
-    --icon-button-bg-hover: var(--uai-action-outline-hover, #{$uai-action-outline-hover});
-    --icon-button-bg-pressed: var(--uai-action-outline-pressed, #{$uai-action-outline-pressed});
+    --icon-button-bg-hover: var(
+      --uai-icon-button-ghost-hover-bg,
+      var(--uai-action-outline-hover, #{$uai-action-outline-hover})
+    );
+    --icon-button-bg-pressed: var(
+      --uai-icon-button-ghost-pressed-bg,
+      var(--uai-action-outline-pressed, #{$uai-action-outline-pressed})
+    );
   }
 
   &--ghost.icon-button--color-primary,

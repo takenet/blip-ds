@@ -1,18 +1,36 @@
 @use '../../globals/helpers' as *;
 
 :host {
+  --uai-table-row-overlay: transparent;
+
   display: grid;
   grid-template-columns: var(--uai-table-columns, repeat(auto-fit, minmax(0, 1fr)));
   align-items: center;
   box-sizing: border-box;
-  min-height: var(--uai-sizing-5xl, #{$uai-sizing-5xl});
+  width: 100%;
+  min-width: var(--uai-table-min-width, 100%);
+  height: var(--uai-table-row-height, var(--uai-sizing-5xl, #{$uai-sizing-5xl}));
+  background-color: var(--uai-surface-paper, #{$uai-surface-paper});
+  background-image: linear-gradient(var(--uai-table-row-overlay), var(--uai-table-row-overlay));
   border-bottom: var(--uai-border-width-default, #{$uai-border-width-default}) solid
     var(--uai-border-default, #{$uai-border-default});
   @include uai-transition(background-color);
 }
 
+:host([data-size='large']) {
+  height: calc(var(--uai-sizing-5xl, #{$uai-sizing-5xl}) + var(--uai-sizing-sm, #{$uai-sizing-sm}));
+}
+
+:host([selected]) {
+  --uai-table-row-overlay: var(--uai-overlay-selected, #{$uai-overlay-selected});
+  --uai-icon-button-ghost-hover-bg: var(--uai-overlay-hover, #{$uai-overlay-hover});
+  --uai-icon-button-ghost-pressed-bg: var(--uai-overlay-pressed, #{$uai-overlay-pressed});
+}
+
 :host(:hover[clickable]) {
-  background-color: var(--uai-action-outline-hover, #{$uai-action-outline-hover});
+  --uai-table-row-overlay: var(--uai-action-outline-hover, #{$uai-action-outline-hover});
+  --uai-icon-button-ghost-hover-bg: var(--uai-overlay-hover, #{$uai-overlay-hover});
+  --uai-icon-button-ghost-pressed-bg: var(--uai-overlay-pressed, #{$uai-overlay-pressed});
   cursor: pointer;
 }
 
@@ -21,10 +39,21 @@
 }
 
 :host([variant='bar']) {
+  --uai-table-row-overlay: transparent;
+  --uai-icon-button-ghost-hover-bg: var(--uai-overlay-hover, #{$uai-overlay-hover});
+  --uai-icon-button-ghost-pressed-bg: var(--uai-overlay-pressed, #{$uai-overlay-pressed});
+
+  position: sticky;
+  left: 0;
+  z-index: 2;
   display: flex;
   gap: var(--uai-spacing-md, #{$uai-spacing-md});
   align-items: center;
-  min-height: var(--uai-control-height-large, #{$uai-control-height-large});
+  width: 100cqi;
+  min-width: 0;
+  max-width: 100cqi;
+  height: var(--uai-control-height-large, #{$uai-control-height-large});
   padding: var(--uai-spacing-xs, #{$uai-spacing-xs}) var(--uai-spacing-lg, #{$uai-spacing-lg});
   background-color: var(--uai-action-outline-pressed, #{$uai-action-outline-pressed});
+  background-image: none;
 }
