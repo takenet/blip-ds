@@ -28,6 +28,8 @@
     --badge-bg: var(--uai-feedback-error, #{$uai-feedback-error});
   }
 
+  // Light feedback/warning (#ea580c) reaches only 3.56:1 with white and 4.22:1 with content/primary;
+  // mixing 80% with content/primary keeps a solid warning surface while meeting >= 4.5:1 WCAG AA contrast.
   &--warning {
     --badge-bg: light-dark(
       color-mix(
