@@ -5,6 +5,8 @@
 <!-- Auto Generated Below -->
 
 
+> **[DEPRECATED]** Use uai-dialog with UaiThemeProvider for tokenized styling and accessible modal dialog semantics.
+
 ## Properties
 
 | Property   | Attribute   | Description                                                                    | Type      | Default   |

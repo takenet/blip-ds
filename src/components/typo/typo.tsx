@@ -8,6 +8,9 @@ export type Bold = 'regular' | 'semi-bold' | 'bold' | 'extra-bold';
 
 export type Tag = 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'span';
 
+/**
+ * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+ */
 @Component({
   tag: 'bds-typo',
   styleUrl: 'typo.scss',

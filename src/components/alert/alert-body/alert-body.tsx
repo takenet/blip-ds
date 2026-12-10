@@ -1,5 +1,8 @@
 import { Component, ComponentInterface, h } from '@stencil/core';
 
+/**
+ * @deprecated Use uai-dialog with message prop or default slot instead of bds-alert-body.
+ */
 @Component({
   tag: 'bds-alert-body',
   styleUrl: 'alert-body.scss',

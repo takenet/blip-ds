@@ -2,6 +2,9 @@ import { Component, Host, h, Prop } from '@stencil/core';
 
 export type Themes = 'light' | 'dark' | 'high-contrast';
 
+/**
+ * @deprecated Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+ */
 @Component({
   tag: 'bds-theme-provider',
   styleUrl: 'theme-provider.scss',

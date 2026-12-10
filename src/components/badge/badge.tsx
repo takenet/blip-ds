@@ -6,6 +6,9 @@ export type Color = 'system' | 'danger' | 'warning' | 'success' | 'neutral';
 
 export type Type = 'status' | 'icon' | 'number' | 'empty';
 
+/**
+ * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
+ */
 @Component({
   tag: 'bds-badge',
   styleUrl: 'badge.scss',

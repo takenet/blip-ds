@@ -1,0 +1,159 @@
+@use '../../globals/helpers' as *;
+
+:host {
+  display: contents;
+}
+
+.dialog__backdrop {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  display: none;
+  opacity: 0;
+  transition:
+    opacity var(--uai-duration-moderate, #{$uai-duration-moderate}) var(--uai-easing-standard, #{$uai-easing-standard}),
+    display var(--uai-duration-moderate, #{$uai-duration-moderate}) var(--uai-easing-standard, #{$uai-easing-standard})
+      allow-discrete,
+    overlay var(--uai-duration-moderate, #{$uai-duration-moderate}) var(--uai-easing-standard, #{$uai-easing-standard})
+      allow-discrete;
+
+  @include uai-reduced-motion {
+    transition: none;
+  }
+
+  & .outzone {
+    position: fixed;
+    inset: 0;
+    background-color: var(--uai-overlay-default, #{$uai-overlay-default});
+    backdrop-filter: blur(var(--uai-spacing-2xs, #{$uai-spacing-2xs}));
+  }
+
+  &--open {
+    display: flex;
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    .dialog {
+      opacity: 1;
+      transform: none;
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(var(--uai-spacing-md, #{$uai-spacing-md}));
+      }
+    }
+  }
+}
+
+.dialog {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  width: var(--uai-width-dialog, #{$uai-width-dialog});
+  max-width: calc(100% - var(--uai-sizing-xl, #{$uai-sizing-xl}));
+  max-height: calc(100% - var(--uai-sizing-xl, #{$uai-sizing-xl}));
+  overflow: hidden;
+  border: var(--uai-border-width-default, #{$uai-border-width-default}) solid
+    var(--uai-border-default, #{$uai-border-default});
+  border-radius: var(--uai-radius-xl, #{$uai-radius-xl});
+  background: var(--uai-surface-paper, #{$uai-surface-paper});
+  color: var(--uai-content-primary, #{$uai-content-primary});
+  box-shadow: var(--uai-elevation-dialog, #{$uai-elevation-dialog});
+  opacity: 0;
+  transform: translateY(var(--uai-spacing-md, #{$uai-spacing-md}));
+  @include uai-transition((opacity, transform), moderate);
+}
+
+.dialog__header {
+  --dialog-header-bg: var(--uai-action-primary-default, #{$uai-action-primary-default});
+  --dialog-header-fg: var(--uai-action-primary-foreground, #{$uai-action-primary-foreground});
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
+  padding: var(--uai-spacing-md, #{$uai-spacing-md});
+  background: var(--dialog-header-bg);
+  color: var(--dialog-header-fg);
+
+  &--system {
+    --dialog-header-bg: var(--uai-action-primary-default, #{$uai-action-primary-default});
+    --dialog-header-fg: var(--uai-action-primary-foreground, #{$uai-action-primary-foreground});
+  }
+
+  &--info {
+    --dialog-header-bg: var(--uai-feedback-info-subtle, #{$uai-feedback-info-subtle});
+    --dialog-header-fg: var(--uai-content-primary, #{$uai-content-primary});
+  }
+
+  &--success {
+    --dialog-header-bg: var(--uai-feedback-success-subtle, #{$uai-feedback-success-subtle});
+    --dialog-header-fg: var(--uai-content-primary, #{$uai-content-primary});
+  }
+
+  &--warning {
+    --dialog-header-bg: var(--uai-feedback-warning-subtle, #{$uai-feedback-warning-subtle});
+    --dialog-header-fg: var(--uai-content-primary, #{$uai-content-primary});
+  }
+
+  &--error {
+    --dialog-header-bg: var(--uai-feedback-error-subtle, #{$uai-feedback-error-subtle});
+    --dialog-header-fg: var(--uai-content-primary, #{$uai-content-primary});
+  }
+}
+
+.dialog__icon {
+  --uai-icon-size: var(--uai-sizing-xl, #{$uai-sizing-xl});
+
+  flex-shrink: 0;
+  color: var(--dialog-header-fg);
+}
+
+.dialog__title {
+  --uai-typo-color: var(--dialog-header-fg);
+
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--uai-spacing-md, #{$uai-spacing-md});
+}
+
+.dialog__message {
+  --uai-typo-color: var(--uai-content-primary, #{$uai-content-primary});
+
+  display: block;
+}
+
+.dialog__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
+  padding: var(--uai-spacing-md, #{$uai-spacing-md});
+
+  &--empty {
+    display: none;
+  }
+}

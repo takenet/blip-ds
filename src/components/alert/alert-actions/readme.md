@@ -5,6 +5,8 @@
 <!-- Auto Generated Below -->
 
 
+> **[DEPRECATED]** Use uai-dialog with slot="actions" instead of bds-alert-actions.
+
 ## Slots
 
 | Slot | Description      |

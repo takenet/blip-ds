@@ -5,6 +5,8 @@
 <!-- Auto Generated Below -->
 
 
+> **[DEPRECATED]** Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+
 ## Properties
 
 | Property | Attribute | Description                                                          | Type                                   | Default   |

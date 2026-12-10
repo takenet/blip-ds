@@ -40,28 +40,37 @@
   border-radius: var(--uai-radius-lg, #{$uai-radius-lg});
   border: var(--uai-border-width-default, #{$uai-border-width-default}) solid var(--uai-content-disabled, #{$uai-content-disabled});
   color: var(--uai-content-disabled, #{$uai-content-disabled});
+  @include uai-transition((background-color, border-color, color), moderate);
 }
 
 .step--active .step__marker {
-  border-color: var(--uai-content-secondary, #{$uai-content-secondary});
-  background: var(--uai-content-secondary, #{$uai-content-secondary});
-  color: var(--uai-content-inverse, #{$uai-content-inverse});
-}
-
-.step--completed .step__marker {
   border-color: var(--uai-content-primary, #{$uai-content-primary});
   background: var(--uai-content-primary, #{$uai-content-primary});
   color: var(--uai-content-inverse, #{$uai-content-inverse});
 }
 
+.step--completed .step__marker {
+  border-color: var(--uai-content-secondary, #{$uai-content-secondary});
+  background: var(--uai-content-secondary, #{$uai-content-secondary});
+  color: var(--uai-content-inverse, #{$uai-content-inverse});
+}
+
 .step--active {
-  --step-line: var(--uai-content-secondary, #{$uai-content-secondary});
-  --step-accent: var(--uai-content-disabled, #{$uai-content-disabled});
+  --step-line: var(--uai-content-primary, #{$uai-content-primary});
+  --step-accent: var(--uai-content-secondary, #{$uai-content-secondary});
+
+  .step__description {
+    color: var(--uai-content-primary, #{$uai-content-primary});
+  }
 }
 
 .step--completed {
-  --step-line: var(--uai-content-primary, #{$uai-content-primary});
-  --step-accent: var(--uai-content-primary, #{$uai-content-primary});
+  --step-line: var(--uai-content-disabled, #{$uai-content-disabled});
+  --step-accent: var(--uai-content-disabled, #{$uai-content-disabled});
+
+  .step__heading {
+    color: var(--uai-content-secondary, #{$uai-content-secondary});
+  }
 }
 
 .step__content {
@@ -74,10 +83,12 @@
 
 .step__heading {
   color: var(--uai-content-primary, #{$uai-content-primary});
+  @include uai-transition(color, moderate);
 }
 
 .step__description {
   color: var(--uai-content-secondary, #{$uai-content-secondary});
+  @include uai-transition(color, moderate);
 }
 
 .step--pointer {
@@ -109,14 +120,41 @@
   }
 
   .step__line {
+    position: relative;
     flex: 1 1 0;
     min-height: var(--uai-sizing-lg, #{$uai-sizing-lg});
-    border-left: var(--uai-border-width-default, #{$uai-border-width-default}) solid var(--step-line);
+    border-left: var(--uai-border-width-default, #{$uai-border-width-default}) solid var(--uai-border-default, #{$uai-border-default});
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 calc(-1 * var(--uai-border-width-default, #{$uai-border-width-default}));
+      border-left: var(--uai-border-width-default, #{$uai-border-width-default}) solid var(--step-line);
+      transform: scaleY(0);
+      transform-origin: top center;
+      @include uai-transition((transform, border-color), moderate);
+    }
+  }
+
+  .step--active .step__line::after,
+  .step--completed .step__line::after {
+    transform: scaleY(1);
   }
 
   .step__content {
     justify-content: flex-start;
     gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
+    padding-bottom: var(--uai-spacing-md, #{$uai-spacing-md});
+  }
+
+  .step__heading {
+    padding: 0;
+  }
+}
+
+:host([orientation='vertical'][size='short']) {
+  .step__content {
+    gap: 0;
     padding-bottom: var(--uai-spacing-lg, #{$uai-spacing-lg});
   }
 
@@ -128,9 +166,26 @@
 // Horizontal: every step is a tab-like cell with a state bar underneath.
 :host([orientation='horizontal']) {
   .step {
+    position: relative;
     align-items: center;
+    height: 100%;
     padding: var(--uai-spacing-lg, #{$uai-spacing-lg});
-    border-bottom: var(--uai-border-width-thick, #{$uai-border-width-thick}) solid var(--step-accent);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      border-bottom: var(--uai-border-width-thick, #{$uai-border-width-thick}) solid var(--step-accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+      pointer-events: none;
+      @include uai-transition((transform, border-color), moderate);
+    }
+  }
+
+  .step--active::after,
+  .step--completed::after {
+    transform: scaleX(1);
   }
 
   .step__description {
@@ -139,5 +194,46 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
+  }
+}
+
+// Horizontal short: compact step without description, with an inline connector to the next step.
+:host([orientation='horizontal'][size='short']) {
+  .step {
+    padding: var(--uai-spacing-sm, #{$uai-spacing-sm}) var(--uai-spacing-md, #{$uai-spacing-md});
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .step__content {
+    flex: 0 0 auto;
+  }
+
+  .step__heading {
+    white-space: nowrap;
+  }
+
+  .step__connector {
+    position: relative;
+    flex: 1 1 0;
+    min-width: var(--uai-sizing-lg, #{$uai-sizing-lg});
+    border-top: var(--uai-border-width-default, #{$uai-border-width-default}) solid var(--uai-border-default, #{$uai-border-default});
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: calc(-1 * var(--uai-border-width-default, #{$uai-border-width-default})) 0 auto 0;
+      border-top: var(--uai-border-width-default, #{$uai-border-width-default}) solid var(--step-line);
+      transform: scaleX(0);
+      transform-origin: left center;
+      @include uai-transition((transform, border-color), moderate);
+    }
+  }
+
+  .step--active .step__connector::after,
+  .step--completed .step__connector::after {
+    transform: scaleX(1);
   }
 }

@@ -8,14 +8,15 @@
 ## Overview
 
 Sequential steps of a process. Use for flows with ordered stages; pair with UaiStep; avoid it for free navigation between views (use uai-tab-group).
-The stepper numbers the steps, marks the last one and sets their orientation.
+The stepper numbers the steps, marks the last one and sets their orientation and size.
 
 ## Properties
 
-| Property      | Attribute     | Description                                                                                                                                                                                                   | Type                         | Default        |
-| ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------- |
-| `navigable`   | `navigable`   | Lets the person click any enabled step, completed or not, to go back or jump. Use for flows where earlier answers can be reviewed; pair with disabled on unreachable steps; avoid it when order is mandatory. | `boolean`                    | `false`        |
-| `orientation` | `orientation` | Layout of the steps: a row with a state bar under each step, or a column with connectors. Use vertical for long labels or narrow areas; avoid unsupported values.                                             | `"horizontal" \| "vertical"` | `'horizontal'` |
+| Property      | Attribute     | Description                                                                                                                                                                                                                   | Type                         | Default        |
+| ------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------- |
+| `navigable`   | `navigable`   | Lets the person click any enabled step, completed or not, to go back or jump. Use for flows where earlier answers can be reviewed; pair with disabled on unreachable steps; avoid it when order is mandatory.                 | `boolean`                    | `false`        |
+| `orientation` | `orientation` | Layout of the steps: a row with a state bar under each step, or a column with connectors. Use vertical for long labels or narrow areas; avoid unsupported values.                                                             | `"horizontal" \| "vertical"` | `'horizontal'` |
+| `size`        | `size`        | Density of the steps: standard shows title and description, while short omits descriptions and draws inline horizontal connectors. Use short for compact headers; pair with orientation; avoid mixing sizes in the same flow. | `"short" \| "standard"`      | `'standard'`   |
 
 
 ## Events

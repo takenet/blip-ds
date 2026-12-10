@@ -1,9 +1,11 @@
 import { Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, Watch, h } from '@stencil/core';
 import { isTag } from '../../utils/tag-name';
 
+export type UaiStepperSize = 'standard' | 'short';
+
 /**
  * Sequential steps of a process. Use for flows with ordered stages; pair with UaiStep; avoid it for free navigation between views (use uai-tab-group).
- * The stepper numbers the steps, marks the last one and sets their orientation.
+ * The stepper numbers the steps, marks the last one and sets their orientation and size.
  *
  * @slot - UaiStep items, in order.
  */
@@ -17,6 +19,9 @@ export class UaiStepper {
 
   /** Layout of the steps: a row with a state bar under each step, or a column with connectors. Use vertical for long labels or narrow areas; avoid unsupported values. */
   @Prop({ reflect: true }) orientation: 'horizontal' | 'vertical' = 'horizontal';
+
+  /** Density of the steps: standard shows title and description, while short omits descriptions and draws inline horizontal connectors. Use short for compact headers; pair with orientation; avoid mixing sizes in the same flow. */
+  @Prop({ reflect: true }) size: UaiStepperSize = 'standard';
 
   /** Lets the person click any enabled step, completed or not, to go back or jump. Use for flows where earlier answers can be reviewed; pair with disabled on unreachable steps; avoid it when order is mandatory. */
   @Prop({ reflect: true }) navigable: boolean = false;
@@ -45,6 +50,11 @@ export class UaiStepper {
 
   @Watch('orientation')
   protected orientationChanged(): void {
+    this.syncSteps();
+  }
+
+  @Watch('size')
+  protected sizeChanged(): void {
     this.syncSteps();
   }
 
@@ -109,6 +119,7 @@ export class UaiStepper {
       step.last = index === steps.length - 1;
       if (this.navigable) step.pointer = true;
       step.orientation = this.orientation === 'vertical' ? 'vertical' : 'horizontal';
+      step.size = this.size === 'short' ? 'short' : 'standard';
     });
   };
 

@@ -2,6 +2,9 @@ import { Component, ComponentInterface, Prop, h } from '@stencil/core';
 
 export type AlertHeaderVariannt = 'system' | 'error' | 'warning' | 'delete';
 
+/**
+ * @deprecated Use uai-dialog with variant and heading props instead of bds-alert-header.
+ */
 @Component({
   tag: 'bds-alert-header',
   styleUrl: 'alert-header.scss',

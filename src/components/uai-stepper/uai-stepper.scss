@@ -7,7 +7,7 @@
 }
 
 :host([orientation='horizontal']) {
-  align-items: flex-start;
+  align-items: stretch;
   border-bottom: var(--uai-border-width-default, #{$uai-border-width-default}) solid var(--uai-border-default, #{$uai-border-default});
 
   ::slotted(uai-step) {
@@ -15,7 +15,24 @@
   }
 }
 
+:host([orientation='horizontal'][size='short']) {
+  align-items: center;
+  border-bottom: none;
+
+  ::slotted(uai-step:not([last])) {
+    flex: 1 0 auto;
+  }
+
+  ::slotted(uai-step[last]) {
+    flex: 0 0 auto;
+  }
+}
+
 :host([orientation='vertical']) {
   flex-direction: column;
   align-items: stretch;
+}
+
+:host([orientation='vertical'][size='short']) {
+  gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
 }

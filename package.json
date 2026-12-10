@@ -122,7 +122,7 @@
     "@tiptap/extensions": "3.34.0",
     "@tiptap/pm": "3.34.0",
     "@tiptap/starter-kit": "3.34.0",
-    "blip-tokens": "2.9.0"
+    "blip-tokens": "2.10.0"
   },
   "repository": {
     "type": "git",

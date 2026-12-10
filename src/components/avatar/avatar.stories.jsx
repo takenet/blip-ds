@@ -3,7 +3,7 @@ import DocumentationTemplate from './avatar.mdx';
 import { BdsAvatar } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'BDS Components/Avatar Single',
+  title: 'BDS Components/[deprecated] Avatar Single',
   parameters: {
     docs: {
       page: DocumentationTemplate

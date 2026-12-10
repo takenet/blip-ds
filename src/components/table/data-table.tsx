@@ -3,6 +3,10 @@ import { Component, Host, h, Prop, State, Element, Event, EventEmitter, Method }
 type Data = {
   [key: string]: any;
 };
+
+/**
+ * @deprecated Use uai-table with UaiTableHeader, UaiTableTh, UaiTableBody, UaiTableRow, UaiTableCell and UaiThemeProvider for tokenized styling and accessible table semantics.
+ */
 @Component({
   tag: 'bds-data-table',
   styleUrl: 'data-table.scss',

@@ -33,6 +33,7 @@
     "uai-fixed-brand": "Cor da marca do produto, fixa entre temas. Use fixed-dim como texto sobre ela, não fixed-bright.",
     "uai-fixed-bright": "Branco fixo. Use sobre fixed-dim ou fixed-blue, não sobre fixed-brand ou fundos claros de feedback.",
     "uai-fixed-dim": "Cor escura que não muda com o tema.",
+    "uai-overlay-border": "Borda translúcida de painéis de insight e overlays flutuantes: tom branco no Light e preto no Dark. Evite em campos de formulário; use border-input ou border-ring.",
     "uai-overlay-default": "Fundo atrás de modais, drawers e diálogos.",
     "uai-overlay-hover": "Camada translúcida de hover sobre qualquer superfície interativa.",
     "uai-overlay-insight": "Fundo translúcido de painéis de insight e cards flutuantes.",

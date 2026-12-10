@@ -32,6 +32,24 @@ describe('uai-stepper', () => {
     expect(steps(page).map((step) => step.orientation)).toEqual(['vertical', 'vertical', 'vertical']);
   });
 
+  it('passes its size to the steps and follows changes', async () => {
+    const page = await newSpecPage({ components: [UaiStepper, UaiStep], html });
+    expect(steps(page).map((step) => step.size)).toEqual(['standard', 'standard', 'standard']);
+    page.root.size = 'short';
+    await page.waitForChanges();
+    expect(steps(page).map((step) => step.size)).toEqual(['short', 'short', 'short']);
+  });
+
+  it('draws the horizontal inline connector in short size after every step but the last', async () => {
+    const page = await newSpecPage({
+      components: [UaiStepper, UaiStep],
+      html: html.replace('<uai-stepper>', '<uai-stepper size="short">'),
+    });
+    await page.waitForChanges();
+    expect(steps(page).map((step) => !!step.shadowRoot.querySelector('.step__connector'))).toEqual([true, true, false]);
+    expect(steps(page).map((step) => !!step.shadowRoot.querySelector('.step__description'))).toEqual([false, false, false]);
+  });
+
   it('draws the vertical connector after every step but the last', async () => {
     const page = await newSpecPage({
       components: [UaiStepper, UaiStep],

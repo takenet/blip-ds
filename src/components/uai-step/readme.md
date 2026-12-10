@@ -24,6 +24,7 @@ Use inside uai-stepper, which sets its orientation, number and position; avoid i
 | `last`        | `last`        | Marks the last step, which draws no connector in the vertical layout. Set by the stepper; avoid setting it by hand.                                                      | `boolean`                    | `false`        |
 | `orientation` | `orientation` | Layout of the step. Set by the stepper from its orientation; avoid setting it by hand.                                                                                   | `"horizontal" \| "vertical"` | `'horizontal'` |
 | `pointer`     | `pointer`     | Makes the step clickable and focusable, announcing uaiStepSelect. Use for steps the person can go back to; set by the stepper when navigable; ignored on disabled steps. | `boolean`                    | `false`        |
+| `size`        | `size`        | Density of the step. Set by the stepper from its size; avoid setting it by hand.                                                                                         | `"short" \| "standard"`      | `'standard'`   |
 
 
 ## Events

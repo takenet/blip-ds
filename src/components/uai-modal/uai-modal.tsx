@@ -1,5 +1,6 @@
 import { Component, Element, Event, EventEmitter, Host, Method, Prop, State, Watch, h } from '@stencil/core';
 import { warnLegacyValue } from '../../utils/deprecation';
+import { lockScroll, unlockScroll } from '../../utils/scroll-lock';
 
 export type UaiModalSize = 'fixed' | 'dynamic';
 
@@ -23,24 +24,8 @@ const usesEnter = (event: KeyboardEvent): boolean => {
 };
 
 // Open modals, in the order they opened. Only the last one (the top) reacts to the keyboard, so a confirmation
-// stacked over a form closes alone. The document scroll stays locked while at least one modal is open.
+// stacked over a form closes alone. The document scroll stays locked while at least one modal or dialog is open.
 const openModals: object[] = [];
-let scrollLocks = 0;
-let previousOverflow = '';
-
-const lockScroll = (): void => {
-  if (scrollLocks++ === 0) {
-    previousOverflow = document.body.style.getPropertyValue('overflow');
-    document.body.style.setProperty('overflow', 'hidden');
-  }
-};
-
-const unlockScroll = (): void => {
-  if (scrollLocks > 0 && --scrollLocks === 0) {
-    if (previousOverflow) document.body.style.setProperty('overflow', previousOverflow);
-    else document.body.style.removeProperty('overflow');
-  }
-};
 
 /**
  * Dialog that blocks the page behind a backdrop to ask for a decision or show focused content.

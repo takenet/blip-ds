@@ -51,6 +51,7 @@ without the FontFace API.
  - [uai-button](../uai-button)
  - [uai-chip-tag](../uai-chip-tag)
  - [uai-datepicker](../uai-datepicker)
+ - [uai-dialog](../uai-dialog)
  - [uai-empty-state](../uai-empty-state)
  - [uai-filter-bar](../uai-filter-bar)
  - [uai-grid](../uai-grid)
@@ -85,6 +86,7 @@ graph TD;
   uai-button --> uai-icon
   uai-chip-tag --> uai-icon
   uai-datepicker --> uai-icon
+  uai-dialog --> uai-icon
   uai-empty-state --> uai-icon
   uai-filter-bar --> uai-icon
   uai-grid --> uai-icon

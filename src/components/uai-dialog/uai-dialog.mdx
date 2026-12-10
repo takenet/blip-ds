@@ -1,0 +1,48 @@
+import { Meta, Controls, Canvas } from '@storybook/addon-docs/blocks';
+import * as DialogStories from './uai-dialog.stories';
+
+<Meta of={DialogStories} />
+
+# Dialog
+
+Diálogo de feedback e confirmação com cabeçalho semântico, mensagem concisa e ações no rodapé. Construído sobre o elemento nativo `<dialog>` em modo modal (`showModal()`): bloqueia o scroll da página, torna o fundo inerte, mantém o foco preso dentro do painel e devolve o foco ao gatilho ao fechar.
+
+<Canvas of={DialogStories.Playground} />
+
+<Controls of={DialogStories.Playground} />
+
+## Variantes
+
+Use `variant` para comunicar o tipo de feedback semântico (`system`, `info`, `success`, `warning` ou `error`). As cores do cabeçalho vêm diretamente dos tokens semânticos UAI (`--uai-surface-inverse` e `--uai-feedback-*-subtle`), adaptando-se automaticamente aos temas Light e Dark e a futuras atualizações do `blip-tokens`.
+
+<Canvas of={DialogStories.Variants} />
+
+## Ação única ou dupla
+
+Use `slot="actions"` para posicionar os botões no rodapé. O padrão recomendado é uma ação secundária (`variant="outline"`) acompanhada de uma ação primária (`solid`), ou apenas a ação primária quando o diálogo só exige ciência.
+
+<Canvas of={DialogStories.SingleAction} />
+
+## Quando usar e quando evitar
+
+- **Use `uai-dialog`** para confirmações curtas, alertas críticos e decisões binárias que exigem atenção imediata (título de 1 linha e mensagem de até 3 linhas).
+- **Prefira `uai-modal`** quando precisar de formulários, listas extensas ou conteúdo customizado com rolagem e botão de fechar no cabeçalho.
+- **Prefira `uai-banner`** para avisos persistentes no contexto da página sem bloquear a navegação.
+- **Prefira `uai-toast`** para confirmações passageiras que não exigem ação da pessoa.
+
+## Acessibilidade
+
+- Utiliza `<dialog>` nativo em modo modal, garantindo top layer, focus trap, fundo inerte e retorno de foco automático.
+- As variantes `warning` e `error` aplicam `role="alertdialog"`; o título vincula `aria-labelledby` e o corpo vincula `aria-describedby`.
+- `Escape` fecha o diálogo por padrão (`escapeClose`) e o clique no backdrop também (`outzoneClose`); desative ambos apenas quando uma escolha explícita for obrigatória.
+- O significado nunca depende apenas de cor: cada variante exibe um ícone semântico próprio (`message-ballon`, `info`, `checkball`, `warning` ou `error`).
+
+## Migração de `bds-alert`
+
+| `bds-alert` (depreciado) | `uai-dialog` |
+| --- | --- |
+| `<bds-alert>`, `<bds-alert-header>`, `<bds-alert-body>`, `<bds-alert-actions>` | Componente único `<uai-dialog>` com `heading`, `message` (ou slot padrão) e `slot="actions"` |
+| `variant`: `system`, `error`, `warning`, `delete` | `variant`: `system`, `info`, `success`, `warning`, `error` |
+| `bdsAlertChanged` (`{ alertStatus }`) | `uaiDialogChanged` (`{ dialogStatus: 'opened' \| 'closed' }`) |
+| `toggle()` | `toggle()` |
+| Esc / Enter genéricos no `document` | `<dialog>` nativo (`escapeClose`, `outzoneClose`), focus trap e scroll lock automáticos |

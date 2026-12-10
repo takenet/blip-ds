@@ -1,6 +1,7 @@
 import { Component, Event, EventEmitter, Host, Prop, h } from '@stencil/core';
 
 export type UaiStepOrientation = 'horizontal' | 'vertical';
+export type UaiStepSize = 'standard' | 'short';
 
 /**
  * One stage of a UaiStepper, with a numbered marker, a title and an optional description.
@@ -23,6 +24,9 @@ export class UaiStep {
 
   /** Layout of the step. Set by the stepper from its orientation; avoid setting it by hand. */
   @Prop({ reflect: true, mutable: true }) orientation?: UaiStepOrientation = 'horizontal';
+
+  /** Density of the step. Set by the stepper from its size; avoid setting it by hand. */
+  @Prop({ reflect: true, mutable: true }) size?: UaiStepSize = 'standard';
 
   /** Marks the last step, which draws no connector in the vertical layout. Set by the stepper; avoid setting it by hand. */
   @Prop({ reflect: true, mutable: true }) last?: boolean = false;
@@ -71,6 +75,7 @@ export class UaiStep {
   render() {
     const state = this.state;
     const vertical = this.orientation === 'vertical';
+    const short = this.size === 'short';
 
     return (
       <Host role="listitem" aria-current={this.active ? 'step' : undefined} aria-disabled={this.disabled ? 'true' : undefined}>
@@ -100,15 +105,24 @@ export class UaiStep {
             {vertical && !this.last && <span class="step__line" aria-hidden="true"></span>}
           </div>
           <div class="step__content">
-            <uai-typo tag="span" variant="title-md" bold="semibold" margin={false} class="step__heading">
+            <uai-typo
+              tag="span"
+              variant={short ? 'title-sm' : 'title-md'}
+              bold="semibold"
+              margin={false}
+              class="step__heading"
+            >
               <slot name="heading">{this.heading}</slot>
             </uai-typo>
-            <div class="step__description">
-              <uai-typo tag="span" variant="body-base" margin={false}>
-                <slot name="description">{this.description}</slot>
-              </uai-typo>
-            </div>
+            {!short && (
+              <div class="step__description">
+                <uai-typo tag="span" variant="body-base" margin={false}>
+                  <slot name="description">{this.description}</slot>
+                </uai-typo>
+              </div>
+            )}
           </div>
+          {!vertical && short && !this.last && <span class="step__connector" aria-hidden="true"></span>}
         </div>
       </Host>
     );

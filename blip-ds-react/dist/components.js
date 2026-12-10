@@ -128,6 +128,7 @@ import { UaiCard as UaiCardElement, defineCustomElement as defineUaiCard } from 
 import { UaiCheckbox as UaiCheckboxElement, defineCustomElement as defineUaiCheckbox } from "blip-ds/dist/components/uai-checkbox.js";
 import { UaiChipTag as UaiChipTagElement, defineCustomElement as defineUaiChipTag } from "blip-ds/dist/components/uai-chip-tag.js";
 import { UaiDatepicker as UaiDatepickerElement, defineCustomElement as defineUaiDatepicker } from "blip-ds/dist/components/uai-datepicker.js";
+import { UaiDialog as UaiDialogElement, defineCustomElement as defineUaiDialog } from "blip-ds/dist/components/uai-dialog.js";
 import { UaiDropdown as UaiDropdownElement, defineCustomElement as defineUaiDropdown } from "blip-ds/dist/components/uai-dropdown.js";
 import { UaiEmoji as UaiEmojiElement, defineCustomElement as defineUaiEmoji } from "blip-ds/dist/components/uai-emoji.js";
 import { UaiEmptyState as UaiEmptyStateElement, defineCustomElement as defineUaiEmptyState } from "blip-ds/dist/components/uai-empty-state.js";
@@ -1340,6 +1341,14 @@ export const UaiDatepicker = createComponent({
         onUaiEmptyConcludeDatepicker: 'uaiEmptyConcludeDatepicker'
     },
     defineCustomElement: defineUaiDatepicker,
+    transformTag
+});
+export const UaiDialog = createComponent({
+    tagName: 'uai-dialog',
+    elementClass: UaiDialogElement,
+    react: React,
+    events: { onUaiDialogChanged: 'uaiDialogChanged' },
+    defineCustomElement: defineUaiDialog,
     transformTag
 });
 export const UaiDropdown = createComponent({

@@ -5,6 +5,8 @@
 <!-- Auto Generated Below -->
 
 
+> **[DEPRECATED]** Use uai-dialog with message prop or default slot instead of bds-alert-body.
+
 ## Slots
 
 | Slot | Description      |

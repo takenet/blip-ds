@@ -158,12 +158,9 @@
   // Outline and text share the accent of the chosen color; content stays neutral
   &--outline,
   &--text {
+    --button-bg: transparent;
     --button-bg-hover: var(--uai-action-outline-hover, #{$uai-action-outline-hover});
     --button-bg-pressed: var(--uai-action-outline-pressed, #{$uai-action-outline-pressed});
-  }
-
-  &--outline {
-    --button-bg: var(--uai-action-outline-default, #{$uai-action-outline-default});
   }
 
   &--outline.button--color-primary,
