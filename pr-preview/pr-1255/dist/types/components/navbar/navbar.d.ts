@@ -1,6 +1,9 @@
 export type orientation = 'horizontal' | 'vertical';
 export type navbarBackground = 'surface-1' | 'surface-2' | 'surface-3';
 export type justifyContent = 'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly';
+/**
+ * @deprecated Use uai-navbar with UaiNavbarContent and UaiThemeProvider for tokenized styling.
+ */
 export declare class Navbar {
     hostElement: HTMLElement;
     /**

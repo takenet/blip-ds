@@ -1,4 +1,7 @@
 import { Host, h } from "@stencil/core";
+/**
+ * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+ */
 export class Paper {
     constructor() {
         this.hasBorder = true;
@@ -36,12 +39,12 @@ export class Paper {
         this.border === true ? (this.hasBorder = false) : (this.hasBorder = true);
     }
     render() {
-        return (h(Host, { key: '17fbc1ff5649254836517914cd5964977111de90', class: {
+        return (h(Host, { key: 'e189832fde88372f390641905492d71f5d969291', class: {
                 [`paper__elevation--${this.elevation}`]: this.hasBorder,
                 border: this.border,
                 [`bg-${this.bgColor}`]: true,
                 [`border-${this.borderColor}`]: true,
-            }, style: { height: `${this.height}`, width: `${this.width}` } }, h("div", { key: '792f76364042f2a200e10f313a8ea7c7ec2dab45', class: "paper__display", "data-test": this.dataTest }, h("slot", { key: '343162441358487c02ca096e932e886ec4da2326' }))));
+            }, style: { height: `${this.height}`, width: `${this.width}` } }, h("div", { key: 'e3287a05c288cce7c92e52ec64fac8e53335d914', class: "paper__display", "data-test": this.dataTest }, h("slot", { key: '0b4b7e55931162997205fcf9ea7be8cdfc6128c1' }))));
     }
     static get is() { return "bds-paper"; }
     static get encapsulation() { return "shadow"; }

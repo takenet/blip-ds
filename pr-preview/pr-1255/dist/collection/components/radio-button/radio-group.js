@@ -30,7 +30,7 @@ export class RadioGroup {
         }
     }
     render() {
-        return (h(Host, { key: 'e7b9ddba39b072e2d728e16f1a60f3be36aabf5f' }, h("slot", { key: '0b24f6361c181d4cff69a5e38c171cd542945ff4' })));
+        return (h(Host, { key: 'a97da34a8b3c4c0c10e288572cabc7de36d0199f' }, h("slot", { key: '2310f336d6935d63238371c6cd3b3ca710a23816' })));
     }
     static get is() { return "bds-radio-group"; }
     static get encapsulation() { return "scoped"; }

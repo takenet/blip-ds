@@ -10,10 +10,10 @@ export class BdsModalCloseButton {
         this.active = true;
     }
     render() {
-        return (h("div", { key: '87d840a273a66f615a3cf96bae73285a1ffb6de4', class: {
+        return (h("div", { key: '2dd7c5b8d3abe309581ee383492ad1f85f9b8dbd', class: {
                 'modal__close__button-icon': true,
                 'modal__close__button-icon--active': this.active,
-            } }, h("bds-icon", { key: '38ec08efacf04cc64d8336ad6a5745f860b3675a', size: "medium", name: "close" })));
+            } }, h("bds-icon", { key: '7d6cd5e7dc0a6036f5701754df60351b98ab1556', size: "medium", name: "close" })));
     }
     static get is() { return "bds-modal-close-button"; }
     static get encapsulation() { return "shadow"; }

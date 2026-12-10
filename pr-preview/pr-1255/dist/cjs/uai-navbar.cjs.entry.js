@@ -17,12 +17,12 @@ const UaiNavbar = class {
         this.dataTest = null;
     }
     render() {
-        return (index.h(index.Host, { key: 'ad316c41615bc5343156e79ab71a411e28b95569', class: { [`${this.orientation}`]: true } }, index.h("div", { key: '42b8ab05bbd52708936dfa01574f33a501bc2bd4', class: {
+        return (index.h(index.Host, { key: '0ead6d1cba806af88ceec872caaa1c300b9bbbed', class: { [`${this.orientation}`]: true } }, index.h("div", { key: 'ce8b30c4707975e2e9675d89aeaf6f8c5081f7bc', class: {
                 navbar: true,
                 [`navbar__justify-content__${this.justifyContent}`]: true,
                 [`navbar__orientation__${this.orientation}`]: true,
                 [`navbar__background-color__${this.backgroundColor}`]: true,
-            }, "data-test": this.dataTest }, index.h("slot", { key: '5016f20348f4cc17d01a630014fc5b11059e1dfc' }))));
+            }, "data-test": this.dataTest }, index.h("slot", { key: 'a15dc2329df5453560195fa4a4ffbf5ca2c3b16a' }))));
     }
     get hostElement() { return index.getElement(this); }
 };

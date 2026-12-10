@@ -25,12 +25,12 @@ const Navbar = class {
         this.dataTest = null;
     }
     render() {
-        return (index.h(index.Host, { key: '9efe8f0a55ecde67ca11308d0d9f7516faa77e6d', class: { [`${this.orientation}`]: true } }, index.h("div", { key: '2bef4726af5e77d999df84a451c44bc127d40c60', class: {
+        return (index.h(index.Host, { key: 'a8f86894f4e4697294b977a1555894b4e57011d2', class: { [`${this.orientation}`]: true } }, index.h("div", { key: '04ab614b38a27352defeabb129e02c59e6780cb9', class: {
                 navbar: true,
                 [`navbar__justify-content__${this.justifyContent}`]: true,
                 [`navbar__orientation__${this.orientation}`]: true,
                 [`navbar__background-color__${this.backgroundColor}`]: true,
-            }, "data-test": this.dataTest }, index.h("slot", { key: '86d9a991ca622c0ef04ea0b872e7c5ae48247edc' }))));
+            }, "data-test": this.dataTest }, index.h("slot", { key: '63726cb214e8b3bf79ec1eaa40822e41b97aaacd' }))));
     }
     get hostElement() { return index.getElement(this); }
 };

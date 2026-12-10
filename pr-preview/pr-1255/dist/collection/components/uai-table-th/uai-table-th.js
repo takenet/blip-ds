@@ -21,6 +21,8 @@ export class UaiTableTh {
         this.sortDirection = 'none';
         /** Horizontal alignment of the title. Use right for numbers and center for controls; avoid mixing alignments in one column. */
         this.justifyContent = 'left';
+        /** Pins the header cell to the left or right edge during horizontal scroll. Use left for the select-all checkbox and right for the actions column. */
+        this.sticky = null;
         /** Accessible name of the sort button when the title is not enough. Use a short action; pair with sortable; avoid repeating the direction. */
         this.sortLabel = null;
         this.onSort = () => {
@@ -35,8 +37,8 @@ export class UaiTableTh {
         const justify = JUSTIFY.find((candidate) => candidate === this.justifyContent) || 'left';
         if (justify !== this.justifyContent)
             warnLegacyValue('uai-table-th', 'justifyContent', this.justifyContent, justify);
-        const title = (h("uai-typo", { key: '71b85f2fc9159113c9a75818da43fe9dd2bd0cd2', tag: "span", variant: "body-lg", bold: "semibold", margin: false }, h("slot", { key: '08810d67c122c098d331a9b3c63fe3992dfc101e' })));
-        return (h(Host, { key: 'ef89ddbb836a4c0b47b3309b046f8ff688686a5a', role: "columnheader", "aria-sort": this.sortable ? direction : undefined }, this.sortable ? (h("button", { type: "button", class: "th__button", "aria-label": this.sortLabel, onClick: this.onSort }, title, h("uai-icon", { class: {
+        const title = (h("uai-typo", { key: '570047472a8c92a131db85e60a420f467e0e98f1', tag: "span", variant: "body-lg", bold: "semibold", margin: false }, h("slot", { key: '7ac0427e8ba106550a5ce1fc5defa9e4f172ec95' })));
+        return (h(Host, { key: 'd3d2e51e3442a23c7359029e2e94ce004472c54a', role: "columnheader", "aria-sort": this.sortable ? direction : undefined }, this.sortable ? (h("button", { type: "button", class: "th__button", "aria-label": this.sortLabel, onClick: this.onSort }, title, h("uai-icon", { class: {
                 th__icon: true,
                 'th__icon--active': direction !== 'none',
                 'th__icon--descending': direction === 'descending',
@@ -127,6 +129,26 @@ export class UaiTableTh {
                 "reflect": true,
                 "attribute": "justify-content",
                 "defaultValue": "'left'"
+            },
+            "sticky": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "'left' | 'right'",
+                    "resolved": "\"left\" | \"right\"",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Pins the header cell to the left or right edge during horizontal scroll. Use left for the select-all checkbox and right for the actions column."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "sticky",
+                "defaultValue": "null"
             },
             "sortLabel": {
                 "type": "string",

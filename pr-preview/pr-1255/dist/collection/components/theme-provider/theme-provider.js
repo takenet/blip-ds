@@ -1,4 +1,7 @@
 import { Host, h } from "@stencil/core";
+/**
+ * @deprecated Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+ */
 export class ThemeProvider {
     constructor() {
         /**
@@ -8,7 +11,7 @@ export class ThemeProvider {
         this.theme = 'light';
     }
     render() {
-        return (h(Host, { key: '5ce2325607a18e007d5bb4c8c0ebfae16b51a6ec', class: { theme: true, [`theme--${this.theme}`]: true } }, h("slot", { key: '2272735544deff8edc52803943b2ce9dd8611f2e' })));
+        return (h(Host, { key: 'ff2606e3479c0f7b2635f81fbbe523122d400112', class: { theme: true, [`theme--${this.theme}`]: true } }, h("slot", { key: 'c2699cffb2584496e1db4f16590af6d5798fa446' })));
     }
     static get is() { return "bds-theme-provider"; }
     static get encapsulation() { return "shadow"; }

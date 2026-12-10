@@ -7,6 +7,9 @@ export type ButtonType = 'button' | 'submit' | 'reset';
 export type IconType = 'icon' | 'logo' | 'emoji';
 export type IconTheme = 'outline' | 'solid';
 export type ButtonJustifyContent = 'center' | 'space-between';
+/**
+ * @deprecated Use uai-button with UaiThemeProvider for tokenized styling.
+ */
 export declare class Button {
     el: HTMLElement;
     slotText: string;

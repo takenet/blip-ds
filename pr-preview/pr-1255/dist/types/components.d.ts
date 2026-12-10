@@ -90,6 +90,7 @@ import { UaiButtonGroupSelectedDetail } from "./components/uai-button-group/uai-
 import { UaiCardHeadingTag, UaiCardSize } from "./components/uai-card/uai-card";
 import { UaiCardJustifyContent } from "./components/uai-card-header/uai-card-header";
 import { UaiCardJustifyContent as UaiCardJustifyContent1 } from "./components/uai-card-header/uai-card-header";
+import { UaiChipTagSize, UaiChipTagVariant } from "./components/uai-chip-tag/uai-chip-tag";
 import { UaiDatepickerBannerVariant, UaiDatepickerConclude, UaiDatepickerLanguage, UaiDatepickerPosition, UaiDatepickerType } from "./components/uai-datepicker/uai-datepicker-interface";
 import { UaiDatepickerSize } from "./components/uai-datepicker/uai-datepicker";
 import { UaiDialogVariant } from "./components/uai-dialog/uai-dialog";
@@ -126,8 +127,9 @@ import { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-spar
 import { UaiStepOrientation, UaiStepSize } from "./components/uai-step/uai-step";
 import { UaiStepperSize } from "./components/uai-stepper/uai-stepper";
 import { UaiSwitchSize } from "./components/uai-switch/uai-switch";
-import { UaiTableJustify } from "./components/uai-table-cell/uai-table-cell";
-import { UaiTableRowVariant } from "./components/uai-table-row/uai-table-row";
+import { UaiTableSize } from "./components/uai-table/uai-table";
+import { UaiTableJustify, UaiTableSticky } from "./components/uai-table-cell/uai-table-cell";
+import { UaiTableRowSize, UaiTableRowVariant } from "./components/uai-table-row/uai-table-row";
 import { UaiTableSortDirection, UaiTableThJustify } from "./components/uai-table-th/uai-table-th";
 import { UaiTheme } from "./components/uai-theme-provider/uai-theme-provider";
 import { UaiToastCloseReason, UaiToastOptions, UaiToastPosition, UaiToastVariant } from "./utils/uai-toast";
@@ -218,6 +220,7 @@ export { UaiButtonGroupSelectedDetail } from "./components/uai-button-group/uai-
 export { UaiCardHeadingTag, UaiCardSize } from "./components/uai-card/uai-card";
 export { UaiCardJustifyContent } from "./components/uai-card-header/uai-card-header";
 export { UaiCardJustifyContent as UaiCardJustifyContent1 } from "./components/uai-card-header/uai-card-header";
+export { UaiChipTagSize, UaiChipTagVariant } from "./components/uai-chip-tag/uai-chip-tag";
 export { UaiDatepickerBannerVariant, UaiDatepickerConclude, UaiDatepickerLanguage, UaiDatepickerPosition, UaiDatepickerType } from "./components/uai-datepicker/uai-datepicker-interface";
 export { UaiDatepickerSize } from "./components/uai-datepicker/uai-datepicker";
 export { UaiDialogVariant } from "./components/uai-dialog/uai-dialog";
@@ -254,8 +257,9 @@ export { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-spar
 export { UaiStepOrientation, UaiStepSize } from "./components/uai-step/uai-step";
 export { UaiStepperSize } from "./components/uai-stepper/uai-stepper";
 export { UaiSwitchSize } from "./components/uai-switch/uai-switch";
-export { UaiTableJustify } from "./components/uai-table-cell/uai-table-cell";
-export { UaiTableRowVariant } from "./components/uai-table-row/uai-table-row";
+export { UaiTableSize } from "./components/uai-table/uai-table";
+export { UaiTableJustify, UaiTableSticky } from "./components/uai-table-cell/uai-table-cell";
+export { UaiTableRowSize, UaiTableRowVariant } from "./components/uai-table-row/uai-table-row";
 export { UaiTableSortDirection, UaiTableThJustify } from "./components/uai-table-th/uai-table-th";
 export { UaiTheme } from "./components/uai-theme-provider/uai-theme-provider";
 export { UaiToastCloseReason, UaiToastOptions, UaiToastPosition, UaiToastVariant } from "./utils/uai-toast";
@@ -561,6 +565,9 @@ export namespace Components {
          */
         "users"?: string | AvatarDataList[];
     }
+    /**
+     * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
+     */
     interface BdsBadge {
         /**
           * If true, actived the pulse animation.
@@ -652,6 +659,9 @@ export namespace Components {
          */
         "wrapItems": boolean;
     }
+    /**
+     * @deprecated Use uai-button with UaiThemeProvider for tokenized styling.
+     */
     interface BdsButton {
         /**
           * The arrow button
@@ -1204,6 +1214,9 @@ export namespace Components {
          */
         "warning"?: CounterTextRule;
     }
+    /**
+     * @deprecated Use uai-table with UaiTableHeader, UaiTableTh, UaiTableBody, UaiTableRow, UaiTableCell and UaiThemeProvider for tokenized styling and accessible table semantics.
+     */
     interface BdsDataTable {
         /**
           * Prop to activate the possibility of use chip in any column.
@@ -1501,6 +1514,9 @@ export namespace Components {
     interface BdsExpansionPanelHeader {
         "text"?: string;
     }
+    /**
+     * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+     */
     interface BdsGrid {
         "alignItems"?: alignItems;
         "bgColor"?: Color;
@@ -2710,6 +2726,9 @@ export namespace Components {
         "text": string;
         "toggle": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-navbar with UaiNavbarContent and UaiThemeProvider for tokenized styling.
+     */
     interface BdsNavbar {
         /**
           * Width, number to define navbar width.
@@ -2732,6 +2751,9 @@ export namespace Components {
          */
         "orientation"?: orientation;
     }
+    /**
+     * @deprecated Use uai-navbar-content inside uai-navbar with UaiThemeProvider.
+     */
     interface BdsNavbarContent {
     }
     /**
@@ -2787,6 +2809,9 @@ export namespace Components {
          */
         "startedPage"?: number;
     }
+    /**
+     * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+     */
     interface BdsPaper {
         /**
           * Prop for set the background color.
@@ -3695,6 +3720,9 @@ export namespace Components {
     }
     interface BdsTestComponent {
     }
+    /**
+     * @deprecated Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+     */
     interface BdsThemeProvider {
         /**
           * Set what theme will be aplyed inside the component. 'light', 'dark';
@@ -3820,6 +3848,9 @@ export namespace Components {
          */
         "visible": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+     */
     interface BdsTypo {
         /**
           * Bold. Entered as one of the bold. Can be one of: 'regular', 'semi-bold', 'bold', 'extra-bold';
@@ -4892,6 +4923,16 @@ export namespace Components {
           * Icon name shown before the text. Use to reinforce the meaning; pair with the text; avoid decorative icons.
          */
         "icon"?: string;
+        /**
+          * Vertical density: sm (compact) or md (short). Use md when the tag stands alone or pairs with larger controls; avoid mixing sizes in the same list.
+          * @default 'sm'
+         */
+        "size"?: UaiChipTagSize;
+        /**
+          * Visual treatment: filled (soft/solid surface) or outline (transparent surface with semantic border). Use outline for lower visual weight; pair with color; avoid mixing styles arbitrarily in one table column.
+          * @default 'filled'
+         */
+        "variant"?: UaiChipTagVariant;
     }
     /**
      * Field to choose a date or a period in the UAI calendar. With typeOfDate "single" (default) the panel shows a month
@@ -8096,7 +8137,8 @@ export namespace Components {
     }
     /**
      * Container of a data table. Use it with UaiTableHeader, UaiTableBody, UaiTableRow, UaiTableTh and UaiTableCell;
-     * pair with UaiThemeProvider and compose selection controls inside the cells; avoid using it for page layout.
+     * pair with UaiThemeProvider, toolbar controls (search/filter) in the `toolbar` slot and UaiPagination in the `footer` slot;
+     * avoid using it for page layout.
      */
     interface UaiTable {
         /**
@@ -8109,6 +8151,11 @@ export namespace Components {
           * @default null
          */
         "label"?: string;
+        /**
+          * Row density shared by every data row inside the table: default or large. Use large for taller content; avoid mixing sizes within the same table.
+          * @default 'default'
+         */
+        "size"?: UaiTableSize;
     }
     /**
      * Table body group. Use it inside UaiTable; pair with UaiTableRow; avoid placing other content here.
@@ -8117,8 +8164,8 @@ export namespace Components {
     }
     /**
      * Data cell of UaiTableRow. Use it for text or composed content such as avatars, badges and buttons;
-     * pair with UaiTableRow. The content stays in its column: text wraps, even a long word such as an e-mail or a URL; a UaiTypo
-     * with noWrap, a chip or a button ends with an ellipsis. Avoid long paragraphs, which make tall rows.
+     * pair with UaiTableRow. The cell stays fixed to its row height and clips overflow; use sticky="left"
+     * for the selection column and sticky="right" for the actions column when the table scrolls horizontally.
      */
     interface UaiTableCell {
         /**
@@ -8126,6 +8173,11 @@ export namespace Components {
           * @default 'left'
          */
         "justifyContent"?: UaiTableJustify;
+        /**
+          * Pins the cell to the left or right edge during horizontal scroll. Use left for the checkbox column and right for the actions column; avoid pinning data columns.
+          * @default null
+         */
+        "sticky"?: UaiTableSticky;
     }
     /**
      * Table header group. Use it inside UaiTable; pair with UaiTableRow; avoid placing other content here.
@@ -8138,7 +8190,7 @@ export namespace Components {
      */
     interface UaiTableRow {
         /**
-          * Makes the whole row interactive: hover style, keyboard focus and Enter or Space activation. Use for rows that open details; avoid it when the cells already hold controls.
+          * Makes the whole row interactive: hover style, keyboard focus and Enter or Space activation. Use for rows that open details; clicks on nested controls (checkbox, buttons) do not trigger uaiRowClick.
           * @default false
          */
         "clickable"?: boolean;
@@ -8148,10 +8200,15 @@ export namespace Components {
          */
         "dataTest"?: string;
         /**
-          * Marks the row as selected and sets aria-selected, with no visual change of its own. Use when the row's selection control is checked; pair with that control; avoid using it as the only selection signal.
+          * Marks the row as selected, sets aria-selected and applies the overlay/selected tint. Use when the row's selection control is checked; pair with that control; avoid using it as the only selection signal.
           * @default false
          */
         "selected"?: boolean;
+        /**
+          * Row height density: default or large. Use large for taller multi-line content; pair with UaiTable size; avoid mixing sizes in the same table.
+          * @default 'default'
+         */
+        "size"?: UaiTableRowSize;
         /**
           * Row appearance. row is a data or header row; bar is a full-width strip for bulk actions. Use bar above the rows; avoid bar for data.
           * @default 'row'
@@ -8183,6 +8240,11 @@ export namespace Components {
           * @default false
          */
         "sortable"?: boolean;
+        /**
+          * Pins the header cell to the left or right edge during horizontal scroll. Use left for the select-all checkbox and right for the actions column.
+          * @default null
+         */
+        "sticky"?: 'left' | 'right';
     }
     /**
      * Multiline text field. Use it for longer free text with an optional label, helper, error or success message.
@@ -8963,6 +9025,10 @@ export interface UaiTabItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiTabItemElement;
 }
+export interface UaiTableRowCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiTableRowElement;
+}
 export interface UaiTableThCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiTableThElement;
@@ -9148,6 +9214,9 @@ declare global {
         prototype: HTMLBdsAvatarGroupElement;
         new (): HTMLBdsAvatarGroupElement;
     };
+    /**
+     * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsBadgeElement extends Components.BdsBadge, HTMLStencilElement {
     }
     var HTMLBdsBadgeElement: {
@@ -9203,6 +9272,9 @@ declare global {
     interface HTMLBdsButtonElementEventMap {
         "bdsClick": PointerEvent|KeyboardEvent;
     }
+    /**
+     * @deprecated Use uai-button with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsButtonElement extends Components.BdsButton, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsButtonElementEventMap>(type: K, listener: (this: HTMLBdsButtonElement, ev: BdsButtonCustomEvent<HTMLBdsButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9452,6 +9524,9 @@ declare global {
     [key: string]: any;
   }[];
     }
+    /**
+     * @deprecated Use uai-table with UaiTableHeader, UaiTableTh, UaiTableBody, UaiTableRow, UaiTableCell and UaiThemeProvider for tokenized styling and accessible table semantics.
+     */
     interface HTMLBdsDataTableElement extends Components.BdsDataTable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsDataTableElementEventMap>(type: K, listener: (this: HTMLBdsDataTableElement, ev: BdsDataTableCustomEvent<HTMLBdsDataTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9569,6 +9644,9 @@ declare global {
         prototype: HTMLBdsExpansionPanelHeaderElement;
         new (): HTMLBdsExpansionPanelHeaderElement;
     };
+    /**
+     * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+     */
     interface HTMLBdsGridElement extends Components.BdsGrid, HTMLStencilElement {
     }
     var HTMLBdsGridElement: {
@@ -9967,12 +10045,18 @@ declare global {
         prototype: HTMLBdsNavTreeItemElement;
         new (): HTMLBdsNavTreeItemElement;
     };
+    /**
+     * @deprecated Use uai-navbar with UaiNavbarContent and UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsNavbarElement extends Components.BdsNavbar, HTMLStencilElement {
     }
     var HTMLBdsNavbarElement: {
         prototype: HTMLBdsNavbarElement;
         new (): HTMLBdsNavbarElement;
     };
+    /**
+     * @deprecated Use uai-navbar-content inside uai-navbar with UaiThemeProvider.
+     */
     interface HTMLBdsNavbarContentElement extends Components.BdsNavbarContent, HTMLStencilElement {
     }
     var HTMLBdsNavbarContentElement: {
@@ -10000,6 +10084,9 @@ declare global {
         prototype: HTMLBdsPaginationElement;
         new (): HTMLBdsPaginationElement;
     };
+    /**
+     * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+     */
     interface HTMLBdsPaperElement extends Components.BdsPaper, HTMLStencilElement {
     }
     var HTMLBdsPaperElement: {
@@ -10369,6 +10456,9 @@ declare global {
         prototype: HTMLBdsTestComponentElement;
         new (): HTMLBdsTestComponentElement;
     };
+    /**
+     * @deprecated Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+     */
     interface HTMLBdsThemeProviderElement extends Components.BdsThemeProvider, HTMLStencilElement {
     }
     var HTMLBdsThemeProviderElement: {
@@ -10413,6 +10503,9 @@ declare global {
         prototype: HTMLBdsTooltipElement;
         new (): HTMLBdsTooltipElement;
     };
+    /**
+     * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+     */
     interface HTMLBdsTypoElement extends Components.BdsTypo, HTMLStencilElement {
     }
     var HTMLBdsTypoElement: {
@@ -11653,7 +11746,8 @@ declare global {
     };
     /**
      * Container of a data table. Use it with UaiTableHeader, UaiTableBody, UaiTableRow, UaiTableTh and UaiTableCell;
-     * pair with UaiThemeProvider and compose selection controls inside the cells; avoid using it for page layout.
+     * pair with UaiThemeProvider, toolbar controls (search/filter) in the `toolbar` slot and UaiPagination in the `footer` slot;
+     * avoid using it for page layout.
      */
     interface HTMLUaiTableElement extends Components.UaiTable, HTMLStencilElement {
     }
@@ -11672,8 +11766,8 @@ declare global {
     };
     /**
      * Data cell of UaiTableRow. Use it for text or composed content such as avatars, badges and buttons;
-     * pair with UaiTableRow. The content stays in its column: text wraps, even a long word such as an e-mail or a URL; a UaiTypo
-     * with noWrap, a chip or a button ends with an ellipsis. Avoid long paragraphs, which make tall rows.
+     * pair with UaiTableRow. The cell stays fixed to its row height and clips overflow; use sticky="left"
+     * for the selection column and sticky="right" for the actions column when the table scrolls horizontally.
      */
     interface HTMLUaiTableCellElement extends Components.UaiTableCell, HTMLStencilElement {
     }
@@ -11690,11 +11784,22 @@ declare global {
         prototype: HTMLUaiTableHeaderElement;
         new (): HTMLUaiTableHeaderElement;
     };
+    interface HTMLUaiTableRowElementEventMap {
+        "uaiRowClick": void;
+    }
     /**
      * Table row laid out on the columns of UaiTable. Use it for header, data and bulk-action rows; pair with
      * UaiTableCell or UaiTableTh; avoid nesting rows.
      */
     interface HTMLUaiTableRowElement extends Components.UaiTableRow, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiTableRowElementEventMap>(type: K, listener: (this: HTMLUaiTableRowElement, ev: UaiTableRowCustomEvent<HTMLUaiTableRowElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiTableRowElementEventMap>(type: K, listener: (this: HTMLUaiTableRowElement, ev: UaiTableRowCustomEvent<HTMLUaiTableRowElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLUaiTableRowElement: {
         prototype: HTMLUaiTableRowElement;
@@ -12324,6 +12429,9 @@ declare namespace LocalJSX {
          */
         "users"?: string | AvatarDataList[];
     }
+    /**
+     * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
+     */
     interface BdsBadge {
         /**
           * If true, actived the pulse animation.
@@ -12422,6 +12530,9 @@ declare namespace LocalJSX {
          */
         "wrapItems"?: boolean;
     }
+    /**
+     * @deprecated Use uai-button with UaiThemeProvider for tokenized styling.
+     */
     interface BdsButton {
         /**
           * The arrow button
@@ -12993,6 +13104,9 @@ declare namespace LocalJSX {
          */
         "warning"?: CounterTextRule;
     }
+    /**
+     * @deprecated Use uai-table with UaiTableHeader, UaiTableTh, UaiTableBody, UaiTableRow, UaiTableCell and UaiThemeProvider for tokenized styling and accessible table semantics.
+     */
     interface BdsDataTable {
         /**
           * Prop to activate the possibility of use chip in any column.
@@ -13325,6 +13439,9 @@ declare namespace LocalJSX {
     interface BdsExpansionPanelHeader {
         "text"?: string;
     }
+    /**
+     * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+     */
     interface BdsGrid {
         "alignItems"?: alignItems;
         "bgColor"?: Color;
@@ -14686,6 +14803,9 @@ declare namespace LocalJSX {
          */
         "text": string;
     }
+    /**
+     * @deprecated Use uai-navbar with UaiNavbarContent and UaiThemeProvider for tokenized styling.
+     */
     interface BdsNavbar {
         /**
           * Width, number to define navbar width.
@@ -14708,6 +14828,9 @@ declare namespace LocalJSX {
          */
         "orientation"?: orientation;
     }
+    /**
+     * @deprecated Use uai-navbar-content inside uai-navbar with UaiThemeProvider.
+     */
     interface BdsNavbarContent {
     }
     /**
@@ -14771,6 +14894,9 @@ declare namespace LocalJSX {
          */
         "startedPage"?: number;
     }
+    /**
+     * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+     */
     interface BdsPaper {
         /**
           * Prop for set the background color.
@@ -15729,6 +15855,9 @@ declare namespace LocalJSX {
     }
     interface BdsTestComponent {
     }
+    /**
+     * @deprecated Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+     */
     interface BdsThemeProvider {
         /**
           * Set what theme will be aplyed inside the component. 'light', 'dark';
@@ -15842,6 +15971,9 @@ declare namespace LocalJSX {
          */
         "tooltipText"?: string;
     }
+    /**
+     * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+     */
     interface BdsTypo {
         /**
           * Bold. Entered as one of the bold. Can be one of: 'regular', 'semi-bold', 'bold', 'extra-bold';
@@ -16872,6 +17004,16 @@ declare namespace LocalJSX {
           * Icon name shown before the text. Use to reinforce the meaning; pair with the text; avoid decorative icons.
          */
         "icon"?: string;
+        /**
+          * Vertical density: sm (compact) or md (short). Use md when the tag stands alone or pairs with larger controls; avoid mixing sizes in the same list.
+          * @default 'sm'
+         */
+        "size"?: UaiChipTagSize;
+        /**
+          * Visual treatment: filled (soft/solid surface) or outline (transparent surface with semantic border). Use outline for lower visual weight; pair with color; avoid mixing styles arbitrarily in one table column.
+          * @default 'filled'
+         */
+        "variant"?: UaiChipTagVariant;
     }
     /**
      * Field to choose a date or a period in the UAI calendar. With typeOfDate "single" (default) the panel shows a month
@@ -20186,7 +20328,8 @@ declare namespace LocalJSX {
     }
     /**
      * Container of a data table. Use it with UaiTableHeader, UaiTableBody, UaiTableRow, UaiTableTh and UaiTableCell;
-     * pair with UaiThemeProvider and compose selection controls inside the cells; avoid using it for page layout.
+     * pair with UaiThemeProvider, toolbar controls (search/filter) in the `toolbar` slot and UaiPagination in the `footer` slot;
+     * avoid using it for page layout.
      */
     interface UaiTable {
         /**
@@ -20199,6 +20342,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "label"?: string;
+        /**
+          * Row density shared by every data row inside the table: default or large. Use large for taller content; avoid mixing sizes within the same table.
+          * @default 'default'
+         */
+        "size"?: UaiTableSize;
     }
     /**
      * Table body group. Use it inside UaiTable; pair with UaiTableRow; avoid placing other content here.
@@ -20207,8 +20355,8 @@ declare namespace LocalJSX {
     }
     /**
      * Data cell of UaiTableRow. Use it for text or composed content such as avatars, badges and buttons;
-     * pair with UaiTableRow. The content stays in its column: text wraps, even a long word such as an e-mail or a URL; a UaiTypo
-     * with noWrap, a chip or a button ends with an ellipsis. Avoid long paragraphs, which make tall rows.
+     * pair with UaiTableRow. The cell stays fixed to its row height and clips overflow; use sticky="left"
+     * for the selection column and sticky="right" for the actions column when the table scrolls horizontally.
      */
     interface UaiTableCell {
         /**
@@ -20216,6 +20364,11 @@ declare namespace LocalJSX {
           * @default 'left'
          */
         "justifyContent"?: UaiTableJustify;
+        /**
+          * Pins the cell to the left or right edge during horizontal scroll. Use left for the checkbox column and right for the actions column; avoid pinning data columns.
+          * @default null
+         */
+        "sticky"?: UaiTableSticky;
     }
     /**
      * Table header group. Use it inside UaiTable; pair with UaiTableRow; avoid placing other content here.
@@ -20228,7 +20381,7 @@ declare namespace LocalJSX {
      */
     interface UaiTableRow {
         /**
-          * Makes the whole row interactive: hover style, keyboard focus and Enter or Space activation. Use for rows that open details; avoid it when the cells already hold controls.
+          * Makes the whole row interactive: hover style, keyboard focus and Enter or Space activation. Use for rows that open details; clicks on nested controls (checkbox, buttons) do not trigger uaiRowClick.
           * @default false
          */
         "clickable"?: boolean;
@@ -20238,10 +20391,19 @@ declare namespace LocalJSX {
          */
         "dataTest"?: string;
         /**
-          * Marks the row as selected and sets aria-selected, with no visual change of its own. Use when the row's selection control is checked; pair with that control; avoid using it as the only selection signal.
+          * Emitted when a clickable row is activated by click, Enter or Space outside nested interactive controls (such as checkbox or action buttons).
+         */
+        "onUaiRowClick"?: (event: UaiTableRowCustomEvent<void>) => void;
+        /**
+          * Marks the row as selected, sets aria-selected and applies the overlay/selected tint. Use when the row's selection control is checked; pair with that control; avoid using it as the only selection signal.
           * @default false
          */
         "selected"?: boolean;
+        /**
+          * Row height density: default or large. Use large for taller multi-line content; pair with UaiTable size; avoid mixing sizes in the same table.
+          * @default 'default'
+         */
+        "size"?: UaiTableRowSize;
         /**
           * Row appearance. row is a data or header row; bar is a full-width strip for bulk actions. Use bar above the rows; avoid bar for data.
           * @default 'row'
@@ -20277,6 +20439,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "sortable"?: boolean;
+        /**
+          * Pins the header cell to the left or right edge during horizontal scroll. Use left for the select-all checkbox and right for the actions column.
+          * @default null
+         */
+        "sticky"?: 'left' | 'right';
     }
     /**
      * Multiline text field. Use it for longer free text with an optional label, helper, error or success message.
@@ -21734,6 +21901,8 @@ declare namespace LocalJSX {
     interface UaiChipTagAttributes {
         "icon": string;
         "color": string;
+        "variant": UaiChipTagVariant;
+        "size": UaiChipTagSize;
         "dataTest": string;
     }
     interface UaiDatepickerAttributes {
@@ -22366,21 +22535,25 @@ declare namespace LocalJSX {
     }
     interface UaiTableAttributes {
         "columns": string;
+        "size": UaiTableSize;
         "label": string;
     }
     interface UaiTableCellAttributes {
         "justifyContent": UaiTableJustify;
+        "sticky": UaiTableSticky;
     }
     interface UaiTableRowAttributes {
         "selected": boolean;
         "clickable": boolean;
         "variant": UaiTableRowVariant;
+        "size": UaiTableRowSize;
         "dataTest": string;
     }
     interface UaiTableThAttributes {
         "sortable": boolean;
         "sortDirection": UaiTableSortDirection;
         "justifyContent": UaiTableThJustify;
+        "sticky": 'left' | 'right';
         "sortLabel": string;
     }
     interface UaiTextareaAttributes {
@@ -22697,6 +22870,9 @@ declare module "@stencil/core" {
              */
             "bds-avatar": LocalJSX.IntrinsicElements["bds-avatar"] & JSXBase.HTMLAttributes<HTMLBdsAvatarElement>;
             "bds-avatar-group": LocalJSX.IntrinsicElements["bds-avatar-group"] & JSXBase.HTMLAttributes<HTMLBdsAvatarGroupElement>;
+            /**
+             * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
+             */
             "bds-badge": LocalJSX.IntrinsicElements["bds-badge"] & JSXBase.HTMLAttributes<HTMLBdsBadgeElement>;
             /**
              * @deprecated Use uai-banner with UaiThemeProvider for tokenized styling and accessible roles.
@@ -22707,6 +22883,9 @@ declare module "@stencil/core" {
              * @deprecated Use uai-breadcrumb for UAI tokens and optional current-item editing.
              */
             "bds-breadcrumb": LocalJSX.IntrinsicElements["bds-breadcrumb"] & JSXBase.HTMLAttributes<HTMLBdsBreadcrumbElement>;
+            /**
+             * @deprecated Use uai-button with UaiThemeProvider for tokenized styling.
+             */
             "bds-button": LocalJSX.IntrinsicElements["bds-button"] & JSXBase.HTMLAttributes<HTMLBdsButtonElement>;
             /**
              * @deprecated Use uai-button-group with uai-button and UaiThemeProvider for tokenized styling.
@@ -22755,6 +22934,9 @@ declare module "@stencil/core" {
              */
             "bds-chip-tag": LocalJSX.IntrinsicElements["bds-chip-tag"] & JSXBase.HTMLAttributes<HTMLBdsChipTagElement>;
             "bds-counter-text": LocalJSX.IntrinsicElements["bds-counter-text"] & JSXBase.HTMLAttributes<HTMLBdsCounterTextElement>;
+            /**
+             * @deprecated Use uai-table with UaiTableHeader, UaiTableTh, UaiTableBody, UaiTableRow, UaiTableCell and UaiThemeProvider for tokenized styling and accessible table semantics.
+             */
             "bds-data-table": LocalJSX.IntrinsicElements["bds-data-table"] & JSXBase.HTMLAttributes<HTMLBdsDataTableElement>;
             /**
              * @deprecated Use uai-datepicker (or uai-input-date for a single typed date) with UaiThemeProvider for tokenized styling.
@@ -22770,6 +22952,9 @@ declare module "@stencil/core" {
             "bds-expansion-panel": LocalJSX.IntrinsicElements["bds-expansion-panel"] & JSXBase.HTMLAttributes<HTMLBdsExpansionPanelElement>;
             "bds-expansion-panel-body": LocalJSX.IntrinsicElements["bds-expansion-panel-body"] & JSXBase.HTMLAttributes<HTMLBdsExpansionPanelBodyElement>;
             "bds-expansion-panel-header": LocalJSX.IntrinsicElements["bds-expansion-panel-header"] & JSXBase.HTMLAttributes<HTMLBdsExpansionPanelHeaderElement>;
+            /**
+             * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+             */
             "bds-grid": LocalJSX.IntrinsicElements["bds-grid"] & JSXBase.HTMLAttributes<HTMLBdsGridElement>;
             /**
              * @deprecated Use `uai-icon` for interface icons, `uai-emoji` for emojis, and `uai-logo` for logos in new UAI experiences.
@@ -22834,12 +23019,21 @@ declare module "@stencil/core" {
             "bds-nav-tree": LocalJSX.IntrinsicElements["bds-nav-tree"] & JSXBase.HTMLAttributes<HTMLBdsNavTreeElement>;
             "bds-nav-tree-group": LocalJSX.IntrinsicElements["bds-nav-tree-group"] & JSXBase.HTMLAttributes<HTMLBdsNavTreeGroupElement>;
             "bds-nav-tree-item": LocalJSX.IntrinsicElements["bds-nav-tree-item"] & JSXBase.HTMLAttributes<HTMLBdsNavTreeItemElement>;
+            /**
+             * @deprecated Use uai-navbar with UaiNavbarContent and UaiThemeProvider for tokenized styling.
+             */
             "bds-navbar": LocalJSX.IntrinsicElements["bds-navbar"] & JSXBase.HTMLAttributes<HTMLBdsNavbarElement>;
+            /**
+             * @deprecated Use uai-navbar-content inside uai-navbar with UaiThemeProvider.
+             */
             "bds-navbar-content": LocalJSX.IntrinsicElements["bds-navbar-content"] & JSXBase.HTMLAttributes<HTMLBdsNavbarContentElement>;
             /**
              * @deprecated Use uai-pagination with UaiThemeProvider for tokenized styling, accessible navigation and a controlled page.
              */
             "bds-pagination": LocalJSX.IntrinsicElements["bds-pagination"] & JSXBase.HTMLAttributes<HTMLBdsPaginationElement>;
+            /**
+             * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+             */
             "bds-paper": LocalJSX.IntrinsicElements["bds-paper"] & JSXBase.HTMLAttributes<HTMLBdsPaperElement>;
             /**
              * @deprecated Use `uai-progress-bar` instead.
@@ -22920,6 +23114,9 @@ declare module "@stencil/core" {
             "bds-table-th": LocalJSX.IntrinsicElements["bds-table-th"] & JSXBase.HTMLAttributes<HTMLBdsTableThElement>;
             "bds-tabs": LocalJSX.IntrinsicElements["bds-tabs"] & JSXBase.HTMLAttributes<HTMLBdsTabsElement>;
             "bds-test-component": LocalJSX.IntrinsicElements["bds-test-component"] & JSXBase.HTMLAttributes<HTMLBdsTestComponentElement>;
+            /**
+             * @deprecated Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+             */
             "bds-theme-provider": LocalJSX.IntrinsicElements["bds-theme-provider"] & JSXBase.HTMLAttributes<HTMLBdsThemeProviderElement>;
             /**
              * @deprecated Use uai-toast (or showToast) with UaiThemeProvider for tokenized styling.
@@ -22933,6 +23130,9 @@ declare module "@stencil/core" {
              * @deprecated Use uai-tooltip with UaiThemeProvider for tokenized styling and keyboard focus support.
              */
             "bds-tooltip": LocalJSX.IntrinsicElements["bds-tooltip"] & JSXBase.HTMLAttributes<HTMLBdsTooltipElement>;
+            /**
+             * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+             */
             "bds-typo": LocalJSX.IntrinsicElements["bds-typo"] & JSXBase.HTMLAttributes<HTMLBdsTypoElement>;
             "bds-upload": LocalJSX.IntrinsicElements["bds-upload"] & JSXBase.HTMLAttributes<HTMLBdsUploadElement>;
             "bds-warning": LocalJSX.IntrinsicElements["bds-warning"] & JSXBase.HTMLAttributes<HTMLBdsWarningElement>;
@@ -23329,7 +23529,8 @@ declare module "@stencil/core" {
             "uai-tab-item": LocalJSX.IntrinsicElements["uai-tab-item"] & JSXBase.HTMLAttributes<HTMLUaiTabItemElement>;
             /**
              * Container of a data table. Use it with UaiTableHeader, UaiTableBody, UaiTableRow, UaiTableTh and UaiTableCell;
-             * pair with UaiThemeProvider and compose selection controls inside the cells; avoid using it for page layout.
+             * pair with UaiThemeProvider, toolbar controls (search/filter) in the `toolbar` slot and UaiPagination in the `footer` slot;
+             * avoid using it for page layout.
              */
             "uai-table": LocalJSX.IntrinsicElements["uai-table"] & JSXBase.HTMLAttributes<HTMLUaiTableElement>;
             /**
@@ -23338,8 +23539,8 @@ declare module "@stencil/core" {
             "uai-table-body": LocalJSX.IntrinsicElements["uai-table-body"] & JSXBase.HTMLAttributes<HTMLUaiTableBodyElement>;
             /**
              * Data cell of UaiTableRow. Use it for text or composed content such as avatars, badges and buttons;
-             * pair with UaiTableRow. The content stays in its column: text wraps, even a long word such as an e-mail or a URL; a UaiTypo
-             * with noWrap, a chip or a button ends with an ellipsis. Avoid long paragraphs, which make tall rows.
+             * pair with UaiTableRow. The cell stays fixed to its row height and clips overflow; use sticky="left"
+             * for the selection column and sticky="right" for the actions column when the table scrolls horizontally.
              */
             "uai-table-cell": LocalJSX.IntrinsicElements["uai-table-cell"] & JSXBase.HTMLAttributes<HTMLUaiTableCellElement>;
             /**

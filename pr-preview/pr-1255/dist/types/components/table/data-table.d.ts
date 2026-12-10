@@ -2,6 +2,9 @@ import { EventEmitter } from '../../stencil-public-runtime';
 type Data = {
     [key: string]: any;
 };
+/**
+ * @deprecated Use uai-table with UaiTableHeader, UaiTableTh, UaiTableBody, UaiTableRow, UaiTableCell and UaiThemeProvider for tokenized styling and accessible table semantics.
+ */
 export declare class DataTable {
     el: HTMLElement;
     newTable: Data;

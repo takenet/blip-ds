@@ -11,9 +11,9 @@ const ListItemContent = class {
         this.alignItems = 'flex-start';
     }
     render() {
-        return (h(Host, { key: '5d744df1d53823c3b461ba5153067dc979d9fd42', class: {
+        return (h(Host, { key: '0b41a3f5c80a995f093525e26a011b1dbac48b0d', class: {
                 list_item_content: true,
-            } }, h("bds-grid", { key: 'e89bb69af39865f67f38aad476df3e812d2a6131', direction: this.direction, flexWrap: this.flexWrap, justifyContent: this.justifyContent, alignItems: this.alignItems, gap: this.gap }, h("slot", { key: '889acc0bda14292f7aac82e96cafe48892fed1f6' }))));
+            } }, h("bds-grid", { key: 'b08e6a754dc6bbaeb1391f33071dc2834f6d4a53', direction: this.direction, flexWrap: this.flexWrap, justifyContent: this.justifyContent, alignItems: this.alignItems, gap: this.gap }, h("slot", { key: '933c16caa99c690a74bbe1c6092bbda1db5737da' }))));
     }
     get hostElement() { return getElement(this); }
 };

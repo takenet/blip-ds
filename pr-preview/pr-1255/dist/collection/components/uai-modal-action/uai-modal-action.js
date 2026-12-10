@@ -8,7 +8,7 @@ import { Host, h } from "@stencil/core";
  */
 export class UaiModalAction {
     render() {
-        return (h(Host, { key: 'efc7f46d87fb07a79cd99bbeece8a7110550e449' }, h("div", { key: '98155328fe9219330874887d910c2b2eeb64c78f', class: "modal__action", part: "action" }, h("slot", { key: '3feb88884e49077c9549e52f8384fee8bca4b31e' }))));
+        return (h(Host, { key: 'f65d50a0209420a583b96a38e9e5b8c0dc07dd2d' }, h("div", { key: 'afd83854fec26c324188a8f68243843812fba1b1', class: "modal__action", part: "action" }, h("slot", { key: '3ce1eee65d067cdd862c25cfefc126cd796e416a' }))));
     }
     static get is() { return "uai-modal-action"; }
     static get encapsulation() { return "shadow"; }

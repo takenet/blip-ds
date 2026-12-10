@@ -1,6 +1,9 @@
 export type Shape = 'circle' | 'triangle' | 'triangle-reverse' | 'polygon' | 'square';
 export type Color = 'system' | 'danger' | 'warning' | 'success' | 'neutral';
 export type Type = 'status' | 'icon' | 'number' | 'empty';
+/**
+ * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
+ */
 export declare class Badge {
     /**
      * State for keep the value of the type.

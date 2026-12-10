@@ -74,7 +74,7 @@ export class BdsStepper {
         });
     }
     render() {
-        return (h(Host, { key: '4baf28531aede6bfa46ce5a0a91f5943fc10f1b9', class: "stepper__container" }, h("slot", { key: '88324901edf9b227d76c683de563680f9178b4e8' })));
+        return (h(Host, { key: '5064377dcc9fa36bf7ec8edd2eedeedfb1a84e2b', class: "stepper__container" }, h("slot", { key: 'b94de4d08c48e94836dc9ecf4e14c0dfc4880fe7' })));
     }
     static get is() { return "bds-stepper"; }
     static get encapsulation() { return "shadow"; }

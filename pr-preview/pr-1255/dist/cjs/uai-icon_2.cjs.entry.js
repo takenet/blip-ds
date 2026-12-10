@@ -88,7 +88,7 @@ const UaiIcon = class {
         if (!known) {
             deprecation.warnOnce('uai-icon', `name:${theme}:${this.name}`, `"${this.name}" is not a ${theme} icon of the UAI icon font.`);
         }
-        return (index.h(index.Host, { key: 'e22ac09319a846aa237b3899bb056e1d66fe3eef', class: { [`uai-icon--size-${size}`]: true, [`uai-icon--color-${color}`]: !!color }, role: this.ariaLabel ? 'img' : undefined, "aria-hidden": this.ariaLabel ? undefined : 'true' }, index.h("span", { key: '5c19f730568703a146c3e3afd52ca943d6b903c1', class: { 'uai-icon': true, [`uai-icon-${theme}-${this.name}`]: known }, style: { '--uai-icon-font-family': `"${ICON_FONT_FAMILY}"` }, part: "glyph", "data-test": this.dataTest })));
+        return (index.h(index.Host, { key: 'b9d4f374369ad20e4a2ec13fa9fde13b4d05c9ec', class: { [`uai-icon--size-${size}`]: true, [`uai-icon--color-${color}`]: !!color }, role: this.ariaLabel ? 'img' : undefined, "aria-hidden": this.ariaLabel ? undefined : 'true' }, index.h("span", { key: 'b05ed82e1d6b92d6a19f1ea2e416247d3490bc1e', class: { 'uai-icon': true, [`uai-icon-${theme}-${this.name}`]: known }, style: { '--uai-icon-font-family': `"${ICON_FONT_FAMILY}"` }, part: "glyph", "data-test": this.dataTest })));
     }
 };
 UaiIcon.style = uaiIconCss();
@@ -188,7 +188,7 @@ const UaiTypo = class {
         const bold = supported('bold', this.bold, BOLDS, 'regular');
         const letterSpacing = supported('letterSpacing', this.letterSpacing, LETTER_SPACINGS, 'normal');
         const Tag = supported('tag', this.tag, TAGS, 'p');
-        return (index.h(index.Host, { key: '92405f4a3e633f1bfd2e33e46c4d7e56bcfd75c9', class: { 'uai-typo--no-wrap': this.noWrap } }, index.h(Tag, { key: '5fb0c7d31ddb9b8403acb00009d4724bcbdd77d8', class: {
+        return (index.h(index.Host, { key: '16e96a8886796fafa9da7aba3df280fbcff0cfaa', class: { 'uai-typo--no-wrap': this.noWrap } }, index.h(Tag, { key: '568a72ae151a8472bf5b43ba378d3bbe49dd1d3b', class: {
                 typo: true,
                 [`typo--variant-${variant}`]: true,
                 [`typo--bold-${bold}`]: true,
@@ -197,7 +197,7 @@ const UaiTypo = class {
                 'typo--paragraph': this.paragraph,
                 'typo--italic': this.italic,
                 'typo--no-wrap': this.noWrap,
-            }, part: "uai-typo__text", "data-test": this.dataTest }, index.h("slot", { key: 'd7c665a27913b5dc25aaf68b9eb424a5088731d3' }))));
+            }, part: "uai-typo__text", "data-test": this.dataTest }, index.h("slot", { key: '2b500a8a424e6646c1d0de0cace4c2e9159ca570' }))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {
