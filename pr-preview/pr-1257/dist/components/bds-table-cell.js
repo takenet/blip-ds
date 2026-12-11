@@ -1,1 +1,0 @@
-import{T as s,d as o}from"./p-CJsqziTC.js";const p=s,r=o;export{p as BdsTableCell,r as defineCustomElement}

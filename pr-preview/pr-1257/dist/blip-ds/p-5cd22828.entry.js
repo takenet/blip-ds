@@ -1,1 +1,0 @@
-import{r as o,h as a}from"./p-DUwG7Zwx.js";const d=class{constructor(a){o(this,a)}render(){return a("div",{key:"b6a5d3abb990d476417e195793c0dd834c63e12e",class:"modal__action"},a("slot",{key:"60e5c99f165720c7ecb1c12dba82544fb99fbd49"}))}};d.style=".modal__action{display:-ms-flexbox;display:flex;padding-top:16px;bottom:32px;right:32px}";export{d as bds_modal_action}
