@@ -1,0 +1,1 @@
+import{I as o,d as r}from"./p-DPrvicIi.js";const s=o,i=r;export{s as BdsIcon,i as defineCustomElement}
