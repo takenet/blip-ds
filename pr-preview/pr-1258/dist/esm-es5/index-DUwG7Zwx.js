@@ -259,9 +259,7 @@ var cmpModules=new Map;var failedLoadAttempts=new Map;var loadModule=function(r,
 /* webpackMode: "lazy" */
 "./uai-select-option.entry.js").then(u,consoleError);case"uai-skeleton":return import(
 /* webpackMode: "lazy" */
-"./uai-skeleton.entry.js").then(u,consoleError);case"uai-slider":return import(
-/* webpackMode: "lazy" */
-"./uai-slider.entry.js").then(u,consoleError);case"uai-sparkline":return import(
+"./uai-skeleton.entry.js").then(u,consoleError);case"uai-sparkline":return import(
 /* webpackMode: "lazy" */
 "./uai-sparkline.entry.js").then(u,consoleError);case"uai-step":return import(
 /* webpackMode: "lazy" */
