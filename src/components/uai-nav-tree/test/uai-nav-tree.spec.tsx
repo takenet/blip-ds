@@ -234,3 +234,25 @@ describe('uai-nav-tree-item guide line', () => {
     expect([guide('i1'), guide('i2'), guide('i3'), guide('only')]).toEqual(['first', 'middle', 'last', 'single']);
   });
 });
+
+describe('only the selected item is marked (owner, Storybook)', () => {
+  it('clicking the level 1 node opens it without marking it; only the selected child is marked', async () => {
+    const page = await render(`
+      <uai-nav-tree-group>
+        <uai-nav-tree id="p" icon="megaphone" text="Campanhas">
+          <uai-nav-tree-item id="s" text="Anúncios" selected></uai-nav-tree-item>
+          <uai-nav-tree-item text="Mensagens"></uai-nav-tree-item>
+        </uai-nav-tree>
+      </uai-nav-tree-group>`);
+    const parent = page.body.querySelector('#p') as HTMLUaiNavTreeElement;
+    header(parent).click();
+    await page.waitForChanges();
+    expect(parent.isOpen).toBe(true);
+    expect(header(parent).classList.contains('header--selected')).toBe(false);
+    expect(header(parent).hasAttribute('aria-current')).toBe(false);
+    const marked = Array.from(page.body.querySelectorAll('uai-nav-tree, uai-nav-tree-item')).filter((node) =>
+      header(node).classList.contains('header--selected'),
+    );
+    expect(marked.map((node) => node.id)).toEqual(['s']);
+  });
+});
