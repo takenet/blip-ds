@@ -13,8 +13,8 @@ export default {
   },
   decorators: [
     (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'} style={{ display: 'block', width: '100%' }}>
-        <div style={{ padding: 'var(--uai-spacing-xl)', width: '100%', maxWidth: 'var(--uai-width-content)' }}>
+      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
+        <div style={{ width: '100%', maxWidth: 'var(--uai-width-content)' }}>
           <Story />
         </div>
       </UaiThemeProvider>

@@ -12,7 +12,7 @@ export default {
   },
   decorators: [
     (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'} style={{ display: 'block', width: '100%' }}>
+      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
         <div style={{ minHeight: 'calc(8 * var(--uai-control-height-medium))', width: '100%' }}>
           <Story />
         </div>

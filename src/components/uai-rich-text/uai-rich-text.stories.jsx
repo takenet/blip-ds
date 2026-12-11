@@ -14,7 +14,7 @@ export default {
   },
   decorators: [
     (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'} style={{ display: 'block', width: '100%' }}>
+      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
         <Story />
       </UaiThemeProvider>
     ),
