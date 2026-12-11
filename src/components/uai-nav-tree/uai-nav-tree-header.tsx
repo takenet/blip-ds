@@ -66,7 +66,7 @@ export const NavTreeHeader: FunctionalComponent<NavTreeHeaderProps> = (props) =>
         <span class="header__spinner" aria-hidden="true"></span>
       ) : (
         props.icon && (
-          <uai-icon class="header__icon" size="small" name={props.icon} theme={strong ? 'solid' : 'outline'}></uai-icon>
+          <uai-icon class="header__icon" size="medium" name={props.icon} theme={strong ? 'solid' : 'outline'}></uai-icon>
         )
       )}
       {!props.iconOnly && (
@@ -74,7 +74,7 @@ export const NavTreeHeader: FunctionalComponent<NavTreeHeaderProps> = (props) =>
           <uai-typo
             class="header__title"
             variant="body-base"
-            bold={strong ? 'semibold' : 'medium'}
+            bold="medium"
             tag="span"
             margin={false}
             no-wrap

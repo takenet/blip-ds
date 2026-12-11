@@ -1,8 +1,8 @@
 @use '../../globals/helpers' as *;
 
-// The node's icon column: the guide line of the children sits at its center (sizing/md icon, spacing/sm padding).
+// The node's icon column: the guide line of the children sits at its center (sizing/lg icon, spacing/sm padding).
 $header-padding-x: var(--uai-spacing-sm, #{$uai-spacing-sm});
-$icon-size: var(--uai-sizing-md, #{$uai-sizing-md});
+$icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
 
 :host {
   display: block;
@@ -18,6 +18,8 @@ $icon-size: var(--uai-sizing-md, #{$uai-sizing-md});
   display: flex;
   box-sizing: border-box;
   align-items: center;
+  // The chevron, the › and the counter always at the right end, in every state (Figma).
+  justify-content: space-between;
   gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
   width: 100%;
   // Height from the content (owner): spacing/xs above and below, spacing/sm at the sides.
@@ -29,7 +31,11 @@ $icon-size: var(--uai-sizing-md, #{$uai-sizing-md});
   text-decoration: none;
   cursor: pointer;
   @include uai-transition((background-color, color));
-  @include uai-focus-visible;
+  // Focus: the thick ring inside the row's corners (Figma), with the UAI focus ring color.
+  &:focus-visible {
+    @include uai-focus-ring;
+    outline-offset: calc(-1 * var(--uai-spacing-3xs, #{$uai-spacing-3xs}));
+  }
 
   &:hover {
     background-color: var(--uai-overlay-hover, #{$uai-overlay-hover});
@@ -39,23 +45,32 @@ $icon-size: var(--uai-sizing-md, #{$uai-sizing-md});
     background-color: var(--uai-overlay-pressed, #{$uai-overlay-pressed});
   }
 
-  // The current page: surface/muted, no strong border (Figma: Evite cores soltas ou borda forte no selecionado).
+  // Open and the current page: surface/contrast, no strong border (Figma: Evite cores soltas ou borda forte no selecionado).
+  &--open,
   &--selected {
-    background-color: var(--uai-surface-muted, #{$uai-surface-muted});
-    color: var(--uai-content-primary, #{$uai-content-primary});
+    background-color: var(--uai-surface-contrast, #{$uai-surface-contrast});
   }
 
   &--loading {
     cursor: progress;
   }
 
+  // Disabled: the same colors, softened by opacity/disabled.
   &--disable {
-    color: var(--uai-content-disabled, #{$uai-content-disabled});
+    opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
     cursor: not-allowed;
 
+    // No hover or press: the row keeps its own background (surface/contrast when open or selected).
     &:hover,
     &:active {
       background-color: transparent;
+    }
+
+    &.header--open:hover,
+    &.header--open:active,
+    &.header--selected:hover,
+    &.header--selected:active {
+      background-color: var(--uai-surface-contrast, #{$uai-surface-contrast});
     }
   }
 
@@ -141,6 +156,7 @@ $icon-size: var(--uai-sizing-md, #{$uai-sizing-md});
   }
 
   &--disable {
+    opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
     pointer-events: none;
   }
 }
