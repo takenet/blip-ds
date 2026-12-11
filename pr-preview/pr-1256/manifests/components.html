@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">125/125 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">125/125 infos</a><span class="filter-pill ok" aria-disabled="true">557 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/557 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">31 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">125/125 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">125/125 infos</a><span class="filter-pill ok" aria-disabled="true">558 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/558 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">31 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -34099,7 +34099,7 @@ export const UaiTypo = createComponent({
       <div class="badges">
         <label for="c-68-uai-components-actionbar-err" class="badge err as-toggle">API error</label>
         <label for="c-68-uai-components-actionbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-68-uai-components-actionbar-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-68-uai-components-actionbar-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -36076,7 +36076,7 @@ export const UaiTypo = createComponent({
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { UaiActionBar, UaiThemeProvider } from 'blip-ds-react';</code></pre>
+                <pre><code>import { UaiActionBar, UaiCheckbox, UaiThemeProvider } from 'blip-ds-react';</code></pre>
               </div>
           
           
@@ -36103,6 +36103,50 @@ export const UaiTypo = createComponent({
             </div>
             <div class="note ok">
               <div class="row">
+                <span class="ex-name">Validation Shake</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ValidationShake = () =&gt; {
+  const actionBarRef = useRef(null);
+  const [ready, setReady] = useState(false);
+  const [requirementText, setRequirementText] = useState(null);
+
+  const handlePrimaryAction = () =&gt; {
+    if (!ready) {
+      setRequirementText(&#39;Requisitos necessários&#39;);
+      actionBarRef.current?.shake();
+      return;
+    }
+    setRequirementText(null);
+  };
+
+  return (
+    &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--uai-spacing-md)&#39; }}&gt;
+      &lt;UaiCheckbox
+        label=&quot;Requisitos obrigatórios preenchidos&quot;
+        checked={ready}
+        onUaiChange={(event) =&gt; {
+          const isChecked = Boolean(event.detail?.checked);
+          setReady(isChecked);
+          if (isChecked) setRequirementText(null);
+        }}
+      /&gt;
+      &lt;UaiActionBar
+        ref={actionBarRef}
+        position=&quot;docked&quot;
+        requirementText={requirementText}
+        primaryLabel=&quot;Avançar&quot;
+        onUaiPrimaryAction={handlePrimaryAction}
+      /&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
                 <span class="ex-name">States</span>
                 <span class="badge ok">story ok</span>
               </div>
@@ -36116,6 +36160,7 @@ export const UaiTypo = createComponent({
       updatedText=&quot;Última atualização 12/05/2025&quot;
       saving
     /&gt;
+    &lt;UaiActionBar position=&quot;docked&quot; requirementText=&quot;Requisitos necessários&quot; /&gt;
   &lt;/div&gt;
 );</code></pre>
               
@@ -187589,7 +187634,7 @@ export const UaiTypo = createComponent({
       <div class="badges">
         <label for="c-error-1-uai-components-actionbar-err" class="badge err as-toggle">API error</label>
         <label for="c-error-1-uai-components-actionbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-1-uai-components-actionbar-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-1-uai-components-actionbar-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -189566,7 +189611,7 @@ export const UaiTypo = createComponent({
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { UaiActionBar, UaiThemeProvider } from 'blip-ds-react';</code></pre>
+                <pre><code>import { UaiActionBar, UaiCheckbox, UaiThemeProvider } from 'blip-ds-react';</code></pre>
               </div>
           
           
@@ -189593,6 +189638,50 @@ export const UaiTypo = createComponent({
             </div>
             <div class="note ok">
               <div class="row">
+                <span class="ex-name">Validation Shake</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ValidationShake = () =&gt; {
+  const actionBarRef = useRef(null);
+  const [ready, setReady] = useState(false);
+  const [requirementText, setRequirementText] = useState(null);
+
+  const handlePrimaryAction = () =&gt; {
+    if (!ready) {
+      setRequirementText(&#39;Requisitos necessários&#39;);
+      actionBarRef.current?.shake();
+      return;
+    }
+    setRequirementText(null);
+  };
+
+  return (
+    &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--uai-spacing-md)&#39; }}&gt;
+      &lt;UaiCheckbox
+        label=&quot;Requisitos obrigatórios preenchidos&quot;
+        checked={ready}
+        onUaiChange={(event) =&gt; {
+          const isChecked = Boolean(event.detail?.checked);
+          setReady(isChecked);
+          if (isChecked) setRequirementText(null);
+        }}
+      /&gt;
+      &lt;UaiActionBar
+        ref={actionBarRef}
+        position=&quot;docked&quot;
+        requirementText={requirementText}
+        primaryLabel=&quot;Avançar&quot;
+        onUaiPrimaryAction={handlePrimaryAction}
+      /&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
                 <span class="ex-name">States</span>
                 <span class="badge ok">story ok</span>
               </div>
@@ -189606,6 +189695,7 @@ export const UaiTypo = createComponent({
       updatedText=&quot;Última atualização 12/05/2025&quot;
       saving
     /&gt;
+    &lt;UaiActionBar position=&quot;docked&quot; requirementText=&quot;Requisitos necessários&quot; /&gt;
   &lt;/div&gt;
 );</code></pre>
               

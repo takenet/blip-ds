@@ -63,6 +63,14 @@
   background-color: transparent;
   box-shadow: none;
 }
+.action-bar--shake {
+  animation: uai-action-bar-shake calc(var(--uai-duration-moderate, 200ms) * 2) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .action-bar--shake {
+    animation: none;
+  }
+}
 
 .action-bar__left {
   display: flex;
@@ -114,6 +122,20 @@
 @keyframes uai-action-bar-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+@keyframes uai-action-bar-shake {
+  10%, 90% {
+    transform: translateX(calc(var(--uai-border-width-default, 1px) * -1));
+  }
+  20%, 80% {
+    transform: translateX(var(--uai-border-width-thick, 2px));
+  }
+  30%, 50%, 70% {
+    transform: translateX(calc(var(--uai-spacing-2xs, 0.25rem) * -1));
+  }
+  40%, 60% {
+    transform: translateX(var(--uai-spacing-2xs, 0.25rem));
   }
 }
 @media (max-width: 40rem) {

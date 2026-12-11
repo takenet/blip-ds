@@ -47,11 +47,20 @@
 .badge--danger {
   --badge-bg: var(--uai-feedback-error-subtle, #fee2e2);
 }
+.badge--danger.badge--status, .badge--danger.badge--empty {
+  --badge-bg: var(--uai-feedback-error, #b91c1c);
+}
 .badge--warning {
   --badge-bg: var(--uai-feedback-warning-subtle, #ffedd5);
 }
+.badge--warning.badge--status, .badge--warning.badge--empty {
+  --badge-bg: var(--uai-feedback-warning, #ea580c);
+}
 .badge--success {
   --badge-bg: var(--uai-feedback-success-subtle, #d1fae5);
+}
+.badge--success.badge--status, .badge--success.badge--empty {
+  --badge-bg: var(--uai-feedback-success, #047857);
 }
 .badge--neutral {
   --badge-bg: var(--uai-surface-inverse, #242729);

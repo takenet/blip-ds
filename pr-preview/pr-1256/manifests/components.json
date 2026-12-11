@@ -70,12 +70,17 @@
           "snippet": "const Playground = () => <UaiActionBar\n    position=\"docked\"\n    showCancel\n    cancelLabel=\"Cancelar\"\n    requirementText=\"Requisitos necessários\"\n    updatedText=\"Última atualização 12/05/2025\"\n    saving\n    savingText=\"Salvando alterações\"\n    showSecondaryAction\n    secondaryLabel=\"Voltar\"\n    primaryLabel=\"Avançar\"\n    primaryDisabled={false} />;"
         },
         {
+          "id": "uai-components-actionbar--validation-shake",
+          "name": "Validation Shake",
+          "snippet": "const ValidationShake = () => {\n  const actionBarRef = useRef(null);\n  const [ready, setReady] = useState(false);\n  const [requirementText, setRequirementText] = useState(null);\n\n  const handlePrimaryAction = () => {\n    if (!ready) {\n      setRequirementText('Requisitos necessários');\n      actionBarRef.current?.shake();\n      return;\n    }\n    setRequirementText(null);\n  };\n\n  return (\n    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)' }}>\n      <UaiCheckbox\n        label=\"Requisitos obrigatórios preenchidos\"\n        checked={ready}\n        onUaiChange={(event) => {\n          const isChecked = Boolean(event.detail?.checked);\n          setReady(isChecked);\n          if (isChecked) setRequirementText(null);\n        }}\n      />\n      <UaiActionBar\n        ref={actionBarRef}\n        position=\"docked\"\n        requirementText={requirementText}\n        primaryLabel=\"Avançar\"\n        onUaiPrimaryAction={handlePrimaryAction}\n      />\n    </div>\n  );\n};"
+        },
+        {
           "id": "uai-components-actionbar--states",
           "name": "States",
-          "snippet": "const States = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-xl)' }}>\n    <UaiActionBar\n      position=\"docked\"\n      requirementText=\"Requisitos necessários\"\n      updatedText=\"Última atualização 12/05/2025\"\n      saving\n    />\n  </div>\n);"
+          "snippet": "const States = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-xl)' }}>\n    <UaiActionBar\n      position=\"docked\"\n      requirementText=\"Requisitos necessários\"\n      updatedText=\"Última atualização 12/05/2025\"\n      saving\n    />\n    <UaiActionBar position=\"docked\" requirementText=\"Requisitos necessários\" />\n  </div>\n);"
         }
       ],
-      "import": "import { UaiActionBar, UaiThemeProvider } from 'blip-ds-react';"
+      "import": "import { UaiActionBar, UaiCheckbox, UaiThemeProvider } from 'blip-ds-react';"
     },
     "uai-components-autocomplete": {
       "id": "uai-components-autocomplete",
@@ -4563,6 +4568,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 1739
+    "durationMs": 1711
   }
 }
