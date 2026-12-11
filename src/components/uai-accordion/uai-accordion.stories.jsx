@@ -5,9 +5,9 @@ import {
   UaiAccordionGroup,
   UaiAccordionHeader,
   UaiButton,
-  UaiThemeProvider,
   UaiTypo,
 } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-accordion.mdx';
 
 export default {
@@ -15,16 +15,11 @@ export default {
   component: UaiAccordionGroup,
   subcomponents: { UaiAccordion, UaiAccordionHeader, UaiAccordionBody },
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div style={{ padding: 'var(--uai-spacing-xl)', maxWidth: 'var(--uai-width-content)' }}>
-          <Story />
-        </div>
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme({ maxWidth: 'var(--uai-width-content)' })],
 };
 
 const sections = [
