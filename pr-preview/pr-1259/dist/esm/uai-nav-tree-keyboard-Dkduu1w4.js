@@ -1,6 +1,4 @@
-'use strict';
-
-var index = require('./index-JW9Yq-qX.js');
+import { h, t as transformTag } from './index-DUwG7Zwx.js';
 
 /**
  * A node of the tree: one treeitem that owns its row and, with children, its group (role="group" with the slot), so
@@ -19,7 +17,7 @@ const NavTreeNode = (props, children) => {
     const linkProps = Tag === 'a' ? { href: props.href, target: props.target, tabindex: '-1' } : {};
     // One chevron that turns when the node opens (the CSS rotates it); › for a subpanel.
     const chevron = props.hasChildren ? 'arrow-down' : props.hasSubpanel ? 'arrow-right' : null;
-    const header = (index.h(Tag, Object.assign({}, linkProps, { ref: props.headerRef, part: "header", class: {
+    const header = (h(Tag, Object.assign({}, linkProps, { ref: props.headerRef, part: "header", class: {
             header: true,
             [`header--${props.level}`]: true,
             'header--open': props.isOpen,
@@ -27,8 +25,8 @@ const NavTreeNode = (props, children) => {
             'header--loading': props.loading,
             'header--disable': props.disable,
             'header--icon-only': props.iconOnly,
-        }, "data-test": props.dataTest, onClick: props.onActivate }), props.loading ? (index.h("span", { class: "header__spinner", "aria-hidden": "true" })) : (props.icon && (index.h("uai-icon", { class: "header__icon", size: "medium", name: props.icon, theme: "outline", "aria-hidden": "true" }))), !props.iconOnly && (index.h("span", { class: "header__text" }, index.h("uai-typo", { class: "header__title", variant: "body-base", bold: marked ? 'medium' : 'regular', tag: "span", margin: false, "no-wrap": true }, props.text), props.secondaryText && (index.h("uai-typo", { class: "header__subtitle", variant: "body-sm", tag: "span", margin: false, "no-wrap": true }, props.secondaryText)))), !props.iconOnly && (index.h("span", { class: "header__content" }, index.h("slot", { name: "header-content" }))), !props.iconOnly && chevron && (index.h("uai-icon", { class: "header__chevron", size: "small", name: chevron, "aria-hidden": "true" }))));
-    return (index.h("div", { class: { node: true, 'node--icon-only': props.iconOnly }, role: "treeitem", "aria-label": label, "aria-expanded": props.hasChildren ? String(props.isOpen) : undefined, "aria-current": props.selected ? 'page' : undefined, "aria-disabled": blocked ? 'true' : undefined, "aria-busy": props.loading ? 'true' : undefined, onKeyDown: props.onKeyDown, onFocus: props.onFocus }, props.iconOnly ? (index.h("uai-tooltip", { class: "header-tooltip", position: "right-center", "tooltip-text": props.text }, header)) : (header), children));
+        }, "data-test": props.dataTest, onClick: props.onActivate }), props.loading ? (h("span", { class: "header__spinner", "aria-hidden": "true" })) : (props.icon && (h("uai-icon", { class: "header__icon", size: "medium", name: props.icon, theme: "outline", "aria-hidden": "true" }))), !props.iconOnly && (h("span", { class: "header__text" }, h("uai-typo", { class: "header__title", variant: "body-base", bold: marked ? 'medium' : 'regular', tag: "span", margin: false, "no-wrap": true }, props.text), props.secondaryText && (h("uai-typo", { class: "header__subtitle", variant: "body-sm", tag: "span", margin: false, "no-wrap": true }, props.secondaryText)))), !props.iconOnly && props.hasHeaderContent && (h("span", { class: "header__content" }, h("slot", { name: "header-content" }))), !props.iconOnly && chevron && (h("uai-icon", { class: { header__chevron: true, 'header__chevron--subpanel': !props.hasChildren }, size: "small", name: chevron, "aria-hidden": "true" }))));
+    return (h("div", { class: { node: true, 'node--icon-only': props.iconOnly }, role: "treeitem", "aria-label": label, "aria-expanded": props.hasChildren ? String(props.isOpen) : undefined, "aria-current": props.selected ? 'page' : undefined, "aria-disabled": blocked ? 'true' : undefined, "aria-busy": props.loading ? 'true' : undefined, onKeyDown: props.onKeyDown, onFocus: props.onFocus }, props.iconOnly ? (h("uai-tooltip", { class: "header-tooltip", position: "right-center", "tooltip-text": props.text }, header)) : (header), children));
 };
 
 /** The nodes of a uai-nav-tree hierarchy: the root nodes and their items, at any depth. */
@@ -37,7 +35,7 @@ const NODE_SELECTOR = 'uai-nav-tree, uai-nav-tree-item';
 const itemOf = (node) => { var _a, _b; return (_b = (_a = node === null || node === void 0 ? void 0 : node.shadowRoot) === null || _a === void 0 ? void 0 : _a.querySelector('.node')) !== null && _b !== void 0 ? _b : null; };
 /** The tree a node belongs to: its uai-nav-tree-group, or its outermost uai-nav-tree when there is no group. */
 function treeRootOf(node) {
-    const group = node.closest(`${index.transformTag("uai-nav-tree-group")}`);
+    const group = node.closest(`${transformTag("uai-nav-tree-group")}`);
     if (group)
         return group;
     let root = node;
@@ -148,7 +146,4 @@ function handleTreeKey(event, node, hasChildren, loading, setOpen) {
 /** The person asked for less motion: the opening does not animate (and nothing waits for it). */
 const prefersReducedMotion = () => { var _a; return typeof window !== 'undefined' && Boolean((_a = window.matchMedia) === null || _a === void 0 ? void 0 : _a.call(window, '(prefers-reduced-motion: reduce)').matches); };
 
-exports.NavTreeNode = NavTreeNode;
-exports.handleTreeKey = handleTreeKey;
-exports.prefersReducedMotion = prefersReducedMotion;
-exports.syncTabStops = syncTabStops;
+export { NavTreeNode as N, handleTreeKey as h, prefersReducedMotion as p, syncTabStops as s };

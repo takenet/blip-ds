@@ -15,6 +15,8 @@ export interface NavTreeNodeProps {
     hasChildren: boolean;
     hasSubpanel: boolean;
     iconOnly: boolean;
+    /** Something in the header-content slot; empty, the slot takes no space (the text's gap to the chevron stays spacing/sm). */
+    hasHeaderContent?: boolean;
     href?: string;
     target?: string;
     dataTest?: string;

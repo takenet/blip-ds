@@ -113,7 +113,7 @@ export class UaiNavTree {
         const open = this.isOpen && this.navTreeChild;
         // Without a uai-nav-tree-group (the legacy use), the root node is the tree itself.
         const standalone = !this.itemsGroup;
-        return (h(Host, { key: '18de5f91e85c610d7248b6fc092818e74e6e76fe', role: standalone ? 'tree' : undefined, "aria-label": standalone ? this.text : undefined }, h(NavTreeNode, { key: 'c063873523b44e7ffdb1d652e0217983d8659907', level: "tree", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen, selected: this.selected, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: '0156f530c6933e409572708d6a399d1adca20480', class: {
+        return (h(Host, { key: '32df9f3f1b3ac9e9a7a7d8ff28827d493df9c5fe', role: standalone ? 'tree' : undefined, "aria-label": standalone ? this.text : undefined, class: { 'icon-only': this.compact } }, h(NavTreeNode, { key: 'ca97c85f6a5ad887bee555d3e1343c736aab3157', level: "tree", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen, selected: this.selected, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, hasHeaderContent: Array.from(this.element.children).some((child) => child.getAttribute('slot') === 'header-content'), href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: '9f17e2d5e39afe96a02cb51b35fdce18a7a4c934', class: {
                 children: true,
                 'children--open': open,
                 'children--settled': open && this.settled,
@@ -121,7 +121,7 @@ export class UaiNavTree {
             }, role: "group", inert: !open, onTransitionEnd: (event) => {
                 if (event.target === event.currentTarget && event.propertyName === 'grid-template-rows')
                     this.settled = open;
-            } }, h("div", { key: 'fe28e350d8e33d4fe45c391706506af7f4104c64', class: "children__inner" }, h("slot", { key: 'fb97fd4af92750d06861bb61c387d66f8856fa24' })))))));
+            } }, h("div", { key: 'a257dbc8e230001133ce861e54bc8c968ef460d2', class: "children__inner" }, h("slot", { key: '9020ab0a7b0084a1831a0ec3fe055ff4ed9e5d54' })))))));
     }
     static get is() { return "uai-nav-tree"; }
     static get encapsulation() { return "shadow"; }

@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.0s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.7s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -115045,11 +115045,13 @@ export const UaiTypo = createComponent({
           &lt;/UaiNavTreeGroup&gt;
         &lt;/div&gt;
       ))}
-      &lt;UaiNavTreeGroup iconOnly&gt;
-        {states.map((state) =&gt; (
-          &lt;UaiNavTree key={state.label} icon=&quot;megaphone&quot; text={`Campanhas · ${state.label}`} {...state.props} /&gt;
-        ))}
-      &lt;/UaiNavTreeGroup&gt;
+      &lt;div style={rail}&gt;
+        &lt;UaiNavTreeGroup iconOnly&gt;
+          {states.map((state) =&gt; (
+            &lt;UaiNavTree key={state.label} icon=&quot;megaphone&quot; text={`Campanhas · ${state.label}`} {...state.props} /&gt;
+          ))}
+        &lt;/UaiNavTreeGroup&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
   );
 };</code></pre>
@@ -115093,11 +115095,13 @@ export const UaiTypo = createComponent({
               
               <div class="hint">Only the icons (a narrow rail): the text goes to the tooltip and the aria-label.</div>
               <pre><code>const IconOnly = () =&gt; (
-  &lt;UaiNavTreeGroup iconOnly treeLabel=&quot;Menu&quot;&gt;
-    &lt;UaiNavTree icon=&quot;megaphone&quot; text=&quot;Campanhas&quot; selected /&gt;
-    &lt;UaiNavTree icon=&quot;megaphone&quot; text=&quot;Atendimento&quot; /&gt;
-    &lt;UaiNavTree icon=&quot;megaphone&quot; text=&quot;Monitor de erros&quot; /&gt;
-  &lt;/UaiNavTreeGroup&gt;
+  &lt;div style={rail}&gt;
+    &lt;UaiNavTreeGroup iconOnly treeLabel=&quot;Menu&quot;&gt;
+      &lt;UaiNavTree icon=&quot;megaphone&quot; text=&quot;Campanhas&quot; selected /&gt;
+      &lt;UaiNavTree icon=&quot;megaphone&quot; text=&quot;Atendimento&quot; /&gt;
+      &lt;UaiNavTree icon=&quot;megaphone&quot; text=&quot;Monitor de erros&quot; /&gt;
+    &lt;/UaiNavTreeGroup&gt;
+  &lt;/div&gt;
 );</code></pre>
               
             </div>
@@ -275626,11 +275630,13 @@ export const UaiTypo = createComponent({
           &lt;/UaiNavTreeGroup&gt;
         &lt;/div&gt;
       ))}
-      &lt;UaiNavTreeGroup iconOnly&gt;
-        {states.map((state) =&gt; (
-          &lt;UaiNavTree key={state.label} icon=&quot;megaphone&quot; text={`Campanhas · ${state.label}`} {...state.props} /&gt;
-        ))}
-      &lt;/UaiNavTreeGroup&gt;
+      &lt;div style={rail}&gt;
+        &lt;UaiNavTreeGroup iconOnly&gt;
+          {states.map((state) =&gt; (
+            &lt;UaiNavTree key={state.label} icon=&quot;megaphone&quot; text={`Campanhas · ${state.label}`} {...state.props} /&gt;
+          ))}
+        &lt;/UaiNavTreeGroup&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
   );
 };</code></pre>
@@ -275674,11 +275680,13 @@ export const UaiTypo = createComponent({
               
               <div class="hint">Only the icons (a narrow rail): the text goes to the tooltip and the aria-label.</div>
               <pre><code>const IconOnly = () =&gt; (
-  &lt;UaiNavTreeGroup iconOnly treeLabel=&quot;Menu&quot;&gt;
-    &lt;UaiNavTree icon=&quot;megaphone&quot; text=&quot;Campanhas&quot; selected /&gt;
-    &lt;UaiNavTree icon=&quot;megaphone&quot; text=&quot;Atendimento&quot; /&gt;
-    &lt;UaiNavTree icon=&quot;megaphone&quot; text=&quot;Monitor de erros&quot; /&gt;
-  &lt;/UaiNavTreeGroup&gt;
+  &lt;div style={rail}&gt;
+    &lt;UaiNavTreeGroup iconOnly treeLabel=&quot;Menu&quot;&gt;
+      &lt;UaiNavTree icon=&quot;megaphone&quot; text=&quot;Campanhas&quot; selected /&gt;
+      &lt;UaiNavTree icon=&quot;megaphone&quot; text=&quot;Atendimento&quot; /&gt;
+      &lt;UaiNavTree icon=&quot;megaphone&quot; text=&quot;Monitor de erros&quot; /&gt;
+    &lt;/UaiNavTreeGroup&gt;
+  &lt;/div&gt;
 );</code></pre>
               
             </div>

@@ -1622,7 +1622,7 @@
         {
           "id": "uai-components-nav-tree--states",
           "name": "States",
-          "snippet": "const States = () => {\n  const states = [\n    { label: 'Default', props: {} },\n    { label: 'Selected', props: { selected: true } },\n    { label: 'Loading', props: { loading: true } },\n    { label: 'Disable', props: { disable: true } },\n  ];\n  return (\n    <div style={row}>\n      {[false, true].map((open) => (\n        <div key={String(open)} style={menu}>\n          <UaiNavTreeGroup collapse=\"multiple\">\n            {states.map((state) => (\n              <UaiNavTree\n                key={state.label}\n                icon=\"megaphone\"\n                text={`Campanhas · ${state.label}`}\n                isOpen={open}\n                {...state.props}\n              >\n                <UaiNavTreeItem text=\"Anúncios\" />\n              </UaiNavTree>\n            ))}\n          </UaiNavTreeGroup>\n        </div>\n      ))}\n      <UaiNavTreeGroup iconOnly>\n        {states.map((state) => (\n          <UaiNavTree key={state.label} icon=\"megaphone\" text={`Campanhas · ${state.label}`} {...state.props} />\n        ))}\n      </UaiNavTreeGroup>\n    </div>\n  );\n};",
+          "snippet": "const States = () => {\n  const states = [\n    { label: 'Default', props: {} },\n    { label: 'Selected', props: { selected: true } },\n    { label: 'Loading', props: { loading: true } },\n    { label: 'Disable', props: { disable: true } },\n  ];\n  return (\n    <div style={row}>\n      {[false, true].map((open) => (\n        <div key={String(open)} style={menu}>\n          <UaiNavTreeGroup collapse=\"multiple\">\n            {states.map((state) => (\n              <UaiNavTree\n                key={state.label}\n                icon=\"megaphone\"\n                text={`Campanhas · ${state.label}`}\n                isOpen={open}\n                {...state.props}\n              >\n                <UaiNavTreeItem text=\"Anúncios\" />\n              </UaiNavTree>\n            ))}\n          </UaiNavTreeGroup>\n        </div>\n      ))}\n      <div style={rail}>\n        <UaiNavTreeGroup iconOnly>\n          {states.map((state) => (\n            <UaiNavTree key={state.label} icon=\"megaphone\" text={`Campanhas · ${state.label}`} {...state.props} />\n          ))}\n        </UaiNavTreeGroup>\n      </div>\n    </div>\n  );\n};",
           "description": "The states of the Figma (default, selected, loading, disabled), closed and open, and only the icon."
         },
         {
@@ -1634,7 +1634,7 @@
         {
           "id": "uai-components-nav-tree--icon-only",
           "name": "Icon Only",
-          "snippet": "const IconOnly = () => (\n  <UaiNavTreeGroup iconOnly treeLabel=\"Menu\">\n    <UaiNavTree icon=\"megaphone\" text=\"Campanhas\" selected />\n    <UaiNavTree icon=\"megaphone\" text=\"Atendimento\" />\n    <UaiNavTree icon=\"megaphone\" text=\"Monitor de erros\" />\n  </UaiNavTreeGroup>\n);",
+          "snippet": "const IconOnly = () => (\n  <div style={rail}>\n    <UaiNavTreeGroup iconOnly treeLabel=\"Menu\">\n      <UaiNavTree icon=\"megaphone\" text=\"Campanhas\" selected />\n      <UaiNavTree icon=\"megaphone\" text=\"Atendimento\" />\n      <UaiNavTree icon=\"megaphone\" text=\"Monitor de erros\" />\n    </UaiNavTreeGroup>\n  </div>\n);",
           "description": "Only the icons (a narrow rail): the text goes to the tooltip and the aria-label."
         },
         {
@@ -4643,6 +4643,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 1965
+    "durationMs": 2695
   }
 }
