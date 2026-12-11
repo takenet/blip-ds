@@ -61,7 +61,9 @@ describe('uai-nav-tree (1:1 with bds-nav-tree)', () => {
     expect(a.isOpen).toBe(true);
     expect(changes).toHaveBeenCalledWith(true);
     expect(node(a).getAttribute('aria-expanded')).toBe('true');
-    expect((a.shadowRoot.querySelector('.children') as HTMLElement).hasAttribute('hidden')).toBe(false);
+    const group = a.shadowRoot.querySelector('.children') as HTMLElement;
+    expect(group.classList.contains('children--open')).toBe(true);
+    expect(group.hasAttribute('inert')).toBe(false);
   });
 
   it('methods toggle, open, close; disabled does not toggle', async () => {
@@ -169,7 +171,9 @@ describe('uai-nav-tree extensions', () => {
     const parent = await render(
       '<uai-nav-tree text="A" is-open><uai-nav-tree-item text="B"></uai-nav-tree-item></uai-nav-tree>',
     );
-    expect(parent.root.shadowRoot.querySelector('.header__chevron').getAttribute('name')).toBe('arrow-up');
+    // One chevron, turned by the CSS while open.
+    expect(parent.root.shadowRoot.querySelector('.header__chevron').getAttribute('name')).toBe('arrow-down');
+    expect(header(parent.root).classList.contains('header--open')).toBe(true);
   });
 });
 
@@ -334,5 +338,24 @@ describe('the icon (Figma)', () => {
     const theme = (id: string) =>
       page.body.querySelector(`#${id}`).shadowRoot.querySelector('.header__icon').getAttribute('theme');
     expect([theme('d'), theme('o'), theme('s')]).toEqual(['outline', 'outline', 'outline']);
+  });
+});
+
+describe('opening and closing (animated)', () => {
+  it('closed, the group is collapsed and inert (not reachable); open, it grows; fast toggles end in the last state', async () => {
+    const page = await render('<uai-nav-tree text="A"><uai-nav-tree-item text="B"></uai-nav-tree-item></uai-nav-tree>');
+    const tree = page.root as HTMLUaiNavTreeElement;
+    const group = () => tree.shadowRoot.querySelector('.children') as HTMLElement;
+    expect(group().hasAttribute('inert')).toBe(true);
+    expect(group().classList.contains('children--open')).toBe(false);
+    for (let i = 0; i < 5; i++) await tree.toggle();
+    await page.waitForChanges();
+    expect(tree.isOpen).toBe(true);
+    expect(group().classList.contains('children--open')).toBe(true);
+    expect(group().hasAttribute('inert')).toBe(false);
+    await tree.toggle();
+    await page.waitForChanges();
+    expect(group().hasAttribute('inert')).toBe(true);
+    expect(group().classList.contains('children--settled')).toBe(false);
   });
 });

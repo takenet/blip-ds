@@ -123,6 +123,13 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
 }
 
 .header__chevron {
+  // Turns with the opening (the same chevron, ⌄ closed and ⌃ open).
+  @include uai-transition(transform, moderate);
+
+  .header--open & {
+    transform: rotate(180deg);
+  }
+
   // The chevron and the › in sizing/sm (16px); the node's icon in sizing/lg (24px).
   --uai-icon-size: var(--uai-sizing-sm, #{$uai-sizing-sm});
   flex-shrink: 0;
@@ -153,16 +160,33 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
 
 // The children (Figma, UaiNavTreeItem): the group adds no indent; each item lays itself out.
 .children {
-  display: flex;
-  flex-direction: column;
+  // Opening and closing (animate-ui collapsible): the height goes from 0 to the content (grid rows 0fr → 1fr) with a
+  // fade, in duration/moderate and easing/standard; none with reduced motion. Closed, the group is inert.
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  @include uai-transition((grid-template-rows, opacity), moderate);
 
-  &[hidden] {
-    display: none;
+  &--open {
+    grid-template-rows: 1fr;
+    opacity: 1;
   }
 
   &--disable {
     opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
     pointer-events: none;
+  }
+}
+
+.children__inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  // Clipped while it grows or shrinks; once open, nothing is clipped (the items' tooltips).
+  overflow: hidden;
+
+  .children--settled & {
+    overflow: visible;
   }
 }
 

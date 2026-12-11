@@ -96,4 +96,44 @@ describe('uai-nav-tree accessibility (browser)', () => {
     await page.keyboard.press('Enter');
     expect(await page.evaluate(() => location.hash)).toBe('#destino');
   });
+
+  it('opens and closes with an animation: fast Space presses end in the last state, settled once open', async () => {
+    const page = await create(
+      `<uai-nav-tree id="p" text="Pai"><uai-nav-tree-item text="Filho"></uai-nav-tree-item></uai-nav-tree>`,
+    );
+    await focusTreeitem(page, 'p');
+    for (let i = 0; i < 3; i++) await page.keyboard.press('Space');
+    await page.waitForChanges();
+    expect(await isOpen(page, 'p')).toBe(true);
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    const settled = await page.evaluate(() =>
+      document.getElementById('p').shadowRoot.querySelector('.children').classList.contains('children--settled'),
+    );
+    expect(settled).toBe(true);
+    await page.keyboard.press('Space');
+    await page.waitForChanges();
+    expect(
+      await page.evaluate(() =>
+        document.getElementById('p').shadowRoot.querySelector('.children').hasAttribute('inert'),
+      ),
+    ).toBe(true);
+  });
+
+  it('with reduced motion, nothing animates: the group is settled at once', async () => {
+    const page = await create(
+      `<uai-nav-tree id="p" text="Pai"><uai-nav-tree-item text="Filho"></uai-nav-tree-item></uai-nav-tree>`,
+    );
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+    await page.evaluate(() => (document.getElementById('p') as any).open());
+    await page.waitForChanges();
+    const state = await page.evaluate(() => {
+      const group = document.getElementById('p').shadowRoot.querySelector('.children') as HTMLElement;
+      return {
+        settled: group.classList.contains('children--settled'),
+        transition: getComputedStyle(group).transitionProperty,
+      };
+    });
+    expect(state.settled).toBe(true);
+    expect(state.transition).toBe('none');
+  });
 });

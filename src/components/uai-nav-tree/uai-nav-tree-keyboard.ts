@@ -120,3 +120,7 @@ export function handleTreeKey(
       return false;
   }
 }
+
+/** The person asked for less motion: the opening does not animate (and nothing waits for it). */
+export const prefersReducedMotion = (): boolean =>
+  typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);

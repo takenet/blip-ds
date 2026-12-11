@@ -1,7 +1,7 @@
 import { Component, Host, Element, State, Prop, Method, Event, EventEmitter, Watch, h } from '@stencil/core';
 import { isTag } from '../../utils/tag-name';
 import { NavTreeNode } from './uai-nav-tree-header';
-import { handleTreeKey, syncTabStops } from './uai-nav-tree-keyboard';
+import { handleTreeKey, prefersReducedMotion, syncTabStops } from './uai-nav-tree-keyboard';
 
 export type UaiNavTreeCollapse = 'single' | 'multiple';
 
@@ -87,8 +87,12 @@ export class UaiNavTree {
     this.isOpen = false;
   }
 
+  /** The children finished opening: nothing is clipped any more (with reduced motion, at once). */
+  @State() settled = false;
+
   @Watch('isOpen')
   protected isOpenChanged(value?: boolean): void {
+    this.settled = Boolean(value) && prefersReducedMotion();
     this.uaiToogleChange.emit({ value: value, element: this.element });
     if (value && this.itemsGroup && this.itemsGroup.collapse == 'single') {
       this.itemsGroup.closeAll(this.numberElement);
@@ -162,11 +166,22 @@ export class UaiNavTree {
         >
           {this.navTreeChild && (
             <div
-              class={{ children: true, 'children--open': open, 'children--disable': this.disable }}
+              class={{
+                children: true,
+                'children--open': open,
+                'children--settled': open && this.settled,
+                'children--disable': this.disable,
+              }}
               role="group"
-              hidden={!open}
+              inert={!open}
+              onTransitionEnd={(event: TransitionEvent) => {
+                if (event.target === event.currentTarget && event.propertyName === 'grid-template-rows')
+                  this.settled = open;
+              }}
             >
-              <slot></slot>
+              <div class="children__inner">
+                <slot></slot>
+              </div>
             </div>
           )}
         </NavTreeNode>
