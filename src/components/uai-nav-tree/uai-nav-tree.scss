@@ -24,7 +24,7 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
   width: 100%;
   // Height from the content (owner): spacing/xs above and below, spacing/sm at the sides.
   padding: var(--uai-spacing-xs, #{$uai-spacing-xs}) $header-padding-x;
-  border-radius: var(--uai-radius-md, #{$uai-radius-md});
+  border-radius: var(--uai-radius-lg, #{$uai-radius-lg});
   // Default text and icon in content/primary (owner, item 414); the secondary text stays content/secondary.
   color: var(--uai-content-primary, #{$uai-content-primary});
   font-family: var(--uai-font-family-sans, #{$uai-font-family-sans}), sans-serif;
@@ -45,8 +45,8 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
     background-color: var(--uai-overlay-pressed, #{$uai-overlay-pressed});
   }
 
-  // Open and the current page: surface/contrast, no strong border (Figma: Evite cores soltas ou borda forte no selecionado).
-  &--open,
+  // Only the current page gets surface/contrast (no strong border); an open parent has no background, its chevron
+  // says it is open, and it is not marked when a child is selected (DS review).
   &--selected {
     background-color: var(--uai-surface-contrast, #{$uai-surface-contrast});
   }
@@ -60,14 +60,12 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
     opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
     cursor: not-allowed;
 
-    // No hover or press: the row keeps its own background (surface/contrast when open or selected).
+    // No hover or press: the row keeps its own background (surface/contrast when selected).
     &:hover,
     &:active {
       background-color: transparent;
     }
 
-    &.header--open:hover,
-    &.header--open:active,
     &.header--selected:hover,
     &.header--selected:active {
       background-color: var(--uai-surface-contrast, #{$uai-surface-contrast});
@@ -114,7 +112,8 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
 }
 
 .header__chevron {
-  --uai-icon-size: #{$icon-size};
+  // The chevron and the › in sizing/sm (16px); the node's icon in sizing/lg (24px).
+  --uai-icon-size: var(--uai-sizing-sm, #{$uai-sizing-sm});
   flex-shrink: 0;
   color: var(--uai-content-secondary, #{$uai-content-secondary});
 }
@@ -141,15 +140,15 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
   }
 }
 
-// The children: indented, with a guide line (border-width/default, border/default) at the center of the parent's icon.
+// The children: indented; each item draws its piece of the guide line (border-width/default, border/default) at the
+// center of the parent's icon, so the line runs without breaks from the first item to the last.
+$children-indent: calc(#{$header-padding-x} + #{$icon-size} / 2);
+
 .children {
   display: flex;
   flex-direction: column;
-  gap: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
-  margin-inline-start: calc(#{$header-padding-x} + #{$icon-size} / 2);
-  padding-inline-start: calc(#{$header-padding-x} + #{$icon-size} / 2 - var(--uai-spacing-3xs, #{$uai-spacing-3xs}));
-  border-inline-start: var(--uai-border-width-default, #{$uai-border-width-default}) solid
-    var(--uai-border-default, #{$uai-border-default});
+  margin-inline-start: $children-indent;
+  padding-inline-start: $children-indent;
 
   &[hidden] {
     display: none;
@@ -159,4 +158,28 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
     opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
     pointer-events: none;
   }
+}
+
+// The guide line of an item, by its place among its siblings (data-guide, set by the item): the first and the middle
+// ones run the whole height (their open children included) to reach the next; the last and an only one stop at the
+// center of their row.
+:host([data-guide]) {
+  position: relative;
+}
+
+:host([data-guide])::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(-1 * #{$children-indent});
+  border-inline-start: var(--uai-border-width-default, #{$uai-border-width-default}) solid
+    var(--uai-border-default, #{$uai-border-default});
+  content: '';
+  pointer-events: none;
+}
+
+:host([data-guide='last'])::before,
+:host([data-guide='single'])::before {
+  inset-block-end: auto;
+  // The center of the row: spacing/xs above plus half the sizing/lg icon, which is sizing/md.
+  height: var(--uai-sizing-md, #{$uai-sizing-md});
 }

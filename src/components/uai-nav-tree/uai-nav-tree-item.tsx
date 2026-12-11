@@ -112,9 +112,20 @@ export class UaiNavTreeItem {
     }
   };
 
+  /** Where the item is among its sibling items (single, first, middle or last): the piece of guide line it draws. */
+  private get guide(): 'single' | 'first' | 'middle' | 'last' {
+    const siblings = Array.from(this.element.parentElement?.children ?? []).filter((child) =>
+      isTag(child as HTMLElement, 'uai-nav-tree-item'),
+    );
+    const index = siblings.indexOf(this.element);
+    if (siblings.length <= 1) return 'single';
+    if (index === 0) return 'first';
+    return index === siblings.length - 1 ? 'last' : 'middle';
+  }
+
   render() {
     return (
-      <Host>
+      <Host data-guide={this.guide}>
         <NavTreeHeader
           level="item"
           text={this.text}

@@ -219,3 +219,18 @@ describe('tree keyboard', () => {
     expect(a.isOpen).toBe(false);
   });
 });
+
+describe('uai-nav-tree-item guide line', () => {
+  it('each item knows its place among its siblings: single, first, middle and last', async () => {
+    const page = await render(`
+      <uai-nav-tree text="A" is-open>
+        <uai-nav-tree-item id="i1" text="1"></uai-nav-tree-item>
+        <uai-nav-tree-item id="i2" text="2"></uai-nav-tree-item>
+        <uai-nav-tree-item id="i3" text="3">
+          <uai-nav-tree-item id="only" text="3.1"></uai-nav-tree-item>
+        </uai-nav-tree-item>
+      </uai-nav-tree>`);
+    const guide = (id: string) => page.body.querySelector(`#${id}`).getAttribute('data-guide');
+    expect([guide('i1'), guide('i2'), guide('i3'), guide('only')]).toEqual(['first', 'middle', 'last', 'single']);
+  });
+});
