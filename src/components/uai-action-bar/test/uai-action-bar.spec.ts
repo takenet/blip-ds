@@ -51,6 +51,27 @@ describe('uai-action-bar', () => {
     expect(page.root.shadowRoot.querySelector('.action-bar__requirement')).not.toBeNull();
   });
 
+  it('keeps a persistent polite status live region mounted and updates its announcement text', async () => {
+    const page = await newSpecPage({
+      components: [UaiActionBar],
+      html: `<uai-action-bar position="docked"></uai-action-bar>`,
+    });
+
+    const live = page.root.shadowRoot.querySelector('.action-bar__live');
+    expect(live).not.toBeNull();
+    expect(live.getAttribute('role')).toBe('status');
+    expect(live.getAttribute('aria-live')).toBe('polite');
+    expect(live.textContent).toBe('');
+
+    page.root.saving = true;
+    await page.waitForChanges();
+    expect(live.textContent).toBe('Salvando alterações');
+
+    page.root.requirementText = 'Requisitos necessários';
+    await page.waitForChanges();
+    expect(live.textContent).toBe('Requisitos necessários. Salvando alterações');
+  });
+
   it('triggers shake when requirementText appears, on primary click with requirements, and via shake() method', async () => {
     const page = await newSpecPage({
       components: [UaiActionBar],

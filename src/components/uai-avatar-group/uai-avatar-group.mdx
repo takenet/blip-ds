@@ -19,6 +19,11 @@ Espelha os 6 tamanhos oficiais do `UaiAvatar` (`micro`, `extra-small`, `small`, 
 
 <Canvas of={UaiAvatarGroupStories.Sizes} />
 
+## Acessibilidade
+
+- O container usa `role="group"` (ou `role="button"` quando `canClick` é `true`) com rótulo acessível padrão conforme `language` (`pt_BR`, `en_US` ou `es_MX`). Recomenda-se informar `ariaLabel` / `aria-label` com o contexto da tela (ex.: `"Participantes do atendimento"`).
+- O contador de excedentes expõe `aria-label` descritivo (ex.: `"+2 pessoas"` / `"+2 people"`) em vez de repetir apenas `"+N"`.
+
 ## Design
 
 - **Componente oficial (`UAI Core - Components`)**: [UaiAvatarGroup (5217:74)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5217-74)

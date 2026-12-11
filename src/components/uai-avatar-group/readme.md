@@ -13,13 +13,14 @@ Wrap the app in UaiThemeProvider.
 
 ## Properties
 
-| Property    | Attribute    | Description                                                                                 | Type                                                                            | Default      |
-| ----------- | ------------ | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------ |
-| `ariaLabel` | `aria-label` | Accessible label for the group when interactive or standalone.                              | `string`                                                                        | `null`       |
-| `canClick`  | `can-click`  | Enables interactive button semantics (role="button", keyboard Enter/Space, pointer cursor). | `boolean`                                                                       | `false`      |
-| `dataTest`  | `data-test`  | Test selector applied to the group container.                                               | `string`                                                                        | `null`       |
-| `size`      | `size`       | Avatar size: micro, extra-small, small, standard (default), large or extra-large.           | `"extra-large" \| "extra-small" \| "large" \| "micro" \| "small" \| "standard"` | `'standard'` |
-| `users`     | `users`      | List of users (JSON string or array). Displays up to 5 avatars plus a "+N" overflow pill.   | `UaiAvatarGroupUser[] \| string`                                                | `undefined`  |
+| Property    | Attribute    | Description                                                                                             | Type                                                                            | Default      |
+| ----------- | ------------ | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------ |
+| `ariaLabel` | `aria-label` | Accessible label for the group when interactive or standalone. Recommended for contextual descriptions. | `string`                                                                        | `null`       |
+| `canClick`  | `can-click`  | Enables interactive button semantics (role="button", keyboard Enter/Space, pointer cursor).             | `boolean`                                                                       | `false`      |
+| `dataTest`  | `data-test`  | Test selector applied to the group container.                                                           | `string`                                                                        | `null`       |
+| `language`  | `language`   | Language used for default accessible labels: pt_BR (default), en_US or es_MX.                           | `"en_US" \| "es_MX" \| "pt_BR"`                                                 | `'pt_BR'`    |
+| `size`      | `size`       | Avatar size: micro, extra-small, small, standard (default), large or extra-large.                       | `"extra-large" \| "extra-small" \| "large" \| "micro" \| "small" \| "standard"` | `'standard'` |
+| `users`     | `users`      | List of users (JSON string or array). Displays up to 5 avatars plus a "+N" overflow pill.               | `UaiAvatarGroupUser[] \| string`                                                | `undefined`  |
 
 
 ## Events

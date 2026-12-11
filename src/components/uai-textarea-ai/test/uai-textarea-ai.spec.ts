@@ -35,6 +35,14 @@ describe('uai-textarea-ai', () => {
     textarea.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', shiftKey: true }));
     expect(onSubmit).not.toHaveBeenCalled();
 
+    const imeComposing = new KeyboardEvent('keydown', { key: 'Enter', isComposing: true });
+    textarea.dispatchEvent(imeComposing);
+    expect(onSubmit).not.toHaveBeenCalled();
+
+    const imeKeyCode = new KeyboardEvent('keydown', { key: 'Enter', keyCode: 229 });
+    textarea.dispatchEvent(imeKeyCode);
+    expect(onSubmit).not.toHaveBeenCalled();
+
     textarea.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
     expect(onSubmit).toHaveBeenCalledTimes(1);
     expect(onSubmit.mock.calls[0][0].detail).toEqual({ value: 'Olá Brain' });

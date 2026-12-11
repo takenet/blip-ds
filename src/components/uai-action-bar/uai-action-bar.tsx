@@ -85,6 +85,12 @@ export class UaiActionBar {
     this.syncScrollState();
   }
 
+  @Watch('scrollContainer')
+  protected scrollContainerChanged(): void {
+    this.attachScrollListeners();
+    this.syncScrollState();
+  }
+
   @Watch('requirementText')
   protected requirementTextChanged(newValue?: string, oldValue?: string): void {
     if (newValue && newValue !== oldValue) {
@@ -199,9 +205,13 @@ export class UaiActionBar {
               </uai-button>
             )}
 
+            <span class="action-bar__live" role="status" aria-live="polite">
+              {[this.requirementText, this.saving ? this.savingText : ''].filter(Boolean).join('. ')}
+            </span>
+
             <slot name="status">
               {this.requirementText && (
-                <span class="action-bar__requirement" role="status" aria-live="polite">
+                <span class="action-bar__requirement">
                   <uai-icon name="warning" size="medium" aria-hidden="true"></uai-icon>
                   <span>{this.requirementText}</span>
                 </span>
@@ -210,7 +220,7 @@ export class UaiActionBar {
               {this.updatedText && <span class="action-bar__meta">{this.updatedText}</span>}
 
               {this.saving && (
-                <span class="action-bar__saving" role="status" aria-live="polite">
+                <span class="action-bar__saving">
                   <span class="action-bar__spinner" aria-hidden="true"></span>
                   <span>{this.savingText}</span>
                 </span>

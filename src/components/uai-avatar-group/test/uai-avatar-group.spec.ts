@@ -24,6 +24,17 @@ describe('uai-avatar-group', () => {
     const overflow = page.root.shadowRoot.querySelector('.avatar-group__overflow');
     expect(overflow).not.toBeNull();
     expect(overflow.textContent).toBe('+2');
+    expect(overflow.getAttribute('aria-label')).toBe('+2 pessoas');
+    expect(page.root.shadowRoot.querySelector('.avatar-group').getAttribute('aria-label')).toBe('Grupo de avatares');
+
+    page.root.language = 'en_US';
+    await page.waitForChanges();
+    expect(overflow.getAttribute('aria-label')).toBe('+2 people');
+    expect(page.root.shadowRoot.querySelector('.avatar-group').getAttribute('aria-label')).toBe('Avatar group');
+
+    page.root.ariaLabel = 'Membros da equipe';
+    await page.waitForChanges();
+    expect(page.root.shadowRoot.querySelector('.avatar-group').getAttribute('aria-label')).toBe('Membros da equipe');
   });
 
   it('accepts users as a JSON string and omits overflow when <= 5', async () => {
