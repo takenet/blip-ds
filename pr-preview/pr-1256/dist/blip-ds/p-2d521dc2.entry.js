@@ -1,1 +1,0 @@
-import{r as d,h as e}from"./p-DUwG7Zwx.js";const r=class{constructor(e){d(this,e)}render(){return e("bds-grid",{key:"b720023d5a70e38815ef27fb71603fd7eabe92b0"},e("slot",{key:"ba7b200f51e5ec67ff894c7d1579a65d51295add"}))}};export{r as bds_card_body}

@@ -1,1 +1,0 @@
-import{U as s,d as o}from"./p-etFK0sDb.js";const t=s,p=o;export{t as UaiSwitch,p as defineCustomElement}
