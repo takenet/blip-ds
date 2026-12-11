@@ -9,7 +9,7 @@ const CardTitle = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h("bds-typo", { key: 'db31e7efe02f627a110b762f7add32976eae4fca', variant: "fs-20", tag: "h4", margin: false, bold: "bold" }, this.text));
+        return (index.h("bds-typo", { key: '5bc21d659cefff57410c2a3a5d78a7d9d3a11250', variant: "fs-20", tag: "h4", margin: false, bold: "bold" }, this.text));
     }
 };
 CardTitle.style = cardTitleCss();

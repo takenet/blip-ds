@@ -8,7 +8,7 @@ const MenuListItem = class {
     }
     render() {
         const color = this.color || 'currentColor';
-        return (h(Host, { key: '0b0cfb7101e2c53c7f563f0252e9539d643a9f48', role: "button" }, h("div", { key: '8450ada93941be3be049e1e5b7018eda88b78231', class: "menu-list-item" }, h("bds-icon", { key: 'c02558c7c52dbe244a202d526b83bc303a874219', color: color, name: this.icon }), h("bds-typo", { key: '651fb8a1a620cb8ffc64b6275f62fc4f1d0c9320', class: "menu-list-item__text", variant: "fs-10" }, h("slot", { key: '1e38c8566b004b7978a54174abb1886e2c88efb1' })))));
+        return (h(Host, { key: '702af7708a41480affa330461ddc9a8ec607a791', role: "button" }, h("div", { key: '01ae9fd8c481d1b1c96465cb388190adc7293507', class: "menu-list-item" }, h("bds-icon", { key: 'a2b835a03d330bfc77cc55836ee7afdcbbfd34b9', color: color, name: this.icon }), h("bds-typo", { key: '01cf62460c32ddf6850fc5e178e3a770eaa80ef9', class: "menu-list-item__text", variant: "fs-10" }, h("slot", { key: 'e27520c1976e0897a6b25154e9f0c409cff62dae' })))));
     }
 };
 MenuListItem.style = menuListItemCss();

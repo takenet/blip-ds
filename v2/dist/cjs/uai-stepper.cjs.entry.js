@@ -91,7 +91,7 @@ const UaiStepper = class {
         this.steps.forEach((step) => (step.completed = false));
     }
     render() {
-        return (index.h(index.Host, { key: 'c7fc59e503fc3c0671f0bfcde092142263c8965e', role: "list" }, index.h("slot", { key: '980d5f6b43c54fa55e341bb8f1da6fd5ce37560f', onSlotchange: this.syncSteps })));
+        return (index.h(index.Host, { key: 'd9d0f08aa8c89725fe654bf230f0c1c34b48fe78', role: "list" }, index.h("slot", { key: 'e3b4ed8d9dbe4a8144fed86a70d23a68c1da2b60', onSlotchange: this.syncSteps })));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

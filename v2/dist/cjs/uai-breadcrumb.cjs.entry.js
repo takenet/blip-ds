@@ -226,7 +226,7 @@ const UaiBreadcrumb = class {
     render() {
         const collapsed = this.wrapItems && this.parsedItems.length > 3;
         const last = this.parsedItems.length - 1;
-        return (index.h(index.Host, { key: '6cd5b0bfcd824a2973e0414ffe8eba3286a5a3c7' }, this.parsedItems.length === 0 ? (index.h("uai-typo", { class: "breadcrumb__empty", variant: "body-base", margin: false }, this.texts.empty)) : (index.h("nav", { "aria-label": this.texts.navigation }, index.h("ol", { class: "breadcrumb__list" }, collapsed
+        return (index.h(index.Host, { key: '42a0fdfecce26743c4e2f9370ac6e43f2676db38' }, this.parsedItems.length === 0 ? (index.h("uai-typo", { class: "breadcrumb__empty", variant: "body-base", margin: false }, this.texts.empty)) : (index.h("nav", { "aria-label": this.texts.navigation }, index.h("ol", { class: "breadcrumb__list" }, collapsed
             ? [
                 this.renderItem(this.parsedItems[0], 0),
                 this.renderCollapsed(),
