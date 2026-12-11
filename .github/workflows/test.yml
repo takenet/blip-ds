@@ -36,6 +36,7 @@ jobs:
         run: |
           npm run eslint
           npm run lint:uai-tokens
+          npm run code-connect:test
 
       # Tests currently using https://github.com/stenciljs/core/issues/6157 workaround
       # This may be slower than expected

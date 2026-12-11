@@ -1,0 +1,113 @@
+@use '../../globals/helpers' as *;
+
+:host {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.action-bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uai-spacing-md, #{$uai-spacing-md});
+  width: 100%;
+  max-width: var(--uai-width-content, #{$uai-width-content});
+  font-family: var(--uai-font-family-sans, #{$uai-font-family-sans}), sans-serif;
+  font-size: var(--uai-body-base-font-size, #{$uai-body-base-font-size});
+  line-height: var(--uai-body-base-line-height, #{$uai-body-base-line-height});
+  @include uai-transition(box-shadow, fast);
+
+  &--floating {
+    position: fixed;
+    bottom: var(--uai-spacing-md, #{$uai-spacing-md});
+    z-index: var(--uai-layer-navigation-overlay, #{$uai-layer-navigation-overlay});
+    padding: var(--uai-spacing-lg, #{$uai-spacing-lg});
+    border: var(--uai-border-width-default, #{$uai-border-width-default}) solid
+      var(--uai-border-default, #{$uai-border-default});
+    border-radius: var(--uai-radius-xl, #{$uai-radius-xl});
+    background-color: var(--uai-surface-paper, #{$uai-surface-paper});
+    box-shadow: var(--uai-elevation-dialog, #{$uai-elevation-dialog});
+  }
+
+  &--docked {
+    position: relative;
+    padding: var(--uai-spacing-md, #{$uai-spacing-md}) var(--uai-spacing-lg, #{$uai-spacing-lg});
+    border: var(--uai-border-width-none, #{$uai-border-width-none}) solid transparent;
+    border-radius: var(--uai-radius-none, #{$uai-radius-none});
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.action-bar__left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uai-spacing-md, #{$uai-spacing-md});
+  min-width: 0;
+}
+
+.action-bar__requirement {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
+  color: var(--uai-feedback-error, #{$uai-feedback-error});
+  white-space: nowrap;
+}
+
+.action-bar__meta,
+.action-bar__saving {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
+  color: var(--uai-content-secondary, #{$uai-content-secondary});
+  white-space: nowrap;
+}
+
+.action-bar__spinner {
+  box-sizing: border-box;
+  width: var(--uai-sizing-sm, #{$uai-sizing-sm});
+  height: var(--uai-sizing-sm, #{$uai-sizing-sm});
+  border: var(--uai-border-width-thick, #{$uai-border-width-thick}) solid
+    var(--uai-border-default, #{$uai-border-default});
+  border-top-color: var(--uai-content-primary, #{$uai-content-primary});
+  border-radius: var(--uai-radius-full, #{$uai-radius-full});
+  animation: uai-action-bar-spin var(--uai-duration-loop, #{$uai-duration-loop}) linear infinite;
+
+  @include uai-reduced-motion {
+    animation: none;
+  }
+}
+
+.action-bar__actions {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
+}
+
+@keyframes uai-action-bar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: $uai-breakpoint-sm) {
+  .action-bar {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .action-bar__actions {
+    flex: 1 0 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (forced-colors: active) {
+  .action-bar--floating {
+    border-color: CanvasText;
+  }
+}

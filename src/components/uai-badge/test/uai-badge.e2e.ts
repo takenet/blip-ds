@@ -2,7 +2,7 @@ import { E2EPage, newE2EPage } from '@stencil/core/testing';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
-const colors = ['system', 'danger', 'warning', 'success', 'neutral'];
+const colors = ['danger', 'warning', 'success', 'neutral'];
 const shapes = ['circle', 'triangle', 'triangle-reverse', 'polygon', 'square'];
 const tokens = ['uai-colors.css', 'uai-dimensions.css', 'uai-typography.css', 'uai-motion.css']
   .map((file) => readFileSync(join(process.cwd(), 'node_modules/blip-tokens/build/css', file), 'utf8'))
@@ -16,21 +16,34 @@ async function fixture(content: string, theme = 'light'): Promise<E2EPage> {
 }
 
 describe('uai-badge browser contract', () => {
-  it.each(['light', 'dark'])('uses the button primary pair for the default system color in %s', async (theme) => {
-    const page = await fixture('<uai-badge number="12"></uai-badge><uai-button>Action</uai-button>', theme);
+  it.each(['light', 'dark'])('binds Figma subtle and inverse semantic token pairs in %s', async (theme) => {
+    const page = await fixture(
+      `<div id="probes">
+        <span data-probe="danger-bg" style="background: var(--uai-feedback-error-subtle); color: var(--uai-content-primary)"></span>
+        <span data-probe="warning-bg" style="background: var(--uai-feedback-warning-subtle); color: var(--uai-content-primary)"></span>
+        <span data-probe="success-bg" style="background: var(--uai-feedback-success-subtle); color: var(--uai-content-primary)"></span>
+        <span data-probe="neutral-bg" style="background: var(--uai-surface-inverse); color: var(--uai-content-inverse)"></span>
+      </div>` + colors.map((color) => `<uai-badge color="${color}" number="12"></uai-badge>`).join(''),
+      theme,
+    );
     try {
-      const actual = await page.evaluate(() => {
-        const badge = document.querySelector('uai-badge').shadowRoot;
-        const button = document.querySelector('uai-button').shadowRoot.querySelector('.button');
-        return {
-          badgeBackground: getComputedStyle(badge.querySelector('.badge__shape')).backgroundColor,
-          badgeForeground: getComputedStyle(badge.querySelector('.badge')).color,
-          buttonBackground: getComputedStyle(button).backgroundColor,
-          buttonForeground: getComputedStyle(button).color,
-        };
-      });
-      expect(actual.badgeBackground).toBe(actual.buttonBackground);
-      expect(actual.badgeForeground).toBe(actual.buttonForeground);
+      const actual = await page.evaluate(() =>
+        ['danger', 'warning', 'success', 'neutral'].map((color) => {
+          const badge = document.querySelector(`uai-badge[color="${color}"]`).shadowRoot;
+          const probe = document.querySelector(`[data-probe="${color}-bg"]`);
+          return {
+            color,
+            badgeBg: getComputedStyle(badge.querySelector('.badge__shape')).backgroundColor,
+            badgeFg: getComputedStyle(badge.querySelector('.badge')).color,
+            expectedBg: getComputedStyle(probe).backgroundColor,
+            expectedFg: getComputedStyle(probe).color,
+          };
+        }),
+      );
+      for (const entry of actual) {
+        expect(entry.badgeBg).toBe(entry.expectedBg);
+        expect(entry.badgeFg).toBe(entry.expectedFg);
+      }
     } finally {
       await page.close();
     }
@@ -40,7 +53,7 @@ describe('uai-badge browser contract', () => {
     const page = await fixture('<uai-badge data-test="indicator" aria-label="Novas mensagens"></uai-badge>');
     try {
       const badge = await page.find('uai-badge');
-      expect(await badge.getProperty('color')).toBe('system');
+      expect(await badge.getProperty('color')).toBe('neutral');
       expect(await badge.getProperty('shape')).toBe('circle');
       expect(await badge.getProperty('icon')).toBeNull();
       expect(await badge.getProperty('number')).toBeUndefined();

@@ -111,7 +111,9 @@ import { UaiAccordionBody as UaiAccordionBodyElement, defineCustomElement as def
 import { UaiAccordionGroup as UaiAccordionGroupElement, defineCustomElement as defineUaiAccordionGroup } from "blip-ds/dist/components/uai-accordion-group.js";
 import { UaiAccordionHeader as UaiAccordionHeaderElement, defineCustomElement as defineUaiAccordionHeader } from "blip-ds/dist/components/uai-accordion-header.js";
 import { UaiAccordion as UaiAccordionElement, defineCustomElement as defineUaiAccordion } from "blip-ds/dist/components/uai-accordion.js";
+import { UaiActionBar as UaiActionBarElement, defineCustomElement as defineUaiActionBar } from "blip-ds/dist/components/uai-action-bar.js";
 import { UaiAutocomplete as UaiAutocompleteElement, defineCustomElement as defineUaiAutocomplete } from "blip-ds/dist/components/uai-autocomplete.js";
+import { UaiAvatarGroup as UaiAvatarGroupElement, defineCustomElement as defineUaiAvatarGroup } from "blip-ds/dist/components/uai-avatar-group.js";
 import { UaiAvatar as UaiAvatarElement, defineCustomElement as defineUaiAvatar } from "blip-ds/dist/components/uai-avatar.js";
 import { UaiBadge as UaiBadgeElement, defineCustomElement as defineUaiBadge } from "blip-ds/dist/components/uai-badge.js";
 import { UaiBanner as UaiBannerElement, defineCustomElement as defineUaiBanner } from "blip-ds/dist/components/uai-banner.js";
@@ -129,6 +131,7 @@ import { UaiCheckbox as UaiCheckboxElement, defineCustomElement as defineUaiChec
 import { UaiChipTag as UaiChipTagElement, defineCustomElement as defineUaiChipTag } from "blip-ds/dist/components/uai-chip-tag.js";
 import { UaiDatepicker as UaiDatepickerElement, defineCustomElement as defineUaiDatepicker } from "blip-ds/dist/components/uai-datepicker.js";
 import { UaiDialog as UaiDialogElement, defineCustomElement as defineUaiDialog } from "blip-ds/dist/components/uai-dialog.js";
+import { UaiDivider as UaiDividerElement, defineCustomElement as defineUaiDivider } from "blip-ds/dist/components/uai-divider.js";
 import { UaiDropdown as UaiDropdownElement, defineCustomElement as defineUaiDropdown } from "blip-ds/dist/components/uai-dropdown.js";
 import { UaiEmoji as UaiEmojiElement, defineCustomElement as defineUaiEmoji } from "blip-ds/dist/components/uai-emoji.js";
 import { UaiEmptyState as UaiEmptyStateElement, defineCustomElement as defineUaiEmptyState } from "blip-ds/dist/components/uai-empty-state.js";
@@ -177,6 +180,7 @@ import { UaiTableHeader as UaiTableHeaderElement, defineCustomElement as defineU
 import { UaiTableRow as UaiTableRowElement, defineCustomElement as defineUaiTableRow } from "blip-ds/dist/components/uai-table-row.js";
 import { UaiTableTh as UaiTableThElement, defineCustomElement as defineUaiTableTh } from "blip-ds/dist/components/uai-table-th.js";
 import { UaiTable as UaiTableElement, defineCustomElement as defineUaiTable } from "blip-ds/dist/components/uai-table.js";
+import { UaiTextareaAi as UaiTextareaAiElement, defineCustomElement as defineUaiTextareaAi } from "blip-ds/dist/components/uai-textarea-ai.js";
 import { UaiTextarea as UaiTextareaElement, defineCustomElement as defineUaiTextarea } from "blip-ds/dist/components/uai-textarea.js";
 import { UaiThemeProvider as UaiThemeProviderElement, defineCustomElement as defineUaiThemeProvider } from "blip-ds/dist/components/uai-theme-provider.js";
 import { UaiToastContainer as UaiToastContainerElement, defineCustomElement as defineUaiToastContainer } from "blip-ds/dist/components/uai-toast-container.js";
@@ -1182,6 +1186,18 @@ export const UaiAccordionHeader = createComponent({
     defineCustomElement: defineUaiAccordionHeader,
     transformTag
 });
+export const UaiActionBar = createComponent({
+    tagName: 'uai-action-bar',
+    elementClass: UaiActionBarElement,
+    react: React,
+    events: {
+        onUaiCancel: 'uaiCancel',
+        onUaiSecondaryAction: 'uaiSecondaryAction',
+        onUaiPrimaryAction: 'uaiPrimaryAction'
+    },
+    defineCustomElement: defineUaiActionBar,
+    transformTag
+});
 export const UaiAutocomplete = createComponent({
     tagName: 'uai-autocomplete',
     elementClass: UaiAutocompleteElement,
@@ -1207,6 +1223,14 @@ export const UaiAvatar = createComponent({
         onUaiImageUpload: 'uaiImageUpload'
     },
     defineCustomElement: defineUaiAvatar,
+    transformTag
+});
+export const UaiAvatarGroup = createComponent({
+    tagName: 'uai-avatar-group',
+    elementClass: UaiAvatarGroupElement,
+    react: React,
+    events: { onUaiClickAvatarGroup: 'uaiClickAvatarGroup' },
+    defineCustomElement: defineUaiAvatarGroup,
     transformTag
 });
 export const UaiBadge = createComponent({
@@ -1349,6 +1373,14 @@ export const UaiDialog = createComponent({
     react: React,
     events: { onUaiDialogChanged: 'uaiDialogChanged' },
     defineCustomElement: defineUaiDialog,
+    transformTag
+});
+export const UaiDivider = createComponent({
+    tagName: 'uai-divider',
+    elementClass: UaiDividerElement,
+    react: React,
+    events: {},
+    defineCustomElement: defineUaiDivider,
     transformTag
 });
 export const UaiDropdown = createComponent({
@@ -1835,6 +1867,17 @@ export const UaiTextarea = createComponent({
         onUaiKeyDownBackspace: 'uaiKeyDownBackspace'
     },
     defineCustomElement: defineUaiTextarea,
+    transformTag
+});
+export const UaiTextareaAi = createComponent({
+    tagName: 'uai-textarea-ai',
+    elementClass: UaiTextareaAiElement,
+    react: React,
+    events: {
+        onUaiInput: 'uaiInput',
+        onUaiSubmit: 'uaiSubmit'
+    },
+    defineCustomElement: defineUaiTextareaAi,
     transformTag
 });
 export const UaiThemeProvider = createComponent({

@@ -1,5 +1,5 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
-import { type AutocompleteChangeEventDetail, type AutocompleteMultiSelectedChangeEventDetail, type AutocompleteSelectedChangeEventDetail, type BdsAccordionCustomEvent, type BdsAccordionGroupCustomEvent, type BdsAlertCustomEvent, type BdsAutocompleteCustomEvent, type BdsAvatarCustomEvent, type BdsAvatarGroupCustomEvent, type BdsBannerCustomEvent, type BdsBannerLinkCustomEvent, type BdsButtonCustomEvent, type BdsButtonGroupCustomEvent, type BdsButtonIconCustomEvent, type BdsCardCustomEvent, type BdsCarouselCustomEvent, type BdsCheckboxCustomEvent, type BdsChipClickableCustomEvent, type BdsChipCustomEvent, type BdsChipSelectedCustomEvent, type BdsDataTableCustomEvent, type BdsDatepickerCustomEvent, type BdsDatepickerPeriodCustomEvent, type BdsDatepickerSingleCustomEvent, type BdsDropdownCustomEvent, type BdsInputChipsCustomEvent, type BdsInputCustomEvent, type BdsInputEditableCustomEvent, type BdsInputPasswordCustomEvent, type BdsInputPhoneNumberCustomEvent, type BdsListCustomEvent, type BdsListItemCustomEvent, type BdsMenuCustomEvent, type BdsModalCustomEvent, type BdsNavTreeCustomEvent, type BdsNavTreeGroupCustomEvent, type BdsNavTreeItemCustomEvent, type BdsPaginationCustomEvent, type BdsRadioCustomEvent, type BdsRadioGroupCustomEvent, type BdsRichTextCustomEvent, type BdsSelectChipsCustomEvent, type BdsSelectCustomEvent, type BdsSelectOptionCustomEvent, type BdsSidebarCustomEvent, type BdsSliderCustomEvent, type BdsSwitchCustomEvent, type BdsTabCustomEvent, type BdsTabGroupCustomEvent, type BdsTabItemCustomEvent, type BdsTabsCustomEvent, type BdsToastCustomEvent, type BdsUploadCustomEvent, type InputEditableEventDetail, type Itens, type Overflow, type SelectChangeEvent, type SelectChangeEventDetail, type TypeList, type UaiAccordionCustomEvent, type UaiAccordionGroupCustomEvent, type UaiAppliedFilters, type UaiAutocompleteChange, type UaiAutocompleteCustomEvent, type UaiAutocompleteMultiselectedChange, type UaiAutocompleteSelectedChange, type UaiAvatarCustomEvent, type UaiBannerCustomEvent, type UaiBarChartCustomEvent, type UaiBarChartItem, type UaiBreadcrumbCustomEvent, type UaiBreadcrumbEditDetail, type UaiBreadcrumbItem, type UaiButtonCustomEvent, type UaiButtonGroupCustomEvent, type UaiButtonGroupSelectedDetail, type UaiCardCustomEvent, type UaiCheckboxCustomEvent, type UaiDatepickerConclude, type UaiDatepickerCustomEvent, type UaiDialogCustomEvent, type UaiDropdownCustomEvent, type UaiFilterBarCustomEvent, type UaiGridAddDetail, type UaiGridCustomEvent, type UaiGridReorderDetail, type UaiIconButtonCustomEvent, type UaiInputChipsChange, type UaiInputChipsCustomEvent, type UaiInputCustomEvent, type UaiInputDateCustomEvent, type UaiInputEditableCustomEvent, type UaiInputEditableEventDetail, type UaiInputPasswordCustomEvent, type UaiInputPhoneCustomEvent, type UaiInputTimeCustomEvent, type UaiLineChartCustomEvent, type UaiLineChartDatum, type UaiListActionButtonDetail, type UaiListChangeDetail, type UaiListCustomEvent, type UaiListItemCheckedDetail, type UaiListItemCustomEvent, type UaiModalCustomEvent, type UaiPageHeaderCustomEvent, type UaiPaginationCustomEvent, type UaiPhoneNumberChange, type UaiRadioCustomEvent, type UaiRadioGroupCustomEvent, type UaiRichTextCustomEvent, type UaiSelectChange, type UaiSelectCustomEvent, type UaiStepCustomEvent, type UaiStepperCustomEvent, type UaiSwitchCustomEvent, type UaiTabGroupCustomEvent, type UaiTabItemCustomEvent, type UaiTableRowCustomEvent, type UaiTableSortDirection, type UaiTableThCustomEvent, type UaiTextareaCustomEvent, type UaiToastCloseReason, type UaiToastCustomEvent, type stateSelect } from "blip-ds";
+import { type AutocompleteChangeEventDetail, type AutocompleteMultiSelectedChangeEventDetail, type AutocompleteSelectedChangeEventDetail, type BdsAccordionCustomEvent, type BdsAccordionGroupCustomEvent, type BdsAlertCustomEvent, type BdsAutocompleteCustomEvent, type BdsAvatarCustomEvent, type BdsAvatarGroupCustomEvent, type BdsBannerCustomEvent, type BdsBannerLinkCustomEvent, type BdsButtonCustomEvent, type BdsButtonGroupCustomEvent, type BdsButtonIconCustomEvent, type BdsCardCustomEvent, type BdsCarouselCustomEvent, type BdsCheckboxCustomEvent, type BdsChipClickableCustomEvent, type BdsChipCustomEvent, type BdsChipSelectedCustomEvent, type BdsDataTableCustomEvent, type BdsDatepickerCustomEvent, type BdsDatepickerPeriodCustomEvent, type BdsDatepickerSingleCustomEvent, type BdsDropdownCustomEvent, type BdsInputChipsCustomEvent, type BdsInputCustomEvent, type BdsInputEditableCustomEvent, type BdsInputPasswordCustomEvent, type BdsInputPhoneNumberCustomEvent, type BdsListCustomEvent, type BdsListItemCustomEvent, type BdsMenuCustomEvent, type BdsModalCustomEvent, type BdsNavTreeCustomEvent, type BdsNavTreeGroupCustomEvent, type BdsNavTreeItemCustomEvent, type BdsPaginationCustomEvent, type BdsRadioCustomEvent, type BdsRadioGroupCustomEvent, type BdsRichTextCustomEvent, type BdsSelectChipsCustomEvent, type BdsSelectCustomEvent, type BdsSelectOptionCustomEvent, type BdsSidebarCustomEvent, type BdsSliderCustomEvent, type BdsSwitchCustomEvent, type BdsTabCustomEvent, type BdsTabGroupCustomEvent, type BdsTabItemCustomEvent, type BdsTabsCustomEvent, type BdsToastCustomEvent, type BdsUploadCustomEvent, type InputEditableEventDetail, type Itens, type Overflow, type SelectChangeEvent, type SelectChangeEventDetail, type TypeList, type UaiAccordionCustomEvent, type UaiAccordionGroupCustomEvent, type UaiActionBarCustomEvent, type UaiAppliedFilters, type UaiAutocompleteChange, type UaiAutocompleteCustomEvent, type UaiAutocompleteMultiselectedChange, type UaiAutocompleteSelectedChange, type UaiAvatarCustomEvent, type UaiAvatarGroupCustomEvent, type UaiBannerCustomEvent, type UaiBarChartCustomEvent, type UaiBarChartItem, type UaiBreadcrumbCustomEvent, type UaiBreadcrumbEditDetail, type UaiBreadcrumbItem, type UaiButtonCustomEvent, type UaiButtonGroupCustomEvent, type UaiButtonGroupSelectedDetail, type UaiCardCustomEvent, type UaiCheckboxCustomEvent, type UaiDatepickerConclude, type UaiDatepickerCustomEvent, type UaiDialogCustomEvent, type UaiDropdownCustomEvent, type UaiFilterBarCustomEvent, type UaiGridAddDetail, type UaiGridCustomEvent, type UaiGridReorderDetail, type UaiIconButtonCustomEvent, type UaiInputChipsChange, type UaiInputChipsCustomEvent, type UaiInputCustomEvent, type UaiInputDateCustomEvent, type UaiInputEditableCustomEvent, type UaiInputEditableEventDetail, type UaiInputPasswordCustomEvent, type UaiInputPhoneCustomEvent, type UaiInputTimeCustomEvent, type UaiLineChartCustomEvent, type UaiLineChartDatum, type UaiListActionButtonDetail, type UaiListChangeDetail, type UaiListCustomEvent, type UaiListItemCheckedDetail, type UaiListItemCustomEvent, type UaiModalCustomEvent, type UaiPageHeaderCustomEvent, type UaiPaginationCustomEvent, type UaiPhoneNumberChange, type UaiRadioCustomEvent, type UaiRadioGroupCustomEvent, type UaiRichTextCustomEvent, type UaiSelectChange, type UaiSelectCustomEvent, type UaiStepCustomEvent, type UaiStepperCustomEvent, type UaiSwitchCustomEvent, type UaiTabGroupCustomEvent, type UaiTabItemCustomEvent, type UaiTableRowCustomEvent, type UaiTableSortDirection, type UaiTableThCustomEvent, type UaiTextareaAiCustomEvent, type UaiTextareaCustomEvent, type UaiToastCloseReason, type UaiToastCustomEvent, type stateSelect } from "blip-ds";
 import type { Components } from "blip-ds/dist/components";
 import { BdsAccordionBody as BdsAccordionBodyElement } from "blip-ds/dist/components/bds-accordion-body.js";
 import { BdsAccordionGroup as BdsAccordionGroupElement } from "blip-ds/dist/components/bds-accordion-group.js";
@@ -110,7 +110,9 @@ import { UaiAccordionBody as UaiAccordionBodyElement } from "blip-ds/dist/compon
 import { UaiAccordionGroup as UaiAccordionGroupElement } from "blip-ds/dist/components/uai-accordion-group.js";
 import { UaiAccordionHeader as UaiAccordionHeaderElement } from "blip-ds/dist/components/uai-accordion-header.js";
 import { UaiAccordion as UaiAccordionElement } from "blip-ds/dist/components/uai-accordion.js";
+import { UaiActionBar as UaiActionBarElement } from "blip-ds/dist/components/uai-action-bar.js";
 import { UaiAutocomplete as UaiAutocompleteElement } from "blip-ds/dist/components/uai-autocomplete.js";
+import { UaiAvatarGroup as UaiAvatarGroupElement } from "blip-ds/dist/components/uai-avatar-group.js";
 import { UaiAvatar as UaiAvatarElement } from "blip-ds/dist/components/uai-avatar.js";
 import { UaiBadge as UaiBadgeElement } from "blip-ds/dist/components/uai-badge.js";
 import { UaiBanner as UaiBannerElement } from "blip-ds/dist/components/uai-banner.js";
@@ -128,6 +130,7 @@ import { UaiCheckbox as UaiCheckboxElement } from "blip-ds/dist/components/uai-c
 import { UaiChipTag as UaiChipTagElement } from "blip-ds/dist/components/uai-chip-tag.js";
 import { UaiDatepicker as UaiDatepickerElement } from "blip-ds/dist/components/uai-datepicker.js";
 import { UaiDialog as UaiDialogElement } from "blip-ds/dist/components/uai-dialog.js";
+import { UaiDivider as UaiDividerElement } from "blip-ds/dist/components/uai-divider.js";
 import { UaiDropdown as UaiDropdownElement } from "blip-ds/dist/components/uai-dropdown.js";
 import { UaiEmoji as UaiEmojiElement } from "blip-ds/dist/components/uai-emoji.js";
 import { UaiEmptyState as UaiEmptyStateElement } from "blip-ds/dist/components/uai-empty-state.js";
@@ -176,6 +179,7 @@ import { UaiTableHeader as UaiTableHeaderElement } from "blip-ds/dist/components
 import { UaiTableRow as UaiTableRowElement } from "blip-ds/dist/components/uai-table-row.js";
 import { UaiTableTh as UaiTableThElement } from "blip-ds/dist/components/uai-table-th.js";
 import { UaiTable as UaiTableElement } from "blip-ds/dist/components/uai-table.js";
+import { UaiTextareaAi as UaiTextareaAiElement } from "blip-ds/dist/components/uai-textarea-ai.js";
 import { UaiTextarea as UaiTextareaElement } from "blip-ds/dist/components/uai-textarea.js";
 import { UaiThemeProvider as UaiThemeProviderElement } from "blip-ds/dist/components/uai-theme-provider.js";
 import { UaiToastContainer as UaiToastContainerElement } from "blip-ds/dist/components/uai-toast-container.js";
@@ -715,6 +719,12 @@ export type UaiAccordionGroupEvents = {
 export declare const UaiAccordionGroup: StencilReactComponent<UaiAccordionGroupElement, UaiAccordionGroupEvents, Components.UaiAccordionGroup>;
 export type UaiAccordionHeaderEvents = NonNullable<unknown>;
 export declare const UaiAccordionHeader: StencilReactComponent<UaiAccordionHeaderElement, UaiAccordionHeaderEvents, Components.UaiAccordionHeader>;
+export type UaiActionBarEvents = {
+    onUaiCancel: EventName<UaiActionBarCustomEvent<void>>;
+    onUaiSecondaryAction: EventName<UaiActionBarCustomEvent<void>>;
+    onUaiPrimaryAction: EventName<UaiActionBarCustomEvent<void>>;
+};
+export declare const UaiActionBar: StencilReactComponent<UaiActionBarElement, UaiActionBarEvents, Components.UaiActionBar>;
 export type UaiAutocompleteEvents = {
     onUaiChange: EventName<UaiAutocompleteCustomEvent<UaiAutocompleteChange>>;
     onUaiSelectedChange: EventName<UaiAutocompleteCustomEvent<UaiAutocompleteSelectedChange>>;
@@ -730,6 +740,10 @@ export type UaiAvatarEvents = {
     onUaiImageUpload: EventName<UaiAvatarCustomEvent<string>>;
 };
 export declare const UaiAvatar: StencilReactComponent<UaiAvatarElement, UaiAvatarEvents, Components.UaiAvatar>;
+export type UaiAvatarGroupEvents = {
+    onUaiClickAvatarGroup: EventName<UaiAvatarGroupCustomEvent<PointerEvent | KeyboardEvent>>;
+};
+export declare const UaiAvatarGroup: StencilReactComponent<UaiAvatarGroupElement, UaiAvatarGroupEvents, Components.UaiAvatarGroup>;
 export type UaiBadgeEvents = NonNullable<unknown>;
 export declare const UaiBadge: StencilReactComponent<UaiBadgeElement, UaiBadgeEvents, Components.UaiBadge>;
 export type UaiBannerEvents = {
@@ -795,6 +809,8 @@ export type UaiDialogEvents = {
     }>>;
 };
 export declare const UaiDialog: StencilReactComponent<UaiDialogElement, UaiDialogEvents, Components.UaiDialog>;
+export type UaiDividerEvents = NonNullable<unknown>;
+export declare const UaiDivider: StencilReactComponent<UaiDividerElement, UaiDividerEvents, Components.UaiDivider>;
 export type UaiDropdownEvents = {
     onUaiToggle: EventName<UaiDropdownCustomEvent<{
         value: boolean;
@@ -1075,6 +1091,15 @@ export type UaiTextareaEvents = {
     }>>;
 };
 export declare const UaiTextarea: StencilReactComponent<UaiTextareaElement, UaiTextareaEvents, Components.UaiTextarea>;
+export type UaiTextareaAiEvents = {
+    onUaiInput: EventName<UaiTextareaAiCustomEvent<{
+        value: string;
+    }>>;
+    onUaiSubmit: EventName<UaiTextareaAiCustomEvent<{
+        value: string;
+    }>>;
+};
+export declare const UaiTextareaAi: StencilReactComponent<UaiTextareaAiElement, UaiTextareaAiEvents, Components.UaiTextareaAi>;
 export type UaiThemeProviderEvents = NonNullable<unknown>;
 export declare const UaiThemeProvider: StencilReactComponent<UaiThemeProviderElement, UaiThemeProviderEvents, Components.UaiThemeProvider>;
 export type UaiToastEvents = {

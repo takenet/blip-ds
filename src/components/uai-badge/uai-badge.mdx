@@ -34,7 +34,7 @@ As seis props herdadas mantêm nomes, tipos e defaults. `ariaLabel` é uma exten
 
 | Prop React | Atributo HTML | Tipo / valores documentados | Default |
 | --- | --- | --- | --- |
-| `color` | `color` | `string`: `system`, `danger`, `warning`, `success`, `neutral` | `'system'` |
+| `color` | `color` | `string`: `danger`, `warning`, `success`, `neutral` | `'neutral'` |
 | `shape` | `shape` | `circle`, `triangle`, `triangle-reverse`, `polygon`, `square` | `'circle'` |
 | `icon` | `icon` | `string`: nome UAI conhecido ou nome legado | `null` |
 | `number` | `number` | `number`; `null` também é tratado como ausência | `undefined` |
@@ -98,7 +98,7 @@ O contrato abaixo é coberto por `test/uai-badge.spec.ts` e `test/uai-badge.e2e.
 | Atualizações usam os valores atuais, sem modo interno obsoleto | Unitário e e2e: alternância entre status, ícone, número e vazio na mesma instância |
 | `shape` afeta status, ícone e vazio; contagem sempre é cápsula | Unitário e e2e: cinco formas e conteúdo íntegro |
 | Ícone conhecido usa UAI; nome legado usa `fallbackBdsIcon` | Unitário e e2e: fonte UAI e fallback legado explícito |
-| Cor desconhecida cai em `system`; forma desconhecida cai em `circle`, com aviso em desenvolvimento | Unitário: fallback e aviso de valor desconhecido |
+| Cor desconhecida (incluindo `system`) cai em `neutral`; forma desconhecida cai em `circle`, com aviso em desenvolvimento | Unitário: fallback e aviso de valor desconhecido |
 | `dataTest` chega ao objeto visual interno | Unitário: atributo `data-test` |
 | Pulso respeita movimento reduzido e não remove conteúdo | E2e: `prefers-reduced-motion: reduce` |
 | Não há foco, teclado próprio, live region ou eventos de ação | Unitário e e2e: semântica passiva e navegação por Tab |
@@ -118,14 +118,13 @@ Não há posicionamento flutuante, abrir/fechar, validação de formulário ou p
 
 ## Tokens
 
-Os exemplos usam somente tokens UAI para valores de design. Pares de cor aprovados em D-6:
+Os exemplos usam somente tokens UAI para valores de design. Pares de cor alinhados ao componente oficial no `UAI Core - Components`:
 
 | `color` | Fundo | Conteúdo Light | Conteúdo Dark |
 | --- | --- | --- | --- |
-| `system` | `action/primary/default` | `action/primary/foreground` | `action/primary/foreground` |
-| `danger` | `feedback/error` | `content/inverse` | `content/inverse` |
-| `warning` | `feedback/warning` | `content/primary` | `content/inverse` |
-| `success` | `feedback/success` | `content/primary` | `content/inverse` |
+| `danger` | `feedback/error-subtle` | `content/primary` | `content/primary` |
+| `warning` | `feedback/warning-subtle` | `content/primary` | `content/primary` |
+| `success` | `feedback/success-subtle` | `content/primary` | `content/primary` |
 | `neutral` | `surface/inverse` | `content/inverse` | `content/inverse` |
 
 | Parte | Tokens do contrato |
@@ -137,29 +136,29 @@ Os exemplos usam somente tokens UAI para valores de design. Pares de cor aprovad
 | Número | `caption/font-size`, `caption/line-height`, `font-weight/bold` |
 | Pulso decorativo separado | `duration/loop`, `easing/standard`; fases e geometria ainda pendentes de comparação visual com a fonte |
 
-O tema vem do provider; warning/success combinam os dois tokens de conteúdo via `light-dark()`. Não use cores literais, overrides de internals ou foregrounds de ações por coincidência visual. O mapa dimensional e o movimento ainda não constituem paridade visual comprovada.
+O tema vem do provider (`Light` e `Dark`). Não use cores literais, overrides de internals ou foregrounds de ações por coincidência visual.
 
 ## Migração do `bds-badge`
 
 | Legado | `UaiBadge` |
 | --- | --- |
 | `BdsBadge` / `bds-badge` | `UaiBadge` / `uai-badge` |
-| `color`, `shape`, `icon`, `number`, `animation`, `dataTest` | Mesmos nomes, tipos e defaults |
+| `color`, `shape`, `icon`, `number`, `animation`, `dataTest` | Mesmos nomes e tipos; default de `color` passou para `'neutral'` |
+| `color="system"` | Mapeado para `'neutral'` com aviso em desenvolvimento |
 | Ícones legados | Mantidos por fallback explícito; nomes UAI conhecidos usam UAI |
 | Zero com ícone podia escolher ícone na carga inicial | Zero sempre é vazio, na carga e em updates (D-1) |
 | Updates podiam preservar o modo anterior | Render determinado pelas props atuais (D-1) |
 | Vazio não aplicava todas as formas | As cinco formas se aplicam ao vazio (D-2) |
 | Contagem em cápsula | Continua em cápsula independentemente de `shape` |
 | Sem prop de nome acessível | `ariaLabel` opcional e aditiva, default `null` (D-3) |
-| Valores desconhecidos sem aparência garantida | Fallback para `system` / `circle` com aviso em desenvolvimento |
+| Valores desconhecidos sem aparência garantida | Fallback para `neutral` / `circle` com aviso em desenvolvimento |
 | Sem eventos, métodos ou slots públicos | Continua sem esses membros |
 
 Nenhuma prop herdada é depreciada nesta documentação. Esta entrega não depreca nem altera `bds-badge`, não integra o badge às tabs e não muda nomes de props de badges nas tabs.
 
 ## Design
 
-Implementação independente autorizada por D-5/D-6/D-7 da change `w2-uai-badge`. A [instância real observada no Intelligence, 3548:8720](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=3548-8720) é um Badge Status/Circle/System oculto de biblioteca remota; não é um component set UAI Core.
+- **Componente oficial (`UAI Core - Components`)**: [UaiBadge (5175:1184)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5175-1184)
+- **Guia de Uso Bento**: [❖ Guia de Uso (5183:22)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5183-22)
 
-O link [Arquitetura, 468:6242](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=468-6242) não identifica o badge. A captura do set remoto falhou por seleção inválida em página não visível; o Core consultado não forneceu um badge.
-
-**Paridade Core, Code Connect e aceite visual Light/Dark permanecem pendentes.** Não há alvo Core confirmado nem mapeamento Code Connect publicado. Dimensões, encaixe e movimento exigem comparação visual futura; a autorização de implementação independente não encerra esses portões.
+Paridade de tokens (`danger`, `warning`, `success` em `feedback/*-subtle` + `content/primary`; `neutral` em `surface/inverse` + `content/inverse`) alinhada ao `UAI Core - Components`. Code Connect pendente de publicação da biblioteca no Figma.

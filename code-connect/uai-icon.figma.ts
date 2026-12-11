@@ -17,7 +17,7 @@ const color = instance.getEnum('Color', {
   'Feedback-Error': 'feedback-error',
 });
 
-// The glyph templates (code-connect/uai-icon-glyphs.json) expose the icon name and theme in metadata.props.
+// The glyph templates (blip-tokens: code-connect/uai-icons.figma.batch.json) expose the icon name and theme in metadata.props.
 const icon = instance.getInstanceSwap('Icon');
 if (!icon || icon.type !== 'INSTANCE' || !icon.hasCodeConnect()) {
   throw new Error('Connect the selected glyph before using this UaiIcon.');

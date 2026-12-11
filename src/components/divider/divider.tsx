@@ -1,5 +1,8 @@
 import { Component, h, Prop, Host } from '@stencil/core';
 
+/**
+ * @deprecated Use uai-divider with UaiThemeProvider for tokenized styling.
+ */
 @Component({
   tag: 'bds-divider',
   styleUrl: 'divider.scss',

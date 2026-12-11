@@ -1,0 +1,24 @@
+import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
+import * as UaiAvatarGroupStories from './uai-avatar-group.stories';
+
+<Meta isTemplate />
+
+# AvatarGroup
+
+Agrupamento horizontal sobreposto de até 5 avatares (`<uai-avatar>`) com contador de excedentes (`+N`), preservando o contrato de `bds-avatar-group` com tokens semânticos UAI e suporte ao tamanho `micro`.
+
+## Playground
+
+<Canvas of={UaiAvatarGroupStories.Playground} />
+
+<Controls of={UaiAvatarGroupStories.Playground} />
+
+## Tamanhos
+
+Espelha os 6 tamanhos oficiais do `UaiAvatar` (`micro`, `extra-small`, `small`, `standard`, `large`, `extra-large`) mantendo a mesma escala tipográfica no contador `+N`.
+
+<Canvas of={UaiAvatarGroupStories.Sizes} />
+
+## Design
+
+- **Componente oficial (`UAI Core - Components`)**: [UaiAvatarGroup (5217:74)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5217-74)

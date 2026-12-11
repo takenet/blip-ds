@@ -1,0 +1,43 @@
+import { newSpecPage } from '@stencil/core/testing';
+import { UaiActionBar } from '../uai-action-bar';
+
+describe('uai-action-bar', () => {
+  it('renders floating and docked positions cleanly with status messages', async () => {
+    const page = await newSpecPage({
+      components: [UaiActionBar],
+      html: `<uai-action-bar position="floating" requirement-text="Requisitos necessários" updated-text="Última atualização 12/05/2025" saving="true"></uai-action-bar>`,
+    });
+
+    expect(page.root.shadowRoot.querySelector('.action-bar--floating')).not.toBeNull();
+    expect(page.root.shadowRoot.querySelector('.action-bar__requirement').textContent).toContain('Requisitos necessários');
+    expect(page.root.shadowRoot.querySelector('.action-bar__meta').textContent).toBe('Última atualização 12/05/2025');
+    expect(page.root.shadowRoot.querySelector('.action-bar__saving').textContent).toContain('Salvando alterações');
+
+    page.root.position = 'docked';
+    await page.waitForChanges();
+    expect(page.root.shadowRoot.querySelector('.action-bar--docked')).not.toBeNull();
+  });
+
+  it('emits cancel, secondary and primary events from UaiButton actions', async () => {
+    const page = await newSpecPage({
+      components: [UaiActionBar],
+      html: `<uai-action-bar position="docked"></uai-action-bar>`,
+    });
+    const onCancel = jest.fn();
+    const onSecondary = jest.fn();
+    const onPrimary = jest.fn();
+    page.root.addEventListener('uaiCancel', onCancel);
+    page.root.addEventListener('uaiSecondaryAction', onSecondary);
+    page.root.addEventListener('uaiPrimaryAction', onPrimary);
+
+    const buttons = page.root.shadowRoot.querySelectorAll('uai-button');
+    expect(buttons).toHaveLength(3);
+    buttons[0].dispatchEvent(new CustomEvent('uaiClick'));
+    buttons[1].dispatchEvent(new CustomEvent('uaiClick'));
+    buttons[2].dispatchEvent(new CustomEvent('uaiClick'));
+
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(onSecondary).toHaveBeenCalledTimes(1);
+    expect(onPrimary).toHaveBeenCalledTimes(1);
+  });
+});

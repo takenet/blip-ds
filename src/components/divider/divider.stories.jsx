@@ -3,7 +3,7 @@ import { BdsDivider } from '../../../blip-ds-react/dist/components';
 import DocumentationTemplate from './divider.mdx';
 
 export default {
-  title: 'BDS Components/Divider',
+  title: 'BDS Components/[deprecated] Divider',
   tags: ['autodocs'],
   parameters: {
     docs: {
