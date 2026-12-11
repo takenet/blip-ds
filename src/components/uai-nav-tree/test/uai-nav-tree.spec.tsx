@@ -322,3 +322,17 @@ describe('Revisor #1259 r1', () => {
     expect(a.shadowRoot.querySelector('.header__text')).not.toBeNull();
   });
 });
+
+describe('the icon (Figma)', () => {
+  it('stays outline in every state: default, open and selected', async () => {
+    const page = await render(`
+      <uai-nav-tree-group>
+        <uai-nav-tree id="d" icon="megaphone" text="D"></uai-nav-tree>
+        <uai-nav-tree id="o" icon="megaphone" text="O" is-open><uai-nav-tree-item text="x"></uai-nav-tree-item></uai-nav-tree>
+        <uai-nav-tree id="s" icon="megaphone" text="S" selected></uai-nav-tree>
+      </uai-nav-tree-group>`);
+    const theme = (id: string) =>
+      page.body.querySelector(`#${id}`).shadowRoot.querySelector('.header__icon').getAttribute('theme');
+    expect([theme('d'), theme('o'), theme('s')]).toEqual(['outline', 'outline', 'outline']);
+  });
+});

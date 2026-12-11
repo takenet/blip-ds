@@ -35,7 +35,7 @@ export class UaiNavTree {
   @Prop() collapse?: UaiNavTreeCollapse = 'single';
   /** Whether the node is open (its children shown). Use to open it from the start; pair with uaiToogleChange. Avoid it on nodes without children. */
   @Prop({ mutable: true, reflect: true }) isOpen?: boolean = false;
-  /** UAI icon name before the text (solid when open or selected). Use to identify the section; avoid icons that repeat the text. */
+  /** UAI icon name before the text (outline in every state, as in the Figma). Use to identify the section; avoid icons that repeat the text. */
   @Prop() icon?: string = null;
   /** Text of the node. Use a short label; pair with secondaryText for details. */
   @Prop() text!: string;

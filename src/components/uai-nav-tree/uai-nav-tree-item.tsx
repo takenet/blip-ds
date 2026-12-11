@@ -132,6 +132,9 @@ export class UaiNavTreeItem {
   render() {
     return (
       <Host data-guide={this.guide}>
+        <span class="guide-wrap" aria-hidden="true">
+          <span class="guide"></span>
+        </span>
         <NavTreeNode
           level="item"
           text={this.text}

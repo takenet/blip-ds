@@ -7290,7 +7290,7 @@ export namespace Components {
          */
         "href"?: string;
         /**
-          * UAI icon name before the text (solid when open or selected). Use to identify the section; avoid icons that repeat the text.
+          * UAI icon name before the text (outline in every state, as in the Figma). Use to identify the section; avoid icons that repeat the text.
           * @default null
          */
         "icon"?: string;
@@ -20305,7 +20305,7 @@ declare namespace LocalJSX {
          */
         "href"?: string;
         /**
-          * UAI icon name before the text (solid when open or selected). Use to identify the section; avoid icons that repeat the text.
+          * UAI icon name before the text (outline in every state, as in the Figma). Use to identify the section; avoid icons that repeat the text.
           * @default null
          */
         "icon"?: string;

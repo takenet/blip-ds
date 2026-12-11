@@ -67,13 +67,7 @@ export const NavTreeNode: FunctionalComponent<NavTreeNodeProps> = (props, childr
         <span class="header__spinner" aria-hidden="true"></span>
       ) : (
         props.icon && (
-          <uai-icon
-            class="header__icon"
-            size="medium"
-            name={props.icon}
-            theme={props.selected || props.isOpen ? 'solid' : 'outline'}
-            aria-hidden="true"
-          ></uai-icon>
+          <uai-icon class="header__icon" size="medium" name={props.icon} theme="outline" aria-hidden="true"></uai-icon>
         )
       )}
       {!props.iconOnly && (

@@ -1,7 +1,5 @@
 @use '../../globals/helpers' as *;
 
-// The node's icon column: the guide line of the children sits at its center (sizing/lg icon, spacing/sm padding).
-$header-padding-x: var(--uai-spacing-sm, #{$uai-spacing-sm});
 $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
 
 :host {
@@ -100,6 +98,9 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
+  justify-content: center;
+  // The row's content is at least the icon's height (sizing/lg): 40px with the body's padding, even without an icon.
+  min-height: var(--uai-sizing-lg, #{$uai-sizing-lg});
   min-width: 0;
 }
 
@@ -150,16 +151,10 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
   }
 }
 
-// The children: indented; each item draws its piece of the guide line (border-width/default, border/default) at the
-// center of the parent's icon, so the line runs without breaks from the first item to the last.
-$children-indent: calc(#{$header-padding-x} + #{$icon-size} / 2);
-
+// The children (Figma, UaiNavTreeItem): the group adds no indent; each item lays itself out.
 .children {
   display: flex;
   flex-direction: column;
-  margin-inline-start: $children-indent;
-  // The item's text lines up with the parent's text: the line, then spacing/sm, then the item's own spacing/sm.
-  padding-inline-start: var(--uai-spacing-sm, #{$uai-spacing-sm});
 
   &[hidden] {
     display: none;
@@ -171,30 +166,51 @@ $children-indent: calc(#{$header-padding-x} + #{$icon-size} / 2);
   }
 }
 
-// Level 2 wrapper: spacing/3xs above and below the 40px button (a 44px line). The guide line of an item, by its place
-// among its siblings (data-guide, set by the item), runs the whole line with no gap between items, so it never breaks;
-// at the ends (the first item's top, the last one's bottom, both for an only one) it stops spacing/3xs short.
+// The item (Figma): a row from the content (44px) with spacing/sm at the start and no gap: the guide-wrap (sizing/lg,
+// its line centered under the parent's 24px icon), then the slot (the treeitem: spacing/3xs above and below and
+// spacing/sm at the start) with the body (the 40px button). The item's text starts at 60px.
 :host([data-guide]) {
-  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  padding-inline-start: var(--uai-spacing-sm, #{$uai-spacing-sm});
+}
+
+.guide-wrap {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: var(--uai-sizing-lg, #{$uai-sizing-lg});
+}
+
+// The line (border-width/default, border/default) runs the whole item, so it never breaks between items; at the ends
+// of the list it stops spacing/3xs short: only 2/2, first 2/0, middle 0/0, last 0/2.
+.guide {
+  flex: 1 1 auto;
+  border-inline-start: var(--uai-border-width-default, #{$uai-border-width-default}) solid
+    var(--uai-border-default, #{$uai-border-default});
+}
+
+:host([data-guide='single']) .guide-wrap {
   padding-block: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
 }
 
-:host([data-guide])::before {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: calc(-1 * var(--uai-spacing-sm, #{$uai-spacing-sm}));
-  border-inline-start: var(--uai-border-width-default, #{$uai-border-width-default}) solid
-    var(--uai-border-default, #{$uai-border-default});
-  content: '';
-  pointer-events: none;
+:host([data-guide='first']) .guide-wrap {
+  padding-block-start: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
 }
 
-:host([data-guide='first'])::before,
-:host([data-guide='single'])::before {
-  inset-block-start: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
+:host([data-guide='last']) .guide-wrap {
+  padding-block-end: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
 }
 
-:host([data-guide='last'])::before,
-:host([data-guide='single'])::before {
-  inset-block-end: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
+// The slot: the treeitem of the item, beside its guide-wrap.
+:host([data-guide]) .node {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--uai-spacing-3xs, #{$uai-spacing-3xs}) 0 var(--uai-spacing-3xs, #{$uai-spacing-3xs})
+    var(--uai-spacing-sm, #{$uai-spacing-sm});
 }
