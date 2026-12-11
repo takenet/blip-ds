@@ -5,6 +5,8 @@
 <!-- Auto Generated Below -->
 
 
+> **[DEPRECATED]** Use uai-nav-tree-item with UaiThemeProvider for tokenized styling.
+
 ## Properties
 
 | Property            | Attribute        | Description                                                             | Type                     | Default     |
