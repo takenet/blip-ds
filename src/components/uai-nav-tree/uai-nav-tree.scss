@@ -1,0 +1,277 @@
+@use '../../globals/helpers' as *;
+
+$icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
+
+:host {
+  display: block;
+  // The item's own start padding (guide-wrap + slot) stays inside its width: it never passes the tree's edge.
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+// Only the icon (owner): the node is as wide as its 40×40 row.
+:host(.icon-only) {
+  width: fit-content;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+// The treeitem: it has the focus (roving tabindex); the focus ring goes on its row only, thick and inside the row's
+// corners (Figma), with the UAI focus ring color.
+.node {
+  outline: none;
+
+  &:focus-visible .header {
+    @include uai-focus-ring;
+    outline-offset: calc(-1 * var(--uai-spacing-3xs, #{$uai-spacing-3xs}));
+  }
+
+  &--icon-only {
+    width: fit-content;
+  }
+}
+
+.header {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  // The chevron, the › and the counter always at the right end, in every state (Figma).
+  justify-content: space-between;
+  gap: var(--uai-spacing-sm, #{$uai-spacing-sm});
+  width: 100%;
+  // Level 1 (uai-nav-tree): spacing/sm on every side, 48px from the 24px icon; level 2 below.
+  padding: var(--uai-spacing-sm, #{$uai-spacing-sm});
+  border-radius: var(--uai-radius-lg, #{$uai-radius-lg});
+  // Default text and icon in content/primary (owner, item 414); the secondary text stays content/secondary.
+  color: var(--uai-content-primary, #{$uai-content-primary});
+  font-family: var(--uai-font-family-sans, #{$uai-font-family-sans}), sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  @include uai-transition((background-color, color));
+
+  // Default transparent; hover action/outline/hover; the current page action/outline/pressed. An open parent has no
+  // background (its chevron says it is open) and is not marked when a child is selected (Figma, DS review).
+  &:hover {
+    background-color: var(--uai-action-outline-hover, #{$uai-action-outline-hover});
+  }
+
+  &--selected,
+  &--selected:hover {
+    background-color: var(--uai-action-outline-pressed, #{$uai-action-outline-pressed});
+  }
+
+  // Level 2 (uai-nav-tree-item): a 40px button, spacing/xs above and below and spacing/sm at the sides.
+  &--item {
+    padding: var(--uai-spacing-xs, #{$uai-spacing-xs}) var(--uai-spacing-sm, #{$uai-spacing-sm});
+  }
+
+  &--loading {
+    cursor: progress;
+  }
+
+  // Disabled (Figma): opacity/disabled, the icon in content/disabled and the text in content/secondary.
+  &--disable {
+    opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
+    color: var(--uai-content-secondary, #{$uai-content-secondary});
+    cursor: not-allowed;
+
+    .header__icon,
+    .header__chevron {
+      color: var(--uai-content-disabled, #{$uai-content-disabled});
+    }
+
+    // No hover: the row keeps its own background (action/outline/pressed when selected).
+    &:hover {
+      background-color: transparent;
+    }
+
+    &.header--selected:hover {
+      background-color: var(--uai-action-outline-pressed, #{$uai-action-outline-pressed});
+    }
+  }
+
+  // Only the icon: spacing/xs on every side.
+  &--icon-only {
+    justify-content: center;
+    width: auto;
+    padding: var(--uai-spacing-xs, #{$uai-spacing-xs});
+  }
+}
+
+.header__icon {
+  --uai-icon-size: #{$icon-size};
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.header__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
+  justify-content: center;
+  // The row's content is at least the icon's height (sizing/lg): 40px with the body's padding, even without an icon.
+  min-height: var(--uai-sizing-lg, #{$uai-sizing-lg});
+  min-width: 0;
+}
+
+.header__title,
+.header__subtitle {
+  overflow: hidden;
+  color: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header__subtitle {
+  color: var(--uai-content-secondary, #{$uai-content-secondary});
+}
+
+.header__content {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.header__chevron {
+  color: var(--uai-content-primary, #{$uai-content-primary});
+
+  // Turns with the opening (the same chevron, ⌄ closed and ⌃ open): duration/fast, easing/standard (Figma, Board 03).
+  @include uai-transition(transform, fast);
+
+  .header--open & {
+    transform: rotate(180deg);
+  }
+
+  // The chevron and the › in sizing/sm (16px); the node's icon in sizing/lg (24px).
+  --uai-icon-size: var(--uai-sizing-sm, #{$uai-sizing-sm});
+  flex-shrink: 0;
+}
+
+.header__spinner {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: $icon-size;
+  height: $icon-size;
+  border: var(--uai-border-width-thick, #{$uai-border-width-thick}) solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--uai-radius-full, #{$uai-radius-full});
+  animation: uai-nav-tree-spin var(--uai-duration-loop, #{$uai-duration-loop})
+    var(--uai-easing-linear, #{$uai-easing-linear}) infinite;
+
+  @include uai-reduced-motion {
+    animation-duration: calc(var(--uai-duration-loop, #{$uai-duration-loop}) * 4);
+  }
+}
+
+@keyframes uai-nav-tree-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// The children (Figma, UaiNavTreeItem): the group adds no indent; each item lays itself out.
+.children {
+  // Opening and closing (animate-ui collapsible): the height goes from 0 to the content (grid rows 0fr → 1fr) with a
+  // fade, in duration/moderate and easing/standard; none with reduced motion. Closed, the group is inert.
+  display: grid;
+  // One column that never grows past the tree (a long text is cut, not widening the rows).
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 0fr;
+  opacity: 0;
+  @include uai-transition((grid-template-rows, opacity), moderate);
+
+  &--open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  &--disable {
+    opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
+    pointer-events: none;
+  }
+}
+
+.children__inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  // Clipped while it grows or shrinks; once open, nothing is clipped (the items' tooltips).
+  overflow: hidden;
+
+  .children--settled & {
+    overflow: visible;
+  }
+}
+
+// The item (Figma): a row from the content (44px) with spacing/sm at the start and no gap: the guide-wrap (sizing/lg,
+// its line centered under the parent's 24px icon), then the slot (the treeitem: spacing/3xs above and below and
+// spacing/sm at the start) with the body (the 40px button). The item's text starts at 60px.
+:host([data-guide]) {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  padding-inline-start: var(--uai-spacing-sm, #{$uai-spacing-sm});
+}
+
+.guide-wrap {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: var(--uai-sizing-lg, #{$uai-sizing-lg});
+}
+
+// The line (border-width/default, border/default) runs the whole item, so it never breaks between items; at the ends
+// of the list it stops spacing/3xs short: only 2/2, first 2/0, middle 0/0, last 0/2.
+.guide {
+  flex: 1 1 auto;
+  border-inline-start: var(--uai-border-width-default, #{$uai-border-width-default}) solid
+    var(--uai-border-default, #{$uai-border-default});
+}
+
+:host([data-guide='single']) .guide-wrap {
+  padding-block: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
+}
+
+:host([data-guide='first']) .guide-wrap {
+  padding-block-start: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
+}
+
+:host([data-guide='last']) .guide-wrap {
+  padding-block-end: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
+}
+
+// The slot: the treeitem of the item, beside its guide-wrap.
+:host([data-guide]) .node {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--uai-spacing-3xs, #{$uai-spacing-3xs}) 0 var(--uai-spacing-3xs, #{$uai-spacing-3xs})
+    var(--uai-spacing-sm, #{$uai-spacing-sm});
+}
+
+// The group: its uai-nav-tree nodes one under the other, spacing/3xs (2px) apart (owner).
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
+}
+
+// Level 1: spacing/3xs between the node's row and its children (owner, Figma 5298-3172), inside the area that opens, so
+// a closed node takes no extra space. The items inside a branch keep gap 0, so the guide line never breaks.
+:host(:not([data-guide])) .children__inner {
+  padding-block-start: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
+}
+
+// The › of a subpanel stays content/secondary; the open/close chevron is content/primary.
+.header__chevron--subpanel {
+  color: var(--uai-content-secondary, #{$uai-content-secondary});
+}

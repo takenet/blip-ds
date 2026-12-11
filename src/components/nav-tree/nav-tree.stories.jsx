@@ -3,7 +3,7 @@ import DocumentationTemplate from './nav-tree.mdx';
 import { BdsNavTree, BdsNavTreeItem } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'BDS Components/NavTree',
+  title: 'BDS Components/[deprecated] Nav Tree',
   parameters: {
     docs: {
       page: DocumentationTemplate,

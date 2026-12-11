@@ -155,6 +155,9 @@ import { UaiLogo as UaiLogoElement, defineCustomElement as defineUaiLogo } from 
 import { UaiModalAction as UaiModalActionElement, defineCustomElement as defineUaiModalAction } from "blip-ds/dist/components/uai-modal-action.js";
 import { UaiModalCloseButton as UaiModalCloseButtonElement, defineCustomElement as defineUaiModalCloseButton } from "blip-ds/dist/components/uai-modal-close-button.js";
 import { UaiModal as UaiModalElement, defineCustomElement as defineUaiModal } from "blip-ds/dist/components/uai-modal.js";
+import { UaiNavTreeGroup as UaiNavTreeGroupElement, defineCustomElement as defineUaiNavTreeGroup } from "blip-ds/dist/components/uai-nav-tree-group.js";
+import { UaiNavTreeItem as UaiNavTreeItemElement, defineCustomElement as defineUaiNavTreeItem } from "blip-ds/dist/components/uai-nav-tree-item.js";
+import { UaiNavTree as UaiNavTreeElement, defineCustomElement as defineUaiNavTree } from "blip-ds/dist/components/uai-nav-tree.js";
 import { UaiNavbarContent as UaiNavbarContentElement, defineCustomElement as defineUaiNavbarContent } from "blip-ds/dist/components/uai-navbar-content.js";
 import { UaiNavbar as UaiNavbarElement, defineCustomElement as defineUaiNavbar } from "blip-ds/dist/components/uai-navbar.js";
 import { UaiPageHeader as UaiPageHeaderElement, defineCustomElement as defineUaiPageHeader } from "blip-ds/dist/components/uai-page-header.js";
@@ -1630,6 +1633,33 @@ export const UaiModalCloseButton = createComponent({
     react: React,
     events: {},
     defineCustomElement: defineUaiModalCloseButton,
+    transformTag
+});
+export const UaiNavTree = createComponent({
+    tagName: 'uai-nav-tree',
+    elementClass: UaiNavTreeElement,
+    react: React,
+    events: { onUaiToogleChange: 'uaiToogleChange' },
+    defineCustomElement: defineUaiNavTree,
+    transformTag
+});
+export const UaiNavTreeGroup = createComponent({
+    tagName: 'uai-nav-tree-group',
+    elementClass: UaiNavTreeGroupElement,
+    react: React,
+    events: {
+        onUaiNavTreeGroupCloseAll: 'uaiNavTreeGroupCloseAll',
+        onUaiNavTreeGroupOpenAll: 'uaiNavTreeGroupOpenAll'
+    },
+    defineCustomElement: defineUaiNavTreeGroup,
+    transformTag
+});
+export const UaiNavTreeItem = createComponent({
+    tagName: 'uai-nav-tree-item',
+    elementClass: UaiNavTreeItemElement,
+    react: React,
+    events: { onUaiToogleChange: 'uaiToogleChange' },
+    defineCustomElement: defineUaiNavTreeItem,
     transformTag
 });
 export const UaiNavbar = createComponent({
