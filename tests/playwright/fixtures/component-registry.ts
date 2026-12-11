@@ -385,8 +385,8 @@ export const WAVE_4: ComponentEntry[] = [
   {
     tag: 'bds-slider',
     name: 'Slider',
-    primaryStory: 'bds-components-slider--properties',
-    stories: [{ storyId: 'bds-components-slider--properties', label: 'Properties' }],
+    primaryStory: 'bds-components-deprecated-slider--properties',
+    stories: [{ storyId: 'bds-components-deprecated-slider--properties', label: 'Properties' }],
   },
   {
     tag: 'bds-upload',

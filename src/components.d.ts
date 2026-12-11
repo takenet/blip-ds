@@ -128,6 +128,7 @@ import { UaiSectionTitleHeadingTag } from "./components/uai-section-title/uai-se
 import { UaiSelectChange, UaiSelectOptionData, UaiSelectSize, UaiSelectValue } from "./components/uai-select/uai-select";
 import { UaiSelectChipsChange, UaiSelectChipsChipsChange, UaiSelectChipsLanguage, UaiSelectChipsOption, UaiSelectChipsPosition, UaiSelectChipsSize, UaiSelectChipsType } from "./components/uai-select-chips/uai-select-chips";
 import { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
+import { UaiSliderChangeDetail, UaiSliderLanguage, UaiSliderStepOption, UaiSliderType, UaiSliderValue } from "./components/uai-slider/uai-slider-interface";
 import { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
 import { UaiStepOrientation, UaiStepSize } from "./components/uai-step/uai-step";
 import { UaiStepperSize } from "./components/uai-stepper/uai-stepper";
@@ -263,6 +264,7 @@ export { UaiSectionTitleHeadingTag } from "./components/uai-section-title/uai-se
 export { UaiSelectChange, UaiSelectOptionData, UaiSelectSize, UaiSelectValue } from "./components/uai-select/uai-select";
 export { UaiSelectChipsChange, UaiSelectChipsChipsChange, UaiSelectChipsLanguage, UaiSelectChipsOption, UaiSelectChipsPosition, UaiSelectChipsSize, UaiSelectChipsType } from "./components/uai-select-chips/uai-select-chips";
 export { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
+export { UaiSliderChangeDetail, UaiSliderLanguage, UaiSliderStepOption, UaiSliderType, UaiSliderValue } from "./components/uai-slider/uai-slider-interface";
 export { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
 export { UaiStepOrientation, UaiStepSize } from "./components/uai-step/uai-step";
 export { UaiStepperSize } from "./components/uai-stepper/uai-stepper";
@@ -3363,6 +3365,9 @@ export namespace Components {
          */
         "width"?: string;
     }
+    /**
+     * @deprecated Use uai-slider with UaiThemeProvider for tokenized styling.
+     */
     interface BdsSlider {
         /**
           * Data Markers, prop to select ype of markers.
@@ -8105,6 +8110,92 @@ export namespace Components {
         "width"?: string;
     }
     /**
+     * Horizontal slider control for selecting a single value or a numeric range.
+     */
+    interface UaiSlider {
+        /**
+          * Accessible name for the slider when no visible headerLabel is provided. Use a descriptive label identifying the controlled value for screen readers. Pair with native form semantics when showHeader is false. Avoid leaving the slider without either headerLabel or ariaLabel.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * Custom discrete step definitions as an array or JSON string of StepOption items. Use when steps map to named tiers (such as plans or qualitative levels). Pair with markers and label to show each tier name and optional tooltip. Avoid malformed JSON strings.
+         */
+        "dataMarkers"?: string | UaiSliderStepOption[];
+        /**
+          * Test selector forwarded as data-test on the primary range input. Use in automated tests to locate the control reliably. Pair with semantic queries whenever possible. Avoid using dataTest for styling hooks.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Disables pointer and keyboard interaction and applies disabled styling. Use when the setting cannot be adjusted in the current context. Pair with contextual helper copy explaining why the control is unavailable. Avoid hiding critical current values when disabled.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Visible title shown on the left side of the optional header row. Use a short noun phrase naming the controlled parameter. Pair with showHeader={true}. Avoid omitting an accessible label when showHeader is false.
+          * @default ''
+         */
+        "headerLabel"?: string;
+        /**
+          * Displays step labels below the rail. Use with markers or dataMarkers to expose scale endpoints and steps. Pair with concise text or numeric values to prevent wrapping. Avoid long sentences inside step labels.
+          * @default false
+         */
+        "label"?: boolean;
+        /**
+          * Language used for built-in accessible labels such as range minimum and maximum suffixes. Use "pt_BR", "en_US", or "es_ES" to match the surrounding application locale. Pair with type="range" or default fallback accessible names. Avoid unsupported locale codes.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiSliderLanguage;
+        /**
+          * Displays discrete step tick marks below the rail. Use when users benefit from visual anchors along the scale. Pair with step or dataMarkers so tick count stays legible. Avoid enabling on dense scales with dozens of steps.
+          * @default false
+         */
+        "markers"?: boolean;
+        /**
+          * Maximum selectable value of the slider. Use together with min to establish the numeric scale. Pair with step to control precision. Avoid setting max less than or equal to min.
+          * @default 100
+         */
+        "max"?: number;
+        /**
+          * Minimum selectable value of the slider. Use together with max to establish the numeric scale. Pair with step to control precision. Avoid setting min greater than or equal to max.
+          * @default 0
+         */
+        "min"?: number;
+        /**
+          * Form field name applied to the underlying native range input(s). Use when submitting slider values inside an HTML form. Pair with standard form controls. Avoid duplicating names across unrelated sliders in the same form.
+         */
+        "name"?: string;
+        /**
+          * Displays a header row with headerLabel and the current formatted value above the rail. Use to keep the setting name and live readout permanently visible. Pair with headerLabel and optional valueText. Avoid duplicating the same label externally when showHeader is active.
+          * @default false
+         */
+        "showHeader"?: boolean;
+        /**
+          * Displays a floating value tooltip above the active thumb on hover or focus. Use when users need precise feedback while dragging without a persistent header. Pair with dataMarkers tooltips for qualitative scales. Avoid enabling simultaneously with dense overlays above the rail.
+          * @default false
+         */
+        "showTooltip"?: boolean;
+        /**
+          * Step increment between selectable values. Use a positive number for discrete intervals; defaults to 1. Pair with min, max and markers when displaying discrete ticks. Avoid zero or negative values.
+          * @default 1
+         */
+        "step"?: number;
+        /**
+          * Visual and interaction mode of the slider: "fill" (single thumb with active fill), "range" (two thumbs), or "no-linear" (single thumb without active fill). Use "fill" for progressive quantities, "range" for min/max bounds, and "no-linear" for relative positions. Pair "range" with a [start, end] tuple in value. Avoid using "no-linear" when accumulated progress matters.
+          * @default 'fill'
+         */
+        "type"?: UaiSliderType;
+        /**
+          * Current value of the slider: a single number for fill/no-linear modes, or a [start, end] tuple for range mode. Use controlled state with uaiChange to synchronize external UI. Pair with type="range" when passing a two-element numeric tuple. Avoid passing values outside [min, max].
+         */
+        "value"?: UaiSliderValue;
+        /**
+          * Custom formatted readout shown on the right side of the optional header row. Use when units or formatting (such as currency or percentage) are needed. Pair with showHeader={true}; defaults to the current numeric or option value. Avoid contradicting the actual slider value.
+         */
+        "valueText"?: string;
+    }
+    /**
      * Compact responsive trend sparkline rendered in SVG without axes.
      * Use inside KPI and summary cards to illustrate directional variation; pair with a visible metric and `label`;
      * avoid using color alone to communicate positive or negative status.
@@ -9412,6 +9503,10 @@ export interface UaiSelectChipsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiSelectChipsElement;
 }
+export interface UaiSliderCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiSliderElement;
+}
 export interface UaiStepCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiStepElement;
@@ -10682,6 +10777,9 @@ declare global {
     interface HTMLBdsSliderElementEventMap {
         "bdsChange": any;
     }
+    /**
+     * @deprecated Use uai-slider with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsSliderElement extends Components.BdsSlider, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsSliderElementEventMap>(type: K, listener: (this: HTMLBdsSliderElement, ev: BdsSliderCustomEvent<HTMLBdsSliderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -12133,6 +12231,26 @@ declare global {
         prototype: HTMLUaiSkeletonElement;
         new (): HTMLUaiSkeletonElement;
     };
+    interface HTMLUaiSliderElementEventMap {
+        "uaiChange": UaiSliderChangeDetail;
+    }
+    /**
+     * Horizontal slider control for selecting a single value or a numeric range.
+     */
+    interface HTMLUaiSliderElement extends Components.UaiSlider, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiSliderElementEventMap>(type: K, listener: (this: HTMLUaiSliderElement, ev: UaiSliderCustomEvent<HTMLUaiSliderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiSliderElementEventMap>(type: K, listener: (this: HTMLUaiSliderElement, ev: UaiSliderCustomEvent<HTMLUaiSliderElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiSliderElement: {
+        prototype: HTMLUaiSliderElement;
+        new (): HTMLUaiSliderElement;
+    };
     /**
      * Compact responsive trend sparkline rendered in SVG without axes.
      * Use inside KPI and summary cards to illustrate directional variation; pair with a visible metric and `label`;
@@ -12619,6 +12737,7 @@ declare global {
         "uai-select-chips": HTMLUaiSelectChipsElement;
         "uai-select-option": HTMLUaiSelectOptionElement;
         "uai-skeleton": HTMLUaiSkeletonElement;
+        "uai-slider": HTMLUaiSliderElement;
         "uai-sparkline": HTMLUaiSparklineElement;
         "uai-step": HTMLUaiStepElement;
         "uai-stepper": HTMLUaiStepperElement;
@@ -16029,6 +16148,9 @@ declare namespace LocalJSX {
          */
         "width"?: string;
     }
+    /**
+     * @deprecated Use uai-slider with UaiThemeProvider for tokenized styling.
+     */
     interface BdsSlider {
         /**
           * Data Markers, prop to select ype of markers.
@@ -20866,6 +20988,96 @@ declare namespace LocalJSX {
         "width"?: string;
     }
     /**
+     * Horizontal slider control for selecting a single value or a numeric range.
+     */
+    interface UaiSlider {
+        /**
+          * Accessible name for the slider when no visible headerLabel is provided. Use a descriptive label identifying the controlled value for screen readers. Pair with native form semantics when showHeader is false. Avoid leaving the slider without either headerLabel or ariaLabel.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * Custom discrete step definitions as an array or JSON string of StepOption items. Use when steps map to named tiers (such as plans or qualitative levels). Pair with markers and label to show each tier name and optional tooltip. Avoid malformed JSON strings.
+         */
+        "dataMarkers"?: string | UaiSliderStepOption[];
+        /**
+          * Test selector forwarded as data-test on the primary range input. Use in automated tests to locate the control reliably. Pair with semantic queries whenever possible. Avoid using dataTest for styling hooks.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Disables pointer and keyboard interaction and applies disabled styling. Use when the setting cannot be adjusted in the current context. Pair with contextual helper copy explaining why the control is unavailable. Avoid hiding critical current values when disabled.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Visible title shown on the left side of the optional header row. Use a short noun phrase naming the controlled parameter. Pair with showHeader={true}. Avoid omitting an accessible label when showHeader is false.
+          * @default ''
+         */
+        "headerLabel"?: string;
+        /**
+          * Displays step labels below the rail. Use with markers or dataMarkers to expose scale endpoints and steps. Pair with concise text or numeric values to prevent wrapping. Avoid long sentences inside step labels.
+          * @default false
+         */
+        "label"?: boolean;
+        /**
+          * Language used for built-in accessible labels such as range minimum and maximum suffixes. Use "pt_BR", "en_US", or "es_ES" to match the surrounding application locale. Pair with type="range" or default fallback accessible names. Avoid unsupported locale codes.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiSliderLanguage;
+        /**
+          * Displays discrete step tick marks below the rail. Use when users benefit from visual anchors along the scale. Pair with step or dataMarkers so tick count stays legible. Avoid enabling on dense scales with dozens of steps.
+          * @default false
+         */
+        "markers"?: boolean;
+        /**
+          * Maximum selectable value of the slider. Use together with min to establish the numeric scale. Pair with step to control precision. Avoid setting max less than or equal to min.
+          * @default 100
+         */
+        "max"?: number;
+        /**
+          * Minimum selectable value of the slider. Use together with max to establish the numeric scale. Pair with step to control precision. Avoid setting min greater than or equal to max.
+          * @default 0
+         */
+        "min"?: number;
+        /**
+          * Form field name applied to the underlying native range input(s). Use when submitting slider values inside an HTML form. Pair with standard form controls. Avoid duplicating names across unrelated sliders in the same form.
+         */
+        "name"?: string;
+        /**
+          * Emitted whenever the slider value changes via pointer or keyboard interaction. Use to update controlled state; preserves StepOption payloads when dataMarkers or numeric steps match bds-slider behavior. Pair with value for controlled usage. Avoid mutating the emitted detail object in place.
+         */
+        "onUaiChange"?: (event: UaiSliderCustomEvent<UaiSliderChangeDetail>) => void;
+        /**
+          * Displays a header row with headerLabel and the current formatted value above the rail. Use to keep the setting name and live readout permanently visible. Pair with headerLabel and optional valueText. Avoid duplicating the same label externally when showHeader is active.
+          * @default false
+         */
+        "showHeader"?: boolean;
+        /**
+          * Displays a floating value tooltip above the active thumb on hover or focus. Use when users need precise feedback while dragging without a persistent header. Pair with dataMarkers tooltips for qualitative scales. Avoid enabling simultaneously with dense overlays above the rail.
+          * @default false
+         */
+        "showTooltip"?: boolean;
+        /**
+          * Step increment between selectable values. Use a positive number for discrete intervals; defaults to 1. Pair with min, max and markers when displaying discrete ticks. Avoid zero or negative values.
+          * @default 1
+         */
+        "step"?: number;
+        /**
+          * Visual and interaction mode of the slider: "fill" (single thumb with active fill), "range" (two thumbs), or "no-linear" (single thumb without active fill). Use "fill" for progressive quantities, "range" for min/max bounds, and "no-linear" for relative positions. Pair "range" with a [start, end] tuple in value. Avoid using "no-linear" when accumulated progress matters.
+          * @default 'fill'
+         */
+        "type"?: UaiSliderType;
+        /**
+          * Current value of the slider: a single number for fill/no-linear modes, or a [start, end] tuple for range mode. Use controlled state with uaiChange to synchronize external UI. Pair with type="range" when passing a two-element numeric tuple. Avoid passing values outside [min, max].
+         */
+        "value"?: UaiSliderValue;
+        /**
+          * Custom formatted readout shown on the right side of the optional header row. Use when units or formatting (such as currency or percentage) are needed. Pair with showHeader={true}; defaults to the current numeric or option value. Avoid contradicting the actual slider value.
+         */
+        "valueText"?: string;
+    }
+    /**
      * Compact responsive trend sparkline rendered in SVG without axes.
      * Use inside KPI and summary cards to illustrate directional variation; pair with a visible metric and `label`;
      * avoid using color alone to communicate positive or negative status.
@@ -23489,6 +23701,25 @@ declare namespace LocalJSX {
         "width": string;
         "dataTest": string;
     }
+    interface UaiSliderAttributes {
+        "step": number;
+        "min": number;
+        "max": number;
+        "value": UaiSliderValue;
+        "markers": boolean;
+        "label": boolean;
+        "type": UaiSliderType;
+        "dataMarkers": string | UaiSliderStepOption[];
+        "disabled": boolean;
+        "showHeader": boolean;
+        "headerLabel": string;
+        "valueText": string;
+        "showTooltip": boolean;
+        "name": string;
+        "ariaLabel": string;
+        "language": UaiSliderLanguage;
+        "dataTest": string;
+    }
     interface UaiSparklineAttributes {
         "data": number[] | string;
         "variant": UaiSparklineVariant;
@@ -23848,6 +24079,7 @@ declare namespace LocalJSX {
         "uai-select-chips": Omit<UaiSelectChips, keyof UaiSelectChipsAttributes> & { [K in keyof UaiSelectChips & keyof UaiSelectChipsAttributes]?: UaiSelectChips[K] } & { [K in keyof UaiSelectChips & keyof UaiSelectChipsAttributes as `attr:${K}`]?: UaiSelectChipsAttributes[K] } & { [K in keyof UaiSelectChips & keyof UaiSelectChipsAttributes as `prop:${K}`]?: UaiSelectChips[K] };
         "uai-select-option": Omit<UaiSelectOption, keyof UaiSelectOptionAttributes> & { [K in keyof UaiSelectOption & keyof UaiSelectOptionAttributes]?: UaiSelectOption[K] } & { [K in keyof UaiSelectOption & keyof UaiSelectOptionAttributes as `attr:${K}`]?: UaiSelectOptionAttributes[K] } & { [K in keyof UaiSelectOption & keyof UaiSelectOptionAttributes as `prop:${K}`]?: UaiSelectOption[K] } & OneOf<"value", UaiSelectOption["value"], UaiSelectOptionAttributes["value"]>;
         "uai-skeleton": Omit<UaiSkeleton, keyof UaiSkeletonAttributes> & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes]?: UaiSkeleton[K] } & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes as `attr:${K}`]?: UaiSkeletonAttributes[K] } & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes as `prop:${K}`]?: UaiSkeleton[K] };
+        "uai-slider": Omit<UaiSlider, keyof UaiSliderAttributes> & { [K in keyof UaiSlider & keyof UaiSliderAttributes]?: UaiSlider[K] } & { [K in keyof UaiSlider & keyof UaiSliderAttributes as `attr:${K}`]?: UaiSliderAttributes[K] } & { [K in keyof UaiSlider & keyof UaiSliderAttributes as `prop:${K}`]?: UaiSlider[K] };
         "uai-sparkline": Omit<UaiSparkline, keyof UaiSparklineAttributes> & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes]?: UaiSparkline[K] } & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes as `attr:${K}`]?: UaiSparklineAttributes[K] } & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes as `prop:${K}`]?: UaiSparkline[K] };
         "uai-step": Omit<UaiStep, keyof UaiStepAttributes> & { [K in keyof UaiStep & keyof UaiStepAttributes]?: UaiStep[K] } & { [K in keyof UaiStep & keyof UaiStepAttributes as `attr:${K}`]?: UaiStepAttributes[K] } & { [K in keyof UaiStep & keyof UaiStepAttributes as `prop:${K}`]?: UaiStep[K] };
         "uai-stepper": Omit<UaiStepper, keyof UaiStepperAttributes> & { [K in keyof UaiStepper & keyof UaiStepperAttributes]?: UaiStepper[K] } & { [K in keyof UaiStepper & keyof UaiStepperAttributes as `attr:${K}`]?: UaiStepperAttributes[K] } & { [K in keyof UaiStepper & keyof UaiStepperAttributes as `prop:${K}`]?: UaiStepper[K] };
@@ -24118,6 +24350,9 @@ declare module "@stencil/core" {
              * @deprecated Use uai-skeleton with UaiThemeProvider for tokenized styling.
              */
             "bds-skeleton": LocalJSX.IntrinsicElements["bds-skeleton"] & JSXBase.HTMLAttributes<HTMLBdsSkeletonElement>;
+            /**
+             * @deprecated Use uai-slider with UaiThemeProvider for tokenized styling.
+             */
             "bds-slider": LocalJSX.IntrinsicElements["bds-slider"] & JSXBase.HTMLAttributes<HTMLBdsSliderElement>;
             /**
              * @deprecated Use uai-step inside uai-stepper for tokenized styling and accessible list semantics.
@@ -24574,6 +24809,10 @@ declare module "@stencil/core" {
              * The host is aria-hidden: the skeleton is decorative and the loading state is announced by its container.
              */
             "uai-skeleton": LocalJSX.IntrinsicElements["uai-skeleton"] & JSXBase.HTMLAttributes<HTMLUaiSkeletonElement>;
+            /**
+             * Horizontal slider control for selecting a single value or a numeric range.
+             */
+            "uai-slider": LocalJSX.IntrinsicElements["uai-slider"] & JSXBase.HTMLAttributes<HTMLUaiSliderElement>;
             /**
              * Compact responsive trend sparkline rendered in SVG without axes.
              * Use inside KPI and summary cards to illustrate directional variation; pair with a visible metric and `label`;
