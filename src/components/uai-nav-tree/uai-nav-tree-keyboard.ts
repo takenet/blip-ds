@@ -145,6 +145,7 @@ export function scheduleTabStops(node: HTMLElement): void {
 export function watchChildren(node: HTMLElement, changed: () => void): MutationObserver | undefined {
   if (typeof MutationObserver === 'undefined') return undefined;
   const observer = new MutationObserver(changed);
-  observer.observe(node, { childList: true, attributes: true, attributeFilter: ['slot'], subtree: false });
+  // The node's own children (items and the header-content) coming and going.
+  observer.observe(node, { childList: true });
   return observer;
 }

@@ -213,4 +213,21 @@ describe('uai-nav-tree accessibility (browser)', () => {
     await page.waitForChanges();
     expect((await state()).guides).toEqual(['first', 'last']);
   });
+
+  it('a node moved in the DOM (a keyed list reordered) keeps watching its children', async () => {
+    const page = await create(
+      `<div id="list"><uai-nav-tree id="a" text="A" is-open></uai-nav-tree><uai-nav-tree id="b" text="B"></uai-nav-tree></div>`,
+    );
+    await page.evaluate(() => {
+      const list = document.getElementById('list');
+      list.insertBefore(document.getElementById('b'), document.getElementById('a'));
+      const item = document.createElement('uai-nav-tree-item');
+      item.setAttribute('text', 'Tardio');
+      document.getElementById('a').appendChild(item);
+    });
+    await page.waitForChanges();
+    expect(
+      await page.evaluate(() => Boolean(document.getElementById('a').shadowRoot.querySelector('.children slot'))),
+    ).toBe(true);
+  });
 });
