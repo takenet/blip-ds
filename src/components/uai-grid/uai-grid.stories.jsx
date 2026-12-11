@@ -6,6 +6,7 @@ export default {
   title: 'UAI Components/Grid',
   component: UaiGrid,
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
