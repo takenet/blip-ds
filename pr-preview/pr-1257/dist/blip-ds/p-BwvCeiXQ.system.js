@@ -1,4 +1,4 @@
-System.register(["./p-DuRf6Kv_.system.js","./p-BEAvHsPP.system.js"],(function(r){"use strict";var e,n;return{setters:[function(t){e=t.a;n=t.t;r({setTagTransformer:t.a,transformTag:t.t})},function(e){r({UAI_TOAST_POSITIONS:e.U,showToast:e.s})}],execute:function(){r("scopeTags",c);var t="ds-048c0fca";var a={prefix:t};
+System.register(["./p-DuRf6Kv_.system.js","./p-BEAvHsPP.system.js"],(function(r){"use strict";var e,n;return{setters:[function(t){e=t.a;n=t.t;r({setTagTransformer:t.a,transformTag:t.t})},function(e){r({UAI_TOAST_POSITIONS:e.U,showToast:e.s})}],execute:function(){r("scopeTags",c);var t="ds-ff765dfd";var a={prefix:t};
 /**
              * Tag prefix of this build of blip-ds, such as `ds-1a2b3c4d`. It is a hash of the component sources, so every app on
              * the same release gets the same prefix and shares the same registered components, and different releases never clash.
@@ -19,8 +19,8 @@ var o=/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;var f;
              * tags its wrappers render.
              * @returns The prefix in use.
              */function c(r,n){if(r===void 0){r=s}if(n===void 0){n=e}if(!o.test(r)){throw new Error('[blip-ds] Invalid tag prefix "'.concat(r,'": use lowercase letters, digits and inner hyphens.'))}if(f===r)return r;if(f){throw new Error('[blip-ds] The tags are already scoped with "'.concat(f,'". The prefix can be set once per page and runtime.'))}n(u(r));f=r;return r}
-/** The prefix set by `scopeTags`, or `undefined` when the tags are not scoped. */var v=r("getTagScope",(function(){return f}));
+/** The prefix set by `scopeTags`, or `undefined` when the tags are not scoped. */var d=r("getTagScope",(function(){return f}));
 /**
              * The registered name of a blip-ds tag: `<prefix>-<tag>` when the tags are scoped, the tag itself otherwise. Use it to
              * build selectors in apps and tests, such as `document.querySelector(scopedTag('uai-select'))`.
-             */var T=r("scopedTag",(function(r){return n(r)}))}}}));
+             */var v=r("scopedTag",(function(r){return n(r)}))}}}));

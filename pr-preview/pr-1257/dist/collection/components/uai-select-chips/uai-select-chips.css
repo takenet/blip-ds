@@ -332,6 +332,9 @@
   list-style: none;
   outline: none;
 }
+.list[hidden] {
+  display: none;
+}
 @media (forced-colors: active) {
   .list {
     border-color: CanvasText;

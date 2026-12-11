@@ -54,6 +54,7 @@ export declare class UaiSelectChips {
     private formControl?;
     private defaultChips;
     private observer?;
+    private resizeObserver?;
     private readonly selectId;
     /** Options list as an array of { value, label, icon?, disabled? } or JSON string. Takes precedence over slotted UaiSelectOption children. */
     options?: string | UaiSelectChipsOption[];
@@ -159,6 +160,7 @@ export declare class UaiSelectChips {
     private mapSelectedOptions;
     private updateChips;
     private addChipsFromText;
+    private get hasDropdownContent();
     private selectOption;
     private removeChipAt;
     private open;
