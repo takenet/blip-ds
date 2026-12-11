@@ -71,7 +71,9 @@ export class UaiNavTreeGroup {
   render() {
     return (
       <Host role="tree" aria-label={this.treeLabel}>
-        <slot></slot>
+        <div class="group">
+          <slot></slot>
+        </div>
       </Host>
     );
   }

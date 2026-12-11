@@ -241,3 +241,10 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
   padding: var(--uai-spacing-3xs, #{$uai-spacing-3xs}) 0 var(--uai-spacing-3xs, #{$uai-spacing-3xs})
     var(--uai-spacing-sm, #{$uai-spacing-sm});
 }
+
+// The group: its uai-nav-tree nodes one under the other, spacing/3xs (2px) apart (owner).
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
+}
