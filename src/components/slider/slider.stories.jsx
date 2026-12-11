@@ -3,7 +3,7 @@ import DocumentationTemplate from './slider.mdx';
 import { BdsGrid, BdsSlider } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'BDS Components/Slider',
+  title: 'BDS Components/[deprecated] Slider',
   parameters: {
     docs: {
       page: DocumentationTemplate,
