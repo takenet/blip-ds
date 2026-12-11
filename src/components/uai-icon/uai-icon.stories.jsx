@@ -1,5 +1,6 @@
 import React from 'react';
-import { UaiIcon, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiIcon } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-icon.mdx';
 
 export default {
@@ -7,17 +8,12 @@ export default {
   component: UaiIcon,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme()],
 };
 
 const SIZES = ['x-small', 'small', 'medium'];

@@ -1,5 +1,6 @@
 import React from 'react';
-import { UaiIconButton, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiIconButton } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-icon-button.mdx';
 
 const VARIANTS = ['solid', 'outline', 'ghost'];
@@ -11,19 +12,12 @@ export default {
   component: UaiIconButton,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div style={{ padding: 'var(--uai-spacing-md)' }}>
-          <Story />
-        </div>
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme({ style: { padding: 'var(--uai-spacing-md)' } })],
   argTypes: {
     icon: { control: 'text', description: 'Nome do glifo na fonte de ícones UAI.' },
     iconTheme: { options: ['outline', 'solid'], control: 'select', description: 'Estilo do glifo UAI.' },

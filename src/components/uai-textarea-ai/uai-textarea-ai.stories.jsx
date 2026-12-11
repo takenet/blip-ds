@@ -1,19 +1,17 @@
 import React, { useState } from 'react';
-import { UaiButton, UaiIconButton, UaiTextareaAi, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiButton, UaiIconButton, UaiTextareaAi } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-textarea-ai.mdx';
 
 export default {
   title: 'UAI Components/TextareaAI',
   component: UaiTextareaAi,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme()],
 };
 
 export const Playground = (args) => {

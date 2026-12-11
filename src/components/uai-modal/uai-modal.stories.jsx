@@ -1,19 +1,17 @@
 import React from 'react';
-import { UaiButton, UaiModal, UaiModalAction, UaiThemeProvider, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { UaiButton, UaiModal, UaiModalAction, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-modal.mdx';
 
 export default {
   title: 'UAI Components/Modal',
   component: UaiModal,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme()],
 };
 
 const TEXT =

@@ -1,21 +1,17 @@
 import React from 'react';
-import { UaiButton, UaiIcon, UaiThemeProvider, UaiTooltip } from '../../../blip-ds-react/dist/components';
+import { UaiButton, UaiIcon, UaiTooltip } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-tooltip.mdx';
 
 export default {
   title: 'UAI Components/Tooltip',
   component: UaiTooltip,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div style={{ display: 'flex', justifyContent: 'center', padding: 'var(--uai-spacing-5xl)' }}>
-          <Story />
-        </div>
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme({ style: { display: 'flex', justifyContent: 'center', padding: 'var(--uai-spacing-5xl)' } })],
 };
 
 const POSITIONS = [

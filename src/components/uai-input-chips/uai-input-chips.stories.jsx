@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { UaiButton, UaiInputChips, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiButton, UaiInputChips } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-input-chips.mdx';
 
 export default {
@@ -7,17 +8,12 @@ export default {
   component: UaiInputChips,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme()],
 };
 
 const grid = {

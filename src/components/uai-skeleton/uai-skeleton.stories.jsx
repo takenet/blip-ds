@@ -1,21 +1,17 @@
 import React from 'react';
-import { UaiSkeleton, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiSkeleton } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-skeleton.mdx';
 
 export default {
   title: 'UAI Components/Skeleton',
   component: UaiSkeleton,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div style={{ padding: 'var(--uai-spacing-xl)' }}>
-          <Story />
-        </div>
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme({ style: { padding: 'var(--uai-spacing-xl)' } })],
   argTypes: {
     shape: { options: ['square', 'circle'], control: 'select' },
     width: { control: 'text' },
