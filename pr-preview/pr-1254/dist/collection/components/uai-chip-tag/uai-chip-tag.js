@@ -1,6 +1,8 @@
 import { Host, h } from "@stencil/core";
 import { warnLegacyValue } from "../../utils/deprecation";
 const COLORS = ['system', 'outline', 'info', 'success', 'warning', 'danger', 'disabled'];
+const VARIANTS = ['filled', 'outline'];
+const SIZES = ['sm', 'md'];
 /**
  * Small passive label that categorizes or tags an item. Use for short keywords or statuses;
  * pair with a text label; avoid using color alone to convey meaning or using it as an action.
@@ -12,6 +14,10 @@ export class UaiChipTag {
     constructor() {
         /** Semantic color: system, outline, info, success, warning, danger or disabled. Use for status; pair with the text; avoid arbitrary colors. The legacy default value maps to system. */
         this.color = 'system';
+        /** Visual treatment: filled (soft/solid surface) or outline (transparent surface with semantic border). Use outline for lower visual weight; pair with color; avoid mixing styles arbitrarily in one table column. */
+        this.variant = 'filled';
+        /** Vertical density: sm (compact) or md (short). Use md when the tag stands alone or pairs with larger controls; avoid mixing sizes in the same list. */
+        this.size = 'sm';
         /** Test selector on the chip. Use for automation; pair with semantic queries. Avoid styling by it. */
         this.dataTest = null;
     }
@@ -24,9 +30,31 @@ export class UaiChipTag {
         warnLegacyValue('uai-chip-tag', 'color', this.color, 'system');
         return 'system';
     }
+    resolveVariant() {
+        const known = VARIANTS.find((candidate) => candidate === this.variant);
+        if (known)
+            return known;
+        warnLegacyValue('uai-chip-tag', 'variant', this.variant, 'filled');
+        return 'filled';
+    }
+    resolveSize() {
+        const known = SIZES.find((candidate) => candidate === this.size);
+        if (known)
+            return known;
+        warnLegacyValue('uai-chip-tag', 'size', this.size, 'sm');
+        return 'sm';
+    }
     render() {
         const color = this.resolveColor();
-        return (h(Host, { key: 'da6a551f6873b1e9a54f79ab61a8d12c98ac20c8' }, h("div", { key: '1b37ee1e2760a152df4d8c211ee978fa9a879412', class: { chip: true, [`chip--${color}`]: true }, part: "chip", "data-test": this.dataTest }, this.icon && h("uai-icon", { key: '86584e294e40c5480a6b067a41c6428210481251', class: "chip__icon", size: "x-small", name: this.icon }), h("uai-typo", { key: '97cede61ffb94cf80f71dab98d7c437c8d5c554b', class: "chip__text", tag: "span", variant: "caption", margin: false, noWrap: true }, h("slot", { key: '5ff84c2991a7dfb772327304c6e12c073b0f3290' })))));
+        const variant = this.resolveVariant();
+        const size = this.resolveSize();
+        const isMd = size === 'md';
+        return (h(Host, { key: '6d48e23e274d06dc26fe508387106004cef36336' }, h("div", { key: '9822afa27085eff3bf2a3e1b4ae88fa4bdcce2e9', class: {
+                chip: true,
+                [`chip--${color}`]: true,
+                [`chip--variant-${variant}`]: true,
+                [`chip--size-${size}`]: true,
+            }, part: "chip", "data-test": this.dataTest }, this.icon && h("uai-icon", { key: '4f26d2ad56072f38dfa193516ceb2c53ef29f876', class: "chip__icon", size: isMd ? 'small' : 'x-small', name: this.icon }), h("uai-typo", { key: '8f022871bd3e50db669946ec08e63377e6079d75', class: "chip__text", tag: "span", variant: isMd ? 'body-base' : 'caption', bold: isMd ? 'medium' : undefined, margin: false, noWrap: true }, h("slot", { key: 'b57de2c4ac9ab3590c4de283e86370e46bf04a6f' })))));
     }
     static get is() { return "uai-chip-tag"; }
     static get encapsulation() { return "shadow"; }
@@ -80,6 +108,58 @@ export class UaiChipTag {
                 "reflect": false,
                 "attribute": "color",
                 "defaultValue": "'system'"
+            },
+            "variant": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "UaiChipTagVariant",
+                    "resolved": "\"filled\" | \"outline\"",
+                    "references": {
+                        "UaiChipTagVariant": {
+                            "location": "local",
+                            "path": "/home/runner/work/blip-ds/blip-ds/src/components/uai-chip-tag/uai-chip-tag.tsx",
+                            "id": "src/components/uai-chip-tag/uai-chip-tag.tsx::UaiChipTagVariant"
+                        }
+                    }
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Visual treatment: filled (soft/solid surface) or outline (transparent surface with semantic border). Use outline for lower visual weight; pair with color; avoid mixing styles arbitrarily in one table column."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "variant",
+                "defaultValue": "'filled'"
+            },
+            "size": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "UaiChipTagSize",
+                    "resolved": "\"md\" | \"sm\"",
+                    "references": {
+                        "UaiChipTagSize": {
+                            "location": "local",
+                            "path": "/home/runner/work/blip-ds/blip-ds/src/components/uai-chip-tag/uai-chip-tag.tsx",
+                            "id": "src/components/uai-chip-tag/uai-chip-tag.tsx::UaiChipTagSize"
+                        }
+                    }
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Vertical density: sm (compact) or md (short). Use md when the tag stands alone or pairs with larger controls; avoid mixing sizes in the same list."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "size",
+                "defaultValue": "'sm'"
             },
             "dataTest": {
                 "type": "string",

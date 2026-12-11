@@ -46,25 +46,21 @@
 }
 
 :host(.uai-input-chips--danger) {
-  --input-border: var(--uai-feedback-error, #cf0022);
-  --input-label: var(--uai-feedback-error, #cf0022);
-  --input-message: var(--uai-feedback-error, #cf0022);
-  --input-feedback: var(--uai-feedback-error, #cf0022);
+  --input-border: var(--uai-feedback-error, #b91c1c);
+  --input-label: var(--uai-feedback-error, #b91c1c);
+  --input-message: var(--uai-feedback-error, #b91c1c);
+  --input-feedback: var(--uai-feedback-error, #b91c1c);
 }
 
 :host(.uai-input-chips--success) {
-  --input-border: var(--uai-feedback-success, #3da329);
-  --input-message: var(--uai-feedback-success, #3da329);
-  --input-feedback: var(--uai-feedback-success, #3da329);
+  --input-border: var(--uai-feedback-success, #047857);
+  --input-message: var(--uai-feedback-success, #047857);
+  --input-feedback: var(--uai-feedback-success, #047857);
 }
 
 :host(.uai-input-chips--disabled) {
-  --input-background: var(--uai-surface-muted, #f2f3f3);
   --input-border: var(--uai-border-default, #e4e6e7);
-  --input-content: var(--uai-content-disabled, #848e94);
-  --input-label: var(--uai-content-disabled, #848e94);
-  --input-message: var(--uai-content-disabled, #848e94);
-  --input-feedback: var(--uai-content-disabled, #848e94);
+  opacity: var(--uai-opacity-disabled, 0.5);
 }
 
 .input {
@@ -79,6 +75,7 @@
 }
 
 .input__label {
+  padding: 0 var(--uai-spacing-xs, 0.5rem);
   color: var(--input-label);
 }
 
@@ -170,18 +167,11 @@
   opacity: 1;
   -webkit-text-fill-color: currentColor;
 }
-.input__native:disabled::placeholder {
-  color: var(--uai-content-disabled, #848e94);
-}
 
 .input__counter {
   --uai-typo-color: currentColor;
   flex: none;
   color: var(--uai-content-secondary, #5f676d);
-}
-
-:host(.uai-input-chips--disabled) .input__counter {
-  color: var(--uai-content-disabled, #848e94);
 }
 
 .chips {
@@ -211,17 +201,13 @@
   border-color: var(--uai-border-input, #adb4b8);
 }
 .chip--invalid {
-  border-color: var(--uai-feedback-error, #cf0022);
-  color: var(--uai-feedback-error, #cf0022);
+  border-color: var(--uai-feedback-error, #b91c1c);
+  color: var(--uai-feedback-error, #b91c1c);
 }
 @media (forced-colors: active) {
   .chip {
     border-color: CanvasText;
   }
-}
-
-:host(.uai-input-chips--disabled) .chip {
-  color: var(--uai-content-disabled, #848e94);
 }
 
 .chip__label {

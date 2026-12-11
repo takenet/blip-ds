@@ -76,7 +76,7 @@ export class Accordion {
         }
     }
     render() {
-        return (h("div", { key: '4b2603942846ad45209ee6cecc7bc9c1ac48be04', class: "accordion_group" }, h("slot", { key: 'd1ccea606fd1f2d3780c1915c91e864be5ded032' })));
+        return (h("div", { key: '8be1b5468625c71fa44e8853339f69dc268e5c09', class: "accordion_group" }, h("slot", { key: '0fb1af6d1fb1fee653c8a67b014bcf93a22f1027' })));
     }
     static get is() { return "bds-accordion"; }
     static get encapsulation() { return "shadow"; }

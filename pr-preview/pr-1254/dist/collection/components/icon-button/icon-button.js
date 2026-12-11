@@ -1,4 +1,7 @@
 import { h } from "@stencil/core";
+/**
+ * @deprecated Use `uai-icon-button` instead.
+ */
 export class IconButton {
     constructor() {
         /**

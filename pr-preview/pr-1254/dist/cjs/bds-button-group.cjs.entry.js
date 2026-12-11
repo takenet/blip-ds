@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const buttonGroupCss = () => `:host{width:-webkit-fit-content;width:-moz-fit-content;width:fit-content}`;
 
@@ -119,7 +119,7 @@ const ButtonGroup = class {
         button.setColor(this.color);
     }
     render() {
-        return (index.h(index.Host, { key: '75a68c52a9caf3d78dfff89f26e89414ddcd44ef', class: "button_group" }, index.h("bds-grid", { key: 'cc14f701b8f8a4aa2fe924d4274b8d8957b2d163', direction: this.direction }, index.h("slot", { key: 'c04569256e0def56256bb038809be910b877fef1' }))));
+        return (index.h(index.Host, { key: 'b2b20074d15a0aa8ebd1b92471ce805ad2f85578', class: "button_group" }, index.h("bds-grid", { key: 'a81362119dca70e90f7bb443c9220db61faa7138', direction: this.direction }, index.h("slot", { key: '8d3edf2f3d693af22cba795070a1aeeec31dfcda' }))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

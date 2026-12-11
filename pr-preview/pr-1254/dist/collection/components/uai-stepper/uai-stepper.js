@@ -2,7 +2,7 @@ import { Host, h } from "@stencil/core";
 import { isTag } from "../../utils/tag-name";
 /**
  * Sequential steps of a process. Use for flows with ordered stages; pair with UaiStep; avoid it for free navigation between views (use uai-tab-group).
- * The stepper numbers the steps, marks the last one and sets their orientation.
+ * The stepper numbers the steps, marks the last one and sets their orientation and size.
  *
  * @slot - UaiStep items, in order.
  */
@@ -10,6 +10,8 @@ export class UaiStepper {
     constructor() {
         /** Layout of the steps: a row with a state bar under each step, or a column with connectors. Use vertical for long labels or narrow areas; avoid unsupported values. */
         this.orientation = 'horizontal';
+        /** Density of the steps: standard shows title and description, while short omits descriptions and draws inline horizontal connectors. Use short for compact headers; pair with orientation; avoid mixing sizes in the same flow. */
+        this.size = 'standard';
         /** Lets the person click any enabled step, completed or not, to go back or jump. Use for flows where earlier answers can be reviewed; pair with disabled on unreachable steps; avoid it when order is mandatory. */
         this.navigable = false;
         this.syncSteps = () => {
@@ -20,6 +22,7 @@ export class UaiStepper {
                 if (this.navigable)
                     step.pointer = true;
                 step.orientation = this.orientation === 'vertical' ? 'vertical' : 'horizontal';
+                step.size = this.size === 'short' ? 'short' : 'standard';
             });
         };
     }
@@ -38,6 +41,9 @@ export class UaiStepper {
             await this.setActiveStep(event.detail);
     }
     orientationChanged() {
+        this.syncSteps();
+    }
+    sizeChanged() {
         this.syncSteps();
     }
     get steps() {
@@ -84,7 +90,7 @@ export class UaiStepper {
         this.steps.forEach((step) => (step.completed = false));
     }
     render() {
-        return (h(Host, { key: '4049a34929bfc4cf3c6c58c4cb8cd75fe40c8eaf', role: "list" }, h("slot", { key: 'f5e2ff85d77dd7a5d795edeead3de52215c6255e', onSlotchange: this.syncSteps })));
+        return (h(Host, { key: 'c7fc59e503fc3c0671f0bfcde092142263c8965e', role: "list" }, h("slot", { key: '980d5f6b43c54fa55e341bb8f1da6fd5ce37560f', onSlotchange: this.syncSteps })));
     }
     static get is() { return "uai-stepper"; }
     static get encapsulation() { return "shadow"; }
@@ -119,6 +125,32 @@ export class UaiStepper {
                 "reflect": true,
                 "attribute": "orientation",
                 "defaultValue": "'horizontal'"
+            },
+            "size": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "UaiStepperSize",
+                    "resolved": "\"short\" | \"standard\"",
+                    "references": {
+                        "UaiStepperSize": {
+                            "location": "local",
+                            "path": "/home/runner/work/blip-ds/blip-ds/src/components/uai-stepper/uai-stepper.tsx",
+                            "id": "src/components/uai-stepper/uai-stepper.tsx::UaiStepperSize"
+                        }
+                    }
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "Density of the steps: standard shows title and description, while short omits descriptions and draws inline horizontal connectors. Use short for compact headers; pair with orientation; avoid mixing sizes in the same flow."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "size",
+                "defaultValue": "'standard'"
             },
             "navigable": {
                 "type": "boolean",
@@ -271,6 +303,9 @@ export class UaiStepper {
             }, {
                 "propName": "orientation",
                 "methodName": "orientationChanged"
+            }, {
+                "propName": "size",
+                "methodName": "sizeChanged"
             }];
     }
     static get listeners() {

@@ -1,13 +1,13 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const CardSubtitle = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h("bds-typo", { key: '2b619435c55e47f08db24f2fede2132e5036be54', variant: "fs-12", tag: "p", bold: "regular", margin: false }, this.text));
+        return (index.h("bds-typo", { key: '8fd0ffc2e3282cc47fd868b8d94865af1b3ff0b1', variant: "fs-12", tag: "p", bold: "regular", margin: false }, this.text));
     }
 };
 

@@ -1,7 +1,10 @@
 import { h, Host } from "@stencil/core";
+/**
+ * @deprecated Use uai-navbar-content inside uai-navbar with UaiThemeProvider.
+ */
 export class NavbarContent {
     render() {
-        return (h(Host, { key: 'a4ce24bb8533fc9033a7256d069b57bd8ea7406c', class: { NavbarContent: true } }, h("slot", { key: '31953c59920dc505332af7836e5c149132a34420' })));
+        return (h(Host, { key: 'ea783d1dbe64f5199ae204d1a0ac7843da3f2bf9', class: { NavbarContent: true } }, h("slot", { key: 'ed70842e59b13a8be73cf0a1571214a1ca20ce35' })));
     }
     static get is() { return "bds-navbar-content"; }
     static get encapsulation() { return "shadow"; }

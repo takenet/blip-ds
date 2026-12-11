@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const expansionPanelCss = () => `*{-webkit-transition:all 0.5s;-moz-transition:all 0.5s;transition:all 0.5s}:host{display:block}`;
 
@@ -9,7 +9,7 @@ const ExpansionPanel = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '0ef7da00e8924f5840a90bc5fd035072071daed6' }, index.h("slot", { key: '585c89eecb79fbe4d837cec8418257304a1533e0' })));
+        return (index.h(index.Host, { key: '1141366c7ff4244392265b4c142bc6f814826d82' }, index.h("slot", { key: '70b86e52d1ae64ed1570d681197f02213c7c3a0e' })));
     }
 };
 ExpansionPanel.style = expansionPanelCss();

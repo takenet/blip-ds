@@ -348,13 +348,13 @@ export class UaiInputEditable {
                     ? this.successMessage
                     : this.helperMessage;
         const describedBy = message ? `${this.inputId}-message` : null;
-        return (h(Host, { key: '12d685c876f89a3febeafba643c0a91afddab3c8', "aria-disabled": disabled ? 'true' : null, class: {
+        return (h(Host, { key: 'b59b4cfad4705042c63cf14278567182a1251e3c', "aria-disabled": disabled ? 'true' : null, class: {
                 [`uai-input-editable--size-${this.sizeValue}`]: true,
                 'uai-input-editable--editing': editing,
                 'uai-input-editable--danger': invalid,
                 'uai-input-editable--success': success,
                 'uai-input-editable--disabled': disabled,
-            } }, h("div", { key: 'ed7f629d432a22ccff70a0752f4e58f871cf64ad', class: "input" }, this.label && (h("label", Object.assign({ key: '5d28c8b231c0ba65da7674e0cf3327ecbcfb9a13', class: "input__label" }, (editing ? { for: this.inputId } : {})), h("uai-typo", { key: '4d4f05ca60c1a73066b3d2ff5c35195cf2b87514', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: '4b1944acafa2b829a59afe03e48b200dab286a75', class: "input__control", part: "input-container" }, editing ? this.renderEdit(invalid, describedBy) : this.renderView(disabled)), message && (h("div", { key: '7a2ef52d320b5ef420635b5f30b366f19186d42f', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, h("uai-typo", { key: 'cfa434fb9748d03883dee426c2bf3ff03e89cbe1', variant: "caption", tag: "span", margin: false }, message))))));
+            } }, h("div", { key: 'f8f7a28f6018133461c74c3568bb0763f50f8d95', class: "input" }, this.label && (h("label", Object.assign({ key: '1cec4ffb841db13455b7bf7eabb7594596731b34', class: "input__label" }, (editing ? { for: this.inputId } : {})), h("uai-typo", { key: '144a580f54eee3ef88798e629db9a35bb0690dde', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: '6bd66a1a1597b2bab0c8248bd840c25c540d1711', class: "input__control", part: "input-container" }, editing ? this.renderEdit(invalid, describedBy) : this.renderView(disabled)), message && (h("div", { key: '066cda865dbfb1c7b41385e1ba66ff07a856b07b', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, h("uai-typo", { key: '14daa25431d570a2a18f83a124de812ba268f1ef', variant: "caption", tag: "span", margin: false }, message))))));
     }
     static get is() { return "uai-input-editable"; }
     static get encapsulation() { return "shadow"; }

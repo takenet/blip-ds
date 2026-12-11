@@ -2,6 +2,9 @@ export type FontSize = 'fs-10' | 'fs-12' | 'fs-14' | 'fs-16' | 'fs-20' | 'fs-24'
 export type FontLineHeight = 'none' | 'small' | 'simple' | 'plus' | 'double';
 export type Bold = 'regular' | 'semi-bold' | 'bold' | 'extra-bold';
 export type Tag = 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'span';
+/**
+ * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+ */
 export declare class Typo {
     /**
      * Variant. Entered as one of the font size variant. Can be one of:

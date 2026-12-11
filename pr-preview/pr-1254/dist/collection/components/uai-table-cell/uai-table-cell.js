@@ -3,8 +3,8 @@ import { warnLegacyValue } from "../../utils/deprecation";
 const JUSTIFY = ['left', 'center', 'right'];
 /**
  * Data cell of UaiTableRow. Use it for text or composed content such as avatars, badges and buttons;
- * pair with UaiTableRow. The content stays in its column: text wraps, even a long word such as an e-mail or a URL; a UaiTypo
- * with noWrap, a chip or a button ends with an ellipsis. Avoid long paragraphs, which make tall rows.
+ * pair with UaiTableRow. The cell stays fixed to its row height and clips overflow; use sticky="left"
+ * for the selection column and sticky="right" for the actions column when the table scrolls horizontally.
  *
  * @slot - Cell content.
  */
@@ -12,12 +12,14 @@ export class UaiTableCell {
     constructor() {
         /** Horizontal alignment of the content. Use right for numbers and center for controls; avoid mixing alignments in one column. */
         this.justifyContent = 'left';
+        /** Pins the cell to the left or right edge during horizontal scroll. Use left for the checkbox column and right for the actions column; avoid pinning data columns. */
+        this.sticky = null;
     }
     render() {
         const justify = JUSTIFY.find((candidate) => candidate === this.justifyContent) || 'left';
         if (justify !== this.justifyContent)
             warnLegacyValue('uai-table-cell', 'justifyContent', this.justifyContent, justify);
-        return (h(Host, { key: '899f71b5554fe2de1b688990b5396398bf2888bb', role: "cell" }, h("uai-typo", { key: 'fb19788a6f53a22369cf2dac5f71e755131a52c3', tag: "span", variant: "body-base", margin: false }, h("slot", { key: '2aa4791b99dc69c202fec9f5fbbb9940d797f37d' }))));
+        return (h(Host, { key: '890d4182c5148fa0649a1e42922de5dcef1ffc1a', role: "cell" }, h("uai-typo", { key: '387fee377823c9e00f27682af41e681e368c1a20', tag: "span", variant: "body-base", margin: false }, h("slot", { key: 'd82b4903252935cfb136e17f4626e305b719ee70' }))));
     }
     static get is() { return "uai-table-cell"; }
     static get encapsulation() { return "shadow"; }
@@ -58,6 +60,32 @@ export class UaiTableCell {
                 "reflect": true,
                 "attribute": "justify-content",
                 "defaultValue": "'left'"
+            },
+            "sticky": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "UaiTableSticky",
+                    "resolved": "\"left\" | \"right\"",
+                    "references": {
+                        "UaiTableSticky": {
+                            "location": "local",
+                            "path": "/home/runner/work/blip-ds/blip-ds/src/components/uai-table-cell/uai-table-cell.tsx",
+                            "id": "src/components/uai-table-cell/uai-table-cell.tsx::UaiTableSticky"
+                        }
+                    }
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Pins the cell to the left or right edge during horizontal scroll. Use left for the checkbox column and right for the actions column; avoid pinning data columns."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "sticky",
+                "defaultValue": "null"
             }
         };
     }

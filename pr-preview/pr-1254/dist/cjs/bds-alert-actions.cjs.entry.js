@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const alertActionsCss = () => `.alert__actions{width:100%;display:-ms-inline-flexbox;display:inline-flex;-ms-flex-pack:end;justify-content:flex-end;-ms-flex-align:center;align-items:center;position:relative;padding:12px 16px;-webkit-box-sizing:border-box;box-sizing:border-box}.alert__actions ::slotted(${index.transformTag("bds-button")}:nth-child(1)){margin-right:16px !important}`;
 
@@ -9,7 +9,7 @@ const AlertActions = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h("div", { key: '79f85cbb7727627d9de8e37c891d20da2f73b057', class: "alert__actions" }, index.h("slot", { key: '5c60f0dc902242f0e774e9806e1c87b6558c453d' })));
+        return (index.h("div", { key: '74163004ef092f365567e380f1babddefab28fc3', class: "alert__actions" }, index.h("slot", { key: 'e3e17fbc1b3b6ea35c36901ae7a40e29c494bd00' })));
     }
 };
 AlertActions.style = alertActionsCss();

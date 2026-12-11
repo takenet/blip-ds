@@ -82,16 +82,26 @@ import { UaiAutocompleteSize } from "./components/uai-autocomplete/uai-autocompl
 import { UaiAvatarColor, UaiAvatarSize } from "./components/uai-avatar/uai-avatar";
 import { UaiBadgeShape } from "./components/uai-badge/uai-badge";
 import { UaiBannerAlign, UaiBannerButtonClose, UaiBannerContext, UaiBannerVariant } from "./components/uai-banner/uai-banner";
+import { UaiBarChartFormat, UaiBarChartItem, UaiBarChartLanguage } from "./components/uai-bar-chart/uai-bar-chart";
 import { UaiBreadcrumbEditDetail, UaiBreadcrumbItem, UaiBreadcrumbLabels, UaiBreadcrumbLanguage } from "./components/uai-breadcrumb/uai-breadcrumb";
 import { UaiButtonColor, UaiButtonDirection, UaiButtonIconTheme, UaiButtonIconType, UaiButtonJustifyContent, UaiButtonPosition, UaiButtonSize, UaiButtonType, UaiButtonVariant } from "./components/uai-button/uai-button";
 import { UaiButtonColor as UaiButtonColor1, UaiButtonDirection as UaiButtonDirection1, UaiButtonSize as UaiButtonSize1 } from "./components/uai-button/uai-button";
 import { UaiButtonGroupSelectedDetail } from "./components/uai-button-group/uai-button-group";
+import { UaiCardHeadingTag, UaiCardSize } from "./components/uai-card/uai-card";
+import { UaiCardJustifyContent } from "./components/uai-card-header/uai-card-header";
+import { UaiCardJustifyContent as UaiCardJustifyContent1 } from "./components/uai-card-header/uai-card-header";
+import { UaiChipTagSize, UaiChipTagVariant } from "./components/uai-chip-tag/uai-chip-tag";
 import { UaiDatepickerBannerVariant, UaiDatepickerConclude, UaiDatepickerLanguage, UaiDatepickerPosition, UaiDatepickerType } from "./components/uai-datepicker/uai-datepicker-interface";
 import { UaiDatepickerSize } from "./components/uai-datepicker/uai-datepicker";
+import { UaiDialogVariant } from "./components/uai-dialog/uai-dialog";
 import { UaiDropdownActiveMode, UaiDropdownPosition } from "./components/uai-dropdown/uai-dropdown";
 import { UaiEmptyStateHeadingTag, UaiEmptyStateTone, UaiEmptyStateVariant } from "./components/uai-empty-state/uai-empty-state";
+import { UaiAppliedFilters, UaiFilterBarLanguage, UaiFilterCategory, UaiFilterPeriodPreset } from "./components/uai-filter-bar/uai-filter-bar";
+import { UaiGridAddDetail, UaiGridLanguage, UaiGridReorderDetail, UaiGridType } from "./components/uai-grid/uai-grid";
 import { UaiIconTheme } from "./globals/uai-icons";
 import { UaiIconColor, UaiIconSize } from "./components/uai-icon/uai-icon";
+import { UaiIconBoxSize, UaiIconBoxTheme } from "./components/uai-icon-box/uai-icon-box";
+import { UaiIconButtonColor, UaiIconButtonIconTheme, UaiIconButtonSize, UaiIconButtonType, UaiIconButtonVariant } from "./components/uai-icon-button/uai-icon-button";
 import { UaiInputLegacyType, UaiInputSize, UaiInputType } from "./components/uai-input/uai-input";
 import { UaiInputChipsChange, UaiInputChipsLanguage, UaiInputChipsSize, UaiInputChipsType } from "./components/uai-input-chips/uai-input-chips";
 import { UaiInputDateLanguage } from "./components/uai-input-date/uai-input-date-format";
@@ -101,6 +111,7 @@ import { UaiPasswordStrengthLevel } from "./components/uai-input-password/uai-in
 import { UaiInputPhoneLanguage, UaiInputPhoneSize, UaiPhoneNumberChange } from "./components/uai-input-phone/uai-input-phone";
 import { UaiInputTimeLanguage } from "./components/uai-input-time/uai-input-time-format";
 import { UaiInputTimeSize } from "./components/uai-input-time/uai-input-time";
+import { UaiLineChartDatum, UaiLineChartFormat, UaiLineChartLanguage, UaiLineChartSeries } from "./components/uai-line-chart/uai-line-chart";
 import { UaiListActionButtonDetail, UaiListChangeDetail, UaiListData, UaiListItemCheckedDetail, UaiListTypeList } from "./components/uai-list/uai-list-interface";
 import { UaiListItemSize } from "./components/uai-list-item/uai-list-item";
 import { UaiModalSize } from "./components/uai-modal/uai-modal";
@@ -109,12 +120,16 @@ import { UaiPageHeaderLevel } from "./components/uai-page-header/uai-page-header
 import { UaiBreadcrumbEditDetail as UaiBreadcrumbEditDetail1, UaiBreadcrumbItem as UaiBreadcrumbItem1, UaiBreadcrumbLabels as UaiBreadcrumbLabels1, UaiBreadcrumbLanguage as UaiBreadcrumbLanguage1 } from "./components/uai-breadcrumb/uai-breadcrumb";
 import { UaiPaginationLanguage } from "./components/uai-pagination/uai-pagination";
 import { BorderColor as BorderColor1, PaperBackground as PaperBackground1, PaperElevation as PaperElevation1 } from "./components/uai-paper/uai-paper-interface";
+import { UaiSectionTitleHeadingTag } from "./components/uai-section-title/uai-section-title";
 import { UaiSelectChange, UaiSelectOptionData, UaiSelectSize, UaiSelectValue } from "./components/uai-select/uai-select";
 import { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
-import { UaiStepOrientation } from "./components/uai-step/uai-step";
+import { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
+import { UaiStepOrientation, UaiStepSize } from "./components/uai-step/uai-step";
+import { UaiStepperSize } from "./components/uai-stepper/uai-stepper";
 import { UaiSwitchSize } from "./components/uai-switch/uai-switch";
-import { UaiTableJustify } from "./components/uai-table-cell/uai-table-cell";
-import { UaiTableRowVariant } from "./components/uai-table-row/uai-table-row";
+import { UaiTableSize } from "./components/uai-table/uai-table";
+import { UaiTableJustify, UaiTableSticky } from "./components/uai-table-cell/uai-table-cell";
+import { UaiTableRowSize, UaiTableRowVariant } from "./components/uai-table-row/uai-table-row";
 import { UaiTableSortDirection, UaiTableThJustify } from "./components/uai-table-th/uai-table-th";
 import { UaiTheme } from "./components/uai-theme-provider/uai-theme-provider";
 import { UaiToastCloseReason, UaiToastOptions, UaiToastPosition, UaiToastVariant } from "./utils/uai-toast";
@@ -197,16 +212,26 @@ export { UaiAutocompleteSize } from "./components/uai-autocomplete/uai-autocompl
 export { UaiAvatarColor, UaiAvatarSize } from "./components/uai-avatar/uai-avatar";
 export { UaiBadgeShape } from "./components/uai-badge/uai-badge";
 export { UaiBannerAlign, UaiBannerButtonClose, UaiBannerContext, UaiBannerVariant } from "./components/uai-banner/uai-banner";
+export { UaiBarChartFormat, UaiBarChartItem, UaiBarChartLanguage } from "./components/uai-bar-chart/uai-bar-chart";
 export { UaiBreadcrumbEditDetail, UaiBreadcrumbItem, UaiBreadcrumbLabels, UaiBreadcrumbLanguage } from "./components/uai-breadcrumb/uai-breadcrumb";
 export { UaiButtonColor, UaiButtonDirection, UaiButtonIconTheme, UaiButtonIconType, UaiButtonJustifyContent, UaiButtonPosition, UaiButtonSize, UaiButtonType, UaiButtonVariant } from "./components/uai-button/uai-button";
 export { UaiButtonColor as UaiButtonColor1, UaiButtonDirection as UaiButtonDirection1, UaiButtonSize as UaiButtonSize1 } from "./components/uai-button/uai-button";
 export { UaiButtonGroupSelectedDetail } from "./components/uai-button-group/uai-button-group";
+export { UaiCardHeadingTag, UaiCardSize } from "./components/uai-card/uai-card";
+export { UaiCardJustifyContent } from "./components/uai-card-header/uai-card-header";
+export { UaiCardJustifyContent as UaiCardJustifyContent1 } from "./components/uai-card-header/uai-card-header";
+export { UaiChipTagSize, UaiChipTagVariant } from "./components/uai-chip-tag/uai-chip-tag";
 export { UaiDatepickerBannerVariant, UaiDatepickerConclude, UaiDatepickerLanguage, UaiDatepickerPosition, UaiDatepickerType } from "./components/uai-datepicker/uai-datepicker-interface";
 export { UaiDatepickerSize } from "./components/uai-datepicker/uai-datepicker";
+export { UaiDialogVariant } from "./components/uai-dialog/uai-dialog";
 export { UaiDropdownActiveMode, UaiDropdownPosition } from "./components/uai-dropdown/uai-dropdown";
 export { UaiEmptyStateHeadingTag, UaiEmptyStateTone, UaiEmptyStateVariant } from "./components/uai-empty-state/uai-empty-state";
+export { UaiAppliedFilters, UaiFilterBarLanguage, UaiFilterCategory, UaiFilterPeriodPreset } from "./components/uai-filter-bar/uai-filter-bar";
+export { UaiGridAddDetail, UaiGridLanguage, UaiGridReorderDetail, UaiGridType } from "./components/uai-grid/uai-grid";
 export { UaiIconTheme } from "./globals/uai-icons";
 export { UaiIconColor, UaiIconSize } from "./components/uai-icon/uai-icon";
+export { UaiIconBoxSize, UaiIconBoxTheme } from "./components/uai-icon-box/uai-icon-box";
+export { UaiIconButtonColor, UaiIconButtonIconTheme, UaiIconButtonSize, UaiIconButtonType, UaiIconButtonVariant } from "./components/uai-icon-button/uai-icon-button";
 export { UaiInputLegacyType, UaiInputSize, UaiInputType } from "./components/uai-input/uai-input";
 export { UaiInputChipsChange, UaiInputChipsLanguage, UaiInputChipsSize, UaiInputChipsType } from "./components/uai-input-chips/uai-input-chips";
 export { UaiInputDateLanguage } from "./components/uai-input-date/uai-input-date-format";
@@ -216,6 +241,7 @@ export { UaiPasswordStrengthLevel } from "./components/uai-input-password/uai-in
 export { UaiInputPhoneLanguage, UaiInputPhoneSize, UaiPhoneNumberChange } from "./components/uai-input-phone/uai-input-phone";
 export { UaiInputTimeLanguage } from "./components/uai-input-time/uai-input-time-format";
 export { UaiInputTimeSize } from "./components/uai-input-time/uai-input-time";
+export { UaiLineChartDatum, UaiLineChartFormat, UaiLineChartLanguage, UaiLineChartSeries } from "./components/uai-line-chart/uai-line-chart";
 export { UaiListActionButtonDetail, UaiListChangeDetail, UaiListData, UaiListItemCheckedDetail, UaiListTypeList } from "./components/uai-list/uai-list-interface";
 export { UaiListItemSize } from "./components/uai-list-item/uai-list-item";
 export { UaiModalSize } from "./components/uai-modal/uai-modal";
@@ -224,12 +250,16 @@ export { UaiPageHeaderLevel } from "./components/uai-page-header/uai-page-header
 export { UaiBreadcrumbEditDetail as UaiBreadcrumbEditDetail1, UaiBreadcrumbItem as UaiBreadcrumbItem1, UaiBreadcrumbLabels as UaiBreadcrumbLabels1, UaiBreadcrumbLanguage as UaiBreadcrumbLanguage1 } from "./components/uai-breadcrumb/uai-breadcrumb";
 export { UaiPaginationLanguage } from "./components/uai-pagination/uai-pagination";
 export { BorderColor as BorderColor1, PaperBackground as PaperBackground1, PaperElevation as PaperElevation1 } from "./components/uai-paper/uai-paper-interface";
+export { UaiSectionTitleHeadingTag } from "./components/uai-section-title/uai-section-title";
 export { UaiSelectChange, UaiSelectOptionData, UaiSelectSize, UaiSelectValue } from "./components/uai-select/uai-select";
 export { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
-export { UaiStepOrientation } from "./components/uai-step/uai-step";
+export { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
+export { UaiStepOrientation, UaiStepSize } from "./components/uai-step/uai-step";
+export { UaiStepperSize } from "./components/uai-stepper/uai-stepper";
 export { UaiSwitchSize } from "./components/uai-switch/uai-switch";
-export { UaiTableJustify } from "./components/uai-table-cell/uai-table-cell";
-export { UaiTableRowVariant } from "./components/uai-table-row/uai-table-row";
+export { UaiTableSize } from "./components/uai-table/uai-table";
+export { UaiTableJustify, UaiTableSticky } from "./components/uai-table-cell/uai-table-cell";
+export { UaiTableRowSize, UaiTableRowVariant } from "./components/uai-table-row/uai-table-row";
 export { UaiTableSortDirection, UaiTableThJustify } from "./components/uai-table-th/uai-table-th";
 export { UaiTheme } from "./components/uai-theme-provider/uai-theme-provider";
 export { UaiToastCloseReason, UaiToastOptions, UaiToastPosition, UaiToastVariant } from "./utils/uai-toast";
@@ -321,6 +351,9 @@ export namespace Components {
         "open": () => Promise<void>;
         "toggle": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-dialog with UaiThemeProvider for tokenized styling and accessible modal dialog semantics.
+     */
     interface BdsAlert {
         /**
           * Data test is the prop to specifically test the component action object.
@@ -342,10 +375,19 @@ export namespace Components {
          */
         "toggle": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-dialog with slot="actions" instead of bds-alert-actions.
+     */
     interface BdsAlertActions {
     }
+    /**
+     * @deprecated Use uai-dialog with message prop or default slot instead of bds-alert-body.
+     */
     interface BdsAlertBody {
     }
+    /**
+     * @deprecated Use uai-dialog with variant and heading props instead of bds-alert-header.
+     */
     interface BdsAlertHeader {
         /**
           * used for add icon the header. Uses the bds-icon component.
@@ -523,6 +565,9 @@ export namespace Components {
          */
         "users"?: string | AvatarDataList[];
     }
+    /**
+     * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
+     */
     interface BdsBadge {
         /**
           * If true, actived the pulse animation.
@@ -614,6 +659,9 @@ export namespace Components {
          */
         "wrapItems": boolean;
     }
+    /**
+     * @deprecated Use uai-button with UaiThemeProvider for tokenized styling.
+     */
     interface BdsButton {
         /**
           * The arrow button
@@ -742,6 +790,9 @@ export namespace Components {
          */
         "size"?: ButtonSize1;
     }
+    /**
+     * @deprecated Use `uai-icon-button` instead.
+     */
     interface BdsButtonIcon {
         /**
           * Data test is the prop to specifically test the component action object.
@@ -774,6 +825,9 @@ export namespace Components {
          */
         "variant"?: IconButtonVariant;
     }
+    /**
+     * @deprecated Use `uai-card` instead.
+     */
     interface BdsCard {
         /**
           * Prop for set the background color.
@@ -811,6 +865,9 @@ export namespace Components {
          */
         "width"?: string;
     }
+    /**
+     * @deprecated Use `uai-card-body` instead.
+     */
     interface BdsCardBody {
     }
     interface BdsCardColor {
@@ -837,6 +894,9 @@ export namespace Components {
          */
         "variable": string;
     }
+    /**
+     * @deprecated Use `uai-card-footer` instead.
+     */
     interface BdsCardFooter {
         /**
           * Prop for internal elements alignment. Will follow the same values of css.
@@ -844,6 +904,9 @@ export namespace Components {
          */
         "align"?: justifyContent;
     }
+    /**
+     * @deprecated Use `uai-card-header` instead.
+     */
     interface BdsCardHeader {
         /**
           * Prop for internal elements alignment. Will follow the same values of css.
@@ -851,12 +914,18 @@ export namespace Components {
          */
         "align"?: justifyContent1;
     }
+    /**
+     * @deprecated Use `uai-card-subtitle` instead.
+     */
     interface BdsCardSubtitle {
         /**
           * Set the card subtitle.
          */
         "text"?: string;
     }
+    /**
+     * @deprecated Use `uai-card-title` instead.
+     */
     interface BdsCardTitle {
         /**
           * Set the card title.
@@ -1145,6 +1214,9 @@ export namespace Components {
          */
         "warning"?: CounterTextRule;
     }
+    /**
+     * @deprecated Use uai-table with UaiTableHeader, UaiTableTh, UaiTableBody, UaiTableRow, UaiTableCell and UaiThemeProvider for tokenized styling and accessible table semantics.
+     */
     interface BdsDataTable {
         /**
           * Prop to activate the possibility of use chip in any column.
@@ -1442,6 +1514,9 @@ export namespace Components {
     interface BdsExpansionPanelHeader {
         "text"?: string;
     }
+    /**
+     * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+     */
     interface BdsGrid {
         "alignItems"?: alignItems;
         "bgColor"?: Color;
@@ -2651,6 +2726,9 @@ export namespace Components {
         "text": string;
         "toggle": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-navbar with UaiNavbarContent and UaiThemeProvider for tokenized styling.
+     */
     interface BdsNavbar {
         /**
           * Width, number to define navbar width.
@@ -2673,6 +2751,9 @@ export namespace Components {
          */
         "orientation"?: orientation;
     }
+    /**
+     * @deprecated Use uai-navbar-content inside uai-navbar with UaiThemeProvider.
+     */
     interface BdsNavbarContent {
     }
     /**
@@ -2728,6 +2809,9 @@ export namespace Components {
          */
         "startedPage"?: number;
     }
+    /**
+     * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+     */
     interface BdsPaper {
         /**
           * Prop for set the background color.
@@ -2765,6 +2849,9 @@ export namespace Components {
          */
         "width"?: string;
     }
+    /**
+     * @deprecated Use `uai-progress-bar` instead.
+     */
     interface BdsProgressBar {
         /**
           * Text, property to define status of component.
@@ -3633,6 +3720,9 @@ export namespace Components {
     }
     interface BdsTestComponent {
     }
+    /**
+     * @deprecated Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+     */
     interface BdsThemeProvider {
         /**
           * Set what theme will be aplyed inside the component. 'light', 'dark';
@@ -3758,6 +3848,9 @@ export namespace Components {
          */
         "visible": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+     */
     interface BdsTypo {
         /**
           * Bold. Entered as one of the bold. Can be one of: 'regular', 'semi-bold', 'bold', 'extra-bold';
@@ -4328,6 +4421,56 @@ export namespace Components {
         "variant"?: UaiBannerVariant;
     }
     /**
+     * Responsive horizontal bar chart for comparing ranked categories against a shared numeric domain.
+     * Use inside analytics cards and panels; pair with `seriesLabel` and `format` so axis ticks and keyboard tooltips remain clear;
+     * avoid overcrowding with excessive categories when a paginated table is more appropriate.
+     */
+    interface UaiBarChart {
+        /**
+          * ISO 4217 currency code used when `format` is `currency`.
+          * @default 'BRL'
+         */
+        "currency"?: string;
+        /**
+          * Category items as an array of `{ label, value, formattedValue? }` or a JSON-encoded array string.
+          * @default []
+         */
+        "data"?: UaiBarChartItem[] | string;
+        /**
+          * Optional test identifier placed on the chart container.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Optional custom message displayed when `data` is empty.
+         */
+        "emptyText"?: string;
+        /**
+          * Value formatting mode applied to horizontal axis ticks and tooltips (`number`, `currency`, or `percent`).
+          * @default 'number'
+         */
+        "format"?: UaiBarChartFormat;
+        /**
+          * Locale used for number formatting and fallback copy (`pt_BR`, `en_US`, or `es_ES`).
+          * @default 'pt_BR'
+         */
+        "language"?: UaiBarChartLanguage;
+        /**
+          * Optional explicit upper bound for the horizontal domain; computed automatically when omitted.
+         */
+        "maxValue"?: number;
+        /**
+          * Series name displayed in the bottom legend (for example, `ROI`).
+          * @default ''
+         */
+        "seriesLabel"?: string;
+        /**
+          * Controls whether the bottom legend is shown when `seriesLabel` is provided.
+          * @default true
+         */
+        "showLegend"?: boolean;
+    }
+    /**
      * Hierarchical page navigation. Use items in ancestor-to-current order; pair with UaiPageHeader;
      * avoid using it as an organization or flow context switcher.
      */
@@ -4560,6 +4703,134 @@ export namespace Components {
         "size"?: UaiButtonSize1;
     }
     /**
+     * Structured surface for grouping related information, metrics, charts, and actions.
+     * Use with `heading`, `description`, and named slots (`icon`, `actions`, `media`, `footer`) or `uai-card-*` subcomponents;
+     * pair with `UaiGrid` for multi-card rows; set `clickable` when the whole card triggers one action (hover lifts the card); cards with their own controls stay passive.
+     */
+    interface UaiCard {
+        /**
+          * @deprecated UAI Card always uses `--uai-surface-paper`; custom background colors are ignored.
+         */
+        "bgColor"?: string;
+        /**
+          * @deprecated UAI Card always uses `--uai-border-default`; custom border colors are ignored.
+         */
+        "borderColor"?: string;
+        /**
+          * Makes the whole card a single action: focusable, activated by click, Enter or Space, and lifted on hover. Use when the card opens a detail or navigates; pair with `onUaiClick` and a descriptive `heading`; avoid placing other controls inside a clickable card (nested interactive elements); use a passive card with actions instead.
+          * @default false
+         */
+        "clickable"?: boolean;
+        /**
+          * Automation selector applied to the inner card surface. Use in automated tests; pair with accessible role queries; avoid styling by this attribute.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Supporting description displayed below `heading` in the card header. Use to clarify metric scope or period; pair with `heading` and `size="md"`; avoid long paragraphs.
+          * @default ''
+         */
+        "description"?: string;
+        /**
+          * Primary title displayed in the card header. Use a short noun phrase; pair with `description`, `headingTag`, or `slot="actions"`; avoid duplicating a `uai-card-title` inside `slot="header"`.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * Semantic HTML tag rendered for `heading` (`h2`, `h3`, `h4`, `h5`, `h6`, or `p`). Use to match the surrounding document outline (`h3` by default); pair with `uai-section-title`; avoid skipping heading levels.
+          * @default 'h3'
+         */
+        "headingTag"?: UaiCardHeadingTag;
+        /**
+          * Explicit CSS height applied to the card host. Use token-based values or `100%` when stretching in a grid; pair with `width`; avoid hardcoded pixel heights that clip dynamic content.
+          * @default null
+         */
+        "height"?: string;
+        /**
+          * Accessible alternative text for `imageSrc` (empty string when decorative). Use to describe informative media; pair with `imageSrc`; avoid repeating the `heading` text.
+          * @default ''
+         */
+        "imageAlt"?: string;
+        /**
+          * Optional cover image URL rendered in the top media region. Use for illustrated or editorial cards; pair with `imageAlt` when informative; avoid combining with `slot="media"`.
+          * @default null
+         */
+        "imageSrc"?: string;
+        /**
+          * @deprecated Selection state does not exist in Figma UAI Card; use an explicit `uai-checkbox` or `uai-radio` inside the card instead.
+         */
+        "selectable"?: boolean;
+        /**
+          * @deprecated Selection state does not exist in Figma UAI Card; manage selection with `uai-checkbox` or `uai-radio` instead.
+         */
+        "selected"?: boolean;
+        /**
+          * Spacing preset of the card layout (`sm` or `md`). Use `sm` for compact KPI/indicator cards and `md` for cards with subtitle or full charts; pair with `heading` and `description`; avoid arbitrary padding overrides.
+          * @default 'sm'
+         */
+        "size"?: UaiCardSize;
+        /**
+          * Explicit CSS width applied to the card host. Use `100%` or `fit-content` according to layout; pair with `UaiGrid` in multi-column rows; avoid fixed pixel widths in responsive layouts.
+          * @default null
+         */
+        "width"?: string;
+    }
+    /**
+     * Body container for `UaiCard` when migrating from `bds-card-body`.
+     * Use inside `uai-card` (or place content directly in `uai-card`'s default slot);
+     * pair with `UaiCardHeader` and `UaiCardFooter`; avoid extra manual padding that duplicates the card body spacing.
+     */
+    interface UaiCardBody {
+    }
+    /**
+     * Footer container for `UaiCard` when composing with subcomponents.
+     * Use inside `uai-card` (or place content directly with `slot="footer"`);
+     * pair with `UaiButton` or supporting trend/goal metadata; avoid using outside a card context.
+     */
+    interface UaiCardFooter {
+        /**
+          * Horizontal distribution of children inside the footer. Use `flex-end` for action buttons or `space-between` for dual metadata; pair with `UaiCard`; avoid invalid CSS alignment values.
+          * @default 'flex-end'
+         */
+        "align"?: UaiCardJustifyContent;
+    }
+    /**
+     * Header container for `UaiCard` when composing with subcomponents.
+     * Use inside `uai-card` (or prefer `heading`/`description` and `slot="actions"` directly on `uai-card`);
+     * pair with `UaiCardTitle` and `UaiCardSubtitle`; avoid using outside a card context.
+     */
+    interface UaiCardHeader {
+        /**
+          * Horizontal distribution of children inside the header. Use `space-between` for title + actions or `flex-start` for stacked headings; pair with `UaiCardTitle`; avoid invalid CSS alignment values.
+          * @default 'space-between'
+         */
+        "align"?: UaiCardJustifyContent1;
+    }
+    /**
+     * Subtitle element for `UaiCardHeader` when composing with subcomponents.
+     * Use inside `uai-card-header` (or pass `description` directly to `uai-card`);
+     * pair with `UaiCardTitle`; avoid using without a corresponding title.
+     */
+    interface UaiCardSubtitle {
+        /**
+          * Text rendered as the card subtitle. Use for secondary context such as timestamps or scope; pair with `UaiCardTitle`; avoid duplicating the default slot.
+          * @default ''
+         */
+        "text"?: string;
+    }
+    /**
+     * Title element for `UaiCardHeader` when composing with subcomponents.
+     * Use inside `uai-card-header` (or pass `heading` directly to `uai-card`);
+     * pair with `UaiCardSubtitle`; avoid long sentences that wrap onto multiple lines.
+     */
+    interface UaiCardTitle {
+        /**
+          * Text rendered as the card title. Use a concise label; pair with `UaiCardHeader`; avoid duplicating the default slot content.
+          * @default ''
+         */
+        "text"?: string;
+    }
+    /**
      * Checkbox for selecting any combination of options. Use a visible label, and use indeterminate only to
      * represent a parent selection whose children are partially selected. Wrap the app in UaiThemeProvider.
      */
@@ -4652,6 +4923,16 @@ export namespace Components {
           * Icon name shown before the text. Use to reinforce the meaning; pair with the text; avoid decorative icons.
          */
         "icon"?: string;
+        /**
+          * Vertical density: sm (compact) or md (short). Use md when the tag stands alone or pairs with larger controls; avoid mixing sizes in the same list.
+          * @default 'sm'
+         */
+        "size"?: UaiChipTagSize;
+        /**
+          * Visual treatment: filled (soft/solid surface) or outline (transparent surface with semantic border). Use outline for lower visual weight; pair with color; avoid mixing styles arbitrarily in one table column.
+          * @default 'filled'
+         */
+        "variant"?: UaiChipTagVariant;
     }
     /**
      * Field to choose a date or a period in the UAI calendar. With typeOfDate "single" (default) the panel shows a month
@@ -4811,6 +5092,64 @@ export namespace Components {
         "variantBanner"?: UaiDatepickerBannerVariant;
     }
     /**
+     * Feedback and confirmation dialog with a semantic header, concise message and action buttons.
+     * Built on the native dialog in modal mode: focus moves into it, stays trapped inside, the background becomes inert and focus returns on close.
+     * Use for confirmations, alerts and short decisions; pair with uai-button in the actions slot and UaiThemeProvider;
+     * avoid it for long forms or rich content (use uai-modal) or non-blocking notices (use uai-banner or uai-toast).
+     */
+    interface UaiDialog {
+        /**
+          * Test selector on the dialog panel. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Test selector on the backdrop. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dtOutzone"?: string;
+        /**
+          * Closes the dialog when Escape is pressed. Use false only for mandatory choices; pair with outzoneClose false.
+          * @default true
+         */
+        "escapeClose"?: boolean;
+        /**
+          * Short one-line title shown in the header. Also names the dialog for assistive technology; avoid multi-line headings.
+         */
+        "heading"?: string;
+        /**
+          * Optional icon name overriding the default icon for the variant. Use a UAI icon name; omit to keep the semantic default.
+         */
+        "icon"?: string;
+        /**
+          * Accessible name of the dialog when no heading is provided. Use a short sentence; omit when heading is set.
+         */
+        "label"?: string;
+        /**
+          * Concise body text (up to three lines) explaining the context or consequence. Overridden when default slot content is provided.
+         */
+        "message"?: string;
+        /**
+          * Opens or closes the dialog. Use for declarative control; pair with uaiDialogChanged; avoid toggling it on every render.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Closes the dialog when the backdrop is clicked. Use false when the person must pick an explicit action.
+          * @default true
+         */
+        "outzoneClose"?: boolean;
+        /**
+          * Opens the dialog when closed and closes it when open. Use for imperative control; pair with uaiDialogChanged.
+         */
+        "toggle": () => Promise<void>;
+        /**
+          * Semantic variant of the header: system, info, success, warning or error. Use the one that matches the consequence; avoid color alone to convey meaning.
+          * @default 'system'
+         */
+        "variant"?: UaiDialogVariant;
+    }
+    /**
      * Floating panel opened by an activator, with an optional fixed header, a scrollable body and an optional fixed footer.
      * Use for filters, pickers and short forms next to a trigger; pair with uai-button as the activator and
      * UaiThemeProvider; avoid it for a plain list of choices (use uai-select) or for blocking tasks (use uai-modal).
@@ -4920,100 +5259,234 @@ export namespace Components {
         "variant"?: UaiEmptyStateVariant;
     }
     /**
-     * UAI layout grid. The legacy bds-grid remains available; this component keeps
-     * its layout props while using UAI dimensions and theme-aware color tokens.
+     * Composite analytical filter toolbar combining period presets, quick search, active filter chips, and a two-level category popover.
+     * Use at the top of analytical pages and dashboards; pair with `UaiCard`, `UaiLineChart`, and `UaiBarChart`;
+     * avoid embedding backend requests directly inside the toolbar.
+     */
+    interface UaiFilterBar {
+        /**
+          * Map of category ids to selected option values, as an object or JSON string. Use to control or seed active filters; pair with `categories` and `onUaiFilterChange`; avoid unknown category keys.
+          * @default {}
+         */
+        "appliedFilters"?: UaiAppliedFilters | string;
+        /**
+          * Filter categories and options displayed in the two-level popover, as an array or JSON string. Use to let people filter by dimensions such as channel or campaign; pair with `appliedFilters` and `onUaiFilterChange`; avoid empty option lists.
+          * @default []
+         */
+        "categories"?: UaiFilterCategory[] | string;
+        /**
+          * Closes the filter category popover if open. Use to dismiss programmatically; pair with `open()`; avoid skipping focus restoration on keyboard flows.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Automation selector applied to the toolbar container. Use in automated tests; pair with semantic role queries; avoid styling by this attribute.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Label override for the filter trigger button. Use concise verbs; pair with `language`; avoid icon-only triggers when space allows text.
+          * @default ''
+         */
+        "filterButtonLabel"?: string;
+        /**
+          * Locale for built-in labels and default period presets (`pt_BR`, `en_US`, `es_ES`). Use to match the application language; pair with label override props when needed; avoid mixing locales.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiFilterBarLanguage;
+        /**
+          * Opens the filter category popover anchored to the filter trigger. Use for programmatic focus flows; pair with `close()`; avoid opening when `categories` is empty.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Preset periods rendered in the segmented group, as an array or JSON string. Use when customizing available date ranges; pair with `selectedPeriod` and `onUaiPeriodChange`; avoid more than seven presets in one bar.
+         */
+        "periods"?: UaiFilterPeriodPreset[] | string;
+        /**
+          * Placeholder override for the quick search input. Use to specify what can be searched (for example campaigns or flows); pair with `language`; avoid long instructions.
+          * @default ''
+         */
+        "searchPlaceholder"?: string;
+        /**
+          * Current text value of the quick search input. Use in controlled flows; pair with `onUaiSearchChange`; avoid mutating without updating consumer state.
+          * @default ''
+         */
+        "searchValue"?: string;
+        /**
+          * Identifier of the currently selected period preset. Use in controlled or uncontrolled mode; pair with `onUaiPeriodChange`; avoid ids absent from `periods`.
+          * @default '7d'
+         */
+        "selectedPeriod"?: string;
+        /**
+          * Shows or hides the trailing filter button. Use `false` when only period and search are needed; pair with `categories`; avoid hiding when `categories` are provided.
+          * @default true
+         */
+        "showFilterButton"?: boolean;
+        /**
+          * Shows or hides the segmented period preset group. Use `false` when the page has no temporal dimension; pair with `periods`; avoid hiding both periods, search, and filters simultaneously.
+          * @default true
+         */
+        "showPeriods"?: boolean;
+        /**
+          * Shows or hides the built-in quick search input. Use `true` to filter metrics or items by text; pair with `searchValue` and `onUaiSearchChange`; avoid duplicating another page-level search right below.
+          * @default true
+         */
+        "showSearch"?: boolean;
+    }
+    /**
+     * UAI layout grid and reorderable section row. Keeps legacy `bds-grid` 12-column props while adding
+     * UAI Core row composition (`type="default" | "draggable"`) and vertical block sorting (`sortable`).
+     * Use `type="draggable"` inside a `sortable` column `UaiGrid` to let people reorder whole rows and add items;
+     * pair with `UaiCard` and `UaiSectionTitle`; avoid nesting `draggable` rows inside another `draggable` row.
      */
     interface UaiGrid {
         /**
-          * Controls the alignment of children along the cross axis.
+          * Explicitly disables the lateral `+` button with `aria-disabled="true"` while keeping it focusable. Use when external business rules block adding items; pair with `addDisabledLabel`; avoid hiding the button abruptly during keyboard navigation.
+          * @default false
+         */
+        "addDisabled"?: boolean;
+        /**
+          * Accessible name and tooltip title override when the `+` button reaches `maxItems` or `addDisabled`. Use to explain why no more items can be added; pair with `maxItems`; avoid generic messages.
+          * @default ''
+         */
+        "addDisabledLabel"?: string;
+        /**
+          * Accessible name override for the lateral `+` button when enabled. Use to specify what kind of block will be added; pair with `type="draggable"`; avoid empty strings.
+          * @default ''
+         */
+        "addLabel"?: string;
+        /**
+          * Controls whether the lateral `+` button is rendered when `type="draggable"`. Use `true` when users can append items to the row; pair with `maxItems` and `onUaiAddClick`; avoid when the row has a fixed single item.
+          * @default true
+         */
+        "addable"?: boolean;
+        /**
+          * Controls alignment along the cross axis. Use `stretch` for equal-height cards or `center` for toolbars; pair with `direction`; avoid clipping taller items.
          */
         "alignItems"?: alignItems;
         /**
-          * Legacy color name mapped to the closest semantic UAI background token. Prefer surface tokens in new UAI usage.
+          * Legacy color name mapped to the closest semantic UAI background token. Use surface tokens in new UAI usage; pair with `UaiThemeProvider`; avoid raw hex colors.
          */
         "bgColor"?: Color;
         /**
-          * Applies a centered container capped by the UAI width-content token.
+          * Applies a centered container capped by the UAI `width/content` token. Use for page-aligned rows; pair with `gap`; avoid combining with `containerFluid`.
          */
         "container"?: boolean;
         /**
-          * Applies the wider responsive fluid-container max widths compatible with bds-grid.
+          * Applies the wider responsive fluid-container max widths compatible with `bds-grid`. Use only for legacy fluid layouts; pair with `flexWrap="wrap"`; avoid combining with `container`.
          */
         "containerFluid"?: boolean;
         /**
-          * Controls the flex direction of children.
+          * Skips automatic DOM node movement on reorder so controlled frameworks (such as React state) own child order. Use `true` when rendering `draggable` rows from a reactive array in `onUaiReorder`; pair with `sortable`; avoid `true` in uncontrolled static HTML.
+          * @default false
+         */
+        "controlledReorder"?: boolean;
+        /**
+          * Automation selector applied to the draggable container or host. Use in automated tests; pair with accessible role queries; avoid styling by this attribute.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Controls the flex direction of children. Use `column` for vertical stacks and `row` for horizontal rows; pair with `gap`; avoid reversing visual vs DOM focus order unnecessarily.
          */
         "direction"?: direction;
         /**
-          * Controls whether children wrap to another line.
+          * Accessible name override for the lateral drag handle button. Use to name the specific section being reordered; pair with `type="draggable"`; avoid empty strings.
+          * @default ''
+         */
+        "dragLabel"?: string;
+        /**
+          * Controls whether children wrap onto multiple lines. Use `wrap` for 12-column grids; pair with `xxs`–`xg`; avoid wrapping inside fixed-slot `draggable` rows.
          */
         "flexWrap"?: flexWrap;
         /**
-          * Gap token alias retained for compatibility with bds-grid.
+          * Focuses the internal drag handle when `type="draggable"`. Use after programmatic reorder in controlled layouts; pair with `controlledReorder`; avoid calling on non-draggable grids.
+         */
+        "focusDragHandle": () => Promise<void>;
+        /**
+          * Gap token alias retained for compatibility with `bds-grid` (`2` maps to `spacing/md`). Use `2` for standard card rows and vertical stacks; pair with `direction`; avoid arbitrary margins on children.
          */
         "gap"?: gap1;
         /**
-          * Sets an explicit height on the grid container.
+          * Sets an explicit CSS height on the grid container. Use token variables or percentages; pair with `alignItems`; avoid literal pixel strings.
          */
         "height"?: string;
         /**
-          * Controls how children are distributed along the main axis.
+          * Controls how children are distributed along the main axis. Use standard flex alignment values; pair with `direction`; avoid non-standard CSS strings.
          */
         "justifyContent"?: justifyContent2;
         /**
-          * 12-column span from the legacy lg breakpoint.
+          * Language for default accessible labels of the drag handle, plus button, and live announcements. Use `pt_BR`, `en_US`, or `es_ES`; pair with `dragLabel` and `addLabel` for custom copy; avoid untranslated labels.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiGridLanguage;
+        /**
+          * 12-column span from the legacy `lg` breakpoint. Use for responsive column widths; pair with `xxs`; avoid without a base span.
          */
         "lg"?: breakpoint;
         /**
-          * Left offset from the legacy lg breakpoint.
+          * Left offset from the legacy `lg` breakpoint. Use for responsive offsets; pair with `lg`; avoid in `type="draggable"` rows.
          */
         "lgOffset"?: breakpoint;
         /**
-          * Margin token aliases retained for compatibility with bds-grid. Accepts one value or a space-separated list, for example `"t-2 x-auto"`. Takes the same values as `padding`, plus `auto`. When values overlap, the more specific one wins: single side over axis, axis over all sides.
+          * Margin token aliases retained for compatibility with `bds-grid`. Accepts one value or a space-separated list, for example `"t-2 x-auto"`. Use for tokenized outer spacing; pair with `container`; avoid manual negative margins.
          */
         "margin"?: string;
         /**
-          * 12-column span from the legacy md breakpoint.
+          * Maximum number of slotted items allowed in the row before marking the `+` button `aria-disabled="true"`. Use `4` for dashboard KPI rows; pair with `addable` and `onUaiAddClick`; avoid setting `0`.
+          * @default 4
+         */
+        "maxItems"?: number;
+        /**
+          * 12-column span from the legacy `md` breakpoint. Use for responsive column widths; pair with `xxs`; avoid without a base span.
          */
         "md"?: breakpoint;
         /**
-          * Left offset from the legacy md breakpoint.
+          * Left offset from the legacy `md` breakpoint. Use for responsive offsets; pair with `md`; avoid in `type="draggable"` rows.
          */
         "mdOffset"?: breakpoint;
         /**
-          * Padding token aliases retained for compatibility with bds-grid. Accepts one value or a space-separated list, for example `"t-2 x-3"`. Values: `none`, `half`, `1` to `12`, optionally prefixed by a side (`l-`, `r-`, `t-`, `b-`) or an axis (`x-`, `y-`). When values overlap, the more specific one wins: single side over axis, axis over all sides.
+          * Padding token aliases retained for compatibility with `bds-grid`. Accepts one value or a space-separated list, for example `"t-2 x-3"`. Use for tokenized container spacing; pair with `gap`; avoid overriding internal `draggable` slot padding.
          */
         "padding"?: string;
         /**
-          * 12-column span from the legacy sm breakpoint.
+          * 12-column span from the legacy `sm` breakpoint. Use for responsive column widths; pair with `xxs`; avoid without a base span.
          */
         "sm"?: breakpoint;
         /**
-          * Left offset from the legacy sm breakpoint.
+          * Left offset from the legacy `sm` breakpoint. Use for responsive offsets; pair with `sm`; avoid in `type="draggable"` rows.
          */
         "smOffset"?: breakpoint;
         /**
-          * 12-column span from the legacy xg breakpoint.
+          * Enables vertical drag-and-drop and keyboard (`Alt+ArrowUp` / `Alt+ArrowDown`) sorting of child `uai-grid[type="draggable"]` rows. Use on a vertical (`direction="column"`) parent `UaiGrid`; pair with `onUaiReorder`; avoid enabling on leaf item grids.
+          * @default false
+         */
+        "sortable"?: boolean;
+        /**
+          * Row composition mode from UAI Core (`default` or `draggable`). Use `draggable` to display the lateral reorder handle and plus action while preserving slot `gap`; pair with a `sortable` parent `UaiGrid`; avoid using the native HTML `draggable` attribute.
+         */
+        "type"?: UaiGridType;
+        /**
+          * 12-column span from the legacy `xg` breakpoint. Use for responsive column widths; pair with `xxs`; avoid without a base span.
          */
         "xg"?: breakpoint;
         /**
-          * Left offset from the legacy xg breakpoint.
+          * Left offset from the legacy `xg` breakpoint. Use for responsive offsets; pair with `xg`; avoid in `type="draggable"` rows.
          */
         "xgOffset"?: breakpoint;
         /**
-          * 12-column span from the legacy xs breakpoint.
+          * 12-column span from the legacy `xs` breakpoint. Use for responsive column widths; pair with `xxs`; avoid without a base span.
          */
         "xs"?: breakpoint;
         /**
-          * Left offset from the legacy xs breakpoint.
+          * Left offset from the legacy `xs` breakpoint. Use for responsive offsets; pair with `xs`; avoid in `type="draggable"` rows.
          */
         "xsOffset"?: breakpoint;
         /**
-          * Base 12-column span.
+          * Base 12-column span. Use values `1`–`12` or `auto`; pair with a `flexWrap="wrap"` parent `UaiGrid`; avoid combining with `type="draggable"`.
          */
         "xxs"?: breakpoint;
         /**
-          * Base left offset in the 12-column grid.
+          * Base left offset in the 12-column grid. Use values `1`–`12` or `auto`; pair with `xxs`; avoid in `type="draggable"` rows.
          */
         "xxsOffset"?: breakpoint;
     }
@@ -5054,6 +5527,104 @@ export namespace Components {
           * @default 'outline'
          */
         "theme": UaiIconTheme;
+    }
+    /**
+     * Passive rounded surface container that frames a UAI icon or custom slotted graphic.
+     * Use alongside card headings or KPI indicators; pair with `aria-label` only when the icon conveys standalone meaning;
+     * avoid using it as an interactive button (use `uai-icon-button` instead).
+     */
+    interface UaiIconBox {
+        /**
+          * Accessible label when the icon box communicates standalone meaning; otherwise the box is decorative. Use only when no visible text describes the icon; pair with concise noun phrases; avoid repeating adjacent headings.
+          * @default null
+         */
+        "ariaLabel": string | null;
+        /**
+          * Selector attribute applied to the box container for automated tests. Use in automated test suites; pair with semantic queries; avoid styling by this attribute.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Name of the glyph from the UAI icon font. When omitted, renders the default slot content. Use a valid glyph name from `blip-tokens`; pair with `iconTheme`; avoid combining `icon` with slotted SVG children.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Style of the UAI icon glyph (`outline` or `solid`). Use `outline` for standard analytical headers and `solid` for emphasized indicators; pair with `icon`; avoid mixing themes in the same card group.
+          * @default 'outline'
+         */
+        "iconTheme"?: UaiIconBoxTheme;
+        /**
+          * Scale of the icon container (`sm`, `md`, or `lg`). Use `sm` in compact rows, `md` in card headers, and `lg` in empty states; pair with `uai-card`; avoid custom pixel sizes.
+          * @default 'md'
+         */
+        "size"?: UaiIconBoxSize;
+    }
+    /**
+     * Square icon-only action button for toolbars, card headers, and compact controls.
+     * Use `variant="ghost"` or `variant="outline"` for secondary actions and `variant="solid"` for high-emphasis triggers;
+     * pair with `aria-label` or `aria-labelledby` so assistive technologies announce the action; avoid omitting an accessible name.
+     */
+    interface UaiIconButton {
+        /**
+          * Accessible name forwarded to the inner `<button>`. Required when `aria-labelledby` is not set. Use a concise verb phrase (e.g. `"Mais opções"`); pair with icon-only triggers; avoid leaving empty.
+          * @default null
+         */
+        "ariaLabel": string | null;
+        /**
+          * External element ID(s) whose text is resolved from the light DOM and forwarded as the button's accessible name. Use when a visible label already describes the button; pair with valid IDs; avoid pointing to empty elements.
+          * @default null
+         */
+        "ariaLabelledby"?: string;
+        /**
+          * Semantic color of the action (`primary`, `content`, `positive`, or `negative`). Use `content` for neutral outline/ghost actions and `negative` for destructive actions; pair with `variant`; avoid `positive`/`negative` for navigation.
+          * @default 'primary'
+         */
+        "color"?: UaiIconButtonColor;
+        /**
+          * Selector attribute forwarded to the inner `<button>` for automated tests. Use in automated test suites; pair with accessible role/name queries; avoid styling by this attribute.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * If true, disables the native button and prevents `uaiClick` emission. Use when the action is temporarily unavailable; pair with contextual explanation or tooltip; avoid disabling without clear reason.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Name of the glyph from the UAI icon font. When omitted, nothing is rendered. Use a valid glyph name from `blip-tokens`; pair with `aria-label` or `aria-labelledby`; avoid omitting `icon`.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Style of the UAI icon glyph (`outline` or `solid`). Use `outline` by default and `solid` for active/filled states; pair with `icon`; avoid mixing styles in the same toolbar.
+          * @default 'outline'
+         */
+        "iconTheme"?: UaiIconButtonIconTheme;
+        /**
+          * Controls the visual active/pressed state of the button programmatically.
+         */
+        "isActive": (value: boolean) => Promise<void>;
+        /**
+          * If true, renders a loading spinner instead of the icon and prevents `uaiClick` emission. Use during async submission; pair with `aria-label` describing the action; avoid combining with `disabled`.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Control size (`compact`, `short`, `medium`, or `large`), mapped to `control-height/*` tokens. Use `compact` or `short` in cards/tables and `medium` alongside inputs; pair with adjacent controls of matching height; avoid arbitrary CSS sizes.
+          * @default 'medium'
+         */
+        "size"?: UaiIconButtonSize;
+        /**
+          * Native button type (`button`, `submit`, or `reset`). Use `button` for UI actions and `submit` inside forms; pair with form handlers; avoid `reset` unless explicitly needed.
+          * @default 'button'
+         */
+        "type"?: UaiIconButtonType;
+        /**
+          * Visual emphasis of the button (`solid`, `outline`, or `ghost`). Use `ghost` in card headers and toolbars, `outline` for secondary controls, and `solid` for primary actions; pair with `color`; avoid `loading` on `ghost`.
+          * @default 'solid'
+         */
+        "variant"?: UaiIconButtonVariant;
     }
     /**
      * Text field. Use it for short free text, e-mail, numbers and search, with an optional label above and a helper,
@@ -6205,6 +6776,62 @@ export namespace Components {
         "value"?: string | null;
     }
     /**
+     * Responsive multi-series line chart in SVG with UAI semantic palette, axes, legend, and keyboard/pointer inspection.
+     * Use to visualize temporal evolution across one or more series; pair with `series`, `tooltipTitle`, and `format`;
+     * avoid plotting unrelated scales on a single vertical axis.
+     */
+    interface UaiLineChart {
+        /**
+          * ISO 4217 currency code used when `format` is `currency`.
+          * @default 'BRL'
+         */
+        "currency"?: string;
+        /**
+          * Data points (`Record<string, string | number | null | undefined>`) as an array or a JSON-encoded array string. Missing/null values render as gaps; negative values are clamped to 0 in line geometry while preserved in tooltips and assistive text.
+          * @default []
+         */
+        "data"?: UaiLineChartDatum[] | string;
+        /**
+          * Optional test identifier placed on the chart container.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Optional custom message displayed when `data` or `series` is empty.
+         */
+        "emptyText"?: string;
+        /**
+          * Value formatting mode applied to vertical axis ticks and tooltip rows (`number`, `currency`, or `percent`).
+          * @default 'number'
+         */
+        "format"?: UaiLineChartFormat;
+        /**
+          * Locale used for number formatting and fallback copy (`pt_BR`, `en_US`, or `es_ES`).
+          * @default 'pt_BR'
+         */
+        "language"?: UaiLineChartLanguage;
+        /**
+          * Series definitions (`{ key, label, color? }`) as an array or a JSON-encoded array string.
+          * @default []
+         */
+        "series"?: UaiLineChartSeries[] | string;
+        /**
+          * Controls whether the bottom series legend is rendered.
+          * @default true
+         */
+        "showLegend"?: boolean;
+        /**
+          * Optional title displayed at the top of the inspection tooltip card.
+          * @default ''
+         */
+        "tooltipTitle"?: string;
+        /**
+          * Property name in each datum used for horizontal axis labels (automatically falls back to `key`, `label`, or `name`).
+          * @default 'key'
+         */
+        "xKey"?: string;
+    }
+    /**
      * List of uai-list-item rows, from data or from child elements. Use for plain lists and for single (radio),
      * multiple (checkbox) or on/off (switch) selection; pair with typeList; avoid it for tabular data (use uai-table).
      * The host has the list role (radiogroup when typeList is radio) and each row the listitem role.
@@ -6636,6 +7263,47 @@ export namespace Components {
         "width"?: string;
     }
     /**
+     * Horizontal progress indicator with safe bounds and accessible `progressbar` semantics.
+     * Single visual defined by the UAI Figma: `sizing/2xs` track on `surface/background` with an `accent/ai-start` fill.
+     * Use to communicate completion percentages or quota usage; pair with `text` or `aria-label` so screen readers announce what is progressing;
+     * avoid using it to communicate critical status without accompanying text.
+     */
+    interface UaiProgressBar {
+        /**
+          * Accessible name forwarded to the `progressbar` element when no visible `text` is used. Use when `text` is omitted; pair with `percent`; avoid duplicating visible `text`.
+          * @default null
+         */
+        "ariaLabel": string | null;
+        /**
+          * External element ID(s) whose text is resolved as the accessible name of the `progressbar`. Use when an external heading or label describes the bar; pair with valid IDs in the light DOM; avoid pointing to hidden empty nodes.
+          * @default null
+         */
+        "ariaLabelledby"?: string;
+        /**
+          * @deprecated UAI Progress Bar uses a single semantic fill (`accent/ai-start`) defined in Figma; communicate status with `text` or `uai-badge` instead.
+         */
+        "color"?: string;
+        /**
+          * Selector attribute applied to the `progressbar` element for automated tests. Use in automated test suites; pair with `role="progressbar"` queries; avoid styling by this attribute.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Completion percentage clamped safely between 0 and 100 (`NaN` is treated as 0). Use numeric progress values from 0 to 100; pair with `text` or `aria-label`; avoid passing unnormalized counts.
+          * @default 0
+         */
+        "percent"?: number;
+        /**
+          * @deprecated UAI Progress Bar has a single height (`sizing/2xs`) defined in Figma; this prop has no effect.
+         */
+        "size"?: string;
+        /**
+          * Optional descriptive label rendered alongside the progress bar. Use a short phrase such as `"64% concluído"`; pair with `percent`; avoid long explanations.
+          * @default ''
+         */
+        "text"?: string;
+    }
+    /**
      * Radio option for one choice in a mutually exclusive group. Pair radios with a labelled UaiRadioGroup.
      * Wrap the app in UaiThemeProvider.
      */
@@ -6937,6 +7605,33 @@ export namespace Components {
         "value"?: string;
     }
     /**
+     * Semantic section header with heading, optional description, and optional trailing actions.
+     * Use to introduce analytical or content blocks beneath `uai-page-header`; pair with `headingTag` matching document hierarchy;
+     * avoid using `h1` here (reserve `h1` for the page title).
+     */
+    interface UaiSectionTitle {
+        /**
+          * Selector attribute applied to the container for automated tests. Use in automated test suites; pair with accessible heading queries; avoid styling by this attribute.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Optional supporting description rendered below the heading when non-empty. Use to clarify scope or time range; pair with `heading`; avoid long multi-sentence paragraphs.
+          * @default ''
+         */
+        "description"?: string;
+        /**
+          * Main text of the section heading. Use a short phrase introducing the section; pair with `headingTag`; avoid leaving empty if no description or actions are present.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * HTML heading element tag (`h2`, `h3`, or `h4`) to preserve document outline hierarchy. Use `h2` under `uai-page-header` (`h1`) and `h3`/`h4` for nested sections; pair with `uai-card` `headingTag`; avoid skipping heading levels.
+          * @default 'h2'
+         */
+        "headingTag"?: UaiSectionTitleHeadingTag;
+    }
+    /**
      * Field to choose one option from a list. Use it for 4 to about 15 mutually exclusive choices that do not fit as
      * radios: the field shows the chosen label and opens a listbox below or above it. It takes part in native forms:
      * give it a name to submit the chosen value. Pair with a visible label and UaiButton in forms. Avoid it for fewer than
@@ -7086,6 +7781,48 @@ export namespace Components {
         "width"?: string;
     }
     /**
+     * Compact responsive trend sparkline rendered in SVG without axes.
+     * Use inside KPI and summary cards to illustrate directional variation; pair with a visible metric and `label`;
+     * avoid using color alone to communicate positive or negative status.
+     */
+    interface UaiSparkline {
+        /**
+          * Numeric series as an array of numbers or a JSON-encoded array string.
+          * @default []
+         */
+        "data"?: number[] | string;
+        /**
+          * Optional test identifier placed on the chart container.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Accessible description announced for the sparkline. Falls back to a localized summary when omitted.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Locale used for fallback accessible announcements (`pt_BR`, `en_US`, or `es_ES`).
+          * @default 'pt_BR'
+         */
+        "language"?: UaiSparklineLanguage;
+        /**
+          * Displays the subtle vertical gradient area under the curve for every variant, including flat `neutral` trends.
+          * @default true
+         */
+        "showArea"?: boolean;
+        /**
+          * Renders a monotone smooth cubic curve when `true`, or straight segments when `false`.
+          * @default true
+         */
+        "smooth"?: boolean;
+        /**
+          * Semantic color variant (`neutral`, `positive`, or `negative`). Legacy aliases `green` and `red` map to `positive` and `negative`.
+          * @default 'neutral'
+         */
+        "variant"?: UaiSparklineVariant;
+    }
+    /**
      * One stage of a UaiStepper, with a numbered marker, a title and an optional description.
      * Use inside uai-stepper, which sets its orientation, number and position; avoid it outside a stepper.
      */
@@ -7140,10 +7877,15 @@ export namespace Components {
           * @default false
          */
         "pointer"?: boolean;
+        /**
+          * Density of the step. Set by the stepper from its size; avoid setting it by hand.
+          * @default 'standard'
+         */
+        "size"?: UaiStepSize;
     }
     /**
      * Sequential steps of a process. Use for flows with ordered stages; pair with UaiStep; avoid it for free navigation between views (use uai-tab-group).
-     * The stepper numbers the steps, marks the last one and sets their orientation.
+     * The stepper numbers the steps, marks the last one and sets their orientation and size.
      */
     interface UaiStepper {
         /**
@@ -7178,6 +7920,11 @@ export namespace Components {
           * @param index Zero-based index of the step.
          */
         "setCompletedStep": (index: number) => Promise<void>;
+        /**
+          * Density of the steps: standard shows title and description, while short omits descriptions and draws inline horizontal connectors. Use short for compact headers; pair with orientation; avoid mixing sizes in the same flow.
+          * @default 'standard'
+         */
+        "size": UaiStepperSize;
     }
     /**
      * Binary setting applied immediately. Use an accessible name; pair with UaiThemeProvider.
@@ -7390,7 +8137,8 @@ export namespace Components {
     }
     /**
      * Container of a data table. Use it with UaiTableHeader, UaiTableBody, UaiTableRow, UaiTableTh and UaiTableCell;
-     * pair with UaiThemeProvider and compose selection controls inside the cells; avoid using it for page layout.
+     * pair with UaiThemeProvider, toolbar controls (search/filter) in the `toolbar` slot and UaiPagination in the `footer` slot;
+     * avoid using it for page layout.
      */
     interface UaiTable {
         /**
@@ -7403,6 +8151,11 @@ export namespace Components {
           * @default null
          */
         "label"?: string;
+        /**
+          * Row density shared by every data row inside the table: default or large. Use large for taller content; avoid mixing sizes within the same table.
+          * @default 'default'
+         */
+        "size"?: UaiTableSize;
     }
     /**
      * Table body group. Use it inside UaiTable; pair with UaiTableRow; avoid placing other content here.
@@ -7411,8 +8164,8 @@ export namespace Components {
     }
     /**
      * Data cell of UaiTableRow. Use it for text or composed content such as avatars, badges and buttons;
-     * pair with UaiTableRow. The content stays in its column: text wraps, even a long word such as an e-mail or a URL; a UaiTypo
-     * with noWrap, a chip or a button ends with an ellipsis. Avoid long paragraphs, which make tall rows.
+     * pair with UaiTableRow. The cell stays fixed to its row height and clips overflow; use sticky="left"
+     * for the selection column and sticky="right" for the actions column when the table scrolls horizontally.
      */
     interface UaiTableCell {
         /**
@@ -7420,6 +8173,11 @@ export namespace Components {
           * @default 'left'
          */
         "justifyContent"?: UaiTableJustify;
+        /**
+          * Pins the cell to the left or right edge during horizontal scroll. Use left for the checkbox column and right for the actions column; avoid pinning data columns.
+          * @default null
+         */
+        "sticky"?: UaiTableSticky;
     }
     /**
      * Table header group. Use it inside UaiTable; pair with UaiTableRow; avoid placing other content here.
@@ -7432,7 +8190,7 @@ export namespace Components {
      */
     interface UaiTableRow {
         /**
-          * Makes the whole row interactive: hover style, keyboard focus and Enter or Space activation. Use for rows that open details; avoid it when the cells already hold controls.
+          * Makes the whole row interactive: hover style, keyboard focus and Enter or Space activation. Use for rows that open details; clicks on nested controls (checkbox, buttons) do not trigger uaiRowClick.
           * @default false
          */
         "clickable"?: boolean;
@@ -7442,10 +8200,15 @@ export namespace Components {
          */
         "dataTest"?: string;
         /**
-          * Marks the row as selected and sets aria-selected, with no visual change of its own. Use when the row's selection control is checked; pair with that control; avoid using it as the only selection signal.
+          * Marks the row as selected, sets aria-selected and applies the overlay/selected tint. Use when the row's selection control is checked; pair with that control; avoid using it as the only selection signal.
           * @default false
          */
         "selected"?: boolean;
+        /**
+          * Row height density: default or large. Use large for taller multi-line content; pair with UaiTable size; avoid mixing sizes in the same table.
+          * @default 'default'
+         */
+        "size"?: UaiTableRowSize;
         /**
           * Row appearance. row is a data or header row; bar is a full-width strip for bulk actions. Use bar above the rows; avoid bar for data.
           * @default 'row'
@@ -7477,6 +8240,11 @@ export namespace Components {
           * @default false
          */
         "sortable"?: boolean;
+        /**
+          * Pins the header cell to the left or right edge during horizontal scroll. Use left for the select-all checkbox and right for the actions column.
+          * @default null
+         */
+        "sticky"?: 'left' | 'right';
     }
     /**
      * Multiline text field. Use it for longer free text with an optional label, helper, error or success message.
@@ -8121,6 +8889,10 @@ export interface UaiBannerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiBannerElement;
 }
+export interface UaiBarChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiBarChartElement;
+}
 export interface UaiBreadcrumbCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiBreadcrumbElement;
@@ -8133,6 +8905,10 @@ export interface UaiButtonGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiButtonGroupElement;
 }
+export interface UaiCardCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiCardElement;
+}
 export interface UaiCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiCheckboxElement;
@@ -8141,9 +8917,25 @@ export interface UaiDatepickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiDatepickerElement;
 }
+export interface UaiDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiDialogElement;
+}
 export interface UaiDropdownCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiDropdownElement;
+}
+export interface UaiFilterBarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiFilterBarElement;
+}
+export interface UaiGridCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiGridElement;
+}
+export interface UaiIconButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiIconButtonElement;
 }
 export interface UaiInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8172,6 +8964,10 @@ export interface UaiInputPhoneCustomEvent<T> extends CustomEvent<T> {
 export interface UaiInputTimeCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiInputTimeElement;
+}
+export interface UaiLineChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiLineChartElement;
 }
 export interface UaiListCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8228,6 +9024,10 @@ export interface UaiTabGroupCustomEvent<T> extends CustomEvent<T> {
 export interface UaiTabItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiTabItemElement;
+}
+export interface UaiTableRowCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiTableRowElement;
 }
 export interface UaiTableThCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8306,6 +9106,9 @@ declare global {
     interface HTMLBdsAlertElementEventMap {
         "bdsAlertChanged": { alertStatus: string };
     }
+    /**
+     * @deprecated Use uai-dialog with UaiThemeProvider for tokenized styling and accessible modal dialog semantics.
+     */
     interface HTMLBdsAlertElement extends Components.BdsAlert, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsAlertElementEventMap>(type: K, listener: (this: HTMLBdsAlertElement, ev: BdsAlertCustomEvent<HTMLBdsAlertElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8320,18 +9123,27 @@ declare global {
         prototype: HTMLBdsAlertElement;
         new (): HTMLBdsAlertElement;
     };
+    /**
+     * @deprecated Use uai-dialog with slot="actions" instead of bds-alert-actions.
+     */
     interface HTMLBdsAlertActionsElement extends Components.BdsAlertActions, HTMLStencilElement {
     }
     var HTMLBdsAlertActionsElement: {
         prototype: HTMLBdsAlertActionsElement;
         new (): HTMLBdsAlertActionsElement;
     };
+    /**
+     * @deprecated Use uai-dialog with message prop or default slot instead of bds-alert-body.
+     */
     interface HTMLBdsAlertBodyElement extends Components.BdsAlertBody, HTMLStencilElement {
     }
     var HTMLBdsAlertBodyElement: {
         prototype: HTMLBdsAlertBodyElement;
         new (): HTMLBdsAlertBodyElement;
     };
+    /**
+     * @deprecated Use uai-dialog with variant and heading props instead of bds-alert-header.
+     */
     interface HTMLBdsAlertHeaderElement extends Components.BdsAlertHeader, HTMLStencilElement {
     }
     var HTMLBdsAlertHeaderElement: {
@@ -8402,6 +9214,9 @@ declare global {
         prototype: HTMLBdsAvatarGroupElement;
         new (): HTMLBdsAvatarGroupElement;
     };
+    /**
+     * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsBadgeElement extends Components.BdsBadge, HTMLStencilElement {
     }
     var HTMLBdsBadgeElement: {
@@ -8457,6 +9272,9 @@ declare global {
     interface HTMLBdsButtonElementEventMap {
         "bdsClick": PointerEvent|KeyboardEvent;
     }
+    /**
+     * @deprecated Use uai-button with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsButtonElement extends Components.BdsButton, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsButtonElementEventMap>(type: K, listener: (this: HTMLBdsButtonElement, ev: BdsButtonCustomEvent<HTMLBdsButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8494,6 +9312,9 @@ declare global {
     interface HTMLBdsButtonIconElementEventMap {
         "bdsClick": PointerEvent;
     }
+    /**
+     * @deprecated Use `uai-icon-button` instead.
+     */
     interface HTMLBdsButtonIconElement extends Components.BdsButtonIcon, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsButtonIconElementEventMap>(type: K, listener: (this: HTMLBdsButtonIconElement, ev: BdsButtonIconCustomEvent<HTMLBdsButtonIconElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8511,6 +9332,9 @@ declare global {
     interface HTMLBdsCardElementEventMap {
         "bdsClick": PointerEvent | KeyboardEvent;
     }
+    /**
+     * @deprecated Use `uai-card` instead.
+     */
     interface HTMLBdsCardElement extends Components.BdsCard, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsCardElementEventMap>(type: K, listener: (this: HTMLBdsCardElement, ev: BdsCardCustomEvent<HTMLBdsCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8525,6 +9349,9 @@ declare global {
         prototype: HTMLBdsCardElement;
         new (): HTMLBdsCardElement;
     };
+    /**
+     * @deprecated Use `uai-card-body` instead.
+     */
     interface HTMLBdsCardBodyElement extends Components.BdsCardBody, HTMLStencilElement {
     }
     var HTMLBdsCardBodyElement: {
@@ -8537,24 +9364,36 @@ declare global {
         prototype: HTMLBdsCardColorElement;
         new (): HTMLBdsCardColorElement;
     };
+    /**
+     * @deprecated Use `uai-card-footer` instead.
+     */
     interface HTMLBdsCardFooterElement extends Components.BdsCardFooter, HTMLStencilElement {
     }
     var HTMLBdsCardFooterElement: {
         prototype: HTMLBdsCardFooterElement;
         new (): HTMLBdsCardFooterElement;
     };
+    /**
+     * @deprecated Use `uai-card-header` instead.
+     */
     interface HTMLBdsCardHeaderElement extends Components.BdsCardHeader, HTMLStencilElement {
     }
     var HTMLBdsCardHeaderElement: {
         prototype: HTMLBdsCardHeaderElement;
         new (): HTMLBdsCardHeaderElement;
     };
+    /**
+     * @deprecated Use `uai-card-subtitle` instead.
+     */
     interface HTMLBdsCardSubtitleElement extends Components.BdsCardSubtitle, HTMLStencilElement {
     }
     var HTMLBdsCardSubtitleElement: {
         prototype: HTMLBdsCardSubtitleElement;
         new (): HTMLBdsCardSubtitleElement;
     };
+    /**
+     * @deprecated Use `uai-card-title` instead.
+     */
     interface HTMLBdsCardTitleElement extends Components.BdsCardTitle, HTMLStencilElement {
     }
     var HTMLBdsCardTitleElement: {
@@ -8685,6 +9524,9 @@ declare global {
     [key: string]: any;
   }[];
     }
+    /**
+     * @deprecated Use uai-table with UaiTableHeader, UaiTableTh, UaiTableBody, UaiTableRow, UaiTableCell and UaiThemeProvider for tokenized styling and accessible table semantics.
+     */
     interface HTMLBdsDataTableElement extends Components.BdsDataTable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsDataTableElementEventMap>(type: K, listener: (this: HTMLBdsDataTableElement, ev: BdsDataTableCustomEvent<HTMLBdsDataTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8802,6 +9644,9 @@ declare global {
         prototype: HTMLBdsExpansionPanelHeaderElement;
         new (): HTMLBdsExpansionPanelHeaderElement;
     };
+    /**
+     * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+     */
     interface HTMLBdsGridElement extends Components.BdsGrid, HTMLStencilElement {
     }
     var HTMLBdsGridElement: {
@@ -9200,12 +10045,18 @@ declare global {
         prototype: HTMLBdsNavTreeItemElement;
         new (): HTMLBdsNavTreeItemElement;
     };
+    /**
+     * @deprecated Use uai-navbar with UaiNavbarContent and UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsNavbarElement extends Components.BdsNavbar, HTMLStencilElement {
     }
     var HTMLBdsNavbarElement: {
         prototype: HTMLBdsNavbarElement;
         new (): HTMLBdsNavbarElement;
     };
+    /**
+     * @deprecated Use uai-navbar-content inside uai-navbar with UaiThemeProvider.
+     */
     interface HTMLBdsNavbarContentElement extends Components.BdsNavbarContent, HTMLStencilElement {
     }
     var HTMLBdsNavbarContentElement: {
@@ -9233,12 +10084,18 @@ declare global {
         prototype: HTMLBdsPaginationElement;
         new (): HTMLBdsPaginationElement;
     };
+    /**
+     * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+     */
     interface HTMLBdsPaperElement extends Components.BdsPaper, HTMLStencilElement {
     }
     var HTMLBdsPaperElement: {
         prototype: HTMLBdsPaperElement;
         new (): HTMLBdsPaperElement;
     };
+    /**
+     * @deprecated Use `uai-progress-bar` instead.
+     */
     interface HTMLBdsProgressBarElement extends Components.BdsProgressBar, HTMLStencilElement {
     }
     var HTMLBdsProgressBarElement: {
@@ -9599,6 +10456,9 @@ declare global {
         prototype: HTMLBdsTestComponentElement;
         new (): HTMLBdsTestComponentElement;
     };
+    /**
+     * @deprecated Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+     */
     interface HTMLBdsThemeProviderElement extends Components.BdsThemeProvider, HTMLStencilElement {
     }
     var HTMLBdsThemeProviderElement: {
@@ -9643,6 +10503,9 @@ declare global {
         prototype: HTMLBdsTooltipElement;
         new (): HTMLBdsTooltipElement;
     };
+    /**
+     * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+     */
     interface HTMLBdsTypoElement extends Components.BdsTypo, HTMLStencilElement {
     }
     var HTMLBdsTypoElement: {
@@ -9827,6 +10690,29 @@ declare global {
         prototype: HTMLUaiBannerElement;
         new (): HTMLUaiBannerElement;
     };
+    interface HTMLUaiBarChartElementEventMap {
+        "uaiBarHover": UaiBarChartItem | null;
+        "uaiBarClick": UaiBarChartItem;
+    }
+    /**
+     * Responsive horizontal bar chart for comparing ranked categories against a shared numeric domain.
+     * Use inside analytics cards and panels; pair with `seriesLabel` and `format` so axis ticks and keyboard tooltips remain clear;
+     * avoid overcrowding with excessive categories when a paginated table is more appropriate.
+     */
+    interface HTMLUaiBarChartElement extends Components.UaiBarChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiBarChartElementEventMap>(type: K, listener: (this: HTMLUaiBarChartElement, ev: UaiBarChartCustomEvent<HTMLUaiBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiBarChartElementEventMap>(type: K, listener: (this: HTMLUaiBarChartElement, ev: UaiBarChartCustomEvent<HTMLUaiBarChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiBarChartElement: {
+        prototype: HTMLUaiBarChartElement;
+        new (): HTMLUaiBarChartElement;
+    };
     interface HTMLUaiBreadcrumbElementEventMap {
         "uaiBreadcrumbItemClick": UaiBreadcrumbItem;
         "uaiBreadcrumbItemEdit": UaiBreadcrumbEditDetail;
@@ -9894,6 +10780,83 @@ declare global {
         prototype: HTMLUaiButtonGroupElement;
         new (): HTMLUaiButtonGroupElement;
     };
+    interface HTMLUaiCardElementEventMap {
+        "uaiClick": void;
+    }
+    /**
+     * Structured surface for grouping related information, metrics, charts, and actions.
+     * Use with `heading`, `description`, and named slots (`icon`, `actions`, `media`, `footer`) or `uai-card-*` subcomponents;
+     * pair with `UaiGrid` for multi-card rows; set `clickable` when the whole card triggers one action (hover lifts the card); cards with their own controls stay passive.
+     */
+    interface HTMLUaiCardElement extends Components.UaiCard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiCardElementEventMap>(type: K, listener: (this: HTMLUaiCardElement, ev: UaiCardCustomEvent<HTMLUaiCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiCardElementEventMap>(type: K, listener: (this: HTMLUaiCardElement, ev: UaiCardCustomEvent<HTMLUaiCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiCardElement: {
+        prototype: HTMLUaiCardElement;
+        new (): HTMLUaiCardElement;
+    };
+    /**
+     * Body container for `UaiCard` when migrating from `bds-card-body`.
+     * Use inside `uai-card` (or place content directly in `uai-card`'s default slot);
+     * pair with `UaiCardHeader` and `UaiCardFooter`; avoid extra manual padding that duplicates the card body spacing.
+     */
+    interface HTMLUaiCardBodyElement extends Components.UaiCardBody, HTMLStencilElement {
+    }
+    var HTMLUaiCardBodyElement: {
+        prototype: HTMLUaiCardBodyElement;
+        new (): HTMLUaiCardBodyElement;
+    };
+    /**
+     * Footer container for `UaiCard` when composing with subcomponents.
+     * Use inside `uai-card` (or place content directly with `slot="footer"`);
+     * pair with `UaiButton` or supporting trend/goal metadata; avoid using outside a card context.
+     */
+    interface HTMLUaiCardFooterElement extends Components.UaiCardFooter, HTMLStencilElement {
+    }
+    var HTMLUaiCardFooterElement: {
+        prototype: HTMLUaiCardFooterElement;
+        new (): HTMLUaiCardFooterElement;
+    };
+    /**
+     * Header container for `UaiCard` when composing with subcomponents.
+     * Use inside `uai-card` (or prefer `heading`/`description` and `slot="actions"` directly on `uai-card`);
+     * pair with `UaiCardTitle` and `UaiCardSubtitle`; avoid using outside a card context.
+     */
+    interface HTMLUaiCardHeaderElement extends Components.UaiCardHeader, HTMLStencilElement {
+    }
+    var HTMLUaiCardHeaderElement: {
+        prototype: HTMLUaiCardHeaderElement;
+        new (): HTMLUaiCardHeaderElement;
+    };
+    /**
+     * Subtitle element for `UaiCardHeader` when composing with subcomponents.
+     * Use inside `uai-card-header` (or pass `description` directly to `uai-card`);
+     * pair with `UaiCardTitle`; avoid using without a corresponding title.
+     */
+    interface HTMLUaiCardSubtitleElement extends Components.UaiCardSubtitle, HTMLStencilElement {
+    }
+    var HTMLUaiCardSubtitleElement: {
+        prototype: HTMLUaiCardSubtitleElement;
+        new (): HTMLUaiCardSubtitleElement;
+    };
+    /**
+     * Title element for `UaiCardHeader` when composing with subcomponents.
+     * Use inside `uai-card-header` (or pass `heading` directly to `uai-card`);
+     * pair with `UaiCardSubtitle`; avoid long sentences that wrap onto multiple lines.
+     */
+    interface HTMLUaiCardTitleElement extends Components.UaiCardTitle, HTMLStencilElement {
+    }
+    var HTMLUaiCardTitleElement: {
+        prototype: HTMLUaiCardTitleElement;
+        new (): HTMLUaiCardTitleElement;
+    };
     interface HTMLUaiCheckboxElementEventMap {
         "uaiChange": { checked: boolean; indeterminate: boolean };
         "uaiInput": KeyboardEvent;
@@ -9955,6 +10918,29 @@ declare global {
         prototype: HTMLUaiDatepickerElement;
         new (): HTMLUaiDatepickerElement;
     };
+    interface HTMLUaiDialogElementEventMap {
+        "uaiDialogChanged": { dialogStatus: 'opened' | 'closed' };
+    }
+    /**
+     * Feedback and confirmation dialog with a semantic header, concise message and action buttons.
+     * Built on the native dialog in modal mode: focus moves into it, stays trapped inside, the background becomes inert and focus returns on close.
+     * Use for confirmations, alerts and short decisions; pair with uai-button in the actions slot and UaiThemeProvider;
+     * avoid it for long forms or rich content (use uai-modal) or non-blocking notices (use uai-banner or uai-toast).
+     */
+    interface HTMLUaiDialogElement extends Components.UaiDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiDialogElementEventMap>(type: K, listener: (this: HTMLUaiDialogElement, ev: UaiDialogCustomEvent<HTMLUaiDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiDialogElementEventMap>(type: K, listener: (this: HTMLUaiDialogElement, ev: UaiDialogCustomEvent<HTMLUaiDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiDialogElement: {
+        prototype: HTMLUaiDialogElement;
+        new (): HTMLUaiDialogElement;
+    };
     interface HTMLUaiDropdownElementEventMap {
         "uaiToggle": { value: boolean };
     }
@@ -9998,11 +10984,50 @@ declare global {
         prototype: HTMLUaiEmptyStateElement;
         new (): HTMLUaiEmptyStateElement;
     };
+    interface HTMLUaiFilterBarElementEventMap {
+        "uaiPeriodChange": { id: string; label: string };
+        "uaiSearchChange": { value: string };
+        "uaiFilterChange": { filters: UaiAppliedFilters };
+        "uaiFilterOpenChange": { open: boolean };
+    }
     /**
-     * UAI layout grid. The legacy bds-grid remains available; this component keeps
-     * its layout props while using UAI dimensions and theme-aware color tokens.
+     * Composite analytical filter toolbar combining period presets, quick search, active filter chips, and a two-level category popover.
+     * Use at the top of analytical pages and dashboards; pair with `UaiCard`, `UaiLineChart`, and `UaiBarChart`;
+     * avoid embedding backend requests directly inside the toolbar.
+     */
+    interface HTMLUaiFilterBarElement extends Components.UaiFilterBar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiFilterBarElementEventMap>(type: K, listener: (this: HTMLUaiFilterBarElement, ev: UaiFilterBarCustomEvent<HTMLUaiFilterBarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiFilterBarElementEventMap>(type: K, listener: (this: HTMLUaiFilterBarElement, ev: UaiFilterBarCustomEvent<HTMLUaiFilterBarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiFilterBarElement: {
+        prototype: HTMLUaiFilterBarElement;
+        new (): HTMLUaiFilterBarElement;
+    };
+    interface HTMLUaiGridElementEventMap {
+        "uaiAddClick": UaiGridAddDetail;
+        "uaiReorder": UaiGridReorderDetail;
+    }
+    /**
+     * UAI layout grid and reorderable section row. Keeps legacy `bds-grid` 12-column props while adding
+     * UAI Core row composition (`type="default" | "draggable"`) and vertical block sorting (`sortable`).
+     * Use `type="draggable"` inside a `sortable` column `UaiGrid` to let people reorder whole rows and add items;
+     * pair with `UaiCard` and `UaiSectionTitle`; avoid nesting `draggable` rows inside another `draggable` row.
      */
     interface HTMLUaiGridElement extends Components.UaiGrid, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiGridElementEventMap>(type: K, listener: (this: HTMLUaiGridElement, ev: UaiGridCustomEvent<HTMLUaiGridElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiGridElementEventMap>(type: K, listener: (this: HTMLUaiGridElement, ev: UaiGridCustomEvent<HTMLUaiGridElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLUaiGridElement: {
         prototype: HTMLUaiGridElement;
@@ -10021,6 +11046,39 @@ declare global {
     var HTMLUaiIconElement: {
         prototype: HTMLUaiIconElement;
         new (): HTMLUaiIconElement;
+    };
+    /**
+     * Passive rounded surface container that frames a UAI icon or custom slotted graphic.
+     * Use alongside card headings or KPI indicators; pair with `aria-label` only when the icon conveys standalone meaning;
+     * avoid using it as an interactive button (use `uai-icon-button` instead).
+     */
+    interface HTMLUaiIconBoxElement extends Components.UaiIconBox, HTMLStencilElement {
+    }
+    var HTMLUaiIconBoxElement: {
+        prototype: HTMLUaiIconBoxElement;
+        new (): HTMLUaiIconBoxElement;
+    };
+    interface HTMLUaiIconButtonElementEventMap {
+        "uaiClick": MouseEvent;
+    }
+    /**
+     * Square icon-only action button for toolbars, card headers, and compact controls.
+     * Use `variant="ghost"` or `variant="outline"` for secondary actions and `variant="solid"` for high-emphasis triggers;
+     * pair with `aria-label` or `aria-labelledby` so assistive technologies announce the action; avoid omitting an accessible name.
+     */
+    interface HTMLUaiIconButtonElement extends Components.UaiIconButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiIconButtonElementEventMap>(type: K, listener: (this: HTMLUaiIconButtonElement, ev: UaiIconButtonCustomEvent<HTMLUaiIconButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiIconButtonElementEventMap>(type: K, listener: (this: HTMLUaiIconButtonElement, ev: UaiIconButtonCustomEvent<HTMLUaiIconButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiIconButtonElement: {
+        prototype: HTMLUaiIconButtonElement;
+        new (): HTMLUaiIconButtonElement;
     };
     interface HTMLUaiInputElementEventMap {
         "uaiChange": { value: string };
@@ -10218,6 +11276,28 @@ declare global {
         prototype: HTMLUaiInputTimeElement;
         new (): HTMLUaiInputTimeElement;
     };
+    interface HTMLUaiLineChartElementEventMap {
+        "uaiPointHover": { index: number; datum: UaiLineChartDatum } | null;
+    }
+    /**
+     * Responsive multi-series line chart in SVG with UAI semantic palette, axes, legend, and keyboard/pointer inspection.
+     * Use to visualize temporal evolution across one or more series; pair with `series`, `tooltipTitle`, and `format`;
+     * avoid plotting unrelated scales on a single vertical axis.
+     */
+    interface HTMLUaiLineChartElement extends Components.UaiLineChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiLineChartElementEventMap>(type: K, listener: (this: HTMLUaiLineChartElement, ev: UaiLineChartCustomEvent<HTMLUaiLineChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiLineChartElementEventMap>(type: K, listener: (this: HTMLUaiLineChartElement, ev: UaiLineChartCustomEvent<HTMLUaiLineChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiLineChartElement: {
+        prototype: HTMLUaiLineChartElement;
+        new (): HTMLUaiLineChartElement;
+    };
     interface HTMLUaiListElementEventMap {
         "uaiListCheckboxChange": UaiListChangeDetail[];
         "uaiListRadioChange": UaiListChangeDetail;
@@ -10405,6 +11485,18 @@ declare global {
         prototype: HTMLUaiPaperElement;
         new (): HTMLUaiPaperElement;
     };
+    /**
+     * Horizontal progress indicator with safe bounds and accessible `progressbar` semantics.
+     * Single visual defined by the UAI Figma: `sizing/2xs` track on `surface/background` with an `accent/ai-start` fill.
+     * Use to communicate completion percentages or quota usage; pair with `text` or `aria-label` so screen readers announce what is progressing;
+     * avoid using it to communicate critical status without accompanying text.
+     */
+    interface HTMLUaiProgressBarElement extends Components.UaiProgressBar, HTMLStencilElement {
+    }
+    var HTMLUaiProgressBarElement: {
+        prototype: HTMLUaiProgressBarElement;
+        new (): HTMLUaiProgressBarElement;
+    };
     interface HTMLUaiRadioElementEventMap {
         "uaiChange": { checked: boolean };
         "uaiClickChange": { checked: boolean };
@@ -10475,6 +11567,17 @@ declare global {
         prototype: HTMLUaiRichTextElement;
         new (): HTMLUaiRichTextElement;
     };
+    /**
+     * Semantic section header with heading, optional description, and optional trailing actions.
+     * Use to introduce analytical or content blocks beneath `uai-page-header`; pair with `headingTag` matching document hierarchy;
+     * avoid using `h1` here (reserve `h1` for the page title).
+     */
+    interface HTMLUaiSectionTitleElement extends Components.UaiSectionTitle, HTMLStencilElement {
+    }
+    var HTMLUaiSectionTitleElement: {
+        prototype: HTMLUaiSectionTitleElement;
+        new (): HTMLUaiSectionTitleElement;
+    };
     interface HTMLUaiSelectElementEventMap {
         "uaiChange": UaiSelectChange;
         "uaiCancel": void;
@@ -10524,6 +11627,17 @@ declare global {
         prototype: HTMLUaiSkeletonElement;
         new (): HTMLUaiSkeletonElement;
     };
+    /**
+     * Compact responsive trend sparkline rendered in SVG without axes.
+     * Use inside KPI and summary cards to illustrate directional variation; pair with a visible metric and `label`;
+     * avoid using color alone to communicate positive or negative status.
+     */
+    interface HTMLUaiSparklineElement extends Components.UaiSparkline, HTMLStencilElement {
+    }
+    var HTMLUaiSparklineElement: {
+        prototype: HTMLUaiSparklineElement;
+        new (): HTMLUaiSparklineElement;
+    };
     interface HTMLUaiStepElementEventMap {
         "uaiStepSelect": number;
     }
@@ -10550,7 +11664,7 @@ declare global {
     }
     /**
      * Sequential steps of a process. Use for flows with ordered stages; pair with UaiStep; avoid it for free navigation between views (use uai-tab-group).
-     * The stepper numbers the steps, marks the last one and sets their orientation.
+     * The stepper numbers the steps, marks the last one and sets their orientation and size.
      */
     interface HTMLUaiStepperElement extends Components.UaiStepper, HTMLStencilElement {
         addEventListener<K extends keyof HTMLUaiStepperElementEventMap>(type: K, listener: (this: HTMLUaiStepperElement, ev: UaiStepperCustomEvent<HTMLUaiStepperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10632,7 +11746,8 @@ declare global {
     };
     /**
      * Container of a data table. Use it with UaiTableHeader, UaiTableBody, UaiTableRow, UaiTableTh and UaiTableCell;
-     * pair with UaiThemeProvider and compose selection controls inside the cells; avoid using it for page layout.
+     * pair with UaiThemeProvider, toolbar controls (search/filter) in the `toolbar` slot and UaiPagination in the `footer` slot;
+     * avoid using it for page layout.
      */
     interface HTMLUaiTableElement extends Components.UaiTable, HTMLStencilElement {
     }
@@ -10651,8 +11766,8 @@ declare global {
     };
     /**
      * Data cell of UaiTableRow. Use it for text or composed content such as avatars, badges and buttons;
-     * pair with UaiTableRow. The content stays in its column: text wraps, even a long word such as an e-mail or a URL; a UaiTypo
-     * with noWrap, a chip or a button ends with an ellipsis. Avoid long paragraphs, which make tall rows.
+     * pair with UaiTableRow. The cell stays fixed to its row height and clips overflow; use sticky="left"
+     * for the selection column and sticky="right" for the actions column when the table scrolls horizontally.
      */
     interface HTMLUaiTableCellElement extends Components.UaiTableCell, HTMLStencilElement {
     }
@@ -10669,11 +11784,22 @@ declare global {
         prototype: HTMLUaiTableHeaderElement;
         new (): HTMLUaiTableHeaderElement;
     };
+    interface HTMLUaiTableRowElementEventMap {
+        "uaiRowClick": void;
+    }
     /**
      * Table row laid out on the columns of UaiTable. Use it for header, data and bulk-action rows; pair with
      * UaiTableCell or UaiTableTh; avoid nesting rows.
      */
     interface HTMLUaiTableRowElement extends Components.UaiTableRow, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiTableRowElementEventMap>(type: K, listener: (this: HTMLUaiTableRowElement, ev: UaiTableRowCustomEvent<HTMLUaiTableRowElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiTableRowElementEventMap>(type: K, listener: (this: HTMLUaiTableRowElement, ev: UaiTableRowCustomEvent<HTMLUaiTableRowElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLUaiTableRowElement: {
         prototype: HTMLUaiTableRowElement;
@@ -10910,17 +12036,28 @@ declare global {
         "uai-avatar": HTMLUaiAvatarElement;
         "uai-badge": HTMLUaiBadgeElement;
         "uai-banner": HTMLUaiBannerElement;
+        "uai-bar-chart": HTMLUaiBarChartElement;
         "uai-breadcrumb": HTMLUaiBreadcrumbElement;
         "uai-button": HTMLUaiButtonElement;
         "uai-button-group": HTMLUaiButtonGroupElement;
+        "uai-card": HTMLUaiCardElement;
+        "uai-card-body": HTMLUaiCardBodyElement;
+        "uai-card-footer": HTMLUaiCardFooterElement;
+        "uai-card-header": HTMLUaiCardHeaderElement;
+        "uai-card-subtitle": HTMLUaiCardSubtitleElement;
+        "uai-card-title": HTMLUaiCardTitleElement;
         "uai-checkbox": HTMLUaiCheckboxElement;
         "uai-chip-tag": HTMLUaiChipTagElement;
         "uai-datepicker": HTMLUaiDatepickerElement;
+        "uai-dialog": HTMLUaiDialogElement;
         "uai-dropdown": HTMLUaiDropdownElement;
         "uai-emoji": HTMLUaiEmojiElement;
         "uai-empty-state": HTMLUaiEmptyStateElement;
+        "uai-filter-bar": HTMLUaiFilterBarElement;
         "uai-grid": HTMLUaiGridElement;
         "uai-icon": HTMLUaiIconElement;
+        "uai-icon-box": HTMLUaiIconBoxElement;
+        "uai-icon-button": HTMLUaiIconButtonElement;
         "uai-input": HTMLUaiInputElement;
         "uai-input-chips": HTMLUaiInputChipsElement;
         "uai-input-date": HTMLUaiInputDateElement;
@@ -10928,6 +12065,7 @@ declare global {
         "uai-input-password": HTMLUaiInputPasswordElement;
         "uai-input-phone": HTMLUaiInputPhoneElement;
         "uai-input-time": HTMLUaiInputTimeElement;
+        "uai-line-chart": HTMLUaiLineChartElement;
         "uai-list": HTMLUaiListElement;
         "uai-list-item": HTMLUaiListItemElement;
         "uai-list-item-content": HTMLUaiListItemContentElement;
@@ -10940,12 +12078,15 @@ declare global {
         "uai-page-header": HTMLUaiPageHeaderElement;
         "uai-pagination": HTMLUaiPaginationElement;
         "uai-paper": HTMLUaiPaperElement;
+        "uai-progress-bar": HTMLUaiProgressBarElement;
         "uai-radio": HTMLUaiRadioElement;
         "uai-radio-group": HTMLUaiRadioGroupElement;
         "uai-rich-text": HTMLUaiRichTextElement;
+        "uai-section-title": HTMLUaiSectionTitleElement;
         "uai-select": HTMLUaiSelectElement;
         "uai-select-option": HTMLUaiSelectOptionElement;
         "uai-skeleton": HTMLUaiSkeletonElement;
+        "uai-sparkline": HTMLUaiSparklineElement;
         "uai-step": HTMLUaiStepElement;
         "uai-stepper": HTMLUaiStepperElement;
         "uai-switch": HTMLUaiSwitchElement;
@@ -11044,6 +12185,9 @@ declare namespace LocalJSX {
          */
         "iconColor"?: string;
     }
+    /**
+     * @deprecated Use uai-dialog with UaiThemeProvider for tokenized styling and accessible modal dialog semantics.
+     */
     interface BdsAlert {
         /**
           * Data test is the prop to specifically test the component action object.
@@ -11065,10 +12209,19 @@ declare namespace LocalJSX {
          */
         "position"?: string;
     }
+    /**
+     * @deprecated Use uai-dialog with slot="actions" instead of bds-alert-actions.
+     */
     interface BdsAlertActions {
     }
+    /**
+     * @deprecated Use uai-dialog with message prop or default slot instead of bds-alert-body.
+     */
     interface BdsAlertBody {
     }
+    /**
+     * @deprecated Use uai-dialog with variant and heading props instead of bds-alert-header.
+     */
     interface BdsAlertHeader {
         /**
           * used for add icon the header. Uses the bds-icon component.
@@ -11276,6 +12429,9 @@ declare namespace LocalJSX {
          */
         "users"?: string | AvatarDataList[];
     }
+    /**
+     * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
+     */
     interface BdsBadge {
         /**
           * If true, actived the pulse animation.
@@ -11374,6 +12530,9 @@ declare namespace LocalJSX {
          */
         "wrapItems"?: boolean;
     }
+    /**
+     * @deprecated Use uai-button with UaiThemeProvider for tokenized styling.
+     */
     interface BdsButton {
         /**
           * The arrow button
@@ -11500,6 +12659,9 @@ declare namespace LocalJSX {
          */
         "size"?: ButtonSize1;
     }
+    /**
+     * @deprecated Use `uai-icon-button` instead.
+     */
     interface BdsButtonIcon {
         /**
           * Data test is the prop to specifically test the component action object.
@@ -11536,6 +12698,9 @@ declare namespace LocalJSX {
          */
         "variant"?: IconButtonVariant;
     }
+    /**
+     * @deprecated Use `uai-card` instead.
+     */
     interface BdsCard {
         /**
           * Prop for set the background color.
@@ -11577,6 +12742,9 @@ declare namespace LocalJSX {
          */
         "width"?: string;
     }
+    /**
+     * @deprecated Use `uai-card-body` instead.
+     */
     interface BdsCardBody {
     }
     interface BdsCardColor {
@@ -11603,6 +12771,9 @@ declare namespace LocalJSX {
          */
         "variable": string;
     }
+    /**
+     * @deprecated Use `uai-card-footer` instead.
+     */
     interface BdsCardFooter {
         /**
           * Prop for internal elements alignment. Will follow the same values of css.
@@ -11610,6 +12781,9 @@ declare namespace LocalJSX {
          */
         "align"?: justifyContent;
     }
+    /**
+     * @deprecated Use `uai-card-header` instead.
+     */
     interface BdsCardHeader {
         /**
           * Prop for internal elements alignment. Will follow the same values of css.
@@ -11617,12 +12791,18 @@ declare namespace LocalJSX {
          */
         "align"?: justifyContent1;
     }
+    /**
+     * @deprecated Use `uai-card-subtitle` instead.
+     */
     interface BdsCardSubtitle {
         /**
           * Set the card subtitle.
          */
         "text"?: string;
     }
+    /**
+     * @deprecated Use `uai-card-title` instead.
+     */
     interface BdsCardTitle {
         /**
           * Set the card title.
@@ -11924,6 +13104,9 @@ declare namespace LocalJSX {
          */
         "warning"?: CounterTextRule;
     }
+    /**
+     * @deprecated Use uai-table with UaiTableHeader, UaiTableTh, UaiTableBody, UaiTableRow, UaiTableCell and UaiThemeProvider for tokenized styling and accessible table semantics.
+     */
     interface BdsDataTable {
         /**
           * Prop to activate the possibility of use chip in any column.
@@ -12256,6 +13439,9 @@ declare namespace LocalJSX {
     interface BdsExpansionPanelHeader {
         "text"?: string;
     }
+    /**
+     * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+     */
     interface BdsGrid {
         "alignItems"?: alignItems;
         "bgColor"?: Color;
@@ -13617,6 +14803,9 @@ declare namespace LocalJSX {
          */
         "text": string;
     }
+    /**
+     * @deprecated Use uai-navbar with UaiNavbarContent and UaiThemeProvider for tokenized styling.
+     */
     interface BdsNavbar {
         /**
           * Width, number to define navbar width.
@@ -13639,6 +14828,9 @@ declare namespace LocalJSX {
          */
         "orientation"?: orientation;
     }
+    /**
+     * @deprecated Use uai-navbar-content inside uai-navbar with UaiThemeProvider.
+     */
     interface BdsNavbarContent {
     }
     /**
@@ -13702,6 +14894,9 @@ declare namespace LocalJSX {
          */
         "startedPage"?: number;
     }
+    /**
+     * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+     */
     interface BdsPaper {
         /**
           * Prop for set the background color.
@@ -13739,6 +14934,9 @@ declare namespace LocalJSX {
          */
         "width"?: string;
     }
+    /**
+     * @deprecated Use `uai-progress-bar` instead.
+     */
     interface BdsProgressBar {
         /**
           * Text, property to define status of component.
@@ -14657,6 +15855,9 @@ declare namespace LocalJSX {
     }
     interface BdsTestComponent {
     }
+    /**
+     * @deprecated Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+     */
     interface BdsThemeProvider {
         /**
           * Set what theme will be aplyed inside the component. 'light', 'dark';
@@ -14770,6 +15971,9 @@ declare namespace LocalJSX {
          */
         "tooltipText"?: string;
     }
+    /**
+     * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+     */
     interface BdsTypo {
         /**
           * Bold. Entered as one of the bold. Can be one of: 'regular', 'semi-bold', 'bold', 'extra-bold';
@@ -15302,6 +16506,64 @@ declare namespace LocalJSX {
         "variant"?: UaiBannerVariant;
     }
     /**
+     * Responsive horizontal bar chart for comparing ranked categories against a shared numeric domain.
+     * Use inside analytics cards and panels; pair with `seriesLabel` and `format` so axis ticks and keyboard tooltips remain clear;
+     * avoid overcrowding with excessive categories when a paginated table is more appropriate.
+     */
+    interface UaiBarChart {
+        /**
+          * ISO 4217 currency code used when `format` is `currency`.
+          * @default 'BRL'
+         */
+        "currency"?: string;
+        /**
+          * Category items as an array of `{ label, value, formattedValue? }` or a JSON-encoded array string.
+          * @default []
+         */
+        "data"?: UaiBarChartItem[] | string;
+        /**
+          * Optional test identifier placed on the chart container.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Optional custom message displayed when `data` is empty.
+         */
+        "emptyText"?: string;
+        /**
+          * Value formatting mode applied to horizontal axis ticks and tooltips (`number`, `currency`, or `percent`).
+          * @default 'number'
+         */
+        "format"?: UaiBarChartFormat;
+        /**
+          * Locale used for number formatting and fallback copy (`pt_BR`, `en_US`, or `es_ES`).
+          * @default 'pt_BR'
+         */
+        "language"?: UaiBarChartLanguage;
+        /**
+          * Optional explicit upper bound for the horizontal domain; computed automatically when omitted.
+         */
+        "maxValue"?: number;
+        /**
+          * Emitted when a bar is activated by pointer click or keyboard (`Enter` or `Space`).
+         */
+        "onUaiBarClick"?: (event: UaiBarChartCustomEvent<UaiBarChartItem>) => void;
+        /**
+          * Emitted when a bar is hovered or focused, or `null` when inspection is cleared.
+         */
+        "onUaiBarHover"?: (event: UaiBarChartCustomEvent<UaiBarChartItem | null>) => void;
+        /**
+          * Series name displayed in the bottom legend (for example, `ROI`).
+          * @default ''
+         */
+        "seriesLabel"?: string;
+        /**
+          * Controls whether the bottom legend is shown when `seriesLabel` is provided.
+          * @default true
+         */
+        "showLegend"?: boolean;
+    }
+    /**
      * Hierarchical page navigation. Use items in ancestor-to-current order; pair with UaiPageHeader;
      * avoid using it as an organization or flow context switcher.
      */
@@ -15518,6 +16780,138 @@ declare namespace LocalJSX {
         "size"?: UaiButtonSize1;
     }
     /**
+     * Structured surface for grouping related information, metrics, charts, and actions.
+     * Use with `heading`, `description`, and named slots (`icon`, `actions`, `media`, `footer`) or `uai-card-*` subcomponents;
+     * pair with `UaiGrid` for multi-card rows; set `clickable` when the whole card triggers one action (hover lifts the card); cards with their own controls stay passive.
+     */
+    interface UaiCard {
+        /**
+          * @deprecated UAI Card always uses `--uai-surface-paper`; custom background colors are ignored.
+         */
+        "bgColor"?: string;
+        /**
+          * @deprecated UAI Card always uses `--uai-border-default`; custom border colors are ignored.
+         */
+        "borderColor"?: string;
+        /**
+          * Makes the whole card a single action: focusable, activated by click, Enter or Space, and lifted on hover. Use when the card opens a detail or navigates; pair with `onUaiClick` and a descriptive `heading`; avoid placing other controls inside a clickable card (nested interactive elements); use a passive card with actions instead.
+          * @default false
+         */
+        "clickable"?: boolean;
+        /**
+          * Automation selector applied to the inner card surface. Use in automated tests; pair with accessible role queries; avoid styling by this attribute.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Supporting description displayed below `heading` in the card header. Use to clarify metric scope or period; pair with `heading` and `size="md"`; avoid long paragraphs.
+          * @default ''
+         */
+        "description"?: string;
+        /**
+          * Primary title displayed in the card header. Use a short noun phrase; pair with `description`, `headingTag`, or `slot="actions"`; avoid duplicating a `uai-card-title` inside `slot="header"`.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * Semantic HTML tag rendered for `heading` (`h2`, `h3`, `h4`, `h5`, `h6`, or `p`). Use to match the surrounding document outline (`h3` by default); pair with `uai-section-title`; avoid skipping heading levels.
+          * @default 'h3'
+         */
+        "headingTag"?: UaiCardHeadingTag;
+        /**
+          * Explicit CSS height applied to the card host. Use token-based values or `100%` when stretching in a grid; pair with `width`; avoid hardcoded pixel heights that clip dynamic content.
+          * @default null
+         */
+        "height"?: string;
+        /**
+          * Accessible alternative text for `imageSrc` (empty string when decorative). Use to describe informative media; pair with `imageSrc`; avoid repeating the `heading` text.
+          * @default ''
+         */
+        "imageAlt"?: string;
+        /**
+          * Optional cover image URL rendered in the top media region. Use for illustrated or editorial cards; pair with `imageAlt` when informative; avoid combining with `slot="media"`.
+          * @default null
+         */
+        "imageSrc"?: string;
+        /**
+          * Emitted when a `clickable` card is activated by click, Enter or Space; not emitted when the activation starts on a control inside the card.
+         */
+        "onUaiClick"?: (event: UaiCardCustomEvent<void>) => void;
+        /**
+          * @deprecated Selection state does not exist in Figma UAI Card; use an explicit `uai-checkbox` or `uai-radio` inside the card instead.
+         */
+        "selectable"?: boolean;
+        /**
+          * @deprecated Selection state does not exist in Figma UAI Card; manage selection with `uai-checkbox` or `uai-radio` instead.
+         */
+        "selected"?: boolean;
+        /**
+          * Spacing preset of the card layout (`sm` or `md`). Use `sm` for compact KPI/indicator cards and `md` for cards with subtitle or full charts; pair with `heading` and `description`; avoid arbitrary padding overrides.
+          * @default 'sm'
+         */
+        "size"?: UaiCardSize;
+        /**
+          * Explicit CSS width applied to the card host. Use `100%` or `fit-content` according to layout; pair with `UaiGrid` in multi-column rows; avoid fixed pixel widths in responsive layouts.
+          * @default null
+         */
+        "width"?: string;
+    }
+    /**
+     * Body container for `UaiCard` when migrating from `bds-card-body`.
+     * Use inside `uai-card` (or place content directly in `uai-card`'s default slot);
+     * pair with `UaiCardHeader` and `UaiCardFooter`; avoid extra manual padding that duplicates the card body spacing.
+     */
+    interface UaiCardBody {
+    }
+    /**
+     * Footer container for `UaiCard` when composing with subcomponents.
+     * Use inside `uai-card` (or place content directly with `slot="footer"`);
+     * pair with `UaiButton` or supporting trend/goal metadata; avoid using outside a card context.
+     */
+    interface UaiCardFooter {
+        /**
+          * Horizontal distribution of children inside the footer. Use `flex-end` for action buttons or `space-between` for dual metadata; pair with `UaiCard`; avoid invalid CSS alignment values.
+          * @default 'flex-end'
+         */
+        "align"?: UaiCardJustifyContent;
+    }
+    /**
+     * Header container for `UaiCard` when composing with subcomponents.
+     * Use inside `uai-card` (or prefer `heading`/`description` and `slot="actions"` directly on `uai-card`);
+     * pair with `UaiCardTitle` and `UaiCardSubtitle`; avoid using outside a card context.
+     */
+    interface UaiCardHeader {
+        /**
+          * Horizontal distribution of children inside the header. Use `space-between` for title + actions or `flex-start` for stacked headings; pair with `UaiCardTitle`; avoid invalid CSS alignment values.
+          * @default 'space-between'
+         */
+        "align"?: UaiCardJustifyContent1;
+    }
+    /**
+     * Subtitle element for `UaiCardHeader` when composing with subcomponents.
+     * Use inside `uai-card-header` (or pass `description` directly to `uai-card`);
+     * pair with `UaiCardTitle`; avoid using without a corresponding title.
+     */
+    interface UaiCardSubtitle {
+        /**
+          * Text rendered as the card subtitle. Use for secondary context such as timestamps or scope; pair with `UaiCardTitle`; avoid duplicating the default slot.
+          * @default ''
+         */
+        "text"?: string;
+    }
+    /**
+     * Title element for `UaiCardHeader` when composing with subcomponents.
+     * Use inside `uai-card-header` (or pass `heading` directly to `uai-card`);
+     * pair with `UaiCardSubtitle`; avoid long sentences that wrap onto multiple lines.
+     */
+    interface UaiCardTitle {
+        /**
+          * Text rendered as the card title. Use a concise label; pair with `UaiCardHeader`; avoid duplicating the default slot content.
+          * @default ''
+         */
+        "text"?: string;
+    }
+    /**
      * Checkbox for selecting any combination of options. Use a visible label, and use indeterminate only to
      * represent a parent selection whose children are partially selected. Wrap the app in UaiThemeProvider.
      */
@@ -15610,6 +17004,16 @@ declare namespace LocalJSX {
           * Icon name shown before the text. Use to reinforce the meaning; pair with the text; avoid decorative icons.
          */
         "icon"?: string;
+        /**
+          * Vertical density: sm (compact) or md (short). Use md when the tag stands alone or pairs with larger controls; avoid mixing sizes in the same list.
+          * @default 'sm'
+         */
+        "size"?: UaiChipTagSize;
+        /**
+          * Visual treatment: filled (soft/solid surface) or outline (transparent surface with semantic border). Use outline for lower visual weight; pair with color; avoid mixing styles arbitrarily in one table column.
+          * @default 'filled'
+         */
+        "variant"?: UaiChipTagVariant;
     }
     /**
      * Field to choose a date or a period in the UAI calendar. With typeOfDate "single" (default) the panel shows a month
@@ -15777,6 +17181,64 @@ declare namespace LocalJSX {
         "variantBanner"?: UaiDatepickerBannerVariant;
     }
     /**
+     * Feedback and confirmation dialog with a semantic header, concise message and action buttons.
+     * Built on the native dialog in modal mode: focus moves into it, stays trapped inside, the background becomes inert and focus returns on close.
+     * Use for confirmations, alerts and short decisions; pair with uai-button in the actions slot and UaiThemeProvider;
+     * avoid it for long forms or rich content (use uai-modal) or non-blocking notices (use uai-banner or uai-toast).
+     */
+    interface UaiDialog {
+        /**
+          * Test selector on the dialog panel. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Test selector on the backdrop. Use for automation; pair with semantic queries; avoid styling by it.
+          * @default null
+         */
+        "dtOutzone"?: string;
+        /**
+          * Closes the dialog when Escape is pressed. Use false only for mandatory choices; pair with outzoneClose false.
+          * @default true
+         */
+        "escapeClose"?: boolean;
+        /**
+          * Short one-line title shown in the header. Also names the dialog for assistive technology; avoid multi-line headings.
+         */
+        "heading"?: string;
+        /**
+          * Optional icon name overriding the default icon for the variant. Use a UAI icon name; omit to keep the semantic default.
+         */
+        "icon"?: string;
+        /**
+          * Accessible name of the dialog when no heading is provided. Use a short sentence; omit when heading is set.
+         */
+        "label"?: string;
+        /**
+          * Concise body text (up to three lines) explaining the context or consequence. Overridden when default slot content is provided.
+         */
+        "message"?: string;
+        /**
+          * Emitted when the dialog opens or closes. Use to sync external state; avoid duplicate handlers.
+         */
+        "onUaiDialogChanged"?: (event: UaiDialogCustomEvent<{ dialogStatus: 'opened' | 'closed' }>) => void;
+        /**
+          * Opens or closes the dialog. Use for declarative control; pair with uaiDialogChanged; avoid toggling it on every render.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Closes the dialog when the backdrop is clicked. Use false when the person must pick an explicit action.
+          * @default true
+         */
+        "outzoneClose"?: boolean;
+        /**
+          * Semantic variant of the header: system, info, success, warning or error. Use the one that matches the consequence; avoid color alone to convey meaning.
+          * @default 'system'
+         */
+        "variant"?: UaiDialogVariant;
+    }
+    /**
      * Floating panel opened by an activator, with an optional fixed header, a scrollable body and an optional fixed footer.
      * Use for filters, pickers and short forms next to a trigger; pair with uai-button as the activator and
      * UaiThemeProvider; avoid it for a plain list of choices (use uai-select) or for blocking tasks (use uai-modal).
@@ -15878,100 +17340,246 @@ declare namespace LocalJSX {
         "variant"?: UaiEmptyStateVariant;
     }
     /**
-     * UAI layout grid. The legacy bds-grid remains available; this component keeps
-     * its layout props while using UAI dimensions and theme-aware color tokens.
+     * Composite analytical filter toolbar combining period presets, quick search, active filter chips, and a two-level category popover.
+     * Use at the top of analytical pages and dashboards; pair with `UaiCard`, `UaiLineChart`, and `UaiBarChart`;
+     * avoid embedding backend requests directly inside the toolbar.
+     */
+    interface UaiFilterBar {
+        /**
+          * Map of category ids to selected option values, as an object or JSON string. Use to control or seed active filters; pair with `categories` and `onUaiFilterChange`; avoid unknown category keys.
+          * @default {}
+         */
+        "appliedFilters"?: UaiAppliedFilters | string;
+        /**
+          * Filter categories and options displayed in the two-level popover, as an array or JSON string. Use to let people filter by dimensions such as channel or campaign; pair with `appliedFilters` and `onUaiFilterChange`; avoid empty option lists.
+          * @default []
+         */
+        "categories"?: UaiFilterCategory[] | string;
+        /**
+          * Automation selector applied to the toolbar container. Use in automated tests; pair with semantic role queries; avoid styling by this attribute.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Label override for the filter trigger button. Use concise verbs; pair with `language`; avoid icon-only triggers when space allows text.
+          * @default ''
+         */
+        "filterButtonLabel"?: string;
+        /**
+          * Locale for built-in labels and default period presets (`pt_BR`, `en_US`, `es_ES`). Use to match the application language; pair with label override props when needed; avoid mixing locales.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiFilterBarLanguage;
+        /**
+          * Emitted when category filters are applied, cleared, or removed via chip. Use to refresh analytical cards and charts; pair with `appliedFilters`; avoid mutating the emitted detail object in place.
+         */
+        "onUaiFilterChange"?: (event: UaiFilterBarCustomEvent<{ filters: UaiAppliedFilters }>) => void;
+        /**
+          * Emitted when the filter popover opens or closes. Use for analytics or coordinating external UI; pair with `open()` and `close()`; avoid preventing Escape closure.
+         */
+        "onUaiFilterOpenChange"?: (event: UaiFilterBarCustomEvent<{ open: boolean }>) => void;
+        /**
+          * Emitted when the user selects a period preset. Use to update analytical queries; pair with `selectedPeriod`; avoid firing network calls on already-selected presets.
+         */
+        "onUaiPeriodChange"?: (event: UaiFilterBarCustomEvent<{ id: string; label: string }>) => void;
+        /**
+          * Emitted when the quick search value changes. Use to filter visible items or metrics; pair with `searchValue`; avoid blocking typing with synchronous heavy work.
+         */
+        "onUaiSearchChange"?: (event: UaiFilterBarCustomEvent<{ value: string }>) => void;
+        /**
+          * Preset periods rendered in the segmented group, as an array or JSON string. Use when customizing available date ranges; pair with `selectedPeriod` and `onUaiPeriodChange`; avoid more than seven presets in one bar.
+         */
+        "periods"?: UaiFilterPeriodPreset[] | string;
+        /**
+          * Placeholder override for the quick search input. Use to specify what can be searched (for example campaigns or flows); pair with `language`; avoid long instructions.
+          * @default ''
+         */
+        "searchPlaceholder"?: string;
+        /**
+          * Current text value of the quick search input. Use in controlled flows; pair with `onUaiSearchChange`; avoid mutating without updating consumer state.
+          * @default ''
+         */
+        "searchValue"?: string;
+        /**
+          * Identifier of the currently selected period preset. Use in controlled or uncontrolled mode; pair with `onUaiPeriodChange`; avoid ids absent from `periods`.
+          * @default '7d'
+         */
+        "selectedPeriod"?: string;
+        /**
+          * Shows or hides the trailing filter button. Use `false` when only period and search are needed; pair with `categories`; avoid hiding when `categories` are provided.
+          * @default true
+         */
+        "showFilterButton"?: boolean;
+        /**
+          * Shows or hides the segmented period preset group. Use `false` when the page has no temporal dimension; pair with `periods`; avoid hiding both periods, search, and filters simultaneously.
+          * @default true
+         */
+        "showPeriods"?: boolean;
+        /**
+          * Shows or hides the built-in quick search input. Use `true` to filter metrics or items by text; pair with `searchValue` and `onUaiSearchChange`; avoid duplicating another page-level search right below.
+          * @default true
+         */
+        "showSearch"?: boolean;
+    }
+    /**
+     * UAI layout grid and reorderable section row. Keeps legacy `bds-grid` 12-column props while adding
+     * UAI Core row composition (`type="default" | "draggable"`) and vertical block sorting (`sortable`).
+     * Use `type="draggable"` inside a `sortable` column `UaiGrid` to let people reorder whole rows and add items;
+     * pair with `UaiCard` and `UaiSectionTitle`; avoid nesting `draggable` rows inside another `draggable` row.
      */
     interface UaiGrid {
         /**
-          * Controls the alignment of children along the cross axis.
+          * Explicitly disables the lateral `+` button with `aria-disabled="true"` while keeping it focusable. Use when external business rules block adding items; pair with `addDisabledLabel`; avoid hiding the button abruptly during keyboard navigation.
+          * @default false
+         */
+        "addDisabled"?: boolean;
+        /**
+          * Accessible name and tooltip title override when the `+` button reaches `maxItems` or `addDisabled`. Use to explain why no more items can be added; pair with `maxItems`; avoid generic messages.
+          * @default ''
+         */
+        "addDisabledLabel"?: string;
+        /**
+          * Accessible name override for the lateral `+` button when enabled. Use to specify what kind of block will be added; pair with `type="draggable"`; avoid empty strings.
+          * @default ''
+         */
+        "addLabel"?: string;
+        /**
+          * Controls whether the lateral `+` button is rendered when `type="draggable"`. Use `true` when users can append items to the row; pair with `maxItems` and `onUaiAddClick`; avoid when the row has a fixed single item.
+          * @default true
+         */
+        "addable"?: boolean;
+        /**
+          * Controls alignment along the cross axis. Use `stretch` for equal-height cards or `center` for toolbars; pair with `direction`; avoid clipping taller items.
          */
         "alignItems"?: alignItems;
         /**
-          * Legacy color name mapped to the closest semantic UAI background token. Prefer surface tokens in new UAI usage.
+          * Legacy color name mapped to the closest semantic UAI background token. Use surface tokens in new UAI usage; pair with `UaiThemeProvider`; avoid raw hex colors.
          */
         "bgColor"?: Color;
         /**
-          * Applies a centered container capped by the UAI width-content token.
+          * Applies a centered container capped by the UAI `width/content` token. Use for page-aligned rows; pair with `gap`; avoid combining with `containerFluid`.
          */
         "container"?: boolean;
         /**
-          * Applies the wider responsive fluid-container max widths compatible with bds-grid.
+          * Applies the wider responsive fluid-container max widths compatible with `bds-grid`. Use only for legacy fluid layouts; pair with `flexWrap="wrap"`; avoid combining with `container`.
          */
         "containerFluid"?: boolean;
         /**
-          * Controls the flex direction of children.
+          * Skips automatic DOM node movement on reorder so controlled frameworks (such as React state) own child order. Use `true` when rendering `draggable` rows from a reactive array in `onUaiReorder`; pair with `sortable`; avoid `true` in uncontrolled static HTML.
+          * @default false
+         */
+        "controlledReorder"?: boolean;
+        /**
+          * Automation selector applied to the draggable container or host. Use in automated tests; pair with accessible role queries; avoid styling by this attribute.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Controls the flex direction of children. Use `column` for vertical stacks and `row` for horizontal rows; pair with `gap`; avoid reversing visual vs DOM focus order unnecessarily.
          */
         "direction"?: direction;
         /**
-          * Controls whether children wrap to another line.
+          * Accessible name override for the lateral drag handle button. Use to name the specific section being reordered; pair with `type="draggable"`; avoid empty strings.
+          * @default ''
+         */
+        "dragLabel"?: string;
+        /**
+          * Controls whether children wrap onto multiple lines. Use `wrap` for 12-column grids; pair with `xxs`–`xg`; avoid wrapping inside fixed-slot `draggable` rows.
          */
         "flexWrap"?: flexWrap;
         /**
-          * Gap token alias retained for compatibility with bds-grid.
+          * Gap token alias retained for compatibility with `bds-grid` (`2` maps to `spacing/md`). Use `2` for standard card rows and vertical stacks; pair with `direction`; avoid arbitrary margins on children.
          */
         "gap"?: gap1;
         /**
-          * Sets an explicit height on the grid container.
+          * Sets an explicit CSS height on the grid container. Use token variables or percentages; pair with `alignItems`; avoid literal pixel strings.
          */
         "height"?: string;
         /**
-          * Controls how children are distributed along the main axis.
+          * Controls how children are distributed along the main axis. Use standard flex alignment values; pair with `direction`; avoid non-standard CSS strings.
          */
         "justifyContent"?: justifyContent2;
         /**
-          * 12-column span from the legacy lg breakpoint.
+          * Language for default accessible labels of the drag handle, plus button, and live announcements. Use `pt_BR`, `en_US`, or `es_ES`; pair with `dragLabel` and `addLabel` for custom copy; avoid untranslated labels.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiGridLanguage;
+        /**
+          * 12-column span from the legacy `lg` breakpoint. Use for responsive column widths; pair with `xxs`; avoid without a base span.
          */
         "lg"?: breakpoint;
         /**
-          * Left offset from the legacy lg breakpoint.
+          * Left offset from the legacy `lg` breakpoint. Use for responsive offsets; pair with `lg`; avoid in `type="draggable"` rows.
          */
         "lgOffset"?: breakpoint;
         /**
-          * Margin token aliases retained for compatibility with bds-grid. Accepts one value or a space-separated list, for example `"t-2 x-auto"`. Takes the same values as `padding`, plus `auto`. When values overlap, the more specific one wins: single side over axis, axis over all sides.
+          * Margin token aliases retained for compatibility with `bds-grid`. Accepts one value or a space-separated list, for example `"t-2 x-auto"`. Use for tokenized outer spacing; pair with `container`; avoid manual negative margins.
          */
         "margin"?: string;
         /**
-          * 12-column span from the legacy md breakpoint.
+          * Maximum number of slotted items allowed in the row before marking the `+` button `aria-disabled="true"`. Use `4` for dashboard KPI rows; pair with `addable` and `onUaiAddClick`; avoid setting `0`.
+          * @default 4
+         */
+        "maxItems"?: number;
+        /**
+          * 12-column span from the legacy `md` breakpoint. Use for responsive column widths; pair with `xxs`; avoid without a base span.
          */
         "md"?: breakpoint;
         /**
-          * Left offset from the legacy md breakpoint.
+          * Left offset from the legacy `md` breakpoint. Use for responsive offsets; pair with `md`; avoid in `type="draggable"` rows.
          */
         "mdOffset"?: breakpoint;
         /**
-          * Padding token aliases retained for compatibility with bds-grid. Accepts one value or a space-separated list, for example `"t-2 x-3"`. Values: `none`, `half`, `1` to `12`, optionally prefixed by a side (`l-`, `r-`, `t-`, `b-`) or an axis (`x-`, `y-`). When values overlap, the more specific one wins: single side over axis, axis over all sides.
+          * Emitted when the lateral `+` button of a `type="draggable"` row is activated while enabled. Use to append or choose a new card/item for this row; pair with `maxItems`; avoid mutating unrelated rows.
+         */
+        "onUaiAddClick"?: (event: UaiGridCustomEvent<UaiGridAddDetail>) => void;
+        /**
+          * Emitted by a `sortable` `UaiGrid` when a child `type="draggable"` row moves to a new index via pointer or `Alt+ArrowUp`/`Alt+ArrowDown`. Use to persist or sync the new section order; pair with `sortable`; avoid mutating DOM manually when `controlledReorder` is true.
+         */
+        "onUaiReorder"?: (event: UaiGridCustomEvent<UaiGridReorderDetail>) => void;
+        /**
+          * Padding token aliases retained for compatibility with `bds-grid`. Accepts one value or a space-separated list, for example `"t-2 x-3"`. Use for tokenized container spacing; pair with `gap`; avoid overriding internal `draggable` slot padding.
          */
         "padding"?: string;
         /**
-          * 12-column span from the legacy sm breakpoint.
+          * 12-column span from the legacy `sm` breakpoint. Use for responsive column widths; pair with `xxs`; avoid without a base span.
          */
         "sm"?: breakpoint;
         /**
-          * Left offset from the legacy sm breakpoint.
+          * Left offset from the legacy `sm` breakpoint. Use for responsive offsets; pair with `sm`; avoid in `type="draggable"` rows.
          */
         "smOffset"?: breakpoint;
         /**
-          * 12-column span from the legacy xg breakpoint.
+          * Enables vertical drag-and-drop and keyboard (`Alt+ArrowUp` / `Alt+ArrowDown`) sorting of child `uai-grid[type="draggable"]` rows. Use on a vertical (`direction="column"`) parent `UaiGrid`; pair with `onUaiReorder`; avoid enabling on leaf item grids.
+          * @default false
+         */
+        "sortable"?: boolean;
+        /**
+          * Row composition mode from UAI Core (`default` or `draggable`). Use `draggable` to display the lateral reorder handle and plus action while preserving slot `gap`; pair with a `sortable` parent `UaiGrid`; avoid using the native HTML `draggable` attribute.
+         */
+        "type"?: UaiGridType;
+        /**
+          * 12-column span from the legacy `xg` breakpoint. Use for responsive column widths; pair with `xxs`; avoid without a base span.
          */
         "xg"?: breakpoint;
         /**
-          * Left offset from the legacy xg breakpoint.
+          * Left offset from the legacy `xg` breakpoint. Use for responsive offsets; pair with `xg`; avoid in `type="draggable"` rows.
          */
         "xgOffset"?: breakpoint;
         /**
-          * 12-column span from the legacy xs breakpoint.
+          * 12-column span from the legacy `xs` breakpoint. Use for responsive column widths; pair with `xxs`; avoid without a base span.
          */
         "xs"?: breakpoint;
         /**
-          * Left offset from the legacy xs breakpoint.
+          * Left offset from the legacy `xs` breakpoint. Use for responsive offsets; pair with `xs`; avoid in `type="draggable"` rows.
          */
         "xsOffset"?: breakpoint;
         /**
-          * Base 12-column span.
+          * Base 12-column span. Use values `1`–`12` or `auto`; pair with a `flexWrap="wrap"` parent `UaiGrid`; avoid combining with `type="draggable"`.
          */
         "xxs"?: breakpoint;
         /**
-          * Base left offset in the 12-column grid.
+          * Base left offset in the 12-column grid. Use values `1`–`12` or `auto`; pair with `xxs`; avoid in `type="draggable"` rows.
          */
         "xxsOffset"?: breakpoint;
     }
@@ -16012,6 +17620,104 @@ declare namespace LocalJSX {
           * @default 'outline'
          */
         "theme"?: UaiIconTheme;
+    }
+    /**
+     * Passive rounded surface container that frames a UAI icon or custom slotted graphic.
+     * Use alongside card headings or KPI indicators; pair with `aria-label` only when the icon conveys standalone meaning;
+     * avoid using it as an interactive button (use `uai-icon-button` instead).
+     */
+    interface UaiIconBox {
+        /**
+          * Accessible label when the icon box communicates standalone meaning; otherwise the box is decorative. Use only when no visible text describes the icon; pair with concise noun phrases; avoid repeating adjacent headings.
+          * @default null
+         */
+        "ariaLabel"?: string | null;
+        /**
+          * Selector attribute applied to the box container for automated tests. Use in automated test suites; pair with semantic queries; avoid styling by this attribute.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Name of the glyph from the UAI icon font. When omitted, renders the default slot content. Use a valid glyph name from `blip-tokens`; pair with `iconTheme`; avoid combining `icon` with slotted SVG children.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Style of the UAI icon glyph (`outline` or `solid`). Use `outline` for standard analytical headers and `solid` for emphasized indicators; pair with `icon`; avoid mixing themes in the same card group.
+          * @default 'outline'
+         */
+        "iconTheme"?: UaiIconBoxTheme;
+        /**
+          * Scale of the icon container (`sm`, `md`, or `lg`). Use `sm` in compact rows, `md` in card headers, and `lg` in empty states; pair with `uai-card`; avoid custom pixel sizes.
+          * @default 'md'
+         */
+        "size"?: UaiIconBoxSize;
+    }
+    /**
+     * Square icon-only action button for toolbars, card headers, and compact controls.
+     * Use `variant="ghost"` or `variant="outline"` for secondary actions and `variant="solid"` for high-emphasis triggers;
+     * pair with `aria-label` or `aria-labelledby` so assistive technologies announce the action; avoid omitting an accessible name.
+     */
+    interface UaiIconButton {
+        /**
+          * Accessible name forwarded to the inner `<button>`. Required when `aria-labelledby` is not set. Use a concise verb phrase (e.g. `"Mais opções"`); pair with icon-only triggers; avoid leaving empty.
+          * @default null
+         */
+        "ariaLabel"?: string | null;
+        /**
+          * External element ID(s) whose text is resolved from the light DOM and forwarded as the button's accessible name. Use when a visible label already describes the button; pair with valid IDs; avoid pointing to empty elements.
+          * @default null
+         */
+        "ariaLabelledby"?: string;
+        /**
+          * Semantic color of the action (`primary`, `content`, `positive`, or `negative`). Use `content` for neutral outline/ghost actions and `negative` for destructive actions; pair with `variant`; avoid `positive`/`negative` for navigation.
+          * @default 'primary'
+         */
+        "color"?: UaiIconButtonColor;
+        /**
+          * Selector attribute forwarded to the inner `<button>` for automated tests. Use in automated test suites; pair with accessible role/name queries; avoid styling by this attribute.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * If true, disables the native button and prevents `uaiClick` emission. Use when the action is temporarily unavailable; pair with contextual explanation or tooltip; avoid disabling without clear reason.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Name of the glyph from the UAI icon font. When omitted, nothing is rendered. Use a valid glyph name from `blip-tokens`; pair with `aria-label` or `aria-labelledby`; avoid omitting `icon`.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Style of the UAI icon glyph (`outline` or `solid`). Use `outline` by default and `solid` for active/filled states; pair with `icon`; avoid mixing styles in the same toolbar.
+          * @default 'outline'
+         */
+        "iconTheme"?: UaiIconButtonIconTheme;
+        /**
+          * If true, renders a loading spinner instead of the icon and prevents `uaiClick` emission. Use during async submission; pair with `aria-label` describing the action; avoid combining with `disabled`.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Emitted when the button is activated by pointer or keyboard while enabled and not loading.
+         */
+        "onUaiClick"?: (event: UaiIconButtonCustomEvent<MouseEvent>) => void;
+        /**
+          * Control size (`compact`, `short`, `medium`, or `large`), mapped to `control-height/*` tokens. Use `compact` or `short` in cards/tables and `medium` alongside inputs; pair with adjacent controls of matching height; avoid arbitrary CSS sizes.
+          * @default 'medium'
+         */
+        "size"?: UaiIconButtonSize;
+        /**
+          * Native button type (`button`, `submit`, or `reset`). Use `button` for UI actions and `submit` inside forms; pair with form handlers; avoid `reset` unless explicitly needed.
+          * @default 'button'
+         */
+        "type"?: UaiIconButtonType;
+        /**
+          * Visual emphasis of the button (`solid`, `outline`, or `ghost`). Use `ghost` in card headers and toolbars, `outline` for secondary controls, and `solid` for primary actions; pair with `color`; avoid `loading` on `ghost`.
+          * @default 'solid'
+         */
+        "variant"?: UaiIconButtonVariant;
     }
     /**
      * Text field. Use it for short free text, e-mail, numbers and search, with an optional label above and a helper,
@@ -17199,6 +18905,66 @@ declare namespace LocalJSX {
         "value"?: string | null;
     }
     /**
+     * Responsive multi-series line chart in SVG with UAI semantic palette, axes, legend, and keyboard/pointer inspection.
+     * Use to visualize temporal evolution across one or more series; pair with `series`, `tooltipTitle`, and `format`;
+     * avoid plotting unrelated scales on a single vertical axis.
+     */
+    interface UaiLineChart {
+        /**
+          * ISO 4217 currency code used when `format` is `currency`.
+          * @default 'BRL'
+         */
+        "currency"?: string;
+        /**
+          * Data points (`Record<string, string | number | null | undefined>`) as an array or a JSON-encoded array string. Missing/null values render as gaps; negative values are clamped to 0 in line geometry while preserved in tooltips and assistive text.
+          * @default []
+         */
+        "data"?: UaiLineChartDatum[] | string;
+        /**
+          * Optional test identifier placed on the chart container.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Optional custom message displayed when `data` or `series` is empty.
+         */
+        "emptyText"?: string;
+        /**
+          * Value formatting mode applied to vertical axis ticks and tooltip rows (`number`, `currency`, or `percent`).
+          * @default 'number'
+         */
+        "format"?: UaiLineChartFormat;
+        /**
+          * Locale used for number formatting and fallback copy (`pt_BR`, `en_US`, or `es_ES`).
+          * @default 'pt_BR'
+         */
+        "language"?: UaiLineChartLanguage;
+        /**
+          * Emitted when an X index is inspected by pointer or keyboard, or `null` when inspection is cleared.
+         */
+        "onUaiPointHover"?: (event: UaiLineChartCustomEvent<{ index: number; datum: UaiLineChartDatum } | null>) => void;
+        /**
+          * Series definitions (`{ key, label, color? }`) as an array or a JSON-encoded array string.
+          * @default []
+         */
+        "series"?: UaiLineChartSeries[] | string;
+        /**
+          * Controls whether the bottom series legend is rendered.
+          * @default true
+         */
+        "showLegend"?: boolean;
+        /**
+          * Optional title displayed at the top of the inspection tooltip card.
+          * @default ''
+         */
+        "tooltipTitle"?: string;
+        /**
+          * Property name in each datum used for horizontal axis labels (automatically falls back to `key`, `label`, or `name`).
+          * @default 'key'
+         */
+        "xKey"?: string;
+    }
+    /**
      * List of uai-list-item rows, from data or from child elements. Use for plain lists and for single (radio),
      * multiple (checkbox) or on/off (switch) selection; pair with typeList; avoid it for tabular data (use uai-table).
      * The host has the list role (radiogroup when typeList is radio) and each row the listitem role.
@@ -17678,6 +19444,47 @@ declare namespace LocalJSX {
         "width"?: string;
     }
     /**
+     * Horizontal progress indicator with safe bounds and accessible `progressbar` semantics.
+     * Single visual defined by the UAI Figma: `sizing/2xs` track on `surface/background` with an `accent/ai-start` fill.
+     * Use to communicate completion percentages or quota usage; pair with `text` or `aria-label` so screen readers announce what is progressing;
+     * avoid using it to communicate critical status without accompanying text.
+     */
+    interface UaiProgressBar {
+        /**
+          * Accessible name forwarded to the `progressbar` element when no visible `text` is used. Use when `text` is omitted; pair with `percent`; avoid duplicating visible `text`.
+          * @default null
+         */
+        "ariaLabel"?: string | null;
+        /**
+          * External element ID(s) whose text is resolved as the accessible name of the `progressbar`. Use when an external heading or label describes the bar; pair with valid IDs in the light DOM; avoid pointing to hidden empty nodes.
+          * @default null
+         */
+        "ariaLabelledby"?: string;
+        /**
+          * @deprecated UAI Progress Bar uses a single semantic fill (`accent/ai-start`) defined in Figma; communicate status with `text` or `uai-badge` instead.
+         */
+        "color"?: string;
+        /**
+          * Selector attribute applied to the `progressbar` element for automated tests. Use in automated test suites; pair with `role="progressbar"` queries; avoid styling by this attribute.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Completion percentage clamped safely between 0 and 100 (`NaN` is treated as 0). Use numeric progress values from 0 to 100; pair with `text` or `aria-label`; avoid passing unnormalized counts.
+          * @default 0
+         */
+        "percent"?: number;
+        /**
+          * @deprecated UAI Progress Bar has a single height (`sizing/2xs`) defined in Figma; this prop has no effect.
+         */
+        "size"?: string;
+        /**
+          * Optional descriptive label rendered alongside the progress bar. Use a short phrase such as `"64% concluído"`; pair with `percent`; avoid long explanations.
+          * @default ''
+         */
+        "text"?: string;
+    }
+    /**
      * Radio option for one choice in a mutually exclusive group. Pair radios with a labelled UaiRadioGroup.
      * Wrap the app in UaiThemeProvider.
      */
@@ -17983,6 +19790,33 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * Semantic section header with heading, optional description, and optional trailing actions.
+     * Use to introduce analytical or content blocks beneath `uai-page-header`; pair with `headingTag` matching document hierarchy;
+     * avoid using `h1` here (reserve `h1` for the page title).
+     */
+    interface UaiSectionTitle {
+        /**
+          * Selector attribute applied to the container for automated tests. Use in automated test suites; pair with accessible heading queries; avoid styling by this attribute.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Optional supporting description rendered below the heading when non-empty. Use to clarify scope or time range; pair with `heading`; avoid long multi-sentence paragraphs.
+          * @default ''
+         */
+        "description"?: string;
+        /**
+          * Main text of the section heading. Use a short phrase introducing the section; pair with `headingTag`; avoid leaving empty if no description or actions are present.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * HTML heading element tag (`h2`, `h3`, or `h4`) to preserve document outline hierarchy. Use `h2` under `uai-page-header` (`h1`) and `h3`/`h4` for nested sections; pair with `uai-card` `headingTag`; avoid skipping heading levels.
+          * @default 'h2'
+         */
+        "headingTag"?: UaiSectionTitleHeadingTag;
+    }
+    /**
      * Field to choose one option from a list. Use it for 4 to about 15 mutually exclusive choices that do not fit as
      * radios: the field shows the chosen label and opens a listbox below or above it. It takes part in native forms:
      * give it a name to submit the chosen value. Pair with a visible label and UaiButton in forms. Avoid it for fewer than
@@ -18144,6 +19978,48 @@ declare namespace LocalJSX {
         "width"?: string;
     }
     /**
+     * Compact responsive trend sparkline rendered in SVG without axes.
+     * Use inside KPI and summary cards to illustrate directional variation; pair with a visible metric and `label`;
+     * avoid using color alone to communicate positive or negative status.
+     */
+    interface UaiSparkline {
+        /**
+          * Numeric series as an array of numbers or a JSON-encoded array string.
+          * @default []
+         */
+        "data"?: number[] | string;
+        /**
+          * Optional test identifier placed on the chart container.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Accessible description announced for the sparkline. Falls back to a localized summary when omitted.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Locale used for fallback accessible announcements (`pt_BR`, `en_US`, or `es_ES`).
+          * @default 'pt_BR'
+         */
+        "language"?: UaiSparklineLanguage;
+        /**
+          * Displays the subtle vertical gradient area under the curve for every variant, including flat `neutral` trends.
+          * @default true
+         */
+        "showArea"?: boolean;
+        /**
+          * Renders a monotone smooth cubic curve when `true`, or straight segments when `false`.
+          * @default true
+         */
+        "smooth"?: boolean;
+        /**
+          * Semantic color variant (`neutral`, `positive`, or `negative`). Legacy aliases `green` and `red` map to `positive` and `negative`.
+          * @default 'neutral'
+         */
+        "variant"?: UaiSparklineVariant;
+    }
+    /**
      * One stage of a UaiStepper, with a numbered marker, a title and an optional description.
      * Use inside uai-stepper, which sets its orientation, number and position; avoid it outside a stepper.
      */
@@ -18202,10 +20078,15 @@ declare namespace LocalJSX {
           * @default false
          */
         "pointer"?: boolean;
+        /**
+          * Density of the step. Set by the stepper from its size; avoid setting it by hand.
+          * @default 'standard'
+         */
+        "size"?: UaiStepSize;
     }
     /**
      * Sequential steps of a process. Use for flows with ordered stages; pair with UaiStep; avoid it for free navigation between views (use uai-tab-group).
-     * The stepper numbers the steps, marks the last one and sets their orientation.
+     * The stepper numbers the steps, marks the last one and sets their orientation and size.
      */
     interface UaiStepper {
         /**
@@ -18222,6 +20103,11 @@ declare namespace LocalJSX {
           * @default 'horizontal'
          */
         "orientation"?: 'horizontal' | 'vertical';
+        /**
+          * Density of the steps: standard shows title and description, while short omits descriptions and draws inline horizontal connectors. Use short for compact headers; pair with orientation; avoid mixing sizes in the same flow.
+          * @default 'standard'
+         */
+        "size"?: UaiStepperSize;
     }
     /**
      * Binary setting applied immediately. Use an accessible name; pair with UaiThemeProvider.
@@ -18442,7 +20328,8 @@ declare namespace LocalJSX {
     }
     /**
      * Container of a data table. Use it with UaiTableHeader, UaiTableBody, UaiTableRow, UaiTableTh and UaiTableCell;
-     * pair with UaiThemeProvider and compose selection controls inside the cells; avoid using it for page layout.
+     * pair with UaiThemeProvider, toolbar controls (search/filter) in the `toolbar` slot and UaiPagination in the `footer` slot;
+     * avoid using it for page layout.
      */
     interface UaiTable {
         /**
@@ -18455,6 +20342,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "label"?: string;
+        /**
+          * Row density shared by every data row inside the table: default or large. Use large for taller content; avoid mixing sizes within the same table.
+          * @default 'default'
+         */
+        "size"?: UaiTableSize;
     }
     /**
      * Table body group. Use it inside UaiTable; pair with UaiTableRow; avoid placing other content here.
@@ -18463,8 +20355,8 @@ declare namespace LocalJSX {
     }
     /**
      * Data cell of UaiTableRow. Use it for text or composed content such as avatars, badges and buttons;
-     * pair with UaiTableRow. The content stays in its column: text wraps, even a long word such as an e-mail or a URL; a UaiTypo
-     * with noWrap, a chip or a button ends with an ellipsis. Avoid long paragraphs, which make tall rows.
+     * pair with UaiTableRow. The cell stays fixed to its row height and clips overflow; use sticky="left"
+     * for the selection column and sticky="right" for the actions column when the table scrolls horizontally.
      */
     interface UaiTableCell {
         /**
@@ -18472,6 +20364,11 @@ declare namespace LocalJSX {
           * @default 'left'
          */
         "justifyContent"?: UaiTableJustify;
+        /**
+          * Pins the cell to the left or right edge during horizontal scroll. Use left for the checkbox column and right for the actions column; avoid pinning data columns.
+          * @default null
+         */
+        "sticky"?: UaiTableSticky;
     }
     /**
      * Table header group. Use it inside UaiTable; pair with UaiTableRow; avoid placing other content here.
@@ -18484,7 +20381,7 @@ declare namespace LocalJSX {
      */
     interface UaiTableRow {
         /**
-          * Makes the whole row interactive: hover style, keyboard focus and Enter or Space activation. Use for rows that open details; avoid it when the cells already hold controls.
+          * Makes the whole row interactive: hover style, keyboard focus and Enter or Space activation. Use for rows that open details; clicks on nested controls (checkbox, buttons) do not trigger uaiRowClick.
           * @default false
          */
         "clickable"?: boolean;
@@ -18494,10 +20391,19 @@ declare namespace LocalJSX {
          */
         "dataTest"?: string;
         /**
-          * Marks the row as selected and sets aria-selected, with no visual change of its own. Use when the row's selection control is checked; pair with that control; avoid using it as the only selection signal.
+          * Emitted when a clickable row is activated by click, Enter or Space outside nested interactive controls (such as checkbox or action buttons).
+         */
+        "onUaiRowClick"?: (event: UaiTableRowCustomEvent<void>) => void;
+        /**
+          * Marks the row as selected, sets aria-selected and applies the overlay/selected tint. Use when the row's selection control is checked; pair with that control; avoid using it as the only selection signal.
           * @default false
          */
         "selected"?: boolean;
+        /**
+          * Row height density: default or large. Use large for taller multi-line content; pair with UaiTable size; avoid mixing sizes in the same table.
+          * @default 'default'
+         */
+        "size"?: UaiTableRowSize;
         /**
           * Row appearance. row is a data or header row; bar is a full-width strip for bulk actions. Use bar above the rows; avoid bar for data.
           * @default 'row'
@@ -18533,6 +20439,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "sortable"?: boolean;
+        /**
+          * Pins the header cell to the left or right edge during horizontal scroll. Use left for the select-all checkbox and right for the actions column.
+          * @default null
+         */
+        "sticky"?: 'left' | 'right';
     }
     /**
      * Multiline text field. Use it for longer free text with an optional label, helper, error or success message.
@@ -19892,6 +21803,17 @@ declare namespace LocalJSX {
         "closeLabel": string;
         "dtButtonClose": string;
     }
+    interface UaiBarChartAttributes {
+        "data": UaiBarChartItem[] | string;
+        "seriesLabel": string;
+        "showLegend": boolean;
+        "format": UaiBarChartFormat;
+        "currency": string;
+        "maxValue": number;
+        "language": UaiBarChartLanguage;
+        "emptyText": string;
+        "dataTest": string;
+    }
     interface UaiBreadcrumbAttributes {
         "items": string | UaiBreadcrumbItem[];
         "wrapItems": boolean;
@@ -19934,6 +21856,34 @@ declare namespace LocalJSX {
         "multiple": boolean;
         "label": string;
     }
+    interface UaiCardAttributes {
+        "size": UaiCardSize;
+        "heading": string;
+        "headingTag": UaiCardHeadingTag;
+        "description": string;
+        "imageSrc": string;
+        "imageAlt": string;
+        "height": string;
+        "width": string;
+        "dataTest": string;
+        "clickable": boolean;
+        "selectable": boolean;
+        "selected": boolean;
+        "bgColor": string;
+        "borderColor": string;
+    }
+    interface UaiCardFooterAttributes {
+        "align": UaiCardJustifyContent;
+    }
+    interface UaiCardHeaderAttributes {
+        "align": UaiCardJustifyContent;
+    }
+    interface UaiCardSubtitleAttributes {
+        "text": string;
+    }
+    interface UaiCardTitleAttributes {
+        "text": string;
+    }
     interface UaiCheckboxAttributes {
         "refer": string;
         "label": string;
@@ -19951,6 +21901,8 @@ declare namespace LocalJSX {
     interface UaiChipTagAttributes {
         "icon": string;
         "color": string;
+        "variant": UaiChipTagVariant;
+        "size": UaiChipTagSize;
         "dataTest": string;
     }
     interface UaiDatepickerAttributes {
@@ -19983,6 +21935,18 @@ declare namespace LocalJSX {
         "dtButtonClear": string;
         "dtButtonConfirm": string;
     }
+    interface UaiDialogAttributes {
+        "variant": UaiDialogVariant;
+        "heading": string;
+        "message": string;
+        "icon": string;
+        "open": boolean;
+        "outzoneClose": boolean;
+        "escapeClose": boolean;
+        "label": string;
+        "dataTest": string;
+        "dtOutzone": string;
+    }
     interface UaiDropdownAttributes {
         "open": boolean;
         "position": UaiDropdownPosition;
@@ -20003,6 +21967,20 @@ declare namespace LocalJSX {
         "heading": string;
         "headingTag": UaiEmptyStateHeadingTag;
         "description": string;
+        "dataTest": string;
+    }
+    interface UaiFilterBarAttributes {
+        "periods": UaiFilterPeriodPreset[] | string;
+        "showPeriods": boolean;
+        "selectedPeriod": string;
+        "showSearch": boolean;
+        "searchValue": string;
+        "searchPlaceholder": string;
+        "categories": UaiFilterCategory[] | string;
+        "appliedFilters": UaiAppliedFilters | string;
+        "showFilterButton": boolean;
+        "filterButtonLabel": string;
+        "language": UaiFilterBarLanguage;
         "dataTest": string;
     }
     interface UaiGridAttributes {
@@ -20029,6 +22007,17 @@ declare namespace LocalJSX {
         "padding": string;
         "margin": string;
         "bgColor": Color;
+        "type": UaiGridType;
+        "sortable": boolean;
+        "controlledReorder": boolean;
+        "addable": boolean;
+        "maxItems": number;
+        "addDisabled": boolean;
+        "language": UaiGridLanguage;
+        "dragLabel": string;
+        "addLabel": string;
+        "addDisabledLabel": string;
+        "dataTest": string;
     }
     interface UaiIconAttributes {
         "name": string;
@@ -20036,6 +22025,26 @@ declare namespace LocalJSX {
         "size": UaiIconSize;
         "color": UaiIconColor;
         "ariaLabel": string;
+        "dataTest": string;
+    }
+    interface UaiIconBoxAttributes {
+        "icon": string;
+        "iconTheme": UaiIconBoxTheme;
+        "size": UaiIconBoxSize;
+        "ariaLabel": string | null;
+        "dataTest": string;
+    }
+    interface UaiIconButtonAttributes {
+        "icon": string;
+        "iconTheme": UaiIconButtonIconTheme;
+        "variant": UaiIconButtonVariant;
+        "color": UaiIconButtonColor;
+        "size": UaiIconButtonSize;
+        "disabled": boolean;
+        "loading": boolean;
+        "type": UaiIconButtonType;
+        "ariaLabel": string | null;
+        "ariaLabelledby": string;
         "dataTest": string;
     }
     interface UaiInputAttributes {
@@ -20252,6 +22261,18 @@ declare namespace LocalJSX {
         "ariaLabel": string;
         "dataTest": string;
     }
+    interface UaiLineChartAttributes {
+        "series": UaiLineChartSeries[] | string;
+        "data": UaiLineChartDatum[] | string;
+        "xKey": string;
+        "tooltipTitle": string;
+        "format": UaiLineChartFormat;
+        "currency": string;
+        "language": UaiLineChartLanguage;
+        "showLegend": boolean;
+        "emptyText": string;
+        "dataTest": string;
+    }
     interface UaiListAttributes {
         "typeList": UaiListTypeList;
         "value": string;
@@ -20342,6 +22363,15 @@ declare namespace LocalJSX {
         "bgColor": PaperBackground;
         "borderColor": BorderColor;
     }
+    interface UaiProgressBarAttributes {
+        "percent": number;
+        "text": string;
+        "ariaLabel": string | null;
+        "ariaLabelledby": string;
+        "dataTest": string;
+        "size": string;
+        "color": string;
+    }
     interface UaiRadioAttributes {
         "refer": string;
         "label": string;
@@ -20399,6 +22429,12 @@ declare namespace LocalJSX {
         "maxHeight": number;
         "dataTest": string;
     }
+    interface UaiSectionTitleAttributes {
+        "heading": string;
+        "description": string;
+        "headingTag": UaiSectionTitleHeadingTag;
+        "dataTest": string;
+    }
     interface UaiSelectAttributes {
         "name": string;
         "value": string;
@@ -20428,10 +22464,20 @@ declare namespace LocalJSX {
         "width": string;
         "dataTest": string;
     }
+    interface UaiSparklineAttributes {
+        "data": number[] | string;
+        "variant": UaiSparklineVariant;
+        "smooth": boolean;
+        "showArea": boolean;
+        "label": string;
+        "language": UaiSparklineLanguage;
+        "dataTest": string;
+    }
     interface UaiStepAttributes {
         "heading": string;
         "description": string;
         "orientation": UaiStepOrientation;
+        "size": UaiStepSize;
         "last": boolean;
         "completed": boolean;
         "active": boolean;
@@ -20442,6 +22488,7 @@ declare namespace LocalJSX {
     }
     interface UaiStepperAttributes {
         "orientation": 'horizontal' | 'vertical';
+        "size": UaiStepperSize;
         "navigable": boolean;
     }
     interface UaiSwitchAttributes {
@@ -20488,21 +22535,25 @@ declare namespace LocalJSX {
     }
     interface UaiTableAttributes {
         "columns": string;
+        "size": UaiTableSize;
         "label": string;
     }
     interface UaiTableCellAttributes {
         "justifyContent": UaiTableJustify;
+        "sticky": UaiTableSticky;
     }
     interface UaiTableRowAttributes {
         "selected": boolean;
         "clickable": boolean;
         "variant": UaiTableRowVariant;
+        "size": UaiTableRowSize;
         "dataTest": string;
     }
     interface UaiTableThAttributes {
         "sortable": boolean;
         "sortDirection": UaiTableSortDirection;
         "justifyContent": UaiTableThJustify;
+        "sticky": 'left' | 'right';
         "sortLabel": string;
     }
     interface UaiTextareaAttributes {
@@ -20704,17 +22755,28 @@ declare namespace LocalJSX {
         "uai-avatar": Omit<UaiAvatar, keyof UaiAvatarAttributes> & { [K in keyof UaiAvatar & keyof UaiAvatarAttributes]?: UaiAvatar[K] } & { [K in keyof UaiAvatar & keyof UaiAvatarAttributes as `attr:${K}`]?: UaiAvatarAttributes[K] } & { [K in keyof UaiAvatar & keyof UaiAvatarAttributes as `prop:${K}`]?: UaiAvatar[K] };
         "uai-badge": Omit<UaiBadge, keyof UaiBadgeAttributes> & { [K in keyof UaiBadge & keyof UaiBadgeAttributes]?: UaiBadge[K] } & { [K in keyof UaiBadge & keyof UaiBadgeAttributes as `attr:${K}`]?: UaiBadgeAttributes[K] } & { [K in keyof UaiBadge & keyof UaiBadgeAttributes as `prop:${K}`]?: UaiBadge[K] };
         "uai-banner": Omit<UaiBanner, keyof UaiBannerAttributes> & { [K in keyof UaiBanner & keyof UaiBannerAttributes]?: UaiBanner[K] } & { [K in keyof UaiBanner & keyof UaiBannerAttributes as `attr:${K}`]?: UaiBannerAttributes[K] } & { [K in keyof UaiBanner & keyof UaiBannerAttributes as `prop:${K}`]?: UaiBanner[K] };
+        "uai-bar-chart": Omit<UaiBarChart, keyof UaiBarChartAttributes> & { [K in keyof UaiBarChart & keyof UaiBarChartAttributes]?: UaiBarChart[K] } & { [K in keyof UaiBarChart & keyof UaiBarChartAttributes as `attr:${K}`]?: UaiBarChartAttributes[K] } & { [K in keyof UaiBarChart & keyof UaiBarChartAttributes as `prop:${K}`]?: UaiBarChart[K] };
         "uai-breadcrumb": Omit<UaiBreadcrumb, keyof UaiBreadcrumbAttributes> & { [K in keyof UaiBreadcrumb & keyof UaiBreadcrumbAttributes]?: UaiBreadcrumb[K] } & { [K in keyof UaiBreadcrumb & keyof UaiBreadcrumbAttributes as `attr:${K}`]?: UaiBreadcrumbAttributes[K] } & { [K in keyof UaiBreadcrumb & keyof UaiBreadcrumbAttributes as `prop:${K}`]?: UaiBreadcrumb[K] };
         "uai-button": Omit<UaiButton, keyof UaiButtonAttributes> & { [K in keyof UaiButton & keyof UaiButtonAttributes]?: UaiButton[K] } & { [K in keyof UaiButton & keyof UaiButtonAttributes as `attr:${K}`]?: UaiButtonAttributes[K] } & { [K in keyof UaiButton & keyof UaiButtonAttributes as `prop:${K}`]?: UaiButton[K] };
         "uai-button-group": Omit<UaiButtonGroup, keyof UaiButtonGroupAttributes> & { [K in keyof UaiButtonGroup & keyof UaiButtonGroupAttributes]?: UaiButtonGroup[K] } & { [K in keyof UaiButtonGroup & keyof UaiButtonGroupAttributes as `attr:${K}`]?: UaiButtonGroupAttributes[K] } & { [K in keyof UaiButtonGroup & keyof UaiButtonGroupAttributes as `prop:${K}`]?: UaiButtonGroup[K] };
+        "uai-card": Omit<UaiCard, keyof UaiCardAttributes> & { [K in keyof UaiCard & keyof UaiCardAttributes]?: UaiCard[K] } & { [K in keyof UaiCard & keyof UaiCardAttributes as `attr:${K}`]?: UaiCardAttributes[K] } & { [K in keyof UaiCard & keyof UaiCardAttributes as `prop:${K}`]?: UaiCard[K] };
+        "uai-card-body": UaiCardBody;
+        "uai-card-footer": Omit<UaiCardFooter, keyof UaiCardFooterAttributes> & { [K in keyof UaiCardFooter & keyof UaiCardFooterAttributes]?: UaiCardFooter[K] } & { [K in keyof UaiCardFooter & keyof UaiCardFooterAttributes as `attr:${K}`]?: UaiCardFooterAttributes[K] } & { [K in keyof UaiCardFooter & keyof UaiCardFooterAttributes as `prop:${K}`]?: UaiCardFooter[K] };
+        "uai-card-header": Omit<UaiCardHeader, keyof UaiCardHeaderAttributes> & { [K in keyof UaiCardHeader & keyof UaiCardHeaderAttributes]?: UaiCardHeader[K] } & { [K in keyof UaiCardHeader & keyof UaiCardHeaderAttributes as `attr:${K}`]?: UaiCardHeaderAttributes[K] } & { [K in keyof UaiCardHeader & keyof UaiCardHeaderAttributes as `prop:${K}`]?: UaiCardHeader[K] };
+        "uai-card-subtitle": Omit<UaiCardSubtitle, keyof UaiCardSubtitleAttributes> & { [K in keyof UaiCardSubtitle & keyof UaiCardSubtitleAttributes]?: UaiCardSubtitle[K] } & { [K in keyof UaiCardSubtitle & keyof UaiCardSubtitleAttributes as `attr:${K}`]?: UaiCardSubtitleAttributes[K] } & { [K in keyof UaiCardSubtitle & keyof UaiCardSubtitleAttributes as `prop:${K}`]?: UaiCardSubtitle[K] };
+        "uai-card-title": Omit<UaiCardTitle, keyof UaiCardTitleAttributes> & { [K in keyof UaiCardTitle & keyof UaiCardTitleAttributes]?: UaiCardTitle[K] } & { [K in keyof UaiCardTitle & keyof UaiCardTitleAttributes as `attr:${K}`]?: UaiCardTitleAttributes[K] } & { [K in keyof UaiCardTitle & keyof UaiCardTitleAttributes as `prop:${K}`]?: UaiCardTitle[K] };
         "uai-checkbox": Omit<UaiCheckbox, keyof UaiCheckboxAttributes> & { [K in keyof UaiCheckbox & keyof UaiCheckboxAttributes]?: UaiCheckbox[K] } & { [K in keyof UaiCheckbox & keyof UaiCheckboxAttributes as `attr:${K}`]?: UaiCheckboxAttributes[K] } & { [K in keyof UaiCheckbox & keyof UaiCheckboxAttributes as `prop:${K}`]?: UaiCheckbox[K] };
         "uai-chip-tag": Omit<UaiChipTag, keyof UaiChipTagAttributes> & { [K in keyof UaiChipTag & keyof UaiChipTagAttributes]?: UaiChipTag[K] } & { [K in keyof UaiChipTag & keyof UaiChipTagAttributes as `attr:${K}`]?: UaiChipTagAttributes[K] } & { [K in keyof UaiChipTag & keyof UaiChipTagAttributes as `prop:${K}`]?: UaiChipTag[K] };
         "uai-datepicker": Omit<UaiDatepicker, keyof UaiDatepickerAttributes> & { [K in keyof UaiDatepicker & keyof UaiDatepickerAttributes]?: UaiDatepicker[K] } & { [K in keyof UaiDatepicker & keyof UaiDatepickerAttributes as `attr:${K}`]?: UaiDatepickerAttributes[K] } & { [K in keyof UaiDatepicker & keyof UaiDatepickerAttributes as `prop:${K}`]?: UaiDatepicker[K] };
+        "uai-dialog": Omit<UaiDialog, keyof UaiDialogAttributes> & { [K in keyof UaiDialog & keyof UaiDialogAttributes]?: UaiDialog[K] } & { [K in keyof UaiDialog & keyof UaiDialogAttributes as `attr:${K}`]?: UaiDialogAttributes[K] } & { [K in keyof UaiDialog & keyof UaiDialogAttributes as `prop:${K}`]?: UaiDialog[K] };
         "uai-dropdown": Omit<UaiDropdown, keyof UaiDropdownAttributes> & { [K in keyof UaiDropdown & keyof UaiDropdownAttributes]?: UaiDropdown[K] } & { [K in keyof UaiDropdown & keyof UaiDropdownAttributes as `attr:${K}`]?: UaiDropdownAttributes[K] } & { [K in keyof UaiDropdown & keyof UaiDropdownAttributes as `prop:${K}`]?: UaiDropdown[K] };
         "uai-emoji": Omit<UaiEmoji, keyof UaiEmojiAttributes> & { [K in keyof UaiEmoji & keyof UaiEmojiAttributes]?: UaiEmoji[K] } & { [K in keyof UaiEmoji & keyof UaiEmojiAttributes as `attr:${K}`]?: UaiEmojiAttributes[K] } & { [K in keyof UaiEmoji & keyof UaiEmojiAttributes as `prop:${K}`]?: UaiEmoji[K] };
         "uai-empty-state": Omit<UaiEmptyState, keyof UaiEmptyStateAttributes> & { [K in keyof UaiEmptyState & keyof UaiEmptyStateAttributes]?: UaiEmptyState[K] } & { [K in keyof UaiEmptyState & keyof UaiEmptyStateAttributes as `attr:${K}`]?: UaiEmptyStateAttributes[K] } & { [K in keyof UaiEmptyState & keyof UaiEmptyStateAttributes as `prop:${K}`]?: UaiEmptyState[K] };
+        "uai-filter-bar": Omit<UaiFilterBar, keyof UaiFilterBarAttributes> & { [K in keyof UaiFilterBar & keyof UaiFilterBarAttributes]?: UaiFilterBar[K] } & { [K in keyof UaiFilterBar & keyof UaiFilterBarAttributes as `attr:${K}`]?: UaiFilterBarAttributes[K] } & { [K in keyof UaiFilterBar & keyof UaiFilterBarAttributes as `prop:${K}`]?: UaiFilterBar[K] };
         "uai-grid": Omit<UaiGrid, keyof UaiGridAttributes> & { [K in keyof UaiGrid & keyof UaiGridAttributes]?: UaiGrid[K] } & { [K in keyof UaiGrid & keyof UaiGridAttributes as `attr:${K}`]?: UaiGridAttributes[K] } & { [K in keyof UaiGrid & keyof UaiGridAttributes as `prop:${K}`]?: UaiGrid[K] };
         "uai-icon": Omit<UaiIcon, keyof UaiIconAttributes> & { [K in keyof UaiIcon & keyof UaiIconAttributes]?: UaiIcon[K] } & { [K in keyof UaiIcon & keyof UaiIconAttributes as `attr:${K}`]?: UaiIconAttributes[K] } & { [K in keyof UaiIcon & keyof UaiIconAttributes as `prop:${K}`]?: UaiIcon[K] };
+        "uai-icon-box": Omit<UaiIconBox, keyof UaiIconBoxAttributes> & { [K in keyof UaiIconBox & keyof UaiIconBoxAttributes]?: UaiIconBox[K] } & { [K in keyof UaiIconBox & keyof UaiIconBoxAttributes as `attr:${K}`]?: UaiIconBoxAttributes[K] } & { [K in keyof UaiIconBox & keyof UaiIconBoxAttributes as `prop:${K}`]?: UaiIconBox[K] };
+        "uai-icon-button": Omit<UaiIconButton, keyof UaiIconButtonAttributes> & { [K in keyof UaiIconButton & keyof UaiIconButtonAttributes]?: UaiIconButton[K] } & { [K in keyof UaiIconButton & keyof UaiIconButtonAttributes as `attr:${K}`]?: UaiIconButtonAttributes[K] } & { [K in keyof UaiIconButton & keyof UaiIconButtonAttributes as `prop:${K}`]?: UaiIconButton[K] };
         "uai-input": Omit<UaiInput, keyof UaiInputAttributes> & { [K in keyof UaiInput & keyof UaiInputAttributes]?: UaiInput[K] } & { [K in keyof UaiInput & keyof UaiInputAttributes as `attr:${K}`]?: UaiInputAttributes[K] } & { [K in keyof UaiInput & keyof UaiInputAttributes as `prop:${K}`]?: UaiInput[K] };
         "uai-input-chips": Omit<UaiInputChips, keyof UaiInputChipsAttributes> & { [K in keyof UaiInputChips & keyof UaiInputChipsAttributes]?: UaiInputChips[K] } & { [K in keyof UaiInputChips & keyof UaiInputChipsAttributes as `attr:${K}`]?: UaiInputChipsAttributes[K] } & { [K in keyof UaiInputChips & keyof UaiInputChipsAttributes as `prop:${K}`]?: UaiInputChips[K] };
         "uai-input-date": Omit<UaiInputDate, keyof UaiInputDateAttributes> & { [K in keyof UaiInputDate & keyof UaiInputDateAttributes]?: UaiInputDate[K] } & { [K in keyof UaiInputDate & keyof UaiInputDateAttributes as `attr:${K}`]?: UaiInputDateAttributes[K] } & { [K in keyof UaiInputDate & keyof UaiInputDateAttributes as `prop:${K}`]?: UaiInputDate[K] };
@@ -20722,6 +22784,7 @@ declare namespace LocalJSX {
         "uai-input-password": Omit<UaiInputPassword, keyof UaiInputPasswordAttributes> & { [K in keyof UaiInputPassword & keyof UaiInputPasswordAttributes]?: UaiInputPassword[K] } & { [K in keyof UaiInputPassword & keyof UaiInputPasswordAttributes as `attr:${K}`]?: UaiInputPasswordAttributes[K] } & { [K in keyof UaiInputPassword & keyof UaiInputPasswordAttributes as `prop:${K}`]?: UaiInputPassword[K] };
         "uai-input-phone": Omit<UaiInputPhone, keyof UaiInputPhoneAttributes> & { [K in keyof UaiInputPhone & keyof UaiInputPhoneAttributes]?: UaiInputPhone[K] } & { [K in keyof UaiInputPhone & keyof UaiInputPhoneAttributes as `attr:${K}`]?: UaiInputPhoneAttributes[K] } & { [K in keyof UaiInputPhone & keyof UaiInputPhoneAttributes as `prop:${K}`]?: UaiInputPhone[K] };
         "uai-input-time": Omit<UaiInputTime, keyof UaiInputTimeAttributes> & { [K in keyof UaiInputTime & keyof UaiInputTimeAttributes]?: UaiInputTime[K] } & { [K in keyof UaiInputTime & keyof UaiInputTimeAttributes as `attr:${K}`]?: UaiInputTimeAttributes[K] } & { [K in keyof UaiInputTime & keyof UaiInputTimeAttributes as `prop:${K}`]?: UaiInputTime[K] };
+        "uai-line-chart": Omit<UaiLineChart, keyof UaiLineChartAttributes> & { [K in keyof UaiLineChart & keyof UaiLineChartAttributes]?: UaiLineChart[K] } & { [K in keyof UaiLineChart & keyof UaiLineChartAttributes as `attr:${K}`]?: UaiLineChartAttributes[K] } & { [K in keyof UaiLineChart & keyof UaiLineChartAttributes as `prop:${K}`]?: UaiLineChart[K] };
         "uai-list": Omit<UaiList, keyof UaiListAttributes> & { [K in keyof UaiList & keyof UaiListAttributes]?: UaiList[K] } & { [K in keyof UaiList & keyof UaiListAttributes as `attr:${K}`]?: UaiListAttributes[K] } & { [K in keyof UaiList & keyof UaiListAttributes as `prop:${K}`]?: UaiList[K] };
         "uai-list-item": Omit<UaiListItem, keyof UaiListItemAttributes> & { [K in keyof UaiListItem & keyof UaiListItemAttributes]?: UaiListItem[K] } & { [K in keyof UaiListItem & keyof UaiListItemAttributes as `attr:${K}`]?: UaiListItemAttributes[K] } & { [K in keyof UaiListItem & keyof UaiListItemAttributes as `prop:${K}`]?: UaiListItem[K] };
         "uai-list-item-content": Omit<UaiListItemContent, keyof UaiListItemContentAttributes> & { [K in keyof UaiListItemContent & keyof UaiListItemContentAttributes]?: UaiListItemContent[K] } & { [K in keyof UaiListItemContent & keyof UaiListItemContentAttributes as `attr:${K}`]?: UaiListItemContentAttributes[K] } & { [K in keyof UaiListItemContent & keyof UaiListItemContentAttributes as `prop:${K}`]?: UaiListItemContent[K] };
@@ -20734,12 +22797,15 @@ declare namespace LocalJSX {
         "uai-page-header": Omit<UaiPageHeader, keyof UaiPageHeaderAttributes> & { [K in keyof UaiPageHeader & keyof UaiPageHeaderAttributes]?: UaiPageHeader[K] } & { [K in keyof UaiPageHeader & keyof UaiPageHeaderAttributes as `attr:${K}`]?: UaiPageHeaderAttributes[K] } & { [K in keyof UaiPageHeader & keyof UaiPageHeaderAttributes as `prop:${K}`]?: UaiPageHeader[K] };
         "uai-pagination": Omit<UaiPagination, keyof UaiPaginationAttributes> & { [K in keyof UaiPagination & keyof UaiPaginationAttributes]?: UaiPagination[K] } & { [K in keyof UaiPagination & keyof UaiPaginationAttributes as `attr:${K}`]?: UaiPaginationAttributes[K] } & { [K in keyof UaiPagination & keyof UaiPaginationAttributes as `prop:${K}`]?: UaiPagination[K] };
         "uai-paper": Omit<UaiPaper, keyof UaiPaperAttributes> & { [K in keyof UaiPaper & keyof UaiPaperAttributes]?: UaiPaper[K] } & { [K in keyof UaiPaper & keyof UaiPaperAttributes as `attr:${K}`]?: UaiPaperAttributes[K] } & { [K in keyof UaiPaper & keyof UaiPaperAttributes as `prop:${K}`]?: UaiPaper[K] };
+        "uai-progress-bar": Omit<UaiProgressBar, keyof UaiProgressBarAttributes> & { [K in keyof UaiProgressBar & keyof UaiProgressBarAttributes]?: UaiProgressBar[K] } & { [K in keyof UaiProgressBar & keyof UaiProgressBarAttributes as `attr:${K}`]?: UaiProgressBarAttributes[K] } & { [K in keyof UaiProgressBar & keyof UaiProgressBarAttributes as `prop:${K}`]?: UaiProgressBar[K] };
         "uai-radio": Omit<UaiRadio, keyof UaiRadioAttributes> & { [K in keyof UaiRadio & keyof UaiRadioAttributes]?: UaiRadio[K] } & { [K in keyof UaiRadio & keyof UaiRadioAttributes as `attr:${K}`]?: UaiRadioAttributes[K] } & { [K in keyof UaiRadio & keyof UaiRadioAttributes as `prop:${K}`]?: UaiRadio[K] } & OneOf<"value", UaiRadio["value"], UaiRadioAttributes["value"]>;
         "uai-radio-group": Omit<UaiRadioGroup, keyof UaiRadioGroupAttributes> & { [K in keyof UaiRadioGroup & keyof UaiRadioGroupAttributes]?: UaiRadioGroup[K] } & { [K in keyof UaiRadioGroup & keyof UaiRadioGroupAttributes as `attr:${K}`]?: UaiRadioGroupAttributes[K] } & { [K in keyof UaiRadioGroup & keyof UaiRadioGroupAttributes as `prop:${K}`]?: UaiRadioGroup[K] };
         "uai-rich-text": Omit<UaiRichText, keyof UaiRichTextAttributes> & { [K in keyof UaiRichText & keyof UaiRichTextAttributes]?: UaiRichText[K] } & { [K in keyof UaiRichText & keyof UaiRichTextAttributes as `attr:${K}`]?: UaiRichTextAttributes[K] } & { [K in keyof UaiRichText & keyof UaiRichTextAttributes as `prop:${K}`]?: UaiRichText[K] };
+        "uai-section-title": Omit<UaiSectionTitle, keyof UaiSectionTitleAttributes> & { [K in keyof UaiSectionTitle & keyof UaiSectionTitleAttributes]?: UaiSectionTitle[K] } & { [K in keyof UaiSectionTitle & keyof UaiSectionTitleAttributes as `attr:${K}`]?: UaiSectionTitleAttributes[K] } & { [K in keyof UaiSectionTitle & keyof UaiSectionTitleAttributes as `prop:${K}`]?: UaiSectionTitle[K] };
         "uai-select": Omit<UaiSelect, keyof UaiSelectAttributes> & { [K in keyof UaiSelect & keyof UaiSelectAttributes]?: UaiSelect[K] } & { [K in keyof UaiSelect & keyof UaiSelectAttributes as `attr:${K}`]?: UaiSelectAttributes[K] } & { [K in keyof UaiSelect & keyof UaiSelectAttributes as `prop:${K}`]?: UaiSelect[K] };
         "uai-select-option": Omit<UaiSelectOption, keyof UaiSelectOptionAttributes> & { [K in keyof UaiSelectOption & keyof UaiSelectOptionAttributes]?: UaiSelectOption[K] } & { [K in keyof UaiSelectOption & keyof UaiSelectOptionAttributes as `attr:${K}`]?: UaiSelectOptionAttributes[K] } & { [K in keyof UaiSelectOption & keyof UaiSelectOptionAttributes as `prop:${K}`]?: UaiSelectOption[K] } & OneOf<"value", UaiSelectOption["value"], UaiSelectOptionAttributes["value"]>;
         "uai-skeleton": Omit<UaiSkeleton, keyof UaiSkeletonAttributes> & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes]?: UaiSkeleton[K] } & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes as `attr:${K}`]?: UaiSkeletonAttributes[K] } & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes as `prop:${K}`]?: UaiSkeleton[K] };
+        "uai-sparkline": Omit<UaiSparkline, keyof UaiSparklineAttributes> & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes]?: UaiSparkline[K] } & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes as `attr:${K}`]?: UaiSparklineAttributes[K] } & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes as `prop:${K}`]?: UaiSparkline[K] };
         "uai-step": Omit<UaiStep, keyof UaiStepAttributes> & { [K in keyof UaiStep & keyof UaiStepAttributes]?: UaiStep[K] } & { [K in keyof UaiStep & keyof UaiStepAttributes as `attr:${K}`]?: UaiStepAttributes[K] } & { [K in keyof UaiStep & keyof UaiStepAttributes as `prop:${K}`]?: UaiStep[K] };
         "uai-stepper": Omit<UaiStepper, keyof UaiStepperAttributes> & { [K in keyof UaiStepper & keyof UaiStepperAttributes]?: UaiStepper[K] } & { [K in keyof UaiStepper & keyof UaiStepperAttributes as `attr:${K}`]?: UaiStepperAttributes[K] } & { [K in keyof UaiStepper & keyof UaiStepperAttributes as `prop:${K}`]?: UaiStepper[K] };
         "uai-switch": Omit<UaiSwitch, keyof UaiSwitchAttributes> & { [K in keyof UaiSwitch & keyof UaiSwitchAttributes]?: UaiSwitch[K] } & { [K in keyof UaiSwitch & keyof UaiSwitchAttributes as `attr:${K}`]?: UaiSwitchAttributes[K] } & { [K in keyof UaiSwitch & keyof UaiSwitchAttributes as `prop:${K}`]?: UaiSwitch[K] };
@@ -20779,9 +22845,21 @@ declare module "@stencil/core" {
              * @deprecated Use uai-accordion-header with UaiThemeProvider for tokenized styling.
              */
             "bds-accordion-header": LocalJSX.IntrinsicElements["bds-accordion-header"] & JSXBase.HTMLAttributes<HTMLBdsAccordionHeaderElement>;
+            /**
+             * @deprecated Use uai-dialog with UaiThemeProvider for tokenized styling and accessible modal dialog semantics.
+             */
             "bds-alert": LocalJSX.IntrinsicElements["bds-alert"] & JSXBase.HTMLAttributes<HTMLBdsAlertElement>;
+            /**
+             * @deprecated Use uai-dialog with slot="actions" instead of bds-alert-actions.
+             */
             "bds-alert-actions": LocalJSX.IntrinsicElements["bds-alert-actions"] & JSXBase.HTMLAttributes<HTMLBdsAlertActionsElement>;
+            /**
+             * @deprecated Use uai-dialog with message prop or default slot instead of bds-alert-body.
+             */
             "bds-alert-body": LocalJSX.IntrinsicElements["bds-alert-body"] & JSXBase.HTMLAttributes<HTMLBdsAlertBodyElement>;
+            /**
+             * @deprecated Use uai-dialog with variant and heading props instead of bds-alert-header.
+             */
             "bds-alert-header": LocalJSX.IntrinsicElements["bds-alert-header"] & JSXBase.HTMLAttributes<HTMLBdsAlertHeaderElement>;
             /**
              * @deprecated Use uai-autocomplete with UaiThemeProvider for tokenized styling.
@@ -20792,6 +22870,9 @@ declare module "@stencil/core" {
              */
             "bds-avatar": LocalJSX.IntrinsicElements["bds-avatar"] & JSXBase.HTMLAttributes<HTMLBdsAvatarElement>;
             "bds-avatar-group": LocalJSX.IntrinsicElements["bds-avatar-group"] & JSXBase.HTMLAttributes<HTMLBdsAvatarGroupElement>;
+            /**
+             * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
+             */
             "bds-badge": LocalJSX.IntrinsicElements["bds-badge"] & JSXBase.HTMLAttributes<HTMLBdsBadgeElement>;
             /**
              * @deprecated Use uai-banner with UaiThemeProvider for tokenized styling and accessible roles.
@@ -20802,18 +22883,42 @@ declare module "@stencil/core" {
              * @deprecated Use uai-breadcrumb for UAI tokens and optional current-item editing.
              */
             "bds-breadcrumb": LocalJSX.IntrinsicElements["bds-breadcrumb"] & JSXBase.HTMLAttributes<HTMLBdsBreadcrumbElement>;
+            /**
+             * @deprecated Use uai-button with UaiThemeProvider for tokenized styling.
+             */
             "bds-button": LocalJSX.IntrinsicElements["bds-button"] & JSXBase.HTMLAttributes<HTMLBdsButtonElement>;
             /**
              * @deprecated Use uai-button-group with uai-button and UaiThemeProvider for tokenized styling.
              */
             "bds-button-group": LocalJSX.IntrinsicElements["bds-button-group"] & JSXBase.HTMLAttributes<HTMLBdsButtonGroupElement>;
+            /**
+             * @deprecated Use `uai-icon-button` instead.
+             */
             "bds-button-icon": LocalJSX.IntrinsicElements["bds-button-icon"] & JSXBase.HTMLAttributes<HTMLBdsButtonIconElement>;
+            /**
+             * @deprecated Use `uai-card` instead.
+             */
             "bds-card": LocalJSX.IntrinsicElements["bds-card"] & JSXBase.HTMLAttributes<HTMLBdsCardElement>;
+            /**
+             * @deprecated Use `uai-card-body` instead.
+             */
             "bds-card-body": LocalJSX.IntrinsicElements["bds-card-body"] & JSXBase.HTMLAttributes<HTMLBdsCardBodyElement>;
             "bds-card-color": LocalJSX.IntrinsicElements["bds-card-color"] & JSXBase.HTMLAttributes<HTMLBdsCardColorElement>;
+            /**
+             * @deprecated Use `uai-card-footer` instead.
+             */
             "bds-card-footer": LocalJSX.IntrinsicElements["bds-card-footer"] & JSXBase.HTMLAttributes<HTMLBdsCardFooterElement>;
+            /**
+             * @deprecated Use `uai-card-header` instead.
+             */
             "bds-card-header": LocalJSX.IntrinsicElements["bds-card-header"] & JSXBase.HTMLAttributes<HTMLBdsCardHeaderElement>;
+            /**
+             * @deprecated Use `uai-card-subtitle` instead.
+             */
             "bds-card-subtitle": LocalJSX.IntrinsicElements["bds-card-subtitle"] & JSXBase.HTMLAttributes<HTMLBdsCardSubtitleElement>;
+            /**
+             * @deprecated Use `uai-card-title` instead.
+             */
             "bds-card-title": LocalJSX.IntrinsicElements["bds-card-title"] & JSXBase.HTMLAttributes<HTMLBdsCardTitleElement>;
             "bds-carousel": LocalJSX.IntrinsicElements["bds-carousel"] & JSXBase.HTMLAttributes<HTMLBdsCarouselElement>;
             "bds-carousel-item": LocalJSX.IntrinsicElements["bds-carousel-item"] & JSXBase.HTMLAttributes<HTMLBdsCarouselItemElement>;
@@ -20829,6 +22934,9 @@ declare module "@stencil/core" {
              */
             "bds-chip-tag": LocalJSX.IntrinsicElements["bds-chip-tag"] & JSXBase.HTMLAttributes<HTMLBdsChipTagElement>;
             "bds-counter-text": LocalJSX.IntrinsicElements["bds-counter-text"] & JSXBase.HTMLAttributes<HTMLBdsCounterTextElement>;
+            /**
+             * @deprecated Use uai-table with UaiTableHeader, UaiTableTh, UaiTableBody, UaiTableRow, UaiTableCell and UaiThemeProvider for tokenized styling and accessible table semantics.
+             */
             "bds-data-table": LocalJSX.IntrinsicElements["bds-data-table"] & JSXBase.HTMLAttributes<HTMLBdsDataTableElement>;
             /**
              * @deprecated Use uai-datepicker (or uai-input-date for a single typed date) with UaiThemeProvider for tokenized styling.
@@ -20844,6 +22952,9 @@ declare module "@stencil/core" {
             "bds-expansion-panel": LocalJSX.IntrinsicElements["bds-expansion-panel"] & JSXBase.HTMLAttributes<HTMLBdsExpansionPanelElement>;
             "bds-expansion-panel-body": LocalJSX.IntrinsicElements["bds-expansion-panel-body"] & JSXBase.HTMLAttributes<HTMLBdsExpansionPanelBodyElement>;
             "bds-expansion-panel-header": LocalJSX.IntrinsicElements["bds-expansion-panel-header"] & JSXBase.HTMLAttributes<HTMLBdsExpansionPanelHeaderElement>;
+            /**
+             * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+             */
             "bds-grid": LocalJSX.IntrinsicElements["bds-grid"] & JSXBase.HTMLAttributes<HTMLBdsGridElement>;
             /**
              * @deprecated Use `uai-icon` for interface icons, `uai-emoji` for emojis, and `uai-logo` for logos in new UAI experiences.
@@ -20908,13 +23019,25 @@ declare module "@stencil/core" {
             "bds-nav-tree": LocalJSX.IntrinsicElements["bds-nav-tree"] & JSXBase.HTMLAttributes<HTMLBdsNavTreeElement>;
             "bds-nav-tree-group": LocalJSX.IntrinsicElements["bds-nav-tree-group"] & JSXBase.HTMLAttributes<HTMLBdsNavTreeGroupElement>;
             "bds-nav-tree-item": LocalJSX.IntrinsicElements["bds-nav-tree-item"] & JSXBase.HTMLAttributes<HTMLBdsNavTreeItemElement>;
+            /**
+             * @deprecated Use uai-navbar with UaiNavbarContent and UaiThemeProvider for tokenized styling.
+             */
             "bds-navbar": LocalJSX.IntrinsicElements["bds-navbar"] & JSXBase.HTMLAttributes<HTMLBdsNavbarElement>;
+            /**
+             * @deprecated Use uai-navbar-content inside uai-navbar with UaiThemeProvider.
+             */
             "bds-navbar-content": LocalJSX.IntrinsicElements["bds-navbar-content"] & JSXBase.HTMLAttributes<HTMLBdsNavbarContentElement>;
             /**
              * @deprecated Use uai-pagination with UaiThemeProvider for tokenized styling, accessible navigation and a controlled page.
              */
             "bds-pagination": LocalJSX.IntrinsicElements["bds-pagination"] & JSXBase.HTMLAttributes<HTMLBdsPaginationElement>;
+            /**
+             * @deprecated Use uai-paper with UaiThemeProvider for tokenized surfaces and elevations.
+             */
             "bds-paper": LocalJSX.IntrinsicElements["bds-paper"] & JSXBase.HTMLAttributes<HTMLBdsPaperElement>;
+            /**
+             * @deprecated Use `uai-progress-bar` instead.
+             */
             "bds-progress-bar": LocalJSX.IntrinsicElements["bds-progress-bar"] & JSXBase.HTMLAttributes<HTMLBdsProgressBarElement>;
             /**
              * @deprecated Use uai-radio for new work.
@@ -20991,6 +23114,9 @@ declare module "@stencil/core" {
             "bds-table-th": LocalJSX.IntrinsicElements["bds-table-th"] & JSXBase.HTMLAttributes<HTMLBdsTableThElement>;
             "bds-tabs": LocalJSX.IntrinsicElements["bds-tabs"] & JSXBase.HTMLAttributes<HTMLBdsTabsElement>;
             "bds-test-component": LocalJSX.IntrinsicElements["bds-test-component"] & JSXBase.HTMLAttributes<HTMLBdsTestComponentElement>;
+            /**
+             * @deprecated Use uai-theme-provider to apply Light and Dark UAI semantic tokens.
+             */
             "bds-theme-provider": LocalJSX.IntrinsicElements["bds-theme-provider"] & JSXBase.HTMLAttributes<HTMLBdsThemeProviderElement>;
             /**
              * @deprecated Use uai-toast (or showToast) with UaiThemeProvider for tokenized styling.
@@ -21004,6 +23130,9 @@ declare module "@stencil/core" {
              * @deprecated Use uai-tooltip with UaiThemeProvider for tokenized styling and keyboard focus support.
              */
             "bds-tooltip": LocalJSX.IntrinsicElements["bds-tooltip"] & JSXBase.HTMLAttributes<HTMLBdsTooltipElement>;
+            /**
+             * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
+             */
             "bds-typo": LocalJSX.IntrinsicElements["bds-typo"] & JSXBase.HTMLAttributes<HTMLBdsTypoElement>;
             "bds-upload": LocalJSX.IntrinsicElements["bds-upload"] & JSXBase.HTMLAttributes<HTMLBdsUploadElement>;
             "bds-warning": LocalJSX.IntrinsicElements["bds-warning"] & JSXBase.HTMLAttributes<HTMLBdsWarningElement>;
@@ -21057,6 +23186,12 @@ declare module "@stencil/core" {
              */
             "uai-banner": LocalJSX.IntrinsicElements["uai-banner"] & JSXBase.HTMLAttributes<HTMLUaiBannerElement>;
             /**
+             * Responsive horizontal bar chart for comparing ranked categories against a shared numeric domain.
+             * Use inside analytics cards and panels; pair with `seriesLabel` and `format` so axis ticks and keyboard tooltips remain clear;
+             * avoid overcrowding with excessive categories when a paginated table is more appropriate.
+             */
+            "uai-bar-chart": LocalJSX.IntrinsicElements["uai-bar-chart"] & JSXBase.HTMLAttributes<HTMLUaiBarChartElement>;
+            /**
              * Hierarchical page navigation. Use items in ancestor-to-current order; pair with UaiPageHeader;
              * avoid using it as an organization or flow context switcher.
              */
@@ -21074,6 +23209,42 @@ declare module "@stencil/core" {
              * aria-label; avoid it for actions that do not keep a selected state (use separate uai-button).
              */
             "uai-button-group": LocalJSX.IntrinsicElements["uai-button-group"] & JSXBase.HTMLAttributes<HTMLUaiButtonGroupElement>;
+            /**
+             * Structured surface for grouping related information, metrics, charts, and actions.
+             * Use with `heading`, `description`, and named slots (`icon`, `actions`, `media`, `footer`) or `uai-card-*` subcomponents;
+             * pair with `UaiGrid` for multi-card rows; set `clickable` when the whole card triggers one action (hover lifts the card); cards with their own controls stay passive.
+             */
+            "uai-card": LocalJSX.IntrinsicElements["uai-card"] & JSXBase.HTMLAttributes<HTMLUaiCardElement>;
+            /**
+             * Body container for `UaiCard` when migrating from `bds-card-body`.
+             * Use inside `uai-card` (or place content directly in `uai-card`'s default slot);
+             * pair with `UaiCardHeader` and `UaiCardFooter`; avoid extra manual padding that duplicates the card body spacing.
+             */
+            "uai-card-body": LocalJSX.IntrinsicElements["uai-card-body"] & JSXBase.HTMLAttributes<HTMLUaiCardBodyElement>;
+            /**
+             * Footer container for `UaiCard` when composing with subcomponents.
+             * Use inside `uai-card` (or place content directly with `slot="footer"`);
+             * pair with `UaiButton` or supporting trend/goal metadata; avoid using outside a card context.
+             */
+            "uai-card-footer": LocalJSX.IntrinsicElements["uai-card-footer"] & JSXBase.HTMLAttributes<HTMLUaiCardFooterElement>;
+            /**
+             * Header container for `UaiCard` when composing with subcomponents.
+             * Use inside `uai-card` (or prefer `heading`/`description` and `slot="actions"` directly on `uai-card`);
+             * pair with `UaiCardTitle` and `UaiCardSubtitle`; avoid using outside a card context.
+             */
+            "uai-card-header": LocalJSX.IntrinsicElements["uai-card-header"] & JSXBase.HTMLAttributes<HTMLUaiCardHeaderElement>;
+            /**
+             * Subtitle element for `UaiCardHeader` when composing with subcomponents.
+             * Use inside `uai-card-header` (or pass `description` directly to `uai-card`);
+             * pair with `UaiCardTitle`; avoid using without a corresponding title.
+             */
+            "uai-card-subtitle": LocalJSX.IntrinsicElements["uai-card-subtitle"] & JSXBase.HTMLAttributes<HTMLUaiCardSubtitleElement>;
+            /**
+             * Title element for `UaiCardHeader` when composing with subcomponents.
+             * Use inside `uai-card-header` (or pass `heading` directly to `uai-card`);
+             * pair with `UaiCardSubtitle`; avoid long sentences that wrap onto multiple lines.
+             */
+            "uai-card-title": LocalJSX.IntrinsicElements["uai-card-title"] & JSXBase.HTMLAttributes<HTMLUaiCardTitleElement>;
             /**
              * Checkbox for selecting any combination of options. Use a visible label, and use indeterminate only to
              * represent a parent selection whose children are partially selected. Wrap the app in UaiThemeProvider.
@@ -21095,6 +23266,13 @@ declare module "@stencil/core" {
              */
             "uai-datepicker": LocalJSX.IntrinsicElements["uai-datepicker"] & JSXBase.HTMLAttributes<HTMLUaiDatepickerElement>;
             /**
+             * Feedback and confirmation dialog with a semantic header, concise message and action buttons.
+             * Built on the native dialog in modal mode: focus moves into it, stays trapped inside, the background becomes inert and focus returns on close.
+             * Use for confirmations, alerts and short decisions; pair with uai-button in the actions slot and UaiThemeProvider;
+             * avoid it for long forms or rich content (use uai-modal) or non-blocking notices (use uai-banner or uai-toast).
+             */
+            "uai-dialog": LocalJSX.IntrinsicElements["uai-dialog"] & JSXBase.HTMLAttributes<HTMLUaiDialogElement>;
+            /**
              * Floating panel opened by an activator, with an optional fixed header, a scrollable body and an optional fixed footer.
              * Use for filters, pickers and short forms next to a trigger; pair with uai-button as the activator and
              * UaiThemeProvider; avoid it for a plain list of choices (use uai-select) or for blocking tasks (use uai-modal).
@@ -21112,8 +23290,16 @@ declare module "@stencil/core" {
              */
             "uai-empty-state": LocalJSX.IntrinsicElements["uai-empty-state"] & JSXBase.HTMLAttributes<HTMLUaiEmptyStateElement>;
             /**
-             * UAI layout grid. The legacy bds-grid remains available; this component keeps
-             * its layout props while using UAI dimensions and theme-aware color tokens.
+             * Composite analytical filter toolbar combining period presets, quick search, active filter chips, and a two-level category popover.
+             * Use at the top of analytical pages and dashboards; pair with `UaiCard`, `UaiLineChart`, and `UaiBarChart`;
+             * avoid embedding backend requests directly inside the toolbar.
+             */
+            "uai-filter-bar": LocalJSX.IntrinsicElements["uai-filter-bar"] & JSXBase.HTMLAttributes<HTMLUaiFilterBarElement>;
+            /**
+             * UAI layout grid and reorderable section row. Keeps legacy `bds-grid` 12-column props while adding
+             * UAI Core row composition (`type="default" | "draggable"`) and vertical block sorting (`sortable`).
+             * Use `type="draggable"` inside a `sortable` column `UaiGrid` to let people reorder whole rows and add items;
+             * pair with `UaiCard` and `UaiSectionTitle`; avoid nesting `draggable` rows inside another `draggable` row.
              */
             "uai-grid": LocalJSX.IntrinsicElements["uai-grid"] & JSXBase.HTMLAttributes<HTMLUaiGridElement>;
             /**
@@ -21125,6 +23311,18 @@ declare module "@stencil/core" {
              * without the FontFace API.
              */
             "uai-icon": LocalJSX.IntrinsicElements["uai-icon"] & JSXBase.HTMLAttributes<HTMLUaiIconElement>;
+            /**
+             * Passive rounded surface container that frames a UAI icon or custom slotted graphic.
+             * Use alongside card headings or KPI indicators; pair with `aria-label` only when the icon conveys standalone meaning;
+             * avoid using it as an interactive button (use `uai-icon-button` instead).
+             */
+            "uai-icon-box": LocalJSX.IntrinsicElements["uai-icon-box"] & JSXBase.HTMLAttributes<HTMLUaiIconBoxElement>;
+            /**
+             * Square icon-only action button for toolbars, card headers, and compact controls.
+             * Use `variant="ghost"` or `variant="outline"` for secondary actions and `variant="solid"` for high-emphasis triggers;
+             * pair with `aria-label` or `aria-labelledby` so assistive technologies announce the action; avoid omitting an accessible name.
+             */
+            "uai-icon-button": LocalJSX.IntrinsicElements["uai-icon-button"] & JSXBase.HTMLAttributes<HTMLUaiIconButtonElement>;
             /**
              * Text field. Use it for short free text, e-mail, numbers and search, with an optional label above and a helper,
              * error or success message below. It takes part in native forms: give it a name to submit its value.
@@ -21177,6 +23375,12 @@ declare module "@stencil/core" {
              * and time, and with UaiButton in forms. Avoid it for durations or periods. Wrap the app in UaiThemeProvider.
              */
             "uai-input-time": LocalJSX.IntrinsicElements["uai-input-time"] & JSXBase.HTMLAttributes<HTMLUaiInputTimeElement>;
+            /**
+             * Responsive multi-series line chart in SVG with UAI semantic palette, axes, legend, and keyboard/pointer inspection.
+             * Use to visualize temporal evolution across one or more series; pair with `series`, `tooltipTitle`, and `format`;
+             * avoid plotting unrelated scales on a single vertical axis.
+             */
+            "uai-line-chart": LocalJSX.IntrinsicElements["uai-line-chart"] & JSXBase.HTMLAttributes<HTMLUaiLineChartElement>;
             /**
              * List of uai-list-item rows, from data or from child elements. Use for plain lists and for single (radio),
              * multiple (checkbox) or on/off (switch) selection; pair with typeList; avoid it for tabular data (use uai-table).
@@ -21242,6 +23446,13 @@ declare module "@stencil/core" {
             "uai-pagination": LocalJSX.IntrinsicElements["uai-pagination"] & JSXBase.HTMLAttributes<HTMLUaiPaginationElement>;
             "uai-paper": LocalJSX.IntrinsicElements["uai-paper"] & JSXBase.HTMLAttributes<HTMLUaiPaperElement>;
             /**
+             * Horizontal progress indicator with safe bounds and accessible `progressbar` semantics.
+             * Single visual defined by the UAI Figma: `sizing/2xs` track on `surface/background` with an `accent/ai-start` fill.
+             * Use to communicate completion percentages or quota usage; pair with `text` or `aria-label` so screen readers announce what is progressing;
+             * avoid using it to communicate critical status without accompanying text.
+             */
+            "uai-progress-bar": LocalJSX.IntrinsicElements["uai-progress-bar"] & JSXBase.HTMLAttributes<HTMLUaiProgressBarElement>;
+            /**
              * Radio option for one choice in a mutually exclusive group. Pair radios with a labelled UaiRadioGroup.
              * Wrap the app in UaiThemeProvider.
              */
@@ -21259,6 +23470,12 @@ declare module "@stencil/core" {
              * uai-textarea) or for message formats such as WhatsApp markup.
              */
             "uai-rich-text": LocalJSX.IntrinsicElements["uai-rich-text"] & JSXBase.HTMLAttributes<HTMLUaiRichTextElement>;
+            /**
+             * Semantic section header with heading, optional description, and optional trailing actions.
+             * Use to introduce analytical or content blocks beneath `uai-page-header`; pair with `headingTag` matching document hierarchy;
+             * avoid using `h1` here (reserve `h1` for the page title).
+             */
+            "uai-section-title": LocalJSX.IntrinsicElements["uai-section-title"] & JSXBase.HTMLAttributes<HTMLUaiSectionTitleElement>;
             /**
              * Field to choose one option from a list. Use it for 4 to about 15 mutually exclusive choices that do not fit as
              * radios: the field shows the chosen label and opens a listbox below or above it. It takes part in native forms:
@@ -21280,13 +23497,19 @@ declare module "@stencil/core" {
              */
             "uai-skeleton": LocalJSX.IntrinsicElements["uai-skeleton"] & JSXBase.HTMLAttributes<HTMLUaiSkeletonElement>;
             /**
+             * Compact responsive trend sparkline rendered in SVG without axes.
+             * Use inside KPI and summary cards to illustrate directional variation; pair with a visible metric and `label`;
+             * avoid using color alone to communicate positive or negative status.
+             */
+            "uai-sparkline": LocalJSX.IntrinsicElements["uai-sparkline"] & JSXBase.HTMLAttributes<HTMLUaiSparklineElement>;
+            /**
              * One stage of a UaiStepper, with a numbered marker, a title and an optional description.
              * Use inside uai-stepper, which sets its orientation, number and position; avoid it outside a stepper.
              */
             "uai-step": LocalJSX.IntrinsicElements["uai-step"] & JSXBase.HTMLAttributes<HTMLUaiStepElement>;
             /**
              * Sequential steps of a process. Use for flows with ordered stages; pair with UaiStep; avoid it for free navigation between views (use uai-tab-group).
-             * The stepper numbers the steps, marks the last one and sets their orientation.
+             * The stepper numbers the steps, marks the last one and sets their orientation and size.
              */
             "uai-stepper": LocalJSX.IntrinsicElements["uai-stepper"] & JSXBase.HTMLAttributes<HTMLUaiStepperElement>;
             /**
@@ -21306,7 +23529,8 @@ declare module "@stencil/core" {
             "uai-tab-item": LocalJSX.IntrinsicElements["uai-tab-item"] & JSXBase.HTMLAttributes<HTMLUaiTabItemElement>;
             /**
              * Container of a data table. Use it with UaiTableHeader, UaiTableBody, UaiTableRow, UaiTableTh and UaiTableCell;
-             * pair with UaiThemeProvider and compose selection controls inside the cells; avoid using it for page layout.
+             * pair with UaiThemeProvider, toolbar controls (search/filter) in the `toolbar` slot and UaiPagination in the `footer` slot;
+             * avoid using it for page layout.
              */
             "uai-table": LocalJSX.IntrinsicElements["uai-table"] & JSXBase.HTMLAttributes<HTMLUaiTableElement>;
             /**
@@ -21315,8 +23539,8 @@ declare module "@stencil/core" {
             "uai-table-body": LocalJSX.IntrinsicElements["uai-table-body"] & JSXBase.HTMLAttributes<HTMLUaiTableBodyElement>;
             /**
              * Data cell of UaiTableRow. Use it for text or composed content such as avatars, badges and buttons;
-             * pair with UaiTableRow. The content stays in its column: text wraps, even a long word such as an e-mail or a URL; a UaiTypo
-             * with noWrap, a chip or a button ends with an ellipsis. Avoid long paragraphs, which make tall rows.
+             * pair with UaiTableRow. The cell stays fixed to its row height and clips overflow; use sticky="left"
+             * for the selection column and sticky="right" for the actions column when the table scrolls horizontally.
              */
             "uai-table-cell": LocalJSX.IntrinsicElements["uai-table-cell"] & JSXBase.HTMLAttributes<HTMLUaiTableCellElement>;
             /**

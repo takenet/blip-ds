@@ -1,5 +1,8 @@
 export type progressBarSize = 'small' | 'default';
 export type progressBarColor = 'default' | 'positive' | 'information' | 'warning';
+/**
+ * @deprecated Use `uai-progress-bar` instead.
+ */
 export declare class BdsProgressBar {
     /**
      * Percent, property to enter the progress bar status percentage value.

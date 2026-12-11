@@ -1,6 +1,6 @@
-import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-B3G05Lxx.js';
-import { p as partsOf, e as ensureId, g as groupOf, i as itemsOf, s as startsOpen, H as HEADER_TAG, B as BODY_TAG } from './uai-accordion-dom-N8UR4vd7.js';
-import './tag-name-C_DDxI_a.js';
+import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
+import { p as partsOf, e as ensureId, g as groupOf, i as itemsOf, s as startsOpen, H as HEADER_TAG, B as BODY_TAG } from './uai-accordion-dom-DWfWlqbY.js';
+import './tag-name-rZFUllgd.js';
 
 const uaiAccordionCss = () => `:host{display:block}`;
 
@@ -123,7 +123,7 @@ const UaiAccordion = class {
                 item.close();
     }
     render() {
-        return (h(Host, { key: 'eb05ee0d600668e749cfdc26de47c00c079a2af3' }, h("slot", { key: '6d5d80443fcecc579d48f05b9ed5864ce659b2d0', onSlotchange: this.syncParts })));
+        return (h(Host, { key: 'ab495ee41b3ef6d89116384aaa03a8b60e7cfb3c' }, h("slot", { key: 'e35a8dece267317036f8d38bc2cb441ae18f7278', onSlotchange: this.syncParts })));
     }
     get el() { return getElement(this); }
     static get watchers() { return {

@@ -45,19 +45,20 @@
   --badge-fg: var(--uai-action-primary-foreground, #ffffff);
 }
 .badge--danger {
-  --badge-bg: var(--uai-feedback-error, #cf0022);
-}
-.badge--warning, .badge--success {
-  --badge-fg: light-dark(
-    var(--uai-content-primary, #242729),
-    var(--uai-content-inverse, #181a1b)
-  );
+  --badge-bg: var(--uai-feedback-error, #b91c1c);
 }
 .badge--warning {
-  --badge-bg: var(--uai-feedback-warning, #ff8000);
+  --badge-bg: light-dark(
+    color-mix(
+      in srgb,
+      var(--uai-feedback-warning, #ea580c) 80%,
+      var(--uai-content-primary, #242729)
+    ),
+    var(--uai-feedback-warning, #ea580c)
+  );
 }
 .badge--success {
-  --badge-bg: var(--uai-feedback-success, #3da329);
+  --badge-bg: var(--uai-feedback-success, #047857);
 }
 .badge--neutral {
   --badge-bg: var(--uai-surface-inverse, #242729);

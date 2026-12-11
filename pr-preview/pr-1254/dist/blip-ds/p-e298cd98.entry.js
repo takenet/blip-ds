@@ -1,1 +1,0 @@
-import{r as a,h as r}from"./p-B3G05Lxx.js";const t=class{constructor(r){a(this,r)}render(){return r("bds-typo",{key:"eb668ab2993ead22935e3980f23ea0b1aac53572",variant:"fs-20",tag:"h4",margin:!1,bold:"bold"},this.text)}};t.style="";export{t as bds_card_title}

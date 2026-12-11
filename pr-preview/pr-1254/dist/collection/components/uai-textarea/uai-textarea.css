@@ -45,25 +45,21 @@
 }
 
 :host(.uai-textarea--danger) {
-  --textarea-border: var(--uai-feedback-error, #cf0022);
-  --textarea-label: var(--uai-feedback-error, #cf0022);
-  --textarea-message: var(--uai-feedback-error, #cf0022);
-  --textarea-feedback: var(--uai-feedback-error, #cf0022);
+  --textarea-border: var(--uai-feedback-error, #b91c1c);
+  --textarea-label: var(--uai-feedback-error, #b91c1c);
+  --textarea-message: var(--uai-feedback-error, #b91c1c);
+  --textarea-feedback: var(--uai-feedback-error, #b91c1c);
 }
 
 :host(.uai-textarea--success) {
-  --textarea-border: var(--uai-feedback-success, #3da329);
-  --textarea-message: var(--uai-feedback-success, #3da329);
-  --textarea-feedback: var(--uai-feedback-success, #3da329);
+  --textarea-border: var(--uai-feedback-success, #047857);
+  --textarea-message: var(--uai-feedback-success, #047857);
+  --textarea-feedback: var(--uai-feedback-success, #047857);
 }
 
 :host(.uai-textarea--disabled) {
-  --textarea-background: var(--uai-surface-muted, #f2f3f3);
   --textarea-border: var(--uai-border-default, #e4e6e7);
-  --textarea-content: var(--uai-content-disabled, #848e94);
-  --textarea-label: var(--uai-content-disabled, #848e94);
-  --textarea-message: var(--uai-content-disabled, #848e94);
-  --textarea-feedback: var(--uai-content-disabled, #848e94);
+  opacity: var(--uai-opacity-disabled, 0.5);
 }
 
 .textarea {
@@ -78,6 +74,7 @@
 }
 
 .textarea__label {
+  padding: 0 var(--uai-spacing-xs, 0.5rem);
   color: var(--textarea-label);
 }
 
@@ -168,9 +165,6 @@
   opacity: 1;
   -webkit-text-fill-color: currentColor;
 }
-.textarea__native:disabled::placeholder {
-  color: var(--uai-content-disabled, #848e94);
-}
 
 :host(.uai-textarea--auto-resize) .textarea__native {
   overflow-y: auto;
@@ -196,12 +190,8 @@
   color: var(--uai-content-secondary, #5f676d);
 }
 .textarea__counter--warning {
-  color: var(--uai-feedback-warning, #ff8000);
+  color: var(--uai-feedback-warning, #ea580c);
 }
 .textarea__counter--delete {
-  color: var(--uai-feedback-error, #cf0022);
-}
-
-:host(.uai-textarea--disabled) .textarea__counter {
-  color: var(--uai-content-disabled, #848e94);
+  color: var(--uai-feedback-error, #b91c1c);
 }

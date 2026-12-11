@@ -1,1 +1,1 @@
-import{B as o,d as s}from"./p-DhEggTmc.js";const m=o,p=s;export{m as BdsDatepickerSingle,p as defineCustomElement}
+import{B as o,d as s}from"./p-BP18gj9i.js";const p=o,r=s;export{p as BdsDatepickerSingle,r as defineCustomElement}

@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const alertBodyCss = () => `.alert__body{position:relative;width:100%;padding:12px 16px;margin-bottom:8px;-webkit-box-sizing:border-box;box-sizing:border-box}`;
 
@@ -9,7 +9,7 @@ const AlertBody = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h("div", { key: '7fd180f942f34720c4805b837747c2c337a099a6', class: "alert__body" }, index.h("bds-typo", { key: 'a8030173154704e08edc3e03aced866b5c82e9ee', variant: "fs-14", bold: "regular", slot: "body" }, index.h("slot", { key: '616e6d354da3b7e9963993683156947c4c96830d' }))));
+        return (index.h("div", { key: '59b36e869e6af419a5f637a1ddd6e4bc02f80a9d', class: "alert__body" }, index.h("bds-typo", { key: '6b3380713527799134c3fa9808dfbbe78d79a8ea', variant: "fs-14", bold: "regular", slot: "body" }, index.h("slot", { key: '5434f94418fe784c482ad8b9964b290dc1a2ccb6' }))));
     }
 };
 AlertBody.style = alertBodyCss();

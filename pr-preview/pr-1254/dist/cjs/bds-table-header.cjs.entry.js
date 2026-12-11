@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const tableHeaderCss = () => `.sc-bds-table-header-h{display:table-header-group;border-bottom:1px solid var(--color-border-1, rgba(0, 0, 0, 0.2))}`;
 
@@ -9,7 +9,7 @@ const TableHeader = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '56548dda5a1d16f37e3342a2c2f86e19bb307557' }, index.h("slot", { key: 'b9876c5cadf9415b86082245d7fa0a113f6b3798' })));
+        return (index.h(index.Host, { key: '0ff0e23d640003b4fe74dc5d21e2250905bd7719' }, index.h("slot", { key: '5ee9bc73ad5f44235941dfc0165f9ee20e5f7b80' })));
     }
 };
 TableHeader.style = tableHeaderCss();

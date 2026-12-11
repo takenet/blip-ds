@@ -5,7 +5,7 @@ export class ExpansionPanelBody {
         this.text = null;
     }
     render() {
-        return (h(Host, { key: 'fc5db5b6c6a61fd8d41b3bdaf4d1b665e52616bf' }, h("div", { key: 'a1f437dfd412892a778e86739718eb5f03650282', class: "expansion-content", hidden: this.open }, h("div", { key: '0b7fce13ccb4e14606b3ad56a763fd30bae8d4c4', class: "with-line" }, h("slot", { key: '3385b303d31940dc44e539a1dcda378fc9722a3b' }), this.text ? (h("div", { class: "text" }, h("p", null, this.text))) : (h("div", { class: "circle" }))))));
+        return (h(Host, { key: 'e6a27cb7f64577bf9044c46c4bb4d31329a43954' }, h("div", { key: 'c1a9de84a6d3ebfa4dd028be28d4e416ea84e81d', class: "expansion-content", hidden: this.open }, h("div", { key: 'e073939cd6c3c2882d8949928ab9434e769fdb10', class: "with-line" }, h("slot", { key: 'cc3c390efadbf34ab772b417427a2240e597af68' }), this.text ? (h("div", { class: "text" }, h("p", null, this.text))) : (h("div", { class: "circle" }))))));
     }
     static get is() { return "bds-expansion-panel-body"; }
     static get encapsulation() { return "shadow"; }

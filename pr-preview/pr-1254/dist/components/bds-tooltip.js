@@ -1,1 +1,1 @@
-import{T as s,d as o}from"./p-CgeClsrk.js";const r=s,p=o;export{r as BdsTooltip,p as defineCustomElement}
+import{T as o,d as s}from"./p-BG7Hq9-S.js";const p=o,r=s;export{p as BdsTooltip,r as defineCustomElement}

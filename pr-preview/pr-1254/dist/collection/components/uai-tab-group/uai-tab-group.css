@@ -157,7 +157,7 @@
   color: var(--uai-content-primary, #242729);
 }
 .uai-tabs__tab--error:not([aria-disabled=true]) {
-  color: var(--uai-feedback-error, #cf0022);
+  color: var(--uai-feedback-error, #b91c1c);
 }
 .uai-tabs__tab--disabled {
   color: var(--uai-content-disabled, #848e94);

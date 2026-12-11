@@ -1,4 +1,7 @@
 import { h } from "@stencil/core";
+/**
+ * @deprecated Use uai-dialog with variant and heading props instead of bds-alert-header.
+ */
 export class AlertHeader {
     constructor() {
         /**
@@ -12,10 +15,10 @@ export class AlertHeader {
         this.icon = null;
     }
     render() {
-        return (h("div", { key: 'd43bde5580a3be573f250fc221e2907db1ea14f5', class: {
+        return (h("div", { key: 'eb19f85c8a785daf3e3b5199a58177d371dd06b8', class: {
                 alert__header: true,
                 [`alert__header--${this.variant}`]: true,
-            } }, this.icon && h("bds-icon", { key: '0f8d5cc6a6700628fb6cc19d4f1c74083e7e726d', class: "color-icon", theme: "outline", size: "x-large", name: this.icon }), h("bds-typo", { key: '03f676ffda6d3ebc5733ec493afb4fae604ad8bd', variant: "fs-16", bold: "bold" }, h("slot", { key: 'c8671c9d3b29368660de48a376a25365b5028b50' }))));
+            } }, this.icon && h("bds-icon", { key: '053b8574a8997b750cca6cc53a8d31c037fe4ee7', class: "color-icon", theme: "outline", size: "x-large", name: this.icon }), h("bds-typo", { key: '41d2fe09ba4af1a2b22a769a30481267233ba3fb', variant: "fs-16", bold: "bold" }, h("slot", { key: 'aee9ae56edf12f563950a18c4454cade3c10f590' }))));
     }
     static get is() { return "bds-alert-header"; }
     static get encapsulation() { return "shadow"; }

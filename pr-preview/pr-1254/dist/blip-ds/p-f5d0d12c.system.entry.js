@@ -1,4 +1,0 @@
-System.register(["./p-Btp-603e.system.js"],(function(e){"use strict";var t,n,a;return{setters:[function(e){t=e.r;n=e.h;a=e.H}],execute:function(){var s=function(){return'.bds-tab-panel{display:none;font-family:"Nunito Sans", "Carbona", "Tahoma", "Helvetica", "Arial", sans-serif;font-size:1rem;font-style:normal;font-weight:normal}.bds-tab-panel--selected{display:block}'};var i=e("bds_tab_panel",/** @class */function(){function e(e){t(this,e);
-/**
-                     * State to control if a tab panel is current active
-                     */this.isActive=false}e.prototype.handleTabChange=function(e){this.isActive=e.detail==this.group};e.prototype.render=function(){var e;return n(a,{key:"a51d2c6847f7d492610aed8ec2880c55b8a097fa",class:(e={"bds-tab-panel":true},e["bds-tab-panel--selected"]=this.isActive,e)},n("slot",{key:"f45eb946307ac06667f93dc0d0dbe41ceb5eae8e"}))};return e}());i.style=s()}}}));

@@ -1,7 +1,10 @@
 import { h, Host } from "@stencil/core";
+/**
+ * @deprecated Use uai-grid with UaiThemeProvider for tokenized layout spacing and breakpoints.
+ */
 export class Grid {
     render() {
-        return (h(Host, { key: '5041c9bd0a348a457c16e15c9cce9a00caaf7ac2', class: {
+        return (h(Host, { key: '7deb2002f74808b06eb5e7c88bd9ccc86212871a', class: {
                 host: true,
                 [`direction--${this.direction}`]: true,
                 [`justify_content--${this.justifyContent}`]: true,
@@ -25,7 +28,7 @@ export class Grid {
                 [`padding--${this.padding}`]: true,
                 [`margin--${this.margin}`]: true,
                 [this.bgColor || '']: true,
-            }, style: { height: this.height } }, h("slot", { key: '0aa68ae1bde5816e0540d3f55ced000d48440233' })));
+            }, style: { height: this.height } }, h("slot", { key: '5bd08f90983e7c1f75d54a9a941ba78ed193346f' })));
     }
     static get is() { return "bds-grid"; }
     static get encapsulation() { return "shadow"; }

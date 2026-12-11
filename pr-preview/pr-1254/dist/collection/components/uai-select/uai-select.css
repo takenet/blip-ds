@@ -46,30 +46,26 @@
 }
 
 :host(.uai-select--danger) {
-  --input-border: var(--uai-feedback-error, #cf0022);
-  --input-label: var(--uai-feedback-error, #cf0022);
-  --input-message: var(--uai-feedback-error, #cf0022);
-  --input-feedback: var(--uai-feedback-error, #cf0022);
+  --input-border: var(--uai-feedback-error, #b91c1c);
+  --input-label: var(--uai-feedback-error, #b91c1c);
+  --input-message: var(--uai-feedback-error, #b91c1c);
+  --input-feedback: var(--uai-feedback-error, #b91c1c);
   --input-halo: color-mix(
     in srgb,
-    var(--uai-feedback-error, #cf0022) calc(var(--uai-opacity-focus-ring, 0.3) * 100%),
+    var(--uai-feedback-error, #b91c1c) calc(var(--uai-opacity-focus-ring, 0.3) * 100%),
     transparent
   );
 }
 
 :host(.uai-select--success) {
-  --input-border: var(--uai-feedback-success, #3da329);
-  --input-message: var(--uai-feedback-success, #3da329);
-  --input-feedback: var(--uai-feedback-success, #3da329);
+  --input-border: var(--uai-feedback-success, #047857);
+  --input-message: var(--uai-feedback-success, #047857);
+  --input-feedback: var(--uai-feedback-success, #047857);
 }
 
 :host(.uai-select--disabled) {
-  --input-background: var(--uai-surface-muted, #f2f3f3);
   --input-border: var(--uai-border-default, #e4e6e7);
-  --input-content: var(--uai-content-disabled, #848e94);
-  --input-label: var(--uai-content-disabled, #848e94);
-  --input-message: var(--uai-content-disabled, #848e94);
-  --input-feedback: var(--uai-content-disabled, #848e94);
+  opacity: var(--uai-opacity-disabled, 0.5);
 }
 
 .select {
@@ -111,7 +107,7 @@
   }
 }
 .select__control:focus-within, :host(.uai-select--open) .select__control {
-  --input-border: var(--uai-action-primary-default, #242729);
+  --input-border: var(--uai-border-ring, #242729);
   box-shadow: 0 0 0 var(--uai-border-width-thick, 2px) var(--input-halo);
 }
 @media (forced-colors: active) {
@@ -123,11 +119,11 @@
 
 :host(.uai-select--danger) .select__control:focus-within,
 :host(.uai-select--danger.uai-select--open) .select__control {
-  --input-border: var(--uai-feedback-error, #cf0022);
+  --input-border: var(--uai-feedback-error, #b91c1c);
 }
 
 :host(:not(.uai-select--disabled):not(.uai-select--danger):not(.uai-select--success)) .select__control:hover:not(:focus-within) {
-  --input-border: var(--uai-action-primary-default, #242729);
+  --input-border: var(--uai-content-secondary, #5f676d);
 }
 
 .select__button {
@@ -176,10 +172,6 @@
 }
 .select__value--placeholder {
   color: var(--uai-content-placeholder, #adb4b8);
-}
-
-:host(.uai-select--disabled) .select__value--placeholder {
-  color: var(--uai-content-disabled, #848e94);
 }
 
 .select__arrow {

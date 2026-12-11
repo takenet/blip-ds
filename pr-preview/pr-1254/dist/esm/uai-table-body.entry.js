@@ -1,13 +1,13 @@
-import { r as registerInstance, h, H as Host } from './index-B3G05Lxx.js';
+import { r as registerInstance, h, H as Host } from './index-DUwG7Zwx.js';
 
-const uaiTableBodyCss = () => `:host{display:block}`;
+const uaiTableBodyCss = () => `:host{display:block;width:100%;min-width:var(--uai-table-min-width, 100%)}`;
 
 const UaiTableBody = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h(Host, { key: '45772e32265bcc73c55726453cef762d90ce35a4', role: "rowgroup" }, h("slot", { key: '17b6a5adb721e240cd3c3b4422a8ce773fa645ff' })));
+        return (h(Host, { key: '47765177a348e745ed97441ee986a7309731760e', role: "rowgroup" }, h("slot", { key: 'efeb67760394e0f3b6c4d9294376ccdabedb538f' })));
     }
 };
 UaiTableBody.style = uaiTableBodyCss();

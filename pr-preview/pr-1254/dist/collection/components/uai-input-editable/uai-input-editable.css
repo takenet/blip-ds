@@ -50,25 +50,21 @@
 }
 
 :host(.uai-input-editable--danger) {
-  --input-border: var(--uai-feedback-error, #cf0022);
-  --input-label: var(--uai-feedback-error, #cf0022);
-  --input-message: var(--uai-feedback-error, #cf0022);
-  --input-feedback: var(--uai-feedback-error, #cf0022);
+  --input-border: var(--uai-feedback-error, #b91c1c);
+  --input-label: var(--uai-feedback-error, #b91c1c);
+  --input-message: var(--uai-feedback-error, #b91c1c);
+  --input-feedback: var(--uai-feedback-error, #b91c1c);
 }
 
 :host(.uai-input-editable--success) {
-  --input-border: var(--uai-feedback-success, #3da329);
-  --input-message: var(--uai-feedback-success, #3da329);
-  --input-feedback: var(--uai-feedback-success, #3da329);
+  --input-border: var(--uai-feedback-success, #047857);
+  --input-message: var(--uai-feedback-success, #047857);
+  --input-feedback: var(--uai-feedback-success, #047857);
 }
 
 :host(.uai-input-editable--disabled) {
-  --input-background: var(--uai-surface-muted, #f2f3f3);
   --input-border: var(--uai-border-default, #e4e6e7);
-  --input-content: var(--uai-content-disabled, #848e94);
-  --input-label: var(--uai-content-disabled, #848e94);
-  --input-message: var(--uai-content-disabled, #848e94);
-  --input-feedback: var(--uai-content-disabled, #848e94);
+  opacity: var(--uai-opacity-disabled, 0.5);
 }
 
 .input {
@@ -83,6 +79,7 @@
 }
 
 .input__label {
+  padding: 0 var(--uai-spacing-xs, 0.5rem);
   color: var(--input-label);
 }
 
@@ -162,9 +159,6 @@
   cursor: not-allowed;
   opacity: 1;
   -webkit-text-fill-color: currentColor;
-}
-.input__native:disabled::placeholder {
-  color: var(--uai-content-disabled, #848e94);
 }
 
 .view__value {

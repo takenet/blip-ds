@@ -1,8 +1,8 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
-var assetLoader = require('./asset-loader-V9VOI_DA.js');
-require('./asset-config-DPL1kaez.js');
+var index = require('./index-JW9Yq-qX.js');
+var assetLoader = require('./asset-loader-CE84QEin.js');
+require('./asset-config-rkvDGo98.js');
 
 const illustrationCss = () => `:host .illustration{display:-ms-flexbox;display:flex;height:100%;width:auto}:host(.bds-illustration) img{width:100%;height:100%}`;
 
@@ -30,7 +30,7 @@ const BdsIllustration = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: 'de16b8f19d23ac42ad8cd559b6b1734c5254f32d', role: "img", class: {
+        return (index.h(index.Host, { key: '7781f84aa8c216516a4e6d1fc3bb69f58e5d03c1', role: "img", class: {
                 'bds-illustration': true,
             } }, this.IllustrationContent ? (index.h("img", { draggable: false, src: this.IllustrationContent, onError: () => { this.IllustrationContent = undefined; }, alt: this.alt, "data-test": this.dataTest })) : (index.h("div", { class: "default", "data-test": this.dataTest }))));
     }

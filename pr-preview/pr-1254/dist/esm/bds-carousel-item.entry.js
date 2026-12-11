@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-B3G05Lxx.js';
+import { r as registerInstance, h, H as Host } from './index-DUwG7Zwx.js';
 
 const carouselItemCss = () => `:host{display:block;-webkit-box-sizing:border-box;box-sizing:border-box;width:auto}.carrosel-item-frame{display:block;width:100%;height:100%;border-radius:8px;position:relative;overflow:hidden}.carrosel-item-frame ::slotted(*){position:relative}.image-bg{position:absolute;width:100%;height:100%}`;
 
@@ -13,7 +13,7 @@ const BdsCarouselItem = class {
         this.bgImageBrightness = 1;
     }
     render() {
-        return (h(Host, { key: '6431f26ed14753dd5c8d4c34db52c51bc03cdcb6', class: "carrosel-item" }, h("bds-theme-provider", { key: '74bd5e4acb1cbf239c1b778f5827fdb84cc74935', theme: this.theme, class: "carrosel-item-frame", style: { background: this.bgColor } }, this.bgImage && (h("bds-image", { key: 'fee4ee3e8c265236e5c77bd8e2c4791c57986b1f', class: "image-bg", alt: "Example of a image", width: "100%", height: "100%", brightness: this.bgImageBrightness, "object-fit": "cover", src: this.bgImage })), h("slot", { key: 'e8a7c8b23ef2e827228fab9e694a876cb5da0c20' }))));
+        return (h(Host, { key: '6502a9f5624a00ac090ab02d4f6e45d4324a30c2', class: "carrosel-item" }, h("bds-theme-provider", { key: '8855f6d5f6955b9ce861ebe212acd4b92d755329', theme: this.theme, class: "carrosel-item-frame", style: { background: this.bgColor } }, this.bgImage && (h("bds-image", { key: '550ec247b70689f6fac2395d68c903cf2ce3ead5', class: "image-bg", alt: "Example of a image", width: "100%", height: "100%", brightness: this.bgImageBrightness, "object-fit": "cover", src: this.bgImage })), h("slot", { key: 'b1602fd004f6191dd887ef838415be619fc73601' }))));
     }
 };
 BdsCarouselItem.style = carouselItemCss();

@@ -1,1 +1,0 @@
-import{r,h as a,H as e}from"./p-B3G05Lxx.js";const d=class{constructor(a){r(this,a)}render(){return a(e,{key:"56548dda5a1d16f37e3342a2c2f86e19bb307557"},a("slot",{key:"b9876c5cadf9415b86082245d7fa0a113f6b3798"}))}};d.style=".sc-bds-table-header-h{display:table-header-group;border-bottom:1px solid var(--color-border-1, rgba(0, 0, 0, 0.2))}";export{d as bds_table_header}

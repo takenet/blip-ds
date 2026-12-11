@@ -1,1 +1,1 @@
-import{B as a,d as o}from"./p-Bwa80Taw.js";const s=a,p=o;export{s as BdsDropdown,p as defineCustomElement}
+import{B as o,d as s}from"./p-B_myRFcG.js";const m=o,p=s;export{m as BdsDropdown,p as defineCustomElement}

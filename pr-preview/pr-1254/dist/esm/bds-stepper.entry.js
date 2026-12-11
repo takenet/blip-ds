@@ -1,4 +1,4 @@
-import { t as transformTag, r as registerInstance, h, H as Host, g as getElement } from './index-B3G05Lxx.js';
+import { t as transformTag, r as registerInstance, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
 
 const stepperCss = () => `:host{width:100%;border-radius:8px;-webkit-box-sizing:border-box;box-sizing:border-box;padding:16px;display:-ms-flexbox;display:flex;-ms-flex-pack:justify;justify-content:space-between}:host ::slotted(${transformTag("bds-step")}:last-child){-ms-flex:inherit;flex:inherit}::slotted(.stepper__container__divisor){-ms-flex:1 1 auto;flex:1 1 auto;-ms-flex-item-align:center;align-self:center;height:1.5px;background:var(--color-content-disable, rgb(89, 89, 89));margin:0px 8px;min-width:24px}::slotted(.stepper__container__divisor--completed){border-top:2px solid var(--color-primary, rgb(30, 107, 241))}`;
 
@@ -77,7 +77,7 @@ const BdsStepper = class {
         });
     }
     render() {
-        return (h(Host, { key: '362fab8fef39d8b9b259af5e8e6db4bb5f548ca9', class: "stepper__container" }, h("slot", { key: '96009bae95d100bfc4edf5ff5385a892cf346cb0' })));
+        return (h(Host, { key: '5064377dcc9fa36bf7ec8edd2eedeedfb1a84e2b', class: "stepper__container" }, h("slot", { key: 'b94de4d08c48e94836dc9ecf4e14c0dfc4880fe7' })));
     }
     get el() { return getElement(this); }
 };

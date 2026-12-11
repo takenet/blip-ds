@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-B3G05Lxx.js';
+import { r as registerInstance, h, H as Host } from './index-DUwG7Zwx.js';
 
 const uaiSelectOptionCss = () => `:host{display:none}`;
 
@@ -11,7 +11,7 @@ const UaiSelectOption = class {
         this.icon = null;
     }
     render() {
-        return (h(Host, { key: 'd4302a0053d261914c6c449a4b9cf7e2db796ecc', hidden: true }, h("slot", { key: '21162b2d0f3d911751e50a4198f834ecc9addda3' })));
+        return (h(Host, { key: '4a31793823ec6cdf45d7ccaaa130b1ea4185ca2a', hidden: true }, h("slot", { key: 'aa0b3b2c1cc0c6b719948df2a9a9ad1cf58770f4' })));
     }
 };
 UaiSelectOption.style = uaiSelectOptionCss();

@@ -1,4 +1,4 @@
-import { r as registerInstance, h } from './index-B3G05Lxx.js';
+import { r as registerInstance, h } from './index-DUwG7Zwx.js';
 
 var CounterTextState;
 (function (CounterTextState) {
@@ -32,11 +32,11 @@ const CounterText = class {
     render() {
         const state = this.getState();
         const actualLength = this.getActualLength();
-        return (h("div", { key: '13b63a903d12d1b85cd38ab326e76be995deb650', class: {
+        return (h("div", { key: '18ad1bfe6ab04e290f30792ef83e4e12a13d02f2', class: {
                 'counter-text': true,
                 'counter-text--active': this.active,
                 [`counter-text--${state}`]: true,
-            } }, h("bds-typo", { key: '3b5c63a73cf5f8f1e2fc2a80f5ad084690591306', variant: "fs-10" }, actualLength)));
+            } }, h("bds-typo", { key: 'c5e48d4fb91a48b35b6414d3fbda8109c6b124d4', variant: "fs-10" }, actualLength)));
     }
 };
 CounterText.style = counterTextCss();

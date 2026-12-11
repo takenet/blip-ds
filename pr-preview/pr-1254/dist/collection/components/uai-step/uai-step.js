@@ -14,6 +14,8 @@ export class UaiStep {
         this.description = null;
         /** Layout of the step. Set by the stepper from its orientation; avoid setting it by hand. */
         this.orientation = 'horizontal';
+        /** Density of the step. Set by the stepper from its size; avoid setting it by hand. */
+        this.size = 'standard';
         /** Marks the last step, which draws no connector in the vertical layout. Set by the stepper; avoid setting it by hand. */
         this.last = false;
         /** Marks the stage as done and shows a check. Use with setCompletedStep; the active step wins over completed. */
@@ -52,12 +54,13 @@ export class UaiStep {
     render() {
         const state = this.state;
         const vertical = this.orientation === 'vertical';
-        return (h(Host, { key: '1b9e8810b69f1f401a947260d921f038097483ea', role: "listitem", "aria-current": this.active ? 'step' : undefined, "aria-disabled": this.disabled ? 'true' : undefined }, h("div", { key: 'a6aa0581cfc3456167f3bbee141e19714f2b65d0', class: {
+        const short = this.size === 'short';
+        return (h(Host, { key: 'b3d03360d24d50cad126d1da6e7af763777057f5', role: "listitem", "aria-current": this.active ? 'step' : undefined, "aria-disabled": this.disabled ? 'true' : undefined }, h("div", { key: '38b172356e93789c868bf7019f7a8090fb6879bc', class: {
                 step: true,
                 [`step--${state}`]: true,
                 'step--disabled': this.disabled,
                 'step--pointer': this.pointer && !this.disabled,
-            }, "data-test": this.dataTest, role: this.interactive ? 'button' : undefined, tabindex: this.interactive ? 0 : undefined, onClick: this.select, onKeyDown: this.onKeyDown }, h("div", { key: 'd703fd0aa449593a5fb02a24fb5d61c5cd788c64', class: "step__number" }, h("span", { key: '7a0f5d00a3f7a5b531ef482a68ab98f542ed9b0e', class: "step__marker", "aria-hidden": "true" }, state === 'completed' ? (h("uai-icon", { name: "check", size: "medium" })) : (h("uai-typo", { tag: "span", variant: "body-base", bold: "medium", margin: false }, this.index + 1))), vertical && !this.last && h("span", { key: '25c0d88f72fab697df02607dec830e938ff4ea64', class: "step__line", "aria-hidden": "true" })), h("div", { key: '43735d29b44def8304f32ebf4ba86bd243cca584', class: "step__content" }, h("uai-typo", { key: '6c29a1ead6674d4af3ee5bcc8d89919cd7f18391', tag: "span", variant: "title-md", bold: "semibold", margin: false, class: "step__heading" }, h("slot", { key: '245517653a4a644fedde62774c99c6df9a3de772', name: "heading" }, this.heading)), h("div", { key: '2931a9ba15331fb19fd3d208497490b9644be3f0', class: "step__description" }, h("uai-typo", { key: '3b89b14e72589f838ec44eed4f80772edb470bd2', tag: "span", variant: "body-base", margin: false }, h("slot", { key: '74dc19478b1bfa984ca157be1fa203875395b2b6', name: "description" }, this.description)))))));
+            }, "data-test": this.dataTest, role: this.interactive ? 'button' : undefined, tabindex: this.interactive ? 0 : undefined, onClick: this.select, onKeyDown: this.onKeyDown }, h("div", { key: '65eff175e41576d01cc1ed9d84902b666702e54f', class: "step__number" }, h("span", { key: '85b4fc9440fa47ce342f79b98b6038bec45731d8', class: "step__marker", "aria-hidden": "true" }, state === 'completed' ? (h("uai-icon", { name: "check", size: "medium" })) : (h("uai-typo", { tag: "span", variant: "body-base", bold: "medium", margin: false }, this.index + 1))), vertical && !this.last && h("span", { key: '52a41257d47a3db0968711f49593e1ba657e3cbb', class: "step__line", "aria-hidden": "true" })), h("div", { key: 'be6b7a025215d06b2215c0ad51cd67f5be33f8c9', class: "step__content" }, h("uai-typo", { key: 'ef769a87a10489d0046defbfe2ba889c9abccc7c', tag: "span", variant: short ? 'title-sm' : 'title-md', bold: "semibold", margin: false, class: "step__heading" }, h("slot", { key: '4d1020f28683675d27e684961c9b3c2bd6e0506a', name: "heading" }, this.heading)), !short && (h("div", { key: '735de7ddd1d65c48fc2ec6164370e181a3c24e7d', class: "step__description" }, h("uai-typo", { key: '0a4440b8c529564334295c5624222f61fac0c049', tag: "span", variant: "body-base", margin: false }, h("slot", { key: '457e3c3fc4186c673f6df5590ce84ee4c40fa136', name: "description" }, this.description))))), !vertical && short && !this.last && h("span", { key: '67b91f132a5d7320235716ff8a33cf437d99c8ed', class: "step__connector", "aria-hidden": "true" }))));
     }
     static get is() { return "uai-step"; }
     static get encapsulation() { return "shadow"; }
@@ -138,6 +141,32 @@ export class UaiStep {
                 "reflect": true,
                 "attribute": "orientation",
                 "defaultValue": "'horizontal'"
+            },
+            "size": {
+                "type": "string",
+                "mutable": true,
+                "complexType": {
+                    "original": "UaiStepSize",
+                    "resolved": "\"short\" | \"standard\"",
+                    "references": {
+                        "UaiStepSize": {
+                            "location": "local",
+                            "path": "/home/runner/work/blip-ds/blip-ds/src/components/uai-step/uai-step.tsx",
+                            "id": "src/components/uai-step/uai-step.tsx::UaiStepSize"
+                        }
+                    }
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Density of the step. Set by the stepper from its size; avoid setting it by hand."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "size",
+                "defaultValue": "'standard'"
             },
             "last": {
                 "type": "boolean",

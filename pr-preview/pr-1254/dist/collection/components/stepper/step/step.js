@@ -34,24 +34,24 @@ export class BdsStep {
         this.dataTest = null;
     }
     render() {
-        return (h("div", { key: '23ced007b2e9c8162e64a97024482a6bf5bfbb0a', class: "step" }, h("div", { key: '66d88f00354e4ffebd114c73bbf88b7755a42d16', class: {
+        return (h("div", { key: '781cf66b7ab590df9913a61dd08ab52c2c3d56fe', class: "step" }, h("div", { key: '601bd7c505cfddbad777decf6709747f07d4ad56', class: {
                 step__content: true,
                 'step__content--active': this.active,
                 'step__content--completed': this.completed,
                 'step__content--disabled': this.disabled,
                 'step__content--pointer': this.pointer,
                 'step--last': this.last,
-            }, "data-test": this.dataTest }, h("div", { key: '03eb930d79a5d031f4c2270b6356657a84e30b0e', class: {
+            }, "data-test": this.dataTest }, h("div", { key: 'bec48250332fab3df5f6434fce4512b7e57cc54d', class: {
                 step__content__ellipse: true,
                 'step__content__ellipse--active': this.active,
                 'step__content__ellipse--completed': this.completed,
                 'step__content__ellipse--disabled': this.disabled,
-            } }, this.completed && h("bds-icon", { key: 'a7e03c597233c91945b914d9623c6b01a45e9e1b', name: "true" }), !this.completed && h("bds-typo", { key: 'f6d3000db517b3ddee9c42925e75515f8c1f5467' }, this.index + 1)), h("bds-typo", { key: '00060ca3c73dbf7e62fac56b33fb600b950411b0', variant: "fs-16", class: {
+            } }, this.completed && h("bds-icon", { key: '63e5753e03fcae00f5325cbf4e2a65015aa18d51', name: "true" }), !this.completed && h("bds-typo", { key: '60f395cc8b42fe3221eba6166202ac49f67fef14' }, this.index + 1)), h("bds-typo", { key: '60f084ae4e3f6cfba9d8649ee98d89934bb6184b', variant: "fs-16", class: {
                 step__content__text: true,
                 'step__content__text--completed': this.completed && !this.active,
                 'step__content__text--active': this.active,
                 'step__content__text--disabled': this.disabled,
-            }, bold: this.active ? 'bold' : 'regular' }, h("slot", { key: '63d9d2967ce11e26f3af40adb2d7aeb16b95dada' })))));
+            }, bold: this.active ? 'bold' : 'regular' }, h("slot", { key: 'ebfad7ebf52dd10e03f4e54326cfd71c91a7af1b' })))));
     }
     static get is() { return "bds-step"; }
     static get encapsulation() { return "shadow"; }

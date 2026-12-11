@@ -69,16 +69,16 @@
 
 :host(.border-positive),
 :host(.border-success) {
-  --paper-border-color: var(--uai-feedback-success, #3da329);
+  --paper-border-color: var(--uai-feedback-success, #047857);
 }
 
 :host(.border-negative),
 :host(.border-error) {
-  --paper-border-color: var(--uai-feedback-error, #cf0022);
+  --paper-border-color: var(--uai-feedback-error, #b91c1c);
 }
 
 :host(.border-warning) {
-  --paper-border-color: var(--uai-feedback-warning, #ff8000);
+  --paper-border-color: var(--uai-feedback-warning, #ea580c);
 }
 
 :host(.border-delete) {

@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, h } from './index-B3G05Lxx.js';
+import { r as registerInstance, c as createEvent, h } from './index-DUwG7Zwx.js';
 
 const alertCss = () => `.alert__dialog{opacity:0;visibility:hidden;background-color:rgba(0, 0, 0, 0.7);width:100%;height:100%;position:fixed;top:0;left:0;-webkit-transition:opacity 0.3s ease-in-out;transition:opacity 0.3s ease-in-out;z-index:80000}.alert__dialog .alert{position:relative;margin:48px auto 0;overflow:hidden;max-width:424px;border-radius:8px;background:var(--color-surface-1, rgb(246, 246, 246));-webkit-box-shadow:0px 8px 4px -4px var(--color-shadow-0, rgba(0, 0, 0, 0.04)), 0px 12px 12px -4px var(--color-shadow-1, rgba(0, 0, 0, 0.16));box-shadow:0px 8px 4px -4px var(--color-shadow-0, rgba(0, 0, 0, 0.04)), 0px 12px 12px -4px var(--color-shadow-1, rgba(0, 0, 0, 0.16))}.alert__dialog--open{opacity:1;visibility:visible}.alert__dialog--fixed{position:fixed}.alert__dialog--contain{position:absolute}`;
 
@@ -44,11 +44,11 @@ const BdsAlert = class {
             document.removeEventListener('keydown', this.listener, false);
     }
     render() {
-        return (h("div", { key: '91d74cf54c695b48727c7eafe2af56ede9d41ef0', class: {
+        return (h("div", { key: '7a0201d9999f06e8f747eb289d73cf4c5933e20b', class: {
                 alert__dialog: true,
                 'alert__dialog--open': this.open,
                 [`alert__dialog--${this.position}`]: true,
-            } }, h("div", { key: '56bde9b1060e59835f95616128b6d134e6603da8', class: "alert", "data-test": this.dataTest }, h("slot", { key: 'c6016f4caddabd62e764245f6a81442d3d4cfd8d' }))));
+            } }, h("div", { key: 'c26d83f00adaafe17833b75e80a24c4239dd3f55', class: "alert", "data-test": this.dataTest }, h("slot", { key: '72a61a0f02d26c2f2bbf5c1db685b11a098c372c' }))));
     }
     static get watchers() { return {
         "open": [{

@@ -1,6 +1,9 @@
 import { ComponentInterface, EventEmitter } from '../../stencil-public-runtime';
 import { PaperBackground, BorderColor } from '../paper/paper-interface';
 export type elevationType = 'primary' | 'secondary' | 'static' | 'none';
+/**
+ * @deprecated Use `uai-card` instead.
+ */
 export declare class Card implements ComponentInterface {
     /**
      * Prop for set the height of the component.

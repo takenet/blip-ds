@@ -23,7 +23,7 @@
 */
 @font-face {
   font-family: "uai-icon";
-  src: url("https://cdn.blip.ai/blip-tokens/2.9.0/uai-icon/font/uai-icon.woff2") format("woff2");
+  src: url("https://cdn.blip.ai/blip-tokens/2.10.0/uai-icon/font/uai-icon.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -2811,19 +2811,19 @@
 }
 
 :host(.uai-icon--color-feedback-info) {
-  color: var(--uai-feedback-info, #0073e5);
+  color: var(--uai-feedback-info, #1550b8);
 }
 
 :host(.uai-icon--color-feedback-success) {
-  color: var(--uai-feedback-success, #3da329);
+  color: var(--uai-feedback-success, #047857);
 }
 
 :host(.uai-icon--color-feedback-warning) {
-  color: var(--uai-feedback-warning, #ff8000);
+  color: var(--uai-feedback-warning, #ea580c);
 }
 
 :host(.uai-icon--color-feedback-error) {
-  color: var(--uai-feedback-error, #cf0022);
+  color: var(--uai-feedback-error, #b91c1c);
 }
 
 .uai-icon {

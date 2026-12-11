@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GTJCA4wH.js');
+var index = require('./index-JW9Yq-qX.js');
 
 const uaiListItemContentCss = () => `.sc-uai-list-item-content-h{display:-ms-flexbox;display:flex;width:-webkit-fit-content;width:-moz-fit-content;width:fit-content}`;
 
@@ -17,7 +17,7 @@ const UaiListItemContent = class {
         this.alignItems = 'flex-start';
     }
     render() {
-        return (index.h(index.Host, { key: 'eb5300a1a79db59b63d4e5821bcd0bde8f18147c', class: { list_item_content: true } }, index.h("uai-grid", { key: '65b3551bd8b5de671294fcf470a5d55ce67f5784', direction: this.direction, flexWrap: this.flexWrap, justifyContent: this.justifyContent, alignItems: this.alignItems, gap: this.gap }, index.h("slot", { key: '7fae85ee4d2e9cd1d363c11937fc9817b76bd6b7' }))));
+        return (index.h(index.Host, { key: 'fd800fc3ab802db200970113298507fcb19600ab', class: { list_item_content: true } }, index.h("uai-grid", { key: 'a3b611f160ea149dcdc67871e0417a8b1b09f361', direction: this.direction, flexWrap: this.flexWrap, justifyContent: this.justifyContent, alignItems: this.alignItems, gap: this.gap }, index.h("slot", { key: 'e3b213361db350dcef044de6c09128a4e64b328c' }))));
     }
     get hostElement() { return index.getElement(this); }
 };

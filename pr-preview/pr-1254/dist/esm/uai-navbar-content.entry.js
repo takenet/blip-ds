@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host, g as getElement } from './index-B3G05Lxx.js';
+import { r as registerInstance, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
 
 const uaiNavbarContentCss = () => `:host{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem)}`;
 
@@ -7,7 +7,7 @@ const UaiNavbarContent = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h(Host, { key: '1bf3abb4a1607934b6db2d8535ecbfe45ba06f0e', class: { NavbarContent: true } }, h("slot", { key: '475dde827035caa6a1a72992d6bd1efaa78f0d4a' })));
+        return (h(Host, { key: '3ec81b53db6e42583b57f0d2bebdf97c0b184945', class: { NavbarContent: true } }, h("slot", { key: 'ee37eb7123a0823f8a15eff166190ef8defdb270' })));
     }
     get hostElement() { return getElement(this); }
 };
