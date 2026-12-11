@@ -1,1 +1,1 @@
-import{U as o,d as s}from"./p-DJmKQzQv.js";const m=o,p=s;export{m as UaiSwitch,p as defineCustomElement}
+import{U as s,d as o}from"./p-etFK0sDb.js";const t=s,p=o;export{t as UaiSwitch,p as defineCustomElement}

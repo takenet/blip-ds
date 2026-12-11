@@ -82,7 +82,7 @@ import { UaiAutocompleteChange, UaiAutocompleteLanguage, UaiAutocompleteMultisel
 import { UaiAutocompleteSize } from "./components/uai-autocomplete/uai-autocomplete";
 import { UaiAvatarColor, UaiAvatarSize } from "./components/uai-avatar/uai-avatar";
 import { UaiAvatarSize as UaiAvatarSize1 } from "./components/uai-avatar/uai-avatar";
-import { UaiAvatarGroupUser } from "./components/uai-avatar-group/uai-avatar-group";
+import { UaiAvatarGroupLanguage, UaiAvatarGroupUser } from "./components/uai-avatar-group/uai-avatar-group";
 import { UaiBadgeShape } from "./components/uai-badge/uai-badge";
 import { UaiBannerAlign, UaiBannerButtonClose, UaiBannerContext, UaiBannerVariant } from "./components/uai-banner/uai-banner";
 import { UaiBarChartFormat, UaiBarChartItem, UaiBarChartLanguage } from "./components/uai-bar-chart/uai-bar-chart";
@@ -216,7 +216,7 @@ export { UaiAutocompleteChange, UaiAutocompleteLanguage, UaiAutocompleteMultisel
 export { UaiAutocompleteSize } from "./components/uai-autocomplete/uai-autocomplete";
 export { UaiAvatarColor, UaiAvatarSize } from "./components/uai-avatar/uai-avatar";
 export { UaiAvatarSize as UaiAvatarSize1 } from "./components/uai-avatar/uai-avatar";
-export { UaiAvatarGroupUser } from "./components/uai-avatar-group/uai-avatar-group";
+export { UaiAvatarGroupLanguage, UaiAvatarGroupUser } from "./components/uai-avatar-group/uai-avatar-group";
 export { UaiBadgeShape } from "./components/uai-badge/uai-badge";
 export { UaiBannerAlign, UaiBannerButtonClose, UaiBannerContext, UaiBannerVariant } from "./components/uai-banner/uai-banner";
 export { UaiBarChartFormat, UaiBarChartItem, UaiBarChartLanguage } from "./components/uai-bar-chart/uai-bar-chart";
@@ -4431,7 +4431,7 @@ export namespace Components {
      */
     interface UaiAvatarGroup {
         /**
-          * Accessible label for the group when interactive or standalone.
+          * Accessible label for the group when interactive or standalone. Recommended for contextual descriptions.
           * @default null
          */
         "ariaLabel": string;
@@ -4445,6 +4445,11 @@ export namespace Components {
           * @default null
          */
         "dataTest"?: string;
+        /**
+          * Language used for default accessible labels: pt_BR (default), en_US or es_MX.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiAvatarGroupLanguage;
         /**
           * Avatar size: micro, extra-small, small, standard (default), large or extra-large.
           * @default 'standard'
@@ -16834,7 +16839,7 @@ declare namespace LocalJSX {
      */
     interface UaiAvatarGroup {
         /**
-          * Accessible label for the group when interactive or standalone.
+          * Accessible label for the group when interactive or standalone. Recommended for contextual descriptions.
           * @default null
          */
         "ariaLabel"?: string;
@@ -16848,6 +16853,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "dataTest"?: string;
+        /**
+          * Language used for default accessible labels: pt_BR (default), en_US or es_MX.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiAvatarGroupLanguage;
         /**
           * Emitted when the group is clicked or activated via Enter/Space while canClick is true.
          */
@@ -22348,6 +22358,7 @@ declare namespace LocalJSX {
         "users": string | UaiAvatarGroupUser[];
         "canClick": boolean;
         "ariaLabel": string;
+        "language": UaiAvatarGroupLanguage;
         "dataTest": string;
     }
     interface UaiBadgeAttributes {

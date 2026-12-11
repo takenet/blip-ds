@@ -5,6 +5,7 @@ export interface UaiAvatarGroupUser {
     name?: string;
     thumbnail?: string;
 }
+export type UaiAvatarGroupLanguage = 'pt_BR' | 'en_US' | 'es_MX';
 /**
  * Overlapping horizontal stack of up to five UaiAvatar items with an overflow counter pill (+N).
  * Preserves the bds-avatar-group contract with UAI semantic tokens and adds the micro size.
@@ -22,8 +23,10 @@ export declare class UaiAvatarGroup {
     users?: string | UaiAvatarGroupUser[];
     /** Enables interactive button semantics (role="button", keyboard Enter/Space, pointer cursor). */
     canClick?: boolean;
-    /** Accessible label for the group when interactive or standalone. */
+    /** Accessible label for the group when interactive or standalone. Recommended for contextual descriptions. */
     ariaLabel: string;
+    /** Language used for default accessible labels: pt_BR (default), en_US or es_MX. */
+    language?: UaiAvatarGroupLanguage;
     /** Test selector applied to the group container. */
     dataTest?: string;
     /** Emitted when the group is clicked or activated via Enter/Space while canClick is true. */
@@ -34,5 +37,6 @@ export declare class UaiAvatarGroup {
     private get resolvedSize();
     private handleClick;
     private handleKeyDown;
+    private get resolvedLanguage();
     render(): HTMLElement;
 }

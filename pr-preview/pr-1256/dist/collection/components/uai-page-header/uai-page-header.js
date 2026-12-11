@@ -39,7 +39,7 @@ export class UaiPageHeader {
             warnLegacyValue('uai-page-header', 'level', level, 'primary');
             level = 'primary';
         }
-        return (h("header", { key: 'e5a1efc32f87d6a65913b42f40d1e271f84d1b06', class: "header" }, h("div", { key: '4728befa4d05f8a4ade14e7d87d4542ead144013', class: "header__main" }, level === 'primary' ? (h("uai-typo", { class: "header__title", tag: "h1", variant: "title-md", bold: "semibold", margin: false }, this.heading)) : (h("uai-breadcrumb", { items: this.items, wrapItems: this.wrapItems, editable: this.editable, language: this.language, labels: this.labels, currentHeadingLevel: 1 }))), h("div", { key: 'aa495e913c4dfe7d172ee1f828cde5cbddb023a9', class: "header__actions" }, h("slot", { key: '07f69ae5556b3d326b69d6b06c5499f12030ca54', name: "actions" }))));
+        return (h("header", { key: 'a3b2a48e7501add3f0230f33b29a160134c901fa', class: "header" }, h("div", { key: 'd77513b4c978ed0bf1051f3c72101a38ad500f31', class: "header__main" }, level === 'primary' ? (h("uai-typo", { class: "header__title", tag: "h1", variant: "title-md", bold: "semibold", margin: false }, this.heading)) : (h("uai-breadcrumb", { items: this.items, wrapItems: this.wrapItems, editable: this.editable, language: this.language, labels: this.labels, currentHeadingLevel: 1 }))), h("div", { key: '3e39bad71629474acdf8d57110459617fb9906f0', class: "header__actions" }, h("slot", { key: '170d607fd0149871cd87f4b53d9644475c68c9cb', name: "actions" }))));
     }
     static get is() { return "uai-page-header"; }
     static get encapsulation() { return "shadow"; }

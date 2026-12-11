@@ -116,10 +116,10 @@ const Checkbox = class {
     }
     render() {
         const styleState = this.getStyleState();
-        return (index.h("div", { key: '83102dcc7ea7d55e7487244610376d4868d49e6c', class: {
+        return (index.h("div", { key: '5a37fd726ef8ae33165989f529f521968a9cb280', class: {
                 checkbox: true,
                 [styleState]: true,
-            } }, index.h("input", { key: 'e5a1ab2dfee4204d286059bf75df4f6308ff473a', type: "checkbox", ref: this.refNativeInput, id: this.checkBoxId, name: this.name, onClick: (ev) => this.onClick(ev), checked: this.checked, disabled: this.disabled, "data-test": this.dataTest }), index.h("label", { key: 'f4e15c93f358d142cfb27d064282fbbc17c15cb5', class: "checkbox__label", htmlFor: this.checkBoxId }, index.h("div", { key: '7623f14108f85868e4e5e23578c40de4d453c836', class: "checkbox__icon", tabindex: "0", onKeyDown: this.handleKeyDown.bind(this) }, index.h("bds-icon", { key: 'bc2cd5ebe4acda4e0f1fe349c0e8d23f49715fc1', class: "checkbox__icon__svg", size: "x-small", name: this.getIconName(), color: "inherit" })), this.label && (index.h("bds-typo", { key: 'c50c427b53623db9eb90ec686893e7e823a711ba', class: "checkbox__text", variant: "fs-14", tag: "span" }, this.label)))));
+            } }, index.h("input", { key: 'c780b634a1cda3ab25652ed035bdc2ed6f32060d', type: "checkbox", ref: this.refNativeInput, id: this.checkBoxId, name: this.name, onClick: (ev) => this.onClick(ev), checked: this.checked, disabled: this.disabled, "data-test": this.dataTest }), index.h("label", { key: '3323a65a80ae6aafbbad82f69622bd411d005dd8', class: "checkbox__label", htmlFor: this.checkBoxId }, index.h("div", { key: '4f19220c1cffc243ac4f058edcc05cd318dab5fc', class: "checkbox__icon", tabindex: "0", onKeyDown: this.handleKeyDown.bind(this) }, index.h("bds-icon", { key: 'c949e13ee28d69d9172e2c15cd34eabe8a7ee08b', class: "checkbox__icon__svg", size: "x-small", name: this.getIconName(), color: "inherit" })), this.label && (index.h("bds-typo", { key: 'dbfdcc225beb3d6cc6bcf79c2579bc7edd278fe6', class: "checkbox__text", variant: "fs-14", tag: "span" }, this.label)))));
     }
 };
 Checkbox.style = checkboxCss();

@@ -35,13 +35,13 @@ const UaiBadge = class {
         const hasNumber = this.number !== null && this.number !== undefined;
         const type = hasNumber ? (this.number === 0 ? 'empty' : 'number') : this.icon ? 'icon' : 'status';
         const compactIcon = shape === 'triangle' || shape === 'triangle-reverse' || shape === 'polygon';
-        return (index.h(index.Host, { key: 'd042e2af67deb99dad88459be433493079bbff58', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel || undefined }, index.h("div", { key: '35d2f95fab89fd707ccefbaea6f43313b1792d3f', class: {
+        return (index.h(index.Host, { key: '341f74d317777f0a4a3d50f509bb5ef0f985bed2', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel || undefined }, index.h("div", { key: '36d172b8e5882994a5caff111a438fa7301f7a64', class: {
                 badge: true,
                 [`badge--${color}`]: true,
                 [`badge--${type}`]: true,
                 [`badge--${type === 'number' ? 'circle' : shape}`]: true,
                 'badge--animated': this.animation,
-            }, "data-test": this.dataTest, "aria-hidden": this.ariaLabel ? 'true' : undefined }, index.h("span", { key: 'f236091b17997129f0a423224d05bcc2bd203bce', class: "badge__shape", "aria-hidden": "true" }), this.animation && index.h("span", { key: 'e741d1f291c115ba6f6cc24dc85b9e4068acaa4e', class: "badge__pulse", "aria-hidden": "true" }), index.h("div", { key: 'a50f6f9ee9e2590359646b20712a58a70f1830bb', class: "badge__content" }, type === 'number' && (index.h("uai-typo", { key: '11940ec307c9a2b5f1aea9d490a7d29b4c4d4a7f', tag: "span", variant: "caption", bold: "bold", margin: false }, this.number >= 999 ? '999+' : this.number)), type === 'icon' &&
+            }, "data-test": this.dataTest, "aria-hidden": this.ariaLabel ? 'true' : undefined }, index.h("span", { key: '46910f1efba4961ddec90ae396dc366a4990a93d', class: "badge__shape", "aria-hidden": "true" }), this.animation && index.h("span", { key: '720c76e127c3012d795853b590721a82bcec22bd', class: "badge__pulse", "aria-hidden": "true" }), index.h("div", { key: '7f82039f3d52e830bd6db2f44e76628d2392fefe', class: "badge__content" }, type === 'number' && (index.h("uai-typo", { key: '574369fbb87b1b6ebd7f9fa08c617b7d933981fd', tag: "span", variant: "caption", bold: "bold", margin: false }, this.number >= 999 ? '999+' : this.number)), type === 'icon' &&
             (uaiIcons.isUaiIcon('outline', this.icon) ? (index.h("uai-icon", { class: "badge__icon", name: this.icon, size: "x-small", "aria-hidden": "true" })) : (index.h("bds-icon", { class: "badge__icon", name: this.icon, theme: "outline", size: compactIcon ? 'xx-small' : 'x-small', color: "currentColor", "aria-hidden": "true" })))))));
     }
 };

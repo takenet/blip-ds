@@ -1,1 +1,1 @@
-import{R as o,d as p}from"./p-Cp7oRRig.js";const s=o,r=p;export{s as BdsRadio,r as defineCustomElement}
+import{R as o,d as s}from"./p-C71VqmvZ.js";const m=o,p=s;export{m as BdsRadio,p as defineCustomElement}

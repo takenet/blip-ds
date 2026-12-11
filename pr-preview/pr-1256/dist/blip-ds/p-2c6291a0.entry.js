@@ -1,1 +1,0 @@
-import{r as s,h as a,H as t}from"./p-DUwG7Zwx.js";const o=class{constructor(a){s(this,a)}render(){return a(t,{key:"936e6fc86187733568f6924ab71cb6965af7e70d"},a("slot",{key:"66fdf040d0292f3c3a9119d66ef403d1c9790639"}))}};o.style="*{-webkit-transition:all 0.5s;-moz-transition:all 0.5s;transition:all 0.5s}:host{display:block}";export{o as bds_expansion_panel}

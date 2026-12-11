@@ -71,11 +71,11 @@ export class UaiTooltip {
         const position = POSITIONS.find((candidate) => candidate === this.position) || 'left-center';
         if (position !== this.position)
             warnLegacyValue('uai-tooltip', 'position', this.position, position);
-        return (h(Host, { key: '583bcdff8be42d8deb7618143912b1e932039bf4' }, h("div", { key: 'f97442dba0f28e68418d877b28ec397efaa4429a', class: "tooltip__wrapper" }, h("div", { key: 'a8bad0649a2d41be21ae87e901ab2c8eb7efed29', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), onKeyDown: this.onKeyDown, "data-test": this.dataTest, "aria-describedby": this.tipId }, h("slot", { key: '6d4076c26d223ed9406d8c2ccfbe4e45d0095043' })), h("div", { key: 'b81aba809897cf909d66f17dd312c291b8a9f253', id: this.tipId, part: "tip", role: "tooltip", class: {
+        return (h(Host, { key: '4b91b9ef8ceb7ea6af044a8d80ab2c70bc2cf8f8' }, h("div", { key: '720972959483a06c82829a9be2c9ee285ac88ac3', class: "tooltip__wrapper" }, h("div", { key: 'adccec391dbf5dd75be9d09267ba83cd6ed81e1b', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), onKeyDown: this.onKeyDown, "data-test": this.dataTest, "aria-describedby": this.tipId }, h("slot", { key: 'e440d60b8e6ca26820fc491fd91049239693d273' })), h("div", { key: '709bfb4bad0a92c6f1ea414e3b25b7542f0fd25c', id: this.tipId, part: "tip", role: "tooltip", class: {
                 tooltip__tip: true,
                 [`tooltip__tip--${position}`]: true,
                 'tooltip__tip--visible': this.isVisible,
-            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: '3aba84560c0efe41e868c4c2e3a5164809106799', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify)))));
+            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: '79bb3498aff0860d8e6305a9573451502a7435ff', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify)))));
     }
     static get is() { return "uai-tooltip"; }
     static get encapsulation() { return "shadow"; }

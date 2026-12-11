@@ -162,11 +162,11 @@ const UaiAvatar = class {
         const name = this.personName;
         const interactive = this.interactive;
         const accessibleName = name || (this.ellipsis ? `+${this.ellipsis}` : '');
-        return (index.h(index.Host, { key: '82f7052e0e5468d8e1389bfcfd9292cd57036eed', class: {
+        return (index.h(index.Host, { key: '65b1788b3731f27fdc22ab0dcdfb5ba9729731eb', class: {
                 [`uai-avatar--size-${size}`]: true,
                 [`uai-avatar--color-${color}`]: true,
                 'uai-avatar--upload': interactive,
-            }, role: interactive ? 'button' : accessibleName ? 'img' : null, tabindex: interactive ? '0' : null, "aria-label": interactive ? accessibleName || 'Avatar' : accessibleName || null, "aria-hidden": !interactive && !accessibleName ? 'true' : null, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: this.onKeyDown }, index.h("div", { key: '752a4a2f1f23ba58b430fae3c9cf34bbbccd9ee3', class: "avatar", part: "avatar" }, this.renderContent(size, initials), interactive && (index.h("div", { key: 'bd38c5bb3a32877163e220ea30c2673b133da369', class: "avatar__upload", "aria-hidden": "true" }, index.h("uai-icon", { key: '269d63fc7fb6740d0c3d34b81cb4bc5488aa0278', name: "upload", theme: "outline", size: ICON_SIZE[size] })))), this.openUpload && (index.h("input", { key: 'd12874c1007da35c22d7f9865102c7781a93d93c', ref: (input) => (this.fileInput = input), class: "avatar__file", type: "file", accept: "image/*", tabindex: "-1", "aria-hidden": "true", onChange: this.onFileChange, onClick: (event) => event.stopPropagation() }))));
+            }, role: interactive ? 'button' : accessibleName ? 'img' : null, tabindex: interactive ? '0' : null, "aria-label": interactive ? accessibleName || 'Avatar' : accessibleName || null, "aria-hidden": !interactive && !accessibleName ? 'true' : null, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: this.onKeyDown }, index.h("div", { key: 'ef27e2148bacaba9fb91965d17aa1fc3c3728799', class: "avatar", part: "avatar" }, this.renderContent(size, initials), interactive && (index.h("div", { key: '60038191b0887d40eec7abc096a82331b9721a87', class: "avatar__upload", "aria-hidden": "true" }, index.h("uai-icon", { key: '70877f4ddd5e05271a5dfe2144532ba9be51e0f9', name: "upload", theme: "outline", size: ICON_SIZE[size] })))), this.openUpload && (index.h("input", { key: '560b608410fe5c6f1bb047ac8c3f85e9c0eb47c9', ref: (input) => (this.fileInput = input), class: "avatar__file", type: "file", accept: "image/*", tabindex: "-1", "aria-hidden": "true", onChange: this.onFileChange, onClick: (event) => event.stopPropagation() }))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

@@ -63,6 +63,10 @@ export class UaiActionBar {
     positionChanged() {
         this.syncScrollState();
     }
+    scrollContainerChanged() {
+        this.attachScrollListeners();
+        this.syncScrollState();
+    }
     requirementTextChanged(newValue, oldValue) {
         if (newValue && newValue !== oldValue) {
             void this.shake();
@@ -119,14 +123,14 @@ export class UaiActionBar {
         const inlineStyle = isFloating && this.fixedBounds
             ? { left: `${this.fixedBounds.left}px`, width: `${this.fixedBounds.width}px` }
             : undefined;
-        return (h(Host, { key: '5ba5760e638705d69388453149ab2845c64f5b47' }, h("div", { key: '02ba9890b1131043d5e580a1549a638588e95a5b', ref: (el) => (this.barEl = el), part: "bar", class: {
+        return (h(Host, { key: '58d3f14df0c3c94282571c5752872609c3247598' }, h("div", { key: '888cd78a49d0d60e720a7c6652c15580e8acc4bb', ref: (el) => (this.barEl = el), part: "bar", class: {
                 'action-bar': true,
                 'action-bar--floating': isFloating,
                 'action-bar--docked': !isFloating,
                 'action-bar--shake': this.shaking,
             }, style: inlineStyle, "data-test": this.dataTest, onAnimationEnd: () => {
                 this.shaking = false;
-            } }, h("div", { key: 'c26754ffc6df9eca78f0b2fdbd063c82914f06cc', class: "action-bar__left" }, this.showCancel && (h("uai-button", { key: '3f7c4b39553cbdd0110cca8fb132394c0bdc0800', variant: "text", size: "medium", onUaiClick: () => this.uaiCancel.emit() }, this.cancelLabel)), h("slot", { key: '7b28aad442a8e694c45dfe29ea721d65eea623c3', name: "status" }, this.requirementText && (h("span", { key: '67878fa7a0302510fb81bb30e7039c3920fcfa59', class: "action-bar__requirement", role: "status", "aria-live": "polite" }, h("uai-icon", { key: '456db46ce4d767b276e177258682ffc006aac3f9', name: "warning", size: "medium", "aria-hidden": "true" }), h("span", { key: 'b0113e0b004eb6a664a2ed1015737fa9009c22f0' }, this.requirementText))), this.updatedText && h("span", { key: 'ea149b446ceba08bb7cdabbdb9a03db8326b05cb', class: "action-bar__meta" }, this.updatedText), this.saving && (h("span", { key: '8b1ae757981b352ff9b4abf7d2000ee3bca8386d', class: "action-bar__saving", role: "status", "aria-live": "polite" }, h("span", { key: '2fff515f7438aa52a8e93cab7bdbc6e51c6e51ab', class: "action-bar__spinner", "aria-hidden": "true" }), h("span", { key: '68633076299abacd8af6c25d1fce8c386c1802d0' }, this.savingText))))), h("div", { key: '5686bb73b6f1feafefe931befae28c1d94c8cd87', class: "action-bar__actions", part: "actions" }, h("slot", { key: '7579f7a85a6ebff6c277f41d2fbb02e4639584b2', name: "actions" }, this.showSecondaryAction && (h("uai-button", { key: '084cc6759b6d04be4ee2c55873e6ebcc9da3f997', variant: "outline", size: "medium", onUaiClick: () => this.uaiSecondaryAction.emit() }, this.secondaryLabel)), h("uai-button", { key: '295934f311c80ce8a25d7a1db1c470dbffddb027', variant: "solid", size: "medium", disabled: this.primaryDisabled, onUaiClick: () => {
+            } }, h("div", { key: 'e6abf51bed1ae679cf05e7ebc35be68a45cccfc2', class: "action-bar__left" }, this.showCancel && (h("uai-button", { key: 'c53a78467a09d58838c22ccf52caf4a66427cae0', variant: "text", size: "medium", onUaiClick: () => this.uaiCancel.emit() }, this.cancelLabel)), h("span", { key: 'e59d41286b641d16c77c3afd6300b68b22fdc2ac', class: "action-bar__live", role: "status", "aria-live": "polite" }, [this.requirementText, this.saving ? this.savingText : ''].filter(Boolean).join('. ')), h("slot", { key: 'e8ac451fbc0765799c412e81cd5b870131ec9d58', name: "status" }, this.requirementText && (h("span", { key: 'e5f1d64f6a56de387266b4c708611f1cd6d03f0e', class: "action-bar__requirement" }, h("uai-icon", { key: '74d77405eb362883e44f2620eb707e6859570dae', name: "warning", size: "medium", "aria-hidden": "true" }), h("span", { key: '76fd9f813d974ce0e53261665a1b6760592e0cce' }, this.requirementText))), this.updatedText && h("span", { key: '81c9c90f0191d31753ceac887a1ad1d0aca4e724', class: "action-bar__meta" }, this.updatedText), this.saving && (h("span", { key: 'f7fce99b9b326f654210ba21296f7e30d3ba796a', class: "action-bar__saving" }, h("span", { key: '929e08e6fd1a1a4c02d9f86d64bf70f07bf8bc07', class: "action-bar__spinner", "aria-hidden": "true" }), h("span", { key: 'bd33079a6973f91e17d2cfc45d1c81aebabd3421' }, this.savingText))))), h("div", { key: '6d0da5f24352ff74cf7f2a4901684fb99d86e262', class: "action-bar__actions", part: "actions" }, h("slot", { key: '169d9e2090e857c917ed632316e0aabf6b3bcb7d', name: "actions" }, this.showSecondaryAction && (h("uai-button", { key: 'b391a551c6352421bbe2838abce93e24db8e1156', variant: "outline", size: "medium", onUaiClick: () => this.uaiSecondaryAction.emit() }, this.secondaryLabel)), h("uai-button", { key: '667fb73c60511b511906c8a136e05c4638742d14', variant: "solid", size: "medium", disabled: this.primaryDisabled, onUaiClick: () => {
                 if (this.requirementText)
                     void this.shake();
                 this.uaiPrimaryAction.emit();
@@ -494,6 +498,9 @@ export class UaiActionBar {
         return [{
                 "propName": "position",
                 "methodName": "positionChanged"
+            }, {
+                "propName": "scrollContainer",
+                "methodName": "scrollContainerChanged"
             }, {
                 "propName": "requirementText",
                 "methodName": "requirementTextChanged"

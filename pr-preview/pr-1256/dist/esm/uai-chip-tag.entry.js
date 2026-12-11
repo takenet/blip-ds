@@ -42,12 +42,12 @@ const UaiChipTag = class {
         const variant = this.resolveVariant();
         const size = this.resolveSize();
         const isMd = size === 'md';
-        return (h(Host, { key: '11b9e4a0756203e74bc8409da3c9a5122a987c43' }, h("div", { key: 'f4b5d0660145bd171c6858c43c04fc721f786d66', class: {
+        return (h(Host, { key: '19245bebda8a22f9df58265bf6bcde527f8a3d91' }, h("div", { key: '4e6ff35bdfaec4a2ff8af73aef9d497a53f90e98', class: {
                 chip: true,
                 [`chip--${color}`]: true,
                 [`chip--variant-${variant}`]: true,
                 [`chip--size-${size}`]: true,
-            }, part: "chip", "data-test": this.dataTest }, this.icon && h("uai-icon", { key: 'e2f92802dad4e017f939a04205c47338be8bd8a0', class: "chip__icon", size: isMd ? 'small' : 'x-small', name: this.icon }), h("uai-typo", { key: '142e256aafd8c211255b38eb26d640d4857b57fc', class: "chip__text", tag: "span", variant: isMd ? 'body-base' : 'caption', bold: isMd ? 'medium' : undefined, margin: false, noWrap: true }, h("slot", { key: '369eb1bd7405f73b856da23136a76b4acbb23ada' })))));
+            }, part: "chip", "data-test": this.dataTest }, this.icon && h("uai-icon", { key: '4463359983971e3906ccde2c2dc9b14c48fc9c19', class: "chip__icon", size: isMd ? 'small' : 'x-small', name: this.icon }), h("uai-typo", { key: 'f108b170fd1a3b587f8452da9438d506770a6c7b', class: "chip__text", tag: "span", variant: isMd ? 'body-base' : 'caption', bold: isMd ? 'medium' : undefined, margin: false, noWrap: true }, h("slot", { key: 'c12863a8a562197d78d18074a477a323371b77a3' })))));
     }
 };
 UaiChipTag.style = uaiChipTagCss();

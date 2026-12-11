@@ -51,6 +51,7 @@ export declare class UaiActionBar {
     /** Emitted when the primary action button is clicked. */
     uaiPrimaryAction: EventEmitter<void>;
     protected positionChanged(): void;
+    protected scrollContainerChanged(): void;
     protected requirementTextChanged(newValue?: string, oldValue?: string): void;
     /** Triggers a brief horizontal shake animation on the action bar to draw attention to missing requirements. */
     shake(): Promise<void>;

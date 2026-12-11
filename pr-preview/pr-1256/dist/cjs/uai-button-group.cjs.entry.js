@@ -99,7 +99,7 @@ const UaiButtonGroup = class {
     }
     render() {
         const direction = DIRECTIONS.includes(this.direction) ? this.direction : 'row';
-        return (index.h(index.Host, { key: '2baa7dc26a99ef73dd30f42e67a0c521a9be329e', role: "group", "aria-label": this.label, onClick: this.onClick }, index.h("div", { key: '7884f5049f6443a6e87660394c22be81e4176733', class: { 'button-group': true, [`button-group--${direction}`]: true }, part: "group" }, index.h("slot", { key: 'd2c1374c13196be6b7be7c5272ac1605cb3a8f92', onSlotchange: this.onSlotChange }))));
+        return (index.h(index.Host, { key: '87053a26806c9c7a2bb6ab8ea616d308ca963c57', role: "group", "aria-label": this.label, onClick: this.onClick }, index.h("div", { key: '356857e19f9afbe3e20cf7f3f78ccbc4f46b5645', class: { 'button-group': true, [`button-group--${direction}`]: true }, part: "group" }, index.h("slot", { key: '5553511096a111bdee15b80779f5b55805583504', onSlotchange: this.onSlotChange }))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {
