@@ -1,5 +1,5 @@
 import React from 'react';
-import { UaiSelectChips } from '../../../blip-ds-react/dist/components';
+import { UaiSelectChips, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
 import DocumentationTemplate from './uai-select-chips.mdx';
 
 const SAMPLE_OPTIONS = [
@@ -13,11 +13,27 @@ const SAMPLE_OPTIONS = [
 export default {
   title: 'UAI Components/Select Chips',
   component: UaiSelectChips,
+  tags: ['autodocs'],
   parameters: {
     docs: {
       page: DocumentationTemplate,
     },
   },
+  decorators: [
+    (Story, context) => (
+      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
+        <div
+          style={{
+            width: '100%',
+            maxWidth: 'var(--uai-width-menu)',
+            minHeight: 'calc(6 * var(--uai-control-height-medium))',
+          }}
+        >
+          <Story />
+        </div>
+      </UaiThemeProvider>
+    ),
+  ],
   argTypes: {
     size: {
       control: 'select',
@@ -34,11 +50,7 @@ export default {
   },
 };
 
-export const Playground = (args) => (
-  <div style={{ minHeight: 'var(--uai-spacing-6xl)', maxWidth: 'var(--uai-width-card-md)' }}>
-    <UaiSelectChips {...args} options={SAMPLE_OPTIONS} />
-  </div>
-);
+export const Playground = (args) => <UaiSelectChips {...args} options={SAMPLE_OPTIONS} />;
 
 Playground.args = {
   label: 'Canais ativos',
@@ -59,7 +71,7 @@ Playground.args = {
 };
 
 export const FeedbackStates = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)', maxWidth: 'var(--uai-width-card-md)' }}>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)', width: '100%' }}>
     <UaiSelectChips
       label="Padrão"
       placeholder="Selecione canais"

@@ -17,7 +17,10 @@
     transparent
   );
   display: block;
+  box-sizing: border-box;
   width: var(--uai-select-chips-width, 100%);
+  max-width: 100%;
+  min-width: 0;
 }
 
 :host(.uai-select-chips--size-short) {
@@ -133,12 +136,14 @@
   align-items: center;
   gap: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
   min-width: 0;
+  max-height: calc(3 * var(--uai-control-height-medium, #{$uai-control-height-medium}));
+  overflow-y: auto;
 }
 
 .select__input {
   flex: 1 1 0;
   box-sizing: border-box;
-  min-width: 25%;
+  min-width: var(--uai-sizing-xl, #{$uai-sizing-xl});
   margin: 0;
   padding: 0;
   border: 0;
