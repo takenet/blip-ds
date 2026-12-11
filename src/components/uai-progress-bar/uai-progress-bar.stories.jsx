@@ -17,7 +17,6 @@ export default {
     withUaiTheme({
       maxWidth: 'var(--uai-width-panel)',
       style: {
-        boxSizing: 'border-box',
         padding: 'var(--uai-spacing-md)',
         backgroundColor: 'var(--uai-surface-paper)',
       },

@@ -1,9 +1,9 @@
 import React from 'react';
 import { UaiThemeProvider } from '../blip-ds-react/dist/components';
 
-export const withUaiTheme = ({ fullWidth = false, maxWidth, minHeight, style } = {}) => {
+export const withUaiTheme = ({ maxWidth, minHeight, style } = {}) => {
   const wrapperStyle = {
-    ...(fullWidth || maxWidth || minHeight ? { width: '100%' } : {}),
+    ...(maxWidth || minHeight ? { width: '100%', boxSizing: 'border-box' } : {}),
     ...(maxWidth ? { maxWidth } : {}),
     ...(minHeight ? { minHeight } : {}),
     ...style,
