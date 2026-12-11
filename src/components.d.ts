@@ -77,9 +77,12 @@ import { TooltipPostionType } from "./components/tooltip/tooltip";
 import { Bold, FontLineHeight, FontSize, Tag } from "./components/typo/typo";
 import { languages as languages4 } from "./components/upload/languages";
 import { UaiAccordionCollapse, UaiAccordionHeaderSize } from "./components/uai-accordion/uai-accordion-dom";
+import { UaiActionBarPosition } from "./components/uai-action-bar/uai-action-bar";
 import { UaiAutocompleteChange, UaiAutocompleteLanguage, UaiAutocompleteMultiselectedChange, UaiAutocompleteOption, UaiAutocompleteOptionsPosition, UaiAutocompleteSelectedChange, UaiAutocompleteSelectionType } from "./components/uai-autocomplete/uai-autocomplete-interface";
 import { UaiAutocompleteSize } from "./components/uai-autocomplete/uai-autocomplete";
 import { UaiAvatarColor, UaiAvatarSize } from "./components/uai-avatar/uai-avatar";
+import { UaiAvatarSize as UaiAvatarSize1 } from "./components/uai-avatar/uai-avatar";
+import { UaiAvatarGroupLanguage, UaiAvatarGroupUser } from "./components/uai-avatar-group/uai-avatar-group";
 import { UaiBadgeShape } from "./components/uai-badge/uai-badge";
 import { UaiBannerAlign, UaiBannerButtonClose, UaiBannerContext, UaiBannerVariant } from "./components/uai-banner/uai-banner";
 import { UaiBarChartFormat, UaiBarChartItem, UaiBarChartLanguage } from "./components/uai-bar-chart/uai-bar-chart";
@@ -94,6 +97,7 @@ import { UaiChipTagSize, UaiChipTagVariant } from "./components/uai-chip-tag/uai
 import { UaiDatepickerBannerVariant, UaiDatepickerConclude, UaiDatepickerLanguage, UaiDatepickerPosition, UaiDatepickerType } from "./components/uai-datepicker/uai-datepicker-interface";
 import { UaiDatepickerSize } from "./components/uai-datepicker/uai-datepicker";
 import { UaiDialogVariant } from "./components/uai-dialog/uai-dialog";
+import { UaiDividerOrientation, UaiDividerStyleType } from "./components/uai-divider/uai-divider";
 import { UaiDropdownActiveMode, UaiDropdownPosition } from "./components/uai-dropdown/uai-dropdown";
 import { UaiEmptyStateHeadingTag, UaiEmptyStateTone, UaiEmptyStateVariant } from "./components/uai-empty-state/uai-empty-state";
 import { UaiAppliedFilters, UaiFilterBarLanguage, UaiFilterCategory, UaiFilterPeriodPreset } from "./components/uai-filter-bar/uai-filter-bar";
@@ -207,9 +211,12 @@ export { TooltipPostionType } from "./components/tooltip/tooltip";
 export { Bold, FontLineHeight, FontSize, Tag } from "./components/typo/typo";
 export { languages as languages4 } from "./components/upload/languages";
 export { UaiAccordionCollapse, UaiAccordionHeaderSize } from "./components/uai-accordion/uai-accordion-dom";
+export { UaiActionBarPosition } from "./components/uai-action-bar/uai-action-bar";
 export { UaiAutocompleteChange, UaiAutocompleteLanguage, UaiAutocompleteMultiselectedChange, UaiAutocompleteOption, UaiAutocompleteOptionsPosition, UaiAutocompleteSelectedChange, UaiAutocompleteSelectionType } from "./components/uai-autocomplete/uai-autocomplete-interface";
 export { UaiAutocompleteSize } from "./components/uai-autocomplete/uai-autocomplete";
 export { UaiAvatarColor, UaiAvatarSize } from "./components/uai-avatar/uai-avatar";
+export { UaiAvatarSize as UaiAvatarSize1 } from "./components/uai-avatar/uai-avatar";
+export { UaiAvatarGroupLanguage, UaiAvatarGroupUser } from "./components/uai-avatar-group/uai-avatar-group";
 export { UaiBadgeShape } from "./components/uai-badge/uai-badge";
 export { UaiBannerAlign, UaiBannerButtonClose, UaiBannerContext, UaiBannerVariant } from "./components/uai-banner/uai-banner";
 export { UaiBarChartFormat, UaiBarChartItem, UaiBarChartLanguage } from "./components/uai-bar-chart/uai-bar-chart";
@@ -224,6 +231,7 @@ export { UaiChipTagSize, UaiChipTagVariant } from "./components/uai-chip-tag/uai
 export { UaiDatepickerBannerVariant, UaiDatepickerConclude, UaiDatepickerLanguage, UaiDatepickerPosition, UaiDatepickerType } from "./components/uai-datepicker/uai-datepicker-interface";
 export { UaiDatepickerSize } from "./components/uai-datepicker/uai-datepicker";
 export { UaiDialogVariant } from "./components/uai-dialog/uai-dialog";
+export { UaiDividerOrientation, UaiDividerStyleType } from "./components/uai-divider/uai-divider";
 export { UaiDropdownActiveMode, UaiDropdownPosition } from "./components/uai-dropdown/uai-dropdown";
 export { UaiEmptyStateHeadingTag, UaiEmptyStateTone, UaiEmptyStateVariant } from "./components/uai-empty-state/uai-empty-state";
 export { UaiAppliedFilters, UaiFilterBarLanguage, UaiFilterCategory, UaiFilterPeriodPreset } from "./components/uai-filter-bar/uai-filter-bar";
@@ -553,6 +561,9 @@ export namespace Components {
          */
         "upload"?: boolean;
     }
+    /**
+     * @deprecated Use uai-avatar-group with UaiThemeProvider for tokenized styling and micro size support.
+     */
     interface BdsAvatarGroup {
         "canClick"?: boolean;
         /**
@@ -1454,6 +1465,9 @@ export namespace Components {
          */
         "startDate"?: DaysList;
     }
+    /**
+     * @deprecated Use uai-divider with UaiThemeProvider for tokenized styling.
+     */
     interface BdsDivider {
         /**
           * Cor da linha, aceitando qualquer valor válido em CSS (hex, rgb, nome da cor)
@@ -4130,6 +4144,81 @@ export namespace Components {
         "toggle": () => Promise<void>;
     }
     /**
+     * Adaptive action bar for long forms and multi-step flows. Floats fixed at the bottom of the viewport while content
+     * remains below, and docks seamlessly into its reserved footer container at the end of the paper.
+     * Wrap the app in UaiThemeProvider.
+     */
+    interface UaiActionBar {
+        /**
+          * Label of the leading cancel button.
+          * @default 'Cancelar'
+         */
+        "cancelLabel": string;
+        /**
+          * Test selector applied to the action bar surface.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Explicit position override: 'floating' or 'docked'. Omit to enable automatic scroll-based docking.
+         */
+        "position"?: UaiActionBarPosition;
+        /**
+          * Disables the primary action button.
+          * @default false
+         */
+        "primaryDisabled": boolean;
+        /**
+          * Label of the primary solid button.
+          * @default 'Avançar'
+         */
+        "primaryLabel": string;
+        /**
+          * Warning text shown in feedback/error color when required fields are missing.
+          * @default null
+         */
+        "requirementText"?: string;
+        /**
+          * Shows the saving spinner and savingText in a polite live region.
+          * @default false
+         */
+        "saving": boolean;
+        /**
+          * Label shown alongside the spinner while saving is true.
+          * @default 'Salvando alterações'
+         */
+        "savingText": string;
+        /**
+          * CSS selector of the scroll container to observe when docking automatically. Defaults to window.
+          * @default null
+         */
+        "scrollContainer"?: string;
+        /**
+          * Label of the secondary outline button.
+          * @default 'Voltar'
+         */
+        "secondaryLabel": string;
+        /**
+          * Triggers a brief horizontal shake animation on the action bar to draw attention to missing requirements.
+         */
+        "shake": () => Promise<void>;
+        /**
+          * Shows the leading ghost cancel button.
+          * @default true
+         */
+        "showCancel": boolean;
+        /**
+          * Shows the secondary outline button before the primary action.
+          * @default true
+         */
+        "showSecondaryAction": boolean;
+        /**
+          * Secondary metadata text such as last updated date.
+          * @default null
+         */
+        "updatedText"?: string;
+    }
+    /**
      * Field to choose from a long list by typing to search it. With selectionType "single" (default) the person picks one
      * option and the field shows its label; with "multiple" the options are checkboxes and the field shows how many are
      * checked. It takes part in native forms: give it a name to submit the value (each checked value in a multiple
@@ -4336,6 +4425,42 @@ export namespace Components {
         "upload"?: boolean;
     }
     /**
+     * Overlapping horizontal stack of up to five UaiAvatar items with an overflow counter pill (+N).
+     * Preserves the bds-avatar-group contract with UAI semantic tokens and adds the micro size.
+     * Wrap the app in UaiThemeProvider.
+     */
+    interface UaiAvatarGroup {
+        /**
+          * Accessible label for the group when interactive or standalone. Recommended for contextual descriptions.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * Enables interactive button semantics (role="button", keyboard Enter/Space, pointer cursor).
+          * @default false
+         */
+        "canClick"?: boolean;
+        /**
+          * Test selector applied to the group container.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Language used for default accessible labels: pt_BR (default), en_US or es_MX.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiAvatarGroupLanguage;
+        /**
+          * Avatar size: micro, extra-small, small, standard (default), large or extra-large.
+          * @default 'standard'
+         */
+        "size"?: UaiAvatarSize1;
+        /**
+          * List of users (JSON string or array). Displays up to 5 avatars plus a "+N" overflow pill.
+         */
+        "users"?: string | UaiAvatarGroupUser[];
+    }
+    /**
      * Passive status, icon or count indicator. Use for supplementary information;
      * pair with an explanatory label; avoid using color alone to convey meaning.
      */
@@ -4351,8 +4476,8 @@ export namespace Components {
          */
         "ariaLabel": string;
         /**
-          * Semantic color: system, danger, warning, success or neutral. Use for status; pair with a label; avoid arbitrary colors.
-          * @default 'system'
+          * Semantic color: danger, warning, success or neutral. Use for status; pair with a label; avoid arbitrary colors.
+          * @default 'neutral'
          */
         "color"?: string;
         /**
@@ -5148,6 +5273,32 @@ export namespace Components {
           * @default 'system'
          */
         "variant"?: UaiDialogVariant;
+    }
+    /**
+     * Visual separator between content sections using semantic UAI border tokens.
+     * Preserves the bds-divider orientation and styleType contract. Wrap the app in UaiThemeProvider.
+     */
+    interface UaiDivider {
+        /**
+          * Test selector applied to the separator line.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Marks the separator as purely decorative (aria-hidden="true") when true.
+          * @default true
+         */
+        "decorative": boolean;
+        /**
+          * Separator direction: 'horizontal' (default) or 'vertical'.
+          * @default 'horizontal'
+         */
+        "orientation"?: UaiDividerOrientation;
+        /**
+          * Line style: 'solid' (default), 'dashed' or 'dotted'.
+          * @default 'solid'
+         */
+        "styleType"?: UaiDividerStyleType;
     }
     /**
      * Floating panel opened by an activator, with an optional fixed header, a scrollable body and an optional fixed footer.
@@ -8474,6 +8625,77 @@ export namespace Components {
         "value"?: string | null;
     }
     /**
+     * Conversational multiline composer for AI chat modules (such as Blip Brain).
+     * Unifies the editable textarea, leading actions slot, and adaptive send button inside a single radius/xl container.
+     * Wrap the app in UaiThemeProvider.
+     */
+    interface UaiTextareaAi {
+        /**
+          * Accessible label for the textarea when label is omitted.
+          * @default 'Converse com o Brain'
+         */
+        "ariaLabel": string;
+        /**
+          * Enables error styling and displays errorMessage.
+          * @default false
+         */
+        "danger": boolean;
+        /**
+          * Test selector applied to the native textarea.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Disables the textarea and internal actions.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Error message shown below the composer when danger is true.
+          * @default ''
+         */
+        "errorMessage"?: string;
+        /**
+          * Helper or privacy caption shown below the composer when danger is false.
+          * @default ''
+         */
+        "helperMessage"?: string;
+        /**
+          * Optional visible label above the composer. When omitted in chat, provide ariaLabel.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Placeholder shown while empty.
+          * @default 'Converse com o Brain'
+         */
+        "placeholder"?: string;
+        /**
+          * Number of initial visible rows.
+          * @default 2
+         */
+        "rows": number;
+        /**
+          * Accessible label for the send button.
+          * @default 'Enviar mensagem'
+         */
+        "sendLabel": string;
+        /**
+          * Focuses the internal textarea.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Shows the trailing send icon button.
+          * @default true
+         */
+        "showSend": boolean;
+        /**
+          * Current text value.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
      * Theme root for UAI components. Wrap the app (or an area with another theme) in it with theme="light" or "dark".
      * It sets data-uai-theme and the --uai-* tokens from blip-tokens, and does not change the layout (display: contents).
      */
@@ -8877,6 +9099,10 @@ export interface UaiAccordionGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiAccordionGroupElement;
 }
+export interface UaiActionBarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiActionBarElement;
+}
 export interface UaiAutocompleteCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiAutocompleteElement;
@@ -8884,6 +9110,10 @@ export interface UaiAutocompleteCustomEvent<T> extends CustomEvent<T> {
 export interface UaiAvatarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiAvatarElement;
+}
+export interface UaiAvatarGroupCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiAvatarGroupElement;
 }
 export interface UaiBannerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9036,6 +9266,10 @@ export interface UaiTableThCustomEvent<T> extends CustomEvent<T> {
 export interface UaiTextareaCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiTextareaElement;
+}
+export interface UaiTextareaAiCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiTextareaAiElement;
 }
 export interface UaiToastCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9200,6 +9434,9 @@ declare global {
     interface HTMLBdsAvatarGroupElementEventMap {
         "bdsClickAvatarGroup": PointerEvent;
     }
+    /**
+     * @deprecated Use uai-avatar-group with UaiThemeProvider for tokenized styling and micro size support.
+     */
     interface HTMLBdsAvatarGroupElement extends Components.BdsAvatarGroup, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsAvatarGroupElementEventMap>(type: K, listener: (this: HTMLBdsAvatarGroupElement, ev: BdsAvatarGroupCustomEvent<HTMLBdsAvatarGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9600,6 +9837,9 @@ declare global {
         prototype: HTMLBdsDatepickerSingleElement;
         new (): HTMLBdsDatepickerSingleElement;
     };
+    /**
+     * @deprecated Use uai-divider with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsDividerElement extends Components.BdsDivider, HTMLStencilElement {
     }
     var HTMLBdsDividerElement: {
@@ -10604,6 +10844,30 @@ declare global {
         prototype: HTMLUaiAccordionHeaderElement;
         new (): HTMLUaiAccordionHeaderElement;
     };
+    interface HTMLUaiActionBarElementEventMap {
+        "uaiCancel": void;
+        "uaiSecondaryAction": void;
+        "uaiPrimaryAction": void;
+    }
+    /**
+     * Adaptive action bar for long forms and multi-step flows. Floats fixed at the bottom of the viewport while content
+     * remains below, and docks seamlessly into its reserved footer container at the end of the paper.
+     * Wrap the app in UaiThemeProvider.
+     */
+    interface HTMLUaiActionBarElement extends Components.UaiActionBar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiActionBarElementEventMap>(type: K, listener: (this: HTMLUaiActionBarElement, ev: UaiActionBarCustomEvent<HTMLUaiActionBarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiActionBarElementEventMap>(type: K, listener: (this: HTMLUaiActionBarElement, ev: UaiActionBarCustomEvent<HTMLUaiActionBarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiActionBarElement: {
+        prototype: HTMLUaiActionBarElement;
+        new (): HTMLUaiActionBarElement;
+    };
     interface HTMLUaiAutocompleteElementEventMap {
         "uaiChange": UaiAutocompleteChange;
         "uaiSelectedChange": UaiAutocompleteSelectedChange;
@@ -10658,6 +10922,28 @@ declare global {
     var HTMLUaiAvatarElement: {
         prototype: HTMLUaiAvatarElement;
         new (): HTMLUaiAvatarElement;
+    };
+    interface HTMLUaiAvatarGroupElementEventMap {
+        "uaiClickAvatarGroup": PointerEvent | KeyboardEvent;
+    }
+    /**
+     * Overlapping horizontal stack of up to five UaiAvatar items with an overflow counter pill (+N).
+     * Preserves the bds-avatar-group contract with UAI semantic tokens and adds the micro size.
+     * Wrap the app in UaiThemeProvider.
+     */
+    interface HTMLUaiAvatarGroupElement extends Components.UaiAvatarGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiAvatarGroupElementEventMap>(type: K, listener: (this: HTMLUaiAvatarGroupElement, ev: UaiAvatarGroupCustomEvent<HTMLUaiAvatarGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiAvatarGroupElementEventMap>(type: K, listener: (this: HTMLUaiAvatarGroupElement, ev: UaiAvatarGroupCustomEvent<HTMLUaiAvatarGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiAvatarGroupElement: {
+        prototype: HTMLUaiAvatarGroupElement;
+        new (): HTMLUaiAvatarGroupElement;
     };
     /**
      * Passive status, icon or count indicator. Use for supplementary information;
@@ -10940,6 +11226,16 @@ declare global {
     var HTMLUaiDialogElement: {
         prototype: HTMLUaiDialogElement;
         new (): HTMLUaiDialogElement;
+    };
+    /**
+     * Visual separator between content sections using semantic UAI border tokens.
+     * Preserves the bds-divider orientation and styleType contract. Wrap the app in UaiThemeProvider.
+     */
+    interface HTMLUaiDividerElement extends Components.UaiDivider, HTMLStencilElement {
+    }
+    var HTMLUaiDividerElement: {
+        prototype: HTMLUaiDividerElement;
+        new (): HTMLUaiDividerElement;
     };
     interface HTMLUaiDropdownElementEventMap {
         "uaiToggle": { value: boolean };
@@ -11854,6 +12150,29 @@ declare global {
         prototype: HTMLUaiTextareaElement;
         new (): HTMLUaiTextareaElement;
     };
+    interface HTMLUaiTextareaAiElementEventMap {
+        "uaiInput": { value: string };
+        "uaiSubmit": { value: string };
+    }
+    /**
+     * Conversational multiline composer for AI chat modules (such as Blip Brain).
+     * Unifies the editable textarea, leading actions slot, and adaptive send button inside a single radius/xl container.
+     * Wrap the app in UaiThemeProvider.
+     */
+    interface HTMLUaiTextareaAiElement extends Components.UaiTextareaAi, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiTextareaAiElementEventMap>(type: K, listener: (this: HTMLUaiTextareaAiElement, ev: UaiTextareaAiCustomEvent<HTMLUaiTextareaAiElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiTextareaAiElementEventMap>(type: K, listener: (this: HTMLUaiTextareaAiElement, ev: UaiTextareaAiCustomEvent<HTMLUaiTextareaAiElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiTextareaAiElement: {
+        prototype: HTMLUaiTextareaAiElement;
+        new (): HTMLUaiTextareaAiElement;
+    };
     /**
      * Theme root for UAI components. Wrap the app (or an area with another theme) in it with theme="light" or "dark".
      * It sets data-uai-theme and the --uai-* tokens from blip-tokens, and does not change the layout (display: contents).
@@ -12032,8 +12351,10 @@ declare global {
         "uai-accordion-body": HTMLUaiAccordionBodyElement;
         "uai-accordion-group": HTMLUaiAccordionGroupElement;
         "uai-accordion-header": HTMLUaiAccordionHeaderElement;
+        "uai-action-bar": HTMLUaiActionBarElement;
         "uai-autocomplete": HTMLUaiAutocompleteElement;
         "uai-avatar": HTMLUaiAvatarElement;
+        "uai-avatar-group": HTMLUaiAvatarGroupElement;
         "uai-badge": HTMLUaiBadgeElement;
         "uai-banner": HTMLUaiBannerElement;
         "uai-bar-chart": HTMLUaiBarChartElement;
@@ -12050,6 +12371,7 @@ declare global {
         "uai-chip-tag": HTMLUaiChipTagElement;
         "uai-datepicker": HTMLUaiDatepickerElement;
         "uai-dialog": HTMLUaiDialogElement;
+        "uai-divider": HTMLUaiDividerElement;
         "uai-dropdown": HTMLUaiDropdownElement;
         "uai-emoji": HTMLUaiEmojiElement;
         "uai-empty-state": HTMLUaiEmptyStateElement;
@@ -12099,6 +12421,7 @@ declare global {
         "uai-table-row": HTMLUaiTableRowElement;
         "uai-table-th": HTMLUaiTableThElement;
         "uai-textarea": HTMLUaiTextareaElement;
+        "uai-textarea-ai": HTMLUaiTextareaAiElement;
         "uai-theme-provider": HTMLUaiThemeProviderElement;
         "uai-toast": HTMLUaiToastElement;
         "uai-toast-container": HTMLUaiToastContainerElement;
@@ -12416,6 +12739,9 @@ declare namespace LocalJSX {
          */
         "upload"?: boolean;
     }
+    /**
+     * @deprecated Use uai-avatar-group with UaiThemeProvider for tokenized styling and micro size support.
+     */
     interface BdsAvatarGroup {
         "canClick"?: boolean;
         "onBdsClickAvatarGroup"?: (event: BdsAvatarGroupCustomEvent<PointerEvent>) => void;
@@ -13378,6 +13704,9 @@ declare namespace LocalJSX {
          */
         "startDate"?: DaysList;
     }
+    /**
+     * @deprecated Use uai-divider with UaiThemeProvider for tokenized styling.
+     */
     interface BdsDivider {
         /**
           * Cor da linha, aceitando qualquer valor válido em CSS (hex, rgb, nome da cor)
@@ -16211,6 +16540,89 @@ declare namespace LocalJSX {
         "size"?: UaiAccordionHeaderSize;
     }
     /**
+     * Adaptive action bar for long forms and multi-step flows. Floats fixed at the bottom of the viewport while content
+     * remains below, and docks seamlessly into its reserved footer container at the end of the paper.
+     * Wrap the app in UaiThemeProvider.
+     */
+    interface UaiActionBar {
+        /**
+          * Label of the leading cancel button.
+          * @default 'Cancelar'
+         */
+        "cancelLabel"?: string;
+        /**
+          * Test selector applied to the action bar surface.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Emitted when the cancel button is clicked.
+         */
+        "onUaiCancel"?: (event: UaiActionBarCustomEvent<void>) => void;
+        /**
+          * Emitted when the primary action button is clicked.
+         */
+        "onUaiPrimaryAction"?: (event: UaiActionBarCustomEvent<void>) => void;
+        /**
+          * Emitted when the secondary action button is clicked.
+         */
+        "onUaiSecondaryAction"?: (event: UaiActionBarCustomEvent<void>) => void;
+        /**
+          * Explicit position override: 'floating' or 'docked'. Omit to enable automatic scroll-based docking.
+         */
+        "position"?: UaiActionBarPosition;
+        /**
+          * Disables the primary action button.
+          * @default false
+         */
+        "primaryDisabled"?: boolean;
+        /**
+          * Label of the primary solid button.
+          * @default 'Avançar'
+         */
+        "primaryLabel"?: string;
+        /**
+          * Warning text shown in feedback/error color when required fields are missing.
+          * @default null
+         */
+        "requirementText"?: string;
+        /**
+          * Shows the saving spinner and savingText in a polite live region.
+          * @default false
+         */
+        "saving"?: boolean;
+        /**
+          * Label shown alongside the spinner while saving is true.
+          * @default 'Salvando alterações'
+         */
+        "savingText"?: string;
+        /**
+          * CSS selector of the scroll container to observe when docking automatically. Defaults to window.
+          * @default null
+         */
+        "scrollContainer"?: string;
+        /**
+          * Label of the secondary outline button.
+          * @default 'Voltar'
+         */
+        "secondaryLabel"?: string;
+        /**
+          * Shows the leading ghost cancel button.
+          * @default true
+         */
+        "showCancel"?: boolean;
+        /**
+          * Shows the secondary outline button before the primary action.
+          * @default true
+         */
+        "showSecondaryAction"?: boolean;
+        /**
+          * Secondary metadata text such as last updated date.
+          * @default null
+         */
+        "updatedText"?: string;
+    }
+    /**
      * Field to choose from a long list by typing to search it. With selectionType "single" (default) the person picks one
      * option and the field shows its label; with "multiple" the options are checkboxes and the field shows how many are
      * checked. It takes part in native forms: give it a name to submit the value (each checked value in a multiple
@@ -16441,6 +16853,46 @@ declare namespace LocalJSX {
         "upload"?: boolean;
     }
     /**
+     * Overlapping horizontal stack of up to five UaiAvatar items with an overflow counter pill (+N).
+     * Preserves the bds-avatar-group contract with UAI semantic tokens and adds the micro size.
+     * Wrap the app in UaiThemeProvider.
+     */
+    interface UaiAvatarGroup {
+        /**
+          * Accessible label for the group when interactive or standalone. Recommended for contextual descriptions.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * Enables interactive button semantics (role="button", keyboard Enter/Space, pointer cursor).
+          * @default false
+         */
+        "canClick"?: boolean;
+        /**
+          * Test selector applied to the group container.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Language used for default accessible labels: pt_BR (default), en_US or es_MX.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiAvatarGroupLanguage;
+        /**
+          * Emitted when the group is clicked or activated via Enter/Space while canClick is true.
+         */
+        "onUaiClickAvatarGroup"?: (event: UaiAvatarGroupCustomEvent<PointerEvent | KeyboardEvent>) => void;
+        /**
+          * Avatar size: micro, extra-small, small, standard (default), large or extra-large.
+          * @default 'standard'
+         */
+        "size"?: UaiAvatarSize1;
+        /**
+          * List of users (JSON string or array). Displays up to 5 avatars plus a "+N" overflow pill.
+         */
+        "users"?: string | UaiAvatarGroupUser[];
+    }
+    /**
      * Passive status, icon or count indicator. Use for supplementary information;
      * pair with an explanatory label; avoid using color alone to convey meaning.
      */
@@ -16456,8 +16908,8 @@ declare namespace LocalJSX {
          */
         "ariaLabel"?: string;
         /**
-          * Semantic color: system, danger, warning, success or neutral. Use for status; pair with a label; avoid arbitrary colors.
-          * @default 'system'
+          * Semantic color: danger, warning, success or neutral. Use for status; pair with a label; avoid arbitrary colors.
+          * @default 'neutral'
          */
         "color"?: string;
         /**
@@ -17257,6 +17709,32 @@ declare namespace LocalJSX {
           * @default 'system'
          */
         "variant"?: UaiDialogVariant;
+    }
+    /**
+     * Visual separator between content sections using semantic UAI border tokens.
+     * Preserves the bds-divider orientation and styleType contract. Wrap the app in UaiThemeProvider.
+     */
+    interface UaiDivider {
+        /**
+          * Test selector applied to the separator line.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Marks the separator as purely decorative (aria-hidden="true") when true.
+          * @default true
+         */
+        "decorative"?: boolean;
+        /**
+          * Separator direction: 'horizontal' (default) or 'vertical'.
+          * @default 'horizontal'
+         */
+        "orientation"?: UaiDividerOrientation;
+        /**
+          * Line style: 'solid' (default), 'dashed' or 'dotted'.
+          * @default 'solid'
+         */
+        "styleType"?: UaiDividerStyleType;
     }
     /**
      * Floating panel opened by an activator, with an optional fixed header, a scrollable body and an optional fixed footer.
@@ -20705,6 +21183,81 @@ declare namespace LocalJSX {
         "value"?: string | null;
     }
     /**
+     * Conversational multiline composer for AI chat modules (such as Blip Brain).
+     * Unifies the editable textarea, leading actions slot, and adaptive send button inside a single radius/xl container.
+     * Wrap the app in UaiThemeProvider.
+     */
+    interface UaiTextareaAi {
+        /**
+          * Accessible label for the textarea when label is omitted.
+          * @default 'Converse com o Brain'
+         */
+        "ariaLabel"?: string;
+        /**
+          * Enables error styling and displays errorMessage.
+          * @default false
+         */
+        "danger"?: boolean;
+        /**
+          * Test selector applied to the native textarea.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Disables the textarea and internal actions.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Error message shown below the composer when danger is true.
+          * @default ''
+         */
+        "errorMessage"?: string;
+        /**
+          * Helper or privacy caption shown below the composer when danger is false.
+          * @default ''
+         */
+        "helperMessage"?: string;
+        /**
+          * Optional visible label above the composer. When omitted in chat, provide ariaLabel.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Emitted on every input event with the latest value.
+         */
+        "onUaiInput"?: (event: UaiTextareaAiCustomEvent<{ value: string }>) => void;
+        /**
+          * Emitted when the user submits via Enter or the send button while value has non-whitespace text.
+         */
+        "onUaiSubmit"?: (event: UaiTextareaAiCustomEvent<{ value: string }>) => void;
+        /**
+          * Placeholder shown while empty.
+          * @default 'Converse com o Brain'
+         */
+        "placeholder"?: string;
+        /**
+          * Number of initial visible rows.
+          * @default 2
+         */
+        "rows"?: number;
+        /**
+          * Accessible label for the send button.
+          * @default 'Enviar mensagem'
+         */
+        "sendLabel"?: string;
+        /**
+          * Shows the trailing send icon button.
+          * @default true
+         */
+        "showSend"?: boolean;
+        /**
+          * Current text value.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
      * Theme root for UAI components. Wrap the app (or an area with another theme) in it with theme="light" or "dark".
      * It sets data-uai-theme and the --uai-* tokens from blip-tokens, and does not change the layout (display: contents).
      */
@@ -21769,6 +22322,21 @@ declare namespace LocalJSX {
         "expanded": boolean;
         "controls": string;
     }
+    interface UaiActionBarAttributes {
+        "position": UaiActionBarPosition;
+        "showCancel": boolean;
+        "cancelLabel": string;
+        "requirementText": string;
+        "updatedText": string;
+        "saving": boolean;
+        "savingText": string;
+        "showSecondaryAction": boolean;
+        "secondaryLabel": string;
+        "primaryLabel": string;
+        "primaryDisabled": boolean;
+        "scrollContainer": string;
+        "dataTest": string;
+    }
     interface UaiAutocompleteAttributes {
         "name": string;
         "options": string | UaiAutocompleteOption[];
@@ -21808,6 +22376,14 @@ declare namespace LocalJSX {
         "src": string;
         "label": string;
         "initials": string;
+    }
+    interface UaiAvatarGroupAttributes {
+        "size": UaiAvatarSize;
+        "users": string | UaiAvatarGroupUser[];
+        "canClick": boolean;
+        "ariaLabel": string;
+        "language": UaiAvatarGroupLanguage;
+        "dataTest": string;
     }
     interface UaiBadgeAttributes {
         "color": string;
@@ -21970,6 +22546,12 @@ declare namespace LocalJSX {
         "label": string;
         "dataTest": string;
         "dtOutzone": string;
+    }
+    interface UaiDividerAttributes {
+        "styleType": UaiDividerStyleType;
+        "orientation": UaiDividerOrientation;
+        "decorative": boolean;
+        "dataTest": string;
     }
     interface UaiDropdownAttributes {
         "open": boolean;
@@ -22625,6 +23207,20 @@ declare namespace LocalJSX {
         "emailErrorMessage": string;
         "numberErrorMessage": string;
     }
+    interface UaiTextareaAiAttributes {
+        "label": string;
+        "placeholder": string;
+        "value": string;
+        "helperMessage": string;
+        "errorMessage": string;
+        "danger": boolean;
+        "disabled": boolean;
+        "rows": number;
+        "showSend": boolean;
+        "sendLabel": string;
+        "ariaLabel": string;
+        "dataTest": string;
+    }
     interface UaiThemeProviderAttributes {
         "theme": UaiTheme;
     }
@@ -22775,8 +23371,10 @@ declare namespace LocalJSX {
         "uai-accordion-body": Omit<UaiAccordionBody, keyof UaiAccordionBodyAttributes> & { [K in keyof UaiAccordionBody & keyof UaiAccordionBodyAttributes]?: UaiAccordionBody[K] } & { [K in keyof UaiAccordionBody & keyof UaiAccordionBodyAttributes as `attr:${K}`]?: UaiAccordionBodyAttributes[K] } & { [K in keyof UaiAccordionBody & keyof UaiAccordionBodyAttributes as `prop:${K}`]?: UaiAccordionBody[K] };
         "uai-accordion-group": Omit<UaiAccordionGroup, keyof UaiAccordionGroupAttributes> & { [K in keyof UaiAccordionGroup & keyof UaiAccordionGroupAttributes]?: UaiAccordionGroup[K] } & { [K in keyof UaiAccordionGroup & keyof UaiAccordionGroupAttributes as `attr:${K}`]?: UaiAccordionGroupAttributes[K] } & { [K in keyof UaiAccordionGroup & keyof UaiAccordionGroupAttributes as `prop:${K}`]?: UaiAccordionGroup[K] };
         "uai-accordion-header": Omit<UaiAccordionHeader, keyof UaiAccordionHeaderAttributes> & { [K in keyof UaiAccordionHeader & keyof UaiAccordionHeaderAttributes]?: UaiAccordionHeader[K] } & { [K in keyof UaiAccordionHeader & keyof UaiAccordionHeaderAttributes as `attr:${K}`]?: UaiAccordionHeaderAttributes[K] } & { [K in keyof UaiAccordionHeader & keyof UaiAccordionHeaderAttributes as `prop:${K}`]?: UaiAccordionHeader[K] };
+        "uai-action-bar": Omit<UaiActionBar, keyof UaiActionBarAttributes> & { [K in keyof UaiActionBar & keyof UaiActionBarAttributes]?: UaiActionBar[K] } & { [K in keyof UaiActionBar & keyof UaiActionBarAttributes as `attr:${K}`]?: UaiActionBarAttributes[K] } & { [K in keyof UaiActionBar & keyof UaiActionBarAttributes as `prop:${K}`]?: UaiActionBar[K] };
         "uai-autocomplete": Omit<UaiAutocomplete, keyof UaiAutocompleteAttributes> & { [K in keyof UaiAutocomplete & keyof UaiAutocompleteAttributes]?: UaiAutocomplete[K] } & { [K in keyof UaiAutocomplete & keyof UaiAutocompleteAttributes as `attr:${K}`]?: UaiAutocompleteAttributes[K] } & { [K in keyof UaiAutocomplete & keyof UaiAutocompleteAttributes as `prop:${K}`]?: UaiAutocomplete[K] };
         "uai-avatar": Omit<UaiAvatar, keyof UaiAvatarAttributes> & { [K in keyof UaiAvatar & keyof UaiAvatarAttributes]?: UaiAvatar[K] } & { [K in keyof UaiAvatar & keyof UaiAvatarAttributes as `attr:${K}`]?: UaiAvatarAttributes[K] } & { [K in keyof UaiAvatar & keyof UaiAvatarAttributes as `prop:${K}`]?: UaiAvatar[K] };
+        "uai-avatar-group": Omit<UaiAvatarGroup, keyof UaiAvatarGroupAttributes> & { [K in keyof UaiAvatarGroup & keyof UaiAvatarGroupAttributes]?: UaiAvatarGroup[K] } & { [K in keyof UaiAvatarGroup & keyof UaiAvatarGroupAttributes as `attr:${K}`]?: UaiAvatarGroupAttributes[K] } & { [K in keyof UaiAvatarGroup & keyof UaiAvatarGroupAttributes as `prop:${K}`]?: UaiAvatarGroup[K] };
         "uai-badge": Omit<UaiBadge, keyof UaiBadgeAttributes> & { [K in keyof UaiBadge & keyof UaiBadgeAttributes]?: UaiBadge[K] } & { [K in keyof UaiBadge & keyof UaiBadgeAttributes as `attr:${K}`]?: UaiBadgeAttributes[K] } & { [K in keyof UaiBadge & keyof UaiBadgeAttributes as `prop:${K}`]?: UaiBadge[K] };
         "uai-banner": Omit<UaiBanner, keyof UaiBannerAttributes> & { [K in keyof UaiBanner & keyof UaiBannerAttributes]?: UaiBanner[K] } & { [K in keyof UaiBanner & keyof UaiBannerAttributes as `attr:${K}`]?: UaiBannerAttributes[K] } & { [K in keyof UaiBanner & keyof UaiBannerAttributes as `prop:${K}`]?: UaiBanner[K] };
         "uai-bar-chart": Omit<UaiBarChart, keyof UaiBarChartAttributes> & { [K in keyof UaiBarChart & keyof UaiBarChartAttributes]?: UaiBarChart[K] } & { [K in keyof UaiBarChart & keyof UaiBarChartAttributes as `attr:${K}`]?: UaiBarChartAttributes[K] } & { [K in keyof UaiBarChart & keyof UaiBarChartAttributes as `prop:${K}`]?: UaiBarChart[K] };
@@ -22793,6 +23391,7 @@ declare namespace LocalJSX {
         "uai-chip-tag": Omit<UaiChipTag, keyof UaiChipTagAttributes> & { [K in keyof UaiChipTag & keyof UaiChipTagAttributes]?: UaiChipTag[K] } & { [K in keyof UaiChipTag & keyof UaiChipTagAttributes as `attr:${K}`]?: UaiChipTagAttributes[K] } & { [K in keyof UaiChipTag & keyof UaiChipTagAttributes as `prop:${K}`]?: UaiChipTag[K] };
         "uai-datepicker": Omit<UaiDatepicker, keyof UaiDatepickerAttributes> & { [K in keyof UaiDatepicker & keyof UaiDatepickerAttributes]?: UaiDatepicker[K] } & { [K in keyof UaiDatepicker & keyof UaiDatepickerAttributes as `attr:${K}`]?: UaiDatepickerAttributes[K] } & { [K in keyof UaiDatepicker & keyof UaiDatepickerAttributes as `prop:${K}`]?: UaiDatepicker[K] };
         "uai-dialog": Omit<UaiDialog, keyof UaiDialogAttributes> & { [K in keyof UaiDialog & keyof UaiDialogAttributes]?: UaiDialog[K] } & { [K in keyof UaiDialog & keyof UaiDialogAttributes as `attr:${K}`]?: UaiDialogAttributes[K] } & { [K in keyof UaiDialog & keyof UaiDialogAttributes as `prop:${K}`]?: UaiDialog[K] };
+        "uai-divider": Omit<UaiDivider, keyof UaiDividerAttributes> & { [K in keyof UaiDivider & keyof UaiDividerAttributes]?: UaiDivider[K] } & { [K in keyof UaiDivider & keyof UaiDividerAttributes as `attr:${K}`]?: UaiDividerAttributes[K] } & { [K in keyof UaiDivider & keyof UaiDividerAttributes as `prop:${K}`]?: UaiDivider[K] };
         "uai-dropdown": Omit<UaiDropdown, keyof UaiDropdownAttributes> & { [K in keyof UaiDropdown & keyof UaiDropdownAttributes]?: UaiDropdown[K] } & { [K in keyof UaiDropdown & keyof UaiDropdownAttributes as `attr:${K}`]?: UaiDropdownAttributes[K] } & { [K in keyof UaiDropdown & keyof UaiDropdownAttributes as `prop:${K}`]?: UaiDropdown[K] };
         "uai-emoji": Omit<UaiEmoji, keyof UaiEmojiAttributes> & { [K in keyof UaiEmoji & keyof UaiEmojiAttributes]?: UaiEmoji[K] } & { [K in keyof UaiEmoji & keyof UaiEmojiAttributes as `attr:${K}`]?: UaiEmojiAttributes[K] } & { [K in keyof UaiEmoji & keyof UaiEmojiAttributes as `prop:${K}`]?: UaiEmoji[K] };
         "uai-empty-state": Omit<UaiEmptyState, keyof UaiEmptyStateAttributes> & { [K in keyof UaiEmptyState & keyof UaiEmptyStateAttributes]?: UaiEmptyState[K] } & { [K in keyof UaiEmptyState & keyof UaiEmptyStateAttributes as `attr:${K}`]?: UaiEmptyStateAttributes[K] } & { [K in keyof UaiEmptyState & keyof UaiEmptyStateAttributes as `prop:${K}`]?: UaiEmptyState[K] };
@@ -22842,6 +23441,7 @@ declare namespace LocalJSX {
         "uai-table-row": Omit<UaiTableRow, keyof UaiTableRowAttributes> & { [K in keyof UaiTableRow & keyof UaiTableRowAttributes]?: UaiTableRow[K] } & { [K in keyof UaiTableRow & keyof UaiTableRowAttributes as `attr:${K}`]?: UaiTableRowAttributes[K] } & { [K in keyof UaiTableRow & keyof UaiTableRowAttributes as `prop:${K}`]?: UaiTableRow[K] };
         "uai-table-th": Omit<UaiTableTh, keyof UaiTableThAttributes> & { [K in keyof UaiTableTh & keyof UaiTableThAttributes]?: UaiTableTh[K] } & { [K in keyof UaiTableTh & keyof UaiTableThAttributes as `attr:${K}`]?: UaiTableThAttributes[K] } & { [K in keyof UaiTableTh & keyof UaiTableThAttributes as `prop:${K}`]?: UaiTableTh[K] };
         "uai-textarea": Omit<UaiTextarea, keyof UaiTextareaAttributes> & { [K in keyof UaiTextarea & keyof UaiTextareaAttributes]?: UaiTextarea[K] } & { [K in keyof UaiTextarea & keyof UaiTextareaAttributes as `attr:${K}`]?: UaiTextareaAttributes[K] } & { [K in keyof UaiTextarea & keyof UaiTextareaAttributes as `prop:${K}`]?: UaiTextarea[K] };
+        "uai-textarea-ai": Omit<UaiTextareaAi, keyof UaiTextareaAiAttributes> & { [K in keyof UaiTextareaAi & keyof UaiTextareaAiAttributes]?: UaiTextareaAi[K] } & { [K in keyof UaiTextareaAi & keyof UaiTextareaAiAttributes as `attr:${K}`]?: UaiTextareaAiAttributes[K] } & { [K in keyof UaiTextareaAi & keyof UaiTextareaAiAttributes as `prop:${K}`]?: UaiTextareaAi[K] };
         "uai-theme-provider": Omit<UaiThemeProvider, keyof UaiThemeProviderAttributes> & { [K in keyof UaiThemeProvider & keyof UaiThemeProviderAttributes]?: UaiThemeProvider[K] } & { [K in keyof UaiThemeProvider & keyof UaiThemeProviderAttributes as `attr:${K}`]?: UaiThemeProviderAttributes[K] } & { [K in keyof UaiThemeProvider & keyof UaiThemeProviderAttributes as `prop:${K}`]?: UaiThemeProvider[K] };
         "uai-toast": Omit<UaiToast, keyof UaiToastAttributes> & { [K in keyof UaiToast & keyof UaiToastAttributes]?: UaiToast[K] } & { [K in keyof UaiToast & keyof UaiToastAttributes as `attr:${K}`]?: UaiToastAttributes[K] } & { [K in keyof UaiToast & keyof UaiToastAttributes as `prop:${K}`]?: UaiToast[K] };
         "uai-toast-container": Omit<UaiToastContainer, keyof UaiToastContainerAttributes> & { [K in keyof UaiToastContainer & keyof UaiToastContainerAttributes]?: UaiToastContainer[K] } & { [K in keyof UaiToastContainer & keyof UaiToastContainerAttributes as `attr:${K}`]?: UaiToastContainerAttributes[K] } & { [K in keyof UaiToastContainer & keyof UaiToastContainerAttributes as `prop:${K}`]?: UaiToastContainer[K] };
@@ -22893,6 +23493,9 @@ declare module "@stencil/core" {
              * @deprecated Use `uai-avatar` for new UAI experiences. This component remains supported for existing consumers.
              */
             "bds-avatar": LocalJSX.IntrinsicElements["bds-avatar"] & JSXBase.HTMLAttributes<HTMLBdsAvatarElement>;
+            /**
+             * @deprecated Use uai-avatar-group with UaiThemeProvider for tokenized styling and micro size support.
+             */
             "bds-avatar-group": LocalJSX.IntrinsicElements["bds-avatar-group"] & JSXBase.HTMLAttributes<HTMLBdsAvatarGroupElement>;
             /**
              * @deprecated Use uai-badge with UaiThemeProvider for tokenized styling.
@@ -22968,6 +23571,9 @@ declare module "@stencil/core" {
             "bds-datepicker": LocalJSX.IntrinsicElements["bds-datepicker"] & JSXBase.HTMLAttributes<HTMLBdsDatepickerElement>;
             "bds-datepicker-period": LocalJSX.IntrinsicElements["bds-datepicker-period"] & JSXBase.HTMLAttributes<HTMLBdsDatepickerPeriodElement>;
             "bds-datepicker-single": LocalJSX.IntrinsicElements["bds-datepicker-single"] & JSXBase.HTMLAttributes<HTMLBdsDatepickerSingleElement>;
+            /**
+             * @deprecated Use uai-divider with UaiThemeProvider for tokenized styling.
+             */
             "bds-divider": LocalJSX.IntrinsicElements["bds-divider"] & JSXBase.HTMLAttributes<HTMLBdsDividerElement>;
             /**
              * @deprecated Use uai-dropdown with UaiThemeProvider for tokenized styling.
@@ -23184,6 +23790,12 @@ declare module "@stencil/core" {
              */
             "uai-accordion-header": LocalJSX.IntrinsicElements["uai-accordion-header"] & JSXBase.HTMLAttributes<HTMLUaiAccordionHeaderElement>;
             /**
+             * Adaptive action bar for long forms and multi-step flows. Floats fixed at the bottom of the viewport while content
+             * remains below, and docks seamlessly into its reserved footer container at the end of the paper.
+             * Wrap the app in UaiThemeProvider.
+             */
+            "uai-action-bar": LocalJSX.IntrinsicElements["uai-action-bar"] & JSXBase.HTMLAttributes<HTMLUaiActionBarElement>;
+            /**
              * Field to choose from a long list by typing to search it. With selectionType "single" (default) the person picks one
              * option and the field shows its label; with "multiple" the options are checkboxes and the field shows how many are
              * checked. It takes part in native forms: give it a name to submit the value (each checked value in a multiple
@@ -23199,6 +23811,12 @@ declare module "@stencil/core" {
              * or `openUpload` only when the avatar itself changes the photo. Wrap the app in UaiThemeProvider.
              */
             "uai-avatar": LocalJSX.IntrinsicElements["uai-avatar"] & JSXBase.HTMLAttributes<HTMLUaiAvatarElement>;
+            /**
+             * Overlapping horizontal stack of up to five UaiAvatar items with an overflow counter pill (+N).
+             * Preserves the bds-avatar-group contract with UAI semantic tokens and adds the micro size.
+             * Wrap the app in UaiThemeProvider.
+             */
+            "uai-avatar-group": LocalJSX.IntrinsicElements["uai-avatar-group"] & JSXBase.HTMLAttributes<HTMLUaiAvatarGroupElement>;
             /**
              * Passive status, icon or count indicator. Use for supplementary information;
              * pair with an explanatory label; avoid using color alone to convey meaning.
@@ -23296,6 +23914,11 @@ declare module "@stencil/core" {
              * avoid it for long forms or rich content (use uai-modal) or non-blocking notices (use uai-banner or uai-toast).
              */
             "uai-dialog": LocalJSX.IntrinsicElements["uai-dialog"] & JSXBase.HTMLAttributes<HTMLUaiDialogElement>;
+            /**
+             * Visual separator between content sections using semantic UAI border tokens.
+             * Preserves the bds-divider orientation and styleType contract. Wrap the app in UaiThemeProvider.
+             */
+            "uai-divider": LocalJSX.IntrinsicElements["uai-divider"] & JSXBase.HTMLAttributes<HTMLUaiDividerElement>;
             /**
              * Floating panel opened by an activator, with an optional fixed header, a scrollable body and an optional fixed footer.
              * Use for filters, pickers and short forms next to a trigger; pair with uai-button as the activator and
@@ -23587,6 +24210,12 @@ declare module "@stencil/core" {
              * Wrap the app in UaiThemeProvider.
              */
             "uai-textarea": LocalJSX.IntrinsicElements["uai-textarea"] & JSXBase.HTMLAttributes<HTMLUaiTextareaElement>;
+            /**
+             * Conversational multiline composer for AI chat modules (such as Blip Brain).
+             * Unifies the editable textarea, leading actions slot, and adaptive send button inside a single radius/xl container.
+             * Wrap the app in UaiThemeProvider.
+             */
+            "uai-textarea-ai": LocalJSX.IntrinsicElements["uai-textarea-ai"] & JSXBase.HTMLAttributes<HTMLUaiTextareaAiElement>;
             /**
              * Theme root for UAI components. Wrap the app (or an area with another theme) in it with theme="light" or "dark".
              * It sets data-uai-theme and the --uai-* tokens from blip-tokens, and does not change the layout (display: contents).

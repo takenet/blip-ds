@@ -3,11 +3,11 @@ import { isUaiIcon } from '../../globals/uai-icons';
 import { warnLegacyValue } from '../../utils/deprecation';
 
 export type UaiBadgeShape = 'circle' | 'triangle' | 'triangle-reverse' | 'polygon' | 'square';
-export type UaiBadgeColor = 'system' | 'danger' | 'warning' | 'success' | 'neutral';
+export type UaiBadgeColor = 'danger' | 'warning' | 'success' | 'neutral';
 export type UaiBadgeType = 'status' | 'icon' | 'number' | 'empty';
 
 const SHAPES: readonly UaiBadgeShape[] = ['circle', 'triangle', 'triangle-reverse', 'polygon', 'square'];
-const COLORS: readonly UaiBadgeColor[] = ['system', 'danger', 'warning', 'success', 'neutral'];
+const COLORS: readonly UaiBadgeColor[] = ['danger', 'warning', 'success', 'neutral'];
 
 const supported = <T extends string>(prop: string, value: string, values: readonly T[], fallback: T): T => {
   const known = values.find((candidate) => candidate === value);
@@ -26,8 +26,8 @@ const supported = <T extends string>(prop: string, value: string, values: readon
   shadow: true,
 })
 export class UaiBadge {
-  /** Semantic color: system, danger, warning, success or neutral. Use for status; pair with a label; avoid arbitrary colors. */
-  @Prop() color?: string = 'system';
+  /** Semantic color: danger, warning, success or neutral. Use for status; pair with a label; avoid arbitrary colors. */
+  @Prop() color?: string = 'neutral';
 
   /** Indicator shape. Use for status, icon or empty badges; pair with color; avoid expecting numeric capsules to change shape. */
   @Prop() shape?: UaiBadgeShape = 'circle';
@@ -49,7 +49,7 @@ export class UaiBadge {
 
   render(): HTMLElement {
     const shape = supported('shape', this.shape, SHAPES, 'circle');
-    const color = supported('color', this.color, COLORS, 'system');
+    const color = supported('color', this.color, COLORS, 'neutral');
     const hasNumber = this.number !== null && this.number !== undefined;
     const type: UaiBadgeType = hasNumber ? (this.number === 0 ? 'empty' : 'number') : this.icon ? 'icon' : 'status';
     const compactIcon = shape === 'triangle' || shape === 'triangle-reverse' || shape === 'polygon';

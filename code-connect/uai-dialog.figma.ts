@@ -25,9 +25,7 @@ const attrs = [
   ` message={${str(message)}}`,
 ].join('');
 
-const secondaryLine = showSecondaryAction
-  ? '\n  <UaiButton slot="actions" variant="outline">Voltar</UaiButton>'
-  : '';
+const secondaryLine = showSecondaryAction ? '\n  <UaiButton slot="actions" variant="outline">Voltar</UaiButton>' : '';
 
 export default {
   example: figma.code`<UaiDialog${attrs}>${secondaryLine}

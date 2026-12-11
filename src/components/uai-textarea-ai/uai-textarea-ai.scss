@@ -1,0 +1,137 @@
+@use '../../globals/helpers' as *;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.textarea-ai {
+  --textarea-ai-border: var(--uai-border-input, #{$uai-border-input});
+  --textarea-ai-halo: color-mix(
+    in srgb,
+    var(--uai-border-ring, #{$uai-border-ring}) calc(var(--uai-opacity-focus-ring, #{$uai-opacity-focus-ring}) * 100%),
+    transparent
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
+  font-family: var(--uai-font-family-sans, #{$uai-font-family-sans}), sans-serif;
+
+  &__label {
+    padding-left: var(--uai-spacing-xs, #{$uai-spacing-xs});
+    color: var(--uai-content-primary, #{$uai-content-primary});
+    font-size: var(--uai-caption-font-size, #{$uai-caption-font-size});
+    font-weight: var(--uai-font-weight-medium, #{$uai-font-weight-medium});
+    line-height: var(--uai-caption-line-height, #{$uai-caption-line-height});
+  }
+
+  &__container {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--uai-spacing-sm, #{$uai-spacing-sm});
+    width: 100%;
+    padding: var(--uai-spacing-md, #{$uai-spacing-md});
+    border: var(--uai-border-width-default, #{$uai-border-width-default}) solid var(--textarea-ai-border);
+    border-radius: var(--uai-radius-xl, #{$uai-radius-xl});
+    background-color: var(--uai-surface-paper, #{$uai-surface-paper});
+    @include uai-transition(border-color box-shadow);
+
+    &:hover:not(:focus-within) {
+      --textarea-ai-border: var(--uai-content-secondary, #{$uai-content-secondary});
+    }
+
+    &:focus-within {
+      --textarea-ai-border: var(--uai-border-ring, #{$uai-border-ring});
+      box-shadow: 0 0 0 var(--uai-border-width-thick, #{$uai-border-width-thick}) var(--textarea-ai-halo);
+    }
+
+    @media (forced-colors: active) {
+      &:focus-within {
+        box-shadow: none;
+        outline: var(--uai-border-width-thick, #{$uai-border-width-thick}) solid CanvasText;
+      }
+    }
+  }
+
+  &__input {
+    width: 100%;
+    padding: var(--uai-spacing-none, #{$uai-spacing-none});
+    border: var(--uai-border-width-none, #{$uai-border-width-none});
+    background: transparent;
+    color: var(--uai-content-primary, #{$uai-content-primary});
+    font-family: inherit;
+    font-size: var(--uai-body-base-font-size, #{$uai-body-base-font-size});
+    font-weight: var(--uai-font-weight-regular, #{$uai-font-weight-regular});
+    line-height: var(--uai-body-base-line-height, #{$uai-body-base-line-height});
+    outline: none;
+    resize: none;
+
+    &::placeholder {
+      color: var(--uai-content-placeholder, #{$uai-content-placeholder});
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--uai-spacing-sm, #{$uai-spacing-sm});
+    width: 100%;
+  }
+
+  &__actions-left {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
+  }
+
+  &__message {
+    padding-left: var(--uai-spacing-xs, #{$uai-spacing-xs});
+    color: var(--uai-content-secondary, #{$uai-content-secondary});
+    font-size: var(--uai-caption-font-size, #{$uai-caption-font-size});
+    line-height: var(--uai-caption-line-height, #{$uai-caption-line-height});
+  }
+
+  &--error {
+    --textarea-ai-border: var(--uai-feedback-error, #{$uai-feedback-error});
+    --textarea-ai-halo: color-mix(
+      in srgb,
+      var(--uai-feedback-error, #{$uai-feedback-error})
+        calc(var(--uai-opacity-focus-ring, #{$uai-opacity-focus-ring}) * 100%),
+      transparent
+    );
+
+    .textarea-ai__label,
+    .textarea-ai__message {
+      color: var(--uai-feedback-error, #{$uai-feedback-error});
+    }
+
+    .textarea-ai__container:hover:not(:focus-within),
+    .textarea-ai__container:focus-within {
+      --textarea-ai-border: var(--uai-feedback-error, #{$uai-feedback-error});
+    }
+  }
+
+  &--disabled {
+    --textarea-ai-border: var(--uai-border-default, #{$uai-border-default});
+
+    .textarea-ai__label,
+    .textarea-ai__message,
+    .textarea-ai__input,
+    .textarea-ai__input::placeholder {
+      color: var(--uai-content-disabled, #{$uai-content-disabled});
+    }
+
+    .textarea-ai__container,
+    .textarea-ai__container:hover:not(:focus-within) {
+      --textarea-ai-border: var(--uai-border-default, #{$uai-border-default});
+      background-color: var(--uai-surface-muted, #{$uai-surface-muted});
+    }
+
+    .textarea-ai__actions-left {
+      opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
+      pointer-events: none;
+    }
+  }
+}
