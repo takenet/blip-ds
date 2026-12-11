@@ -307,6 +307,15 @@ export class UaiSelectChips {
     }
   }
 
+  componentDidRender(): void {
+    if (Build.isBrowser && this.isOpen && this.overlay && !this.overlay.isOpen) {
+      this.overlay.open();
+    }
+    if (Build.isBrowser && this.isOpen) {
+      this.overlay?.update();
+    }
+  }
+
   disconnectedCallback(): void {
     this.observer?.disconnect();
     this.overlay?.destroy();
@@ -501,9 +510,6 @@ export class UaiSelectChips {
     if (this.effectiveDisabled || this.isOpen) return;
     this.isOpen = true;
     this.activeIndex = -1;
-    if (Build.isBrowser && this.overlay && !this.overlay.isOpen) {
-      this.overlay.open();
-    }
   }
 
   private close(reason?: UaiOverlayCloseReason): void {
@@ -548,23 +554,43 @@ export class UaiSelectChips {
     this.uaiSelectChipsInput.emit(inputEvent);
   };
 
+  private moveActiveIndex(step: 1 | -1, filtered: UaiSelectChipsOption[], hasCreateRow: boolean): void {
+    const totalRows = filtered.length + (hasCreateRow ? 1 : 0);
+    if (totalRows === 0) {
+      this.activeIndex = -1;
+      return;
+    }
+
+    const isEnabledRow = (index: number): boolean =>
+      index === filtered.length ? hasCreateRow : !filtered[index]?.disabled;
+
+    let candidate = this.activeIndex;
+    for (let tried = 0; tried < totalRows; tried += 1) {
+      candidate = candidate < 0 ? (step === 1 ? 0 : totalRows - 1) : (candidate + step + totalRows) % totalRows;
+      if (isEnabledRow(candidate)) {
+        this.activeIndex = candidate;
+        return;
+      }
+    }
+    this.activeIndex = -1;
+  }
+
   private handleKeyDown = (event: KeyboardEvent): void => {
     if (this.effectiveDisabled) return;
     const filtered = this.filteredOptions;
     const hasCreateRow = this.canCreateCurrentValue;
-    const totalRows = filtered.length + (hasCreateRow ? 1 : 0);
 
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       if (!this.isOpen) this.open();
-      if (totalRows > 0) this.activeIndex = (this.activeIndex + 1) % totalRows;
+      this.moveActiveIndex(1, filtered, hasCreateRow);
       return;
     }
 
     if (event.key === 'ArrowUp') {
       event.preventDefault();
       if (!this.isOpen) this.open();
-      if (totalRows > 0) this.activeIndex = (this.activeIndex - 1 + totalRows) % totalRows;
+      this.moveActiveIndex(-1, filtered, hasCreateRow);
       return;
     }
 
@@ -704,6 +730,9 @@ export class UaiSelectChips {
                 aria-expanded={String(this.isOpen)}
                 aria-controls={listId}
                 aria-autocomplete="list"
+                aria-activedescendant={
+                  this.isOpen && this.activeIndex >= 0 ? `${this.selectId}-option-${this.activeIndex}` : undefined
+                }
                 aria-invalid={hasDanger ? 'true' : undefined}
                 aria-describedby={messageId}
                 aria-label={!this.label ? this.ariaLabel || this.placeholder || undefined : undefined}
@@ -753,6 +782,7 @@ export class UaiSelectChips {
             {filtered.map((option, index) => (
               <li
                 key={String(option.value)}
+                id={`${this.selectId}-option-${index}`}
                 class={{
                   option: true,
                   'option--active': index === this.activeIndex,
@@ -760,6 +790,7 @@ export class UaiSelectChips {
                 }}
                 part="select-option"
                 role="option"
+                aria-selected={index === this.activeIndex ? 'true' : 'false'}
                 aria-disabled={option.disabled ? 'true' : undefined}
                 onMouseDown={(event) => {
                   event.preventDefault();
@@ -779,6 +810,7 @@ export class UaiSelectChips {
 
             {hasCreateRow && (
               <li
+                id={`${this.selectId}-option-${filtered.length}`}
                 class={{
                   option: true,
                   'option--create': true,
@@ -786,6 +818,7 @@ export class UaiSelectChips {
                 }}
                 part="select-option"
                 role="option"
+                aria-selected={this.activeIndex === filtered.length ? 'true' : 'false'}
                 onMouseDown={(event) => {
                   event.preventDefault();
                   this.addChipsFromText((this.value || '').trim());

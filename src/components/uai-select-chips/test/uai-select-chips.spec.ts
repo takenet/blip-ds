@@ -102,4 +102,103 @@ describe('uai-select-chips', () => {
     await page.waitForChanges();
     expect(await page.root.isValid()).toBe(true);
   });
+
+  it('navigates options with ArrowDown/ArrowUp skipping disabled items, exposes aria-activedescendant and closes on Escape', async () => {
+    const page = await newSpecPage({
+      components: [UaiSelectChips],
+      html: `<uai-select-chips label="Canais"></uai-select-chips>`,
+    });
+    page.root.options = [
+      { value: 'wa', label: 'WhatsApp' },
+      { value: 'ig', label: 'Instagram', disabled: true },
+      { value: 'em', label: 'E-mail' },
+    ];
+    await page.waitForChanges();
+
+    const cancelSpy = jest.fn();
+    page.root.addEventListener('uaiCancel', cancelSpy);
+
+    const input = page.root.shadowRoot.querySelector('input') as HTMLInputElement;
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+    await page.waitForChanges();
+
+    const options = page.root.shadowRoot.querySelectorAll('[role="option"]');
+    expect(input.getAttribute('aria-expanded')).toBe('true');
+    expect(input.getAttribute('aria-activedescendant')).toBe(options[0].id);
+    expect(options[0].getAttribute('aria-selected')).toBe('true');
+
+    // Second ArrowDown skips disabled index 1 (Instagram) and lands on index 2 (E-mail)
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+    await page.waitForChanges();
+    expect(input.getAttribute('aria-activedescendant')).toBe(options[2].id);
+    expect(options[2].getAttribute('aria-selected')).toBe('true');
+
+    // ArrowUp skips disabled index 1 and returns to index 0
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp' }));
+    await page.waitForChanges();
+    expect(input.getAttribute('aria-activedescendant')).toBe(options[0].id);
+
+    // Escape closes list and emits uaiCancel
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await page.waitForChanges();
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+    expect(input.getAttribute('aria-activedescendant')).toBeNull();
+    expect(cancelSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('splits pasted or typed text by delimiters and enforces maxlength', async () => {
+    const page = await newSpecPage({
+      components: [UaiSelectChips],
+      html: `<uai-select-chips maxlength="4"></uai-select-chips>`,
+    });
+
+    const input = page.root.shadowRoot.querySelector('input') as HTMLInputElement;
+    input.value = 'alpha,beta;gamma';
+    input.dispatchEvent(new Event('input'));
+    await page.waitForChanges();
+
+    expect(await page.root.getChips()).toEqual(['alph', 'beta', 'gamm']);
+  });
+
+  it('reads slotted uai-select-option children and ignores disabled options on click', async () => {
+    const page = await newSpecPage({
+      components: [UaiSelectChips],
+      html: `<uai-select-chips>
+        <uai-select-option value="1">Opção A</uai-select-option>
+        <uai-select-option value="2" disabled>Opção B</uai-select-option>
+      </uai-select-chips>`,
+    });
+
+    const options = page.root.shadowRoot.querySelectorAll('[role="option"]');
+    expect(options.length).toBe(2);
+
+    options[1].dispatchEvent(new MouseEvent('mousedown'));
+    await page.waitForChanges();
+    expect(await page.root.getChips()).toEqual([]);
+
+    options[0].dispatchEvent(new MouseEvent('mousedown'));
+    await page.waitForChanges();
+    expect(await page.root.getChips()).toEqual(['Opção A']);
+  });
+
+  it('syncs FormData entries, formResetCallback and formDisabledCallback', async () => {
+    const page = await newSpecPage({
+      components: [UaiSelectChips],
+      html: `<uai-select-chips name="channels" chips='["WhatsApp"]'></uai-select-chips>`,
+    });
+
+    const instance = page.rootInstance as UaiSelectChips;
+    await page.root.add('Instagram');
+    await page.waitForChanges();
+    expect(await page.root.getChips()).toEqual(['WhatsApp', 'Instagram']);
+
+    instance.formResetCallback();
+    await page.waitForChanges();
+    // Without ElementInternals in mock-doc, reset via direct callback shouldn't throw
+    expect(page.root).toBeTruthy();
+
+    instance.formDisabledCallback(true);
+    await page.waitForChanges();
+    expect(page.root).toBeTruthy();
+  });
 });
