@@ -86,9 +86,56 @@ describe('uai-slider', () => {
 
     expect(listener).toHaveBeenCalledTimes(1);
     expect(listener.mock.calls[0][0].detail).toEqual([80, 80]);
+    expect(inputs[0].value).toBe('80');
+
+    inputs[1].value = '40';
+    inputs[1].dispatchEvent(new Event('input', { bubbles: true }));
+    await page.waitForChanges();
+
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect(listener.mock.calls[1][0].detail).toEqual([80, 80]);
+    expect(inputs[1].value).toBe('80');
 
     const headerVal = page.root.shadowRoot.querySelector('.slider__header-value');
     expect(headerVal.textContent).toBe('80 – 80');
+  });
+
+  it('elevates start input z-index when both range thumbs coincide at max', async () => {
+    const page = await newSpecPage({
+      components: [UaiSlider],
+      html: '<uai-slider type="range" min="0" max="100" step="10"></uai-slider>',
+    });
+    page.rootInstance.value = [100, 100];
+    await page.waitForChanges();
+
+    const startInput = page.root.shadowRoot.querySelector('.slider__input--start') as HTMLInputElement;
+    expect(startInput.classList.contains('slider__input--top')).toBe(true);
+  });
+
+  it('localizes accessible names via language prop and exposes aria-valuetext without redundant aria-value* attrs', async () => {
+    const options = JSON.stringify([
+      { value: 0, name: 'Basic' },
+      { value: 1, name: 'Pro', tooltip: 'Pro plan' },
+    ]);
+    const singlePage = await newSpecPage({
+      components: [UaiSlider],
+      html: `<uai-slider value="1" language="en_US" data-markers='${options}'></uai-slider>`,
+    });
+    const singleInput = singlePage.root.shadowRoot.querySelector('input[type="range"]') as HTMLInputElement;
+    expect(singleInput.getAttribute('aria-valuetext')).toBe('Pro plan');
+    expect(singleInput.hasAttribute('aria-valuemin')).toBe(false);
+    expect(singleInput.hasAttribute('aria-valuemax')).toBe(false);
+    expect(singleInput.hasAttribute('aria-valuenow')).toBe(false);
+
+    const rangePage = await newSpecPage({
+      components: [UaiSlider],
+      html: '<uai-slider type="range" language="en_US" aria-label="Price"></uai-slider>',
+    });
+    const rangeInputs = rangePage.root.shadowRoot.querySelectorAll('input[type="range"]') as NodeListOf<HTMLInputElement>;
+    expect(rangeInputs[0].getAttribute('aria-label')).toBe('Price minimum');
+    expect(rangeInputs[1].getAttribute('aria-label')).toBe('Price maximum');
+    expect(rangeInputs[0].getAttribute('aria-valuetext')).toBe('20');
+    expect(rangeInputs[1].getAttribute('aria-valuetext')).toBe('80');
   });
 
   it('hides active range bar in no-linear mode and blocks interaction when disabled', async () => {

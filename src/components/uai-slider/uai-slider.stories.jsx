@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { UaiSlider } from '../../../blip-ds-react/dist/components';
-import { withUaiTheme } from '../../../.storybook/uai-decorators';
+import { UaiSlider, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
 import DocumentationTemplate from './uai-slider.mdx';
 
 export default {
@@ -12,10 +11,20 @@ export default {
     docs: { page: DocumentationTemplate },
   },
   decorators: [
-    withUaiTheme({
-      maxWidth: 'var(--uai-width-dialog)',
-      style: { paddingTop: 'var(--uai-spacing-xl)' },
-    }),
+    (Story, context) => (
+      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
+        <div
+          style={{
+            width: '100%',
+            boxSizing: 'border-box',
+            maxWidth: 'var(--uai-width-dialog)',
+            paddingTop: 'var(--uai-spacing-xl)',
+          }}
+        >
+          <Story />
+        </div>
+      </UaiThemeProvider>
+    ),
   ],
 };
 

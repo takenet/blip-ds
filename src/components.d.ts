@@ -128,7 +128,7 @@ import { UaiSectionTitleHeadingTag } from "./components/uai-section-title/uai-se
 import { UaiSelectChange, UaiSelectOptionData, UaiSelectSize, UaiSelectValue } from "./components/uai-select/uai-select";
 import { UaiSelectChipsChange, UaiSelectChipsChipsChange, UaiSelectChipsLanguage, UaiSelectChipsOption, UaiSelectChipsPosition, UaiSelectChipsSize, UaiSelectChipsType } from "./components/uai-select-chips/uai-select-chips";
 import { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
-import { UaiSliderChangeDetail, UaiSliderStepOption, UaiSliderType, UaiSliderValue } from "./components/uai-slider/uai-slider-interface";
+import { UaiSliderChangeDetail, UaiSliderLanguage, UaiSliderStepOption, UaiSliderType, UaiSliderValue } from "./components/uai-slider/uai-slider-interface";
 import { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
 import { UaiStepOrientation, UaiStepSize } from "./components/uai-step/uai-step";
 import { UaiStepperSize } from "./components/uai-stepper/uai-stepper";
@@ -264,7 +264,7 @@ export { UaiSectionTitleHeadingTag } from "./components/uai-section-title/uai-se
 export { UaiSelectChange, UaiSelectOptionData, UaiSelectSize, UaiSelectValue } from "./components/uai-select/uai-select";
 export { UaiSelectChipsChange, UaiSelectChipsChipsChange, UaiSelectChipsLanguage, UaiSelectChipsOption, UaiSelectChipsPosition, UaiSelectChipsSize, UaiSelectChipsType } from "./components/uai-select-chips/uai-select-chips";
 export { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
-export { UaiSliderChangeDetail, UaiSliderStepOption, UaiSliderType, UaiSliderValue } from "./components/uai-slider/uai-slider-interface";
+export { UaiSliderChangeDetail, UaiSliderLanguage, UaiSliderStepOption, UaiSliderType, UaiSliderValue } from "./components/uai-slider/uai-slider-interface";
 export { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
 export { UaiStepOrientation, UaiStepSize } from "./components/uai-step/uai-step";
 export { UaiStepperSize } from "./components/uai-stepper/uai-stepper";
@@ -3365,6 +3365,9 @@ export namespace Components {
          */
         "width"?: string;
     }
+    /**
+     * @deprecated Use uai-slider with UaiThemeProvider for tokenized styling.
+     */
     interface BdsSlider {
         /**
           * Data Markers, prop to select ype of markers.
@@ -8140,6 +8143,11 @@ export namespace Components {
          */
         "label"?: boolean;
         /**
+          * Language used for built-in accessible labels such as range minimum and maximum suffixes. Use "pt_BR", "en_US", or "es_ES" to match the surrounding application locale. Pair with type="range" or default fallback accessible names. Avoid unsupported locale codes.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiSliderLanguage;
+        /**
           * Displays discrete step tick marks below the rail. Use when users benefit from visual anchors along the scale. Pair with step or dataMarkers so tick count stays legible. Avoid enabling on dense scales with dozens of steps.
           * @default false
          */
@@ -10769,6 +10777,9 @@ declare global {
     interface HTMLBdsSliderElementEventMap {
         "bdsChange": any;
     }
+    /**
+     * @deprecated Use uai-slider with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsSliderElement extends Components.BdsSlider, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsSliderElementEventMap>(type: K, listener: (this: HTMLBdsSliderElement, ev: BdsSliderCustomEvent<HTMLBdsSliderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -16137,6 +16148,9 @@ declare namespace LocalJSX {
          */
         "width"?: string;
     }
+    /**
+     * @deprecated Use uai-slider with UaiThemeProvider for tokenized styling.
+     */
     interface BdsSlider {
         /**
           * Data Markers, prop to select ype of markers.
@@ -21007,6 +21021,11 @@ declare namespace LocalJSX {
          */
         "label"?: boolean;
         /**
+          * Language used for built-in accessible labels such as range minimum and maximum suffixes. Use "pt_BR", "en_US", or "es_ES" to match the surrounding application locale. Pair with type="range" or default fallback accessible names. Avoid unsupported locale codes.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiSliderLanguage;
+        /**
           * Displays discrete step tick marks below the rail. Use when users benefit from visual anchors along the scale. Pair with step or dataMarkers so tick count stays legible. Avoid enabling on dense scales with dozens of steps.
           * @default false
          */
@@ -23698,6 +23717,7 @@ declare namespace LocalJSX {
         "showTooltip": boolean;
         "name": string;
         "ariaLabel": string;
+        "language": UaiSliderLanguage;
         "dataTest": string;
     }
     interface UaiSparklineAttributes {
@@ -24330,6 +24350,9 @@ declare module "@stencil/core" {
              * @deprecated Use uai-skeleton with UaiThemeProvider for tokenized styling.
              */
             "bds-skeleton": LocalJSX.IntrinsicElements["bds-skeleton"] & JSXBase.HTMLAttributes<HTMLBdsSkeletonElement>;
+            /**
+             * @deprecated Use uai-slider with UaiThemeProvider for tokenized styling.
+             */
             "bds-slider": LocalJSX.IntrinsicElements["bds-slider"] & JSXBase.HTMLAttributes<HTMLBdsSliderElement>;
             /**
              * @deprecated Use uai-step inside uai-stepper for tokenized styling and accessible list semantics.

@@ -1,5 +1,17 @@
 import { Component, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
-import { UaiSliderChangeDetail, UaiSliderStepOption, UaiSliderType, UaiSliderValue } from './uai-slider-interface';
+import {
+  UaiSliderChangeDetail,
+  UaiSliderLanguage,
+  UaiSliderStepOption,
+  UaiSliderType,
+  UaiSliderValue,
+} from './uai-slider-interface';
+
+const SLIDER_LABELS: Record<UaiSliderLanguage, { defaultLabel: string; min: string; max: string }> = {
+  pt_BR: { defaultLabel: 'Slider', min: 'mínimo', max: 'máximo' },
+  en_US: { defaultLabel: 'Slider', min: 'minimum', max: 'maximum' },
+  es_ES: { defaultLabel: 'Control deslizante', min: 'mínimo', max: 'máximo' },
+};
 
 /**
  * Horizontal slider control for selecting a single value or a numeric range.
@@ -147,6 +159,14 @@ export class UaiSlider {
    * Avoid leaving the slider without either headerLabel or ariaLabel.
    */
   @Prop({ attribute: 'aria-label' }) ariaLabel: string = null;
+
+  /**
+   * Language used for built-in accessible labels such as range minimum and maximum suffixes.
+   * Use "pt_BR", "en_US", or "es_ES" to match the surrounding application locale.
+   * Pair with type="range" or default fallback accessible names.
+   * Avoid unsupported locale codes.
+   */
+  @Prop() language?: UaiSliderLanguage = 'pt_BR';
 
   /**
    * Test selector forwarded as data-test on the primary range input.
@@ -315,6 +335,10 @@ export class UaiSlider {
     const [curStart, curEnd] = this.rangeValues;
     const nextStart = thumb === 'start' ? Math.min(raw, curEnd) : curStart;
     const nextEnd = thumb === 'end' ? Math.max(raw, curStart) : curEnd;
+    const next = thumb === 'start' ? nextStart : nextEnd;
+    if (target.value !== String(next)) {
+      target.value = String(next);
+    }
     this.activeThumb = thumb;
     this.rangeValues = [nextStart, nextEnd];
     this.value = [nextStart, nextEnd];
@@ -353,7 +377,12 @@ export class UaiSlider {
     const step = this.getEffectiveStep();
     const isRange = this.type === 'range';
     const isNoLinear = this.type === 'no-linear';
-    const accessibleName = this.ariaLabel || this.headerLabel || 'Slider';
+    const labels = SLIDER_LABELS[this.language] ?? SLIDER_LABELS.pt_BR;
+    const accessibleName = this.ariaLabel || this.headerLabel || labels.defaultLabel;
+    const startOnTop =
+      isRange &&
+      this.rangeValues[0] === this.rangeValues[1] &&
+      (this.rangeValues[0] === max || this.activeThumb === 'start');
 
     const startPercent = isRange ? this.toPercent(this.rangeValues[0]) : 0;
     const endPercent = isRange ? this.toPercent(this.rangeValues[1]) : this.toPercent(this.singleValue);
@@ -436,17 +465,19 @@ export class UaiSlider {
                 <input
                   key="input-start"
                   type="range"
-                  class="slider__input slider__input--start"
+                  class={{
+                    slider__input: true,
+                    'slider__input--start': true,
+                    'slider__input--top': startOnTop,
+                  }}
                   name={this.name ? `${this.name}-start` : undefined}
                   min={`${min}`}
                   max={`${max}`}
                   step={`${step}`}
                   value={`${this.rangeValues[0]}`}
                   disabled={this.disabled}
-                  aria-label={`${accessibleName} mínimo`}
-                  aria-valuemin={min}
-                  aria-valuemax={max}
-                  aria-valuenow={this.rangeValues[0]}
+                  aria-label={`${accessibleName} ${labels.min}`}
+                  aria-valuetext={this.getTooltipLabel(this.rangeValues[0])}
                   data-test={this.dataTest ? `${this.dataTest}-start` : undefined}
                   onInput={this.handleRangeInput('start')}
                   onPointerDown={this.handlePointerDown('start')}
@@ -463,10 +494,8 @@ export class UaiSlider {
                   step={`${step}`}
                   value={`${this.rangeValues[1]}`}
                   disabled={this.disabled}
-                  aria-label={`${accessibleName} máximo`}
-                  aria-valuemin={min}
-                  aria-valuemax={max}
-                  aria-valuenow={this.rangeValues[1]}
+                  aria-label={`${accessibleName} ${labels.max}`}
+                  aria-valuetext={this.getTooltipLabel(this.rangeValues[1])}
                   data-test={this.dataTest ? `${this.dataTest}-end` : undefined}
                   onInput={this.handleRangeInput('end')}
                   onPointerDown={this.handlePointerDown('end')}
@@ -499,9 +528,7 @@ export class UaiSlider {
                   value={`${this.singleValue}`}
                   disabled={this.disabled}
                   aria-label={accessibleName}
-                  aria-valuemin={min}
-                  aria-valuemax={max}
-                  aria-valuenow={this.singleValue}
+                  aria-valuetext={this.getTooltipLabel(this.singleValue)}
                   data-test={this.dataTest}
                   onInput={this.handleSingleInput}
                   onPointerDown={this.handlePointerDown('end')}

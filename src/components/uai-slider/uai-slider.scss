@@ -135,6 +135,11 @@
 
 .slider--range .slider__input {
   pointer-events: none;
+  z-index: 1;
+
+  &.slider__input--top {
+    z-index: 2;
+  }
 
   &::-webkit-slider-thumb {
     width: var(--uai-sizing-md, #{$uai-sizing-md});

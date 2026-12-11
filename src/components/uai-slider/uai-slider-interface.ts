@@ -1,5 +1,7 @@
 export type UaiSliderType = 'fill' | 'range' | 'no-linear';
 
+export type UaiSliderLanguage = 'pt_BR' | 'en_US' | 'es_ES';
+
 export interface UaiSliderStepOption {
   value: number;
   name: string;
