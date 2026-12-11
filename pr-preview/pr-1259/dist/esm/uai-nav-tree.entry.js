@@ -1,0 +1,108 @@
+import { r as registerInstance, c as createEvent, t as transformTag, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
+import { i as isTag } from './tag-name-rZFUllgd.js';
+import { h as handleTreeKey, N as NavTreeHeader } from './uai-nav-tree-keyboard-QKH8LeRb.js';
+
+const uaiNavTreeCss = () => `:host{display:block;width:100%}:host([hidden]){display:none}.header{position:relative;display:-ms-flexbox;display:flex;-webkit-box-sizing:border-box;box-sizing:border-box;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem);width:100%;min-height:var(--uai-sizing-2xl, 2.5rem);padding:var(--uai-spacing-2xs, 0.25rem) var(--uai-spacing-sm, 0.75rem);border-radius:var(--uai-radius-md, 0.5rem);color:var(--uai-content-primary, #242729);font-family:var(--uai-font-family-sans, Figtree), sans-serif;text-decoration:none;cursor:pointer;-webkit-transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.header{-webkit-transition:none;transition:none}}.header:focus-visible{outline:var(--uai-border-width-thick, 2px) solid var(--uai-border-ring, #242729);outline-offset:var(--uai-spacing-3xs, 0.125rem)}.header:hover{background-color:var(--uai-overlay-hover, rgba(0, 0, 0, 0.08))}.header:active{background-color:var(--uai-overlay-pressed, rgba(0, 0, 0, 0.16))}.header--selected{background-color:var(--uai-surface-muted, #f2f3f3);color:var(--uai-content-primary, #242729)}.header--loading{cursor:progress}.header--disable{color:var(--uai-content-disabled, #848e94);cursor:not-allowed}.header--disable:hover,.header--disable:active{background-color:transparent}.header--icon-only{-ms-flex-pack:center;justify-content:center;width:var(--uai-sizing-2xl, 2.5rem);padding:0}.header__icon{--uai-icon-size:var(--uai-sizing-md, 1.25rem);-ms-flex-negative:0;flex-shrink:0;color:inherit}.header__text{display:-ms-flexbox;display:flex;-ms-flex:1 1 auto;flex:1 1 auto;-ms-flex-direction:column;flex-direction:column;min-width:0}.header__title,.header__subtitle{overflow:hidden;color:inherit;text-overflow:ellipsis;white-space:nowrap}.header__subtitle{color:var(--uai-content-secondary, #5f676d)}.header__content{display:-ms-flexbox;display:flex;-ms-flex-negative:0;flex-shrink:0;-ms-flex-align:center;align-items:center}.header__chevron{--uai-icon-size:var(--uai-sizing-md, 1.25rem);-ms-flex-negative:0;flex-shrink:0;color:var(--uai-content-secondary, #5f676d)}.header__spinner{-webkit-box-sizing:border-box;box-sizing:border-box;-ms-flex-negative:0;flex-shrink:0;width:var(--uai-sizing-md, 1.25rem);height:var(--uai-sizing-md, 1.25rem);border:var(--uai-border-width-thick, 2px) solid currentColor;border-right-color:transparent;border-radius:var(--uai-radius-full, 624.9375rem);-webkit-animation:uai-nav-tree-spin var(--uai-duration-loop, 800ms) var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) infinite;animation:uai-nav-tree-spin var(--uai-duration-loop, 800ms) var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) infinite}@media (prefers-reduced-motion: reduce){.header__spinner{-webkit-animation-duration:calc(var(--uai-duration-loop, 800ms) * 4);animation-duration:calc(var(--uai-duration-loop, 800ms) * 4)}}@-webkit-keyframes uai-nav-tree-spin{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}@keyframes uai-nav-tree-spin{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}.children{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:var(--uai-spacing-3xs, 0.125rem);-webkit-margin-start:calc(var(--uai-spacing-sm, 0.75rem) + var(--uai-sizing-md, 1.25rem) / 2);margin-inline-start:calc(var(--uai-spacing-sm, 0.75rem) + var(--uai-sizing-md, 1.25rem) / 2);-webkit-padding-start:calc(var(--uai-spacing-sm, 0.75rem) + var(--uai-sizing-md, 1.25rem) / 2 - var(--uai-spacing-3xs, 0.125rem));padding-inline-start:calc(var(--uai-spacing-sm, 0.75rem) + var(--uai-sizing-md, 1.25rem) / 2 - var(--uai-spacing-3xs, 0.125rem));-webkit-border-start:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);border-inline-start:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7)}.children[hidden]{display:none}.children--disable{pointer-events:none}`;
+
+const UaiNavTree = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.uaiToogleChange = createEvent(this, "uaiToogleChange");
+        this.itemsGroup = null;
+        this.navTreeChild = false;
+        this.numberElement = null;
+        /** Kept from bds-nav-tree: how the group closes the others. Use collapse on uai-nav-tree-group; avoid relying on it here. */
+        this.collapse = 'single';
+        /** Whether the node is open (its children shown). Use to open it from the start; pair with uaiToogleChange. Avoid it on nodes without children. */
+        this.isOpen = false;
+        /** UAI icon name before the text (solid when open or selected). Use to identify the section; avoid icons that repeat the text. */
+        this.icon = null;
+        /** Supporting text below the text. Use for a short detail; avoid long sentences. */
+        this.secondaryText = null;
+        /** Data test is the prop to specifically test the component action object. */
+        this.dataTest = null;
+        /** Loading state: a spinner in place of the icon, and clicks are ignored. Use while the node's content loads. */
+        this.loading = false;
+        /** Disabled state: dimmed, not focusable, clicks and keys ignored. Use for sections the user cannot reach. */
+        this.disable = false;
+        /** Marks the node as the current page (aria-current="page", the selected look). Use on the node of the page being shown. */
+        this.selected = false;
+        /** Address of the page: the row is a native link (Ctrl+click opens a tab). Pair with target; avoid it on parents with children. */
+        this.href = null;
+        /** Target of the link (with href). Use '_blank' for external pages. */
+        this.target = null;
+        /** Only the icon shows (40×40), with the text in a tooltip and the aria-label. Use in narrow rails; pair with icon. */
+        this.iconOnly = false;
+        /** A › chevron at the end, for a node that opens a subpanel. Use on nodes without children; avoid it with children. */
+        this.hasSubpanel = false;
+        this.handler = () => {
+            if (!this.loading && !this.disable) {
+                this.isOpen = !this.isOpen;
+            }
+        };
+        this.handleKeyDown = (event) => {
+            if (this.disable)
+                return;
+            if (event.key === 'Enter' || event.key === ' ') {
+                // A link follows its address with Enter; Space and the other rows toggle.
+                if (this.href && event.key === 'Enter')
+                    return;
+                event.preventDefault();
+                this.handler();
+                return;
+            }
+            if (handleTreeKey(event, this.element, this.navTreeChild, (open) => (this.isOpen = open))) {
+                event.preventDefault();
+            }
+        };
+    }
+    /** Opens or closes the node (not while disabled). */
+    async toggle() {
+        if (!this.disable) {
+            this.isOpen = !this.isOpen;
+        }
+    }
+    /** The position of the node in its group (the group calls it). */
+    async reciveNumber(number) {
+        this.numberElement = number;
+    }
+    /** Opens the node. */
+    async open() {
+        this.isOpen = true;
+    }
+    /** Closes the node. */
+    async close() {
+        this.isOpen = false;
+    }
+    isOpenChanged(value) {
+        this.uaiToogleChange.emit({ value: value, element: this.element });
+        if (value && this.itemsGroup && this.itemsGroup.collapse == 'single') {
+            this.itemsGroup.closeAll(this.numberElement);
+        }
+    }
+    componentWillLoad() {
+        this.itemsGroup =
+            (isTag(this.element.parentElement, 'uai-nav-tree-group') &&
+                this.element.parentElement) ||
+                null;
+        this.navTreeChild = this.element.querySelector(`${transformTag("uai-nav-tree-item")}`) !== null;
+    }
+    get compact() {
+        var _a;
+        return this.iconOnly || Boolean((_a = this.itemsGroup) === null || _a === void 0 ? void 0 : _a.iconOnly);
+    }
+    render() {
+        const open = this.isOpen && this.navTreeChild;
+        return (h(Host, { key: '79ba3cd2b115075f06d9cd724c3d746d4665d2a4' }, h(NavTreeHeader, { key: 'e8c8252c891a30fb97301317acdfa5157c2aca67', level: "tree", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen, selected: this.selected, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown }), h("div", { key: '0e7e49f86341eca1196d5a75552e423d30e47f0b', class: { children: true, 'children--open': open, 'children--disable': this.disable }, role: "group", hidden: !open }, h("slot", { key: '307b4bf005ce9066e4533f9f60e107ea249fca2f' }))));
+    }
+    static get delegatesFocus() { return true; }
+    get element() { return getElement(this); }
+    static get watchers() { return {
+        "isOpen": [{
+                "isOpenChanged": 0
+            }]
+    }; }
+};
+UaiNavTree.style = uaiNavTreeCss();
+
+export { UaiNavTree as uai_nav_tree };

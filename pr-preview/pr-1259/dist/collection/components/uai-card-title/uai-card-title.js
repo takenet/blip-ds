@@ -1,0 +1,56 @@
+import { Host, h } from "@stencil/core";
+/**
+ * Title element for `UaiCardHeader` when composing with subcomponents.
+ * Use inside `uai-card-header` (or pass `heading` directly to `uai-card`);
+ * pair with `UaiCardSubtitle`; avoid long sentences that wrap onto multiple lines.
+ *
+ * @slot - Optional title content when `text` is not provided.
+ */
+export class UaiCardTitle {
+    constructor() {
+        /**
+         * Text rendered as the card title.
+         * Use a concise label; pair with `UaiCardHeader`; avoid duplicating the default slot content.
+         */
+        this.text = '';
+    }
+    render() {
+        return (h(Host, { key: '4a732d112c1d2e4b8cdf8c8fb9e13bc70e61b29b' }, h("uai-typo", { key: '9498524113d54e78c8813f1788c504d1608a321f', class: "card-title__text", variant: "title", tag: "h4", bold: "medium", margin: false }, this.text ? this.text : h("slot", null))));
+    }
+    static get is() { return "uai-card-title"; }
+    static get encapsulation() { return "shadow"; }
+    static get originalStyleUrls() {
+        return {
+            "$": ["uai-card-title.scss"]
+        };
+    }
+    static get styleUrls() {
+        return {
+            "$": ["uai-card-title.css"]
+        };
+    }
+    static get properties() {
+        return {
+            "text": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Text rendered as the card title.\nUse a concise label; pair with `UaiCardHeader`; avoid duplicating the default slot content."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "text",
+                "defaultValue": "''"
+            }
+        };
+    }
+}

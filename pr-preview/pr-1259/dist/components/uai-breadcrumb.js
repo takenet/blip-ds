@@ -1,0 +1,1 @@
+import{U as o,d as s}from"./p-BNxPlEa-.js";const a=o,p=s;export{a as UaiBreadcrumb,p as defineCustomElement}

@@ -1,0 +1,1 @@
+import{U as o,d as s}from"./p-CRnbgzOo.js";const p=o,r=s;export{p as UaiDropdown,r as defineCustomElement}

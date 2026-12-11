@@ -1,0 +1,614 @@
+import { r as registerInstance, c as createEvent, t as transformTag, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
+import { e as emailValidation } from './validations-BXYXNVip.js';
+import { U as UaiFormControl } from './uai-form-control-BkRP7pRQ.js';
+import { U as UaiOverlay } from './uai-overlay-bjQqTWyB.js';
+
+const uaiSelectChipsCss = () => `:host{--input-height:var(--uai-control-height-medium, 2.5rem);--input-background:var(--uai-surface-paper, #ffffff);--input-border:var(--uai-border-input, #adb4b8);--input-content:var(--uai-content-primary, #242729);--input-label:var(--uai-content-primary, #242729);--input-message:var(--uai-content-secondary, #5f676d);--input-feedback:var(--input-content);--input-halo:color-mix(     in srgb,     var(--uai-border-ring, #242729) calc(var(--uai-opacity-focus-ring, 0.3) * 100%),     transparent   );display:block;-webkit-box-sizing:border-box;box-sizing:border-box;width:var(--uai-select-chips-width, 100%);max-width:100%;min-width:0}:host(.uai-select-chips--size-short){--input-height:var(--uai-control-height-short, 2rem)}:host(.uai-select-chips--danger){--input-border:var(--uai-feedback-error, #b91c1c);--input-label:var(--uai-feedback-error, #b91c1c);--input-message:var(--uai-feedback-error, #b91c1c);--input-feedback:var(--uai-feedback-error, #b91c1c);--input-halo:color-mix(     in srgb,     var(--uai-feedback-error, #b91c1c) calc(var(--uai-opacity-focus-ring, 0.3) * 100%),     transparent   )}:host(.uai-select-chips--success){--input-border:var(--uai-feedback-success, #047857);--input-message:var(--uai-feedback-success, #047857);--input-feedback:var(--uai-feedback-success, #047857)}:host(.uai-select-chips--disabled){--input-border:var(--uai-border-default, #e4e6e7);opacity:var(--uai-opacity-disabled, 0.5)}.select{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:var(--uai-spacing-2xs, 0.25rem)}.select__label,.select__message,.option{--uai-typo-color:currentColor}.select__label{padding:0 var(--uai-spacing-xs, 0.5rem);color:var(--input-label)}.select__message{padding:0 var(--uai-spacing-xs, 0.5rem);color:var(--input-message)}.select__control{display:-ms-flexbox;display:flex;-webkit-box-sizing:border-box;box-sizing:border-box;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem);min-height:var(--input-height);padding:var(--uai-spacing-2xs, 0.25rem) var(--uai-spacing-xs, 0.5rem);border:var(--uai-border-width-default, 1px) solid var(--input-border);border-radius:var(--uai-radius-lg, 0.75rem);background-color:var(--input-background);color:var(--input-content);cursor:text;-webkit-transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.select__control{-webkit-transition:none;transition:none}}.select__control:focus-within,:host(.uai-select-chips--open) .select__control{--input-border:var(--uai-border-ring, #242729);-webkit-box-shadow:0 0 0 var(--uai-border-width-thick, 2px) var(--input-halo);box-shadow:0 0 0 var(--uai-border-width-thick, 2px) var(--input-halo)}@media (forced-colors: active){.select__control:focus-within{-webkit-box-shadow:none;box-shadow:none;outline:var(--uai-border-width-thick, 2px) solid CanvasText}}:host(.uai-select-chips--danger) .select__control:focus-within,:host(.uai-select-chips--danger.uai-select-chips--open) .select__control{--input-border:var(--uai-feedback-error, #b91c1c)}:host(:not(.uai-select-chips--disabled):not(.uai-select-chips--danger):not(.uai-select-chips--success)) .select__control:hover:not(:focus-within){--input-border:var(--uai-content-secondary, #5f676d)}:host(.uai-select-chips--disabled) .select__control{cursor:not-allowed}.select__icon,.select__feedback,.select__toggle,.select__arrow{-ms-flex:none;flex:none}.select__icon{color:var(--input-content)}.select__feedback{color:var(--input-feedback)}.select__field{display:-ms-flexbox;display:flex;-ms-flex:1 1 auto;flex:1 1 auto;-ms-flex-wrap:wrap;flex-wrap:wrap;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-2xs, 0.25rem);min-width:0;max-height:calc(3 * var(--uai-control-height-medium, 2.5rem));overflow-y:auto}.select__input{-ms-flex:1 1 0px;flex:1 1 0;-webkit-box-sizing:border-box;box-sizing:border-box;min-width:var(--uai-sizing-xl, 2rem);margin:0;padding:0;border:0;outline:none;background:transparent;color:inherit;font-family:var(--uai-font-family-sans, Figtree), sans-serif;font-size:var(--uai-body-base-font-size, 0.875rem);font-weight:var(--uai-font-weight-regular, 400);line-height:var(--uai-body-base-line-height, 1.375rem);text-overflow:ellipsis;-webkit-appearance:none;-moz-appearance:none;appearance:none}.select__input::-webkit-input-placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.select__input::-moz-placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.select__input:-ms-input-placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.select__input::-ms-input-placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.select__input::placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.select__input:disabled{cursor:not-allowed;opacity:1;-webkit-text-fill-color:currentColor}.select__toggle{display:-ms-inline-flexbox;display:inline-flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;margin:0;padding:0;border:0;background:transparent;color:var(--uai-content-secondary, #5f676d);cursor:pointer}.select__toggle:disabled{cursor:not-allowed}.select__arrow{-webkit-transition:-webkit-transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:-webkit-transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.select__arrow{-webkit-transition:none;transition:none}}:host(.uai-select-chips--open) .select__arrow{-webkit-transform:rotate(180deg);transform:rotate(180deg)}.chips{display:contents;margin:0;padding:0;list-style:none}.chip{display:-ms-inline-flexbox;display:inline-flex;-webkit-box-sizing:border-box;box-sizing:border-box;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-2xs, 0.25rem);max-width:100%;padding:var(--uai-spacing-3xs, 0.125rem) var(--uai-spacing-3xs, 0.125rem) var(--uai-spacing-3xs, 0.125rem) var(--uai-spacing-xs, 0.5rem);border:var(--uai-border-width-default, 1px) solid transparent;border-radius:var(--uai-radius-full, 624.9375rem);background:var(--uai-surface-muted, #f2f3f3);color:var(--uai-content-secondary, #5f676d);font-family:var(--uai-font-family-sans, Figtree), sans-serif;font-size:var(--uai-caption-font-size, 0.75rem);font-weight:var(--uai-font-weight-regular, 400);line-height:var(--uai-caption-line-height, 1.25rem)}.chip--invalid{border-color:var(--uai-feedback-error, #b91c1c);color:var(--uai-feedback-error, #b91c1c)}@media (forced-colors: active){.chip{border-color:CanvasText}}.chip__label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip__remove{display:-ms-inline-flexbox;display:inline-flex;-ms-flex:none;flex:none;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;width:var(--uai-sizing-md, 1.25rem);height:var(--uai-sizing-md, 1.25rem);margin:0;padding:0;border:0;border-radius:var(--uai-radius-full, 624.9375rem);background:transparent;color:inherit;font:inherit;font-weight:var(--uai-font-weight-semibold, 600);cursor:pointer;-webkit-transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.chip__remove{-webkit-transition:none;transition:none}}.chip__remove:focus-visible{outline:var(--uai-border-width-thick, 2px) solid var(--uai-border-ring, #242729);outline-offset:var(--uai-spacing-3xs, 0.125rem)}.chip__remove:hover{background:var(--uai-overlay-hover, rgba(0, 0, 0, 0.08))}.list{--uai-overlay-gap:var(--uai-spacing-2xs, 0.25rem);--uai-overlay-margin:var(--uai-spacing-xs, 0.5rem);position:fixed;inset:auto;-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0;border:0;overflow:auto;background:transparent;color:inherit;opacity:0;-webkit-transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), display var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, overlay var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete;transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), display var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, overlay var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete}.list:not(.uai-overlay--open){display:none}.list.uai-overlay--open{opacity:1}@starting-style{.list.uai-overlay--open{opacity:0}}@media (prefers-reduced-motion: reduce){.list{-webkit-transition:none;transition:none}}.list{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:var(--uai-spacing-2xs, 0.25rem);max-height:calc(5 * var(--uai-control-height-medium, 2.5rem));padding:var(--uai-spacing-xs, 0.5rem);border:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);border-radius:var(--uai-radius-lg, 0.75rem);background:var(--uai-surface-paper, #ffffff);-webkit-box-shadow:var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16));box-shadow:var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16));color:var(--uai-content-primary, #242729);list-style:none;outline:none}.list[hidden]{display:none}@media (forced-colors: active){.list{border-color:CanvasText}}.option{display:-ms-flexbox;display:flex;-ms-flex:none;flex:none;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem);padding:var(--uai-spacing-xs, 0.5rem);border-radius:var(--uai-radius-lg, 0.75rem);cursor:pointer}.option:hover:not(.option--disabled):not(.option--empty),.option--active{background:var(--uai-overlay-hover, rgba(0, 0, 0, 0.08))}.option--disabled,.option--empty{color:var(--uai-content-disabled, #848e94);cursor:default}.option--disabled{cursor:not-allowed}@media (forced-colors: active){.option--active{outline:var(--uai-border-width-thick, 2px) solid Highlight}}.option__icon{-ms-flex:none;flex:none}.option__label{-ms-flex:1 1 auto;flex:1 1 auto;min-width:0}`;
+
+const SIZES = ['short', 'medium'];
+const LANGUAGES = ['pt_BR', 'en_US', 'es_ES'];
+const TEXTS = {
+    pt_BR: {
+        remove: (value) => `Remover ${value}`,
+        email: 'Use apenas e-mails válidos.',
+        required: 'Selecione pelo menos uma opção.',
+        notFound: 'Nenhum resultado encontrado',
+    },
+    en_US: {
+        remove: (value) => `Remove ${value}`,
+        email: 'Use only valid e-mails.',
+        required: 'Select at least one option.',
+        notFound: 'No results found',
+    },
+    es_ES: {
+        remove: (value) => `Quitar ${value}`,
+        email: 'Use solo correos electrónicos válidos.',
+        required: 'Seleccione al menos una opción.',
+        notFound: 'No se encontraron resultados',
+    },
+};
+let instances = 0;
+const normalize = (text) => String(text)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+const parseChips = (raw) => {
+    if (!raw)
+        return [];
+    if (Array.isArray(raw))
+        return raw.map(String);
+    try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed.map(String) : [];
+    }
+    catch (_a) {
+        return [];
+    }
+};
+const parseOptions = (raw) => {
+    if (!raw)
+        return [];
+    if (Array.isArray(raw))
+        return raw;
+    try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+    }
+    catch (_a) {
+        return [];
+    }
+};
+const UaiSelectChips = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.uaiChange = createEvent(this, "uaiChange");
+        this.uaiChangeChips = createEvent(this, "uaiChangeChips");
+        this.uaiCancel = createEvent(this, "uaiCancel");
+        this.uaiFocus = createEvent(this, "uaiFocus");
+        this.uaiBlur = createEvent(this, "uaiBlur");
+        this.uaiSelectChipsInput = createEvent(this, "uaiSelectChipsInput");
+        this.uaiSubmit = createEvent(this, "uaiSubmit");
+        if (hostRef.$hostElement$["s-ei"]) {
+            this.internals = hostRef.$hostElement$["s-ei"];
+        }
+        else {
+            this.internals = hostRef.$hostElement$.attachInternals();
+            hostRef.$hostElement$["s-ei"] = this.internals;
+        }
+        this.isOpen = false;
+        this.activeIndex = -1;
+        this.internalChips = [];
+        this.internalOptions = [];
+        this.slottedOptions = [];
+        this.validationDanger = false;
+        this.disabledByForm = false;
+        this.defaultChips = [];
+        this.selectId = `uai-select-chips-${++instances}`;
+        /** Selected values displayed as removable chips. Accepts an array or JSON array string. */
+        this.chips = [];
+        /** Prefix displayed before a new option when canAddNew is true. */
+        this.newPrefix = '';
+        /** Current filter/input text before turning into a chip. */
+        this.value = '';
+        /** Error state. Use together with errorMessage; avoid color alone to explain the problem. */
+        this.danger = false;
+        /** Success state. Use after a valid selection; pair with successMessage. */
+        this.success = false;
+        /** Error message shown below the field while danger is true. */
+        this.errorMessage = '';
+        /** Prevents opening, typing and removing chips. */
+        this.disabled = false;
+        /** Visible label above the field. Pair with helperMessage; omit only when ariaLabel names the field. */
+        this.label = '';
+        /** Optional leading UAI icon name inside the field. */
+        this.icon = '';
+        /** When true, accepts duplicate chips. When false (default), ignores case-insensitive duplicates. */
+        this.duplicated = false;
+        /** Allows creating a new chip when the typed text does not match an existing option. */
+        this.canAddNew = true;
+        /** Validation mode: 'text' (default) or 'email'. */
+        this.type = 'text';
+        /** Pattern that splits pasted or typed text into multiple chips. Default: comma or semicolon. */
+        this.delimiters = /,|;/;
+        /** Helper text shown below the field when no error or success state is active. */
+        this.helperMessage = '';
+        /** Success text shown below the field while success is true. */
+        this.successMessage = '';
+        /** Legacy alias for name. */
+        this.inputName = '';
+        /** Text shown when there are no chips and no typed value. */
+        this.placeholder = '';
+        /** Placement preference for the dropdown list: 'auto' (default), 'top' or 'bottom'. */
+        this.optionsPosition = 'auto';
+        /** Field height: 'medium' (default) or 'short' for dense toolbars. */
+        this.size = 'medium';
+        /** Requires at least one chip before the form is valid. */
+        this.required = false;
+        /** Language for built-in accessible labels and validation messages: 'pt_BR' (default), 'en_US' or 'es_ES'. */
+        this.language = 'pt_BR';
+        /** Accessible name when label is omitted. */
+        this.ariaLabel = null;
+        /** Test selector applied to the native text input. */
+        this.dataTest = null;
+        this.handleControlClick = () => {
+            var _a;
+            if (this.effectiveDisabled)
+                return;
+            (_a = this.nativeInput) === null || _a === void 0 ? void 0 : _a.focus();
+            this.open();
+        };
+        this.handleInput = (event) => {
+            const inputEvent = event;
+            const target = event.target;
+            let nextValue = target.value;
+            if (this.delimiters && this.delimiters.test(nextValue)) {
+                this.addChipsFromText(nextValue);
+                nextValue = '';
+                target.value = '';
+            }
+            this.value = nextValue;
+            if (this.hasDropdownContent) {
+                if (!this.isOpen)
+                    this.open();
+            }
+            else if (this.isOpen) {
+                this.close();
+            }
+            this.activeIndex = -1;
+            this.uaiSelectChipsInput.emit(inputEvent);
+        };
+        this.handleKeyDown = (event) => {
+            if (this.effectiveDisabled)
+                return;
+            const filtered = this.filteredOptions;
+            const hasCreateRow = this.canCreateCurrentValue;
+            if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                if (!this.isOpen)
+                    this.open();
+                this.moveActiveIndex(1, filtered, hasCreateRow);
+                return;
+            }
+            if (event.key === 'ArrowUp') {
+                event.preventDefault();
+                if (!this.isOpen)
+                    this.open();
+                this.moveActiveIndex(-1, filtered, hasCreateRow);
+                return;
+            }
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                if (this.activeIndex >= 0 && this.activeIndex < filtered.length) {
+                    this.selectOption(filtered[this.activeIndex]);
+                }
+                else if (this.activeIndex === -1 &&
+                    filtered.length === 1 &&
+                    !filtered[0].disabled &&
+                    (this.value || '').trim()) {
+                    this.selectOption(filtered[0]);
+                }
+                else if (hasCreateRow && (this.activeIndex === filtered.length || this.activeIndex === -1)) {
+                    this.addChipsFromText((this.value || '').trim());
+                    this.value = '';
+                    this.activeIndex = -1;
+                    if (!this.hasDropdownContent)
+                        this.close();
+                }
+                this.uaiSubmit.emit();
+                return;
+            }
+            if (event.key === 'Backspace' && !(this.value || '') && this.internalChips.length > 0) {
+                this.removeChipAt(this.internalChips.length - 1);
+                return;
+            }
+            if (event.key === 'Escape' && this.isOpen) {
+                event.preventDefault();
+                this.close('escape');
+            }
+        };
+        this.handleFocus = () => {
+            this.uaiFocus.emit();
+        };
+        this.handleBlur = (event) => {
+            var _a;
+            const related = event.relatedTarget;
+            if (related && ((_a = this.el.shadowRoot) === null || _a === void 0 ? void 0 : _a.contains(related)))
+                return;
+            this.close();
+            this.uaiBlur.emit();
+        };
+    }
+    optionsChanged() {
+        this.internalOptions = parseOptions(this.options);
+    }
+    chipsChanged() {
+        this.internalChips = parseChips(this.chips);
+        this.syncFormState();
+    }
+    validationConfigChanged() {
+        this.syncFormState();
+    }
+    componentWillLoad() {
+        var _a;
+        this.internalOptions = parseOptions(this.options);
+        this.internalChips = parseChips(this.chips);
+        this.defaultChips = [...this.internalChips];
+        this.readSlottedOptions();
+        if (typeof ((_a = this.internals) === null || _a === void 0 ? void 0 : _a.setFormValue) === 'function') {
+            this.formControl = new UaiFormControl({
+                internals: this.internals,
+                defaultValue: () => (this.defaultChips.length ? this.defaultChips.join(',') : null),
+                onReset: () => {
+                    this.internalChips = [...this.defaultChips];
+                    this.chips = [...this.defaultChips];
+                    this.value = '';
+                    this.validationDanger = false;
+                    this.syncFormState();
+                },
+                onDisabledChange: (disabled) => {
+                    queueMicrotask(() => {
+                        var _a, _b;
+                        const formDisabled = (_b = (_a = this.formControl) === null || _a === void 0 ? void 0 : _a.disabled) !== null && _b !== void 0 ? _b : disabled;
+                        if (!this.disabled && this.disabledByForm !== formDisabled)
+                            this.disabledByForm = formDisabled;
+                        if (formDisabled)
+                            this.close();
+                    });
+                },
+            });
+        }
+        this.syncFormState();
+    }
+    componentDidLoad() {
+        if (this.controlEl && this.listEl) {
+            this.overlay = new UaiOverlay({
+                trigger: this.controlEl,
+                panel: this.listEl,
+                matchTriggerWidth: true,
+                side: this.optionsPosition === 'top' ? 'top' : this.optionsPosition === 'bottom' ? 'bottom' : undefined,
+                onClose: (reason) => this.handleOverlayClose(reason),
+            });
+            if (typeof ResizeObserver !== 'undefined') {
+                this.resizeObserver = new ResizeObserver(() => {
+                    var _a;
+                    if (this.isOpen)
+                        (_a = this.overlay) === null || _a === void 0 ? void 0 : _a.update();
+                });
+                this.resizeObserver.observe(this.controlEl);
+                this.resizeObserver.observe(this.listEl);
+            }
+        }
+        if (typeof MutationObserver !== 'undefined') {
+            this.observer = new MutationObserver(() => this.readSlottedOptions());
+            this.observer.observe(this.el, { childList: true, subtree: true, characterData: true, attributes: true });
+        }
+    }
+    componentDidRender() {
+        var _a;
+        if (this.isOpen && this.overlay && !this.overlay.isOpen) {
+            this.overlay.open();
+        }
+        if (this.isOpen) {
+            (_a = this.overlay) === null || _a === void 0 ? void 0 : _a.update();
+        }
+    }
+    disconnectedCallback() {
+        var _a, _b, _c;
+        (_a = this.observer) === null || _a === void 0 ? void 0 : _a.disconnect();
+        (_b = this.resizeObserver) === null || _b === void 0 ? void 0 : _b.disconnect();
+        (_c = this.overlay) === null || _c === void 0 ? void 0 : _c.destroy();
+    }
+    formDisabledCallback(disabled) {
+        var _a;
+        (_a = this.formControl) === null || _a === void 0 ? void 0 : _a.setDisabled(disabled);
+    }
+    formResetCallback() {
+        var _a;
+        (_a = this.formControl) === null || _a === void 0 ? void 0 : _a.reset();
+    }
+    /** Returns whether all selected chips satisfy required and type validations. */
+    async isValid() {
+        return this.validateChips();
+    }
+    /** Returns the current array of selected chip labels. */
+    async getChips() {
+        return [...this.internalChips];
+    }
+    /** Clears all selected chips and the typed filter text. */
+    async clear() {
+        this.updateChips([]);
+        this.value = '';
+    }
+    /** Adds a chip programmatically (or commits the current typed value when omitted). */
+    async add(value) {
+        var _a;
+        const target = ((_a = value !== null && value !== void 0 ? value : this.value) !== null && _a !== void 0 ? _a : '').trim();
+        if (target)
+            this.addChipsFromText(target);
+        this.value = '';
+    }
+    /** Moves focus to the internal text input. */
+    async setFocus() {
+        var _a;
+        (_a = this.nativeInput) === null || _a === void 0 ? void 0 : _a.focus();
+    }
+    /** Removes focus from the internal text input. */
+    async removeFocus() {
+        var _a;
+        (_a = this.nativeInput) === null || _a === void 0 ? void 0 : _a.blur();
+    }
+    get effectiveDisabled() {
+        return Boolean(this.disabled || this.disabledByForm);
+    }
+    get resolvedSize() {
+        if (SIZES.includes(this.size))
+            return this.size;
+        return 'medium';
+    }
+    get resolvedLanguage() {
+        if (LANGUAGES.includes(this.language))
+            return this.language;
+        return 'pt_BR';
+    }
+    get allOptions() {
+        return this.internalOptions.length > 0 ? this.internalOptions : this.slottedOptions;
+    }
+    get filteredOptions() {
+        const query = normalize((this.value || '').trim());
+        return this.allOptions.filter((option) => {
+            const alreadySelected = !this.duplicated && this.internalChips.some((chip) => normalize(chip) === normalize(option.label));
+            if (alreadySelected)
+                return false;
+            if (!query)
+                return true;
+            return normalize(option.label).includes(query) || normalize(String(option.value)).includes(query);
+        });
+    }
+    get canCreateCurrentValue() {
+        const trimmed = (this.value || '').trim();
+        if (!this.canAddNew || !trimmed)
+            return false;
+        const normalizedQuery = normalize(trimmed);
+        const existsInOptions = this.allOptions.some((opt) => normalize(opt.label) === normalizedQuery);
+        const existsInChips = !this.duplicated && this.internalChips.some((chip) => normalize(chip) === normalizedQuery);
+        return !existsInOptions && !existsInChips;
+    }
+    readSlottedOptions() {
+        const children = Array.from(this.el.querySelectorAll(`${transformTag("uai-select-option")}, ${transformTag("bds-select-option")}`));
+        this.slottedOptions = children.map((node) => {
+            var _a, _b;
+            const optionEl = node;
+            const label = (optionEl.textContent || '').trim();
+            return {
+                value: (_b = (_a = optionEl.getAttribute('value')) !== null && _a !== void 0 ? _a : optionEl.value) !== null && _b !== void 0 ? _b : label,
+                label,
+                icon: optionEl.getAttribute('icon') || undefined,
+                disabled: optionEl.hasAttribute('disabled') || Boolean(optionEl.disabled),
+            };
+        });
+    }
+    isChipInvalid(chip) {
+        return this.type === 'email' && emailValidation(chip);
+    }
+    validateChips() {
+        if (this.required && this.internalChips.length === 0)
+            return false;
+        if (this.type === 'email' && this.internalChips.some((chip) => this.isChipInvalid(chip)))
+            return false;
+        return true;
+    }
+    syncFormState() {
+        if (!this.formControl)
+            return;
+        const fieldName = this.name || this.inputName;
+        if (fieldName && this.internalChips.length > 0 && typeof FormData !== 'undefined') {
+            const formData = new FormData();
+            this.internalChips.forEach((chip) => formData.append(fieldName, chip));
+            this.formControl.setValue(formData);
+        }
+        else {
+            this.formControl.setValue(null);
+        }
+        const texts = TEXTS[this.resolvedLanguage];
+        if (this.required && this.internalChips.length === 0) {
+            this.formControl.setValidity({ valueMissing: true }, this.requiredErrorMessage || texts.required, this.nativeInput);
+        }
+        else if (this.type === 'email' && this.internalChips.some((chip) => this.isChipInvalid(chip))) {
+            this.formControl.setValidity({ typeMismatch: true }, this.errorMessage || texts.email, this.nativeInput);
+        }
+        else {
+            this.formControl.setValidity({});
+        }
+    }
+    mapSelectedOptions(chips) {
+        return chips.map((chip) => {
+            const match = this.allOptions.find((option) => normalize(option.label) === normalize(chip));
+            return { label: chip, value: match ? String(match.value) : chip };
+        });
+    }
+    updateChips(nextChips) {
+        this.internalChips = nextChips;
+        this.chips = nextChips;
+        this.validationDanger = !this.validateChips();
+        this.syncFormState();
+        this.uaiChangeChips.emit({ data: [...nextChips], value: nextChips.length });
+        this.uaiChange.emit({ value: this.mapSelectedOptions(nextChips) });
+    }
+    addChipsFromText(raw) {
+        const parts = this.delimiters ? raw.split(this.delimiters) : [raw];
+        const next = [...this.internalChips];
+        let changed = false;
+        for (const part of parts) {
+            let candidate = part.trim();
+            if (!candidate)
+                continue;
+            if (this.maxlength && candidate.length > this.maxlength) {
+                candidate = candidate.slice(0, this.maxlength);
+            }
+            const isDuplicate = !this.duplicated && next.some((chip) => normalize(chip) === normalize(candidate));
+            if (isDuplicate)
+                continue;
+            next.push(candidate);
+            changed = true;
+        }
+        if (changed) {
+            this.updateChips(next);
+        }
+    }
+    get hasDropdownContent() {
+        if (this.filteredOptions.length > 0 || this.canCreateCurrentValue)
+            return true;
+        return Boolean((this.value || '').trim());
+    }
+    selectOption(option) {
+        var _a;
+        if (option.disabled || this.effectiveDisabled)
+            return;
+        this.addChipsFromText(option.label);
+        this.value = '';
+        this.activeIndex = -1;
+        if (!this.hasDropdownContent) {
+            this.close();
+        }
+        (_a = this.nativeInput) === null || _a === void 0 ? void 0 : _a.focus();
+    }
+    removeChipAt(index) {
+        var _a;
+        if (this.effectiveDisabled)
+            return;
+        const next = this.internalChips.filter((_, idx) => idx !== index);
+        this.updateChips(next);
+        (_a = this.nativeInput) === null || _a === void 0 ? void 0 : _a.focus();
+    }
+    open() {
+        if (this.effectiveDisabled || this.isOpen || !this.hasDropdownContent)
+            return;
+        this.isOpen = true;
+        this.activeIndex = -1;
+    }
+    close(reason) {
+        var _a;
+        if (!this.isOpen)
+            return;
+        this.isOpen = false;
+        this.activeIndex = -1;
+        (_a = this.overlay) === null || _a === void 0 ? void 0 : _a.close();
+        if (reason === 'escape' || reason === 'outside') {
+            this.uaiCancel.emit();
+        }
+    }
+    handleOverlayClose(reason) {
+        if (!this.isOpen)
+            return;
+        this.isOpen = false;
+        this.activeIndex = -1;
+        if (reason === 'escape' || reason === 'outside') {
+            this.uaiCancel.emit();
+        }
+    }
+    moveActiveIndex(step, filtered, hasCreateRow) {
+        const totalRows = filtered.length + (hasCreateRow ? 1 : 0);
+        if (totalRows === 0) {
+            this.activeIndex = -1;
+            return;
+        }
+        const isEnabledRow = (index) => { var _a; return index === filtered.length ? hasCreateRow : !((_a = filtered[index]) === null || _a === void 0 ? void 0 : _a.disabled); };
+        let candidate = this.activeIndex;
+        for (let tried = 0; tried < totalRows; tried += 1) {
+            candidate = candidate < 0 ? (step === 1 ? 0 : totalRows - 1) : (candidate + step + totalRows) % totalRows;
+            if (isEnabledRow(candidate)) {
+                this.activeIndex = candidate;
+                return;
+            }
+        }
+        this.activeIndex = -1;
+    }
+    renderFeedbackIcon(hasDanger, hasSuccess) {
+        if (hasDanger) {
+            return h("uai-icon", { class: "select__feedback", name: "error", theme: "solid", size: "small", "aria-hidden": "true" });
+        }
+        if (hasSuccess) {
+            return (h("uai-icon", { class: "select__feedback", name: "checkball", theme: "solid", size: "small", "aria-hidden": "true" }));
+        }
+        return null;
+    }
+    render() {
+        const size = this.resolvedSize;
+        const texts = TEXTS[this.resolvedLanguage];
+        const disabled = this.effectiveDisabled;
+        const hasDanger = Boolean(this.danger || this.validationDanger);
+        const hasSuccess = !hasDanger && Boolean(this.success);
+        const message = hasDanger
+            ? this.errorMessage ||
+                (this.type === 'email' && this.internalChips.some((c) => this.isChipInvalid(c)) ? texts.email : '')
+            : hasSuccess
+                ? this.successMessage
+                : this.helperMessage;
+        const messageId = message ? `${this.selectId}-message` : undefined;
+        const listId = `${this.selectId}-list`;
+        const filtered = this.filteredOptions;
+        const hasCreateRow = this.canCreateCurrentValue;
+        const notFoundText = this.notFoundMessage || texts.notFound;
+        return (h(Host, { key: '827d133f7595b8e19c4dd77b149f65d9395b0ac3', class: {
+                [`uai-select-chips--size-${size}`]: true,
+                'uai-select-chips--open': this.isOpen,
+                'uai-select-chips--danger': hasDanger,
+                'uai-select-chips--success': hasSuccess,
+                'uai-select-chips--disabled': disabled,
+            } }, h("div", { key: '45c0d30e2e2801b1fae2b4a12f6cfdfada2f2e15', class: "select" }, this.label && (h("label", { key: 'b7bd2d8f83a99e031195060ac2fd4472bb683784', class: "select__label", htmlFor: this.selectId }, h("uai-typo", { key: 'a5207fcb81a21b4d722eb1b5b70c6a7cacbac415', tag: "span", variant: "caption", bold: "medium", margin: false }, this.label))), h("div", { key: '08eabf59cf2e5ac627ed9810c930b5029ddc07e4', class: "select__control", part: "select-container", ref: (el) => (this.controlEl = el), onClick: this.handleControlClick }, this.icon && h("uai-icon", { key: 'a8a16ecd89d3609f02efc6107005765151e0ee55', class: "select__icon", name: this.icon, size: "small", "aria-hidden": "true" }), h("div", { key: '38b86941b1939b86879a3e674726c1591e179cd9', class: "select__field" }, this.internalChips.length > 0 && (h("ul", { key: '35821beb4fba9f9750e44b7d764f1bba586682ac', class: "chips", part: "chips", role: "list" }, this.internalChips.map((chip, index) => (h("li", { key: `${chip}-${index}`, class: {
+                chip: true,
+                'chip--invalid': this.isChipInvalid(chip),
+            }, part: "chip" }, h("span", { class: "chip__label" }, chip), !disabled && (h("button", { type: "button", class: "chip__remove", part: "chip-remove", "aria-label": texts.remove(chip), onClick: (event) => {
+                event.stopPropagation();
+                this.removeChipAt(index);
+            } }, "\u00D7"))))))), h("input", { key: '82a6bce532cd9d77412b3ce0ddb74bc92a4ccb45', id: this.selectId, ref: (el) => (this.nativeInput = el), class: "select__input", part: "input", type: "text", role: "combobox", "aria-expanded": String(this.isOpen), "aria-controls": listId, "aria-autocomplete": "list", "aria-activedescendant": this.isOpen && this.activeIndex >= 0 ? `${this.selectId}-option-${this.activeIndex}` : undefined, "aria-invalid": hasDanger ? 'true' : undefined, "aria-describedby": messageId, "aria-label": !this.label ? this.ariaLabel || this.placeholder || undefined : undefined, value: this.value || '', placeholder: this.internalChips.length === 0 ? this.placeholder : '', maxLength: this.maxlength, disabled: disabled, "data-test": this.dataTest, onInput: this.handleInput, onKeyDown: this.handleKeyDown, onFocus: this.handleFocus, onBlur: this.handleBlur })), this.renderFeedbackIcon(hasDanger, hasSuccess), h("button", { key: '69bb48c22020e33f58baa6c8bad84c90bd7278a8', type: "button", class: "select__toggle", tabIndex: -1, disabled: disabled, "aria-hidden": "true", onClick: (event) => {
+                var _a;
+                event.stopPropagation();
+                if (this.isOpen) {
+                    this.close();
+                }
+                else {
+                    (_a = this.nativeInput) === null || _a === void 0 ? void 0 : _a.focus();
+                    this.open();
+                }
+            } }, h("uai-icon", { key: '9dd195119cff451dffc05ec71923f1c486a1b43f', class: "select__arrow", name: "arrow-down", size: "small", "aria-hidden": "true" }))), h("ul", { key: '8e139de5b1f0aa5ab2b29ad345035faa5c0c510d', id: listId, ref: (el) => (this.listEl = el), class: "list", part: "select-list", role: "listbox", "aria-multiselectable": "true", hidden: !this.isOpen }, filtered.map((option, index) => (h("li", { key: String(option.value), id: `${this.selectId}-option-${index}`, class: {
+                option: true,
+                'option--active': index === this.activeIndex,
+                'option--disabled': Boolean(option.disabled),
+            }, part: "select-option", role: "option", "aria-selected": index === this.activeIndex ? 'true' : 'false', "aria-disabled": option.disabled ? 'true' : undefined, onMouseDown: (event) => {
+                event.preventDefault();
+                this.selectOption(option);
+            } }, option.icon && (h("uai-icon", { class: "option__icon", name: option.icon, size: "small", "aria-hidden": "true" })), h("span", { class: "option__label" }, h("uai-typo", { tag: "span", variant: "body-base", margin: false }, option.label))))), hasCreateRow && (h("li", { key: '83621a31cd3537f84672b99dfcf460a4e3e11ee0', id: `${this.selectId}-option-${filtered.length}`, class: {
+                option: true,
+                'option--create': true,
+                'option--active': this.activeIndex === filtered.length,
+            }, part: "select-option", role: "option", "aria-selected": this.activeIndex === filtered.length ? 'true' : 'false', onMouseDown: (event) => {
+                var _a;
+                event.preventDefault();
+                this.addChipsFromText((this.value || '').trim());
+                this.value = '';
+                this.activeIndex = -1;
+                (_a = this.nativeInput) === null || _a === void 0 ? void 0 : _a.focus();
+            } }, h("uai-icon", { key: '61fb07285bccc6f6dc3349aedeba7e754ce54019', class: "option__icon", name: "add", size: "small", "aria-hidden": "true" }), h("span", { key: 'fdfc87ffb55644e7618ed0e52c1ea2d9595971ea', class: "option__label" }, h("uai-typo", { key: '68803f6e3fa71d60f64de1d29e1657087d491ef3', tag: "span", variant: "body-base", margin: false }, `${this.newPrefix || ''}${(this.value || '').trim()}`)))), filtered.length === 0 && !hasCreateRow && (h("li", { key: '824d12cacdb8bbc7bebb3f5e6f8f1d6c7a03e600', class: "option option--empty", role: "presentation" }, h("uai-typo", { key: '6ee27f2f41496bda2134d94bea59e9886241c5d0', tag: "span", variant: "caption", margin: false }, notFoundText)))), message && (h("div", { key: 'd043e182fc333dc50f032ce1c3eea7aaf1d9cf9c', class: "select__message", id: messageId, part: "select-message", role: hasDanger ? 'alert' : undefined }, h("uai-typo", { key: '10d81d3e40ad815c632028d6b8b82a2e8065075a', tag: "span", variant: "caption", margin: false }, message))), h("div", { key: 'cc2d0c877376e12d54f9e8359dc10fc705eb3633', hidden: true }, h("slot", { key: '6d0e975b4ebda40416301ff609e89db7185b4180' })))));
+    }
+    static get delegatesFocus() { return true; }
+    static get formAssociated() { return true; }
+    get el() { return getElement(this); }
+    static get watchers() { return {
+        "options": [{
+                "optionsChanged": 0
+            }],
+        "chips": [{
+                "chipsChanged": 0
+            }],
+        "required": [{
+                "validationConfigChanged": 0
+            }],
+        "type": [{
+                "validationConfigChanged": 0
+            }]
+    }; }
+};
+UaiSelectChips.style = uaiSelectChipsCss();
+
+export { UaiSelectChips as uai_select_chips };

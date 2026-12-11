@@ -1,0 +1,1 @@
+import{B as o,d as s}from"./p-CCLc_fku.js";const p=o,r=s;export{p as BdsButton,r as defineCustomElement}

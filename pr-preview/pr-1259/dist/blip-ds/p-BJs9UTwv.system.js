@@ -1,0 +1,23 @@
+System.register(["./p-DuRf6Kv_.system.js"],(function(e){"use strict";var r,a;return{setters:[function(e){r=e.h;a=e.t}],execute:function(){e("h",v);
+/**
+             * The row of a node: icon (or the loading spinner), text and secondary text, the header-content slot and the chevron
+             * (⌄/⌃ when it has children, › when it opens a subpanel). With href it is a native link (Ctrl+click opens a tab).
+             * As a treeitem it carries aria-expanded (with children), aria-current="page" (selected) and aria-disabled.
+             */var n=e("N",(function(e){var a;var n=e.selected||e.isOpen;var t=e.text+(e.secondaryText?": ".concat(e.secondaryText):"");var i=e.disable||e.loading;var u=e.href&&!i?"a":"div";var o=u==="a"?{href:e.href,target:e.target}:{};var l=e.hasChildren?e.isOpen?"arrow-up":"arrow-down":e.hasSubpanel?"arrow-right":null;var s=r(u,Object.assign({},o,{part:"header",class:(a={header:true},a["header--".concat(e.level)]=true,a["header--open"]=e.isOpen,a["header--selected"]=e.selected,a["header--loading"]=e.loading,a["header--disable"]=e.disable,a["header--icon-only"]=e.iconOnly,a),role:"treeitem",tabindex:e.disable?"-1":"0","aria-label":t,"aria-expanded":e.hasChildren?String(e.isOpen):undefined,"aria-current":e.selected?"page":undefined,"aria-disabled":i?"true":undefined,"aria-busy":e.loading?"true":undefined,"data-test":e.dataTest,onClick:e.onActivate,onKeyDown:e.onKeyDown}),e.loading?r("span",{class:"header__spinner","aria-hidden":"true"}):e.icon&&r("uai-icon",{class:"header__icon",size:"small",name:e.icon,theme:n?"solid":"outline"}),!e.iconOnly&&r("span",{class:"header__text"},r("uai-typo",{class:"header__title",variant:"body-base",bold:n?"semibold":"medium",tag:"span",margin:false,"no-wrap":true},e.text),e.secondaryText&&r("uai-typo",{class:"header__subtitle",variant:"body-sm",tag:"span",margin:false,"no-wrap":true},e.secondaryText)),!e.iconOnly&&r("span",{class:"header__content"},r("slot",{name:"header-content"})),!e.iconOnly&&l&&r("uai-icon",{class:"header__chevron",size:"small",name:l,"aria-hidden":"true"}));
+// Only the icon shows: the text is its aria-label and its tooltip.
+return e.iconOnly?r("uai-tooltip",{class:"header-tooltip",position:"right-center","tooltip-text":e.text},s):s}));
+/** The nodes of a uai-nav-tree hierarchy: the root nodes and their items, at any depth. */var t="uai-nav-tree, uai-nav-tree-item";
+/** The tree a node belongs to: its uai-nav-tree-group, or its outermost uai-nav-tree when there is no group. */function i(e){var r,n,i;var u=e.closest("".concat(a("uai-nav-tree-group")));if(u)return u;var o=e;var l=(r=o.parentElement)===null||r===void 0?void 0:r.closest(t);while(l){o=l;l=(n=o.parentElement)===null||n===void 0?void 0:n.closest(t)}return(i=o.parentElement)!==null&&i!==void 0?i:o}
+/** The node that holds this one (its parent in the tree), if any. */function u(e){var r,a;return(a=(r=e.parentElement)===null||r===void 0?void 0:r.closest(t))!==null&&a!==void 0?a:null}
+/** A node is shown when every node above it is open. */function o(e){var r=u(e);while(r){if(!r.isOpen)return false;r=u(r)}return true}
+/** The nodes the keyboard reaches, in reading order: the shown ones that are not disabled. */function l(e){return Array.from(i(e).querySelectorAll(t)).filter((function(e){return o(e)&&!e.disable}))}
+/** The first child node of this one, if it has any. */function s(e){var r;return(r=Array.from(e.children).find((function(e){return e.matches("uai-nav-tree-item")})))!==null&&r!==void 0?r:null}
+/**
+             * Moves the focus to the header of a node. Its own header, not the host: a host that delegates its focus does
+             * nothing when the focus is already inside it (a child going up to its parent).
+             */function d(e){var r,a;var n=(r=e===null||e===void 0?void 0:e.shadowRoot)===null||r===void 0?void 0:r.querySelector(".header");(a=n!==null&&n!==void 0?n:e)===null||a===void 0?void 0:a.focus()}
+/**
+             * WAI-ARIA tree keys: ↑/↓ move between the shown nodes, Home/End go to the first and the last, → opens a closed
+             * parent or enters its first child, ← closes an open parent or goes up to its parent. Returns true when the key was
+             * handled. Enter and Space (activation) stay with the node.
+             */function v(e,r,a,n){var t=l(r);var i=t.indexOf(r);switch(e.key){case"ArrowDown":d(t[i+1]);return true;case"ArrowUp":d(t[i-1]);return true;case"Home":d(t[0]);return true;case"End":d(t[t.length-1]);return true;case"ArrowRight":if(!a)return false;if(!r.isOpen)n(true);else d(s(r));return true;case"ArrowLeft":if(a&&r.isOpen){n(false);return true}d(u(r));return true;default:return false}}}}}));

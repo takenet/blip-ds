@@ -1,0 +1,435 @@
+import { Host, h } from "@stencil/core";
+import { isTag } from "../../utils/tag-name";
+import { NavTreeHeader } from "./uai-nav-tree-header";
+import { handleTreeKey } from "./uai-nav-tree-keyboard";
+/**
+ * A node inside a uai-nav-tree (the 1:1 migration of bds-nav-tree-item), indented with a guide line (border-width/default, border/default) aligned with
+ * the parent's icon. It can hold its own uai-nav-tree-item children. Use for the pages of a section; pair with
+ * selected and href for the current page; avoid it outside a uai-nav-tree.
+ *
+ * @slot - The nested uai-nav-tree-item children.
+ * @slot header-content - Content at the end of the row, before the chevron (a uai-badge with a count).
+ * @part header - The row (a link with href).
+ */
+export class UaiNavTreeItem {
+    constructor() {
+        this.navTreeParent = null;
+        this.itensElement = null;
+        this.navTreeChild = false;
+        /** Kept from bds-nav-tree-item: how the children of this item close each other ('single' closes the siblings). */
+        this.collapse = 'single';
+        /** UAI icon name before the text. Use sparingly in items; avoid icons that repeat the text. */
+        this.icon = null;
+        /** Supporting text below the text. */
+        this.secondaryText = null;
+        /** Whether the item is open (its children shown) or, without children, highlighted as in bds-nav-tree-item. */
+        this.isOpen = false;
+        /** Loading state: a spinner in place of the icon, and clicks are ignored. */
+        this.loading = false;
+        /** Disabled state: dimmed, not focusable, clicks and keys ignored. */
+        this.disable = false;
+        /** Data test is the prop to specifically test the component action object. */
+        this.dataTest = null;
+        /** Marks the item as the current page (aria-current="page", the selected look). */
+        this.selected = false;
+        /** Address of the page: the row is a native link (Ctrl+click opens a tab). Pair with target. */
+        this.href = null;
+        /** Target of the link (with href). */
+        this.target = null;
+        /** Only the icon shows, with the text in a tooltip. Use with icon, in narrow rails. */
+        this.iconOnly = false;
+        /** A › chevron at the end, for an item that opens a subpanel. Avoid it with children. */
+        this.hasSubpanel = false;
+        this.handler = () => {
+            if (!this.loading && !this.disable) {
+                if (this.navTreeParent && this.navTreeParent.collapse == 'single' && this.itensElement) {
+                    for (let i = 0; i < this.itensElement.length; i++) {
+                        if (this.itensElement[i] != this.element)
+                            this.itensElement[i].isOpen = false;
+                    }
+                }
+                this.toggle();
+            }
+        };
+        this.handleKeyDown = (event) => {
+            if (this.disable)
+                return;
+            if (event.key === 'Enter' || event.key === ' ') {
+                if (this.href && event.key === 'Enter')
+                    return;
+                event.preventDefault();
+                this.handler();
+                return;
+            }
+            if (handleTreeKey(event, this.element, this.navTreeChild, (open) => (this.isOpen = open))) {
+                event.preventDefault();
+            }
+        };
+    }
+    /** Opens or closes the item. */
+    async toggle() {
+        this.isOpen = !this.isOpen;
+    }
+    isOpenChanged(value) {
+        this.uaiToogleChange.emit({ value: value, element: this.element });
+    }
+    componentWillLoad() {
+        this.navTreeParent =
+            (isTag(this.element.parentElement, 'uai-nav-tree') && this.element.parentElement) ||
+                (isTag(this.element.parentElement, 'uai-nav-tree-item') &&
+                    this.element.parentElement) ||
+                null;
+        this.navTreeChild = this.element.querySelector('uai-nav-tree-item') !== null;
+    }
+    componentWillRender() {
+        if (this.navTreeParent) {
+            this.itensElement = this.navTreeParent.querySelectorAll('uai-nav-tree-item');
+        }
+    }
+    get compact() {
+        var _a;
+        return this.iconOnly || Boolean((_a = this.element.closest('uai-nav-tree-group')) === null || _a === void 0 ? void 0 : _a.iconOnly);
+    }
+    render() {
+        return (h(Host, { key: '4871b25221533ae3144a3dac0b9d610ee9387dd7' }, h(NavTreeHeader, { key: '19915427633550e39f35d6e6e5e1c3ad90bf2e29', level: "item", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen && this.navTreeChild, selected: this.selected || (this.isOpen && !this.navTreeChild), loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown }), this.navTreeChild && (h("div", { key: '06e3914ca49b6d0ab516eb0238f1cb4632587916', class: { children: true, 'children--open': this.isOpen }, role: "group", hidden: !this.isOpen }, h("slot", { key: 'ff455c610ba7fa6abc60ab4e08dfab5a2c45e764' })))));
+    }
+    static get is() { return "uai-nav-tree-item"; }
+    static get encapsulation() { return "shadow"; }
+    static get delegatesFocus() { return true; }
+    static get originalStyleUrls() {
+        return {
+            "$": ["uai-nav-tree.scss"]
+        };
+    }
+    static get styleUrls() {
+        return {
+            "$": ["uai-nav-tree.css"]
+        };
+    }
+    static get properties() {
+        return {
+            "collapse": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "UaiNavTreeCollapse",
+                    "resolved": "\"multiple\" | \"single\"",
+                    "references": {
+                        "UaiNavTreeCollapse": {
+                            "location": "import",
+                            "path": "./uai-nav-tree",
+                            "id": "src/components/uai-nav-tree/uai-nav-tree.tsx::UaiNavTreeCollapse",
+                            "referenceLocation": "UaiNavTreeCollapse"
+                        }
+                    }
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Kept from bds-nav-tree-item: how the children of this item close each other ('single' closes the siblings)."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "collapse",
+                "defaultValue": "'single'"
+            },
+            "icon": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "UAI icon name before the text. Use sparingly in items; avoid icons that repeat the text."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "icon",
+                "defaultValue": "null"
+            },
+            "text": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": true,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "Text of the item. Use a short label."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "text"
+            },
+            "secondaryText": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Supporting text below the text."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "secondary-text",
+                "defaultValue": "null"
+            },
+            "isOpen": {
+                "type": "boolean",
+                "mutable": true,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Whether the item is open (its children shown) or, without children, highlighted as in bds-nav-tree-item."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "is-open",
+                "defaultValue": "false"
+            },
+            "loading": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Loading state: a spinner in place of the icon, and clicks are ignored."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "loading",
+                "defaultValue": "false"
+            },
+            "disable": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Disabled state: dimmed, not focusable, clicks and keys ignored."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "disable",
+                "defaultValue": "false"
+            },
+            "dataTest": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Data test is the prop to specifically test the component action object."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "data-test",
+                "defaultValue": "null"
+            },
+            "selected": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Marks the item as the current page (aria-current=\"page\", the selected look)."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "selected",
+                "defaultValue": "false"
+            },
+            "href": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Address of the page: the row is a native link (Ctrl+click opens a tab). Pair with target."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "href",
+                "defaultValue": "null"
+            },
+            "target": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Target of the link (with href)."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "target",
+                "defaultValue": "null"
+            },
+            "iconOnly": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Only the icon shows, with the text in a tooltip. Use with icon, in narrow rails."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "icon-only",
+                "defaultValue": "false"
+            },
+            "hasSubpanel": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "A \u203A chevron at the end, for an item that opens a subpanel. Avoid it with children."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "has-subpanel",
+                "defaultValue": "false"
+            }
+        };
+    }
+    static get states() {
+        return {
+            "navTreeChild": {}
+        };
+    }
+    static get events() {
+        return [{
+                "method": "uaiToogleChange",
+                "name": "uaiToogleChange",
+                "bubbles": true,
+                "cancelable": true,
+                "composed": true,
+                "docs": {
+                    "tags": [],
+                    "text": "When the item opens or closes (or, without children, is highlighted)."
+                },
+                "complexType": {
+                    "original": "{ value?: boolean; element: HTMLElement }",
+                    "resolved": "{ value?: boolean; element: HTMLElement; }",
+                    "references": {
+                        "HTMLElement": {
+                            "location": "global",
+                            "id": "global::HTMLElement"
+                        }
+                    }
+                }
+            }];
+    }
+    static get methods() {
+        return {
+            "toggle": {
+                "complexType": {
+                    "signature": "() => Promise<void>",
+                    "parameters": [],
+                    "references": {
+                        "Promise": {
+                            "location": "global",
+                            "id": "global::Promise"
+                        }
+                    },
+                    "return": "Promise<void>"
+                },
+                "docs": {
+                    "text": "Opens or closes the item.",
+                    "tags": []
+                }
+            }
+        };
+    }
+    static get elementRef() { return "element"; }
+    static get watchers() {
+        return [{
+                "propName": "isOpen",
+                "methodName": "isOpenChanged"
+            }];
+    }
+}

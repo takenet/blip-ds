@@ -1,0 +1,1 @@
+import{B as s,d as o}from"./p-CbRs-1Df.js";const p=s,r=o;export{p as BdsBanner,r as defineCustomElement}

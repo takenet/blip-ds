@@ -1,0 +1,23 @@
+import{h,t as transformTag}from"./index-DUwG7Zwx.js";
+/**
+ * The row of a node: icon (or the loading spinner), text and secondary text, the header-content slot and the chevron
+ * (⌄/⌃ when it has children, › when it opens a subpanel). With href it is a native link (Ctrl+click opens a tab).
+ * As a treeitem it carries aria-expanded (with children), aria-current="page" (selected) and aria-disabled.
+ */var NavTreeHeader=function(e){var r;var a=e.selected||e.isOpen;var n=e.text+(e.secondaryText?": ".concat(e.secondaryText):"");var t=e.disable||e.loading;var i=e.href&&!t?"a":"div";var o=i==="a"?{href:e.href,target:e.target}:{};var u=e.hasChildren?e.isOpen?"arrow-up":"arrow-down":e.hasSubpanel?"arrow-right":null;var d=h(i,Object.assign({},o,{part:"header",class:(r={header:true},r["header--".concat(e.level)]=true,r["header--open"]=e.isOpen,r["header--selected"]=e.selected,r["header--loading"]=e.loading,r["header--disable"]=e.disable,r["header--icon-only"]=e.iconOnly,r),role:"treeitem",tabindex:e.disable?"-1":"0","aria-label":n,"aria-expanded":e.hasChildren?String(e.isOpen):undefined,"aria-current":e.selected?"page":undefined,"aria-disabled":t?"true":undefined,"aria-busy":e.loading?"true":undefined,"data-test":e.dataTest,onClick:e.onActivate,onKeyDown:e.onKeyDown}),e.loading?h("span",{class:"header__spinner","aria-hidden":"true"}):e.icon&&h("uai-icon",{class:"header__icon",size:"small",name:e.icon,theme:a?"solid":"outline"}),!e.iconOnly&&h("span",{class:"header__text"},h("uai-typo",{class:"header__title",variant:"body-base",bold:a?"semibold":"medium",tag:"span",margin:false,"no-wrap":true},e.text),e.secondaryText&&h("uai-typo",{class:"header__subtitle",variant:"body-sm",tag:"span",margin:false,"no-wrap":true},e.secondaryText)),!e.iconOnly&&h("span",{class:"header__content"},h("slot",{name:"header-content"})),!e.iconOnly&&u&&h("uai-icon",{class:"header__chevron",size:"small",name:u,"aria-hidden":"true"}));
+// Only the icon shows: the text is its aria-label and its tooltip.
+return e.iconOnly?h("uai-tooltip",{class:"header-tooltip",position:"right-center","tooltip-text":e.text},d):d};
+/** The nodes of a uai-nav-tree hierarchy: the root nodes and their items, at any depth. */var NODE_SELECTOR="uai-nav-tree, uai-nav-tree-item";
+/** The tree a node belongs to: its uai-nav-tree-group, or its outermost uai-nav-tree when there is no group. */function treeRootOf(e){var r,a,n;var t=e.closest("".concat(transformTag("uai-nav-tree-group")));if(t)return t;var i=e;var o=(r=i.parentElement)===null||r===void 0?void 0:r.closest(NODE_SELECTOR);while(o){i=o;o=(a=i.parentElement)===null||a===void 0?void 0:a.closest(NODE_SELECTOR)}return(n=i.parentElement)!==null&&n!==void 0?n:i}
+/** The node that holds this one (its parent in the tree), if any. */function parentNodeOf(e){var r,a;return(a=(r=e.parentElement)===null||r===void 0?void 0:r.closest(NODE_SELECTOR))!==null&&a!==void 0?a:null}
+/** A node is shown when every node above it is open. */function isShown(e){var r=parentNodeOf(e);while(r){if(!r.isOpen)return false;r=parentNodeOf(r)}return true}
+/** The nodes the keyboard reaches, in reading order: the shown ones that are not disabled. */function visibleNodes(e){return Array.from(treeRootOf(e).querySelectorAll(NODE_SELECTOR)).filter((function(e){return isShown(e)&&!e.disable}))}
+/** The first child node of this one, if it has any. */function firstChildOf(e){var r;return(r=Array.from(e.children).find((function(e){return e.matches("uai-nav-tree-item")})))!==null&&r!==void 0?r:null}
+/**
+ * Moves the focus to the header of a node. Its own header, not the host: a host that delegates its focus does
+ * nothing when the focus is already inside it (a child going up to its parent).
+ */function focusNode(e){var r,a;var n=(r=e===null||e===void 0?void 0:e.shadowRoot)===null||r===void 0?void 0:r.querySelector(".header");(a=n!==null&&n!==void 0?n:e)===null||a===void 0?void 0:a.focus()}
+/**
+ * WAI-ARIA tree keys: ↑/↓ move between the shown nodes, Home/End go to the first and the last, → opens a closed
+ * parent or enters its first child, ← closes an open parent or goes up to its parent. Returns true when the key was
+ * handled. Enter and Space (activation) stay with the node.
+ */function handleTreeKey(e,r,a,n){var t=visibleNodes(r);var i=t.indexOf(r);switch(e.key){case"ArrowDown":focusNode(t[i+1]);return true;case"ArrowUp":focusNode(t[i-1]);return true;case"Home":focusNode(t[0]);return true;case"End":focusNode(t[t.length-1]);return true;case"ArrowRight":if(!a)return false;if(!r.isOpen)n(true);else focusNode(firstChildOf(r));return true;case"ArrowLeft":if(a&&r.isOpen){n(false);return true}focusNode(parentNodeOf(r));return true;default:return false}}export{NavTreeHeader as N,handleTreeKey as h};
