@@ -13,6 +13,21 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
   display: none;
 }
 
+// The treeitem: it has the focus (roving tabindex); the focus ring goes on its row only, thick and inside the row's
+// corners (Figma), with the UAI focus ring color.
+.node {
+  outline: none;
+
+  &:focus-visible .header {
+    @include uai-focus-ring;
+    outline-offset: calc(-1 * var(--uai-spacing-3xs, #{$uai-spacing-3xs}));
+  }
+
+  &--icon-only {
+    width: fit-content;
+  }
+}
+
 .header {
   position: relative;
   display: flex;
@@ -31,11 +46,6 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
   text-decoration: none;
   cursor: pointer;
   @include uai-transition((background-color, color));
-  // Focus: the thick ring inside the row's corners (Figma), with the UAI focus ring color.
-  &:focus-visible {
-    @include uai-focus-ring;
-    outline-offset: calc(-1 * var(--uai-spacing-3xs, #{$uai-spacing-3xs}));
-  }
 
   // Default transparent; hover action/outline/hover; the current page action/outline/pressed. An open parent has no
   // background (its chevron says it is open) and is not marked when a child is selected (Figma, DS review).

@@ -1,4 +1,4 @@
-import { Component, Host, Element, Prop, h, EventEmitter, Event, Method } from '@stencil/core';
+import { Component, Host, Element, Prop, h, EventEmitter, Event, Method, Watch, forceUpdate } from '@stencil/core';
 import type { UaiNavTreeCollapse } from './uai-nav-tree';
 
 /**
@@ -28,6 +28,12 @@ export class UaiNavTreeGroup {
   @Event() uaiNavTreeGroupCloseAll?: EventEmitter<void>;
   /** When openAll runs. */
   @Event() uaiNavTreeGroupOpenAll?: EventEmitter<void>;
+
+  /** The nodes read iconOnly from the group: turning it on or off re-renders them, without remounting. */
+  @Watch('iconOnly')
+  protected iconOnlyChanged(): void {
+    this.element.querySelectorAll('uai-nav-tree, uai-nav-tree-item').forEach((node) => forceUpdate(node));
+  }
 
   componentWillRender() {
     this.itemsElement = this.element.getElementsByTagName('uai-nav-tree') as HTMLCollectionOf<HTMLUaiNavTreeElement>;

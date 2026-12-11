@@ -1,7 +1,7 @@
 import { Component, Host, Element, State, Prop, Method, Event, EventEmitter, Watch, h } from '@stencil/core';
 import { isTag } from '../../utils/tag-name';
-import { NavTreeHeader } from './uai-nav-tree-header';
-import { handleTreeKey } from './uai-nav-tree-keyboard';
+import { NavTreeNode } from './uai-nav-tree-header';
+import { handleTreeKey, syncTabStops } from './uai-nav-tree-keyboard';
 
 export type UaiNavTreeCollapse = 'single' | 'multiple';
 
@@ -21,7 +21,7 @@ export type UaiNavTreeCollapse = 'single' | 'multiple';
 @Component({
   tag: 'uai-nav-tree',
   styleUrl: 'uai-nav-tree.scss',
-  shadow: { delegatesFocus: true },
+  shadow: true,
 })
 export class UaiNavTree {
   private itemsGroup?: HTMLUaiNavTreeGroupElement = null;
@@ -113,25 +113,34 @@ export class UaiNavTree {
     }
   };
 
+  private headerEl?: HTMLElement;
+
   private handleKeyDown = (event: KeyboardEvent): void => {
-    if (this.disable) return;
+    // Only the keys of this treeitem: those of the nested nodes bubble through it.
+    if (event.composedPath()[0] !== event.currentTarget || this.disable) return;
     if (event.key === 'Enter' || event.key === ' ') {
-      // A link follows its address with Enter; Space and the other rows toggle.
-      if (this.href && event.key === 'Enter') return;
       event.preventDefault();
-      this.handler();
+      // A link follows its address with Enter; Space and the other rows toggle.
+      if (this.href && event.key === 'Enter') this.headerEl?.click();
+      else this.handler();
       return;
     }
-    if (handleTreeKey(event, this.element as never, this.navTreeChild, (open) => (this.isOpen = open))) {
+    if (handleTreeKey(event, this.element as never, this.navTreeChild, this.loading, (open) => (this.isOpen = open))) {
       event.preventDefault();
     }
   };
 
+  componentDidRender() {
+    syncTabStops(this.element);
+  }
+
   render() {
     const open = this.isOpen && this.navTreeChild;
+    // Without a uai-nav-tree-group (the legacy use), the root node is the tree itself.
+    const standalone = !this.itemsGroup;
     return (
-      <Host>
-        <NavTreeHeader
+      <Host role={standalone ? 'tree' : undefined} aria-label={standalone ? this.text : undefined}>
+        <NavTreeNode
           level="tree"
           text={this.text}
           secondaryText={this.secondaryText}
@@ -148,14 +157,19 @@ export class UaiNavTree {
           dataTest={this.dataTest}
           onActivate={this.handler}
           onKeyDown={this.handleKeyDown}
-        />
-        <div
-          class={{ children: true, 'children--open': open, 'children--disable': this.disable }}
-          role="group"
-          hidden={!open}
+          onFocus={() => syncTabStops(this.element, this.element)}
+          headerRef={(element) => (this.headerEl = element)}
         >
-          <slot></slot>
-        </div>
+          {this.navTreeChild && (
+            <div
+              class={{ children: true, 'children--open': open, 'children--disable': this.disable }}
+              role="group"
+              hidden={!open}
+            >
+              <slot></slot>
+            </div>
+          )}
+        </NavTreeNode>
       </Host>
     );
   }

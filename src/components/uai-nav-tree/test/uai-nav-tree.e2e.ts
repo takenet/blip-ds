@@ -1,51 +1,99 @@
 import { E2EPage, newE2EPage } from '@stencil/core/testing';
 
 const create = (body: string): Promise<E2EPage> =>
-  newE2EPage({ html: `<uai-theme-provider theme="light">${body}</uai-theme-provider>` });
+  newE2EPage({ html: `<meta charset="utf-8"><uai-theme-provider theme="light">${body}</uai-theme-provider>` });
 
-/** The id of the node whose header has the focus (the host delegates its focus to it). */
+/** The id of the node whose treeitem has the focus (the focus is inside its shadow root). */
 const focusedNode = (page: E2EPage) => page.evaluate(() => document.activeElement?.id ?? '');
+const focusTreeitem = (page: E2EPage, id: string) =>
+  page.evaluate((i) => (document.getElementById(i).shadowRoot.querySelector('.node') as HTMLElement).focus(), id);
+const isOpen = (page: E2EPage, id: string) => page.evaluate((i) => (document.getElementById(i) as any).isOpen, id);
+
+/** The browser's accessibility tree, roles and names only, without the generic wrappers. */
+async function roles(page: E2EPage) {
+  const snapshot = await page.accessibility.snapshot({ interestingOnly: false });
+  const walk = (node: any): any => {
+    const children = (node.children ?? []).map(walk).flat();
+    if (['tree', 'treeitem', 'group'].includes(node.role))
+      return [{ role: node.role, name: node.name || undefined, children }];
+    return children;
+  };
+  return walk(snapshot);
+}
 
 const MENU = `
   <uai-nav-tree-group collapse="multiple" tree-label="Menu">
-    <uai-nav-tree id="a" icon="megaphone" text="Campanhas">
-      <uai-nav-tree-item id="a1" text="Anúncios"></uai-nav-tree-item>
+    <uai-nav-tree id="a" icon="megaphone" text="Campanhas" is-open>
+      <uai-nav-tree-item id="a0" text="Desligado" disable></uai-nav-tree-item>
+      <uai-nav-tree-item id="a1" text="Anuncios" selected></uai-nav-tree-item>
       <uai-nav-tree-item id="a2" text="Mensagens"></uai-nav-tree-item>
     </uai-nav-tree>
     <uai-nav-tree id="b" icon="megaphone" text="Atendimento" disable></uai-nav-tree>
-    <uai-nav-tree id="c" icon="megaphone" text="Monitor"></uai-nav-tree>
-  </uai-nav-tree-group>`;
+    <uai-nav-tree id="c" icon="megaphone" text="Monitor" loading><uai-nav-tree-item text="X"></uai-nav-tree-item></uai-nav-tree>
+  </uai-nav-tree-group>
+  <button id="after">depois</button>`;
 
-describe('uai-nav-tree keyboard (WAI-ARIA tree)', () => {
-  it('↓/↑ move between the shown nodes, skipping the disabled; → opens and enters; ← goes up and closes', async () => {
+describe('uai-nav-tree accessibility (browser)', () => {
+  it('the tree owns its treeitems and each expandable treeitem owns its group, with or without uai-nav-tree-group', async () => {
     const page = await create(MENU);
-    await page.evaluate(() => (document.querySelector('#a') as HTMLElement).focus());
-    expect(await focusedNode(page)).toBe('a');
-    await page.keyboard.press('ArrowDown');
-    expect(await focusedNode(page)).toBe('c');
-    await page.keyboard.press('ArrowUp');
-    expect(await focusedNode(page)).toBe('a');
-    await page.keyboard.press('ArrowRight');
-    await page.waitForChanges();
-    expect(await page.evaluate(() => (document.querySelector('#a') as any).isOpen)).toBe(true);
+    const [tree] = await roles(page);
+    expect(tree.role).toBe('tree');
+    expect(tree.name).toBe('Menu');
+    const campanhas = tree.children[0];
+    expect(campanhas.role).toBe('treeitem');
+    expect(campanhas.children[0].role).toBe('group');
+    expect(campanhas.children[0].children.map((item) => item.name)).toEqual(['Desligado', 'Anuncios', 'Mensagens']);
+
+    const legacy = await create(
+      `<uai-nav-tree text="Campanhas" is-open><uai-nav-tree-item text="Anuncios"></uai-nav-tree-item></uai-nav-tree>`,
+    );
+    const [root] = await roles(legacy);
+    expect(root.role).toBe('tree');
+    expect(root.children[0].role).toBe('treeitem');
+    expect(root.children[0].children[0].role).toBe('group');
+    expect(root.children[0].children[0].children[0].name).toBe('Anuncios');
+  });
+
+  it('one tab stop per tree (the selected node): Tab goes in on it and leaves on the next', async () => {
+    const page = await create(`<button id="before">antes</button>${MENU}`);
+    await page.evaluate(() => (document.getElementById('before') as HTMLElement).focus());
+    await page.keyboard.press('Tab');
+    expect(await focusedNode(page)).toBe('a1');
+    await page.keyboard.press('Tab');
+    expect(await focusedNode(page)).toBe('after');
+  });
+
+  it('the arrows skip disabled nodes (→ enters the first reachable child); → does not open a loading node', async () => {
+    const page = await create(MENU);
+    await focusTreeitem(page, 'a');
     await page.keyboard.press('ArrowRight');
     expect(await focusedNode(page)).toBe('a1');
     await page.keyboard.press('ArrowDown');
+    expect(await focusedNode(page)).toBe('a2');
+    await page.keyboard.press('ArrowDown');
+    expect(await focusedNode(page)).toBe('c');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForChanges();
+    expect(await isOpen(page, 'c')).toBe(false);
+    await page.keyboard.press('ArrowUp');
     expect(await focusedNode(page)).toBe('a2');
     await page.keyboard.press('ArrowLeft');
     expect(await focusedNode(page)).toBe('a');
     await page.keyboard.press('ArrowLeft');
     await page.waitForChanges();
-    expect(await page.evaluate(() => (document.querySelector('#a') as any).isOpen)).toBe(false);
+    expect(await isOpen(page, 'a')).toBe(false);
   });
 
-  it('Enter on a link follows its address; Space toggles a parent', async () => {
+  it('Space toggles a parent; Enter on a link follows its address', async () => {
     const page = await create(
-      `<uai-nav-tree id="p" text="Pai"><uai-nav-tree-item text="Filho"></uai-nav-tree-item></uai-nav-tree>`,
+      `<uai-nav-tree id="p" text="Pai"><uai-nav-tree-item id="l" text="Link" href="#destino"></uai-nav-tree-item></uai-nav-tree>`,
     );
-    await page.evaluate(() => (document.querySelector('#p') as HTMLElement).focus());
+    await focusTreeitem(page, 'p');
     await page.keyboard.press('Space');
     await page.waitForChanges();
-    expect(await page.evaluate(() => (document.querySelector('#p') as any).isOpen)).toBe(true);
+    expect(await isOpen(page, 'p')).toBe(true);
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+    expect(await page.evaluate(() => location.hash)).toBe('#destino');
   });
 });

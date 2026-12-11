@@ -1,7 +1,7 @@
 import { Component, Host, h, Element, Prop, Method, Event, EventEmitter, Watch, State } from '@stencil/core';
 import { isTag } from '../../utils/tag-name';
-import { NavTreeHeader } from './uai-nav-tree-header';
-import { handleTreeKey } from './uai-nav-tree-keyboard';
+import { NavTreeNode } from './uai-nav-tree-header';
+import { handleTreeKey, syncTabStops } from './uai-nav-tree-keyboard';
 import type { UaiNavTreeCollapse } from './uai-nav-tree';
 
 /**
@@ -16,7 +16,7 @@ import type { UaiNavTreeCollapse } from './uai-nav-tree';
 @Component({
   tag: 'uai-nav-tree-item',
   styleUrl: 'uai-nav-tree.scss',
-  shadow: { delegatesFocus: true },
+  shadow: true,
 })
 export class UaiNavTreeItem {
   private navTreeParent?: HTMLUaiNavTreeElement | HTMLUaiNavTreeItemElement = null;
@@ -99,18 +99,24 @@ export class UaiNavTreeItem {
     }
   };
 
+  private headerEl?: HTMLElement;
+
   private handleKeyDown = (event: KeyboardEvent): void => {
-    if (this.disable) return;
+    if (event.composedPath()[0] !== event.currentTarget || this.disable) return;
     if (event.key === 'Enter' || event.key === ' ') {
-      if (this.href && event.key === 'Enter') return;
       event.preventDefault();
-      this.handler();
+      if (this.href && event.key === 'Enter') this.headerEl?.click();
+      else this.handler();
       return;
     }
-    if (handleTreeKey(event, this.element as never, this.navTreeChild, (open) => (this.isOpen = open))) {
+    if (handleTreeKey(event, this.element as never, this.navTreeChild, this.loading, (open) => (this.isOpen = open))) {
       event.preventDefault();
     }
   };
+
+  componentDidRender() {
+    syncTabStops(this.element);
+  }
 
   /** Where the item is among its sibling items (single, first, middle or last): the piece of guide line it draws. */
   private get guide(): 'single' | 'first' | 'middle' | 'last' {
@@ -126,13 +132,14 @@ export class UaiNavTreeItem {
   render() {
     return (
       <Host data-guide={this.guide}>
-        <NavTreeHeader
+        <NavTreeNode
           level="item"
           text={this.text}
           secondaryText={this.secondaryText}
           icon={this.icon}
           isOpen={this.isOpen && this.navTreeChild}
-          selected={this.selected || (this.isOpen && !this.navTreeChild)}
+          selected={this.selected}
+          highlighted={this.isOpen && !this.navTreeChild}
           loading={this.loading}
           disable={this.disable}
           hasChildren={this.navTreeChild}
@@ -143,12 +150,15 @@ export class UaiNavTreeItem {
           dataTest={this.dataTest}
           onActivate={this.handler}
           onKeyDown={this.handleKeyDown}
-        />
-        {this.navTreeChild && (
-          <div class={{ children: true, 'children--open': this.isOpen }} role="group" hidden={!this.isOpen}>
-            <slot></slot>
-          </div>
-        )}
+          onFocus={() => syncTabStops(this.element, this.element)}
+          headerRef={(element) => (this.headerEl = element)}
+        >
+          {this.navTreeChild && (
+            <div class={{ children: true, 'children--open': this.isOpen }} role="group" hidden={!this.isOpen}>
+              <slot></slot>
+            </div>
+          )}
+        </NavTreeNode>
       </Host>
     );
   }

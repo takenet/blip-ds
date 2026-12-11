@@ -1,13 +1,16 @@
 import { h, FunctionalComponent } from '@stencil/core';
 
-/** What the header of a node (uai-nav-tree or uai-nav-tree-item) shows and how it answers. */
-export interface NavTreeHeaderProps {
+/** What a node (uai-nav-tree or uai-nav-tree-item) shows and how it answers. */
+export interface NavTreeNodeProps {
   level: 'tree' | 'item';
   text: string;
   secondaryText?: string;
   icon?: string;
   isOpen: boolean;
+  /** The current page (aria-current="page" and the selected look). */
   selected: boolean;
+  /** The legacy highlight of bds-nav-tree-item: a leaf with isOpen looks selected, but it is not the current page. */
+  highlighted?: boolean;
   loading: boolean;
   disable: boolean;
   hasChildren: boolean;
@@ -18,19 +21,24 @@ export interface NavTreeHeaderProps {
   dataTest?: string;
   onActivate: (event: Event) => void;
   onKeyDown: (event: KeyboardEvent) => void;
+  onFocus: () => void;
+  /** The header, to follow the link with Enter. */
+  headerRef?: (element: HTMLElement) => void;
 }
 
 /**
- * The row of a node: icon (or the loading spinner), text and secondary text, the header-content slot and the chevron
- * (⌄/⌃ when it has children, › when it opens a subpanel). With href it is a native link (Ctrl+click opens a tab).
- * As a treeitem it carries aria-expanded (with children), aria-current="page" (selected) and aria-disabled.
+ * A node of the tree: one treeitem that owns its row and, with children, its group (role="group" with the slot), so
+ * the children belong to the expandable node. The treeitem takes the focus (roving tabindex, set by syncTabStops) and
+ * carries aria-expanded (with children), aria-current="page" (selected only), aria-disabled and aria-busy.
+ *
+ * The row: icon (or the loading spinner), text and secondary text, the header-content slot and the chevron (⌄/⌃ with
+ * children, › for a subpanel). With href it is a native link, out of the tab order (the treeitem has the focus).
  */
-export const NavTreeHeader: FunctionalComponent<NavTreeHeaderProps> = (props) => {
-  const strong = props.selected || props.isOpen;
+export const NavTreeNode: FunctionalComponent<NavTreeNodeProps> = (props, children) => {
   const label = props.text + (props.secondaryText ? `: ${props.secondaryText}` : '');
   const blocked = props.disable || props.loading;
   const Tag = props.href && !blocked ? 'a' : 'div';
-  const linkProps = Tag === 'a' ? { href: props.href, target: props.target } : {};
+  const linkProps = Tag === 'a' ? { href: props.href, target: props.target, tabindex: '-1' } : {};
   const chevron = props.hasChildren
     ? props.isOpen
       ? 'arrow-up'
@@ -41,44 +49,36 @@ export const NavTreeHeader: FunctionalComponent<NavTreeHeaderProps> = (props) =>
   const header = (
     <Tag
       {...linkProps}
+      ref={props.headerRef}
       part="header"
       class={{
         header: true,
         [`header--${props.level}`]: true,
         'header--open': props.isOpen,
-        'header--selected': props.selected,
+        'header--selected': props.selected || Boolean(props.highlighted),
         'header--loading': props.loading,
         'header--disable': props.disable,
         'header--icon-only': props.iconOnly,
       }}
-      role="treeitem"
-      tabindex={props.disable ? '-1' : '0'}
-      aria-label={label}
-      aria-expanded={props.hasChildren ? String(props.isOpen) : undefined}
-      aria-current={props.selected ? 'page' : undefined}
-      aria-disabled={blocked ? 'true' : undefined}
-      aria-busy={props.loading ? 'true' : undefined}
       data-test={props.dataTest}
       onClick={props.onActivate}
-      onKeyDown={props.onKeyDown}
     >
       {props.loading ? (
         <span class="header__spinner" aria-hidden="true"></span>
       ) : (
         props.icon && (
-          <uai-icon class="header__icon" size="medium" name={props.icon} theme={strong ? 'solid' : 'outline'}></uai-icon>
+          <uai-icon
+            class="header__icon"
+            size="medium"
+            name={props.icon}
+            theme={props.selected || props.isOpen ? 'solid' : 'outline'}
+            aria-hidden="true"
+          ></uai-icon>
         )
       )}
       {!props.iconOnly && (
         <span class="header__text">
-          <uai-typo
-            class="header__title"
-            variant="body-base"
-            bold="medium"
-            tag="span"
-            margin={false}
-            no-wrap
-          >
+          <uai-typo class="header__title" variant="body-base" bold="medium" tag="span" margin={false} no-wrap>
             {props.text}
           </uai-typo>
           {props.secondaryText && (
@@ -98,12 +98,27 @@ export const NavTreeHeader: FunctionalComponent<NavTreeHeaderProps> = (props) =>
       )}
     </Tag>
   );
-  // Only the icon shows: the text is its aria-label and its tooltip.
-  return props.iconOnly ? (
-    <uai-tooltip class="header-tooltip" position="right-center" tooltip-text={props.text}>
-      {header}
-    </uai-tooltip>
-  ) : (
-    header
+  return (
+    <div
+      class={{ node: true, 'node--icon-only': props.iconOnly }}
+      role="treeitem"
+      aria-label={label}
+      aria-expanded={props.hasChildren ? String(props.isOpen) : undefined}
+      aria-current={props.selected ? 'page' : undefined}
+      aria-disabled={blocked ? 'true' : undefined}
+      aria-busy={props.loading ? 'true' : undefined}
+      onKeyDown={props.onKeyDown}
+      onFocus={props.onFocus}
+    >
+      {/* Only the icon shows: the text is the treeitem's name and the tooltip. */}
+      {props.iconOnly ? (
+        <uai-tooltip class="header-tooltip" position="right-center" tooltip-text={props.text}>
+          {header}
+        </uai-tooltip>
+      ) : (
+        header
+      )}
+      {children}
+    </div>
   );
 };

@@ -1,19 +1,23 @@
 /** The nodes of a uai-nav-tree hierarchy: the root nodes and their items, at any depth. */
 export const NODE_SELECTOR = 'uai-nav-tree, uai-nav-tree-item';
 
-type NavNode = HTMLElement & { isOpen?: boolean; disable?: boolean };
+type NavNode = HTMLElement & { isOpen?: boolean; disable?: boolean; selected?: boolean };
+
+/** The element of a node that is the treeitem: it takes the focus (one tab stop per tree, roving tabindex). */
+export const itemOf = (node: HTMLElement | null | undefined): HTMLElement | null =>
+  node?.shadowRoot?.querySelector<HTMLElement>('.node') ?? null;
 
 /** The tree a node belongs to: its uai-nav-tree-group, or its outermost uai-nav-tree when there is no group. */
-function treeRootOf(node: HTMLElement): HTMLElement {
+export function treeRootOf(node: HTMLElement): HTMLElement {
   const group = node.closest('uai-nav-tree-group');
   if (group) return group as HTMLElement;
   let root: HTMLElement = node;
-  let parent = root.parentElement?.closest(NODE_SELECTOR) as HTMLElement | null;
+  let parent = parentNodeOf(root);
   while (parent) {
     root = parent;
-    parent = root.parentElement?.closest(NODE_SELECTOR) as HTMLElement | null;
+    parent = parentNodeOf(root);
   }
-  return root.parentElement ?? root;
+  return root;
 }
 
 /** The node that holds this one (its parent in the tree), if any. */
@@ -31,36 +35,56 @@ function isShown(node: HTMLElement): boolean {
   return true;
 }
 
+/** Every node of the tree, the root included when there is no group. */
+function nodesOf(root: HTMLElement): NavNode[] {
+  const inside = Array.from(root.querySelectorAll<NavNode>(NODE_SELECTOR));
+  return root.matches(NODE_SELECTOR) ? [root as NavNode, ...inside] : inside;
+}
+
 /** The nodes the keyboard reaches, in reading order: the shown ones that are not disabled. */
 export function visibleNodes(node: HTMLElement): NavNode[] {
-  return Array.from(treeRootOf(node).querySelectorAll<NavNode>(NODE_SELECTOR)).filter(
-    (item) => isShown(item) && !item.disable,
-  );
+  return nodesOf(treeRootOf(node)).filter((item) => isShown(item) && !item.disable);
 }
 
-/** The first child node of this one, if it has any. */
+/** The first child the keyboard reaches (shown and not disabled), if any. */
 export function firstChildOf(node: HTMLElement): NavNode | null {
-  return (Array.from(node.children).find((child) => child.matches('uai-nav-tree-item')) as NavNode) ?? null;
+  return visibleNodes(node).find((item) => parentNodeOf(item) === node) ?? null;
 }
 
 /**
- * Moves the focus to the header of a node. Its own header, not the host: a host that delegates its focus does
- * nothing when the focus is already inside it (a child going up to its parent).
+ * The one tab stop of a tree (roving tabindex): the selected node when it is reachable, else the node that had the
+ * focus last, else the first reachable node. Every other treeitem gets tabindex -1.
  */
+export function syncTabStops(anyNode: HTMLElement, preferred?: HTMLElement): void {
+  const root = treeRootOf(anyNode);
+  const nodes = nodesOf(root);
+  const reachable = visibleNodes(anyNode);
+  const current = nodes.find((node) => itemOf(node)?.getAttribute('tabindex') === '0');
+  const stop =
+    (preferred && reachable.includes(preferred as NavNode) && preferred) ||
+    reachable.find((node) => node.selected) ||
+    (current && reachable.includes(current) && current) ||
+    reachable[0];
+  for (const node of nodes) itemOf(node)?.setAttribute('tabindex', node === stop ? '0' : '-1');
+}
+
+/** Moves the focus (and the tab stop) to a node; never to a disabled or hidden one. */
 export function focusNode(node: HTMLElement | null | undefined): void {
-  const header = node?.shadowRoot?.querySelector<HTMLElement>('.header');
-  (header ?? node)?.focus();
+  if (!node || !visibleNodes(node).includes(node as NavNode)) return;
+  syncTabStops(node, node);
+  itemOf(node)?.focus();
 }
 
 /**
- * WAI-ARIA tree keys: ↑/↓ move between the shown nodes, Home/End go to the first and the last, → opens a closed
- * parent or enters its first child, ← closes an open parent or goes up to its parent. Returns true when the key was
- * handled. Enter and Space (activation) stay with the node.
+ * WAI-ARIA tree keys: ↑/↓ move between the reachable nodes, Home/End go to the first and the last, → opens a closed
+ * parent (not while it loads) or enters its first reachable child, ← closes an open parent or goes up to its parent.
+ * Returns true when the key was handled. Enter and Space (activation) stay with the node.
  */
 export function handleTreeKey(
   event: KeyboardEvent,
   node: NavNode,
   hasChildren: boolean,
+  loading: boolean,
   setOpen: (open: boolean) => void,
 ): boolean {
   const nodes = visibleNodes(node);
@@ -80,11 +104,13 @@ export function handleTreeKey(
       return true;
     case 'ArrowRight':
       if (!hasChildren) return false;
-      if (!node.isOpen) setOpen(true);
-      else focusNode(firstChildOf(node));
+      if (!node.isOpen) {
+        // Loading: the node does not open by the keyboard either (it is aria-disabled while it loads).
+        if (!loading) setOpen(true);
+      } else focusNode(firstChildOf(node));
       return true;
     case 'ArrowLeft':
-      if (hasChildren && node.isOpen) {
+      if (hasChildren && node.isOpen && !loading) {
         setOpen(false);
         return true;
       }

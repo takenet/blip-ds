@@ -7,6 +7,7 @@ import { visibleNodes } from '../uai-nav-tree-keyboard';
 const components = [UaiNavTree, UaiNavTreeItem, UaiNavTreeGroup];
 const render = (html: string) => newSpecPage({ components, html });
 const header = (element: Element) => element.shadowRoot.querySelector('.header') as HTMLElement;
+const node = (element: Element) => element.shadowRoot.querySelector('.node') as HTMLElement;
 
 const MENU = `
   <uai-nav-tree-group collapse="single">
@@ -42,8 +43,8 @@ describe('uai-nav-tree (1:1 with bds-nav-tree)', () => {
       '<uai-nav-tree text="Campanhas" secondary-text="3 ativas" data-test="menu"></uai-nav-tree>',
     );
     const row = header(page.root);
-    expect(row.getAttribute('role')).toBe('treeitem');
-    expect(row.getAttribute('aria-label')).toBe('Campanhas: 3 ativas');
+    expect(node(page.root).getAttribute('role')).toBe('treeitem');
+    expect(node(page.root).getAttribute('aria-label')).toBe('Campanhas: 3 ativas');
     expect(row.getAttribute('data-test')).toBe('menu');
     expect(row.textContent).toContain('Campanhas');
     expect(row.textContent).toContain('3 ativas');
@@ -54,12 +55,12 @@ describe('uai-nav-tree (1:1 with bds-nav-tree)', () => {
     const a = page.body.querySelector('#a') as HTMLUaiNavTreeElement;
     const changes = jest.fn();
     a.addEventListener('uaiToogleChange', (event: CustomEvent) => changes(event.detail.value));
-    expect(header(a).getAttribute('aria-expanded')).toBe('false');
+    expect(node(a).getAttribute('aria-expanded')).toBe('false');
     header(a).click();
     await page.waitForChanges();
     expect(a.isOpen).toBe(true);
     expect(changes).toHaveBeenCalledWith(true);
-    expect(header(a).getAttribute('aria-expanded')).toBe('true');
+    expect(node(a).getAttribute('aria-expanded')).toBe('true');
     expect((a.shadowRoot.querySelector('.children') as HTMLElement).hasAttribute('hidden')).toBe(false);
   });
 
@@ -76,8 +77,8 @@ describe('uai-nav-tree (1:1 with bds-nav-tree)', () => {
     await page.waitForChanges();
     await tree.toggle();
     expect(tree.isOpen).toBe(true);
-    expect(header(tree).getAttribute('tabindex')).toBe('-1');
-    expect(header(tree).getAttribute('aria-disabled')).toBe('true');
+    expect(node(tree).getAttribute('tabindex')).toBe('-1');
+    expect(node(tree).getAttribute('aria-disabled')).toBe('true');
   });
 
   it('collapse single: opening one closes the others; multiple keeps them open', async () => {
@@ -131,14 +132,14 @@ describe('uai-nav-tree (1:1 with bds-nav-tree)', () => {
     header(page.root).click();
     await page.waitForChanges();
     expect((page.root as HTMLUaiNavTreeElement).isOpen).toBe(false);
-    expect(header(page.root).getAttribute('aria-busy')).toBe('true');
+    expect(node(page.root).getAttribute('aria-busy')).toBe('true');
   });
 });
 
 describe('uai-nav-tree extensions', () => {
   it('selected: aria-current="page" and the selected look', async () => {
     const page = await render('<uai-nav-tree text="A" selected></uai-nav-tree>');
-    expect(header(page.root).getAttribute('aria-current')).toBe('page');
+    expect(node(page.root).getAttribute('aria-current')).toBe('page');
     expect(header(page.root).classList.contains('header--selected')).toBe(true);
   });
 
@@ -156,10 +157,10 @@ describe('uai-nav-tree extensions', () => {
     const page = await render(
       '<uai-nav-tree-group icon-only><uai-nav-tree icon="megaphone" text="Campanhas"></uai-nav-tree></uai-nav-tree-group>',
     );
-    const node = page.body.querySelector('uai-nav-tree');
-    expect(node.shadowRoot.querySelector('.header__text')).toBeNull();
-    expect(node.shadowRoot.querySelector('uai-tooltip').getAttribute('tooltip-text')).toBe('Campanhas');
-    expect(header(node).getAttribute('aria-label')).toBe('Campanhas');
+    const tree = page.body.querySelector('uai-nav-tree');
+    expect(tree.shadowRoot.querySelector('.header__text')).toBeNull();
+    expect(tree.shadowRoot.querySelector('uai-tooltip').getAttribute('tooltip-text')).toBe('Campanhas');
+    expect(node(tree).getAttribute('aria-label')).toBe('Campanhas');
   });
 
   it('hasSubpanel: a › chevron on a leaf; with children, ⌄/⌃', async () => {
@@ -187,10 +188,10 @@ describe('uai-nav-tree-item (1:1 with bds-nav-tree-item)', () => {
   it('keyboard: Enter and Space activate', async () => {
     const page = await render('<uai-nav-tree-item text="A"></uai-nav-tree-item>');
     const item = page.root as HTMLUaiNavTreeItemElement;
-    header(item).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    node(item).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
     await page.waitForChanges();
     expect(item.isOpen).toBe(true);
-    header(item).dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
+    node(item).dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
     await page.waitForChanges();
     expect(item.isOpen).toBe(false);
   });
@@ -211,10 +212,10 @@ describe('tree keyboard', () => {
   it('→ opens a closed parent and ← closes it', async () => {
     const page = await render(MENU);
     const a = page.body.querySelector('#a') as HTMLUaiNavTreeElement;
-    header(a).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    node(a).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
     await page.waitForChanges();
     expect(a.isOpen).toBe(true);
-    header(a).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
+    node(a).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
     await page.waitForChanges();
     expect(a.isOpen).toBe(false);
   });
@@ -249,10 +250,75 @@ describe('only the selected item is marked (owner, Storybook)', () => {
     await page.waitForChanges();
     expect(parent.isOpen).toBe(true);
     expect(header(parent).classList.contains('header--selected')).toBe(false);
-    expect(header(parent).hasAttribute('aria-current')).toBe(false);
+    expect(node(parent).hasAttribute('aria-current')).toBe(false);
     const marked = Array.from(page.body.querySelectorAll('uai-nav-tree, uai-nav-tree-item')).filter((node) =>
       header(node).classList.contains('header--selected'),
     );
     expect(marked.map((node) => node.id)).toEqual(['s']);
+  });
+});
+
+describe('Revisor #1259 r1', () => {
+  it('1) the treeitem owns its group of children; without a group the root node is the tree', async () => {
+    const grouped = await render(MENU);
+    const a = grouped.body.querySelector('#a');
+    expect(node(a).querySelector('[role="group"] slot')).not.toBeNull();
+    expect(grouped.body.querySelector('uai-nav-tree-group').getAttribute('role')).toBe('tree');
+    expect(a.getAttribute('role')).toBeNull();
+    const standalone = await render(
+      '<uai-nav-tree text="Campanhas"><uai-nav-tree-item text="A"></uai-nav-tree-item></uai-nav-tree>',
+    );
+    expect(standalone.root.getAttribute('role')).toBe('tree');
+    expect(standalone.root.getAttribute('aria-label')).toBe('Campanhas');
+  });
+
+  it('2) one tab stop per tree: the selected node when reachable, else the first; disabled never', async () => {
+    const page = await render(`
+      <uai-nav-tree-group>
+        <uai-nav-tree id="x" text="X" disable></uai-nav-tree>
+        <uai-nav-tree id="y" text="Y"></uai-nav-tree>
+        <uai-nav-tree id="z" text="Z" selected></uai-nav-tree>
+      </uai-nav-tree-group>`);
+    const tabindex = (id: string) => node(page.body.querySelector(`#${id}`)).getAttribute('tabindex');
+    expect([tabindex('x'), tabindex('y'), tabindex('z')]).toEqual(['-1', '-1', '0']);
+    const first = await render(MENU);
+    const stops = Array.from(first.body.querySelectorAll('uai-nav-tree, uai-nav-tree-item')).filter(
+      (element) => node(element).getAttribute('tabindex') === '0',
+    );
+    expect(stops.map((element) => element.id)).toEqual(['a']);
+  });
+
+  it('2) the arrows skip a disabled first child', async () => {
+    const page = await render(`
+      <uai-nav-tree id="p" text="P" is-open>
+        <uai-nav-tree-item id="d" text="D" disable></uai-nav-tree-item>
+        <uai-nav-tree-item id="e" text="E"></uai-nav-tree-item>
+      </uai-nav-tree>`);
+    const { firstChildOf } = await import('../uai-nav-tree-keyboard');
+    expect(firstChildOf(page.body.querySelector('#p') as HTMLElement).id).toBe('e');
+  });
+
+  it('3) aria-current only for selected: an open leaf keeps the legacy look without being the current page', async () => {
+    const page = await render(MENU);
+    const [a1, a2] = ['#a1', '#a2'].map((id) => page.body.querySelector(id) as HTMLUaiNavTreeItemElement);
+    header(a1).click();
+    await page.waitForChanges();
+    header(a2).click();
+    await page.waitForChanges();
+    expect(header(a2).classList.contains('header--selected')).toBe(true);
+    expect([node(a1).getAttribute('aria-current'), node(a2).getAttribute('aria-current')]).toEqual([null, null]);
+  });
+
+  it('4) turning iconOnly on and off on the group updates the nodes without remounting', async () => {
+    const page = await render(MENU);
+    const group = page.body.querySelector('uai-nav-tree-group') as HTMLUaiNavTreeGroupElement;
+    const a = page.body.querySelector('#a');
+    expect(a.shadowRoot.querySelector('.header__text')).not.toBeNull();
+    group.iconOnly = true;
+    await page.waitForChanges();
+    expect(a.shadowRoot.querySelector('.header__text')).toBeNull();
+    group.iconOnly = false;
+    await page.waitForChanges();
+    expect(a.shadowRoot.querySelector('.header__text')).not.toBeNull();
   });
 });
