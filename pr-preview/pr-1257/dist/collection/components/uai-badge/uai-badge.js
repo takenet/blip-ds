@@ -2,7 +2,7 @@ import { Host, h } from "@stencil/core";
 import { isUaiIcon } from "../../globals/uai-icons";
 import { warnLegacyValue } from "../../utils/deprecation";
 const SHAPES = ['circle', 'triangle', 'triangle-reverse', 'polygon', 'square'];
-const COLORS = ['system', 'danger', 'warning', 'success', 'neutral'];
+const COLORS = ['danger', 'warning', 'success', 'neutral'];
 const supported = (prop, value, values, fallback) => {
     const known = values.find((candidate) => candidate === value);
     if (known)
@@ -16,8 +16,8 @@ const supported = (prop, value, values, fallback) => {
  */
 export class UaiBadge {
     constructor() {
-        /** Semantic color: system, danger, warning, success or neutral. Use for status; pair with a label; avoid arbitrary colors. */
-        this.color = 'system';
+        /** Semantic color: danger, warning, success or neutral. Use for status; pair with a label; avoid arbitrary colors. */
+        this.color = 'neutral';
         /** Indicator shape. Use for status, icon or empty badges; pair with color; avoid expecting numeric capsules to change shape. */
         this.shape = 'circle';
         /** UAI or legacy icon name. Use when no count is supplied; pair with ariaLabel; avoid relying on an unnamed icon for meaning. */
@@ -31,17 +31,17 @@ export class UaiBadge {
     }
     render() {
         const shape = supported('shape', this.shape, SHAPES, 'circle');
-        const color = supported('color', this.color, COLORS, 'system');
+        const color = supported('color', this.color, COLORS, 'neutral');
         const hasNumber = this.number !== null && this.number !== undefined;
         const type = hasNumber ? (this.number === 0 ? 'empty' : 'number') : this.icon ? 'icon' : 'status';
         const compactIcon = shape === 'triangle' || shape === 'triangle-reverse' || shape === 'polygon';
-        return (h(Host, { key: '24cd84676a67da348bccd717c0f1a73b2f53f43c', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel || undefined }, h("div", { key: '01c6f6bf94571ccb7958204db7652cb2c107d485', class: {
+        return (h(Host, { key: '341f74d317777f0a4a3d50f509bb5ef0f985bed2', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel || undefined }, h("div", { key: '36d172b8e5882994a5caff111a438fa7301f7a64', class: {
                 badge: true,
                 [`badge--${color}`]: true,
                 [`badge--${type}`]: true,
                 [`badge--${type === 'number' ? 'circle' : shape}`]: true,
                 'badge--animated': this.animation,
-            }, "data-test": this.dataTest, "aria-hidden": this.ariaLabel ? 'true' : undefined }, h("span", { key: '1d19fef8ca0aa90d0b5e3a8bb0d890ae3c567e16', class: "badge__shape", "aria-hidden": "true" }), this.animation && h("span", { key: '2aadcf3a2c06c5e5bceeaa84d3cccc9568aa9754', class: "badge__pulse", "aria-hidden": "true" }), h("div", { key: 'd6796e66d636dd696d30e1cf2c13bfde31b9dc5a', class: "badge__content" }, type === 'number' && (h("uai-typo", { key: '99a31f46cf761f02188f559c77a83b509bfde245', tag: "span", variant: "caption", bold: "bold", margin: false }, this.number >= 999 ? '999+' : this.number)), type === 'icon' &&
+            }, "data-test": this.dataTest, "aria-hidden": this.ariaLabel ? 'true' : undefined }, h("span", { key: '46910f1efba4961ddec90ae396dc366a4990a93d', class: "badge__shape", "aria-hidden": "true" }), this.animation && h("span", { key: '720c76e127c3012d795853b590721a82bcec22bd', class: "badge__pulse", "aria-hidden": "true" }), h("div", { key: '7f82039f3d52e830bd6db2f44e76628d2392fefe', class: "badge__content" }, type === 'number' && (h("uai-typo", { key: '574369fbb87b1b6ebd7f9fa08c617b7d933981fd', tag: "span", variant: "caption", bold: "bold", margin: false }, this.number >= 999 ? '999+' : this.number)), type === 'icon' &&
             (isUaiIcon('outline', this.icon) ? (h("uai-icon", { class: "badge__icon", name: this.icon, size: "x-small", "aria-hidden": "true" })) : (h("bds-icon", { class: "badge__icon", name: this.icon, theme: "outline", size: compactIcon ? 'xx-small' : 'x-small', color: "currentColor", "aria-hidden": "true" })))))));
     }
     static get is() { return "uai-badge"; }
@@ -70,13 +70,13 @@ export class UaiBadge {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Semantic color: system, danger, warning, success or neutral. Use for status; pair with a label; avoid arbitrary colors."
+                    "text": "Semantic color: danger, warning, success or neutral. Use for status; pair with a label; avoid arbitrary colors."
                 },
                 "getter": false,
                 "setter": false,
                 "reflect": false,
                 "attribute": "color",
-                "defaultValue": "'system'"
+                "defaultValue": "'neutral'"
             },
             "shape": {
                 "type": "string",

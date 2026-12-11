@@ -80,10 +80,10 @@ const UaiProgressBar = class {
         const ariaLabelledby = (this.ariaLabelledby || this.el.getAttribute('aria-labelledby') || '').trim();
         const resolvedAriaLabel = ariaLabel || this.labelledbyText || resolveLabelledbyText(this.el, ariaLabelledby);
         const resolvedLabelledby = !resolvedAriaLabel && hasText ? this.textId : '';
-        return (h(Host, { key: '7f632e104f3d2735248d7170539f1f04f29e8051' }, h("div", { key: '8af8b6386aeec0740fd7fb4df792f4a111b2e55b', class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(clamped), "aria-label": resolvedAriaLabel || undefined, "aria-labelledby": resolvedLabelledby || undefined, "data-test": this.dataTest }, h("div", { key: 'c432fd952ea4b7d3fbca596f5eacd2baa7d70f4c', class: "progress__track", part: "track" }, h("div", { key: '98508332d9414eb265e644e3e9de9d9e37113471', class: {
+        return (h(Host, { key: '6ac9113aeb2b13807e2b84b4d80cd07298d21950' }, h("div", { key: 'b3b6315e1caea4b14df7545e2189cf1b5f7ce6b5', class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(clamped), "aria-label": resolvedAriaLabel || undefined, "aria-labelledby": resolvedLabelledby || undefined, "data-test": this.dataTest }, h("div", { key: '08c561af6f869cbd6bd7705fbccf365842913d5d', class: "progress__track", part: "track" }, h("div", { key: '6e0dc4deb4d19a92277481096256c8e6f89d2c7a', class: {
                 progress__fill: true,
                 'progress__fill--instant': this.isRegression,
-            }, part: "fill", style: { width: `${clamped}%` } })), hasText && (h("p", { key: '34c3c1d9758401c90f6dd93e62af7d4149cf8bd6', id: this.textId, class: "progress__text" }, this.text)))));
+            }, part: "fill", style: { width: `${clamped}%` } })), hasText && (h("p", { key: 'a83bcd56154c2ac4fa0be4ccf700e151c7ad99c7', id: this.textId, class: "progress__text" }, this.text)))));
     }
     get el() { return getElement(this); }
     static get watchers() { return {

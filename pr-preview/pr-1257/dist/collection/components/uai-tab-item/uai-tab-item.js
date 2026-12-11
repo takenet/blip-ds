@@ -78,7 +78,7 @@ export class UaiTabItem {
         }
     }
     render() {
-        return (h(Host, { key: '76fc47a7daa4becc3dcc35e20a74aaad8a189323', class: { 'is-open': this.open && !this.disable }, hidden: !this.open || this.disable }, h("div", { key: 'af816b96acba38b3ef3f41d0dd5e758b11491e3f', class: "uai-tab-item__content", "data-test": this.dataTest }, h("slot", { key: '60ebc0c879f34511d55381f79ae94d7424126dcd' }))));
+        return (h(Host, { key: '767fd2ede3cc1e47a497af4f2d32f979b53b17aa', class: { 'is-open': this.open && !this.disable }, hidden: !this.open || this.disable }, h("div", { key: '7193153641ae42f60242c21b6b49746193e6b870', class: "uai-tab-item__content", "data-test": this.dataTest }, h("slot", { key: '1557d2d6b1f7c50977b80181ecb09b530da53d49' }))));
     }
     static get is() { return "uai-tab-item"; }
     static get encapsulation() { return "shadow"; }

@@ -1,3 +1,6 @@
+/**
+ * @deprecated Use uai-divider with UaiThemeProvider for tokenized styling.
+ */
 export declare class BdsDivider {
     /**
      * O tipo de estilo da linha: sólida, pontilhada, tracejada

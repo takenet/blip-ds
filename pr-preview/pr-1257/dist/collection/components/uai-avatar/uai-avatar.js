@@ -161,11 +161,11 @@ export class UaiAvatar {
         const name = this.personName;
         const interactive = this.interactive;
         const accessibleName = name || (this.ellipsis ? `+${this.ellipsis}` : '');
-        return (h(Host, { key: 'f755e54a5a6b15c7292f641e43ede68cdfb175b2', class: {
+        return (h(Host, { key: '65b1788b3731f27fdc22ab0dcdfb5ba9729731eb', class: {
                 [`uai-avatar--size-${size}`]: true,
                 [`uai-avatar--color-${color}`]: true,
                 'uai-avatar--upload': interactive,
-            }, role: interactive ? 'button' : accessibleName ? 'img' : null, tabindex: interactive ? '0' : null, "aria-label": interactive ? accessibleName || 'Avatar' : accessibleName || null, "aria-hidden": !interactive && !accessibleName ? 'true' : null, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: this.onKeyDown }, h("div", { key: 'b6f13f298a96922208c50a22b56925fb06884152', class: "avatar", part: "avatar" }, this.renderContent(size, initials), interactive && (h("div", { key: '479cd9e22d5e1a2ef284240a0cbfa52e566a960b', class: "avatar__upload", "aria-hidden": "true" }, h("uai-icon", { key: '8847eb973d780a8c12bd7a7970827204aa67e4ed', name: "upload", theme: "outline", size: ICON_SIZE[size] })))), this.openUpload && (h("input", { key: '901ba7657428e2f2fd5dfe04ee7c99c5806299f8', ref: (input) => (this.fileInput = input), class: "avatar__file", type: "file", accept: "image/*", tabindex: "-1", "aria-hidden": "true", onChange: this.onFileChange, onClick: (event) => event.stopPropagation() }))));
+            }, role: interactive ? 'button' : accessibleName ? 'img' : null, tabindex: interactive ? '0' : null, "aria-label": interactive ? accessibleName || 'Avatar' : accessibleName || null, "aria-hidden": !interactive && !accessibleName ? 'true' : null, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: this.onKeyDown }, h("div", { key: 'ef27e2148bacaba9fb91965d17aa1fc3c3728799', class: "avatar", part: "avatar" }, this.renderContent(size, initials), interactive && (h("div", { key: '60038191b0887d40eec7abc096a82331b9721a87', class: "avatar__upload", "aria-hidden": "true" }, h("uai-icon", { key: '70877f4ddd5e05271a5dfe2144532ba9be51e0f9', name: "upload", theme: "outline", size: ICON_SIZE[size] })))), this.openUpload && (h("input", { key: '560b608410fe5c6f1bb047ac8c3f85e9c0eb47c9', ref: (input) => (this.fileInput = input), class: "avatar__file", type: "file", accept: "image/*", tabindex: "-1", "aria-hidden": "true", onChange: this.onFileChange, onClick: (event) => event.stopPropagation() }))));
     }
     static get is() { return "uai-avatar"; }
     static get encapsulation() { return "shadow"; }

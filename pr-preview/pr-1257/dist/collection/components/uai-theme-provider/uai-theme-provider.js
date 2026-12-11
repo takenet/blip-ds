@@ -25,7 +25,7 @@ export class UaiThemeProvider {
     }
     render() {
         const theme = THEMES.includes(this.theme) ? this.theme : 'light';
-        return (h(Host, { key: '7aa495b4b12e08cd006d517bd454ce344e617707', "data-uai-theme": theme }, h("slot", { key: '3c858be0093f34e49fce8922faeb6e47e09957a9' })));
+        return (h(Host, { key: '2fd69c3bb248aff6c3617e410917c3bd45eb8717', "data-uai-theme": theme }, h("slot", { key: 'e237aebfb4388f763b8111a26c979e61d4e3601c' })));
     }
     static get is() { return "uai-theme-provider"; }
     static get encapsulation() { return "shadow"; }

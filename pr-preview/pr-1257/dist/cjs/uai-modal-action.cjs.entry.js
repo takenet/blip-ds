@@ -9,7 +9,7 @@ const UaiModalAction = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: 'f3f24e51e0ff82bc67cdf5fa508c1190c697109f' }, index.h("div", { key: '98525036ab74445ce75d39f9e2027c959421b674', class: "modal__action", part: "action" }, index.h("slot", { key: '8df0aafdca4a11f4b31dff45169e52adb889e5c3' }))));
+        return (index.h(index.Host, { key: '1c4d210c87bcd4c125ca4efa96bf7a3cff83a68e' }, index.h("div", { key: '1b360b3d797988af2ccedda2f7c54d0395e6122c', class: "modal__action", part: "action" }, index.h("slot", { key: 'f57c21467677aebda5259eb33cb4af7ad4c24159' }))));
     }
 };
 UaiModalAction.style = uaiModalActionCss();

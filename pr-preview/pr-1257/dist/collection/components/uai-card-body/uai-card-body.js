@@ -8,7 +8,7 @@ import { Host, h } from "@stencil/core";
  */
 export class UaiCardBody {
     render() {
-        return (h(Host, { key: '5a4683a345b8a190e36912d6db6255ce431fb955' }, h("uai-grid", { key: 'e11136ba52182ea0406817443a9a6a5077ad7f79', xxs: "12", direction: "column", gap: "1" }, h("slot", { key: 'c4f95534554ccdc9437928aabfcaa92d759a793e' }))));
+        return (h(Host, { key: '72bb1b2b01f7f9fb40b2067641075fc768da00f4' }, h("uai-grid", { key: '787c05bb67a61575ba84898d1467591da92d6783', xxs: "12", direction: "column", gap: "1" }, h("slot", { key: '913f428736bda08ff120e3df51921ff179d0eefb' }))));
     }
     static get is() { return "uai-card-body"; }
     static get encapsulation() { return "shadow"; }

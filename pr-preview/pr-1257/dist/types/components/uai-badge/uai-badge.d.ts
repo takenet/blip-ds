@@ -1,12 +1,12 @@
 export type UaiBadgeShape = 'circle' | 'triangle' | 'triangle-reverse' | 'polygon' | 'square';
-export type UaiBadgeColor = 'system' | 'danger' | 'warning' | 'success' | 'neutral';
+export type UaiBadgeColor = 'danger' | 'warning' | 'success' | 'neutral';
 export type UaiBadgeType = 'status' | 'icon' | 'number' | 'empty';
 /**
  * Passive status, icon or count indicator. Use for supplementary information;
  * pair with an explanatory label; avoid using color alone to convey meaning.
  */
 export declare class UaiBadge {
-    /** Semantic color: system, danger, warning, success or neutral. Use for status; pair with a label; avoid arbitrary colors. */
+    /** Semantic color: danger, warning, success or neutral. Use for status; pair with a label; avoid arbitrary colors. */
     color?: string;
     /** Indicator shape. Use for status, icon or empty badges; pair with color; avoid expecting numeric capsules to change shape. */
     shape?: UaiBadgeShape;

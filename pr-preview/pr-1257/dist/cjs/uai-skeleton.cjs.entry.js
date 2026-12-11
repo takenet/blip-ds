@@ -21,7 +21,7 @@ const UaiSkeleton = class {
     }
     render() {
         const shape = this.shape === 'circle' ? 'circle' : 'square';
-        return (index.h(index.Host, { key: 'cee9f1c52818bd9e8477e49346b4d61052720382', "aria-hidden": "true", class: { [`uai-skeleton--${shape}`]: true }, style: { width: this.width, height: this.height } }, index.h("div", { key: '01400631f0679db7d485563012580b295dc7712b', class: "skeleton", part: "skeleton", "data-test": this.dataTest }, index.h("div", { key: 'cc5e68ac0d84fd962b64a6ad1f65bb3990526679', class: "skeleton__shine", part: "shine" }))));
+        return (index.h(index.Host, { key: 'a86bfa0d407da85671122c1fca05759d23d03166', "aria-hidden": "true", class: { [`uai-skeleton--${shape}`]: true }, style: { width: this.width, height: this.height } }, index.h("div", { key: '8964e8735517bd6ebeb7fc18e26683b712dc64d7', class: "skeleton", part: "skeleton", "data-test": this.dataTest }, index.h("div", { key: 'a4bd56bbb658fb81d32c9f6b84d38bcdcc02177f', class: "skeleton__shine", part: "shine" }))));
     }
 };
 UaiSkeleton.style = uaiSkeletonCss();

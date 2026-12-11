@@ -43,7 +43,7 @@ const AvatarGroup = class {
         this.leftoversUsers = this.internalUsers.length - 5;
     }
     render() {
-        return (index.h(index.Host, { key: 'd573fd0a93f49d5001dbf72017643c76cbb53c7a', class: "host" }, index.h("div", { key: 'e6b551e5fbb12d9eba2d98ee067f97ac943be5c0', class: {
+        return (index.h(index.Host, { key: 'e45fac4df60428720e57c3a810f260b61729dcb2', class: "host" }, index.h("div", { key: '0915a70fa7d723eeb93bb90bf6ae6fb3eedf7123', class: {
                 avatar__group: true,
                 [`avatar__group__size--${this.size}`]: true,
                 [`avatar__group__click--${this.canClick}`]: true,

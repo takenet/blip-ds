@@ -187,12 +187,12 @@ export class UaiRadio {
         var _a;
         const disabled = this.effectiveDisabled;
         const hasVisibleName = !!(this.label || ((_a = this.el.textContent) === null || _a === void 0 ? void 0 : _a.trim()));
-        return (h(Host, { key: '4b9a239a37ce7fef7cad20d4fed5224084f6760c', "aria-disabled": disabled ? 'true' : null, class: {
+        return (h(Host, { key: 'bc751418194ee7605297952b17d4c2d557cb374e', "aria-disabled": disabled ? 'true' : null, class: {
                 'uai-radio--disabled': disabled,
                 'uai-radio--checked': this.checked,
                 'uai-radio--short': this.size === 'short',
                 'uai-radio--tall': this.size === 'tall',
-            } }, h("label", { key: '3b4dcef35d2530a1e2979688a8ac928f5c791a4a', class: "radio", part: "label" }, h("span", { key: 'f5ee177528a8d6d878553a03a1b30ad1dbecd48e', class: "radio__control", part: "control" }, h("input", { key: 'ba101270f5c86ba21a42e220a855c7d9574313f4', id: this.inputId, class: "radio__input", part: "input", type: "radio", value: this.value, name: this.isGrouped ? undefined : this.name, checked: this.checked, disabled: disabled, tabIndex: this.groupTabIndex, "aria-label": hasVisibleName ? null : this.ariaLabel, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: this.onKeyDown, ref: (input) => (this.nativeInput = input) }), h("span", { key: '800c292f4f6d473e9c55603189b3383d6c3405ad', class: "radio__dot", "aria-hidden": "true" })), h("span", { key: 'c764a385c55787b0399a50a0f40f33b4641304e7', class: "radio__text" }, this.label, h("slot", { key: '40f4db5932e8a16699142014f89bc944709cfd0f' })))));
+            } }, h("label", { key: 'c9bf7875b346523b03e5083e7481c8b807323fcd', class: "radio", part: "label" }, h("span", { key: 'ac688e7a9686c9bfb6bfee273f49e7bb3fa3851c', class: "radio__control", part: "control" }, h("input", { key: '551735c78076c2b9b1bcef21d7d44eb6c769e00b', id: this.inputId, class: "radio__input", part: "input", type: "radio", value: this.value, name: this.isGrouped ? undefined : this.name, checked: this.checked, disabled: disabled, tabIndex: this.groupTabIndex, "aria-label": hasVisibleName ? null : this.ariaLabel, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: this.onKeyDown, ref: (input) => (this.nativeInput = input) }), h("span", { key: 'c1289eca6251fac2756fa3bd10bbe8c8c345adf0', class: "radio__dot", "aria-hidden": "true" })), h("span", { key: 'efac46a62eb52360302fe17d9cf2927025a32666', class: "radio__text" }, this.label, h("slot", { key: 'b3462d4a70654afe059910d2e93c724ffaf3d34c' })))));
     }
     static get is() { return "uai-radio"; }
     static get encapsulation() { return "shadow"; }

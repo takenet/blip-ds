@@ -1,7 +1,7 @@
 import { Host, h } from "@stencil/core";
 export class ExpansionPanelHeader {
     render() {
-        return (h(Host, { key: '25d49243698043ce7402353b394bbc8db75c8c04' }, h("div", { key: '211bf3294d0602e6df0cafb8600c97e669a6d9cb', class: "header" }, h("slot", { key: 'fa17e635022be855365e1bb60230ec9cd7144377' })), h("bds-typo", { key: '1a3fc5e5e4de3f4159e733ebe0d3d1907aed38a8', tag: "p", variant: "fs-12" }, this.text)));
+        return (h(Host, { key: 'a43ca6f6df9ba387502a2eec5eb53e0427eb4330' }, h("div", { key: 'dd57f471f11126b930e220c7bee92d59629de1f2', class: "header" }, h("slot", { key: 'f58362a21583faa5e26bbc02e7f5b5bb76124b42' })), h("bds-typo", { key: 'aa544fdfe5ed209e41c6a55d682e2fe1accf43a7', tag: "p", variant: "fs-12" }, this.text)));
     }
     static get is() { return "bds-expansion-panel-header"; }
     static get encapsulation() { return "shadow"; }
