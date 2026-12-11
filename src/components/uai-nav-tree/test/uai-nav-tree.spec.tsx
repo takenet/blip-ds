@@ -44,7 +44,9 @@ describe('uai-nav-tree (1:1 with bds-nav-tree)', () => {
     );
     const row = header(page.root);
     expect(node(page.root).getAttribute('role')).toBe('treeitem');
-    expect(node(page.root).getAttribute('aria-label')).toBe('Campanhas: 3 ativas');
+    // Named by the visible text (text + secondary text); no aria-label hiding the content.
+    expect(node(page.root).getAttribute('aria-labelledby')).toBe('text');
+    expect(node(page.root).hasAttribute('aria-label')).toBe(false);
     expect(row.getAttribute('data-test')).toBe('menu');
     expect(row.textContent).toContain('Campanhas');
     expect(row.textContent).toContain('3 ativas');
@@ -371,5 +373,25 @@ describe('the text weight (owner)', () => {
       page.body.querySelector(`#${id}`).shadowRoot.querySelector('.header__title').getAttribute('bold');
     const root = page.root.shadowRoot.querySelector('.header__title').getAttribute('bold');
     expect([root, weight('s'), weight('n')]).toEqual(['regular', 'medium', 'regular']);
+  });
+});
+
+describe('Kayran #1259', () => {
+  it('the header-content (a counter) describes the treeitem, so it is read; only the icon is named by aria-label', async () => {
+    const page = await render(
+      '<uai-nav-tree text="Monitor"><uai-badge slot="header-content" number="3"></uai-badge></uai-nav-tree>',
+    );
+    expect(node(page.root).getAttribute('aria-describedby')).toBe('content');
+    expect(page.root.shadowRoot.querySelector('#content slot[name="header-content"]')).not.toBeNull();
+    const plain = await render('<uai-nav-tree text="Monitor"></uai-nav-tree>');
+    expect(node(plain.root).hasAttribute('aria-describedby')).toBe(false);
+    expect(plain.root.shadowRoot.querySelector('#content')).toBeNull();
+  });
+
+  it('a node born open is settled at once (nothing clipped)', async () => {
+    const page = await render(
+      '<uai-nav-tree text="P" is-open><uai-nav-tree-item text="A"></uai-nav-tree-item></uai-nav-tree>',
+    );
+    expect(page.root.shadowRoot.querySelector('.children').classList.contains('children--settled')).toBe(true);
   });
 });

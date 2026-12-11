@@ -1,7 +1,25 @@
-import { Component, Host, Element, State, Prop, Method, Event, EventEmitter, Watch, h } from '@stencil/core';
+import {
+  Component,
+  Host,
+  Element,
+  State,
+  Prop,
+  Method,
+  Event,
+  EventEmitter,
+  Watch,
+  h,
+  forceUpdate,
+} from '@stencil/core';
 import { isTag } from '../../utils/tag-name';
 import { NavTreeNode } from './uai-nav-tree-header';
-import { handleTreeKey, prefersReducedMotion, syncTabStops } from './uai-nav-tree-keyboard';
+import {
+  handleTreeKey,
+  prefersReducedMotion,
+  scheduleTabStops,
+  syncTabStops,
+  watchChildren,
+} from './uai-nav-tree-keyboard';
 
 export type UaiNavTreeCollapse = 'single' | 'multiple';
 
@@ -105,6 +123,8 @@ export class UaiNavTree {
         (this.element.parentElement as HTMLUaiNavTreeGroupElement)) ||
       null;
     this.navTreeChild = this.element.querySelector('uai-nav-tree-item') !== null;
+    // Born open: nothing to animate, nothing clipped (a tooltip inside would be cut).
+    this.settled = Boolean(this.isOpen);
   }
 
   private get compact(): boolean {
@@ -135,7 +155,25 @@ export class UaiNavTree {
   };
 
   componentDidRender() {
-    syncTabStops(this.element);
+    scheduleTabStops(this.element);
+  }
+
+  private observer?: MutationObserver;
+
+  /** Children or a header-content that arrive later (a section that loads): the node and its items re-render. */
+  componentDidLoad() {
+    this.observer = watchChildren(this.element, () => {
+      this.navTreeChild = this.element.querySelector('uai-nav-tree-item') !== null;
+      forceUpdate(this.element);
+      // The items' guide line depends on their siblings (single, first, middle, last).
+      Array.from(this.element.children).forEach((child) => {
+        if (child.matches('uai-nav-tree-item')) forceUpdate(child);
+      });
+    });
+  }
+
+  disconnectedCallback() {
+    this.observer?.disconnect();
   }
 
   render() {

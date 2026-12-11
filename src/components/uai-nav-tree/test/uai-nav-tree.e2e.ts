@@ -160,4 +160,57 @@ describe('uai-nav-tree accessibility (browser)', () => {
     // The open parent has no background (only the selected item is marked).
     expect(measure[0].background).toBe('rgba(0, 0, 0, 0)');
   });
+
+  it('only the icon: focusing a node by the keyboard shows its tooltip', async () => {
+    const page = await create(
+      `<button id="before">antes</button><uai-nav-tree-group icon-only><uai-nav-tree id="i" icon="megaphone" text="Campanhas"></uai-nav-tree></uai-nav-tree-group>`,
+    );
+    await page.evaluate(() => (document.getElementById('before') as HTMLElement).focus());
+    await page.keyboard.press('Tab');
+    await page.waitForChanges();
+    const visible = await page.evaluate(() => {
+      const tip = document.getElementById('i').shadowRoot.querySelector('uai-tooltip');
+      return Boolean(tip.shadowRoot.querySelector('.tooltip__tip--visible'));
+    });
+    expect(visible).toBe(true);
+  });
+
+  it('a click on a link row keeps the focus on the treeitem: the arrows go on working', async () => {
+    const page = await create(`<uai-nav-tree-group>
+      <uai-nav-tree id="l" text="Link" href="#um"></uai-nav-tree>
+      <uai-nav-tree id="m" text="Outro"></uai-nav-tree>
+    </uai-nav-tree-group>`);
+    const header = await page.find('uai-nav-tree#l >>> .header');
+    await header.click();
+    expect(await focusedNode(page)).toBe('l');
+    await page.keyboard.press('ArrowDown');
+    expect(await focusedNode(page)).toBe('m');
+  });
+
+  it('children that arrive after the load are shown, and the siblings redraw their guide line', async () => {
+    const page = await create(`<uai-nav-tree id="p" text="P" is-open></uai-nav-tree>`);
+    const state = async () =>
+      page.evaluate(() => {
+        const tree = document.getElementById('p');
+        return {
+          group: Boolean(tree.shadowRoot.querySelector('.children slot')),
+          guides: Array.from(tree.querySelectorAll('uai-nav-tree-item')).map((item) => item.getAttribute('data-guide')),
+        };
+      });
+    expect((await state()).group).toBe(false);
+    await page.evaluate(() => {
+      const item = document.createElement('uai-nav-tree-item');
+      item.setAttribute('text', 'A');
+      document.getElementById('p').appendChild(item);
+    });
+    await page.waitForChanges();
+    expect(await state()).toEqual({ group: true, guides: ['single'] });
+    await page.evaluate(() => {
+      const item = document.createElement('uai-nav-tree-item');
+      item.setAttribute('text', 'B');
+      document.getElementById('p').appendChild(item);
+    });
+    await page.waitForChanges();
+    expect((await state()).guides).toEqual(['first', 'last']);
+  });
 });

@@ -24,6 +24,7 @@ export interface NavTreeNodeProps {
   onActivate: (event: Event) => void;
   onKeyDown: (event: KeyboardEvent) => void;
   onFocus: () => void;
+  onBlur?: () => void;
   /** The header, to follow the link with Enter. */
   headerRef?: (element: HTMLElement) => void;
 }
@@ -38,6 +39,7 @@ export interface NavTreeNodeProps {
  */
 export const NavTreeNode: FunctionalComponent<NavTreeNodeProps> = (props, children) => {
   const label = props.text + (props.secondaryText ? `: ${props.secondaryText}` : '');
+  let tooltip: HTMLUaiTooltipElement | undefined;
   const blocked = props.disable || props.loading;
   // The text is regular, and medium on the selected row (owner), on both levels.
   const marked = props.selected || Boolean(props.highlighted);
@@ -61,6 +63,12 @@ export const NavTreeNode: FunctionalComponent<NavTreeNodeProps> = (props, childr
       }}
       data-test={props.dataTest}
       onClick={props.onActivate}
+      // A click on a link must not leave the focus on it (the treeitem keeps it, so the arrows go on working).
+      onMouseDown={(event: MouseEvent) => {
+        if (Tag !== 'a') return;
+        event.preventDefault();
+        ((event.currentTarget as HTMLElement).closest('.node') as HTMLElement)?.focus();
+      }}
     >
       {props.loading ? (
         <span class="header__spinner" aria-hidden="true"></span>
@@ -70,7 +78,7 @@ export const NavTreeNode: FunctionalComponent<NavTreeNodeProps> = (props, childr
         )
       )}
       {!props.iconOnly && (
-        <span class="header__text">
+        <span class="header__text" id="text">
           <uai-typo
             class="header__title"
             variant="body-base"
@@ -89,7 +97,7 @@ export const NavTreeNode: FunctionalComponent<NavTreeNodeProps> = (props, childr
         </span>
       )}
       {!props.iconOnly && props.hasHeaderContent && (
-        <span class="header__content">
+        <span class="header__content" id="content">
           <slot name="header-content"></slot>
         </span>
       )}
@@ -107,17 +115,34 @@ export const NavTreeNode: FunctionalComponent<NavTreeNodeProps> = (props, childr
     <div
       class={{ node: true, 'node--icon-only': props.iconOnly }}
       role="treeitem"
-      aria-label={label}
+      // Named by the visible text (only the icon: by aria-label); the header-content slot (a counter) is its description,
+      // so a screen reader reads it too. Not the whole content: the treeitem holds its children.
+      aria-label={props.iconOnly ? label : undefined}
+      aria-labelledby={props.iconOnly ? undefined : 'text'}
+      aria-describedby={!props.iconOnly && props.hasHeaderContent ? 'content' : undefined}
       aria-expanded={props.hasChildren ? String(props.isOpen) : undefined}
       aria-current={props.selected ? 'page' : undefined}
       aria-disabled={blocked ? 'true' : undefined}
       aria-busy={props.loading ? 'true' : undefined}
       onKeyDown={props.onKeyDown}
-      onFocus={props.onFocus}
+      onFocus={(event: FocusEvent) => {
+        props.onFocus();
+        // Only the icon: the keyboard shows the text too (the tooltip opens on its own trigger's focus, not on the treeitem's).
+        if (props.iconOnly && (event.currentTarget as HTMLElement).matches(':focus-visible')) void tooltip?.visible();
+      }}
+      onBlur={() => {
+        props.onBlur?.();
+        if (props.iconOnly) void tooltip?.invisible();
+      }}
     >
       {/* Only the icon shows: the text is the treeitem's name and the tooltip. */}
       {props.iconOnly ? (
-        <uai-tooltip class="header-tooltip" position="right-center" tooltip-text={props.text}>
+        <uai-tooltip
+          class="header-tooltip"
+          position="right-center"
+          tooltip-text={props.text}
+          ref={(element) => (tooltip = element)}
+        >
           {header}
         </uai-tooltip>
       ) : (

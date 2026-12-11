@@ -173,6 +173,8 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
   // Opening and closing (animate-ui collapsible): the height goes from 0 to the content (grid rows 0fr → 1fr) with a
   // fade, in duration/moderate and easing/standard; none with reduced motion. Closed, the group is inert.
   display: grid;
+  // One column that never grows past the tree (a long text is cut, not widening the rows).
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 0fr;
   opacity: 0;
   @include uai-transition((grid-template-rows, opacity), moderate);
@@ -192,6 +194,7 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
   display: flex;
   flex-direction: column;
   min-height: 0;
+  min-width: 0;
   // Clipped while it grows or shrinks; once open, nothing is clipped (the items' tooltips).
   overflow: hidden;
 
