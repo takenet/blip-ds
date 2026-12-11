@@ -114,3 +114,26 @@ export function handleTreeKey(event, node, hasChildren, loading, setOpen) {
 }
 /** The person asked for less motion: the opening does not animate (and nothing waits for it). */
 export const prefersReducedMotion = () => { var _a; return typeof window !== 'undefined' && Boolean((_a = window.matchMedia) === null || _a === void 0 ? void 0 : _a.call(window, '(prefers-reduced-motion: reduce)').matches); };
+const scheduled = new WeakSet();
+/**
+ * syncTabStops once per tree in a microtask: every node asks after its render, and the tree is walked once (not once
+ * per node, which costs O(n²) on the first render).
+ */
+export function scheduleTabStops(node) {
+    const root = treeRootOf(node);
+    if (scheduled.has(root))
+        return;
+    scheduled.add(root);
+    queueMicrotask(() => {
+        scheduled.delete(root);
+        syncTabStops(node);
+    });
+}
+/** Watches a node's own children: items and the header-content slot that come or go after it loaded. */
+export function watchChildren(node, changed) {
+    if (typeof MutationObserver === 'undefined')
+        return undefined;
+    const observer = new MutationObserver(changed);
+    observer.observe(node, { childList: true, attributes: true, attributeFilter: ['slot'], subtree: false });
+    return observer;
+}

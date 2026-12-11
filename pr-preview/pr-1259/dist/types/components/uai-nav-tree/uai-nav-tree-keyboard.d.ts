@@ -30,4 +30,11 @@ export declare function focusNode(node: HTMLElement | null | undefined): void;
 export declare function handleTreeKey(event: KeyboardEvent, node: NavNode, hasChildren: boolean, loading: boolean, setOpen: (open: boolean) => void): boolean;
 /** The person asked for less motion: the opening does not animate (and nothing waits for it). */
 export declare const prefersReducedMotion: () => boolean;
+/**
+ * syncTabStops once per tree in a microtask: every node asks after its render, and the tree is walked once (not once
+ * per node, which costs O(n²) on the first render).
+ */
+export declare function scheduleTabStops(node: HTMLElement): void;
+/** Watches a node's own children: items and the header-content slot that come or go after it loaded. */
+export declare function watchChildren(node: HTMLElement, changed: () => void): MutationObserver | undefined;
 export {};

@@ -23,6 +23,7 @@ export interface NavTreeNodeProps {
     onActivate: (event: Event) => void;
     onKeyDown: (event: KeyboardEvent) => void;
     onFocus: () => void;
+    onBlur?: () => void;
     /** The header, to follow the link with Enter. */
     headerRef?: (element: HTMLElement) => void;
 }

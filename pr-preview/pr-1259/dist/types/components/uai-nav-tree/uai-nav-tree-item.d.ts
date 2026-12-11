@@ -57,6 +57,10 @@ export declare class UaiNavTreeItem {
     private headerEl?;
     private handleKeyDown;
     componentDidRender(): void;
+    private observer?;
+    /** Children or a header-content that arrive later (a section that loads): the node and its items re-render. */
+    componentDidLoad(): void;
+    disconnectedCallback(): void;
     /** Where the item is among its sibling items (single, first, middle or last): the piece of guide line it draws. */
     private get guide();
     render(): any;
