@@ -201,4 +201,32 @@ describe('uai-select-chips', () => {
     await page.waitForChanges();
     expect(page.root).toBeTruthy();
   });
+
+  it('closes dropdown automatically when the last available option is selected and does not open empty', async () => {
+    const page = await newSpecPage({
+      components: [UaiSelectChips],
+      html: `<uai-select-chips label="Canais"></uai-select-chips>`,
+    });
+    page.root.options = [{ value: 'wa', label: 'WhatsApp' }];
+    await page.waitForChanges();
+
+    const control = page.root.shadowRoot.querySelector('.select__control') as HTMLElement;
+    const input = page.root.shadowRoot.querySelector('input') as HTMLInputElement;
+
+    control.click();
+    await page.waitForChanges();
+    expect(input.getAttribute('aria-expanded')).toBe('true');
+
+    const option = page.root.shadowRoot.querySelector('[role="option"]') as HTMLElement;
+    option.dispatchEvent(new MouseEvent('mousedown'));
+    await page.waitForChanges();
+
+    expect(await page.root.getChips()).toEqual(['WhatsApp']);
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+
+    // Clicking again with no remaining options and empty query keeps dropdown closed
+    control.click();
+    await page.waitForChanges();
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+  });
 });

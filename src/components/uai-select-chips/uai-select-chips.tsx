@@ -140,6 +140,7 @@ export class UaiSelectChips {
   private formControl?: UaiFormControl;
   private defaultChips: string[] = [];
   private observer?: MutationObserver;
+  private resizeObserver?: ResizeObserver;
   private readonly selectId = `uai-select-chips-${++instances}`;
 
   /** Options list as an array of { value, label, icon?, disabled? } or JSON string. Takes precedence over slotted UaiSelectOption children. */
@@ -298,8 +299,16 @@ export class UaiSelectChips {
         trigger: this.controlEl,
         panel: this.listEl,
         matchTriggerWidth: true,
+        side: this.optionsPosition === 'top' ? 'top' : this.optionsPosition === 'bottom' ? 'bottom' : undefined,
         onClose: (reason) => this.handleOverlayClose(reason),
       });
+      if (typeof ResizeObserver !== 'undefined') {
+        this.resizeObserver = new ResizeObserver(() => {
+          if (this.isOpen) this.overlay?.update();
+        });
+        this.resizeObserver.observe(this.controlEl);
+        this.resizeObserver.observe(this.listEl);
+      }
     }
     if (Build.isBrowser && typeof MutationObserver !== 'undefined') {
       this.observer = new MutationObserver(() => this.readSlottedOptions());
@@ -318,6 +327,7 @@ export class UaiSelectChips {
 
   disconnectedCallback(): void {
     this.observer?.disconnect();
+    this.resizeObserver?.disconnect();
     this.overlay?.destroy();
   }
 
@@ -491,11 +501,19 @@ export class UaiSelectChips {
     }
   }
 
+  private get hasDropdownContent(): boolean {
+    if (this.filteredOptions.length > 0 || this.canCreateCurrentValue) return true;
+    return Boolean((this.value || '').trim());
+  }
+
   private selectOption(option: UaiSelectChipsOption): void {
     if (option.disabled || this.effectiveDisabled) return;
     this.addChipsFromText(option.label);
     this.value = '';
     this.activeIndex = -1;
+    if (!this.hasDropdownContent) {
+      this.close();
+    }
     this.nativeInput?.focus();
   }
 
@@ -507,7 +525,7 @@ export class UaiSelectChips {
   }
 
   private open(): void {
-    if (this.effectiveDisabled || this.isOpen) return;
+    if (this.effectiveDisabled || this.isOpen || !this.hasDropdownContent) return;
     this.isOpen = true;
     this.activeIndex = -1;
   }
@@ -549,7 +567,11 @@ export class UaiSelectChips {
     }
 
     this.value = nextValue;
-    if (!this.isOpen) this.open();
+    if (this.hasDropdownContent) {
+      if (!this.isOpen) this.open();
+    } else if (this.isOpen) {
+      this.close();
+    }
     this.activeIndex = -1;
     this.uaiSelectChipsInput.emit(inputEvent);
   };

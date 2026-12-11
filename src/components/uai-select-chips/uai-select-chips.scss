@@ -273,6 +273,10 @@
   list-style: none;
   outline: none;
 
+  &[hidden] {
+    display: none;
+  }
+
   @media (forced-colors: active) {
     border-color: CanvasText;
   }
