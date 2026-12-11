@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.2s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.5s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -12564,6 +12564,363 @@ export const FrameworkReact = () =&gt; (
   </div>
 </article>
 <article
+  id="bds-components-deprecated-select-chips"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="[deprecated]SelectChips">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> [deprecated]SelectChips</h2>
+      <div class="badges">
+        <label for="c-30-bds-components-deprecated-select-chips-err" class="badge err as-toggle">API error</label>
+        <label for="c-30-bds-components-deprecated-select-chips-info" class="badge info as-toggle">1 info</label>
+        <label for="c-30-bds-components-deprecated-select-chips-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/selects/select-chips/select.stories.jsx">bds-components-deprecated-select-chips · ./src/components/selects/select-chips/select.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-30-bds-components-deprecated-select-chips-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-30-bds-components-deprecated-select-chips-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-30-bds-components-deprecated-select-chips-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+  3 | import DocumentationTemplate from &#39;./select-chips.mdx&#39;;
+  4 |
+&gt; 5 | export default {
+    | ^
+  6 |   title: &#39;BDS Components/[deprecated] Select Chips&#39;,
+  7 |   parameters: {
+  8 |     docs: {
+
+./src/components/selects/select-chips/select.stories.jsx:
+import React, { useEffect } from &#39;react&#39;;
+import { BdsSelectChips } from &#39;../../../../blip-ds-react/dist/components&#39;;
+import DocumentationTemplate from &#39;./select-chips.mdx&#39;;
+
+export default {
+  title: &#39;BDS Components/[deprecated] Select Chips&#39;,
+  parameters: {
+    docs: {
+      page: DocumentationTemplate,
+    },
+  },
+};
+
+export const Properties = (args) =&gt; {
+  const el = document.getElementsByClassName(&#39;sb-story&#39;);
+  if (el.length !== 0) {
+    el[0].style.height = &#39;270px&#39;;
+  }
+  return (
+      &lt;bds-select-chips new-prefix={args.newPrefix} can-add-new={args.canAddNew} chips={args.chips} placeholder={args.placeholder} label={args.label} disabled={args.disabled} danger={args.danger}icon={args.icon} value={args.value} error-message={args.errorMessage} helper-message={args.helperMessage} success-message={args.successMessage} success={args.success}&gt;
+        &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
+      &lt;/bds-select-chips&gt;
+  );
+};
+
+Properties.args = {
+  canAddNew: true,
+  newPrefix: &#39;Create: &#39;,
+  chips: &#39;[&quot;Millie Bobby&quot;]&#39;,
+  placeholder: &#39;nome completo&#39;,
+  label: &#39;&#39;,
+  disabled: false,
+  danger: false,
+  icon: &#39;&#39;,
+  value: &#39;&#39;,
+  errorMessage: &#39;&#39;,
+  helperMessage: &#39;&#39;,
+  successMessage: &#39;&#39;,
+  success: false,
+};
+
+Properties.argTypes = {
+  canAddNew: {
+    table: {
+      defaultValue: { summary: &#39;true&#39; },
+    },
+    control: &#39;boolean&#39;,
+  },
+  newPrefix: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  chips: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  placeholder: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  label: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  disabled: {
+    table: {
+      defaultValue: { summary: &#39;false&#39; },
+    },
+    control: &#39;boolean&#39;,
+  },
+  danger: {
+    table: {
+      defaultValue: { summary: &#39;false&#39; },
+    },
+    control: &#39;boolean&#39;,
+  },
+  icon: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  value: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  errorMessage: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  helperMessage: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  successMessage: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  success: {
+    table: {
+      defaultValue: { summary: &#39;false&#39; },
+    },
+    control: &#39;boolean&#39;,
+  },
+}
+
+export const Events = () =&gt; {
+  useEffect(() =&gt; {
+    const selectChips = document.getElementById(&#39;select-chips&#39;);
+    selectChips.addEventListener(&#39;bdsBlur&#39;, () =&gt; {
+      console.log(&#39;Evento Blur funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsCancel&#39;, () =&gt; {
+      console.log(&#39;Evento Cancel funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsChange&#39;, () =&gt; {
+      console.log(&#39;Evento Change funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsChangeChips&#39;, (obj) =&gt; {
+      console.log(&#39;Evento Focus funcionando&#39;, obj);
+    });
+    selectChips.addEventListener(&#39;bdsFocus&#39;, () =&gt; {
+      console.log(&#39;Evento Input funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsSelectChipsInput&#39;, () =&gt; {
+      console.log(&#39;Evento Selected Change funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsSubmit&#39;, () =&gt; {
+      console.log(&#39;Evento Selected Change funcionando&#39;);
+    });
+  });
+  return (
+    &lt;bds-select-chips id=&quot;select-chips&quot;&gt;
+        &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
+      &lt;/bds-select-chips&gt;
+  );
+};
+
+export const FrameworkReact = () =&gt; {
+  return (
+    &lt;BdsSelectChips
+      new-prefix=&quot;Create: &quot;
+      can-add-new={true}
+      options=&#39;[{&quot;value&quot;: &quot;Cat&quot;, &quot;label&quot;: &quot;Meow&quot;}, {&quot;value&quot;: &quot;Dog&quot;, &quot;label&quot;: &quot;Woof&quot;}]&#39;
+    &gt;&lt;/BdsSelectChips&gt;
+  );
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { BdsSelectChips } from 'blip-ds';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Properties</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Properties = () =&gt; {
+    const el = document.getElementsByClassName(&#39;sb-story&#39;);
+    if (el.length !== 0) {
+      el[0].style.height = &#39;270px&#39;;
+    }
+
+    return (
+        &lt;bds-select-chips
+            new-prefix=&quot;Create: &quot;
+            can-add-new
+            chips=&quot;[\&quot;Millie Bobby\&quot;]&quot;
+            placeholder=&quot;nome completo&quot;
+            label=&quot;&quot;
+            disabled={false}
+            danger={false}
+            icon=&quot;&quot;
+            value=&quot;&quot;
+            error-message=&quot;&quot;
+            helper-message=&quot;&quot;
+            success-message=&quot;&quot;
+            success={false}&gt;
+            &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
+            &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
+            &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
+            &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
+            &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
+            &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
+        &lt;/bds-select-chips&gt;
+    );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Events</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Events = () =&gt; {
+  useEffect(() =&gt; {
+    const selectChips = document.getElementById(&#39;select-chips&#39;);
+    selectChips.addEventListener(&#39;bdsBlur&#39;, () =&gt; {
+      console.log(&#39;Evento Blur funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsCancel&#39;, () =&gt; {
+      console.log(&#39;Evento Cancel funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsChange&#39;, () =&gt; {
+      console.log(&#39;Evento Change funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsChangeChips&#39;, (obj) =&gt; {
+      console.log(&#39;Evento Focus funcionando&#39;, obj);
+    });
+    selectChips.addEventListener(&#39;bdsFocus&#39;, () =&gt; {
+      console.log(&#39;Evento Input funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsSelectChipsInput&#39;, () =&gt; {
+      console.log(&#39;Evento Selected Change funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsSubmit&#39;, () =&gt; {
+      console.log(&#39;Evento Selected Change funcionando&#39;);
+    });
+  });
+  return (
+    &lt;bds-select-chips id=&quot;select-chips&quot;&gt;
+        &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
+      &lt;/bds-select-chips&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Framework React</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const FrameworkReact = () =&gt; {
+  return (
+    &lt;BdsSelectChips
+      new-prefix=&quot;Create: &quot;
+      can-add-new={true}
+      options=&#39;[{&quot;value&quot;: &quot;Cat&quot;, &quot;label&quot;: &quot;Meow&quot;}, {&quot;value&quot;: &quot;Dog&quot;, &quot;label&quot;: &quot;Woof&quot;}]&#39;
+    &gt;&lt;/BdsSelectChips&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="bds-components-deprecated-skeleton"
   class="card 
   has-error
@@ -12578,9 +12935,9 @@ export const FrameworkReact = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Skeleton</h2>
       <div class="badges">
-        <label for="c-30-bds-components-deprecated-skeleton-err" class="badge err as-toggle">API error</label>
-        <label for="c-30-bds-components-deprecated-skeleton-info" class="badge info as-toggle">1 info</label>
-        <label for="c-30-bds-components-deprecated-skeleton-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-31-bds-components-deprecated-skeleton-err" class="badge err as-toggle">API error</label>
+        <label for="c-31-bds-components-deprecated-skeleton-info" class="badge info as-toggle">1 info</label>
+        <label for="c-31-bds-components-deprecated-skeleton-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -12592,9 +12949,9 @@ export const FrameworkReact = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-30-bds-components-deprecated-skeleton-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-30-bds-components-deprecated-skeleton-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-30-bds-components-deprecated-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-31-bds-components-deprecated-skeleton-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-31-bds-components-deprecated-skeleton-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-31-bds-components-deprecated-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -12760,9 +13117,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Stepper</h2>
       <div class="badges">
-        <label for="c-31-bds-components-deprecated-stepper-err" class="badge err as-toggle">API error</label>
-        <label for="c-31-bds-components-deprecated-stepper-info" class="badge info as-toggle">1 info</label>
-        <label for="c-31-bds-components-deprecated-stepper-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-32-bds-components-deprecated-stepper-err" class="badge err as-toggle">API error</label>
+        <label for="c-32-bds-components-deprecated-stepper-info" class="badge info as-toggle">1 info</label>
+        <label for="c-32-bds-components-deprecated-stepper-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -12774,9 +13131,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-31-bds-components-deprecated-stepper-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-31-bds-components-deprecated-stepper-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-31-bds-components-deprecated-stepper-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-32-bds-components-deprecated-stepper-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-32-bds-components-deprecated-stepper-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-32-bds-components-deprecated-stepper-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -13280,9 +13637,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Switch</h2>
       <div class="badges">
-        <label for="c-32-bds-components-deprecated-switch-err" class="badge err as-toggle">API error</label>
-        <label for="c-32-bds-components-deprecated-switch-info" class="badge info as-toggle">1 info</label>
-        <label for="c-32-bds-components-deprecated-switch-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-33-bds-components-deprecated-switch-err" class="badge err as-toggle">API error</label>
+        <label for="c-33-bds-components-deprecated-switch-info" class="badge info as-toggle">1 info</label>
+        <label for="c-33-bds-components-deprecated-switch-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -13294,9 +13651,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-32-bds-components-deprecated-switch-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-32-bds-components-deprecated-switch-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-32-bds-components-deprecated-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-33-bds-components-deprecated-switch-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-33-bds-components-deprecated-switch-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-33-bds-components-deprecated-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -13486,9 +13843,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Table</h2>
       <div class="badges">
-        <label for="c-33-bds-components-deprecated-table-err" class="badge err as-toggle">API error</label>
-        <label for="c-33-bds-components-deprecated-table-info" class="badge info as-toggle">1 info</label>
-        <label for="c-33-bds-components-deprecated-table-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-34-bds-components-deprecated-table-err" class="badge err as-toggle">API error</label>
+        <label for="c-34-bds-components-deprecated-table-info" class="badge info as-toggle">1 info</label>
+        <label for="c-34-bds-components-deprecated-table-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -13500,9 +13857,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-33-bds-components-deprecated-table-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-33-bds-components-deprecated-table-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-33-bds-components-deprecated-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-34-bds-components-deprecated-table-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-34-bds-components-deprecated-table-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-34-bds-components-deprecated-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -14153,9 +14510,9 @@ export const TableSorting = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Tabs</h2>
       <div class="badges">
-        <label for="c-34-bds-components-deprecated-tabs-err" class="badge err as-toggle">API error</label>
-        <label for="c-34-bds-components-deprecated-tabs-info" class="badge info as-toggle">1 info</label>
-        <label for="c-34-bds-components-deprecated-tabs-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-35-bds-components-deprecated-tabs-err" class="badge err as-toggle">API error</label>
+        <label for="c-35-bds-components-deprecated-tabs-info" class="badge info as-toggle">1 info</label>
+        <label for="c-35-bds-components-deprecated-tabs-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -14167,9 +14524,9 @@ export const TableSorting = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-34-bds-components-deprecated-tabs-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-34-bds-components-deprecated-tabs-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-34-bds-components-deprecated-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-35-bds-components-deprecated-tabs-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-35-bds-components-deprecated-tabs-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-35-bds-components-deprecated-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -14721,9 +15078,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Themeprovider</h2>
       <div class="badges">
-        <label for="c-35-bds-components-deprecated-theme-provider-err" class="badge err as-toggle">API error</label>
-        <label for="c-35-bds-components-deprecated-theme-provider-info" class="badge info as-toggle">1 info</label>
-        <label for="c-35-bds-components-deprecated-theme-provider-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-36-bds-components-deprecated-theme-provider-err" class="badge err as-toggle">API error</label>
+        <label for="c-36-bds-components-deprecated-theme-provider-info" class="badge info as-toggle">1 info</label>
+        <label for="c-36-bds-components-deprecated-theme-provider-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -14735,9 +15092,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-35-bds-components-deprecated-theme-provider-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-35-bds-components-deprecated-theme-provider-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-35-bds-components-deprecated-theme-provider-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-36-bds-components-deprecated-theme-provider-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-36-bds-components-deprecated-theme-provider-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-36-bds-components-deprecated-theme-provider-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -14951,9 +15308,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Toast</h2>
       <div class="badges">
-        <label for="c-36-bds-components-deprecated-toast-err" class="badge err as-toggle">API error</label>
-        <label for="c-36-bds-components-deprecated-toast-info" class="badge info as-toggle">1 info</label>
-        <label for="c-36-bds-components-deprecated-toast-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-37-bds-components-deprecated-toast-err" class="badge err as-toggle">API error</label>
+        <label for="c-37-bds-components-deprecated-toast-info" class="badge info as-toggle">1 info</label>
+        <label for="c-37-bds-components-deprecated-toast-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -14965,9 +15322,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-36-bds-components-deprecated-toast-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-36-bds-components-deprecated-toast-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-36-bds-components-deprecated-toast-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-37-bds-components-deprecated-toast-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-37-bds-components-deprecated-toast-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-37-bds-components-deprecated-toast-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -15288,9 +15645,9 @@ export const Methods = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Tooltip</h2>
       <div class="badges">
-        <label for="c-37-bds-components-deprecated-tooltip-err" class="badge err as-toggle">API error</label>
-        <label for="c-37-bds-components-deprecated-tooltip-info" class="badge info as-toggle">1 info</label>
-        <label for="c-37-bds-components-deprecated-tooltip-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-38-bds-components-deprecated-tooltip-err" class="badge err as-toggle">API error</label>
+        <label for="c-38-bds-components-deprecated-tooltip-info" class="badge info as-toggle">1 info</label>
+        <label for="c-38-bds-components-deprecated-tooltip-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -15302,9 +15659,9 @@ export const Methods = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-37-bds-components-deprecated-tooltip-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-37-bds-components-deprecated-tooltip-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-37-bds-components-deprecated-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-38-bds-components-deprecated-tooltip-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-38-bds-components-deprecated-tooltip-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-38-bds-components-deprecated-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -15533,9 +15890,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Typo</h2>
       <div class="badges">
-        <label for="c-38-bds-components-deprecated-typo-err" class="badge err as-toggle">API error</label>
-        <label for="c-38-bds-components-deprecated-typo-info" class="badge info as-toggle">1 info</label>
-        <label for="c-38-bds-components-deprecated-typo-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-39-bds-components-deprecated-typo-err" class="badge err as-toggle">API error</label>
+        <label for="c-39-bds-components-deprecated-typo-info" class="badge info as-toggle">1 info</label>
+        <label for="c-39-bds-components-deprecated-typo-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -15547,9 +15904,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-38-bds-components-deprecated-typo-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-38-bds-components-deprecated-typo-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-38-bds-components-deprecated-typo-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-39-bds-components-deprecated-typo-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-39-bds-components-deprecated-typo-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-39-bds-components-deprecated-typo-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -15723,9 +16080,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> AvatarGroup</h2>
       <div class="badges">
-        <label for="c-39-bds-components-avatar-group-err" class="badge err as-toggle">API error</label>
-        <label for="c-39-bds-components-avatar-group-info" class="badge info as-toggle">1 info</label>
-        <label for="c-39-bds-components-avatar-group-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
+        <label for="c-40-bds-components-avatar-group-err" class="badge err as-toggle">API error</label>
+        <label for="c-40-bds-components-avatar-group-info" class="badge info as-toggle">1 info</label>
+        <label for="c-40-bds-components-avatar-group-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -15737,9 +16094,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-39-bds-components-avatar-group-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-39-bds-components-avatar-group-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-39-bds-components-avatar-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-40-bds-components-avatar-group-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-40-bds-components-avatar-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-40-bds-components-avatar-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -15922,9 +16279,9 @@ export const Events = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Bordadecontrole</h2>
       <div class="badges">
-        <label for="c-40-uai-snippets-borda-de-controle-err" class="badge err as-toggle">API error</label>
-        <label for="c-40-uai-snippets-borda-de-controle-info" class="badge info as-toggle">1 info</label>
-        <label for="c-40-uai-snippets-borda-de-controle-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-41-uai-snippets-borda-de-controle-err" class="badge err as-toggle">API error</label>
+        <label for="c-41-uai-snippets-borda-de-controle-info" class="badge info as-toggle">1 info</label>
+        <label for="c-41-uai-snippets-borda-de-controle-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -15936,9 +16293,9 @@ export const Events = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-40-uai-snippets-borda-de-controle-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-40-uai-snippets-borda-de-controle-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-40-uai-snippets-borda-de-controle-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-41-uai-snippets-borda-de-controle-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-41-uai-snippets-borda-de-controle-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-41-uai-snippets-borda-de-controle-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -16125,9 +16482,9 @@ LadoALado.storyName = &#39;Light e dark lado a lado&#39;;
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ButtonGroup</h2>
       <div class="badges">
-        <label for="c-41-bds-snippets-button-group-err" class="badge err as-toggle">API error</label>
-        <label for="c-41-bds-snippets-button-group-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-41-bds-snippets-button-group-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-42-bds-snippets-button-group-err" class="badge err as-toggle">API error</label>
+        <label for="c-42-bds-snippets-button-group-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-42-bds-snippets-button-group-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -16139,9 +16496,9 @@ LadoALado.storyName = &#39;Light e dark lado a lado&#39;;
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-41-bds-snippets-button-group-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-41-bds-snippets-button-group-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-41-bds-snippets-button-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-42-bds-snippets-button-group-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-42-bds-snippets-button-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-42-bds-snippets-button-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -16699,9 +17056,9 @@ export const MultiSelectButtonGroup = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Buttons</h2>
       <div class="badges">
-        <label for="c-42-bds-snippets-buttons-err" class="badge err as-toggle">API error</label>
-        <label for="c-42-bds-snippets-buttons-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-42-bds-snippets-buttons-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-43-bds-snippets-buttons-err" class="badge err as-toggle">API error</label>
+        <label for="c-43-bds-snippets-buttons-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-43-bds-snippets-buttons-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -16713,9 +17070,9 @@ export const MultiSelectButtonGroup = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-42-bds-snippets-buttons-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-42-bds-snippets-buttons-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-42-bds-snippets-buttons-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-43-bds-snippets-buttons-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-43-bds-snippets-buttons-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-43-bds-snippets-buttons-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -17005,9 +17362,9 @@ export const LoadingButton = (args) =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Cards</h2>
       <div class="badges">
-        <label for="c-43-bds-snippets-cards-err" class="badge err as-toggle">API error</label>
-        <label for="c-43-bds-snippets-cards-info" class="badge info as-toggle">1 info</label>
-        <label for="c-43-bds-snippets-cards-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-44-bds-snippets-cards-err" class="badge err as-toggle">API error</label>
+        <label for="c-44-bds-snippets-cards-info" class="badge info as-toggle">1 info</label>
+        <label for="c-44-bds-snippets-cards-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -17019,9 +17376,9 @@ export const LoadingButton = (args) =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-43-bds-snippets-cards-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-43-bds-snippets-cards-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-43-bds-snippets-cards-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-44-bds-snippets-cards-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-44-bds-snippets-cards-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-44-bds-snippets-cards-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -18095,9 +18452,9 @@ export const CompleteCard = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> CardseAnalytics</h2>
       <div class="badges">
-        <label for="c-44-uai-snippets-cards-e-analytics-err" class="badge err as-toggle">API error</label>
-        <label for="c-44-uai-snippets-cards-e-analytics-info" class="badge info as-toggle">1 info</label>
-        <label for="c-44-uai-snippets-cards-e-analytics-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-45-uai-snippets-cards-e-analytics-err" class="badge err as-toggle">API error</label>
+        <label for="c-45-uai-snippets-cards-e-analytics-info" class="badge info as-toggle">1 info</label>
+        <label for="c-45-uai-snippets-cards-e-analytics-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -18109,9 +18466,9 @@ export const CompleteCard = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-44-uai-snippets-cards-e-analytics-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-44-uai-snippets-cards-e-analytics-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-44-uai-snippets-cards-e-analytics-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-45-uai-snippets-cards-e-analytics-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-45-uai-snippets-cards-e-analytics-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-45-uai-snippets-cards-e-analytics-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -18971,9 +19328,9 @@ export const FullAnalyticsSection = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Carousel</h2>
       <div class="badges">
-        <label for="c-45-bds-components-carousel-err" class="badge err as-toggle">API error</label>
-        <label for="c-45-bds-components-carousel-info" class="badge info as-toggle">1 info</label>
-        <label for="c-45-bds-components-carousel-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-46-bds-components-carousel-err" class="badge err as-toggle">API error</label>
+        <label for="c-46-bds-components-carousel-info" class="badge info as-toggle">1 info</label>
+        <label for="c-46-bds-components-carousel-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -18985,9 +19342,9 @@ export const FullAnalyticsSection = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-45-bds-components-carousel-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-45-bds-components-carousel-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-45-bds-components-carousel-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-46-bds-components-carousel-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-46-bds-components-carousel-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-46-bds-components-carousel-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -19802,9 +20159,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Carousel</h2>
       <div class="badges">
-        <label for="c-46-bds-snippets-carousel-err" class="badge err as-toggle">API error</label>
-        <label for="c-46-bds-snippets-carousel-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-46-bds-snippets-carousel-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-47-bds-snippets-carousel-err" class="badge err as-toggle">API error</label>
+        <label for="c-47-bds-snippets-carousel-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-47-bds-snippets-carousel-stories" class="badge ok as-toggle">11 stories</label>
         
         
       </div>
@@ -19816,9 +20173,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-46-bds-snippets-carousel-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-46-bds-snippets-carousel-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-46-bds-snippets-carousel-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-47-bds-snippets-carousel-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-47-bds-snippets-carousel-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-47-bds-snippets-carousel-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -21985,9 +22342,9 @@ export const CarouselBulletsExamples = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ChipClickable</h2>
       <div class="badges">
-        <label for="c-47-bds-components-chip-clickable-err" class="badge err as-toggle">API error</label>
-        <label for="c-47-bds-components-chip-clickable-info" class="badge info as-toggle">1 info</label>
-        <label for="c-47-bds-components-chip-clickable-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-48-bds-components-chip-clickable-err" class="badge err as-toggle">API error</label>
+        <label for="c-48-bds-components-chip-clickable-info" class="badge info as-toggle">1 info</label>
+        <label for="c-48-bds-components-chip-clickable-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -21999,9 +22356,9 @@ export const CarouselBulletsExamples = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-47-bds-components-chip-clickable-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-47-bds-components-chip-clickable-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-47-bds-components-chip-clickable-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-48-bds-components-chip-clickable-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-48-bds-components-chip-clickable-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-48-bds-components-chip-clickable-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -22200,9 +22557,9 @@ export const FrameworkReact = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ChipSelected</h2>
       <div class="badges">
-        <label for="c-48-bds-components-chip-selected-err" class="badge err as-toggle">API error</label>
-        <label for="c-48-bds-components-chip-selected-info" class="badge info as-toggle">1 info</label>
-        <label for="c-48-bds-components-chip-selected-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-49-bds-components-chip-selected-err" class="badge err as-toggle">API error</label>
+        <label for="c-49-bds-components-chip-selected-info" class="badge info as-toggle">1 info</label>
+        <label for="c-49-bds-components-chip-selected-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -22214,9 +22571,9 @@ export const FrameworkReact = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-48-bds-components-chip-selected-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-48-bds-components-chip-selected-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-48-bds-components-chip-selected-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-49-bds-components-chip-selected-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-49-bds-components-chip-selected-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-49-bds-components-chip-selected-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -22421,9 +22778,9 @@ export const FrameworkReact = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Divider</h2>
       <div class="badges">
-        <label for="c-49-bds-components-divider-err" class="badge err as-toggle">API error</label>
-        <label for="c-49-bds-components-divider-info" class="badge info as-toggle">1 info</label>
-        <label for="c-49-bds-components-divider-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-50-bds-components-divider-err" class="badge err as-toggle">API error</label>
+        <label for="c-50-bds-components-divider-info" class="badge info as-toggle">1 info</label>
+        <label for="c-50-bds-components-divider-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -22435,9 +22792,9 @@ export const FrameworkReact = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-49-bds-components-divider-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-49-bds-components-divider-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-49-bds-components-divider-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-50-bds-components-divider-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-50-bds-components-divider-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-50-bds-components-divider-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -22611,9 +22968,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Form</h2>
       <div class="badges">
-        <label for="c-50-bds-snippets-form-err" class="badge err as-toggle">API error</label>
-        <label for="c-50-bds-snippets-form-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-50-bds-snippets-form-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-51-bds-snippets-form-err" class="badge err as-toggle">API error</label>
+        <label for="c-51-bds-snippets-form-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-51-bds-snippets-form-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -22625,9 +22982,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-50-bds-snippets-form-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-50-bds-snippets-form-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-50-bds-snippets-form-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-51-bds-snippets-form-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-51-bds-snippets-form-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-51-bds-snippets-form-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -22827,9 +23184,9 @@ export const ComplexForm = (args) =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Illustration</h2>
       <div class="badges">
-        <label for="c-51-bds-components-illustration-err" class="badge err as-toggle">API error</label>
-        <label for="c-51-bds-components-illustration-info" class="badge info as-toggle">1 info</label>
-        <label for="c-51-bds-components-illustration-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-52-bds-components-illustration-err" class="badge err as-toggle">API error</label>
+        <label for="c-52-bds-components-illustration-info" class="badge info as-toggle">1 info</label>
+        <label for="c-52-bds-components-illustration-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -22841,9 +23198,9 @@ export const ComplexForm = (args) =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-51-bds-components-illustration-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-51-bds-components-illustration-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-51-bds-components-illustration-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-52-bds-components-illustration-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-52-bds-components-illustration-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-52-bds-components-illustration-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -24243,9 +24600,9 @@ export const IllustrationsSpots = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Image</h2>
       <div class="badges">
-        <label for="c-52-bds-components-image-err" class="badge err as-toggle">API error</label>
-        <label for="c-52-bds-components-image-info" class="badge info as-toggle">1 info</label>
-        <label for="c-52-bds-components-image-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-53-bds-components-image-err" class="badge err as-toggle">API error</label>
+        <label for="c-53-bds-components-image-info" class="badge info as-toggle">1 info</label>
+        <label for="c-53-bds-components-image-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -24257,9 +24614,9 @@ export const IllustrationsSpots = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-52-bds-components-image-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-52-bds-components-image-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-52-bds-components-image-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-53-bds-components-image-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-53-bds-components-image-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-53-bds-components-image-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -24464,9 +24821,9 @@ export const FrameworkReact = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> LoadingBar</h2>
       <div class="badges">
-        <label for="c-53-bds-components-loading-bar-err" class="badge err as-toggle">API error</label>
-        <label for="c-53-bds-components-loading-bar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-53-bds-components-loading-bar-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-54-bds-components-loading-bar-err" class="badge err as-toggle">API error</label>
+        <label for="c-54-bds-components-loading-bar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-54-bds-components-loading-bar-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -24478,9 +24835,9 @@ export const FrameworkReact = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-53-bds-components-loading-bar-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-53-bds-components-loading-bar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-53-bds-components-loading-bar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-54-bds-components-loading-bar-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-54-bds-components-loading-bar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-54-bds-components-loading-bar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -24626,9 +24983,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Loadingpage</h2>
       <div class="badges">
-        <label for="c-54-bds-components-loading-page-err" class="badge err as-toggle">API error</label>
-        <label for="c-54-bds-components-loading-page-info" class="badge info as-toggle">1 info</label>
-        <label for="c-54-bds-components-loading-page-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-55-bds-components-loading-page-err" class="badge err as-toggle">API error</label>
+        <label for="c-55-bds-components-loading-page-info" class="badge info as-toggle">1 info</label>
+        <label for="c-55-bds-components-loading-page-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -24640,9 +24997,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-54-bds-components-loading-page-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-54-bds-components-loading-page-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-54-bds-components-loading-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-55-bds-components-loading-page-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-55-bds-components-loading-page-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-55-bds-components-loading-page-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -24762,9 +25119,9 @@ export const FrameworkReact = () =&gt; &lt;BdsLoadingPage&gt;&lt;/BdsLoadingPage
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Loadingspinner</h2>
       <div class="badges">
-        <label for="c-55-bds-components-loading-spinner-err" class="badge err as-toggle">API error</label>
-        <label for="c-55-bds-components-loading-spinner-info" class="badge info as-toggle">1 info</label>
-        <label for="c-55-bds-components-loading-spinner-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-56-bds-components-loading-spinner-err" class="badge err as-toggle">API error</label>
+        <label for="c-56-bds-components-loading-spinner-info" class="badge info as-toggle">1 info</label>
+        <label for="c-56-bds-components-loading-spinner-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -24776,9 +25133,9 @@ export const FrameworkReact = () =&gt; &lt;BdsLoadingPage&gt;&lt;/BdsLoadingPage
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-55-bds-components-loading-spinner-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-55-bds-components-loading-spinner-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-55-bds-components-loading-spinner-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-56-bds-components-loading-spinner-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-56-bds-components-loading-spinner-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-56-bds-components-loading-spinner-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -24925,9 +25282,9 @@ export const FrameworkReact = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> NavTree</h2>
       <div class="badges">
-        <label for="c-56-bds-components-navtree-err" class="badge err as-toggle">API error</label>
-        <label for="c-56-bds-components-navtree-info" class="badge info as-toggle">1 info</label>
-        <label for="c-56-bds-components-navtree-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-57-bds-components-navtree-err" class="badge err as-toggle">API error</label>
+        <label for="c-57-bds-components-navtree-info" class="badge info as-toggle">1 info</label>
+        <label for="c-57-bds-components-navtree-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -24939,9 +25296,9 @@ export const FrameworkReact = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-56-bds-components-navtree-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-56-bds-components-navtree-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-56-bds-components-navtree-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-57-bds-components-navtree-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-57-bds-components-navtree-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-57-bds-components-navtree-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -25272,9 +25629,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> NavTreeGroup</h2>
       <div class="badges">
-        <label for="c-57-bds-components-navtree-group-err" class="badge err as-toggle">API error</label>
-        <label for="c-57-bds-components-navtree-group-info" class="badge info as-toggle">1 info</label>
-        <label for="c-57-bds-components-navtree-group-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-58-bds-components-navtree-group-err" class="badge err as-toggle">API error</label>
+        <label for="c-58-bds-components-navtree-group-info" class="badge info as-toggle">1 info</label>
+        <label for="c-58-bds-components-navtree-group-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -25286,9 +25643,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-57-bds-components-navtree-group-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-57-bds-components-navtree-group-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-57-bds-components-navtree-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-58-bds-components-navtree-group-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-58-bds-components-navtree-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-58-bds-components-navtree-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -25774,9 +26131,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> PáginaAnalíticaUAI</h2>
       <div class="badges">
-        <label for="c-58-templates-mfe-p-gina-anal-tica-uai-err" class="badge err as-toggle">API error</label>
-        <label for="c-58-templates-mfe-p-gina-anal-tica-uai-info" class="badge info as-toggle">1 info</label>
-        <label for="c-58-templates-mfe-p-gina-anal-tica-uai-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-59-templates-mfe-p-gina-anal-tica-uai-err" class="badge err as-toggle">API error</label>
+        <label for="c-59-templates-mfe-p-gina-anal-tica-uai-info" class="badge info as-toggle">1 info</label>
+        <label for="c-59-templates-mfe-p-gina-anal-tica-uai-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -25788,9 +26145,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-58-templates-mfe-p-gina-anal-tica-uai-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-58-templates-mfe-p-gina-anal-tica-uai-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-58-templates-mfe-p-gina-anal-tica-uai-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-59-templates-mfe-p-gina-anal-tica-uai-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-59-templates-mfe-p-gina-anal-tica-uai-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-59-templates-mfe-p-gina-anal-tica-uai-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -26736,9 +27093,9 @@ export const AnalyticsPageMFE = ({ theme, viewportMode, showLayoutGuides }) =&gt
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Pagination</h2>
       <div class="badges">
-        <label for="c-59-bds-snippets-pagination-err" class="badge err as-toggle">API error</label>
-        <label for="c-59-bds-snippets-pagination-info" class="badge info as-toggle">1 info</label>
-        <label for="c-59-bds-snippets-pagination-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-60-bds-snippets-pagination-err" class="badge err as-toggle">API error</label>
+        <label for="c-60-bds-snippets-pagination-info" class="badge info as-toggle">1 info</label>
+        <label for="c-60-bds-snippets-pagination-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -26750,9 +27107,9 @@ export const AnalyticsPageMFE = ({ theme, viewportMode, showLayoutGuides }) =&gt
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-59-bds-snippets-pagination-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-59-bds-snippets-pagination-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-59-bds-snippets-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-60-bds-snippets-pagination-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-60-bds-snippets-pagination-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-60-bds-snippets-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -28036,9 +28393,9 @@ export const ListWithPagination = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Search</h2>
       <div class="badges">
-        <label for="c-60-bds-snippets-search-err" class="badge err as-toggle">API error</label>
-        <label for="c-60-bds-snippets-search-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-60-bds-snippets-search-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-61-bds-snippets-search-err" class="badge err as-toggle">API error</label>
+        <label for="c-61-bds-snippets-search-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-61-bds-snippets-search-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -28050,9 +28407,9 @@ export const ListWithPagination = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-60-bds-snippets-search-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-60-bds-snippets-search-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-60-bds-snippets-search-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-61-bds-snippets-search-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-61-bds-snippets-search-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-61-bds-snippets-search-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -28198,364 +28555,6 @@ export const SearchWithOptions = (args) =&gt; {
       &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
       &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
     &lt;/bds-autocomplete&gt;
-  );
-};</code></pre>
-              
-            </div>
-        </div>
-    
-    
-  </div>
-</article>
-<article
-  id="bds-components-select-chips-deprecated"
-  class="card 
-  has-error
-  has-info
-  no-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
-  aria-label="SelectChips(Deprecated)">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> SelectChips(Deprecated)</h2>
-      <div class="badges">
-        <label for="c-61-bds-components-select-chips-deprecated-err" class="badge err as-toggle">API error</label>
-        <label for="c-61-bds-components-select-chips-deprecated-info" class="badge info as-toggle">1 info</label>
-        <label for="c-61-bds-components-select-chips-deprecated-stories" class="badge ok as-toggle">3 stories</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./src/components/selects/select-chips/select.stories.jsx">bds-components-select-chips-deprecated · ./src/components/selects/select-chips/select.stories.jsx</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-61-bds-components-select-chips-deprecated-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-61-bds-components-select-chips-deprecated-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-61-bds-components-select-chips-deprecated-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  3 | import DocumentationTemplate from &#39;./select-chips.mdx&#39;;
-  4 |
-&gt; 5 | export default {
-    | ^
-  6 |   title: &#39;BDS Components/Select Chips (Deprecated)&#39;,
-  7 |   tags: [&#39;deprecated&#39;],
-  8 |   parameters: {
-
-./src/components/selects/select-chips/select.stories.jsx:
-import React, { useEffect } from &#39;react&#39;;
-import { BdsSelectChips } from &#39;../../../../blip-ds-react/dist/components&#39;;
-import DocumentationTemplate from &#39;./select-chips.mdx&#39;;
-
-export default {
-  title: &#39;BDS Components/Select Chips (Deprecated)&#39;,
-  tags: [&#39;deprecated&#39;],
-  parameters: {
-    docs: {
-      page: DocumentationTemplate,
-    },
-  },
-};
-
-export const Properties = (args) =&gt; {
-  const el = document.getElementsByClassName(&#39;sb-story&#39;);
-  if (el.length !== 0) {
-    el[0].style.height = &#39;270px&#39;;
-  }
-  return (
-      &lt;bds-select-chips new-prefix={args.newPrefix} can-add-new={args.canAddNew} chips={args.chips} placeholder={args.placeholder} label={args.label} disabled={args.disabled} danger={args.danger}icon={args.icon} value={args.value} error-message={args.errorMessage} helper-message={args.helperMessage} success-message={args.successMessage} success={args.success}&gt;
-        &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
-      &lt;/bds-select-chips&gt;
-  );
-};
-
-Properties.args = {
-  canAddNew: true,
-  newPrefix: &#39;Create: &#39;,
-  chips: &#39;[&quot;Millie Bobby&quot;]&#39;,
-  placeholder: &#39;nome completo&#39;,
-  label: &#39;&#39;,
-  disabled: false,
-  danger: false,
-  icon: &#39;&#39;,
-  value: &#39;&#39;,
-  errorMessage: &#39;&#39;,
-  helperMessage: &#39;&#39;,
-  successMessage: &#39;&#39;,
-  success: false,
-};
-
-Properties.argTypes = {
-  canAddNew: {
-    table: {
-      defaultValue: { summary: &#39;true&#39; },
-    },
-    control: &#39;boolean&#39;,
-  },
-  newPrefix: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  chips: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  placeholder: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  label: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  disabled: {
-    table: {
-      defaultValue: { summary: &#39;false&#39; },
-    },
-    control: &#39;boolean&#39;,
-  },
-  danger: {
-    table: {
-      defaultValue: { summary: &#39;false&#39; },
-    },
-    control: &#39;boolean&#39;,
-  },
-  icon: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  value: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  errorMessage: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  helperMessage: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  successMessage: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  success: {
-    table: {
-      defaultValue: { summary: &#39;false&#39; },
-    },
-    control: &#39;boolean&#39;,
-  },
-}
-
-export const Events = () =&gt; {
-  useEffect(() =&gt; {
-    const selectChips = document.getElementById(&#39;select-chips&#39;);
-    selectChips.addEventListener(&#39;bdsBlur&#39;, () =&gt; {
-      console.log(&#39;Evento Blur funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsCancel&#39;, () =&gt; {
-      console.log(&#39;Evento Cancel funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsChange&#39;, () =&gt; {
-      console.log(&#39;Evento Change funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsChangeChips&#39;, (obj) =&gt; {
-      console.log(&#39;Evento Focus funcionando&#39;, obj);
-    });
-    selectChips.addEventListener(&#39;bdsFocus&#39;, () =&gt; {
-      console.log(&#39;Evento Input funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsSelectChipsInput&#39;, () =&gt; {
-      console.log(&#39;Evento Selected Change funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsSubmit&#39;, () =&gt; {
-      console.log(&#39;Evento Selected Change funcionando&#39;);
-    });
-  });
-  return (
-    &lt;bds-select-chips id=&quot;select-chips&quot;&gt;
-        &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
-      &lt;/bds-select-chips&gt;
-  );
-};
-
-export const FrameworkReact = () =&gt; {
-  return (
-    &lt;BdsSelectChips
-      new-prefix=&quot;Create: &quot;
-      can-add-new={true}
-      options=&#39;[{&quot;value&quot;: &quot;Cat&quot;, &quot;label&quot;: &quot;Meow&quot;}, {&quot;value&quot;: &quot;Dog&quot;, &quot;label&quot;: &quot;Woof&quot;}]&#39;
-    &gt;&lt;/BdsSelectChips&gt;
-  );
-};
-</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-          
-          
-          <div class="note ok">
-                <div class="row">
-                  <span class="ex-name">Imports</span>
-                </div>
-                <pre><code>import { BdsSelectChips } from 'blip-ds';</code></pre>
-              </div>
-          
-          
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Properties</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Properties = () =&gt; {
-    const el = document.getElementsByClassName(&#39;sb-story&#39;);
-    if (el.length !== 0) {
-      el[0].style.height = &#39;270px&#39;;
-    }
-
-    return (
-        &lt;bds-select-chips
-            new-prefix=&quot;Create: &quot;
-            can-add-new
-            chips=&quot;[\&quot;Millie Bobby\&quot;]&quot;
-            placeholder=&quot;nome completo&quot;
-            label=&quot;&quot;
-            disabled={false}
-            danger={false}
-            icon=&quot;&quot;
-            value=&quot;&quot;
-            error-message=&quot;&quot;
-            helper-message=&quot;&quot;
-            success-message=&quot;&quot;
-            success={false}&gt;
-            &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
-            &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
-            &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
-            &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
-            &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
-            &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
-        &lt;/bds-select-chips&gt;
-    );
-};</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Events</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Events = () =&gt; {
-  useEffect(() =&gt; {
-    const selectChips = document.getElementById(&#39;select-chips&#39;);
-    selectChips.addEventListener(&#39;bdsBlur&#39;, () =&gt; {
-      console.log(&#39;Evento Blur funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsCancel&#39;, () =&gt; {
-      console.log(&#39;Evento Cancel funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsChange&#39;, () =&gt; {
-      console.log(&#39;Evento Change funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsChangeChips&#39;, (obj) =&gt; {
-      console.log(&#39;Evento Focus funcionando&#39;, obj);
-    });
-    selectChips.addEventListener(&#39;bdsFocus&#39;, () =&gt; {
-      console.log(&#39;Evento Input funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsSelectChipsInput&#39;, () =&gt; {
-      console.log(&#39;Evento Selected Change funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsSubmit&#39;, () =&gt; {
-      console.log(&#39;Evento Selected Change funcionando&#39;);
-    });
-  });
-  return (
-    &lt;bds-select-chips id=&quot;select-chips&quot;&gt;
-        &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
-      &lt;/bds-select-chips&gt;
-  );
-};</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Framework React</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const FrameworkReact = () =&gt; {
-  return (
-    &lt;BdsSelectChips
-      new-prefix=&quot;Create: &quot;
-      can-add-new={true}
-      options=&#39;[{&quot;value&quot;: &quot;Cat&quot;, &quot;label&quot;: &quot;Meow&quot;}, {&quot;value&quot;: &quot;Dog&quot;, &quot;label&quot;: &quot;Woof&quot;}]&#39;
-    &gt;&lt;/BdsSelectChips&gt;
   );
 };</code></pre>
               
@@ -158322,14 +158321,371 @@ export const FrameworkReact = () =&gt; (
   
   no-doc-error"
   role="listitem"
+  aria-label="[deprecated]SelectChips">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> [deprecated]SelectChips</h2>
+      <div class="badges">
+        <label for="c-error-30-bds-components-deprecated-select-chips-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-30-bds-components-deprecated-select-chips-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-30-bds-components-deprecated-select-chips-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/selects/select-chips/select.stories.jsx">bds-components-deprecated-select-chips · ./src/components/selects/select-chips/select.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-30-bds-components-deprecated-select-chips-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-30-bds-components-deprecated-select-chips-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-30-bds-components-deprecated-select-chips-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+  3 | import DocumentationTemplate from &#39;./select-chips.mdx&#39;;
+  4 |
+&gt; 5 | export default {
+    | ^
+  6 |   title: &#39;BDS Components/[deprecated] Select Chips&#39;,
+  7 |   parameters: {
+  8 |     docs: {
+
+./src/components/selects/select-chips/select.stories.jsx:
+import React, { useEffect } from &#39;react&#39;;
+import { BdsSelectChips } from &#39;../../../../blip-ds-react/dist/components&#39;;
+import DocumentationTemplate from &#39;./select-chips.mdx&#39;;
+
+export default {
+  title: &#39;BDS Components/[deprecated] Select Chips&#39;,
+  parameters: {
+    docs: {
+      page: DocumentationTemplate,
+    },
+  },
+};
+
+export const Properties = (args) =&gt; {
+  const el = document.getElementsByClassName(&#39;sb-story&#39;);
+  if (el.length !== 0) {
+    el[0].style.height = &#39;270px&#39;;
+  }
+  return (
+      &lt;bds-select-chips new-prefix={args.newPrefix} can-add-new={args.canAddNew} chips={args.chips} placeholder={args.placeholder} label={args.label} disabled={args.disabled} danger={args.danger}icon={args.icon} value={args.value} error-message={args.errorMessage} helper-message={args.helperMessage} success-message={args.successMessage} success={args.success}&gt;
+        &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
+      &lt;/bds-select-chips&gt;
+  );
+};
+
+Properties.args = {
+  canAddNew: true,
+  newPrefix: &#39;Create: &#39;,
+  chips: &#39;[&quot;Millie Bobby&quot;]&#39;,
+  placeholder: &#39;nome completo&#39;,
+  label: &#39;&#39;,
+  disabled: false,
+  danger: false,
+  icon: &#39;&#39;,
+  value: &#39;&#39;,
+  errorMessage: &#39;&#39;,
+  helperMessage: &#39;&#39;,
+  successMessage: &#39;&#39;,
+  success: false,
+};
+
+Properties.argTypes = {
+  canAddNew: {
+    table: {
+      defaultValue: { summary: &#39;true&#39; },
+    },
+    control: &#39;boolean&#39;,
+  },
+  newPrefix: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  chips: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  placeholder: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  label: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  disabled: {
+    table: {
+      defaultValue: { summary: &#39;false&#39; },
+    },
+    control: &#39;boolean&#39;,
+  },
+  danger: {
+    table: {
+      defaultValue: { summary: &#39;false&#39; },
+    },
+    control: &#39;boolean&#39;,
+  },
+  icon: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  value: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  errorMessage: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  helperMessage: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  successMessage: {
+    table: {
+      defaultValue: { summary: &#39;vazio&#39; },
+    },
+    control: &#39;text&#39;,
+  },
+  success: {
+    table: {
+      defaultValue: { summary: &#39;false&#39; },
+    },
+    control: &#39;boolean&#39;,
+  },
+}
+
+export const Events = () =&gt; {
+  useEffect(() =&gt; {
+    const selectChips = document.getElementById(&#39;select-chips&#39;);
+    selectChips.addEventListener(&#39;bdsBlur&#39;, () =&gt; {
+      console.log(&#39;Evento Blur funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsCancel&#39;, () =&gt; {
+      console.log(&#39;Evento Cancel funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsChange&#39;, () =&gt; {
+      console.log(&#39;Evento Change funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsChangeChips&#39;, (obj) =&gt; {
+      console.log(&#39;Evento Focus funcionando&#39;, obj);
+    });
+    selectChips.addEventListener(&#39;bdsFocus&#39;, () =&gt; {
+      console.log(&#39;Evento Input funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsSelectChipsInput&#39;, () =&gt; {
+      console.log(&#39;Evento Selected Change funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsSubmit&#39;, () =&gt; {
+      console.log(&#39;Evento Selected Change funcionando&#39;);
+    });
+  });
+  return (
+    &lt;bds-select-chips id=&quot;select-chips&quot;&gt;
+        &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
+      &lt;/bds-select-chips&gt;
+  );
+};
+
+export const FrameworkReact = () =&gt; {
+  return (
+    &lt;BdsSelectChips
+      new-prefix=&quot;Create: &quot;
+      can-add-new={true}
+      options=&#39;[{&quot;value&quot;: &quot;Cat&quot;, &quot;label&quot;: &quot;Meow&quot;}, {&quot;value&quot;: &quot;Dog&quot;, &quot;label&quot;: &quot;Woof&quot;}]&#39;
+    &gt;&lt;/BdsSelectChips&gt;
+  );
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { BdsSelectChips } from 'blip-ds';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Properties</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Properties = () =&gt; {
+    const el = document.getElementsByClassName(&#39;sb-story&#39;);
+    if (el.length !== 0) {
+      el[0].style.height = &#39;270px&#39;;
+    }
+
+    return (
+        &lt;bds-select-chips
+            new-prefix=&quot;Create: &quot;
+            can-add-new
+            chips=&quot;[\&quot;Millie Bobby\&quot;]&quot;
+            placeholder=&quot;nome completo&quot;
+            label=&quot;&quot;
+            disabled={false}
+            danger={false}
+            icon=&quot;&quot;
+            value=&quot;&quot;
+            error-message=&quot;&quot;
+            helper-message=&quot;&quot;
+            success-message=&quot;&quot;
+            success={false}&gt;
+            &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
+            &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
+            &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
+            &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
+            &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
+            &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
+        &lt;/bds-select-chips&gt;
+    );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Events</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Events = () =&gt; {
+  useEffect(() =&gt; {
+    const selectChips = document.getElementById(&#39;select-chips&#39;);
+    selectChips.addEventListener(&#39;bdsBlur&#39;, () =&gt; {
+      console.log(&#39;Evento Blur funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsCancel&#39;, () =&gt; {
+      console.log(&#39;Evento Cancel funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsChange&#39;, () =&gt; {
+      console.log(&#39;Evento Change funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsChangeChips&#39;, (obj) =&gt; {
+      console.log(&#39;Evento Focus funcionando&#39;, obj);
+    });
+    selectChips.addEventListener(&#39;bdsFocus&#39;, () =&gt; {
+      console.log(&#39;Evento Input funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsSelectChipsInput&#39;, () =&gt; {
+      console.log(&#39;Evento Selected Change funcionando&#39;);
+    });
+    selectChips.addEventListener(&#39;bdsSubmit&#39;, () =&gt; {
+      console.log(&#39;Evento Selected Change funcionando&#39;);
+    });
+  });
+  return (
+    &lt;bds-select-chips id=&quot;select-chips&quot;&gt;
+        &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
+        &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
+      &lt;/bds-select-chips&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Framework React</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const FrameworkReact = () =&gt; {
+  return (
+    &lt;BdsSelectChips
+      new-prefix=&quot;Create: &quot;
+      can-add-new={true}
+      options=&#39;[{&quot;value&quot;: &quot;Cat&quot;, &quot;label&quot;: &quot;Meow&quot;}, {&quot;value&quot;: &quot;Dog&quot;, &quot;label&quot;: &quot;Woof&quot;}]&#39;
+    &gt;&lt;/BdsSelectChips&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
   aria-label="[deprecated]Skeleton">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Skeleton</h2>
       <div class="badges">
-        <label for="c-error-30-bds-components-deprecated-skeleton-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-30-bds-components-deprecated-skeleton-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-30-bds-components-deprecated-skeleton-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-31-bds-components-deprecated-skeleton-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-31-bds-components-deprecated-skeleton-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-31-bds-components-deprecated-skeleton-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -158341,9 +158697,9 @@ export const FrameworkReact = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-30-bds-components-deprecated-skeleton-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-30-bds-components-deprecated-skeleton-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-30-bds-components-deprecated-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-31-bds-components-deprecated-skeleton-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-31-bds-components-deprecated-skeleton-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-31-bds-components-deprecated-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -158509,9 +158865,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Stepper</h2>
       <div class="badges">
-        <label for="c-error-31-bds-components-deprecated-stepper-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-31-bds-components-deprecated-stepper-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-31-bds-components-deprecated-stepper-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-32-bds-components-deprecated-stepper-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-32-bds-components-deprecated-stepper-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-32-bds-components-deprecated-stepper-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -158523,9 +158879,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-31-bds-components-deprecated-stepper-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-31-bds-components-deprecated-stepper-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-31-bds-components-deprecated-stepper-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-32-bds-components-deprecated-stepper-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-32-bds-components-deprecated-stepper-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-32-bds-components-deprecated-stepper-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -159029,9 +159385,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Switch</h2>
       <div class="badges">
-        <label for="c-error-32-bds-components-deprecated-switch-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-32-bds-components-deprecated-switch-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-32-bds-components-deprecated-switch-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-33-bds-components-deprecated-switch-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-33-bds-components-deprecated-switch-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-33-bds-components-deprecated-switch-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -159043,9 +159399,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-32-bds-components-deprecated-switch-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-32-bds-components-deprecated-switch-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-32-bds-components-deprecated-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-33-bds-components-deprecated-switch-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-33-bds-components-deprecated-switch-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-33-bds-components-deprecated-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -159235,9 +159591,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Table</h2>
       <div class="badges">
-        <label for="c-error-33-bds-components-deprecated-table-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-33-bds-components-deprecated-table-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-33-bds-components-deprecated-table-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-error-34-bds-components-deprecated-table-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-34-bds-components-deprecated-table-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-34-bds-components-deprecated-table-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -159249,9 +159605,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-33-bds-components-deprecated-table-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-33-bds-components-deprecated-table-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-33-bds-components-deprecated-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-34-bds-components-deprecated-table-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-34-bds-components-deprecated-table-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-34-bds-components-deprecated-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -159902,9 +160258,9 @@ export const TableSorting = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Tabs</h2>
       <div class="badges">
-        <label for="c-error-34-bds-components-deprecated-tabs-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-34-bds-components-deprecated-tabs-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-34-bds-components-deprecated-tabs-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-error-35-bds-components-deprecated-tabs-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-35-bds-components-deprecated-tabs-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-35-bds-components-deprecated-tabs-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -159916,9 +160272,9 @@ export const TableSorting = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-34-bds-components-deprecated-tabs-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-34-bds-components-deprecated-tabs-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-34-bds-components-deprecated-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-35-bds-components-deprecated-tabs-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-35-bds-components-deprecated-tabs-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-35-bds-components-deprecated-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -160470,9 +160826,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Themeprovider</h2>
       <div class="badges">
-        <label for="c-error-35-bds-components-deprecated-theme-provider-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-35-bds-components-deprecated-theme-provider-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-35-bds-components-deprecated-theme-provider-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-36-bds-components-deprecated-theme-provider-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-36-bds-components-deprecated-theme-provider-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-36-bds-components-deprecated-theme-provider-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -160484,9 +160840,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-35-bds-components-deprecated-theme-provider-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-35-bds-components-deprecated-theme-provider-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-35-bds-components-deprecated-theme-provider-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-36-bds-components-deprecated-theme-provider-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-36-bds-components-deprecated-theme-provider-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-36-bds-components-deprecated-theme-provider-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -160700,9 +161056,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Toast</h2>
       <div class="badges">
-        <label for="c-error-36-bds-components-deprecated-toast-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-36-bds-components-deprecated-toast-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-36-bds-components-deprecated-toast-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-error-37-bds-components-deprecated-toast-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-37-bds-components-deprecated-toast-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-37-bds-components-deprecated-toast-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -160714,9 +161070,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-36-bds-components-deprecated-toast-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-36-bds-components-deprecated-toast-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-36-bds-components-deprecated-toast-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-37-bds-components-deprecated-toast-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-37-bds-components-deprecated-toast-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-37-bds-components-deprecated-toast-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -161037,9 +161393,9 @@ export const Methods = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Tooltip</h2>
       <div class="badges">
-        <label for="c-error-37-bds-components-deprecated-tooltip-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-37-bds-components-deprecated-tooltip-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-37-bds-components-deprecated-tooltip-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-38-bds-components-deprecated-tooltip-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-38-bds-components-deprecated-tooltip-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-38-bds-components-deprecated-tooltip-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -161051,9 +161407,9 @@ export const Methods = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-37-bds-components-deprecated-tooltip-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-37-bds-components-deprecated-tooltip-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-37-bds-components-deprecated-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-38-bds-components-deprecated-tooltip-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-38-bds-components-deprecated-tooltip-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-38-bds-components-deprecated-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -161282,9 +161638,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> [deprecated]Typo</h2>
       <div class="badges">
-        <label for="c-error-38-bds-components-deprecated-typo-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-38-bds-components-deprecated-typo-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-38-bds-components-deprecated-typo-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-39-bds-components-deprecated-typo-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-39-bds-components-deprecated-typo-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-39-bds-components-deprecated-typo-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -161296,9 +161652,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-38-bds-components-deprecated-typo-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-38-bds-components-deprecated-typo-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-38-bds-components-deprecated-typo-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-39-bds-components-deprecated-typo-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-39-bds-components-deprecated-typo-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-39-bds-components-deprecated-typo-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -161472,9 +161828,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> AvatarGroup</h2>
       <div class="badges">
-        <label for="c-error-39-bds-components-avatar-group-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-39-bds-components-avatar-group-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-39-bds-components-avatar-group-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
+        <label for="c-error-40-bds-components-avatar-group-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-40-bds-components-avatar-group-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-40-bds-components-avatar-group-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -161486,9 +161842,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-39-bds-components-avatar-group-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-39-bds-components-avatar-group-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-39-bds-components-avatar-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-40-bds-components-avatar-group-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-40-bds-components-avatar-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-40-bds-components-avatar-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -161671,9 +162027,9 @@ export const Events = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Bordadecontrole</h2>
       <div class="badges">
-        <label for="c-error-40-uai-snippets-borda-de-controle-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-40-uai-snippets-borda-de-controle-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-40-uai-snippets-borda-de-controle-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-error-41-uai-snippets-borda-de-controle-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-41-uai-snippets-borda-de-controle-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-41-uai-snippets-borda-de-controle-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -161685,9 +162041,9 @@ export const Events = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-40-uai-snippets-borda-de-controle-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-40-uai-snippets-borda-de-controle-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-40-uai-snippets-borda-de-controle-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-41-uai-snippets-borda-de-controle-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-41-uai-snippets-borda-de-controle-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-41-uai-snippets-borda-de-controle-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -161874,9 +162230,9 @@ LadoALado.storyName = &#39;Light e dark lado a lado&#39;;
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ButtonGroup</h2>
       <div class="badges">
-        <label for="c-error-41-bds-snippets-button-group-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-41-bds-snippets-button-group-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-41-bds-snippets-button-group-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-error-42-bds-snippets-button-group-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-42-bds-snippets-button-group-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-42-bds-snippets-button-group-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -161888,9 +162244,9 @@ LadoALado.storyName = &#39;Light e dark lado a lado&#39;;
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-41-bds-snippets-button-group-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-41-bds-snippets-button-group-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-41-bds-snippets-button-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-42-bds-snippets-button-group-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-42-bds-snippets-button-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-42-bds-snippets-button-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -162448,9 +162804,9 @@ export const MultiSelectButtonGroup = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Buttons</h2>
       <div class="badges">
-        <label for="c-error-42-bds-snippets-buttons-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-42-bds-snippets-buttons-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-42-bds-snippets-buttons-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-error-43-bds-snippets-buttons-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-43-bds-snippets-buttons-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-43-bds-snippets-buttons-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -162462,9 +162818,9 @@ export const MultiSelectButtonGroup = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-42-bds-snippets-buttons-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-42-bds-snippets-buttons-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-42-bds-snippets-buttons-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-43-bds-snippets-buttons-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-43-bds-snippets-buttons-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-43-bds-snippets-buttons-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -162754,9 +163110,9 @@ export const LoadingButton = (args) =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Cards</h2>
       <div class="badges">
-        <label for="c-error-43-bds-snippets-cards-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-43-bds-snippets-cards-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-43-bds-snippets-cards-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-error-44-bds-snippets-cards-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-44-bds-snippets-cards-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-44-bds-snippets-cards-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -162768,9 +163124,9 @@ export const LoadingButton = (args) =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-43-bds-snippets-cards-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-43-bds-snippets-cards-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-43-bds-snippets-cards-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-44-bds-snippets-cards-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-44-bds-snippets-cards-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-44-bds-snippets-cards-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -163844,9 +164200,9 @@ export const CompleteCard = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> CardseAnalytics</h2>
       <div class="badges">
-        <label for="c-error-44-uai-snippets-cards-e-analytics-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-44-uai-snippets-cards-e-analytics-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-44-uai-snippets-cards-e-analytics-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-error-45-uai-snippets-cards-e-analytics-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-45-uai-snippets-cards-e-analytics-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-45-uai-snippets-cards-e-analytics-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -163858,9 +164214,9 @@ export const CompleteCard = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-44-uai-snippets-cards-e-analytics-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-44-uai-snippets-cards-e-analytics-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-44-uai-snippets-cards-e-analytics-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-45-uai-snippets-cards-e-analytics-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-45-uai-snippets-cards-e-analytics-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-45-uai-snippets-cards-e-analytics-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -164720,9 +165076,9 @@ export const FullAnalyticsSection = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Carousel</h2>
       <div class="badges">
-        <label for="c-error-45-bds-components-carousel-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-45-bds-components-carousel-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-45-bds-components-carousel-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-error-46-bds-components-carousel-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-46-bds-components-carousel-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-46-bds-components-carousel-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -164734,9 +165090,9 @@ export const FullAnalyticsSection = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-45-bds-components-carousel-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-45-bds-components-carousel-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-45-bds-components-carousel-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-46-bds-components-carousel-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-46-bds-components-carousel-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-46-bds-components-carousel-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -165551,9 +165907,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Carousel</h2>
       <div class="badges">
-        <label for="c-error-46-bds-snippets-carousel-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-46-bds-snippets-carousel-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-46-bds-snippets-carousel-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-error-47-bds-snippets-carousel-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-47-bds-snippets-carousel-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-47-bds-snippets-carousel-stories" class="badge ok as-toggle">11 stories</label>
         
         
       </div>
@@ -165565,9 +165921,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-46-bds-snippets-carousel-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-46-bds-snippets-carousel-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-46-bds-snippets-carousel-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-47-bds-snippets-carousel-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-47-bds-snippets-carousel-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-47-bds-snippets-carousel-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -167734,9 +168090,9 @@ export const CarouselBulletsExamples = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ChipClickable</h2>
       <div class="badges">
-        <label for="c-error-47-bds-components-chip-clickable-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-47-bds-components-chip-clickable-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-47-bds-components-chip-clickable-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-48-bds-components-chip-clickable-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-48-bds-components-chip-clickable-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-48-bds-components-chip-clickable-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -167748,9 +168104,9 @@ export const CarouselBulletsExamples = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-47-bds-components-chip-clickable-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-47-bds-components-chip-clickable-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-47-bds-components-chip-clickable-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-48-bds-components-chip-clickable-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-48-bds-components-chip-clickable-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-48-bds-components-chip-clickable-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -167949,9 +168305,9 @@ export const FrameworkReact = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ChipSelected</h2>
       <div class="badges">
-        <label for="c-error-48-bds-components-chip-selected-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-48-bds-components-chip-selected-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-48-bds-components-chip-selected-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-49-bds-components-chip-selected-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-49-bds-components-chip-selected-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-49-bds-components-chip-selected-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -167963,9 +168319,9 @@ export const FrameworkReact = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-48-bds-components-chip-selected-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-48-bds-components-chip-selected-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-48-bds-components-chip-selected-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-49-bds-components-chip-selected-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-49-bds-components-chip-selected-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-49-bds-components-chip-selected-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -168170,9 +168526,9 @@ export const FrameworkReact = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Divider</h2>
       <div class="badges">
-        <label for="c-error-49-bds-components-divider-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-49-bds-components-divider-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-49-bds-components-divider-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-50-bds-components-divider-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-50-bds-components-divider-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-50-bds-components-divider-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -168184,9 +168540,9 @@ export const FrameworkReact = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-49-bds-components-divider-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-49-bds-components-divider-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-49-bds-components-divider-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-50-bds-components-divider-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-50-bds-components-divider-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-50-bds-components-divider-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -168360,9 +168716,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Form</h2>
       <div class="badges">
-        <label for="c-error-50-bds-snippets-form-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-50-bds-snippets-form-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-50-bds-snippets-form-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-51-bds-snippets-form-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-51-bds-snippets-form-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-51-bds-snippets-form-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -168374,9 +168730,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-50-bds-snippets-form-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-50-bds-snippets-form-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-50-bds-snippets-form-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-51-bds-snippets-form-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-51-bds-snippets-form-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-51-bds-snippets-form-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -168576,9 +168932,9 @@ export const ComplexForm = (args) =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Illustration</h2>
       <div class="badges">
-        <label for="c-error-51-bds-components-illustration-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-51-bds-components-illustration-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-51-bds-components-illustration-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-error-52-bds-components-illustration-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-52-bds-components-illustration-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-52-bds-components-illustration-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -168590,9 +168946,9 @@ export const ComplexForm = (args) =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-51-bds-components-illustration-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-51-bds-components-illustration-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-51-bds-components-illustration-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-52-bds-components-illustration-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-52-bds-components-illustration-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-52-bds-components-illustration-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -169992,9 +170348,9 @@ export const IllustrationsSpots = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Image</h2>
       <div class="badges">
-        <label for="c-error-52-bds-components-image-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-52-bds-components-image-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-52-bds-components-image-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-53-bds-components-image-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-53-bds-components-image-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-53-bds-components-image-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -170006,9 +170362,9 @@ export const IllustrationsSpots = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-52-bds-components-image-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-52-bds-components-image-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-52-bds-components-image-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-53-bds-components-image-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-53-bds-components-image-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-53-bds-components-image-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -170213,9 +170569,9 @@ export const FrameworkReact = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> LoadingBar</h2>
       <div class="badges">
-        <label for="c-error-53-bds-components-loading-bar-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-53-bds-components-loading-bar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-53-bds-components-loading-bar-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-54-bds-components-loading-bar-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-54-bds-components-loading-bar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-54-bds-components-loading-bar-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -170227,9 +170583,9 @@ export const FrameworkReact = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-53-bds-components-loading-bar-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-53-bds-components-loading-bar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-53-bds-components-loading-bar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-54-bds-components-loading-bar-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-54-bds-components-loading-bar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-54-bds-components-loading-bar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -170375,9 +170731,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Loadingpage</h2>
       <div class="badges">
-        <label for="c-error-54-bds-components-loading-page-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-54-bds-components-loading-page-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-54-bds-components-loading-page-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-55-bds-components-loading-page-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-55-bds-components-loading-page-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-55-bds-components-loading-page-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -170389,9 +170745,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-54-bds-components-loading-page-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-54-bds-components-loading-page-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-54-bds-components-loading-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-55-bds-components-loading-page-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-55-bds-components-loading-page-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-55-bds-components-loading-page-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -170511,9 +170867,9 @@ export const FrameworkReact = () =&gt; &lt;BdsLoadingPage&gt;&lt;/BdsLoadingPage
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Loadingspinner</h2>
       <div class="badges">
-        <label for="c-error-55-bds-components-loading-spinner-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-55-bds-components-loading-spinner-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-55-bds-components-loading-spinner-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-56-bds-components-loading-spinner-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-56-bds-components-loading-spinner-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-56-bds-components-loading-spinner-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -170525,9 +170881,9 @@ export const FrameworkReact = () =&gt; &lt;BdsLoadingPage&gt;&lt;/BdsLoadingPage
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-55-bds-components-loading-spinner-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-55-bds-components-loading-spinner-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-55-bds-components-loading-spinner-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-56-bds-components-loading-spinner-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-56-bds-components-loading-spinner-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-56-bds-components-loading-spinner-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -170674,9 +171030,9 @@ export const FrameworkReact = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> NavTree</h2>
       <div class="badges">
-        <label for="c-error-56-bds-components-navtree-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-56-bds-components-navtree-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-56-bds-components-navtree-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-error-57-bds-components-navtree-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-57-bds-components-navtree-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-57-bds-components-navtree-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -170688,9 +171044,9 @@ export const FrameworkReact = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-56-bds-components-navtree-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-56-bds-components-navtree-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-56-bds-components-navtree-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-57-bds-components-navtree-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-57-bds-components-navtree-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-57-bds-components-navtree-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -171021,9 +171377,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> NavTreeGroup</h2>
       <div class="badges">
-        <label for="c-error-57-bds-components-navtree-group-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-57-bds-components-navtree-group-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-57-bds-components-navtree-group-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-error-58-bds-components-navtree-group-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-58-bds-components-navtree-group-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-58-bds-components-navtree-group-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -171035,9 +171391,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-57-bds-components-navtree-group-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-57-bds-components-navtree-group-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-57-bds-components-navtree-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-58-bds-components-navtree-group-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-58-bds-components-navtree-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-58-bds-components-navtree-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -171523,9 +171879,9 @@ export const FrameworkReact = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> PáginaAnalíticaUAI</h2>
       <div class="badges">
-        <label for="c-error-58-templates-mfe-p-gina-anal-tica-uai-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-58-templates-mfe-p-gina-anal-tica-uai-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-58-templates-mfe-p-gina-anal-tica-uai-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-error-59-templates-mfe-p-gina-anal-tica-uai-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-59-templates-mfe-p-gina-anal-tica-uai-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-59-templates-mfe-p-gina-anal-tica-uai-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -171537,9 +171893,9 @@ export const FrameworkReact = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-58-templates-mfe-p-gina-anal-tica-uai-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-58-templates-mfe-p-gina-anal-tica-uai-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-58-templates-mfe-p-gina-anal-tica-uai-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-59-templates-mfe-p-gina-anal-tica-uai-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-59-templates-mfe-p-gina-anal-tica-uai-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-59-templates-mfe-p-gina-anal-tica-uai-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -172485,9 +172841,9 @@ export const AnalyticsPageMFE = ({ theme, viewportMode, showLayoutGuides }) =&gt
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Pagination</h2>
       <div class="badges">
-        <label for="c-error-59-bds-snippets-pagination-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-59-bds-snippets-pagination-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-59-bds-snippets-pagination-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-60-bds-snippets-pagination-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-60-bds-snippets-pagination-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-60-bds-snippets-pagination-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -172499,9 +172855,9 @@ export const AnalyticsPageMFE = ({ theme, viewportMode, showLayoutGuides }) =&gt
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-59-bds-snippets-pagination-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-59-bds-snippets-pagination-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-59-bds-snippets-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-60-bds-snippets-pagination-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-60-bds-snippets-pagination-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-60-bds-snippets-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -173785,9 +174141,9 @@ export const ListWithPagination = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Search</h2>
       <div class="badges">
-        <label for="c-error-60-bds-snippets-search-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-60-bds-snippets-search-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-60-bds-snippets-search-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-61-bds-snippets-search-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-61-bds-snippets-search-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-61-bds-snippets-search-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -173799,9 +174155,9 @@ export const ListWithPagination = () =&gt; {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-60-bds-snippets-search-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-60-bds-snippets-search-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-60-bds-snippets-search-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-61-bds-snippets-search-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-61-bds-snippets-search-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-61-bds-snippets-search-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -173947,364 +174303,6 @@ export const SearchWithOptions = (args) =&gt; {
       &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
       &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
     &lt;/bds-autocomplete&gt;
-  );
-};</code></pre>
-              
-            </div>
-        </div>
-    
-    
-  </div>
-</article>
-<article
-  
-  class="card 
-  has-error
-  has-info
-  no-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
-  aria-label="SelectChips(Deprecated)">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> SelectChips(Deprecated)</h2>
-      <div class="badges">
-        <label for="c-error-61-bds-components-select-chips-deprecated-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-61-bds-components-select-chips-deprecated-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-61-bds-components-select-chips-deprecated-stories" class="badge ok as-toggle">3 stories</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./src/components/selects/select-chips/select.stories.jsx">bds-components-select-chips-deprecated · ./src/components/selects/select-chips/select.stories.jsx</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-61-bds-components-select-chips-deprecated-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-61-bds-components-select-chips-deprecated-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-61-bds-components-select-chips-deprecated-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  3 | import DocumentationTemplate from &#39;./select-chips.mdx&#39;;
-  4 |
-&gt; 5 | export default {
-    | ^
-  6 |   title: &#39;BDS Components/Select Chips (Deprecated)&#39;,
-  7 |   tags: [&#39;deprecated&#39;],
-  8 |   parameters: {
-
-./src/components/selects/select-chips/select.stories.jsx:
-import React, { useEffect } from &#39;react&#39;;
-import { BdsSelectChips } from &#39;../../../../blip-ds-react/dist/components&#39;;
-import DocumentationTemplate from &#39;./select-chips.mdx&#39;;
-
-export default {
-  title: &#39;BDS Components/Select Chips (Deprecated)&#39;,
-  tags: [&#39;deprecated&#39;],
-  parameters: {
-    docs: {
-      page: DocumentationTemplate,
-    },
-  },
-};
-
-export const Properties = (args) =&gt; {
-  const el = document.getElementsByClassName(&#39;sb-story&#39;);
-  if (el.length !== 0) {
-    el[0].style.height = &#39;270px&#39;;
-  }
-  return (
-      &lt;bds-select-chips new-prefix={args.newPrefix} can-add-new={args.canAddNew} chips={args.chips} placeholder={args.placeholder} label={args.label} disabled={args.disabled} danger={args.danger}icon={args.icon} value={args.value} error-message={args.errorMessage} helper-message={args.helperMessage} success-message={args.successMessage} success={args.success}&gt;
-        &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
-      &lt;/bds-select-chips&gt;
-  );
-};
-
-Properties.args = {
-  canAddNew: true,
-  newPrefix: &#39;Create: &#39;,
-  chips: &#39;[&quot;Millie Bobby&quot;]&#39;,
-  placeholder: &#39;nome completo&#39;,
-  label: &#39;&#39;,
-  disabled: false,
-  danger: false,
-  icon: &#39;&#39;,
-  value: &#39;&#39;,
-  errorMessage: &#39;&#39;,
-  helperMessage: &#39;&#39;,
-  successMessage: &#39;&#39;,
-  success: false,
-};
-
-Properties.argTypes = {
-  canAddNew: {
-    table: {
-      defaultValue: { summary: &#39;true&#39; },
-    },
-    control: &#39;boolean&#39;,
-  },
-  newPrefix: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  chips: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  placeholder: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  label: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  disabled: {
-    table: {
-      defaultValue: { summary: &#39;false&#39; },
-    },
-    control: &#39;boolean&#39;,
-  },
-  danger: {
-    table: {
-      defaultValue: { summary: &#39;false&#39; },
-    },
-    control: &#39;boolean&#39;,
-  },
-  icon: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  value: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  errorMessage: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  helperMessage: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  successMessage: {
-    table: {
-      defaultValue: { summary: &#39;vazio&#39; },
-    },
-    control: &#39;text&#39;,
-  },
-  success: {
-    table: {
-      defaultValue: { summary: &#39;false&#39; },
-    },
-    control: &#39;boolean&#39;,
-  },
-}
-
-export const Events = () =&gt; {
-  useEffect(() =&gt; {
-    const selectChips = document.getElementById(&#39;select-chips&#39;);
-    selectChips.addEventListener(&#39;bdsBlur&#39;, () =&gt; {
-      console.log(&#39;Evento Blur funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsCancel&#39;, () =&gt; {
-      console.log(&#39;Evento Cancel funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsChange&#39;, () =&gt; {
-      console.log(&#39;Evento Change funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsChangeChips&#39;, (obj) =&gt; {
-      console.log(&#39;Evento Focus funcionando&#39;, obj);
-    });
-    selectChips.addEventListener(&#39;bdsFocus&#39;, () =&gt; {
-      console.log(&#39;Evento Input funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsSelectChipsInput&#39;, () =&gt; {
-      console.log(&#39;Evento Selected Change funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsSubmit&#39;, () =&gt; {
-      console.log(&#39;Evento Selected Change funcionando&#39;);
-    });
-  });
-  return (
-    &lt;bds-select-chips id=&quot;select-chips&quot;&gt;
-        &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
-      &lt;/bds-select-chips&gt;
-  );
-};
-
-export const FrameworkReact = () =&gt; {
-  return (
-    &lt;BdsSelectChips
-      new-prefix=&quot;Create: &quot;
-      can-add-new={true}
-      options=&#39;[{&quot;value&quot;: &quot;Cat&quot;, &quot;label&quot;: &quot;Meow&quot;}, {&quot;value&quot;: &quot;Dog&quot;, &quot;label&quot;: &quot;Woof&quot;}]&#39;
-    &gt;&lt;/BdsSelectChips&gt;
-  );
-};
-</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-          
-          
-          <div class="note ok">
-                <div class="row">
-                  <span class="ex-name">Imports</span>
-                </div>
-                <pre><code>import { BdsSelectChips } from 'blip-ds';</code></pre>
-              </div>
-          
-          
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Properties</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Properties = () =&gt; {
-    const el = document.getElementsByClassName(&#39;sb-story&#39;);
-    if (el.length !== 0) {
-      el[0].style.height = &#39;270px&#39;;
-    }
-
-    return (
-        &lt;bds-select-chips
-            new-prefix=&quot;Create: &quot;
-            can-add-new
-            chips=&quot;[\&quot;Millie Bobby\&quot;]&quot;
-            placeholder=&quot;nome completo&quot;
-            label=&quot;&quot;
-            disabled={false}
-            danger={false}
-            icon=&quot;&quot;
-            value=&quot;&quot;
-            error-message=&quot;&quot;
-            helper-message=&quot;&quot;
-            success-message=&quot;&quot;
-            success={false}&gt;
-            &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
-            &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
-            &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
-            &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
-            &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
-            &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
-        &lt;/bds-select-chips&gt;
-    );
-};</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Events</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Events = () =&gt; {
-  useEffect(() =&gt; {
-    const selectChips = document.getElementById(&#39;select-chips&#39;);
-    selectChips.addEventListener(&#39;bdsBlur&#39;, () =&gt; {
-      console.log(&#39;Evento Blur funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsCancel&#39;, () =&gt; {
-      console.log(&#39;Evento Cancel funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsChange&#39;, () =&gt; {
-      console.log(&#39;Evento Change funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsChangeChips&#39;, (obj) =&gt; {
-      console.log(&#39;Evento Focus funcionando&#39;, obj);
-    });
-    selectChips.addEventListener(&#39;bdsFocus&#39;, () =&gt; {
-      console.log(&#39;Evento Input funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsSelectChipsInput&#39;, () =&gt; {
-      console.log(&#39;Evento Selected Change funcionando&#39;);
-    });
-    selectChips.addEventListener(&#39;bdsSubmit&#39;, () =&gt; {
-      console.log(&#39;Evento Selected Change funcionando&#39;);
-    });
-  });
-  return (
-    &lt;bds-select-chips id=&quot;select-chips&quot;&gt;
-        &lt;bds-select-option value=&quot;1&quot;&gt;Millie Bobby&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;2&quot;&gt;Finn Wolfhard&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;3&quot;&gt;David Harbour&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;4&quot;&gt;Gaten Matarazzo&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;5&quot;&gt;Caleb McLaughlin&lt;/bds-select-option&gt;
-        &lt;bds-select-option value=&quot;6&quot;&gt;Noah Schnapp&lt;/bds-select-option&gt;
-      &lt;/bds-select-chips&gt;
-  );
-};</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Framework React</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const FrameworkReact = () =&gt; {
-  return (
-    &lt;BdsSelectChips
-      new-prefix=&quot;Create: &quot;
-      can-add-new={true}
-      options=&#39;[{&quot;value&quot;: &quot;Cat&quot;, &quot;label&quot;: &quot;Meow&quot;}, {&quot;value&quot;: &quot;Dog&quot;, &quot;label&quot;: &quot;Woof&quot;}]&#39;
-    &gt;&lt;/BdsSelectChips&gt;
   );
 };</code></pre>
               

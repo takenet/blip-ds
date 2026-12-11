@@ -230,7 +230,7 @@
   align-items: center;
   gap: var(--uai-spacing-2xs, 0.25rem);
   max-width: 100%;
-  padding: var(--uai-spacing-3xs, 0.125rem) var(--uai-spacing-xs, 0.5rem);
+  padding: var(--uai-spacing-3xs, 0.125rem) var(--uai-spacing-3xs, 0.125rem) var(--uai-spacing-3xs, 0.125rem) var(--uai-spacing-xs, 0.5rem);
   border: var(--uai-border-width-default, 1px) solid transparent;
   border-radius: var(--uai-radius-full, 624.9375rem);
   background: var(--uai-surface-muted, #f2f3f3);
@@ -261,6 +261,8 @@
   flex: none;
   align-items: center;
   justify-content: center;
+  width: var(--uai-sizing-md, 1.25rem);
+  height: var(--uai-sizing-md, 1.25rem);
   margin: 0;
   padding: 0;
   border: 0;
