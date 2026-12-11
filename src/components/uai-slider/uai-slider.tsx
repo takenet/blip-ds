@@ -321,6 +321,13 @@ export class UaiSlider {
     this.uaiChange.emit([nextStart, nextEnd]);
   };
 
+  private handlePointerDown = (thumb: 'start' | 'end') => (): void => {
+    if (!this.disabled) {
+      this.activeThumb = thumb;
+      this.isFocused = true;
+    }
+  };
+
   private handleFocus = (thumb: 'start' | 'end') => (): void => {
     this.activeThumb = thumb;
     this.isFocused = true;
@@ -442,6 +449,7 @@ export class UaiSlider {
                   aria-valuenow={this.rangeValues[0]}
                   data-test={this.dataTest ? `${this.dataTest}-start` : undefined}
                   onInput={this.handleRangeInput('start')}
+                  onPointerDown={this.handlePointerDown('start')}
                   onFocus={this.handleFocus('start')}
                   onBlur={this.handleBlur}
                 />,
@@ -461,6 +469,7 @@ export class UaiSlider {
                   aria-valuenow={this.rangeValues[1]}
                   data-test={this.dataTest ? `${this.dataTest}-end` : undefined}
                   onInput={this.handleRangeInput('end')}
+                  onPointerDown={this.handlePointerDown('end')}
                   onFocus={this.handleFocus('end')}
                   onBlur={this.handleBlur}
                 />,
@@ -495,6 +504,7 @@ export class UaiSlider {
                   aria-valuenow={this.singleValue}
                   data-test={this.dataTest}
                   onInput={this.handleSingleInput}
+                  onPointerDown={this.handlePointerDown('end')}
                   onFocus={this.handleFocus('end')}
                   onBlur={this.handleBlur}
                 />,
