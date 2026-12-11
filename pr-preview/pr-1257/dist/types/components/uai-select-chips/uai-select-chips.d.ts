@@ -130,6 +130,7 @@ export declare class UaiSelectChips {
     protected validationConfigChanged(): void;
     componentWillLoad(): void;
     componentDidLoad(): void;
+    componentDidRender(): void;
     disconnectedCallback(): void;
     formDisabledCallback(disabled: boolean): void;
     formResetCallback(): void;
@@ -165,6 +166,7 @@ export declare class UaiSelectChips {
     private handleOverlayClose;
     private handleControlClick;
     private handleInput;
+    private moveActiveIndex;
     private handleKeyDown;
     private handleFocus;
     private handleBlur;
