@@ -1,0 +1,1 @@
+import{B as s,d as o}from"./p-CHhqshrt.js";const r=s,t=o;export{r as BdsButton,t as defineCustomElement}

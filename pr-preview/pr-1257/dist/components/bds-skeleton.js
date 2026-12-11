@@ -1,0 +1,1 @@
+import{S as o,d as s}from"./p-PW_jNMht.js";const t=o,p=s;export{t as BdsSkeleton,p as defineCustomElement}

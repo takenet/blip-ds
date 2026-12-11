@@ -1,0 +1,1 @@
+import{S as o,d as s}from"./p-CeTgkze2.js";const e=o,p=s;export{e as BdsSelectOption,p as defineCustomElement}

@@ -1,0 +1,1 @@
+import{r as registerInstance,h}from"./index-DUwG7Zwx.js";var CardSubtitle=/** @class */function(){function t(t){registerInstance(this,t)}t.prototype.render=function(){return h("bds-typo",{key:"9405467a9625c1d64782fc22146294dcb7eaefda",variant:"fs-12",tag:"p",bold:"regular",margin:false},this.text)};return t}();export{CardSubtitle as bds_card_subtitle};

@@ -1,0 +1,1 @@
+import{B as s,d as o}from"./p-B6Os6gPm.js";const m=s,p=o;export{m as BdsDatepickerSingle,p as defineCustomElement}

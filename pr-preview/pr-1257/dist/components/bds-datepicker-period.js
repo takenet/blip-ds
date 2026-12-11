@@ -1,0 +1,1 @@
+import{B as o,d as s}from"./p-B1-Gt0VR.js";const t=o,p=s;export{t as BdsDatepickerPeriod,p as defineCustomElement}

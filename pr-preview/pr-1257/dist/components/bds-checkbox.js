@@ -1,0 +1,1 @@
+import{C as o,d as s}from"./p-CXGacm4f.js";const a=o,m=s;export{a as BdsCheckbox,m as defineCustomElement}

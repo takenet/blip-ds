@@ -1,0 +1,129 @@
+import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
+import { l as lockScroll, u as unlockScroll } from './scroll-lock-DR9YaR-O.js';
+
+const uaiDialogCss = () => `:host{display:contents}.dialog__backdrop{position:fixed;inset:0;-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:inherit;overflow:visible;display:none;opacity:0;-webkit-transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), display var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, overlay var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete;transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), display var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, overlay var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete}@media (prefers-reduced-motion: reduce){.dialog__backdrop{-webkit-transition:none;transition:none}}.dialog__backdrop .outzone{position:fixed;inset:0;background-color:var(--uai-overlay-default, rgba(0, 0, 0, 0.72));-webkit-backdrop-filter:blur(var(--uai-spacing-2xs, 0.25rem));backdrop-filter:blur(var(--uai-spacing-2xs, 0.25rem))}.dialog__backdrop--open{display:-ms-flexbox;display:flex;opacity:1}@starting-style{.dialog__backdrop--open{opacity:0}}.dialog__backdrop--open .dialog{opacity:1;-webkit-transform:none;transform:none}@starting-style{.dialog__backdrop--open .dialog{opacity:0;-webkit-transform:translateY(var(--uai-spacing-md, 1rem));transform:translateY(var(--uai-spacing-md, 1rem))}}.dialog{position:relative;-webkit-box-sizing:border-box;box-sizing:border-box;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;margin:auto;width:var(--uai-width-dialog, 26.5rem);max-width:calc(100% - var(--uai-sizing-xl, 2rem));max-height:calc(100% - var(--uai-sizing-xl, 2rem));overflow:hidden;border:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);border-radius:var(--uai-radius-xl, 1rem);background:var(--uai-surface-paper, #ffffff);color:var(--uai-content-primary, #242729);-webkit-box-shadow:var(--uai-elevation-dialog, 0px 32px 32px -20px rgba(0, 0, 0, 0.1));box-shadow:var(--uai-elevation-dialog, 0px 32px 32px -20px rgba(0, 0, 0, 0.1));opacity:0;-webkit-transform:translateY(var(--uai-spacing-md, 1rem));transform:translateY(var(--uai-spacing-md, 1rem));-webkit-transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.dialog{-webkit-transition:none;transition:none}}.dialog__header{--dialog-header-bg:var(--uai-action-primary-default, #242729);--dialog-header-fg:var(--uai-action-primary-foreground, #ffffff);display:-ms-flexbox;display:flex;-ms-flex-negative:0;flex-shrink:0;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem);padding:var(--uai-spacing-md, 1rem);background:var(--dialog-header-bg);color:var(--dialog-header-fg)}.dialog__header--system{--dialog-header-bg:var(--uai-action-primary-default, #242729);--dialog-header-fg:var(--uai-action-primary-foreground, #ffffff)}.dialog__header--info{--dialog-header-bg:var(--uai-feedback-info-subtle, #dbeafe);--dialog-header-fg:var(--uai-content-primary, #242729)}.dialog__header--success{--dialog-header-bg:var(--uai-feedback-success-subtle, #d1fae5);--dialog-header-fg:var(--uai-content-primary, #242729)}.dialog__header--warning{--dialog-header-bg:var(--uai-feedback-warning-subtle, #ffedd5);--dialog-header-fg:var(--uai-content-primary, #242729)}.dialog__header--error{--dialog-header-bg:var(--uai-feedback-error-subtle, #fee2e2);--dialog-header-fg:var(--uai-content-primary, #242729)}.dialog__icon{--uai-icon-size:var(--uai-sizing-xl, 2rem);-ms-flex-negative:0;flex-shrink:0;color:var(--dialog-header-fg)}.dialog__title{--uai-typo-color:var(--dialog-header-fg);-ms-flex:1 1 0px;flex:1 1 0;min-width:0;overflow-wrap:anywhere}.dialog__body{-ms-flex:1 1 auto;flex:1 1 auto;min-height:0;overflow-y:auto;padding:var(--uai-spacing-md, 1rem)}.dialog__message{--uai-typo-color:var(--uai-content-primary, #242729);display:block}.dialog__actions{display:-ms-flexbox;display:flex;-ms-flex-negative:0;flex-shrink:0;-ms-flex-align:center;align-items:center;-ms-flex-pack:end;justify-content:flex-end;gap:var(--uai-spacing-xs, 0.5rem);padding:var(--uai-spacing-md, 1rem)}.dialog__actions--empty{display:none}`;
+
+const VARIANTS = ['system', 'info', 'success', 'warning', 'error'];
+const ICONS = {
+    system: 'message-ballon',
+    info: 'info',
+    success: 'checkball',
+    warning: 'warning',
+    error: 'error',
+};
+const UaiDialog = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.uaiDialogChanged = createEvent(this, "uaiDialogChanged");
+        /** Semantic variant of the header: system, info, success, warning or error. Use the one that matches the consequence; avoid color alone to convey meaning. */
+        this.variant = 'system';
+        /** Opens or closes the dialog. Use for declarative control; pair with uaiDialogChanged; avoid toggling it on every render. */
+        this.open = false;
+        /** Closes the dialog when the backdrop is clicked. Use false when the person must pick an explicit action. */
+        this.outzoneClose = true;
+        /** Closes the dialog when Escape is pressed. Use false only for mandatory choices; pair with outzoneClose false. */
+        this.escapeClose = true;
+        /** Test selector on the dialog panel. Use for automation; pair with semantic queries; avoid styling by it. */
+        this.dataTest = null;
+        /** Test selector on the backdrop. Use for automation; pair with semantic queries; avoid styling by it. */
+        this.dtOutzone = null;
+        /** Tracks whether the actions slot has content so the footer collapses cleanly when empty. */
+        this.hasActions = false;
+        this.scrollLocked = false;
+        this.onActionsSlotChange = (event) => {
+            const slot = event.target;
+            this.hasActions =
+                typeof slot.assignedElements === 'function' ? slot.assignedElements().length > 0 : this.hasActionsInLightDom();
+        };
+        this.onCancel = (event) => {
+            event.preventDefault();
+            if (this.escapeClose)
+                this.setOpen(false);
+        };
+        this.onNativeClose = () => {
+            if (this.open)
+                this.setOpen(false);
+        };
+        this.onOutzoneClick = () => {
+            if (this.outzoneClose === true)
+                this.setOpen(false);
+        };
+    }
+    /** Opens the dialog when closed and closes it when open. Use for imperative control; pair with uaiDialogChanged. */
+    async toggle() {
+        this.setOpen(!this.open);
+    }
+    openChanged() {
+        this.syncScrollLock();
+    }
+    variantChanged() {
+        this.warnVariant();
+    }
+    connectedCallback() {
+        this.syncScrollLock();
+    }
+    componentWillLoad() {
+        this.warnVariant();
+        this.hasActions = this.hasActionsInLightDom();
+    }
+    componentDidRender() {
+        this.syncNativeDialog();
+    }
+    disconnectedCallback() {
+        this.releaseScrollLock();
+    }
+    warnVariant() {
+    }
+    syncScrollLock() {
+        if (this.open && !this.scrollLocked) {
+            this.scrollLocked = true;
+            lockScroll();
+        }
+        else if (!this.open && this.scrollLocked) {
+            this.releaseScrollLock();
+        }
+    }
+    releaseScrollLock() {
+        if (!this.scrollLocked)
+            return;
+        this.scrollLocked = false;
+        unlockScroll();
+    }
+    setOpen(next) {
+        this.open = next;
+        this.uaiDialogChanged.emit({ dialogStatus: next ? 'opened' : 'closed' });
+    }
+    syncNativeDialog() {
+        const dialog = this.dialogEl;
+        if (!dialog || typeof dialog.showModal !== 'function')
+            return;
+        if (this.open && !dialog.open)
+            dialog.showModal();
+        else if (!this.open && dialog.open)
+            dialog.close();
+    }
+    hasActionsInLightDom() {
+        return Array.from(this.el.children).some((child) => child.getAttribute('slot') === 'actions');
+    }
+    render() {
+        const variant = VARIANTS.includes(this.variant) ? this.variant : 'system';
+        const iconName = this.icon || ICONS[variant];
+        const urgent = variant === 'warning' || variant === 'error';
+        return (h(Host, { key: '8d2f00589301b59f32d51debcc5f48b04b50a010' }, h("dialog", { key: 'ebc0b3e35fb77aa0b2405192a7cafe04881f1aad', ref: (el) => (this.dialogEl = el), class: {
+                dialog__backdrop: true,
+                'dialog__backdrop--open': this.open,
+            }, part: "dialog", role: urgent ? 'alertdialog' : undefined, "aria-label": this.heading ? undefined : this.label, "aria-labelledby": this.heading ? 'dialog-title' : undefined, "aria-describedby": "dialog-message", onCancel: this.onCancel, onClose: this.onNativeClose }, h("div", { key: '9060b8f88273ad324c671a7ab366754ac7501c6a', class: "outzone", onClick: this.onOutzoneClick, "data-test": this.dtOutzone }), h("div", { key: '588af3bc28c7061c3a0d15908d20f0711dcd315e', class: "dialog", part: "panel", "data-test": this.dataTest }, h("div", { key: 'a0f8f90930c173bce1a834a2c6a905a4d0e6b63c', class: { dialog__header: true, [`dialog__header--${variant}`]: true }, part: "header" }, h("uai-icon", { key: 'e3185dce2fdedeb4c43fc401aa09936b1c074d08', class: "dialog__icon", part: "icon", name: iconName, size: "medium", "aria-hidden": "true" }), this.heading && (h("uai-typo", { key: 'd5623e7ae148b4a27e6046b73a010a20ef6c3f01', id: "dialog-title", class: "dialog__title", part: "title", tag: "h2", variant: "title-md", bold: "semibold", margin: false }, this.heading))), h("div", { key: 'f8ce1524934cfd3bc1e73d1e34861f18d991c741', id: "dialog-message", class: "dialog__body", part: "body" }, h("uai-typo", { key: '646f31a1e47a5d01ca1d11e326903fa7602848fe', class: "dialog__message", tag: "p", variant: "body-base", margin: false }, h("slot", { key: 'e3148ad85978ed46ae12a3660c81ce9d14a66f1d' }, this.message))), h("div", { key: 'c5e5074449280a259f889793c9b60292d1c9d9f6', class: { dialog__actions: true, 'dialog__actions--empty': !this.hasActions }, part: "actions" }, h("slot", { key: 'c5ff3fb399f4b5c043f7e54f490d0b20402ed58d', name: "actions", onSlotchange: this.onActionsSlotChange }))))));
+    }
+    get el() { return getElement(this); }
+    static get watchers() { return {
+        "open": [{
+                "openChanged": 0
+            }],
+        "variant": [{
+                "variantChanged": 0
+            }]
+    }; }
+};
+UaiDialog.style = uaiDialogCss();
+
+export { UaiDialog as uai_dialog };

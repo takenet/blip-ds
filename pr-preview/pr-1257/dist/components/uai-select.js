@@ -1,0 +1,1 @@
+import{U as o,d as r}from"./p-DeKr-E4T.js";const s=o,p=r;export{s as UaiSelect,p as defineCustomElement}
