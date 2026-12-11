@@ -240,3 +240,7 @@
   flex-direction: column;
   gap: var(--uai-spacing-3xs, 0.125rem);
 }
+
+:host(:not([data-guide])) .children__inner {
+  padding-block-start: var(--uai-spacing-3xs, 0.125rem);
+}
