@@ -1,0 +1,60 @@
+import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
+import * as NavTreeStories from './uai-nav-tree.stories';
+
+<Meta isTemplate />
+
+# Nav Tree
+
+## Visão geral
+
+Árvore de navegação agnóstica de contêiner, migrada 1:1 do `bds-nav-tree`: `uai-nav-tree` (o nó raiz), `uai-nav-tree-item` (os filhos, recuados com a linha-guia) e `uai-nav-tree-group` (o agrupador, que coordena o `collapse`). Funciona em side menus, índices de documentação e painéis laterais; o contêiner (header, footer, rail, botão de recolher) fica no app.
+
+No React, importe `UaiNavTree`, `UaiNavTreeItem`, `UaiNavTreeGroup` e `UaiThemeProvider` de `blip-ds-react` (ou de `blip-ds-react/dist/scoped`). Declare o tema na raiz e carregue a fonte **Figtree** e o CSS dos ícones UAI (`blip-tokens/uai-icons/css`) uma vez na aplicação.
+
+<Canvas of={NavTreeStories.Playground} />
+<Controls of={NavTreeStories.Playground} />
+
+## Mesma API do bds-nav-tree
+
+Tags, props, valores, padrões, slots e métodos são os mesmos; só o prefixo dos eventos muda.
+
+| bds | uai |
+| --- | --- |
+| `bds-nav-tree`, `bds-nav-tree-item`, `bds-nav-tree-group` | `uai-nav-tree`, `uai-nav-tree-item`, `uai-nav-tree-group` |
+| Props `collapse`, `isOpen`, `icon`, `text`, `secondaryText`, `loading`, `disable`, `dataTest` | iguais |
+| Slots `header-content` e o padrão | iguais |
+| Eventos `bdsToogleChange`, `bdsNavTreeGroupCloseAll`, `bdsNavTreeGroupOpenAll` | `uaiToogleChange`, `uaiNavTreeGroupCloseAll`, `uaiNavTreeGroupOpenAll` |
+| Métodos `toggle()`, `open()`, `close()`, `reciveNumber()`, `closeAll()`, `openAll()` | iguais |
+
+Extensões opcionais, sem quebrar nada: `selected` (página atual, `aria-current="page"`), `href` e `target` (a linha vira um link nativo), `iconOnly` (só o ícone, com o texto no tooltip; no grupo, vale para todos os nós), `hasSubpanel` (chevron › em quem abre um subpainel) e `treeLabel` no grupo (nome acessível da árvore).
+
+## Estados
+
+Default, hover, foco, selecionado, carregando e desabilitado, fechados e abertos, e o modo só ícone.
+
+<Canvas of={NavTreeStories.States} />
+
+## Grupo: single e multiple
+
+Com `collapse="single"`, abrir um nó fecha os outros; com `multiple`, vários ficam abertos. Contadores vão no slot `header-content` (um `uai-badge`).
+
+<Canvas of={NavTreeStories.Group} />
+
+## Só ícone
+
+<Canvas of={NavTreeStories.IconOnly} />
+
+## Fora de um menu
+
+<Canvas of={NavTreeStories.Index} />
+
+## Acessibilidade
+
+- O grupo é `role="tree"` (nomeado por `treeLabel`); cada linha é `role="treeitem"`, com `aria-expanded` quando tem filhos, `aria-current="page"` quando selecionada e `aria-disabled` quando desabilitada ou carregando.
+- Teclado: ↑/↓ movem entre os nós visíveis, Home/End vão ao primeiro e ao último, → abre o nó fechado ou entra no primeiro filho, ← fecha o nó aberto ou sobe para o pai, Enter e Espaço ativam (num link, Enter segue o endereço).
+- Foco visível com o anel de foco UAI, em claro e escuro.
+
+## Faça e evite
+
+- Faça: use dentro do contêiner do app (side menu, sidebar, índice); passe contadores pelo `header-content`; use `uai-list` para listas planas sem hierarquia.
+- Evite: header, footer, rail ou botão de recolher dentro da árvore (são do contêiner); cores soltas ou borda forte no item selecionado.
