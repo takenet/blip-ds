@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.0s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.2s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -122732,7 +122732,7 @@ export const UaiTypo = createComponent({
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { UaiSelectChips } from 'blip-ds-react';</code></pre>
+                <pre><code>import { UaiSelectChips, UaiThemeProvider } from 'blip-ds-react';</code></pre>
               </div>
           
           
@@ -122743,26 +122743,23 @@ export const UaiTypo = createComponent({
               </div>
               
               
-              <pre><code>const Playground = () =&gt; &lt;div
-    style={{ minHeight: &#39;var(--uai-spacing-6xl)&#39;, maxWidth: &#39;var(--uai-width-card-md)&#39; }}&gt;
-    &lt;UaiSelectChips
-        label=&quot;Canais ativos&quot;
-        placeholder=&quot;Selecione ou digite um canal&quot;
-        chips={[&#39;WhatsApp&#39;]}
-        canAddNew
-        newPrefix=&quot;Criar: &quot;
-        helperMessage=&quot;Escolha uma ou mais opções da lista.&quot;
-        errorMessage=&quot;&quot;
-        successMessage=&quot;&quot;
-        size=&quot;medium&quot;
-        type=&quot;text&quot;
-        danger={false}
-        success={false}
-        disabled={false}
-        duplicated={false}
-        language=&quot;pt_BR&quot;
-        options={SAMPLE_OPTIONS} /&gt;
-&lt;/div&gt;;</code></pre>
+              <pre><code>const Playground = () =&gt; &lt;UaiSelectChips
+    label=&quot;Canais ativos&quot;
+    placeholder=&quot;Selecione ou digite um canal&quot;
+    chips={[&#39;WhatsApp&#39;]}
+    canAddNew
+    newPrefix=&quot;Criar: &quot;
+    helperMessage=&quot;Escolha uma ou mais opções da lista.&quot;
+    errorMessage=&quot;&quot;
+    successMessage=&quot;&quot;
+    size=&quot;medium&quot;
+    type=&quot;text&quot;
+    danger={false}
+    success={false}
+    disabled={false}
+    duplicated={false}
+    language=&quot;pt_BR&quot;
+    options={SAMPLE_OPTIONS} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -122773,7 +122770,7 @@ export const UaiTypo = createComponent({
               
               
               <pre><code>const FeedbackStates = () =&gt; (
-  &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--uai-spacing-md)&#39;, maxWidth: &#39;var(--uai-width-card-md)&#39; }}&gt;
+  &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--uai-spacing-md)&#39;, width: &#39;100%&#39; }}&gt;
     &lt;UaiSelectChips
       label=&quot;Padrão&quot;
       placeholder=&quot;Selecione canais&quot;
@@ -268770,7 +268767,7 @@ export const UaiTypo = createComponent({
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { UaiSelectChips } from 'blip-ds-react';</code></pre>
+                <pre><code>import { UaiSelectChips, UaiThemeProvider } from 'blip-ds-react';</code></pre>
               </div>
           
           
@@ -268781,26 +268778,23 @@ export const UaiTypo = createComponent({
               </div>
               
               
-              <pre><code>const Playground = () =&gt; &lt;div
-    style={{ minHeight: &#39;var(--uai-spacing-6xl)&#39;, maxWidth: &#39;var(--uai-width-card-md)&#39; }}&gt;
-    &lt;UaiSelectChips
-        label=&quot;Canais ativos&quot;
-        placeholder=&quot;Selecione ou digite um canal&quot;
-        chips={[&#39;WhatsApp&#39;]}
-        canAddNew
-        newPrefix=&quot;Criar: &quot;
-        helperMessage=&quot;Escolha uma ou mais opções da lista.&quot;
-        errorMessage=&quot;&quot;
-        successMessage=&quot;&quot;
-        size=&quot;medium&quot;
-        type=&quot;text&quot;
-        danger={false}
-        success={false}
-        disabled={false}
-        duplicated={false}
-        language=&quot;pt_BR&quot;
-        options={SAMPLE_OPTIONS} /&gt;
-&lt;/div&gt;;</code></pre>
+              <pre><code>const Playground = () =&gt; &lt;UaiSelectChips
+    label=&quot;Canais ativos&quot;
+    placeholder=&quot;Selecione ou digite um canal&quot;
+    chips={[&#39;WhatsApp&#39;]}
+    canAddNew
+    newPrefix=&quot;Criar: &quot;
+    helperMessage=&quot;Escolha uma ou mais opções da lista.&quot;
+    errorMessage=&quot;&quot;
+    successMessage=&quot;&quot;
+    size=&quot;medium&quot;
+    type=&quot;text&quot;
+    danger={false}
+    success={false}
+    disabled={false}
+    duplicated={false}
+    language=&quot;pt_BR&quot;
+    options={SAMPLE_OPTIONS} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -268811,7 +268805,7 @@ export const UaiTypo = createComponent({
               
               
               <pre><code>const FeedbackStates = () =&gt; (
-  &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--uai-spacing-md)&#39;, maxWidth: &#39;var(--uai-width-card-md)&#39; }}&gt;
+  &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--uai-spacing-md)&#39;, width: &#39;100%&#39; }}&gt;
     &lt;UaiSelectChips
       label=&quot;Padrão&quot;
       placeholder=&quot;Selecione canais&quot;

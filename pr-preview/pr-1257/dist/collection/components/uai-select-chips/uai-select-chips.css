@@ -38,7 +38,10 @@
     transparent
   );
   display: block;
+  box-sizing: border-box;
   width: var(--uai-select-chips-width, 100%);
+  max-width: 100%;
+  min-width: 0;
 }
 
 :host(.uai-select-chips--size-short) {
@@ -155,12 +158,14 @@
   align-items: center;
   gap: var(--uai-spacing-2xs, 0.25rem);
   min-width: 0;
+  max-height: calc(3 * var(--uai-control-height-medium, 2.5rem));
+  overflow-y: auto;
 }
 
 .select__input {
   flex: 1 1 0;
   box-sizing: border-box;
-  min-width: 25%;
+  min-width: var(--uai-sizing-xl, 2rem);
   margin: 0;
   padding: 0;
   border: 0;

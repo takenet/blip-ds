@@ -1867,15 +1867,15 @@
         {
           "id": "uai-components-select-chips--playground",
           "name": "Playground",
-          "snippet": "const Playground = () => <div\n    style={{ minHeight: 'var(--uai-spacing-6xl)', maxWidth: 'var(--uai-width-card-md)' }}>\n    <UaiSelectChips\n        label=\"Canais ativos\"\n        placeholder=\"Selecione ou digite um canal\"\n        chips={['WhatsApp']}\n        canAddNew\n        newPrefix=\"Criar: \"\n        helperMessage=\"Escolha uma ou mais opções da lista.\"\n        errorMessage=\"\"\n        successMessage=\"\"\n        size=\"medium\"\n        type=\"text\"\n        danger={false}\n        success={false}\n        disabled={false}\n        duplicated={false}\n        language=\"pt_BR\"\n        options={SAMPLE_OPTIONS} />\n</div>;"
+          "snippet": "const Playground = () => <UaiSelectChips\n    label=\"Canais ativos\"\n    placeholder=\"Selecione ou digite um canal\"\n    chips={['WhatsApp']}\n    canAddNew\n    newPrefix=\"Criar: \"\n    helperMessage=\"Escolha uma ou mais opções da lista.\"\n    errorMessage=\"\"\n    successMessage=\"\"\n    size=\"medium\"\n    type=\"text\"\n    danger={false}\n    success={false}\n    disabled={false}\n    duplicated={false}\n    language=\"pt_BR\"\n    options={SAMPLE_OPTIONS} />;"
         },
         {
           "id": "uai-components-select-chips--feedback-states",
           "name": "Feedback States",
-          "snippet": "const FeedbackStates = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)', maxWidth: 'var(--uai-width-card-md)' }}>\n    <UaiSelectChips\n      label=\"Padrão\"\n      placeholder=\"Selecione canais\"\n      chips={['WhatsApp', 'Instagram']}\n      options={SAMPLE_OPTIONS}\n      helperMessage=\"Você pode selecionar múltiplas opções.\"\n    />\n    <UaiSelectChips\n      label=\"Erro\"\n      placeholder=\"Selecione canais\"\n      options={SAMPLE_OPTIONS}\n      danger\n      errorMessage=\"Selecione pelo menos um canal.\"\n    />\n    <UaiSelectChips\n      label=\"Sucesso\"\n      chips={['WhatsApp']}\n      options={SAMPLE_OPTIONS}\n      success\n      successMessage=\"Canais validados com sucesso.\"\n    />\n    <UaiSelectChips label=\"Desabilitado\" chips={['WhatsApp']} options={SAMPLE_OPTIONS} disabled />\n  </div>\n);"
+          "snippet": "const FeedbackStates = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)', width: '100%' }}>\n    <UaiSelectChips\n      label=\"Padrão\"\n      placeholder=\"Selecione canais\"\n      chips={['WhatsApp', 'Instagram']}\n      options={SAMPLE_OPTIONS}\n      helperMessage=\"Você pode selecionar múltiplas opções.\"\n    />\n    <UaiSelectChips\n      label=\"Erro\"\n      placeholder=\"Selecione canais\"\n      options={SAMPLE_OPTIONS}\n      danger\n      errorMessage=\"Selecione pelo menos um canal.\"\n    />\n    <UaiSelectChips\n      label=\"Sucesso\"\n      chips={['WhatsApp']}\n      options={SAMPLE_OPTIONS}\n      success\n      successMessage=\"Canais validados com sucesso.\"\n    />\n    <UaiSelectChips label=\"Desabilitado\" chips={['WhatsApp']} options={SAMPLE_OPTIONS} disabled />\n  </div>\n);"
         }
       ],
-      "import": "import { UaiSelectChips } from 'blip-ds-react';",
+      "import": "import { UaiSelectChips, UaiThemeProvider } from 'blip-ds-react';",
       "docs": {
         "uai-components-select-chips--visão-geral": {
           "id": "uai-components-select-chips--visão-geral",
@@ -4509,6 +4509,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 2020
+    "durationMs": 2219
   }
 }
