@@ -359,3 +359,17 @@ describe('opening and closing (animated)', () => {
     expect(group().classList.contains('children--settled')).toBe(false);
   });
 });
+
+describe('the text weight (owner)', () => {
+  it('is regular when not selected and medium when selected, on both levels', async () => {
+    const page = await render(`
+      <uai-nav-tree id="p" text="P" is-open>
+        <uai-nav-tree-item id="s" text="S" selected></uai-nav-tree-item>
+        <uai-nav-tree-item id="n" text="N"></uai-nav-tree-item>
+      </uai-nav-tree>`);
+    const weight = (id: string) =>
+      page.body.querySelector(`#${id}`).shadowRoot.querySelector('.header__title').getAttribute('bold');
+    const root = page.root.shadowRoot.querySelector('.header__title').getAttribute('bold');
+    expect([root, weight('s'), weight('n')]).toEqual(['regular', 'medium', 'regular']);
+  });
+});

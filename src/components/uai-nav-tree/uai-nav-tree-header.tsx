@@ -37,6 +37,8 @@ export interface NavTreeNodeProps {
 export const NavTreeNode: FunctionalComponent<NavTreeNodeProps> = (props, children) => {
   const label = props.text + (props.secondaryText ? `: ${props.secondaryText}` : '');
   const blocked = props.disable || props.loading;
+  // The text is regular, and medium on the selected row (owner), on both levels.
+  const marked = props.selected || Boolean(props.highlighted);
   const Tag = props.href && !blocked ? 'a' : 'div';
   const linkProps = Tag === 'a' ? { href: props.href, target: props.target, tabindex: '-1' } : {};
   // One chevron that turns when the node opens (the CSS rotates it); › for a subpanel.
@@ -50,7 +52,7 @@ export const NavTreeNode: FunctionalComponent<NavTreeNodeProps> = (props, childr
         header: true,
         [`header--${props.level}`]: true,
         'header--open': props.isOpen,
-        'header--selected': props.selected || Boolean(props.highlighted),
+        'header--selected': marked,
         'header--loading': props.loading,
         'header--disable': props.disable,
         'header--icon-only': props.iconOnly,
@@ -67,7 +69,14 @@ export const NavTreeNode: FunctionalComponent<NavTreeNodeProps> = (props, childr
       )}
       {!props.iconOnly && (
         <span class="header__text">
-          <uai-typo class="header__title" variant="body-base" bold="medium" tag="span" margin={false} no-wrap>
+          <uai-typo
+            class="header__title"
+            variant="body-base"
+            bold={marked ? 'medium' : 'regular'}
+            tag="span"
+            margin={false}
+            no-wrap
+          >
             {props.text}
           </uai-typo>
           {props.secondaryText && (
