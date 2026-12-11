@@ -11,7 +11,7 @@ const UaiSelectOption = class {
         this.icon = null;
     }
     render() {
-        return (h(Host, { key: 'f8c4f02a060f600c435b3ae144ef74b6e8a77585', hidden: true }, h("slot", { key: '6ad33be3ef7a49cb6da9641065b6b2247b2435c8' })));
+        return (h(Host, { key: 'ba0da718735c7896a2e8a7f655fa185b439fd5ef', hidden: true }, h("slot", { key: '9ade78bbd082701ebc6e12ed42571570753a0ebb' })));
     }
 };
 UaiSelectOption.style = uaiSelectOptionCss();

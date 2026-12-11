@@ -22,7 +22,7 @@ export declare class UaiNavTree {
     collapse?: UaiNavTreeCollapse;
     /** Whether the node is open (its children shown). Use to open it from the start; pair with uaiToogleChange. Avoid it on nodes without children. */
     isOpen?: boolean;
-    /** UAI icon name before the text (solid when open or selected). Use to identify the section; avoid icons that repeat the text. */
+    /** UAI icon name before the text (outline in every state, as in the Figma). Use to identify the section; avoid icons that repeat the text. */
     icon?: string;
     /** Text of the node. Use a short label; pair with secondaryText for details. */
     text: string;

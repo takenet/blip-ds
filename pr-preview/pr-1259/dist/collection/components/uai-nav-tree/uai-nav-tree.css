@@ -101,6 +101,8 @@
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
+  justify-content: center;
+  min-height: var(--uai-sizing-lg, 1.5rem);
   min-width: 0;
 }
 
@@ -152,8 +154,6 @@
 .children {
   display: flex;
   flex-direction: column;
-  margin-inline-start: calc(var(--uai-spacing-sm, 0.75rem) + var(--uai-sizing-lg, 1.5rem) / 2);
-  padding-inline-start: var(--uai-spacing-sm, 0.75rem);
 }
 .children[hidden] {
   display: none;
@@ -164,25 +164,42 @@
 }
 
 :host([data-guide]) {
-  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  padding-inline-start: var(--uai-spacing-sm, 0.75rem);
+}
+
+.guide-wrap {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: var(--uai-sizing-lg, 1.5rem);
+}
+
+.guide {
+  flex: 1 1 auto;
+  border-inline-start: var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);
+}
+
+:host([data-guide=single]) .guide-wrap {
   padding-block: var(--uai-spacing-3xs, 0.125rem);
 }
 
-:host([data-guide])::before {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: calc(-1 * var(--uai-spacing-sm, 0.75rem));
-  border-inline-start: var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);
-  content: "";
-  pointer-events: none;
+:host([data-guide=first]) .guide-wrap {
+  padding-block-start: var(--uai-spacing-3xs, 0.125rem);
 }
 
-:host([data-guide=first])::before,
-:host([data-guide=single])::before {
-  inset-block-start: var(--uai-spacing-3xs, 0.125rem);
+:host([data-guide=last]) .guide-wrap {
+  padding-block-end: var(--uai-spacing-3xs, 0.125rem);
 }
 
-:host([data-guide=last])::before,
-:host([data-guide=single])::before {
-  inset-block-end: var(--uai-spacing-3xs, 0.125rem);
+:host([data-guide]) .node {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--uai-spacing-3xs, 0.125rem) 0 var(--uai-spacing-3xs, 0.125rem) var(--uai-spacing-sm, 0.75rem);
 }

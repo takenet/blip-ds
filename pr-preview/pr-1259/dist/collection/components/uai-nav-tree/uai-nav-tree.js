@@ -24,7 +24,7 @@ export class UaiNavTree {
         this.collapse = 'single';
         /** Whether the node is open (its children shown). Use to open it from the start; pair with uaiToogleChange. Avoid it on nodes without children. */
         this.isOpen = false;
-        /** UAI icon name before the text (solid when open or selected). Use to identify the section; avoid icons that repeat the text. */
+        /** UAI icon name before the text (outline in every state, as in the Figma). Use to identify the section; avoid icons that repeat the text. */
         this.icon = null;
         /** Supporting text below the text. Use for a short detail; avoid long sentences. */
         this.secondaryText = null;
@@ -110,7 +110,7 @@ export class UaiNavTree {
         const open = this.isOpen && this.navTreeChild;
         // Without a uai-nav-tree-group (the legacy use), the root node is the tree itself.
         const standalone = !this.itemsGroup;
-        return (h(Host, { key: '3f66d6bd14b9de3a7a8cd810f746d3c8fffea171', role: standalone ? 'tree' : undefined, "aria-label": standalone ? this.text : undefined }, h(NavTreeNode, { key: '95cc4257faac73c186db7c9e6c80a8a10743c795', level: "tree", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen, selected: this.selected, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: '23c86676a89a15bfd336c48092eeda6ba5165da3', class: { children: true, 'children--open': open, 'children--disable': this.disable }, role: "group", hidden: !open }, h("slot", { key: 'd69d366a4cf381424731e15c35be187d92c41ba5' }))))));
+        return (h(Host, { key: '115aedf305e5db9cb95d2f7676eb223f0d8ad7cf', role: standalone ? 'tree' : undefined, "aria-label": standalone ? this.text : undefined }, h(NavTreeNode, { key: '4bb2eec3e21ec458b3dd55e1e890fa2688ec2050', level: "tree", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen, selected: this.selected, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: 'bf483f336397451eb0db2e00a9c46a6ac1deec77', class: { children: true, 'children--open': open, 'children--disable': this.disable }, role: "group", hidden: !open }, h("slot", { key: '466c46a37acc5d44428b680aee2bcf71ba0e4724' }))))));
     }
     static get is() { return "uai-nav-tree"; }
     static get encapsulation() { return "shadow"; }
@@ -184,7 +184,7 @@ export class UaiNavTree {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "UAI icon name before the text (solid when open or selected). Use to identify the section; avoid icons that repeat the text."
+                    "text": "UAI icon name before the text (outline in every state, as in the Figma). Use to identify the section; avoid icons that repeat the text."
                 },
                 "getter": false,
                 "setter": false,
