@@ -1,4 +1,4 @@
-import { Host, h } from "@stencil/core";
+import { Host, h, forceUpdate } from "@stencil/core";
 /**
  * Groups uai-nav-tree nodes into one tree (the 1:1 migration of bds-nav-tree-group): coordinates collapse, emits
  * closeAll/openAll and passes iconOnly to its nodes. Use one per navigation; pair with the app's container; avoid
@@ -15,6 +15,10 @@ export class UaiNavTreeGroup {
         this.iconOnly = false;
         /** Accessible name of the tree. Use the name of the navigation ("Menu da solução"). */
         this.treeLabel = null;
+    }
+    /** The nodes read iconOnly from the group: turning it on or off re-renders them, without remounting. */
+    iconOnlyChanged() {
+        this.element.querySelectorAll('uai-nav-tree, uai-nav-tree-item').forEach((node) => forceUpdate(node));
     }
     componentWillRender() {
         this.itemsElement = this.element.getElementsByTagName('uai-nav-tree');
@@ -49,7 +53,7 @@ export class UaiNavTreeGroup {
         }
     }
     render() {
-        return (h(Host, { key: 'b982aa90040b0e5a340f84a55d87c5edcf429b8f', role: "tree", "aria-label": this.treeLabel }, h("slot", { key: 'd4eabf248f1f5f7cb42e0894252953f2e48e2bb8' })));
+        return (h(Host, { key: 'd59e8ad7787deb06bbd12646f0284a59e7325318', role: "tree", "aria-label": this.treeLabel }, h("slot", { key: 'b5e0165187683f820db848507236706bc25cbd78' })));
     }
     static get is() { return "uai-nav-tree-group"; }
     static get encapsulation() { return "shadow"; }
@@ -214,4 +218,10 @@ export class UaiNavTreeGroup {
         };
     }
     static get elementRef() { return "element"; }
+    static get watchers() {
+        return [{
+                "propName": "iconOnly",
+                "methodName": "iconOnlyChanged"
+            }];
+    }
 }

@@ -20,6 +20,8 @@ export declare class UaiNavTreeGroup {
     uaiNavTreeGroupCloseAll?: EventEmitter<void>;
     /** When openAll runs. */
     uaiNavTreeGroupOpenAll?: EventEmitter<void>;
+    /** The nodes read iconOnly from the group: turning it on or off re-renders them, without remounting. */
+    protected iconOnlyChanged(): void;
     componentWillRender(): void;
     /** Closes the nodes; with 'single', all but the one at actNumber. */
     closeAll(actNumber?: any): Promise<void>;

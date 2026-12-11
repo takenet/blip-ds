@@ -1,7 +1,7 @@
 import { Host, h } from "@stencil/core";
 import { isTag } from "../../utils/tag-name";
-import { NavTreeHeader } from "./uai-nav-tree-header";
-import { handleTreeKey } from "./uai-nav-tree-keyboard";
+import { NavTreeNode } from "./uai-nav-tree-header";
+import { handleTreeKey, syncTabStops } from "./uai-nav-tree-keyboard";
 /**
  * A node inside a uai-nav-tree (the 1:1 migration of bds-nav-tree-item), indented with a guide line (border-width/default, border/default) aligned with
  * the parent's icon. It can hold its own uai-nav-tree-item children. Use for the pages of a section; pair with
@@ -52,16 +52,18 @@ export class UaiNavTreeItem {
             }
         };
         this.handleKeyDown = (event) => {
-            if (this.disable)
+            var _a;
+            if (event.composedPath()[0] !== event.currentTarget || this.disable)
                 return;
             if (event.key === 'Enter' || event.key === ' ') {
-                if (this.href && event.key === 'Enter')
-                    return;
                 event.preventDefault();
-                this.handler();
+                if (this.href && event.key === 'Enter')
+                    (_a = this.headerEl) === null || _a === void 0 ? void 0 : _a.click();
+                else
+                    this.handler();
                 return;
             }
-            if (handleTreeKey(event, this.element, this.navTreeChild, (open) => (this.isOpen = open))) {
+            if (handleTreeKey(event, this.element, this.navTreeChild, this.loading, (open) => (this.isOpen = open))) {
                 event.preventDefault();
             }
         };
@@ -90,6 +92,9 @@ export class UaiNavTreeItem {
         var _a;
         return this.iconOnly || Boolean((_a = this.element.closest('uai-nav-tree-group')) === null || _a === void 0 ? void 0 : _a.iconOnly);
     }
+    componentDidRender() {
+        syncTabStops(this.element);
+    }
     /** Where the item is among its sibling items (single, first, middle or last): the piece of guide line it draws. */
     get guide() {
         var _a, _b;
@@ -102,11 +107,10 @@ export class UaiNavTreeItem {
         return index === siblings.length - 1 ? 'last' : 'middle';
     }
     render() {
-        return (h(Host, { key: '74c910a7fa970054358f0920b247941c20b2dd4e', "data-guide": this.guide }, h(NavTreeHeader, { key: '77647eb00e0f158875474ad3c909be2a788c085d', level: "item", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen && this.navTreeChild, selected: this.selected || (this.isOpen && !this.navTreeChild), loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown }), this.navTreeChild && (h("div", { key: '48f523a46f2a210d680db97d4ef282d2769a1a15', class: { children: true, 'children--open': this.isOpen }, role: "group", hidden: !this.isOpen }, h("slot", { key: '3843cf66d8b25b69d53cd2a327d89c247fd9b972' })))));
+        return (h(Host, { key: '8f0c69c8815ebf635fafb6632d4008bad69a851a', "data-guide": this.guide }, h(NavTreeNode, { key: 'b87390095a0e457cc93a31356bb2739c71e20419', level: "item", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen && this.navTreeChild, selected: this.selected, highlighted: this.isOpen && !this.navTreeChild, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: '3d2d473212851affb720c0ad7c5e14411c93fa93', class: { children: true, 'children--open': this.isOpen }, role: "group", hidden: !this.isOpen }, h("slot", { key: '3aca03a7f894f3e145fe5d5cdb35fcf0e97dcd7b' }))))));
     }
     static get is() { return "uai-nav-tree-item"; }
     static get encapsulation() { return "shadow"; }
-    static get delegatesFocus() { return true; }
     static get originalStyleUrls() {
         return {
             "$": ["uai-nav-tree.scss"]

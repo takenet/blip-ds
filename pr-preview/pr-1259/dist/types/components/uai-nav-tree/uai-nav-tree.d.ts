@@ -61,6 +61,8 @@ export declare class UaiNavTree {
     componentWillLoad(): void;
     private get compact();
     private handler;
+    private headerEl?;
     private handleKeyDown;
+    componentDidRender(): void;
     render(): any;
 }

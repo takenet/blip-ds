@@ -3,22 +3,29 @@ export declare const NODE_SELECTOR = "uai-nav-tree, uai-nav-tree-item";
 type NavNode = HTMLElement & {
     isOpen?: boolean;
     disable?: boolean;
+    selected?: boolean;
 };
+/** The element of a node that is the treeitem: it takes the focus (one tab stop per tree, roving tabindex). */
+export declare const itemOf: (node: HTMLElement | null | undefined) => HTMLElement | null;
+/** The tree a node belongs to: its uai-nav-tree-group, or its outermost uai-nav-tree when there is no group. */
+export declare function treeRootOf(node: HTMLElement): HTMLElement;
 /** The node that holds this one (its parent in the tree), if any. */
 export declare function parentNodeOf(node: HTMLElement): NavNode | null;
 /** The nodes the keyboard reaches, in reading order: the shown ones that are not disabled. */
 export declare function visibleNodes(node: HTMLElement): NavNode[];
-/** The first child node of this one, if it has any. */
+/** The first child the keyboard reaches (shown and not disabled), if any. */
 export declare function firstChildOf(node: HTMLElement): NavNode | null;
 /**
- * Moves the focus to the header of a node. Its own header, not the host: a host that delegates its focus does
- * nothing when the focus is already inside it (a child going up to its parent).
+ * The one tab stop of a tree (roving tabindex): the selected node when it is reachable, else the node that had the
+ * focus last, else the first reachable node. Every other treeitem gets tabindex -1.
  */
+export declare function syncTabStops(anyNode: HTMLElement, preferred?: HTMLElement): void;
+/** Moves the focus (and the tab stop) to a node; never to a disabled or hidden one. */
 export declare function focusNode(node: HTMLElement | null | undefined): void;
 /**
- * WAI-ARIA tree keys: ↑/↓ move between the shown nodes, Home/End go to the first and the last, → opens a closed
- * parent or enters its first child, ← closes an open parent or goes up to its parent. Returns true when the key was
- * handled. Enter and Space (activation) stay with the node.
+ * WAI-ARIA tree keys: ↑/↓ move between the reachable nodes, Home/End go to the first and the last, → opens a closed
+ * parent (not while it loads) or enters its first reachable child, ← closes an open parent or goes up to its parent.
+ * Returns true when the key was handled. Enter and Space (activation) stay with the node.
  */
-export declare function handleTreeKey(event: KeyboardEvent, node: NavNode, hasChildren: boolean, setOpen: (open: boolean) => void): boolean;
+export declare function handleTreeKey(event: KeyboardEvent, node: NavNode, hasChildren: boolean, loading: boolean, setOpen: (open: boolean) => void): boolean;
 export {};
