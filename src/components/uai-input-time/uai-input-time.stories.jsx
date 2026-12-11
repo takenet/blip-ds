@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { UaiButton, UaiInputDate, UaiInputTime, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiButton, UaiInputDate, UaiInputTime } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-input-time.mdx';
 
 export default {
@@ -7,17 +8,12 @@ export default {
   component: UaiInputTime,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme()],
 };
 
 const grid = {

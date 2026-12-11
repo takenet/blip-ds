@@ -1,5 +1,6 @@
 import React from 'react';
-import { UaiProgressBar, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiProgressBar } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-progress-bar.mdx';
 
 export default {
@@ -7,24 +8,20 @@ export default {
   component: UaiProgressBar,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
   },
   decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div
-          style={{
-            padding: 'var(--uai-spacing-md)',
-            backgroundColor: 'var(--uai-surface-paper)',
-            maxWidth: 'var(--uai-width-panel)',
-          }}
-        >
-          <Story />
-        </div>
-      </UaiThemeProvider>
-    ),
+    withUaiTheme({
+      maxWidth: 'var(--uai-width-panel)',
+      style: {
+        boxSizing: 'border-box',
+        padding: 'var(--uai-spacing-md)',
+        backgroundColor: 'var(--uai-surface-paper)',
+      },
+    }),
   ],
   argTypes: {
     percent: { control: { type: 'range', min: 0, max: 100, step: 1 }, description: 'Percentual limitado entre 0 e 100.' },

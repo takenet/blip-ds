@@ -1,21 +1,17 @@
 import React, { useState } from 'react';
-import { UaiSelect, UaiSelectOption, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiSelect, UaiSelectOption } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-select.mdx';
 
 export default {
   title: 'UAI Components/Select',
   component: UaiSelect,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div style={{ maxWidth: 'var(--uai-width-menu)', minHeight: 'calc(6 * var(--uai-control-height-medium))' }}>
-          <Story />
-        </div>
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme({ maxWidth: 'var(--uai-width-menu)', minHeight: 'calc(6 * var(--uai-control-height-medium))' })],
 };
 
 const OPTIONS = [

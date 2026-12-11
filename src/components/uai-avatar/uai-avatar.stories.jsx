@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { UaiAvatar, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiAvatar } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-avatar.mdx';
 
 export default {
@@ -7,17 +8,12 @@ export default {
   component: UaiAvatar,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme()],
 };
 
 const photo = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&h=160&fit=crop&crop=faces';
@@ -113,7 +109,7 @@ Playground.argTypes = {
 };
 
 const usageSource = `import React, { useState } from 'react';
-import { UaiAvatar, UaiThemeProvider } from 'blip-ds-react/dist/components';
+import { UaiAvatar } from 'blip-ds-react/dist/components';
 import 'blip-tokens/uai-icons/css';
 
 export function ProfileHeader() {

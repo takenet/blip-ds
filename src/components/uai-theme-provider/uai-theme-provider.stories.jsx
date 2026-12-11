@@ -6,6 +6,7 @@ export default {
   component: UaiThemeProvider,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       description: {
         component: [

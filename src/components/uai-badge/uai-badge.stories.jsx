@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { UaiBadge, UaiThemeProvider, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { UaiBadge, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-badge.mdx';
 
 const colors = ['danger', 'warning', 'success', 'neutral'];
@@ -34,14 +35,11 @@ export default {
   title: 'UAI Components/Badge',
   component: UaiBadge,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme()],
 };
 
 export const Playground = (args) => <UaiBadge {...args} />;
@@ -142,7 +140,7 @@ Usage.parameters = {
     source: {
       language: 'jsx',
       code: `import React, { useState } from 'react';
-import { UaiBadge, UaiThemeProvider } from 'blip-ds-react/dist/components';
+import { UaiBadge } from 'blip-ds-react/dist/components';
 import 'blip-tokens/uai-icons/css';
 
 export function TaskIndicator() {

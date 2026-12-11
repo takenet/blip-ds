@@ -1,19 +1,17 @@
 import React, { useState } from 'react';
-import { UaiButton, UaiDialog, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiButton, UaiDialog } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-dialog.mdx';
 
 export default {
   title: 'UAI Components/Dialog',
   component: UaiDialog,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme()],
 };
 
 const DEFAULT_MESSAGE =

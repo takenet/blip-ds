@@ -2,25 +2,22 @@ import React from 'react';
 import {
   UaiButton,
   UaiModal,
-  UaiThemeProvider,
   UaiToast,
   UaiToastContainer,
 } from '../../../blip-ds-react/dist/components';
 import { showToast } from '../../../blip-ds-react/dist/toast';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-toast.mdx';
 
 export default {
   title: 'UAI Components/Toast',
   component: UaiToast,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme()],
 };
 
 const column = {

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { UaiButton, UaiInputEditable, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiButton, UaiInputEditable } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-input-editable.mdx';
 
 export default {
@@ -7,17 +8,12 @@ export default {
   component: UaiInputEditable,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme()],
 };
 
 const grid = {
@@ -144,7 +140,7 @@ Playground.argTypes = {
 };
 
 const usageSource = `import React, { useState } from 'react';
-import { UaiInputEditable, UaiThemeProvider } from 'blip-ds-react/dist/components';
+import { UaiInputEditable } from 'blip-ds-react/dist/components';
 import 'blip-tokens/uai-icons/css';
 
 export function ProjectTitle() {
