@@ -68,6 +68,7 @@ tag sets the HTML element, so use h1-h6 for titles. Default: body-base, regular,
  - [uai-pagination](../uai-pagination)
  - [uai-rich-text](../uai-rich-text)
  - [uai-select](../uai-select)
+ - [uai-select-chips](../uai-select-chips)
  - [uai-step](../uai-step)
  - [uai-tab-group](../uai-tab-group)
  - [uai-table-cell](../uai-table-cell)
@@ -103,6 +104,7 @@ graph TD;
   uai-pagination --> uai-typo
   uai-rich-text --> uai-typo
   uai-select --> uai-typo
+  uai-select-chips --> uai-typo
   uai-step --> uai-typo
   uai-tab-group --> uai-typo
   uai-table-cell --> uai-typo

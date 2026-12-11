@@ -1,0 +1,56 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as SelectChipsStories from './uai-select-chips.stories';
+
+<Meta of={SelectChipsStories} />
+
+# Select Chips
+
+Campo de seleção múltipla com lista filtrável e valores exibidos como chips removíveis. Preserva o contrato do legado `bds-select-chips` usando tokens semânticos UAI, participação em formulários nativos (`FormData`) e navegação completa por teclado.
+
+## Playground
+
+<Canvas of={SelectChipsStories.Playground} />
+
+<Controls of={SelectChipsStories.Playground} />
+
+## Uso em React
+
+```tsx
+import { UaiSelectChips } from 'blip-ds-react/dist/components';
+
+const options = [
+  { value: 'whatsapp', label: 'WhatsApp' },
+  { value: 'instagram', label: 'Instagram' },
+  { value: 'webchat', label: 'Webchat' },
+];
+
+export function ChannelsField() {
+  return (
+    <UaiSelectChips
+      name="channels"
+      label="Canais"
+      placeholder="Selecione ou digite"
+      chips={['WhatsApp']}
+      options={options}
+      canAddNew
+      newPrefix="Criar: "
+      helperMessage="Pressione Enter para adicionar um novo valor."
+      onUaiChangeChips={(event) => console.log(event.detail.data)}
+    />
+  );
+}
+```
+
+## Estados de feedback
+
+<Canvas of={SelectChipsStories.FeedbackStates} />
+
+## Migração de `bds-select-chips`
+
+| Legado (`bds-select-chips`) | UAI (`uai-select-chips`) | Observações |
+| --- | --- | --- |
+| `<bds-select-chips>` | `<uai-select-chips>` / `<UaiSelectChips>` | Envolva a aplicação em `UaiThemeProvider`. |
+| `bdsChange` / `bdsChangeChips` | `uaiChange` / `uaiChangeChips` | Mesmos payloads (`{ value }` e `{ data, value }`). |
+| `bdsFocus` / `bdsBlur` / `bdsCancel` / `bdsSubmit` | `uaiFocus` / `uaiBlur` / `uaiCancel` / `uaiSubmit` | Eventos com prefixo `uai*`. |
+| `bdsSelectChipsInput` | `uaiSelectChipsInput` | Emitido a cada entrada no campo de busca. |
+| `inputName` | `name` (mantém `inputName` como alias) | Cada chip é enviado no `FormData` nativo. |

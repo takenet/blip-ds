@@ -5,6 +5,8 @@
 <!-- Auto Generated Below -->
 
 
+> **[DEPRECATED]** Use `uai-select-chips` (`UaiSelectChips`) instead.
+
 ## Properties
 
 | Property          | Attribute           | Description                                                                                                                                                                                                                                                                                   | Type                          | Default              |

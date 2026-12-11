@@ -3,7 +3,8 @@ import { BdsSelectChips } from '../../../../blip-ds-react/dist/components';
 import DocumentationTemplate from './select-chips.mdx';
 
 export default {
-  title: 'BDS Components/Select Chips',
+  title: 'BDS Components/Select Chips (Deprecated)',
+  tags: ['deprecated'],
   parameters: {
     docs: {
       page: DocumentationTemplate,

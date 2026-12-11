@@ -122,6 +122,7 @@ import { UaiPaginationLanguage } from "./components/uai-pagination/uai-paginatio
 import { BorderColor as BorderColor1, PaperBackground as PaperBackground1, PaperElevation as PaperElevation1 } from "./components/uai-paper/uai-paper-interface";
 import { UaiSectionTitleHeadingTag } from "./components/uai-section-title/uai-section-title";
 import { UaiSelectChange, UaiSelectOptionData, UaiSelectSize, UaiSelectValue } from "./components/uai-select/uai-select";
+import { UaiSelectChipsChange, UaiSelectChipsChipsChange, UaiSelectChipsLanguage, UaiSelectChipsOption, UaiSelectChipsPosition, UaiSelectChipsSize, UaiSelectChipsType } from "./components/uai-select-chips/uai-select-chips";
 import { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
 import { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
 import { UaiStepOrientation, UaiStepSize } from "./components/uai-step/uai-step";
@@ -252,6 +253,7 @@ export { UaiPaginationLanguage } from "./components/uai-pagination/uai-paginatio
 export { BorderColor as BorderColor1, PaperBackground as PaperBackground1, PaperElevation as PaperElevation1 } from "./components/uai-paper/uai-paper-interface";
 export { UaiSectionTitleHeadingTag } from "./components/uai-section-title/uai-section-title";
 export { UaiSelectChange, UaiSelectOptionData, UaiSelectSize, UaiSelectValue } from "./components/uai-select/uai-select";
+export { UaiSelectChipsChange, UaiSelectChipsChipsChange, UaiSelectChipsLanguage, UaiSelectChipsOption, UaiSelectChipsPosition, UaiSelectChipsSize, UaiSelectChipsType } from "./components/uai-select-chips/uai-select-chips";
 export { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
 export { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
 export { UaiStepOrientation, UaiStepSize } from "./components/uai-step/uai-step";
@@ -3079,6 +3081,9 @@ export namespace Components {
          */
         "value"?: any | null;
     }
+    /**
+     * @deprecated Use `uai-select-chips` (`UaiSelectChips`) instead.
+     */
     interface BdsSelectChips {
         "add": (value: string) => Promise<void>;
         /**
@@ -7732,6 +7737,174 @@ export namespace Components {
         "value"?: UaiSelectValue | null;
     }
     /**
+     * Field to choose multiple options from a filterable list and optionally create new ones as removable chips.
+     * Preserves the bds-select-chips contract with UAI semantic tokens, native form participation and keyboard navigation.
+     * Use it for selecting multiple tags, categories or recipients from known options; pair with a visible label and
+     * UaiButton in forms; avoid it for single choice (use uai-select) or free-only entry without options (use
+     * uai-input-chips). Wrap the app in UaiThemeProvider.
+     */
+    interface UaiSelectChips {
+        /**
+          * Adds a chip programmatically (or commits the current typed value when omitted).
+         */
+        "add": (value?: string) => Promise<void>;
+        /**
+          * Accessible name when label is omitted.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * Allows creating a new chip when the typed text does not match an existing option.
+          * @default true
+         */
+        "canAddNew"?: boolean;
+        /**
+          * Selected values displayed as removable chips. Accepts an array or JSON array string.
+          * @default []
+         */
+        "chips": string | string[];
+        /**
+          * Clears all selected chips and the typed filter text.
+         */
+        "clear": () => Promise<void>;
+        /**
+          * Error state. Use together with errorMessage; avoid color alone to explain the problem.
+          * @default false
+         */
+        "danger"?: boolean;
+        /**
+          * Test selector applied to the native text input.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Pattern that splits pasted or typed text into multiple chips. Default: comma or semicolon.
+          * @default /,|;/
+         */
+        "delimiters"?: RegExp;
+        /**
+          * Prevents opening, typing and removing chips.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * When true, accepts duplicate chips. When false (default), ignores case-insensitive duplicates.
+          * @default false
+         */
+        "duplicated"?: boolean;
+        /**
+          * Error message shown below the field while danger is true.
+          * @default ''
+         */
+        "errorMessage"?: string;
+        /**
+          * Returns the current array of selected chip labels.
+         */
+        "getChips": () => Promise<string[]>;
+        /**
+          * Helper text shown below the field when no error or success state is active.
+          * @default ''
+         */
+        "helperMessage"?: string;
+        /**
+          * Optional leading UAI icon name inside the field.
+          * @default ''
+         */
+        "icon"?: string;
+        /**
+          * Legacy alias for name.
+          * @default ''
+         */
+        "inputName"?: string;
+        /**
+          * Returns whether all selected chips satisfy required and type validations.
+         */
+        "isValid": () => Promise<boolean>;
+        /**
+          * Visible label above the field. Pair with helperMessage; omit only when ariaLabel names the field.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Language for built-in accessible labels and validation messages: 'pt_BR' (default), 'en_US' or 'es_ES'.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiSelectChipsLanguage;
+        /**
+          * Maximum character length allowed for typed input and created chips.
+         */
+        "maxlength"?: number;
+        /**
+          * Name of the values in submitted form data; each chip is submitted as an entry.
+         */
+        "name"?: string;
+        /**
+          * Prefix displayed before a new option when canAddNew is true.
+          * @default ''
+         */
+        "newPrefix"?: string;
+        /**
+          * Empty-state text shown when no options match and canAddNew is false.
+         */
+        "notFoundMessage"?: string;
+        /**
+          * Options list as an array of { value, label, icon?, disabled? } or JSON string. Takes precedence over slotted UaiSelectOption children.
+         */
+        "options"?: string | UaiSelectChipsOption[];
+        /**
+          * Placement preference for the dropdown list: 'auto' (default), 'top' or 'bottom'.
+          * @default 'auto'
+         */
+        "optionsPosition"?: UaiSelectChipsPosition;
+        /**
+          * Text shown when there are no chips and no typed value.
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * Removes focus from the internal text input.
+         */
+        "removeFocus": () => Promise<void>;
+        /**
+          * Requires at least one chip before the form is valid.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Error text used when required is true and no chip is selected.
+         */
+        "requiredErrorMessage"?: string;
+        /**
+          * Moves focus to the internal text input.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Field height: 'medium' (default) or 'short' for dense toolbars.
+          * @default 'medium'
+         */
+        "size"?: UaiSelectChipsSize;
+        /**
+          * Success state. Use after a valid selection; pair with successMessage.
+          * @default false
+         */
+        "success"?: boolean;
+        /**
+          * Success text shown below the field while success is true.
+          * @default ''
+         */
+        "successMessage"?: string;
+        /**
+          * Validation mode: 'text' (default) or 'email'.
+          * @default 'text'
+         */
+        "type": UaiSelectChipsType;
+        /**
+          * Current filter/input text before turning into a chip.
+          * @default ''
+         */
+        "value"?: string | null;
+    }
+    /**
      * Declarative option of UaiSelect. Use it as a child of uai-select when the options are written in markup; the text
      * is the visible label. Pair with value; avoid it together with the options prop, which takes precedence. It renders
      * nothing by itself.
@@ -9005,6 +9178,10 @@ export interface UaiSelectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiSelectElement;
 }
+export interface UaiSelectChipsCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiSelectChipsElement;
+}
 export interface UaiStepCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiStepElement;
@@ -10198,6 +10375,9 @@ declare global {
         "bdsSelectChipsInput": InputEvent;
         "bdsSubmit": void;
     }
+    /**
+     * @deprecated Use `uai-select-chips` (`UaiSelectChips`) instead.
+     */
     interface HTMLBdsSelectChipsElement extends Components.BdsSelectChips, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsSelectChipsElementEventMap>(type: K, listener: (this: HTMLBdsSelectChipsElement, ev: BdsSelectChipsCustomEvent<HTMLBdsSelectChipsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11604,6 +11784,36 @@ declare global {
         prototype: HTMLUaiSelectElement;
         new (): HTMLUaiSelectElement;
     };
+    interface HTMLUaiSelectChipsElementEventMap {
+        "uaiChange": UaiSelectChipsChange;
+        "uaiChangeChips": UaiSelectChipsChipsChange;
+        "uaiCancel": void;
+        "uaiFocus": void;
+        "uaiBlur": void;
+        "uaiSelectChipsInput": InputEvent;
+        "uaiSubmit": void;
+    }
+    /**
+     * Field to choose multiple options from a filterable list and optionally create new ones as removable chips.
+     * Preserves the bds-select-chips contract with UAI semantic tokens, native form participation and keyboard navigation.
+     * Use it for selecting multiple tags, categories or recipients from known options; pair with a visible label and
+     * UaiButton in forms; avoid it for single choice (use uai-select) or free-only entry without options (use
+     * uai-input-chips). Wrap the app in UaiThemeProvider.
+     */
+    interface HTMLUaiSelectChipsElement extends Components.UaiSelectChips, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiSelectChipsElementEventMap>(type: K, listener: (this: HTMLUaiSelectChipsElement, ev: UaiSelectChipsCustomEvent<HTMLUaiSelectChipsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiSelectChipsElementEventMap>(type: K, listener: (this: HTMLUaiSelectChipsElement, ev: UaiSelectChipsCustomEvent<HTMLUaiSelectChipsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiSelectChipsElement: {
+        prototype: HTMLUaiSelectChipsElement;
+        new (): HTMLUaiSelectChipsElement;
+    };
     /**
      * Declarative option of UaiSelect. Use it as a child of uai-select when the options are written in markup; the text
      * is the visible label. Pair with value; avoid it together with the options prop, which takes precedence. It renders
@@ -12084,6 +12294,7 @@ declare global {
         "uai-rich-text": HTMLUaiRichTextElement;
         "uai-section-title": HTMLUaiSectionTitleElement;
         "uai-select": HTMLUaiSelectElement;
+        "uai-select-chips": HTMLUaiSelectChipsElement;
         "uai-select-option": HTMLUaiSelectOptionElement;
         "uai-skeleton": HTMLUaiSkeletonElement;
         "uai-sparkline": HTMLUaiSparklineElement;
@@ -15206,6 +15417,9 @@ declare namespace LocalJSX {
          */
         "value"?: any | null;
     }
+    /**
+     * @deprecated Use `uai-select-chips` (`UaiSelectChips`) instead.
+     */
     interface BdsSelectChips {
         /**
           * Specify if is possible to create a new tag that is not on the options.
@@ -19949,6 +20163,182 @@ declare namespace LocalJSX {
         "value"?: UaiSelectValue | null;
     }
     /**
+     * Field to choose multiple options from a filterable list and optionally create new ones as removable chips.
+     * Preserves the bds-select-chips contract with UAI semantic tokens, native form participation and keyboard navigation.
+     * Use it for selecting multiple tags, categories or recipients from known options; pair with a visible label and
+     * UaiButton in forms; avoid it for single choice (use uai-select) or free-only entry without options (use
+     * uai-input-chips). Wrap the app in UaiThemeProvider.
+     */
+    interface UaiSelectChips {
+        /**
+          * Accessible name when label is omitted.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * Allows creating a new chip when the typed text does not match an existing option.
+          * @default true
+         */
+        "canAddNew"?: boolean;
+        /**
+          * Selected values displayed as removable chips. Accepts an array or JSON array string.
+          * @default []
+         */
+        "chips"?: string | string[];
+        /**
+          * Error state. Use together with errorMessage; avoid color alone to explain the problem.
+          * @default false
+         */
+        "danger"?: boolean;
+        /**
+          * Test selector applied to the native text input.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Pattern that splits pasted or typed text into multiple chips. Default: comma or semicolon.
+          * @default /,|;/
+         */
+        "delimiters"?: RegExp;
+        /**
+          * Prevents opening, typing and removing chips.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * When true, accepts duplicate chips. When false (default), ignores case-insensitive duplicates.
+          * @default false
+         */
+        "duplicated"?: boolean;
+        /**
+          * Error message shown below the field while danger is true.
+          * @default ''
+         */
+        "errorMessage"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Helper text shown below the field when no error or success state is active.
+          * @default ''
+         */
+        "helperMessage"?: string;
+        /**
+          * Optional leading UAI icon name inside the field.
+          * @default ''
+         */
+        "icon"?: string;
+        /**
+          * Legacy alias for name.
+          * @default ''
+         */
+        "inputName"?: string;
+        /**
+          * Visible label above the field. Pair with helperMessage; omit only when ariaLabel names the field.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Language for built-in accessible labels and validation messages: 'pt_BR' (default), 'en_US' or 'es_ES'.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiSelectChipsLanguage;
+        /**
+          * Maximum character length allowed for typed input and created chips.
+         */
+        "maxlength"?: number;
+        /**
+          * Name of the values in submitted form data; each chip is submitted as an entry.
+         */
+        "name"?: string;
+        /**
+          * Prefix displayed before a new option when canAddNew is true.
+          * @default ''
+         */
+        "newPrefix"?: string;
+        /**
+          * Empty-state text shown when no options match and canAddNew is false.
+         */
+        "notFoundMessage"?: string;
+        /**
+          * Emitted when the field loses focus.
+         */
+        "onUaiBlur"?: (event: UaiSelectChipsCustomEvent<void>) => void;
+        /**
+          * Emitted when the dropdown closes via Escape or outside click.
+         */
+        "onUaiCancel"?: (event: UaiSelectChipsCustomEvent<void>) => void;
+        /**
+          * Emitted when the selected options list changes. detail: { value: Array<{ label, value }> }.
+         */
+        "onUaiChange"?: (event: UaiSelectChipsCustomEvent<UaiSelectChipsChange>) => void;
+        /**
+          * Emitted when the chips array changes. detail: { data: string[], value: number }.
+         */
+        "onUaiChangeChips"?: (event: UaiSelectChipsCustomEvent<UaiSelectChipsChipsChange>) => void;
+        /**
+          * Emitted when the field receives focus.
+         */
+        "onUaiFocus"?: (event: UaiSelectChipsCustomEvent<void>) => void;
+        /**
+          * Emitted on every input event in the text field.
+         */
+        "onUaiSelectChipsInput"?: (event: UaiSelectChipsCustomEvent<InputEvent>) => void;
+        /**
+          * Emitted when the user confirms a chip via Enter.
+         */
+        "onUaiSubmit"?: (event: UaiSelectChipsCustomEvent<void>) => void;
+        /**
+          * Options list as an array of { value, label, icon?, disabled? } or JSON string. Takes precedence over slotted UaiSelectOption children.
+         */
+        "options"?: string | UaiSelectChipsOption[];
+        /**
+          * Placement preference for the dropdown list: 'auto' (default), 'top' or 'bottom'.
+          * @default 'auto'
+         */
+        "optionsPosition"?: UaiSelectChipsPosition;
+        /**
+          * Text shown when there are no chips and no typed value.
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * Requires at least one chip before the form is valid.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Error text used when required is true and no chip is selected.
+         */
+        "requiredErrorMessage"?: string;
+        /**
+          * Field height: 'medium' (default) or 'short' for dense toolbars.
+          * @default 'medium'
+         */
+        "size"?: UaiSelectChipsSize;
+        /**
+          * Success state. Use after a valid selection; pair with successMessage.
+          * @default false
+         */
+        "success"?: boolean;
+        /**
+          * Success text shown below the field while success is true.
+          * @default ''
+         */
+        "successMessage"?: string;
+        /**
+          * Validation mode: 'text' (default) or 'email'.
+          * @default 'text'
+         */
+        "type"?: UaiSelectChipsType;
+        /**
+          * Current filter/input text before turning into a chip.
+          * @default ''
+         */
+        "value"?: string | null;
+    }
+    /**
      * Declarative option of UaiSelect. Use it as a child of uai-select when the options are written in markup; the text
      * is the visible label. Pair with value; avoid it together with the options prop, which takes precedence. It renders
      * nothing by itself.
@@ -22477,6 +22867,35 @@ declare namespace LocalJSX {
         "ariaLabel": string;
         "dataTest": string;
     }
+    interface UaiSelectChipsAttributes {
+        "options": string | UaiSelectChipsOption[];
+        "chips": string | string[];
+        "newPrefix": string;
+        "value": string | null;
+        "danger": boolean;
+        "success": boolean;
+        "maxlength": number;
+        "errorMessage": string;
+        "disabled": boolean;
+        "label": string;
+        "icon": string;
+        "duplicated": boolean;
+        "canAddNew": boolean;
+        "notFoundMessage": string;
+        "type": UaiSelectChipsType;
+        "helperMessage": string;
+        "successMessage": string;
+        "name": string;
+        "inputName": string;
+        "placeholder": string;
+        "optionsPosition": UaiSelectChipsPosition;
+        "size": UaiSelectChipsSize;
+        "required": boolean;
+        "requiredErrorMessage": string;
+        "language": UaiSelectChipsLanguage;
+        "ariaLabel": string;
+        "dataTest": string;
+    }
     interface UaiSelectOptionAttributes {
         "value": string;
         "disabled": boolean;
@@ -22827,6 +23246,7 @@ declare namespace LocalJSX {
         "uai-rich-text": Omit<UaiRichText, keyof UaiRichTextAttributes> & { [K in keyof UaiRichText & keyof UaiRichTextAttributes]?: UaiRichText[K] } & { [K in keyof UaiRichText & keyof UaiRichTextAttributes as `attr:${K}`]?: UaiRichTextAttributes[K] } & { [K in keyof UaiRichText & keyof UaiRichTextAttributes as `prop:${K}`]?: UaiRichText[K] };
         "uai-section-title": Omit<UaiSectionTitle, keyof UaiSectionTitleAttributes> & { [K in keyof UaiSectionTitle & keyof UaiSectionTitleAttributes]?: UaiSectionTitle[K] } & { [K in keyof UaiSectionTitle & keyof UaiSectionTitleAttributes as `attr:${K}`]?: UaiSectionTitleAttributes[K] } & { [K in keyof UaiSectionTitle & keyof UaiSectionTitleAttributes as `prop:${K}`]?: UaiSectionTitle[K] };
         "uai-select": Omit<UaiSelect, keyof UaiSelectAttributes> & { [K in keyof UaiSelect & keyof UaiSelectAttributes]?: UaiSelect[K] } & { [K in keyof UaiSelect & keyof UaiSelectAttributes as `attr:${K}`]?: UaiSelectAttributes[K] } & { [K in keyof UaiSelect & keyof UaiSelectAttributes as `prop:${K}`]?: UaiSelect[K] };
+        "uai-select-chips": Omit<UaiSelectChips, keyof UaiSelectChipsAttributes> & { [K in keyof UaiSelectChips & keyof UaiSelectChipsAttributes]?: UaiSelectChips[K] } & { [K in keyof UaiSelectChips & keyof UaiSelectChipsAttributes as `attr:${K}`]?: UaiSelectChipsAttributes[K] } & { [K in keyof UaiSelectChips & keyof UaiSelectChipsAttributes as `prop:${K}`]?: UaiSelectChips[K] };
         "uai-select-option": Omit<UaiSelectOption, keyof UaiSelectOptionAttributes> & { [K in keyof UaiSelectOption & keyof UaiSelectOptionAttributes]?: UaiSelectOption[K] } & { [K in keyof UaiSelectOption & keyof UaiSelectOptionAttributes as `attr:${K}`]?: UaiSelectOptionAttributes[K] } & { [K in keyof UaiSelectOption & keyof UaiSelectOptionAttributes as `prop:${K}`]?: UaiSelectOption[K] } & OneOf<"value", UaiSelectOption["value"], UaiSelectOptionAttributes["value"]>;
         "uai-skeleton": Omit<UaiSkeleton, keyof UaiSkeletonAttributes> & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes]?: UaiSkeleton[K] } & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes as `attr:${K}`]?: UaiSkeletonAttributes[K] } & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes as `prop:${K}`]?: UaiSkeleton[K] };
         "uai-sparkline": Omit<UaiSparkline, keyof UaiSparklineAttributes> & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes]?: UaiSparkline[K] } & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes as `attr:${K}`]?: UaiSparklineAttributes[K] } & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes as `prop:${K}`]?: UaiSparkline[K] };
@@ -23079,6 +23499,9 @@ declare module "@stencil/core" {
              * @deprecated Use uai-select with UaiThemeProvider for tokenized styling, ARIA and keyboard support.
              */
             "bds-select": LocalJSX.IntrinsicElements["bds-select"] & JSXBase.HTMLAttributes<HTMLBdsSelectElement>;
+            /**
+             * @deprecated Use `uai-select-chips` (`UaiSelectChips`) instead.
+             */
             "bds-select-chips": LocalJSX.IntrinsicElements["bds-select-chips"] & JSXBase.HTMLAttributes<HTMLBdsSelectChipsElement>;
             /**
              * @deprecated Use uai-select-option with UaiThemeProvider for tokenized styling, ARIA and keyboard support.
@@ -23507,6 +23930,14 @@ declare module "@stencil/core" {
              * 4 options, multiple choice, or searching a long list. Wrap the app in UaiThemeProvider.
              */
             "uai-select": LocalJSX.IntrinsicElements["uai-select"] & JSXBase.HTMLAttributes<HTMLUaiSelectElement>;
+            /**
+             * Field to choose multiple options from a filterable list and optionally create new ones as removable chips.
+             * Preserves the bds-select-chips contract with UAI semantic tokens, native form participation and keyboard navigation.
+             * Use it for selecting multiple tags, categories or recipients from known options; pair with a visible label and
+             * UaiButton in forms; avoid it for single choice (use uai-select) or free-only entry without options (use
+             * uai-input-chips). Wrap the app in UaiThemeProvider.
+             */
+            "uai-select-chips": LocalJSX.IntrinsicElements["uai-select-chips"] & JSXBase.HTMLAttributes<HTMLUaiSelectChipsElement>;
             /**
              * Declarative option of UaiSelect. Use it as a child of uai-select when the options are written in markup; the text
              * is the visible label. Pair with value; avoid it together with the options prop, which takes precedence. It renders
