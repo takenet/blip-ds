@@ -1,0 +1,1 @@
+import{P as o,d as p}from"./p-BpkCMhog.js";const s=o,r=p;export{s as BdsPaper,r as defineCustomElement}

@@ -1,0 +1,1 @@
+import{U as s,d as o}from"./p-OpsneLHY.js";const p=s,r=o;export{p as UaiCheckbox,r as defineCustomElement}

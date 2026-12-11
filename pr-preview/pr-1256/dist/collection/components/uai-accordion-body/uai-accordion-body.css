@@ -1,0 +1,71 @@
+/*
+  Font family is Nunito Sans. Its fallback is Helvetica
+*/
+/*
+  Font sizes have been converted to rem considering a base size of 16px.
+*/
+/** Customs */
+/** Animations */
+/** Aligns */
+/** Scoll Bar */
+/** Hover & Pressed */
+/*
+*  Z-Index
+*  
+*  The z-index CSS property sets the z-order of a positioned element and its descendants or flex items. 
+*  Overlapping elements with a larger z-index cover those with a smaller one.
+*  
+*  REF: https://developer.mozilla.org/en-US/docs/Web/CSS/z-index
+*  REF: https://www.smashingmagazine.com/2019/04/z-index-component-based-web-application/  
+*/
+/**
+* Define media query values
+*/
+:host {
+  display: block;
+  color: var(--uai-content-primary, #242729);
+  font-family: var(--uai-font-family-sans, Figtree);
+  font-size: var(--uai-body-base-font-size, 0.875rem);
+  font-weight: var(--uai-font-weight-regular, 400);
+  line-height: var(--uai-body-base-line-height, 1.375rem);
+}
+
+:host(.uai-accordion-body--divisor) {
+  border-bottom: var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);
+}
+
+.body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility 0s var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) var(--uai-duration-moderate, 200ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .body {
+    transition: none;
+  }
+}
+
+:host(.uai-accordion-body--open) .body {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  :host(.uai-accordion-body--open) .body {
+    transition: none;
+  }
+}
+
+.body__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.body__content {
+  padding: var(--uai-spacing-xs, 0.5rem) var(--uai-spacing-lg, 1.5rem) var(--uai-spacing-lg, 1.5rem);
+}
+
+:host(.uai-accordion-body--short) .body__content {
+  padding: var(--uai-spacing-2xs, 0.25rem) var(--uai-spacing-sm, 0.75rem) var(--uai-spacing-sm, 0.75rem);
+}

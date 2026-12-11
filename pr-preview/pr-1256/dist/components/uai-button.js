@@ -1,0 +1,1 @@
+import{U as s,d as o}from"./p-BuusTdJR.js";const p=s,r=o;export{p as UaiButton,r as defineCustomElement}

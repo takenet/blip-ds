@@ -1,0 +1,1 @@
+import{L as o,d as s}from"./p-DAAmE6en.js";const m=o,p=s;export{m as BdsListItem,p as defineCustomElement}

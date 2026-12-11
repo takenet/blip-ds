@@ -1,0 +1,1 @@
+import{C as o,d as s}from"./p-Cv83LCvT.js";const p=o,r=s;export{p as BdsCounterText,r as defineCustomElement}
