@@ -7,7 +7,7 @@ const Warning = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h(Host, { key: 'da65d77549d56c434863e593c54769f8ebec724b' }, h("div", { key: '83b87701e46f4a0ad3577030cf3bd6be5d0194c0', class: "warning__body" }, h("bds-icon", { key: '016c083e4323de7282e00080e37a0220b86b074b', class: "warning__icon", theme: "solid", size: "small", name: "warning" }), h("bds-typo", { key: 'ab018ae06a5d194a38c8f5a2eb5ae1efb5d0b4e3', variant: "fs-14", tag: "span", class: "warning__message" }, h("slot", { key: '22c15ed5fb9fb6d4add1d04eaae08f6310071e33' })))));
+        return (h(Host, { key: '26fed93434d73df7628a91f808ed40af23a40e9e' }, h("div", { key: '5a2469dd5d11898b6d8c6e4c1eb3474eb7c60249', class: "warning__body" }, h("bds-icon", { key: '338fb2da69d2587e81718042429e00f9b507e5cf', class: "warning__icon", theme: "solid", size: "small", name: "warning" }), h("bds-typo", { key: 'f5f5127073f137367fbcdac06720d4aae4f7600f', variant: "fs-14", tag: "span", class: "warning__message" }, h("slot", { key: 'c3767889fe102388ba693d223aab490ad4bef828' })))));
     }
 };
 Warning.style = warningCss();

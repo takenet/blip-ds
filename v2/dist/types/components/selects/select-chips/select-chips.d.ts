@@ -1,6 +1,9 @@
 import { EventEmitter } from '../../../stencil-public-runtime';
 import { Option, SelectChangeEvent, SelectOptionsPositionType } from '../select-interface';
 import { InputChipsTypes } from '../../input-chips/input-chips-interface';
+/**
+ * @deprecated Use `uai-select-chips` (`UaiSelectChips`) instead.
+ */
 export declare class SelectChips {
     private nativeInput?;
     private dropElement?;

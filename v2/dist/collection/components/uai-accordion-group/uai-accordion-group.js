@@ -38,7 +38,7 @@ export class UaiAccordionGroup {
         itemsOf(this.el).forEach((item, index) => item.reciveNumber(index));
     }
     render() {
-        return (h(Host, { key: 'aa19985056b524ea957010e0e5ffad2fe335075b' }, h("slot", { key: '898819323ed5e9f49433a9095d8ceb380563a937' })));
+        return (h(Host, { key: '4e8d8ef391f8a922117e7d093edd48155a8b8293' }, h("slot", { key: '2b74b0a99cae42ab5c534c0a52ba084d98d371b2' })));
     }
     static get is() { return "uai-accordion-group"; }
     static get encapsulation() { return "shadow"; }

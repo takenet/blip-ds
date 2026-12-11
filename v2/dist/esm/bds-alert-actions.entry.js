@@ -7,7 +7,7 @@ const AlertActions = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h("div", { key: 'fab54de2f73f0d3bc8fc3df27a601fed598f648d', class: "alert__actions" }, h("slot", { key: '75bdaec1e3f37a2aa77c0dbad890276b29ad4723' })));
+        return (h("div", { key: '6554b5e1d9fa3e13c13aa18810f265e2c3db0102', class: "alert__actions" }, h("slot", { key: 'dcb2fbcfbc7014a5da1860e819251ba5f052954d' })));
     }
 };
 AlertActions.style = alertActionsCss();

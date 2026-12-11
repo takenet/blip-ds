@@ -83,6 +83,7 @@
     "components/uai-select/uai-select.js",
     "components/uai-pagination/uai-pagination.js",
     "components/uai-section-title/uai-section-title.js",
+    "components/uai-select-chips/uai-select-chips.js",
     "components/uai-skeleton/uai-skeleton.js",
     "components/uai-sparkline/uai-sparkline.js",
     "components/uai-step/uai-step.js",

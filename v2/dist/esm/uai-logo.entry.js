@@ -42,7 +42,7 @@ const UaiLogo = class {
         });
     }
     render() {
-        return (h(Host, { key: '92b3371d739da3409e7abac51a6db87dc3593b93', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, h("div", { key: '67d9f2cba3037fff29c8046b5da2a7abc2b370c7', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
+        return (h(Host, { key: '48732150c7a8d71104e4ca06b550bc5b91dea2bb', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, h("div", { key: 'b26b1263baa8652ff7c3247b13336627e82c5209', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
     }
     static get watchers() { return {
         "name": [{

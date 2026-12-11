@@ -22,7 +22,7 @@ const BdsDivider = class {
     }
     render() {
         const orientationClass = `${this.orientation} ${this.styleType} color-${this.color} `;
-        return (index.h(index.Host, { key: 'bd3c9fedc0fa490de3268ae04b8a29a1b77fe4fc', class: orientationClass }, index.h("hr", { key: '9bce39a4fd0526dadff05e7c73d0f28ae7da26e6', class: `${this.orientation} ${this.styleType} color-${this.color}` })));
+        return (index.h(index.Host, { key: 'bb06d7ac5c1ebdcde03b899ec34557c128ab88ad', class: orientationClass }, index.h("hr", { key: '6c5d5a2b0390377341989e466d59ed41ca17fb63', class: `${this.orientation} ${this.styleType} color-${this.color}` })));
     }
 };
 BdsDivider.style = dividerCss();

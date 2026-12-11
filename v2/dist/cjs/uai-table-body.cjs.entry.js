@@ -9,7 +9,7 @@ const UaiTableBody = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '7e668c86d4386dbfd25b5dee5a231e5a0ebe8b3e', role: "rowgroup" }, index.h("slot", { key: '074e2c5f1ad455e3f080d604b18fbe3ea6c08721' })));
+        return (index.h(index.Host, { key: 'a55e245801e6bdf4f331c858ab2f4af2766fda86', role: "rowgroup" }, index.h("slot", { key: 'ffa443c8b4452e6384060e1d2ddbde13235e9980' })));
     }
 };
 UaiTableBody.style = uaiTableBodyCss();

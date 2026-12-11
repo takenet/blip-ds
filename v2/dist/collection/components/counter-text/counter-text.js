@@ -22,11 +22,11 @@ export class CounterText {
     render() {
         const state = this.getState();
         const actualLength = this.getActualLength();
-        return (h("div", { key: 'c1c4a855710aede4a9f4f156add4cb8cac4fd524', class: {
+        return (h("div", { key: '1385bb01905ec9dc70d2effd3436e1116373dda3', class: {
                 'counter-text': true,
                 'counter-text--active': this.active,
                 [`counter-text--${state}`]: true,
-            } }, h("bds-typo", { key: '8af29bae9b4177022b485f4bd9197acfd9b4390d', variant: "fs-10" }, actualLength)));
+            } }, h("bds-typo", { key: '618e4ea5ba39d490b44f3c284468a1a9f6b6b5fb', variant: "fs-10" }, actualLength)));
     }
     static get is() { return "bds-counter-text"; }
     static get originalStyleUrls() {

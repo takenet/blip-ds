@@ -1,1 +1,1 @@
-import{B as o,d as r}from"./p-CSScRfSr.js";const s=o,p=r;export{s as BdsBadge,p as defineCustomElement}
+import{B as o,d as s}from"./p-B5Zk3bFG.js";const p=o,r=s;export{p as BdsBadge,r as defineCustomElement}

@@ -603,6 +603,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-section-title.entry.js').then(processMod, consoleError);
+                case 'uai-select-chips':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-select-chips.entry.js').then(processMod, consoleError);
                 case 'uai-select-option':
                     return import(
                       /* webpackMode: "lazy" */
