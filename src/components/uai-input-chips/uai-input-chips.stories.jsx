@@ -315,7 +315,7 @@ export const Events = () => {
 };
 
 const usageSource = `import React, { useState } from 'react';
-import { UaiButton, UaiInputChips } from 'blip-ds-react/dist/components';
+import { UaiButton, UaiInputChips, UaiThemeProvider } from 'blip-ds-react/dist/components';
 import 'blip-tokens/uai-icons/css';
 
 export function InviteForm() {

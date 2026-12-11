@@ -109,7 +109,7 @@ Playground.argTypes = {
 };
 
 const usageSource = `import React, { useState } from 'react';
-import { UaiAvatar } from 'blip-ds-react/dist/components';
+import { UaiAvatar, UaiThemeProvider } from 'blip-ds-react/dist/components';
 import 'blip-tokens/uai-icons/css';
 
 export function ProfileHeader() {

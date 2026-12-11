@@ -140,7 +140,7 @@ Playground.argTypes = {
 };
 
 const usageSource = `import React, { useState } from 'react';
-import { UaiInputEditable } from 'blip-ds-react/dist/components';
+import { UaiInputEditable, UaiThemeProvider } from 'blip-ds-react/dist/components';
 import 'blip-tokens/uai-icons/css';
 
 export function ProjectTitle() {

@@ -169,7 +169,7 @@ export const Events = () => {
 };
 
 const usageSource = `import React, { useState } from 'react';
-import { UaiButton, UaiTextarea } from 'blip-ds-react/dist/components';
+import { UaiButton, UaiTextarea, UaiThemeProvider } from 'blip-ds-react/dist/components';
 import 'blip-tokens/uai-icons/css';
 
 export function FeedbackForm() {

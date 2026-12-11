@@ -259,7 +259,7 @@ export const Events = () => {
 };
 
 const usageSource = `import React, { useState } from 'react';
-import { UaiButton, UaiInputDate } from 'blip-ds-react/dist/components';
+import { UaiButton, UaiInputDate, UaiThemeProvider } from 'blip-ds-react/dist/components';
 import 'blip-tokens/uai-icons/css';
 
 export function ScheduleForm() {

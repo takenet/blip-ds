@@ -186,7 +186,7 @@ export const Events = () => {
 };
 
 const usageSource = `import React, { useState } from 'react';
-import { UaiButton, UaiInputPassword } from 'blip-ds-react/dist/components';
+import { UaiButton, UaiInputPassword, UaiThemeProvider } from 'blip-ds-react/dist/components';
 import 'blip-tokens/uai-icons/css';
 
 // O componente não calcula a força: use a regra de senha do seu produto.

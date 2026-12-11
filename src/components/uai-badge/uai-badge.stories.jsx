@@ -140,7 +140,7 @@ Usage.parameters = {
     source: {
       language: 'jsx',
       code: `import React, { useState } from 'react';
-import { UaiBadge } from 'blip-ds-react/dist/components';
+import { UaiBadge, UaiThemeProvider } from 'blip-ds-react/dist/components';
 import 'blip-tokens/uai-icons/css';
 
 export function TaskIndicator() {
