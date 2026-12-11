@@ -176,6 +176,7 @@
     "components/uai-radio-group/uai-radio-group.js",
     "components/uai-rich-text/uai-rich-text.js",
     "components/uai-select-option/uai-select-option.js",
+    "components/uai-slider/uai-slider.js",
     "components/uai-tab-group/uai-tab-group.js",
     "components/uai-tab-item/uai-tab-item.js",
     "components/uai-table-body/uai-table-body.js",

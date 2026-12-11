@@ -615,6 +615,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-skeleton.entry.js').then(processMod, consoleError);
+                case 'uai-slider':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-slider.entry.js').then(processMod, consoleError);
                 case 'uai-sparkline':
                     return import(
                       /* webpackMode: "lazy" */
