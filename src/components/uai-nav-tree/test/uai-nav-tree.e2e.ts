@@ -136,4 +136,28 @@ describe('uai-nav-tree accessibility (browser)', () => {
     expect(state.settled).toBe(true);
     expect(state.transition).toBe('none');
   });
+
+  it('the items fit in the tree: the same right edge and chevron column as the parent, even with a long text', async () => {
+    const page = await create(`<div id="box" style="width:300px"><uai-nav-tree-group>
+      <uai-nav-tree id="p" icon="megaphone" text="Campanhas" is-open>
+        <uai-nav-tree-item text="Anuncios" selected has-subpanel></uai-nav-tree-item>
+        <uai-nav-tree-item text="Um item com um texto bem longo que nao cabe na largura do menu" has-subpanel></uai-nav-tree-item>
+      </uai-nav-tree>
+    </uai-nav-tree-group></div>`);
+    const measure = await page.evaluate(() => {
+      const box = document.getElementById('box').getBoundingClientRect();
+      const p = document.getElementById('p');
+      const right = (element: Element) => Math.round(element.getBoundingClientRect().right - box.left);
+      const rows = [p, ...Array.from(p.querySelectorAll('uai-nav-tree-item'))].map((node) => ({
+        row: right(node.shadowRoot.querySelector('.header')),
+        chevron: right(node.shadowRoot.querySelector('.header__chevron')),
+        background: getComputedStyle(node.shadowRoot.querySelector('.header')).backgroundColor,
+      }));
+      return rows;
+    });
+    expect(new Set(measure.map((item) => item.row))).toEqual(new Set([300]));
+    expect(new Set(measure.map((item) => item.chevron)).size).toBe(1);
+    // The open parent has no background (only the selected item is marked).
+    expect(measure[0].background).toBe('rgba(0, 0, 0, 0)');
+  });
 });

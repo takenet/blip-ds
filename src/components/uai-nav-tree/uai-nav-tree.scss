@@ -4,7 +4,10 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
 
 :host {
   display: block;
+  // The item's own start padding (guide-wrap + slot) stays inside its width: it never passes the tree's edge.
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
 }
 
 :host([hidden]) {
@@ -123,8 +126,8 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
 }
 
 .header__chevron {
-  // Turns with the opening (the same chevron, ⌄ closed and ⌃ open).
-  @include uai-transition(transform, moderate);
+  // Turns with the opening (the same chevron, ⌄ closed and ⌃ open): duration/fast, easing/standard (Figma, Board 03).
+  @include uai-transition(transform, fast);
 
   .header--open & {
     transform: rotate(180deg);
