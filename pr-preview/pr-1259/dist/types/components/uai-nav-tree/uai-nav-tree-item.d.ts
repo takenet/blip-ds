@@ -53,5 +53,7 @@ export declare class UaiNavTreeItem {
     private get compact();
     private handler;
     private handleKeyDown;
+    /** Where the item is among its sibling items (single, first, middle or last): the piece of guide line it draws. */
+    private get guide();
     render(): any;
 }
