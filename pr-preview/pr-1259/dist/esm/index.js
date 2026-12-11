@@ -1,7 +1,7 @@
 import { a as setTagTransformer, t as transformTag } from './index-DUwG7Zwx.js';
 export { U as UAI_TOAST_POSITIONS, s as showToast } from './uai-toast-tQmbL57Z.js';
 
-const prefix = "ds-9118052c";
+const prefix = "ds-1cef6319";
 var scope = {
 	prefix: prefix
 };

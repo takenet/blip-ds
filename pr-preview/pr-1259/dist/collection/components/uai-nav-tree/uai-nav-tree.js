@@ -111,8 +111,13 @@ export class UaiNavTree {
     componentDidRender() {
         scheduleTabStops(this.element);
     }
-    /** Children or a header-content that arrive later (a section that loads): the node and its items re-render. */
-    componentDidLoad() {
+    /**
+     * Children or a header-content that arrive later (a section that loads): the node and its items re-render. Created
+     * on every connection (a node moved in the DOM, as React reordering a keyed list, comes back watched).
+     */
+    connectedCallback() {
+        if (this.observer)
+            return;
         this.observer = watchChildren(this.element, () => {
             this.navTreeChild = this.element.querySelector('uai-nav-tree-item') !== null;
             forceUpdate(this.element);
@@ -126,12 +131,13 @@ export class UaiNavTree {
     disconnectedCallback() {
         var _a;
         (_a = this.observer) === null || _a === void 0 ? void 0 : _a.disconnect();
+        this.observer = undefined;
     }
     render() {
         const open = this.isOpen && this.navTreeChild;
         // Without a uai-nav-tree-group (the legacy use), the root node is the tree itself.
         const standalone = !this.itemsGroup;
-        return (h(Host, { key: 'e0218c0eb9bfc9401b171b23b288cc996d5fba01', role: standalone ? 'tree' : undefined, "aria-label": standalone ? this.text : undefined, class: { 'icon-only': this.compact } }, h(NavTreeNode, { key: '5878c7ee3febd2a1e56bd333c0c03a717a76d8c1', level: "tree", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen, selected: this.selected, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, hasHeaderContent: Array.from(this.element.children).some((child) => child.getAttribute('slot') === 'header-content'), href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: 'a54a6e4f027229c3c276ab3bce9ccae0c9a3ed77', class: {
+        return (h(Host, { key: '4df05c0328c4da90d3f69baf688235ebc516eb58', role: standalone ? 'tree' : undefined, "aria-label": standalone ? this.text : undefined, class: { 'icon-only': this.compact } }, h(NavTreeNode, { key: '9a5815385f68c89826baf713a1a76d38bc027d4f', level: "tree", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen, selected: this.selected, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, hasHeaderContent: Array.from(this.element.children).some((child) => child.getAttribute('slot') === 'header-content'), href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: 'c1fb4048a0319cd7d3d701fe2db19422fc805e77', class: {
                 children: true,
                 'children--open': open,
                 'children--settled': open && this.settled,
@@ -139,7 +145,7 @@ export class UaiNavTree {
             }, role: "group", inert: !open, onTransitionEnd: (event) => {
                 if (event.target === event.currentTarget && event.propertyName === 'grid-template-rows')
                     this.settled = open;
-            } }, h("div", { key: '1a721586bee31690733344ae4b89d28255c4f383', class: "children__inner" }, h("slot", { key: 'd1492dae5ff11b211f4ba65c0e2aee8c826d6dea' })))))));
+            } }, h("div", { key: '78c7073f6d30d5f36e6f5549af7dfc8caef8194b', class: "children__inner" }, h("slot", { key: '261f79dcf4683903503c374dbb91d3cc13fa18ab' })))))));
     }
     static get is() { return "uai-nav-tree"; }
     static get encapsulation() { return "shadow"; }

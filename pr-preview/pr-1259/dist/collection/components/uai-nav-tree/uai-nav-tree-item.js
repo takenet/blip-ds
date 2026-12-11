@@ -100,8 +100,13 @@ export class UaiNavTreeItem {
     componentDidRender() {
         scheduleTabStops(this.element);
     }
-    /** Children or a header-content that arrive later (a section that loads): the node and its items re-render. */
-    componentDidLoad() {
+    /**
+     * Children or a header-content that arrive later (a section that loads): the node and its items re-render. Created
+     * on every connection (a node moved in the DOM, as React reordering a keyed list, comes back watched).
+     */
+    connectedCallback() {
+        if (this.observer)
+            return;
         this.observer = watchChildren(this.element, () => {
             this.navTreeChild = this.element.querySelector('uai-nav-tree-item') !== null;
             forceUpdate(this.element);
@@ -115,6 +120,7 @@ export class UaiNavTreeItem {
     disconnectedCallback() {
         var _a;
         (_a = this.observer) === null || _a === void 0 ? void 0 : _a.disconnect();
+        this.observer = undefined;
     }
     /** Where the item is among its sibling items (single, first, middle or last): the piece of guide line it draws. */
     get guide() {
@@ -128,14 +134,14 @@ export class UaiNavTreeItem {
         return index === siblings.length - 1 ? 'last' : 'middle';
     }
     render() {
-        return (h(Host, { key: 'c42d2a8358b29a695dbfc2dcb7176b97caa26593', "data-guide": this.guide, class: { 'icon-only': this.compact } }, h("span", { key: '41266cdf9cf0e6fc3c822294ac7a5b6f41b61877', class: "guide-wrap", "aria-hidden": "true" }, h("span", { key: 'c36dee17b8dfe6265dde4ecb8a1edfcd8837f94f', class: "guide" })), h(NavTreeNode, { key: 'bec6186444a4610f5c0da72bf51911471118f9d5', level: "item", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen && this.navTreeChild, selected: this.selected, highlighted: this.isOpen && !this.navTreeChild, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, hasHeaderContent: Array.from(this.element.children).some((child) => child.getAttribute('slot') === 'header-content'), href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: '4cbf33143fae71290c752314b864536cbcdcec65', class: {
+        return (h(Host, { key: '642417ca3590042ac0c63be3d6180abac8b5e703', "data-guide": this.guide, class: { 'icon-only': this.compact } }, h("span", { key: 'da4dec59326ad1e7462c49ff5ff13c8616bfc049', class: "guide-wrap", "aria-hidden": "true" }, h("span", { key: '86fa96390d3eff33509c8f4b38b420ac0e5dc933', class: "guide" })), h(NavTreeNode, { key: '9999ee8db1382d86cbd1100e35311fc918fa3a2d', level: "item", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen && this.navTreeChild, selected: this.selected, highlighted: this.isOpen && !this.navTreeChild, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, hasHeaderContent: Array.from(this.element.children).some((child) => child.getAttribute('slot') === 'header-content'), href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: 'ed2f4c91bb53d0f01783e3e6d81bdc7719db0a19', class: {
                 children: true,
                 'children--open': this.isOpen,
                 'children--settled': this.isOpen && this.settled,
             }, role: "group", inert: !this.isOpen, onTransitionEnd: (event) => {
                 if (event.target === event.currentTarget && event.propertyName === 'grid-template-rows')
                     this.settled = this.isOpen;
-            } }, h("div", { key: '0320633172871c7fbd64ccc45cd3dd76a7bfcbf8', class: "children__inner" }, h("slot", { key: '718a072cb4dff490ee3b3f4e1a26b1d973d3f182' })))))));
+            } }, h("div", { key: '5d24030366ff876b2d4c8fd42201d8793440e3fb', class: "children__inner" }, h("slot", { key: 'e89189ab228b0b0d4fe97c8509989cbaf758dd89' })))))));
     }
     static get is() { return "uai-nav-tree-item"; }
     static get encapsulation() { return "shadow"; }
