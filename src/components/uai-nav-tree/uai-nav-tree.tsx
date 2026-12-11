@@ -143,7 +143,11 @@ export class UaiNavTree {
     // Without a uai-nav-tree-group (the legacy use), the root node is the tree itself.
     const standalone = !this.itemsGroup;
     return (
-      <Host role={standalone ? 'tree' : undefined} aria-label={standalone ? this.text : undefined}>
+      <Host
+        role={standalone ? 'tree' : undefined}
+        aria-label={standalone ? this.text : undefined}
+        class={{ 'icon-only': this.compact }}
+      >
         <NavTreeNode
           level="tree"
           text={this.text}
@@ -156,6 +160,9 @@ export class UaiNavTree {
           hasChildren={this.navTreeChild}
           hasSubpanel={this.hasSubpanel}
           iconOnly={this.compact}
+          hasHeaderContent={Array.from(this.element.children).some(
+            (child) => child.getAttribute('slot') === 'header-content',
+          )}
           href={this.href}
           target={this.target}
           dataTest={this.dataTest}

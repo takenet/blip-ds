@@ -16,6 +16,8 @@ export interface NavTreeNodeProps {
   hasChildren: boolean;
   hasSubpanel: boolean;
   iconOnly: boolean;
+  /** Something in the header-content slot; empty, the slot takes no space (the text's gap to the chevron stays spacing/sm). */
+  hasHeaderContent?: boolean;
   href?: string;
   target?: string;
   dataTest?: string;
@@ -86,13 +88,18 @@ export const NavTreeNode: FunctionalComponent<NavTreeNodeProps> = (props, childr
           )}
         </span>
       )}
-      {!props.iconOnly && (
+      {!props.iconOnly && props.hasHeaderContent && (
         <span class="header__content">
           <slot name="header-content"></slot>
         </span>
       )}
       {!props.iconOnly && chevron && (
-        <uai-icon class="header__chevron" size="small" name={chevron} aria-hidden="true"></uai-icon>
+        <uai-icon
+          class={{ header__chevron: true, 'header__chevron--subpanel': !props.hasChildren }}
+          size="small"
+          name={chevron}
+          aria-hidden="true"
+        ></uai-icon>
       )}
     </Tag>
   );

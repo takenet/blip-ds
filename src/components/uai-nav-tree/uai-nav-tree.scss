@@ -10,6 +10,11 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
   min-width: 0;
 }
 
+// Only the icon (owner): the node is as wide as its 40×40 row.
+:host(.icon-only) {
+  width: fit-content;
+}
+
 :host([hidden]) {
   display: none;
 }
@@ -101,6 +106,7 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
+  gap: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
   justify-content: center;
   // The row's content is at least the icon's height (sizing/lg): 40px with the body's padding, even without an icon.
   min-height: var(--uai-sizing-lg, #{$uai-sizing-lg});
@@ -126,6 +132,8 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
 }
 
 .header__chevron {
+  color: var(--uai-content-primary, #{$uai-content-primary});
+
   // Turns with the opening (the same chevron, ⌄ closed and ⌃ open): duration/fast, easing/standard (Figma, Board 03).
   @include uai-transition(transform, fast);
 
@@ -136,7 +144,6 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
   // The chevron and the › in sizing/sm (16px); the node's icon in sizing/lg (24px).
   --uai-icon-size: var(--uai-sizing-sm, #{$uai-sizing-sm});
   flex-shrink: 0;
-  color: var(--uai-content-secondary, #{$uai-content-secondary});
 }
 
 .header__spinner {
@@ -253,4 +260,9 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
 // a closed node takes no extra space. The items inside a branch keep gap 0, so the guide line never breaks.
 :host(:not([data-guide])) .children__inner {
   padding-block-start: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
+}
+
+// The › of a subpanel stays content/secondary; the open/close chevron is content/primary.
+.header__chevron--subpanel {
+  color: var(--uai-content-secondary, #{$uai-content-secondary});
 }

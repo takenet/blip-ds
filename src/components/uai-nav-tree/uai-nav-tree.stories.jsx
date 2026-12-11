@@ -23,8 +23,20 @@ export default {
 };
 
 // The width of a side menu: the tree takes the width of its container.
-const menu = { width: 'calc(var(--uai-sizing-5xl) * 4)' };
+const menu = {
+  width: 'calc(var(--uai-sizing-5xl) * 4)',
+  padding: 'var(--uai-spacing-xs)',
+  background: 'var(--uai-surface-paper)',
+  borderRadius: 'var(--uai-radius-lg)',
+};
 const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--uai-spacing-xl)' };
+// The rail of the icon-only examples, on the paper of the theme.
+const rail = {
+  width: 'fit-content',
+  padding: 'var(--uai-spacing-xs)',
+  background: 'var(--uai-surface-paper)',
+  borderRadius: 'var(--uai-radius-lg)',
+};
 
 export const Playground = (args) => (
   <div style={menu}>
@@ -85,11 +97,13 @@ export const States = () => {
           </UaiNavTreeGroup>
         </div>
       ))}
-      <UaiNavTreeGroup iconOnly>
-        {states.map((state) => (
-          <UaiNavTree key={state.label} icon="megaphone" text={`Campanhas · ${state.label}`} {...state.props} />
-        ))}
-      </UaiNavTreeGroup>
+      <div style={rail}>
+        <UaiNavTreeGroup iconOnly>
+          {states.map((state) => (
+            <UaiNavTree key={state.label} icon="megaphone" text={`Campanhas · ${state.label}`} {...state.props} />
+          ))}
+        </UaiNavTreeGroup>
+      </div>
     </div>
   );
 };
@@ -119,11 +133,13 @@ export const Group = () => (
 
 /** Only the icons (a narrow rail): the text goes to the tooltip and the aria-label. */
 export const IconOnly = () => (
-  <UaiNavTreeGroup iconOnly treeLabel="Menu">
-    <UaiNavTree icon="megaphone" text="Campanhas" selected />
-    <UaiNavTree icon="megaphone" text="Atendimento" />
-    <UaiNavTree icon="megaphone" text="Monitor de erros" />
-  </UaiNavTreeGroup>
+  <div style={rail}>
+    <UaiNavTreeGroup iconOnly treeLabel="Menu">
+      <UaiNavTree icon="megaphone" text="Campanhas" selected />
+      <UaiNavTree icon="megaphone" text="Atendimento" />
+      <UaiNavTree icon="megaphone" text="Monitor de erros" />
+    </UaiNavTreeGroup>
+  </div>
 );
 
 /** Out of a menu: a docs index without icons, with nested items. */

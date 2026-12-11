@@ -135,7 +135,7 @@ export class UaiNavTreeItem {
 
   render() {
     return (
-      <Host data-guide={this.guide}>
+      <Host data-guide={this.guide} class={{ 'icon-only': this.compact }}>
         <span class="guide-wrap" aria-hidden="true">
           <span class="guide"></span>
         </span>
@@ -152,6 +152,9 @@ export class UaiNavTreeItem {
           hasChildren={this.navTreeChild}
           hasSubpanel={this.hasSubpanel}
           iconOnly={this.compact}
+          hasHeaderContent={Array.from(this.element.children).some(
+            (child) => child.getAttribute('slot') === 'header-content',
+          )}
           href={this.href}
           target={this.target}
           dataTest={this.dataTest}
