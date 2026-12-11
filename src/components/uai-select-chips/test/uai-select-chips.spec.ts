@@ -229,4 +229,22 @@ describe('uai-select-chips', () => {
     await page.waitForChanges();
     expect(input.getAttribute('aria-expanded')).toBe('false');
   });
+
+  it('prioritizes unique enabled match on Enter before creating a partial chip', async () => {
+    const page = await newSpecPage({
+      components: [UaiSelectChips],
+      html: `<uai-select-chips can-add-new="true"></uai-select-chips>`,
+    });
+    page.root.options = OPTIONS;
+    await page.waitForChanges();
+
+    const input = page.root.shadowRoot.querySelector('input') as HTMLInputElement;
+    input.value = 'whats';
+    input.dispatchEvent(new Event('input'));
+    await page.waitForChanges();
+
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    await page.waitForChanges();
+    expect(await page.root.getChips()).toEqual(['WhatsApp']);
+  });
 });

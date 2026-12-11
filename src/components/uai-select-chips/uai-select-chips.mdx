@@ -54,3 +54,5 @@ export function ChannelsField() {
 | `bdsFocus` / `bdsBlur` / `bdsCancel` / `bdsSubmit` | `uaiFocus` / `uaiBlur` / `uaiCancel` / `uaiSubmit` | Eventos com prefixo `uai*`. |
 | `bdsSelectChipsInput` | `uaiSelectChipsInput` | Emitido a cada entrada no campo de busca. |
 | `inputName` | `name` (mantém `inputName` como alias) | Cada chip é enviado no `FormData` nativo. |
+| `height` / `maxHeight` | `size` (`medium` / `short`) | Altura controlada pelos tokens do tamanho, com scroll interno após 3 linhas de chips. |
+| `disableSubmit` | — | Removido: trate o `uaiSubmit` no consumidor, se necessário. |

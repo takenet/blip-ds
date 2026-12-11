@@ -620,12 +620,18 @@ export class UaiSelectChips {
       event.preventDefault();
       if (this.activeIndex >= 0 && this.activeIndex < filtered.length) {
         this.selectOption(filtered[this.activeIndex]);
+      } else if (
+        this.activeIndex === -1 &&
+        filtered.length === 1 &&
+        !filtered[0].disabled &&
+        (this.value || '').trim()
+      ) {
+        this.selectOption(filtered[0]);
       } else if (hasCreateRow && (this.activeIndex === filtered.length || this.activeIndex === -1)) {
         this.addChipsFromText((this.value || '').trim());
         this.value = '';
         this.activeIndex = -1;
-      } else if (filtered.length === 1 && (this.value || '').trim()) {
-        this.selectOption(filtered[0]);
+        if (!this.hasDropdownContent) this.close();
       }
       this.uaiSubmit.emit();
       return;
