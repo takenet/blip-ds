@@ -1,0 +1,38 @@
+import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
+import * as UaiActionBarStories from './uai-action-bar.stories';
+
+<Meta isTemplate />
+
+# ActionBar
+
+Barra de ações adaptativa para formulários longos e fluxos em etapas: flutua fixa na base (`floating`) durante a rolagem e encaixa automaticamente (`docked`) no rodapé reservado ao atingir o fim do container.
+
+## Playground
+
+<Canvas of={UaiActionBarStories.Playground} />
+
+<Controls of={UaiActionBarStories.Playground} />
+
+## Feedback de validação (vibração / shake)
+
+Quando o usuário tenta avançar sem cumprir requisitos obrigatórios, o `UaiActionBar` combina feedback visual imediato com a mensagem de pendência (`requirementText`):
+
+- **Automático na aparição de `requirementText`**: ao passar de vazio para preenchido, a barra executa uma vibração horizontal breve (`shake`) para atrair atenção para o aviso em `feedback/error`.
+- **Automático em cliques repetidos**: se `requirementText` já estiver visível e o usuário clicar novamente no botão primário (`Avançar`), a vibração é disparada novamente.
+- **Programático via método `shake()`**: consumidores que validam o formulário no evento `uaiPrimaryAction` (ou usam o slot `status`) podem acionar o tremor diretamente via `actionBarRef.current?.shake()`.
+- **Acessibilidade**: a mensagem de requisitos usa `role="status"` com `aria-live="polite"`, e sob `prefers-reduced-motion: reduce` a animação de vibração é desativada preservando o texto de erro.
+
+Clique em **Avançar** abaixo com o checkbox desmarcado para testar o comportamento:
+
+<Canvas of={UaiActionBarStories.ValidationShake} sourceState="shown" />
+
+## Estados e metadados opcionais
+
+`updatedText` (última atualização) e `saving` são **opcionais** — omita-os quando a tela não precisar exibir metadados de salvamento.
+
+<Canvas of={UaiActionBarStories.States} />
+
+## Design
+
+- **Componente oficial (`UAI Core - Components`)**: [UaiActionBar (5203:130)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5203-130)
+- **Guia de Uso Bento**: [❖ Guia de Uso (5204:28)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5204-28)

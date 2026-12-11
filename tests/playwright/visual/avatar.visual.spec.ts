@@ -6,6 +6,6 @@ test.describe('Avatar - Visual Regression', () => {
   });
 
   test('avatar group default state', async ({ storybook }) => {
-    await storybook.screenshotStory('bds-components-avatar-group--properties', 'avatar-group-default');
+    await storybook.screenshotStory('bds-components-deprecated-avatar-group--properties', 'avatar-group-default');
   });
 });

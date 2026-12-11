@@ -63,6 +63,10 @@ Type: `Promise<void>`
 
 ## Dependencies
 
+### Used by
+
+ - [uai-textarea-ai](../uai-textarea-ai)
+
 ### Depends on
 
 - [uai-icon](../uai-icon)
@@ -71,6 +75,7 @@ Type: `Promise<void>`
 ```mermaid
 graph TD;
   uai-icon-button --> uai-icon
+  uai-textarea-ai --> uai-icon-button
   style uai-icon-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

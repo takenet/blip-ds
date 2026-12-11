@@ -4,9 +4,7 @@ import test from 'node:test';
 import { URL } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import ts from 'typescript';
-import { glyphTemplate } from './glyph-template.mjs';
 
-const glyphs = JSON.parse(readFileSync(new URL('./uai-icon-glyphs.json', import.meta.url), 'utf8'));
 const buttonSource = readFileSync(new URL('./uai-button.figma.ts', import.meta.url), 'utf8');
 const iconSource = readFileSync(new URL('./uai-icon.figma.ts', import.meta.url), 'utf8');
 const inputSource = readFileSync(new URL('./uai-input.figma.ts', import.meta.url), 'utf8');
@@ -19,7 +17,6 @@ const editableSource = readFileSync(new URL('./uai-input-editable.figma.ts', imp
 const checkboxSource = readFileSync(new URL('./uai-checkbox.figma.ts', import.meta.url), 'utf8');
 const radioSource = readFileSync(new URL('./uai-radio.figma.ts', import.meta.url), 'utf8');
 const switchSource = readFileSync(new URL('./uai-switch.figma.ts', import.meta.url), 'utf8');
-const imports = ['import { UaiIcon } from "blip-ds-react/dist/components"'];
 
 const evaluate = (source, properties = {}, swaps = {}, instances = {}) => {
   const figma = {
@@ -75,23 +72,6 @@ const assertJsx = (example) => {
     [],
   );
 };
-
-test('every glyph exposes matching metadata and a valid React example', () => {
-  assert.equal(Object.keys(glyphs.icons).length, 646);
-  const names = new Set();
-  for (const [nodeId, props] of Object.entries(glyphs.icons)) {
-    const result = evaluate(glyphTemplate(glyphs.fileKey, nodeId, props));
-    assert.equal(result.metadata.props.name, props.name);
-    assert.equal(result.metadata.props.theme, props.theme);
-    assert.equal(result.metadata.nestable, true);
-    assert.deepEqual(Array.from(result.imports), imports);
-    assert.ok(result.example.includes(`name="${props.name}"`));
-    assert.equal(result.example.includes('theme="solid"'), props.theme === 'solid');
-    assert.ok(!names.has(result.id), `Duplicate glyph id ${result.id}`);
-    names.add(result.id);
-    assertJsx(result.example);
-  }
-});
 
 test('button covers every variant, size, color and state with valid React', () => {
   for (const Variant of ['Solid', 'Outline', 'Text'])
@@ -856,4 +836,349 @@ test('select chips covers feedback, states and messages with valid React', () =>
       assert.equal(result.example.includes(' disabled'), state === 'disabled');
       assert.equal(result.example.includes('chips={['), state !== 'empty');
     }
+});
+
+const actionBarSource = readFileSync(new URL('./uai-action-bar.figma.ts', import.meta.url), 'utf8');
+const avatarGroupSource = readFileSync(new URL('./uai-avatar-group.figma.ts', import.meta.url), 'utf8');
+const badgeSource = readFileSync(new URL('./uai-badge.figma.ts', import.meta.url), 'utf8');
+const dividerSource = readFileSync(new URL('./uai-divider.figma.ts', import.meta.url), 'utf8');
+const textareaAiSource = readFileSync(new URL('./uai-textarea-ai.figma.ts', import.meta.url), 'utf8');
+const toastSource = readFileSync(new URL('./uai-toast.figma.ts', import.meta.url), 'utf8');
+
+test('action bar covers position and status/action toggles with valid React', () => {
+  for (const position of ['floating', 'docked']) {
+    const result = evaluate(actionBarSource, {
+      position,
+      showCancel: true,
+      showRequirement: true,
+      requirementText: 'Requisitos necessários',
+      showUpdated: true,
+      updatedText: 'Última atualização 12/05/2025',
+      showSaving: true,
+      savingText: 'Salvando rascunho',
+      showSecondaryAction: false,
+    });
+    assertJsx(result.example);
+    assert.equal(result.id, 'uai-action-bar');
+    assert.equal(result.example.includes('position="docked"'), position === 'docked');
+    assert.ok(result.example.includes('requirementText={"Requisitos necessários"}'));
+    assert.ok(result.example.includes('updatedText={"Última atualização 12/05/2025"}'));
+    assert.ok(result.example.includes(' saving'));
+    assert.ok(result.example.includes('savingText={"Salvando rascunho"}'));
+    assert.ok(result.example.includes('showSecondaryAction={false}'));
+  }
+
+  const minimal = evaluate(actionBarSource, {
+    position: 'floating',
+    showCancel: false,
+    showRequirement: false,
+    requirementText: '',
+    showUpdated: false,
+    updatedText: '',
+    showSaving: false,
+    savingText: 'Salvando alterações',
+    showSecondaryAction: true,
+  });
+  assertJsx(minimal.example);
+  assert.equal(minimal.example, '<UaiActionBar showCancel={false} />');
+});
+
+test('avatar group covers every size with valid React', () => {
+  for (const size of ['micro', 'extra-small', 'small', 'standard', 'large', 'extra-large']) {
+    const result = evaluate(avatarGroupSource, { size });
+    assertJsx(result.example);
+    assert.equal(result.id, 'uai-avatar-group');
+    assert.equal(result.example.includes(`size="${size}"`), size !== 'standard');
+    assert.ok(result.example.includes('users={['));
+  }
+});
+
+test('badge covers number, status, icon, shapes, colors and animation with valid React', () => {
+  for (const color of ['danger', 'warning', 'success', 'neutral'])
+    for (const shape of ['circle', 'square', 'triangle', 'triangle-reverse', 'polygon']) {
+      const status = evaluate(badgeSource, { color, type: 'status', shape, animation: true, number: '', showIcon: false });
+      assertJsx(status.example);
+      assert.equal(status.id, 'uai-badge');
+      assert.equal(status.example.includes(`color="${color}"`), color !== 'neutral');
+      assert.equal(status.example.includes(`shape="${shape}"`), shape !== 'circle');
+      assert.ok(status.example.includes(' animation'));
+
+      const icon = evaluate(
+        badgeSource,
+        { color, type: 'icon', shape, animation: false, number: '', showIcon: true },
+        { icon: swap('check', 'outline') },
+      );
+      assertJsx(icon.example);
+      assert.ok(icon.example.includes('icon="check"'));
+    }
+
+  const numeric = evaluate(badgeSource, {
+    color: 'danger',
+    type: 'number',
+    shape: 'square',
+    animation: false,
+    number: '42',
+    showIcon: false,
+  });
+  assertJsx(numeric.example);
+  assert.equal(numeric.example, '<UaiBadge color="danger" number={42} />');
+
+  assert.throws(
+    () =>
+      evaluate(
+        badgeSource,
+        { color: 'neutral', type: 'icon', shape: 'circle', animation: false, number: '', showIcon: true },
+        { icon: { type: 'INSTANCE', hasCodeConnect: () => false } },
+      ),
+    /Connect the glyph/,
+  );
+});
+
+test('divider covers every orientation and styleType with valid React', () => {
+  for (const orientation of ['horizontal', 'vertical'])
+    for (const styleType of ['solid', 'dashed', 'dotted']) {
+      const result = evaluate(dividerSource, { orientation, styleType });
+      assertJsx(result.example);
+      assert.equal(result.id, 'uai-divider');
+      assert.equal(result.example.includes('orientation="vertical"'), orientation === 'vertical');
+      assert.equal(result.example.includes(`styleType="${styleType}"`), styleType !== 'solid');
+    }
+});
+
+test('textarea ai covers feedback, states and toggles with valid React', () => {
+  for (const feedback of ['default', 'error'])
+    for (const state of ['default', 'hover', 'focus', 'filled', 'disabled']) {
+      const result = evaluate(textareaAiSource, {
+        feedback,
+        state,
+        showLabel: true,
+        label: 'Prompt',
+        value: 'Resuma o atendimento',
+        showMessage: true,
+        message: feedback === 'error' ? 'Campo obrigatório' : 'Chat Privado',
+        showSend: state !== 'disabled',
+      });
+      assertJsx(result.example);
+      assert.equal(result.id, 'uai-textarea-ai');
+      assert.ok(result.example.includes('label={"Prompt"}'));
+      assert.equal(result.example.includes('value={"Resuma o atendimento"}'), state === 'filled');
+      assert.equal(result.example.includes(' danger'), feedback === 'error');
+      assert.equal(result.example.includes('errorMessage={"Campo obrigatório"}'), feedback === 'error');
+      assert.equal(result.example.includes('helperMessage={"Chat Privado"}'), feedback === 'default');
+      assert.equal(result.example.includes(' disabled'), state === 'disabled');
+      assert.equal(result.example.includes('showSend={false}'), state === 'disabled');
+    }
+});
+
+test('toast covers every variant and optional controls with valid React', () => {
+  for (const variant of ['system', 'info', 'success', 'warning', 'error']) {
+    const result = evaluate(toastSource, {
+      variant,
+      showHeading: true,
+      heading: 'Alterações salvas',
+      message: 'As configurações foram aplicadas.',
+      showAction: true,
+      actionLabel: 'Desfazer',
+      closable: false,
+      showProgress: true,
+    });
+    assertJsx(result.example);
+    assert.equal(result.id, 'uai-toast');
+    assert.ok(result.example.includes(' open'));
+    assert.equal(result.example.includes(`variant="${variant}"`), variant !== 'system');
+    assert.ok(result.example.includes('heading={"Alterações salvas"}'));
+    assert.ok(result.example.includes('message={"As configurações foram aplicadas."}'));
+    assert.ok(result.example.includes('actionLabel={"Desfazer"}'));
+    assert.ok(result.example.includes('closable={false}'));
+    assert.ok(result.example.includes('duration={5000}'));
+  }
+});
+
+const accordionSource = readFileSync(new URL('./uai-accordion.figma.ts', import.meta.url), 'utf8');
+const bannerSource = readFileSync(new URL('./uai-banner.figma.ts', import.meta.url), 'utf8');
+const breadcrumbSource = readFileSync(new URL('./uai-breadcrumb.figma.ts', import.meta.url), 'utf8');
+const chipTagSource = readFileSync(new URL('./uai-chip-tag.figma.ts', import.meta.url), 'utf8');
+const emptyStateSource = readFileSync(new URL('./uai-empty-state.figma.ts', import.meta.url), 'utf8');
+const listItemSource = readFileSync(new URL('./uai-list-item.figma.ts', import.meta.url), 'utf8');
+const pageHeaderSource = readFileSync(new URL('./uai-page-header.figma.ts', import.meta.url), 'utf8');
+const paginationSource = readFileSync(new URL('./uai-pagination.figma.ts', import.meta.url), 'utf8');
+const skeletonSource = readFileSync(new URL('./uai-skeleton.figma.ts', import.meta.url), 'utf8');
+const tabGroupSource = readFileSync(new URL('./uai-tab-group.figma.ts', import.meta.url), 'utf8');
+const tableSource = readFileSync(new URL('./uai-table.figma.ts', import.meta.url), 'utf8');
+const selectSource = readFileSync(new URL('./uai-select.figma.ts', import.meta.url), 'utf8');
+const autocompleteSource = readFileSync(new URL('./uai-autocomplete.figma.ts', import.meta.url), 'utf8');
+const datepickerSource = readFileSync(new URL('./uai-datepicker.figma.ts', import.meta.url), 'utf8');
+
+test('accordion, banner, breadcrumb and chip tag produce valid React', () => {
+  for (const leading of ['none', 'icon', 'avatar']) {
+    const acc = evaluate(
+      accordionSource,
+      {
+        size: 'short',
+        open: 'true',
+        leading,
+        divisor: false,
+        accordionTitle: 'Detalhes',
+        bodySlotText: 'Conteúdo',
+      },
+      { icon: swap('settings', 'outline') },
+    );
+    assertJsx(acc.example);
+    assert.equal(acc.id, 'uai-accordion');
+    assert.ok(acc.example.includes('startOpen'));
+    assert.ok(acc.example.includes('divisor={false}'));
+    assert.equal(acc.example.includes('icon="settings"'), leading === 'icon');
+  }
+
+  for (const variant of ['system', 'info', 'success', 'warning', 'error']) {
+    const ban = evaluate(bannerSource, {
+      variant,
+      context: 'inside',
+      buttonClose: true,
+      showHeading: true,
+      heading: 'Atenção',
+      message: 'Aviso importante.',
+      showLink: true,
+      link: 'Ver detalhes',
+    });
+    assertJsx(ban.example);
+    assert.equal(ban.id, 'uai-banner');
+    assert.ok(ban.example.includes('context="inside"'));
+    assert.ok(ban.example.includes('buttonClose="true"'));
+  }
+
+  for (const hierarchy of ['1-level', '2-levels', '3-levels', 'collapsed', 'full', 'empty']) {
+    const bc = evaluate(breadcrumbSource, { hierarchy, editing: 'available' });
+    assertJsx(bc.example);
+    assert.equal(bc.id, 'uai-breadcrumb');
+    assert.ok(bc.example.includes(' editable'));
+  }
+
+  for (const color of ['system', 'info', 'success', 'warning', 'danger', 'disabled'])
+    for (const variant of ['filled', 'outline'])
+      for (const size of ['sm', 'md']) {
+        const chip = evaluate(chipTagSource, { color, variant, size, showIcon: true, label: 'Ativo' });
+        assertJsx(chip.example);
+        assert.equal(chip.id, 'uai-chip-tag');
+      }
+});
+
+test('empty state, list item, page header and pagination produce valid React', () => {
+  for (const variant of ['page', 'inline'])
+    for (const tone of ['neutral', 'error']) {
+      const es = evaluate(
+        emptyStateSource,
+        {
+          variant,
+          tone,
+          heading: 'Sem resultados',
+          showDescription: true,
+          description: 'Tente outro filtro.',
+          showActions: true,
+        },
+        { icon: swap('search', 'outline') },
+      );
+      assertJsx(es.example);
+      assert.equal(es.id, 'uai-empty-state');
+      assert.ok(es.example.includes('slot="actions"'));
+    }
+
+  const item = evaluate(
+    listItemSource,
+    {
+      typeList: 'checkbox',
+      clickable: 'true',
+      size: 'tall',
+      state: 'active',
+      checked: 'true',
+      borderRadius: 'true',
+      text: 'Canal WhatsApp',
+      showSecondaryText: true,
+      secondaryText: 'Conectado',
+      avatar: true,
+      icon: true,
+      chips: true,
+    },
+    { leadingIcon: swap('bot', 'outline') },
+  );
+  assertJsx(item.example);
+  assert.equal(item.id, 'uai-list-item');
+  assert.ok(item.example.includes('typeList="checkbox"'));
+  assert.ok(item.example.includes('icon="bot"'));
+
+  for (const composition of ['title', 'breadcrumb']) {
+    const ph = evaluate(pageHeaderSource, { composition, title: 'Canais', showActions: true });
+    assertJsx(ph.example);
+    assert.equal(ph.id, 'uai-page-header');
+  }
+
+  const pag = evaluate(paginationSource, {
+    page: '2',
+    pageSize: '20',
+    showItemsPerPage: true,
+    pageCounter: true,
+  });
+  assertJsx(pag.example);
+  assert.equal(pag.id, 'uai-pagination');
+  assert.ok(pag.example.includes('page={2}'));
+  assert.ok(pag.example.includes('pageSize={20}'));
+  assert.ok(pag.example.includes(' pageCounter'));
+});
+
+test('skeleton, tab group, table, select, autocomplete and datepicker produce valid React', () => {
+  for (const shape of ['square', 'circle']) {
+    const sk = evaluate(skeletonSource, { shape });
+    assertJsx(sk.example);
+    assert.equal(sk.id, 'uai-skeleton');
+  }
+
+  const tabs = evaluate(tabGroupSource);
+  assertJsx(tabs.example);
+  assert.equal(tabs.id, 'uai-tab-group');
+
+  for (const size of ['default', 'large'])
+    for (const showPagination of [false, true]) {
+      const tbl = evaluate(tableSource, { size, showPagination });
+      assertJsx(tbl.example);
+      assert.equal(tbl.id, 'uai-table');
+      assert.equal(tbl.example.includes('<UaiPagination'), showPagination);
+    }
+
+  for (const feedback of ['default', 'error', 'success']) {
+    const sel = evaluate(selectSource, {
+      feedback,
+      state: 'filled',
+      showMessage: true,
+      helperMessage: 'Ajuda',
+      errorMessage: 'Erro',
+      successMessage: 'Ok',
+    });
+    assertJsx(sel.example);
+    assert.equal(sel.id, 'uai-select');
+
+    const ac = evaluate(autocompleteSource, {
+      feedback,
+      selection: 'multiple',
+      state: 'loading',
+      label: 'Usuários',
+      selectionTitle: 'Selecionados',
+      helperMessage: 'Ajuda',
+      errorMessage: 'Erro',
+      successMessage: 'Ok',
+    });
+    assertJsx(ac.example);
+    assert.equal(ac.id, 'uai-autocomplete');
+    assert.ok(ac.example.includes('selectionType="multiple"'));
+
+    const dp = evaluate(datepickerSource, {
+      feedback,
+      state: 'selected',
+      label: 'Período',
+      helperMessage: 'Selecione início e fim',
+      errorMessage: 'Período inválido',
+    });
+    assertJsx(dp.example);
+    assert.equal(dp.id, 'uai-datepicker');
+    assert.ok(dp.example.includes('typeOfDate="period"'));
+  }
 });

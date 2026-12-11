@@ -178,6 +178,7 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [uai-action-bar](../uai-action-bar)
  - [uai-breadcrumb](../uai-breadcrumb)
  - [uai-datepicker](../uai-datepicker)
  - [uai-filter-bar](../uai-filter-bar)
@@ -198,6 +199,7 @@ graph TD;
   uai-button --> uai-icon
   uai-button --> bds-icon
   uai-button --> uai-typo
+  uai-action-bar --> uai-button
   uai-breadcrumb --> uai-button
   uai-datepicker --> uai-button
   uai-filter-bar --> uai-button

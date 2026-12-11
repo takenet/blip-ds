@@ -4,6 +4,9 @@ import { colors } from '../avatar/avatar';
 
 export type avatarSize = 'extra-small' | 'small' | 'standard';
 
+/**
+ * @deprecated Use uai-avatar-group with UaiThemeProvider for tokenized styling and micro size support.
+ */
 @Component({
   tag: 'bds-avatar-group',
   styleUrl: 'avatar-group.scss',

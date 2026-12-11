@@ -15,9 +15,9 @@ describe('uai-badge', () => {
     resetDeprecationWarnings();
   });
 
-  it('preserves the six inherited defaults and adds only an optional accessible label', async () => {
+  it('preserves defaults with neutral color and adds only an optional accessible label', async () => {
     const page = await render();
-    expect(page.rootInstance.color).toBe('system');
+    expect(page.rootInstance.color).toBe('neutral');
     expect(page.rootInstance.shape).toBe('circle');
     expect(page.rootInstance.icon).toBeNull();
     expect(page.rootInstance.number).toBeUndefined();
@@ -30,7 +30,7 @@ describe('uai-badge', () => {
     expect(page.root.shadowRoot.querySelector('slot')).toBeNull();
   });
 
-  it.each(['system', 'danger', 'warning', 'success', 'neutral'])('accepts color %s', async (color) => {
+  it.each(['danger', 'warning', 'success', 'neutral'])('accepts color %s', async (color) => {
     const page = await render(`color="${color}"`);
     expect(page.root.shadowRoot.querySelector(`.badge--${color}`)).not.toBeNull();
   });
@@ -127,15 +127,19 @@ describe('uai-badge', () => {
     expect(page.root.shadowRoot.querySelector('.badge--animated .badge__pulse')).not.toBeNull();
   });
 
-  it('falls back observably for unsupported shapes and colors', async () => {
+  it('falls back observably to neutral for legacy system and unsupported colors or shapes', async () => {
     const previous = Build.isDev;
     Build.isDev = true;
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     try {
+      const legacy = await render('color="system"');
+      expect(legacy.root.shadowRoot.querySelector('.badge--neutral')).not.toBeNull();
+      expect(warn).toHaveBeenCalledWith('[uai-badge] Unsupported color "system". Using "neutral".');
+
       const page = await render('shape="unsupported" color="unsupported"');
-      expect(page.root.shadowRoot.querySelector('.badge--circle.badge--system')).not.toBeNull();
+      expect(page.root.shadowRoot.querySelector('.badge--circle.badge--neutral')).not.toBeNull();
       expect(warn).toHaveBeenCalledWith('[uai-badge] Unsupported shape "unsupported". Using "circle".');
-      expect(warn).toHaveBeenCalledWith('[uai-badge] Unsupported color "unsupported". Using "system".');
+      expect(warn).toHaveBeenCalledWith('[uai-badge] Unsupported color "unsupported". Using "neutral".');
     } finally {
       Build.isDev = previous;
     }

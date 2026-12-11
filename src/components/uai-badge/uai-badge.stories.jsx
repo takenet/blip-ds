@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { UaiBadge, UaiThemeProvider, UaiTypo } from '../../../blip-ds-react/dist/components';
 import DocumentationTemplate from './uai-badge.mdx';
 
-const colors = ['system', 'danger', 'warning', 'success', 'neutral'];
+const colors = ['danger', 'warning', 'success', 'neutral'];
 const shapes = ['circle', 'triangle', 'triangle-reverse', 'polygon', 'square'];
 const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--uai-spacing-lg)' };
 const column = { display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)' };
@@ -47,7 +47,7 @@ export default {
 export const Playground = (args) => <UaiBadge {...args} />;
 
 Playground.args = {
-  color: 'system',
+  color: 'neutral',
   shape: 'circle',
   icon: null,
   number: undefined,
@@ -59,10 +59,10 @@ Playground.args = {
 Playground.argTypes = {
   color: {
     description:
-      'Cor semântica. A API permanece string; valores desconhecidos usam system e avisam em desenvolvimento.',
+      'Cor semântica. A API permanece string; valores desconhecidos (incluindo o legado system) usam neutral e avisam em desenvolvimento.',
     options: colors,
     control: 'select',
-    table: { type: { summary: 'string' }, defaultValue: { summary: 'system' } },
+    table: { type: { summary: 'string' }, defaultValue: { summary: 'neutral' } },
   },
   shape: {
     description: 'Forma do status, ícone ou vazio. Números sempre usam cápsula.',

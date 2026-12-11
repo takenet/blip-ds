@@ -1,0 +1,121 @@
+@use '../../globals/helpers' as *;
+
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.avatar-group {
+  --avatar-group-overlap: calc(-1 * var(--uai-spacing-md, #{$uai-spacing-md}));
+  --avatar-group-ring: var(--uai-border-width-thick, #{$uai-border-width-thick});
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--uai-radius-full, #{$uai-radius-full});
+
+  &--clickable {
+    cursor: pointer;
+
+    @include uai-focus-visible;
+  }
+
+  &--size-micro {
+    --avatar-group-overlap: calc(-1 * var(--uai-spacing-2xs, #{$uai-spacing-2xs}));
+  }
+
+  &--size-extra-small,
+  &--size-small {
+    --avatar-group-overlap: calc(-1 * var(--uai-spacing-xs, #{$uai-spacing-xs}));
+  }
+
+  &--size-standard,
+  &--size-large,
+  &--size-extra-large {
+    --avatar-group-overlap: calc(-1 * var(--uai-spacing-md, #{$uai-spacing-md}));
+  }
+
+  > *,
+  ::slotted(uai-avatar) {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  > * + *,
+  ::slotted(uai-avatar:not(:first-child)) {
+    margin-left: var(--avatar-group-overlap);
+  }
+}
+
+.avatar-group__item {
+  border-radius: var(--uai-radius-full, #{$uai-radius-full});
+  box-shadow: 0 0 0 var(--avatar-group-ring) var(--uai-surface-paper, #{$uai-surface-paper});
+}
+
+.avatar-group__overflow {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--uai-radius-full, #{$uai-radius-full});
+  background-color: var(--uai-surface-inverse, #{$uai-surface-inverse});
+  color: var(--uai-content-inverse, #{$uai-content-inverse});
+  box-shadow: 0 0 0 var(--avatar-group-ring) var(--uai-surface-paper, #{$uai-surface-paper});
+  font-family: var(--uai-font-family-sans, #{$uai-font-family-sans}), sans-serif;
+  font-weight: var(--uai-font-weight-regular, #{$uai-font-weight-regular});
+  white-space: nowrap;
+
+  &--size-micro {
+    min-width: var(--uai-sizing-lg, #{$uai-sizing-lg});
+    height: var(--uai-sizing-lg, #{$uai-sizing-lg});
+    padding: 0 var(--uai-spacing-2xs, #{$uai-spacing-2xs});
+    font-size: var(--uai-body-sm-font-size, #{$uai-body-sm-font-size});
+    line-height: var(--uai-body-sm-line-height, #{$uai-body-sm-line-height});
+  }
+
+  &--size-extra-small {
+    min-width: var(--uai-sizing-xl, #{$uai-sizing-xl});
+    height: var(--uai-sizing-xl, #{$uai-sizing-xl});
+    padding: 0 var(--uai-spacing-xs, #{$uai-spacing-xs});
+    font-size: var(--uai-body-base-font-size, #{$uai-body-base-font-size});
+    line-height: var(--uai-body-base-line-height, #{$uai-body-base-line-height});
+  }
+
+  &--size-small {
+    min-width: var(--uai-sizing-2xl, #{$uai-sizing-2xl});
+    height: var(--uai-sizing-2xl, #{$uai-sizing-2xl});
+    padding: 0 var(--uai-spacing-xs, #{$uai-spacing-xs});
+    font-size: var(--uai-body-lg-font-size, #{$uai-body-lg-font-size});
+    line-height: var(--uai-body-lg-line-height, #{$uai-body-lg-line-height});
+  }
+
+  &--size-standard {
+    min-width: var(--uai-sizing-3xl, #{$uai-sizing-3xl});
+    height: var(--uai-sizing-3xl, #{$uai-sizing-3xl});
+    padding: 0 var(--uai-spacing-sm, #{$uai-spacing-sm});
+    font-size: var(--uai-heading-md-font-size, #{$uai-heading-md-font-size});
+    line-height: var(--uai-heading-md-line-height, #{$uai-heading-md-line-height});
+  }
+
+  &--size-large {
+    min-width: var(--uai-sizing-4xl, #{$uai-sizing-4xl});
+    height: var(--uai-sizing-4xl, #{$uai-sizing-4xl});
+    padding: 0 var(--uai-spacing-md, #{$uai-spacing-md});
+    font-size: var(--uai-heading-lg-font-size, #{$uai-heading-lg-font-size});
+    line-height: var(--uai-heading-lg-line-height, #{$uai-heading-lg-line-height});
+  }
+
+  &--size-extra-large {
+    min-width: var(--uai-sizing-5xl, #{$uai-sizing-5xl});
+    height: var(--uai-sizing-5xl, #{$uai-sizing-5xl});
+    padding: 0 var(--uai-spacing-md, #{$uai-spacing-md});
+    font-size: var(--uai-heading-xl-font-size, #{$uai-heading-xl-font-size});
+    line-height: var(--uai-heading-xl-line-height, #{$uai-heading-xl-line-height});
+  }
+}
+
+@media (forced-colors: active) {
+  .avatar-group__item,
+  .avatar-group__overflow {
+    outline: var(--uai-border-width-default, #{$uai-border-width-default}) solid CanvasText;
+  }
+}

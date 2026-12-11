@@ -1,0 +1,67 @@
+@use '../../globals/helpers' as *;
+
+:host {
+  display: block;
+}
+
+:host(.uai-divider--horizontal) {
+  width: 100%;
+}
+
+:host(.uai-divider--vertical) {
+  display: inline-flex;
+  align-self: stretch;
+  height: 100%;
+}
+
+.divider {
+  margin: var(--uai-spacing-none, #{$uai-spacing-none});
+  border: var(--uai-border-width-none, #{$uai-border-width-none});
+  border-color: var(--uai-border-default, #{$uai-border-default});
+
+  &--horizontal {
+    width: 100%;
+    border-top-width: var(--uai-border-width-default, #{$uai-border-width-default});
+    border-top-color: var(--uai-border-default, #{$uai-border-default});
+
+    &.divider--solid {
+      border-top-style: solid;
+    }
+
+    &.divider--dashed {
+      border-top-style: dashed;
+    }
+
+    &.divider--dotted {
+      border-top-style: dotted;
+    }
+  }
+
+  &--vertical {
+    height: 100%;
+    border-left-width: var(--uai-border-width-default, #{$uai-border-width-default});
+    border-left-color: var(--uai-border-default, #{$uai-border-default});
+
+    &.divider--solid {
+      border-left-style: solid;
+    }
+
+    &.divider--dashed {
+      border-left-style: dashed;
+    }
+
+    &.divider--dotted {
+      border-left-style: dotted;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .divider--horizontal {
+    border-top-color: CanvasText;
+  }
+
+  .divider--vertical {
+    border-left-color: CanvasText;
+  }
+}
