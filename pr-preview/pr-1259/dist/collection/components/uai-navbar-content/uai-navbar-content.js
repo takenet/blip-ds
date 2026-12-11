@@ -6,7 +6,7 @@ import { h, Host } from "@stencil/core";
  */
 export class UaiNavbarContent {
     render() {
-        return (h(Host, { key: 'eb0175d9a83a336ceac7da7b28d9ecd0a2e8fc42', class: { NavbarContent: true } }, h("slot", { key: 'eab676fb35c69043c1667d1bca4bafd0e35c5e97' })));
+        return (h(Host, { key: 'c087053e12d949e239ed5e2fbfc854fd9eff1927', class: { NavbarContent: true } }, h("slot", { key: '38a66437ded6bfe5e738980be72ec2c8c07c5d64' })));
     }
     static get is() { return "uai-navbar-content"; }
     static get encapsulation() { return "shadow"; }

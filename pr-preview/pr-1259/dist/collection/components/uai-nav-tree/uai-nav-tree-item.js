@@ -110,14 +110,14 @@ export class UaiNavTreeItem {
         return index === siblings.length - 1 ? 'last' : 'middle';
     }
     render() {
-        return (h(Host, { key: '543b9f11ca10cee55f26cf6f3f01a5aed6e2b754', "data-guide": this.guide }, h("span", { key: '91720dc6c6f73788271ca1849dea8102ade017ee', class: "guide-wrap", "aria-hidden": "true" }, h("span", { key: '9b30ca5cd9b7597fd20f304369d8f675c7a04cd4', class: "guide" })), h(NavTreeNode, { key: 'f96f53f8db411159ca6035839cc142303c6afd6c', level: "item", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen && this.navTreeChild, selected: this.selected, highlighted: this.isOpen && !this.navTreeChild, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: '6975892a1d32bbe8305752b1ce9737dade56ed81', class: {
+        return (h(Host, { key: '67e8ce719217a2b96cddfafe1e1454f0c66f8b9f', "data-guide": this.guide }, h("span", { key: 'bd53835f0afa391250dfae88ad002b065a446669', class: "guide-wrap", "aria-hidden": "true" }, h("span", { key: 'db0f1d8ce2facf503a9fd5bdac6af4195616a854', class: "guide" })), h(NavTreeNode, { key: '5e03ffb0a468a4615ba1ecfa711618ad59a29291', level: "item", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen && this.navTreeChild, selected: this.selected, highlighted: this.isOpen && !this.navTreeChild, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: 'f5e499cccceabfab22e0bd9c6d3ac7442cfa310e', class: {
                 children: true,
                 'children--open': this.isOpen,
                 'children--settled': this.isOpen && this.settled,
             }, role: "group", inert: !this.isOpen, onTransitionEnd: (event) => {
                 if (event.target === event.currentTarget && event.propertyName === 'grid-template-rows')
                     this.settled = this.isOpen;
-            } }, h("div", { key: '90e616a264b5bfd6c5e23a8238fdfb660c44b9dc', class: "children__inner" }, h("slot", { key: '96256c2cd4a6ac5264fafc0ec4b404f2338e3651' })))))));
+            } }, h("div", { key: '76baff65d56db4c3d1961a7d1db16e237a34176a', class: "children__inner" }, h("slot", { key: '3d810f845752d667e00df17176d7b643e65cabc4' })))))));
     }
     static get is() { return "uai-nav-tree-item"; }
     static get encapsulation() { return "shadow"; }

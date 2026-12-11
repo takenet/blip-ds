@@ -234,3 +234,9 @@
   min-width: 0;
   padding: var(--uai-spacing-3xs, 0.125rem) 0 var(--uai-spacing-3xs, 0.125rem) var(--uai-spacing-sm, 0.75rem);
 }
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uai-spacing-3xs, 0.125rem);
+}
