@@ -37,8 +37,7 @@
   align-items: center;
   gap: var(--uai-spacing-xs, 0.5rem);
   width: 100%;
-  min-height: var(--uai-sizing-2xl, 2.5rem);
-  padding: var(--uai-spacing-2xs, 0.25rem) var(--uai-spacing-sm, 0.75rem);
+  padding: var(--uai-spacing-xs, 0.5rem) var(--uai-spacing-sm, 0.75rem);
   border-radius: var(--uai-radius-md, 0.5rem);
   color: var(--uai-content-primary, #242729);
   font-family: var(--uai-font-family-sans, Figtree), sans-serif;
@@ -77,8 +76,8 @@
 }
 .header--icon-only {
   justify-content: center;
-  width: var(--uai-sizing-2xl, 2.5rem);
-  padding: 0;
+  width: auto;
+  padding: var(--uai-spacing-xs, 0.5rem);
 }
 
 .header__icon {

@@ -7295,7 +7295,7 @@ export namespace Components {
          */
         "icon"?: string;
         /**
-          * Only the icon shows (40×40), with the text in a tooltip and the aria-label. Use in narrow rails; pair with icon.
+          * Only the icon shows, with the text in a tooltip and the aria-label. Use in narrow rails; pair with icon.
           * @default false
          */
         "iconOnly"?: boolean;
@@ -7357,7 +7357,7 @@ export namespace Components {
          */
         "collapse"?: UaiNavTreeCollapse1;
         /**
-          * Only the icons show (40×40 each), with the text in tooltips. Use in narrow rails; the app decides when.
+          * Only the icons show with the text in tooltips. Use in narrow rails; the app decides when.
           * @default false
          */
         "iconOnly"?: boolean;
@@ -20290,7 +20290,7 @@ declare namespace LocalJSX {
          */
         "icon"?: string;
         /**
-          * Only the icon shows (40×40), with the text in a tooltip and the aria-label. Use in narrow rails; pair with icon.
+          * Only the icon shows, with the text in a tooltip and the aria-label. Use in narrow rails; pair with icon.
           * @default false
          */
         "iconOnly"?: boolean;
@@ -20340,7 +20340,7 @@ declare namespace LocalJSX {
          */
         "collapse"?: UaiNavTreeCollapse1;
         /**
-          * Only the icons show (40×40 each), with the text in tooltips. Use in narrow rails; the app decides when.
+          * Only the icons show with the text in tooltips. Use in narrow rails; the app decides when.
           * @default false
          */
         "iconOnly"?: boolean;

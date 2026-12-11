@@ -40,7 +40,7 @@ export class UaiNavTree {
         this.href = null;
         /** Target of the link (with href). Use '_blank' for external pages. */
         this.target = null;
-        /** Only the icon shows (40×40), with the text in a tooltip and the aria-label. Use in narrow rails; pair with icon. */
+        /** Only the icon shows, with the text in a tooltip and the aria-label. Use in narrow rails; pair with icon. */
         this.iconOnly = false;
         /** A › chevron at the end, for a node that opens a subpanel. Use on nodes without children; avoid it with children. */
         this.hasSubpanel = false;
@@ -102,7 +102,7 @@ export class UaiNavTree {
     }
     render() {
         const open = this.isOpen && this.navTreeChild;
-        return (h(Host, { key: '79ba3cd2b115075f06d9cd724c3d746d4665d2a4' }, h(NavTreeHeader, { key: 'e8c8252c891a30fb97301317acdfa5157c2aca67', level: "tree", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen, selected: this.selected, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown }), h("div", { key: '0e7e49f86341eca1196d5a75552e423d30e47f0b', class: { children: true, 'children--open': open, 'children--disable': this.disable }, role: "group", hidden: !open }, h("slot", { key: '307b4bf005ce9066e4533f9f60e107ea249fca2f' }))));
+        return (h(Host, { key: 'cacf5c7c41563c62b15b37e8477e0ad0ce45a66b' }, h(NavTreeHeader, { key: '67241a41f787e1641e09a5d0504461156d869daa', level: "tree", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen, selected: this.selected, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown }), h("div", { key: '7a13b8ce717af383f7c9dd0d832829c6acebf631', class: { children: true, 'children--open': open, 'children--disable': this.disable }, role: "group", hidden: !open }, h("slot", { key: 'c418229e59593f1446d1646cf52bae91dd2963ad' }))));
     }
     static get is() { return "uai-nav-tree"; }
     static get encapsulation() { return "shadow"; }
@@ -356,7 +356,7 @@ export class UaiNavTree {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Only the icon shows (40\u00D740), with the text in a tooltip and the aria-label. Use in narrow rails; pair with icon."
+                    "text": "Only the icon shows, with the text in a tooltip and the aria-label. Use in narrow rails; pair with icon."
                 },
                 "getter": false,
                 "setter": false,

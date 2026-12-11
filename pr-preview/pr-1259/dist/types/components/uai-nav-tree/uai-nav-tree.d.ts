@@ -40,7 +40,7 @@ export declare class UaiNavTree {
     href?: string;
     /** Target of the link (with href). Use '_blank' for external pages. */
     target?: string;
-    /** Only the icon shows (40×40), with the text in a tooltip and the aria-label. Use in narrow rails; pair with icon. */
+    /** Only the icon shows, with the text in a tooltip and the aria-label. Use in narrow rails; pair with icon. */
     iconOnly?: boolean;
     /** A › chevron at the end, for a node that opens a subpanel. Use on nodes without children; avoid it with children. */
     hasSubpanel?: boolean;

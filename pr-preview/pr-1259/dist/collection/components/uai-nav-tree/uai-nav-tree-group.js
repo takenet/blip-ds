@@ -11,7 +11,7 @@ export class UaiNavTreeGroup {
         this.itemsElement = null;
         /** Interaction of the nodes: 'single' closes the others when one opens, 'multiple' keeps several open. */
         this.collapse = 'single';
-        /** Only the icons show (40×40 each), with the text in tooltips. Use in narrow rails; the app decides when. */
+        /** Only the icons show with the text in tooltips. Use in narrow rails; the app decides when. */
         this.iconOnly = false;
         /** Accessible name of the tree. Use the name of the navigation ("Menu da solução"). */
         this.treeLabel = null;
@@ -49,7 +49,7 @@ export class UaiNavTreeGroup {
         }
     }
     render() {
-        return (h(Host, { key: 'fdb4904c1ec4731a294fce26d555ed523ab8b5e2', role: "tree", "aria-label": this.treeLabel }, h("slot", { key: 'f6ae2e65a0345cf29b1ff369c5feb27789a81976' })));
+        return (h(Host, { key: 'b982aa90040b0e5a340f84a55d87c5edcf429b8f', role: "tree", "aria-label": this.treeLabel }, h("slot", { key: 'd4eabf248f1f5f7cb42e0894252953f2e48e2bb8' })));
     }
     static get is() { return "uai-nav-tree-group"; }
     static get encapsulation() { return "shadow"; }
@@ -104,7 +104,7 @@ export class UaiNavTreeGroup {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Only the icons show (40\u00D740 each), with the text in tooltips. Use in narrow rails; the app decides when."
+                    "text": "Only the icons show with the text in tooltips. Use in narrow rails; the app decides when."
                 },
                 "getter": false,
                 "setter": false,
