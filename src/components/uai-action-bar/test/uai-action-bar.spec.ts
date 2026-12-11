@@ -40,4 +40,44 @@ describe('uai-action-bar', () => {
     expect(onSecondary).toHaveBeenCalledTimes(1);
     expect(onPrimary).toHaveBeenCalledTimes(1);
   });
+
+  it('omits updatedText metadata when not provided', async () => {
+    const page = await newSpecPage({
+      components: [UaiActionBar],
+      html: `<uai-action-bar position="docked" requirement-text="Requisitos necessários"></uai-action-bar>`,
+    });
+
+    expect(page.root.shadowRoot.querySelector('.action-bar__meta')).toBeNull();
+    expect(page.root.shadowRoot.querySelector('.action-bar__requirement')).not.toBeNull();
+  });
+
+  it('triggers shake when requirementText appears, on primary click with requirements, and via shake() method', async () => {
+    const page = await newSpecPage({
+      components: [UaiActionBar],
+      html: `<uai-action-bar position="docked"></uai-action-bar>`,
+    });
+    const bar = page.root.shadowRoot.querySelector('.action-bar');
+    expect(bar.classList.contains('action-bar--shake')).toBe(false);
+
+    page.root.requirementText = 'Requisitos necessários';
+    await page.waitForChanges();
+    expect(bar.classList.contains('action-bar--shake')).toBe(true);
+
+    bar.dispatchEvent(new Event('animationend'));
+    await page.waitForChanges();
+    expect(bar.classList.contains('action-bar--shake')).toBe(false);
+
+    const buttons = page.root.shadowRoot.querySelectorAll('uai-button');
+    buttons[2].dispatchEvent(new CustomEvent('uaiClick'));
+    await page.waitForChanges();
+    expect(bar.classList.contains('action-bar--shake')).toBe(true);
+
+    bar.dispatchEvent(new Event('animationend'));
+    await page.waitForChanges();
+    expect(bar.classList.contains('action-bar--shake')).toBe(false);
+
+    await page.root.shake();
+    await page.waitForChanges();
+    expect(bar.classList.contains('action-bar--shake')).toBe(true);
+  });
 });

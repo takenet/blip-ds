@@ -49,6 +49,64 @@ describe('uai-badge browser contract', () => {
     }
   });
 
+  it.each(['light', 'dark'])('uses strong feedback tokens and meets 3:1 WCAG 1.4.11 contrast for status and empty modes in %s', async (theme) => {
+    const page = await fixture(
+      `<div id="surface" style="background: var(--uai-surface-paper)">
+        <span data-probe="danger-bg" style="background: var(--uai-feedback-error)"></span>
+        <span data-probe="warning-bg" style="background: var(--uai-feedback-warning)"></span>
+        <span data-probe="success-bg" style="background: var(--uai-feedback-success)"></span>
+        <span data-probe="neutral-bg" style="background: var(--uai-surface-inverse)"></span>
+        ${colors
+          .map(
+            (color) =>
+              `<uai-badge data-mode="status" color="${color}"></uai-badge>
+               <uai-badge data-mode="empty" color="${color}" number="0"></uai-badge>`,
+          )
+          .join('')}
+      </div>`,
+      theme,
+    );
+    try {
+      const results = await page.evaluate(() => {
+        const luminance = (value: string) => {
+          const channels = value
+            .match(/[\d.]+/g)
+            .slice(0, 3)
+            .map(Number)
+            .map((channel) => {
+              const s = channel / 255;
+              return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+            });
+          return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+        };
+        const surfaceBg = getComputedStyle(document.getElementById('surface')).backgroundColor;
+        const surfaceLum = luminance(surfaceBg);
+        return Array.from(document.querySelectorAll('uai-badge')).map((host) => {
+          const color = host.getAttribute('color');
+          const mode = host.getAttribute('data-mode');
+          const probe = document.querySelector(`[data-probe="${color}-bg"]`);
+          const badgeBg = getComputedStyle(host.shadowRoot.querySelector('.badge__shape')).backgroundColor;
+          const expectedBg = getComputedStyle(probe).backgroundColor;
+          const badgeLum = luminance(badgeBg);
+          return {
+            color,
+            mode,
+            badgeBg,
+            expectedBg,
+            ratio: (Math.max(badgeLum, surfaceLum) + 0.05) / (Math.min(badgeLum, surfaceLum) + 0.05),
+          };
+        });
+      });
+      expect(results).toHaveLength(colors.length * 2);
+      for (const entry of results) {
+        expect(entry.badgeBg).toBe(entry.expectedBg);
+        expect(entry.ratio).toBeGreaterThanOrEqual(3);
+      }
+    } finally {
+      await page.close();
+    }
+  });
+
   it('preserves defaults and exposes a passive, named visual element', async () => {
     const page = await fixture('<uai-badge data-test="indicator" aria-label="Novas mensagens"></uai-badge>');
     try {

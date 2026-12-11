@@ -1,4 +1,4 @@
-import { Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, Method, Prop, State, Watch, h } from '@stencil/core';
 import { warnLegacyValue } from '../../utils/deprecation';
 
 export type UaiActionBarPosition = 'floating' | 'docked';
@@ -26,6 +26,7 @@ export class UaiActionBar {
 
   @State() private autoPosition: UaiActionBarPosition = 'floating';
   @State() private fixedBounds: { left: number; width: number } | null = null;
+  @State() private shaking = false;
 
   private barEl?: HTMLElement;
   private scrollTarget?: HTMLElement | Window;
@@ -82,6 +83,24 @@ export class UaiActionBar {
   @Watch('position')
   protected positionChanged(): void {
     this.syncScrollState();
+  }
+
+  @Watch('requirementText')
+  protected requirementTextChanged(newValue?: string, oldValue?: string): void {
+    if (newValue && newValue !== oldValue) {
+      void this.shake();
+    }
+  }
+
+  /** Triggers a brief horizontal shake animation on the action bar to draw attention to missing requirements. */
+  @Method()
+  async shake(): Promise<void> {
+    if (this.barEl) {
+      this.barEl.classList.remove('action-bar--shake');
+      void this.barEl.offsetWidth;
+      this.barEl.classList.add('action-bar--shake');
+    }
+    this.shaking = true;
   }
 
   componentDidLoad(): void {
@@ -161,9 +180,13 @@ export class UaiActionBar {
             'action-bar': true,
             'action-bar--floating': isFloating,
             'action-bar--docked': !isFloating,
+            'action-bar--shake': this.shaking,
           }}
           style={inlineStyle}
           data-test={this.dataTest}
+          onAnimationEnd={() => {
+            this.shaking = false;
+          }}
         >
           <div class="action-bar__left">
             {this.showCancel && (
@@ -210,7 +233,10 @@ export class UaiActionBar {
                 variant="solid"
                 size="medium"
                 disabled={this.primaryDisabled}
-                onUaiClick={() => this.uaiPrimaryAction.emit()}
+                onUaiClick={() => {
+                  if (this.requirementText) void this.shake();
+                  this.uaiPrimaryAction.emit();
+                }}
               >
                 {this.primaryLabel}
               </uai-button>

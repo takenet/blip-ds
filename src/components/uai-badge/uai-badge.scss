@@ -28,14 +28,29 @@
 
   &--danger {
     --badge-bg: var(--uai-feedback-error-subtle, #{$uai-feedback-error-subtle});
+
+    &.badge--status,
+    &.badge--empty {
+      --badge-bg: var(--uai-feedback-error, #{$uai-feedback-error});
+    }
   }
 
   &--warning {
     --badge-bg: var(--uai-feedback-warning-subtle, #{$uai-feedback-warning-subtle});
+
+    &.badge--status,
+    &.badge--empty {
+      --badge-bg: var(--uai-feedback-warning, #{$uai-feedback-warning});
+    }
   }
 
   &--success {
     --badge-bg: var(--uai-feedback-success-subtle, #{$uai-feedback-success-subtle});
+
+    &.badge--status,
+    &.badge--empty {
+      --badge-bg: var(--uai-feedback-success, #{$uai-feedback-success});
+    }
   }
 
   &--neutral {

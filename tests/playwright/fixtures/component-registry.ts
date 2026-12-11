@@ -264,9 +264,9 @@ export const WAVE_4: ComponentEntry[] = [
   },
   {
     tag: 'bds-divider',
-    name: 'Divider',
-    primaryStory: 'bds-components-divider--properties',
-    stories: [{ storyId: 'bds-components-divider--properties', label: 'Properties' }],
+    name: '[deprecated] Divider',
+    primaryStory: 'bds-components-deprecated-divider--properties',
+    stories: [{ storyId: 'bds-components-deprecated-divider--properties', label: 'Properties' }],
   },
   {
     tag: 'bds-paper',
@@ -492,9 +492,9 @@ export const WAVE_4: ComponentEntry[] = [
   },
   {
     tag: 'bds-avatar-group',
-    name: 'Avatar Group',
-    primaryStory: 'bds-components-avatar-group--properties',
-    stories: [{ storyId: 'bds-components-avatar-group--properties', label: 'Properties' }],
+    name: '[deprecated] Avatar Group',
+    primaryStory: 'bds-components-deprecated-avatar-group--properties',
+    stories: [{ storyId: 'bds-components-deprecated-avatar-group--properties', label: 'Properties' }],
   },
 ];
 

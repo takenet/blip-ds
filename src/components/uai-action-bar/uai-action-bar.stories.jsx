@@ -1,5 +1,5 @@
-import React from 'react';
-import { UaiActionBar, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import React, { useRef, useState } from 'react';
+import { UaiActionBar, UaiCheckbox, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
 import DocumentationTemplate from './uai-action-bar.mdx';
 
 export default {
@@ -39,6 +39,42 @@ Playground.argTypes = {
   },
 };
 
+export const ValidationShake = () => {
+  const actionBarRef = useRef(null);
+  const [ready, setReady] = useState(false);
+  const [requirementText, setRequirementText] = useState(null);
+
+  const handlePrimaryAction = () => {
+    if (!ready) {
+      setRequirementText('Requisitos necessários');
+      actionBarRef.current?.shake();
+      return;
+    }
+    setRequirementText(null);
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)' }}>
+      <UaiCheckbox
+        label="Requisitos obrigatórios preenchidos"
+        checked={ready}
+        onUaiChange={(event) => {
+          const isChecked = Boolean(event.detail?.checked);
+          setReady(isChecked);
+          if (isChecked) setRequirementText(null);
+        }}
+      />
+      <UaiActionBar
+        ref={actionBarRef}
+        position="docked"
+        requirementText={requirementText}
+        primaryLabel="Avançar"
+        onUaiPrimaryAction={handlePrimaryAction}
+      />
+    </div>
+  );
+};
+
 export const States = () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-xl)' }}>
     <UaiActionBar
@@ -47,5 +83,6 @@ export const States = () => (
       updatedText="Última atualização 12/05/2025"
       saving
     />
+    <UaiActionBar position="docked" requirementText="Requisitos necessários" />
   </div>
 );

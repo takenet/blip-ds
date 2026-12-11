@@ -4199,6 +4199,10 @@ export namespace Components {
          */
         "secondaryLabel": string;
         /**
+          * Triggers a brief horizontal shake animation on the action bar to draw attention to missing requirements.
+         */
+        "shake": () => Promise<void>;
+        /**
           * Shows the leading ghost cancel button.
           * @default true
          */

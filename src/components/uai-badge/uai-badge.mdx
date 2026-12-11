@@ -120,12 +120,12 @@ Não há posicionamento flutuante, abrir/fechar, validação de formulário ou p
 
 Os exemplos usam somente tokens UAI para valores de design. Pares de cor alinhados ao componente oficial no `UAI Core - Components`:
 
-| `color` | Fundo | Conteúdo Light | Conteúdo Dark |
-| --- | --- | --- | --- |
-| `danger` | `feedback/error-subtle` | `content/primary` | `content/primary` |
-| `warning` | `feedback/warning-subtle` | `content/primary` | `content/primary` |
-| `success` | `feedback/success-subtle` | `content/primary` | `content/primary` |
-| `neutral` | `surface/inverse` | `content/inverse` | `content/inverse` |
+| `color` | Fundo (número / ícone) | Fundo (`status` / `empty`) | Conteúdo Light | Conteúdo Dark |
+| --- | --- | --- | --- | --- |
+| `danger` | `feedback/error-subtle` | `feedback/error` | `content/primary` | `content/primary` |
+| `warning` | `feedback/warning-subtle` | `feedback/warning` | `content/primary` | `content/primary` |
+| `success` | `feedback/success-subtle` | `feedback/success` | `content/primary` | `content/primary` |
+| `neutral` | `surface/inverse` | `surface/inverse` | `content/inverse` | `content/inverse` |
 
 | Parte | Tokens do contrato |
 | --- | --- |
@@ -161,4 +161,4 @@ Nenhuma prop herdada é depreciada nesta documentação. Esta entrega não depre
 - **Componente oficial (`UAI Core - Components`)**: [UaiBadge (5175:1184)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5175-1184)
 - **Guia de Uso Bento**: [❖ Guia de Uso (5183:22)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5183-22)
 
-Paridade de tokens (`danger`, `warning`, `success` em `feedback/*-subtle` + `content/primary`; `neutral` em `surface/inverse` + `content/inverse`) alinhada ao `UAI Core - Components`. Code Connect pendente de publicação da biblioteca no Figma.
+Paridade de tokens (`danger`, `warning`, `success` em `feedback/*-subtle` + `content/primary` para `number`/`icon` e `feedback/*` forte para `status`/`empty`; `neutral` em `surface/inverse` + `content/inverse`) alinhada ao `UAI Core - Components`.

@@ -39,6 +39,19 @@ Wrap the app in UaiThemeProvider.
 | `uaiSecondaryAction` | Emitted when the secondary action button is clicked. | `CustomEvent<void>` |
 
 
+## Methods
+
+### `shake() => Promise<void>`
+
+Triggers a brief horizontal shake animation on the action bar to draw attention to missing requirements.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+
 ## Slots
 
 | Slot        | Description                                                                               |

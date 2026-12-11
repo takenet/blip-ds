@@ -39,6 +39,15 @@
     background-color: transparent;
     box-shadow: none;
   }
+
+  &--shake {
+    animation: uai-action-bar-shake calc(var(--uai-duration-moderate, #{$uai-duration-moderate}) * 2)
+      var(--uai-easing-standard, #{$uai-easing-standard});
+
+    @include uai-reduced-motion {
+      animation: none;
+    }
+  }
 }
 
 .action-bar__left {
@@ -91,6 +100,29 @@
 @keyframes uai-action-bar-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes uai-action-bar-shake {
+  10%,
+  90% {
+    transform: translateX(calc(var(--uai-border-width-default, #{$uai-border-width-default}) * -1));
+  }
+
+  20%,
+  80% {
+    transform: translateX(var(--uai-border-width-thick, #{$uai-border-width-thick}));
+  }
+
+  30%,
+  50%,
+  70% {
+    transform: translateX(calc(var(--uai-spacing-2xs, #{$uai-spacing-2xs}) * -1));
+  }
+
+  40%,
+  60% {
+    transform: translateX(var(--uai-spacing-2xs, #{$uai-spacing-2xs}));
   }
 }
 
