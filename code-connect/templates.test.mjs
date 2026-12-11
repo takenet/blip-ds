@@ -815,6 +815,29 @@ test('sparkline, bar chart and line chart templates map variants and produce val
   }
 });
 
+const selectChipsSource = readFileSync(new URL('./uai-select-chips.figma.ts', import.meta.url), 'utf8');
+
+test('select chips covers feedback, states and messages with valid React', () => {
+  for (const feedback of ['default', 'error', 'success'])
+    for (const state of ['empty', 'filled', 'open', 'disabled']) {
+      const result = evaluate(selectChipsSource, {
+        feedback,
+        state,
+        label: 'Canais',
+        placeholder: 'Selecione',
+        helperMessage: 'Ajuda',
+        errorMessage: 'Erro',
+        successMessage: 'Ok',
+      });
+      assertJsx(result.example);
+      assert.equal(result.id, 'uai-select-chips');
+      assert.equal(result.example.includes(' danger'), feedback === 'error');
+      assert.equal(result.example.includes(' success'), feedback === 'success');
+      assert.equal(result.example.includes(' disabled'), state === 'disabled');
+      assert.equal(result.example.includes('chips={['), state !== 'empty');
+    }
+});
+
 const actionBarSource = readFileSync(new URL('./uai-action-bar.figma.ts', import.meta.url), 'utf8');
 const avatarGroupSource = readFileSync(new URL('./uai-avatar-group.figma.ts', import.meta.url), 'utf8');
 const badgeSource = readFileSync(new URL('./uai-badge.figma.ts', import.meta.url), 'utf8');

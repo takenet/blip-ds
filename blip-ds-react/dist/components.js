@@ -165,6 +165,7 @@ import { UaiRadioGroup as UaiRadioGroupElement, defineCustomElement as defineUai
 import { UaiRadio as UaiRadioElement, defineCustomElement as defineUaiRadio } from "blip-ds/dist/components/uai-radio.js";
 import { UaiRichText as UaiRichTextElement, defineCustomElement as defineUaiRichText } from "blip-ds/dist/components/uai-rich-text.js";
 import { UaiSectionTitle as UaiSectionTitleElement, defineCustomElement as defineUaiSectionTitle } from "blip-ds/dist/components/uai-section-title.js";
+import { UaiSelectChips as UaiSelectChipsElement, defineCustomElement as defineUaiSelectChips } from "blip-ds/dist/components/uai-select-chips.js";
 import { UaiSelectOption as UaiSelectOptionElement, defineCustomElement as defineUaiSelectOption } from "blip-ds/dist/components/uai-select-option.js";
 import { UaiSelect as UaiSelectElement, defineCustomElement as defineUaiSelect } from "blip-ds/dist/components/uai-select.js";
 import { UaiSkeleton as UaiSkeletonElement, defineCustomElement as defineUaiSkeleton } from "blip-ds/dist/components/uai-skeleton.js";
@@ -1736,6 +1737,22 @@ export const UaiSelect = createComponent({
         onUaiBlur: 'uaiBlur'
     },
     defineCustomElement: defineUaiSelect,
+    transformTag
+});
+export const UaiSelectChips = createComponent({
+    tagName: 'uai-select-chips',
+    elementClass: UaiSelectChipsElement,
+    react: React,
+    events: {
+        onUaiChange: 'uaiChange',
+        onUaiChangeChips: 'uaiChangeChips',
+        onUaiCancel: 'uaiCancel',
+        onUaiFocus: 'uaiFocus',
+        onUaiBlur: 'uaiBlur',
+        onUaiSelectChipsInput: 'uaiSelectChipsInput',
+        onUaiSubmit: 'uaiSubmit'
+    },
+    defineCustomElement: defineUaiSelectChips,
     transformTag
 });
 export const UaiSelectOption = createComponent({

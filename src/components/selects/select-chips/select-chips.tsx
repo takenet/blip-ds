@@ -4,6 +4,9 @@ import { getScrollParent, positionAbsoluteElement } from '../../../utils/positio
 import { emailValidation, whitespaceValidation } from '../../../utils/validations';
 import { InputChipsTypes } from '../../input-chips/input-chips-interface';
 
+/**
+ * @deprecated Use `uai-select-chips` (`UaiSelectChips`) instead.
+ */
 @Component({
   tag: 'bds-select-chips',
   styleUrl: '../select.scss',

@@ -173,7 +173,8 @@
   align-items: center;
   gap: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
   max-width: 100%;
-  padding: var(--uai-spacing-3xs, #{$uai-spacing-3xs}) var(--uai-spacing-xs, #{$uai-spacing-xs});
+  padding: var(--uai-spacing-3xs, #{$uai-spacing-3xs}) var(--uai-spacing-3xs, #{$uai-spacing-3xs})
+    var(--uai-spacing-3xs, #{$uai-spacing-3xs}) var(--uai-spacing-xs, #{$uai-spacing-xs});
   border: var(--uai-border-width-default, #{$uai-border-width-default}) solid transparent;
   border-radius: var(--uai-radius-full, #{$uai-radius-full});
   background: var(--uai-surface-muted, #{$uai-surface-muted});
@@ -208,6 +209,8 @@
   flex: none;
   align-items: center;
   justify-content: center;
+  width: var(--uai-sizing-md, #{$uai-sizing-md});
+  height: var(--uai-sizing-md, #{$uai-sizing-md});
   margin: 0;
   padding: 0;
   border: 0;
