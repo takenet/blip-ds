@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { UaiTabGroup, UaiTabItem, UaiThemeProvider, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { UaiTabGroup, UaiTabItem, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-tab-group.mdx';
 
 export default {
@@ -10,13 +11,7 @@ export default {
     layout: 'padded',
     docs: { page: DocumentationTemplate },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme()],
 };
 
 const stack = { display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-lg)' };

@@ -5,8 +5,8 @@ import {
   UaiPaper,
   UaiStep,
   UaiStepper,
-  UaiThemeProvider,
 } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-stepper.mdx';
 
 export default {
@@ -18,15 +18,7 @@ export default {
     layout: 'padded',
     docs: { page: DocumentationTemplate },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div style={{ width: '100%', maxWidth: 'calc(var(--uai-sizing-5xl) * 12)' }}>
-          <Story />
-        </div>
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme({ maxWidth: 'calc(var(--uai-sizing-5xl) * 12)' })],
 };
 
 const STEPS = [

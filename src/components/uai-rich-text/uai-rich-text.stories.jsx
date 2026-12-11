@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { UaiButton, UaiRichText, UaiThemeProvider, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { UaiButton, UaiRichText, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-rich-text.mdx';
 import colors from './uai-rich-text-colors.json';
 import features from './uai-rich-text-features.json';
@@ -12,13 +13,7 @@ export default {
     layout: 'padded',
     docs: { page: DocumentationTemplate },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme()],
 };
 
 // Every feature on, as props: <UaiRichText {...ALL} />. Each feature is off by default.
