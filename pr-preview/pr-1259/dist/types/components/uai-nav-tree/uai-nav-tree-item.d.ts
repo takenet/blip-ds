@@ -47,6 +47,8 @@ export declare class UaiNavTreeItem {
     }>;
     /** Opens or closes the item. */
     toggle(): Promise<void>;
+    /** The children finished opening: nothing is clipped any more (with reduced motion, at once). */
+    settled: boolean;
     protected isOpenChanged(value?: boolean): void;
     componentWillLoad(): void;
     componentWillRender(): void;

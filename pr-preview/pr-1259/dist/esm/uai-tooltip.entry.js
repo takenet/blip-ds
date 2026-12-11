@@ -65,11 +65,11 @@ const UaiTooltip = class {
     }
     render() {
         const position = POSITIONS.find((candidate) => candidate === this.position) || 'left-center';
-        return (h(Host, { key: 'c8ea222c1779d8c95dd6ad9a5b141a412969da9c' }, h("div", { key: '8971f77f8f4925b0e976295efd6e1a71614530b0', class: "tooltip__wrapper" }, h("div", { key: '49ae7c047965d3a2ed6bc560c18bfa803f661a0a', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), onKeyDown: this.onKeyDown, "data-test": this.dataTest, "aria-describedby": this.tipId }, h("slot", { key: '1394bd0940ba0c8bc856c284a0fd4770256238cf' })), h("div", { key: '77748bbb72d0ea8d2cf1a6f98be1b7cc3a73db5a', id: this.tipId, part: "tip", role: "tooltip", class: {
+        return (h(Host, { key: 'ff9588c52f298f647bde915f3a81218755352863' }, h("div", { key: 'fe5ea98134e0b81f24504b2f6ffa0a67aec03c96', class: "tooltip__wrapper" }, h("div", { key: '02d56fc0d8e7250705223887d9262c53ec4f5c43', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), onKeyDown: this.onKeyDown, "data-test": this.dataTest, "aria-describedby": this.tipId }, h("slot", { key: '8433ab2e27761f6a9006007573c09b024fae4098' })), h("div", { key: '3c4e655e436ea56ca968a41a107e813f60bd33e5', id: this.tipId, part: "tip", role: "tooltip", class: {
                 tooltip__tip: true,
                 [`tooltip__tip--${position}`]: true,
                 'tooltip__tip--visible': this.isVisible,
-            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: 'a5bc7f5356ec7e7caa3ce8c51d943a22eba4177c', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify)))));
+            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: '38a3d48ee207cded41a5576f923ad34cb7a4cb33', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify)))));
     }
     get el() { return getElement(this); }
     static get watchers() { return {

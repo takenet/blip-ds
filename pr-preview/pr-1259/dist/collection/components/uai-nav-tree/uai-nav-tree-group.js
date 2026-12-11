@@ -53,7 +53,7 @@ export class UaiNavTreeGroup {
         }
     }
     render() {
-        return (h(Host, { key: 'd59e8ad7787deb06bbd12646f0284a59e7325318', role: "tree", "aria-label": this.treeLabel }, h("slot", { key: 'b5e0165187683f820db848507236706bc25cbd78' })));
+        return (h(Host, { key: '2232b0805bb5f3da0481ea8247e50abae654c3c1', role: "tree", "aria-label": this.treeLabel }, h("slot", { key: '37f3b1a649685c4bf8d994f389c68482b376a99d' })));
     }
     static get is() { return "uai-nav-tree-group"; }
     static get encapsulation() { return "shadow"; }

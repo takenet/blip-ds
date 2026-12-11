@@ -34,7 +34,7 @@ const RadioGroup = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: '2b7ebd35ede2bd3d76780f8bae1ddac3e7d28525' }, index.h("slot", { key: '6704041876535e8fcd5811a2b9725d4ea8d4e432' })));
+        return (index.h(index.Host, { key: '05246650a1942a9f2b28ceb06342941e9ab573e6' }, index.h("slot", { key: '593bf627d0c7b3e6c6aa5705ba83d78099961ab0' })));
     }
     get element() { return index.getElement(this); }
     static get watchers() { return {

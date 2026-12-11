@@ -36,7 +36,7 @@ const UaiCardFooter = class {
     }
     render() {
         const align = this.resolveAlign();
-        return (index.h(index.Host, { key: '631e980efddf5a5406cc05bf6306bdb23105bb00' }, index.h("uai-grid", { key: '2c831d086117b2e3695d9752b9a65bed6b3c92b8', xxs: "12", direction: "row", gap: "2", justifyContent: align, alignItems: "center" }, index.h("slot", { key: '24ef90cae2fed634cb07dc61c8d9e169d40e3e36' }))));
+        return (index.h(index.Host, { key: '03e1a1a5f22f5904fea216559fc483514d8b8059' }, index.h("uai-grid", { key: '1e087b9fcd582106cd4d130c944b2777fd763239', xxs: "12", direction: "row", gap: "2", justifyContent: align, alignItems: "center" }, index.h("slot", { key: '1d9e941391270ebba1721e99fcb8c599e5779348' }))));
     }
     get el() { return index.getElement(this); }
 };

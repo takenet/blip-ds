@@ -64,7 +64,7 @@ const UaiTableRow = class {
     }
     render() {
         const size = SIZES.find((candidate) => candidate === this.size) || 'default';
-        return (h(Host, { key: 'ef7130ebe1c9c8315ea77df099eef623e002b711', role: "row", "aria-selected": this.selected ? 'true' : undefined, tabindex: this.clickable ? 0 : undefined, "data-size": size, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: this.onKeyDown }, h("slot", { key: '94abf748c79c81d8512101355576a9914b98422a' })));
+        return (h(Host, { key: '4d96ee3560c714fbe9bfcf2ad0b9bba2b48b92c7', role: "row", "aria-selected": this.selected ? 'true' : undefined, tabindex: this.clickable ? 0 : undefined, "data-size": size, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: this.onKeyDown }, h("slot", { key: '979a8a5a4f76873638c946026145063ef65a680f' })));
     }
     get el() { return getElement(this); }
 };

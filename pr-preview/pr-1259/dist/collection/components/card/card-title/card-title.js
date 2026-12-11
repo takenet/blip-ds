@@ -4,7 +4,7 @@ import { h } from "@stencil/core";
  */
 export class CardTitle {
     render() {
-        return (h("bds-typo", { key: 'c0e663115e0de3d14bb40eecad226ef0d9e3ce6a', variant: "fs-20", tag: "h4", margin: false, bold: "bold" }, this.text));
+        return (h("bds-typo", { key: '973c565e7e4af83107c68ddeba727f47bbeda49b', variant: "fs-20", tag: "h4", margin: false, bold: "bold" }, this.text));
     }
     static get is() { return "bds-card-title"; }
     static get encapsulation() { return "shadow"; }

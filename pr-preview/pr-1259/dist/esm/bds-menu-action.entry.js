@@ -104,20 +104,20 @@ const BdsMenuAction = class {
         const zIndexSubmenu = {
             zIndex: `${this.zIndex}`,
         };
-        return (h("div", { key: '7a4fe2186a7a8d688a19a8e0b23de7a811feb378', class: {
+        return (h("div", { key: '074d2d347f167d11bcda1e08c55d4faa2c3b09c1', class: {
                 menuaction: true,
                 [`position-${this.positionSubMenu}`]: true,
-            }, onMouseOver: openSubmenu, onMouseOut: closeSubmenu }, h("button", { key: '41a91856d148bd9c889f8afdaf9ae0a483f33436', class: {
+            }, onMouseOver: openSubmenu, onMouseOut: closeSubmenu }, h("button", { key: 'e907fa63d55a51d1b90241a2ea6aac1b8442a857', class: {
                 menuaction__button: true,
                 [`menuaction__button__activeicleft`]: actLeft,
                 [`menuaction__button__activeicright`]: actRight,
                 [`menuaction__button__activeicleftright`]: actLeftright,
                 [`menuaction__button__lipstick`]: this.lipstick,
                 [`menuaction__button__disabled`]: this.disabled,
-            } }, this.iconLeft && h("bds-icon", { key: 'f6a15d9c104a2da19ce9327a912b2a8341ae7725', class: "icon-item", name: this.iconLeft, theme: "outline", size: "small" }), h("div", { key: 'e9a8f914c43d1f2f22ff731e7f907a669d1bb1dd', class: "content-item" }, this.buttonText && (h("bds-typo", { key: '71db46b1de56b3b125a250248bb9de1c816a6981', class: "title-item", variant: "fs-16", tag: "span" }, this.buttonText)), this.subtitle && (h("bds-typo", { key: '8aa5ce032615d612d3f5fe3d13273c4817dbde54', class: "subtitle-item", variant: "fs-10", tag: "span" }, this.subtitle)), this.description && (h("bds-typo", { key: 'a08b994424f00fb79dcbce2b84926de8f7c69af6', class: "description-item", variant: "fs-10", tag: "span" }, this.description))), this.subMenu && (h("bds-icon", { key: '5ca6502b1060126cb8f54538a8bc27dafad41956', class: { arrow: true }, name: `arrow-${this.positionSubMenu}`, theme: "outline", size: "small" }))), this.subMenu && (h("div", { key: '5b1c11b8da52700f780ffe1ef5ec81cc7df72e33', class: {
+            } }, this.iconLeft && h("bds-icon", { key: '4b442636a04d1fceaa52cd9c9c8104bbec016f0b', class: "icon-item", name: this.iconLeft, theme: "outline", size: "small" }), h("div", { key: '6ce0fbbe4e3dcbbab8557f72e538248d4aad10e8', class: "content-item" }, this.buttonText && (h("bds-typo", { key: 'afd2c2d08aac20e0e425e3f0e894f553e603c004', class: "title-item", variant: "fs-16", tag: "span" }, this.buttonText)), this.subtitle && (h("bds-typo", { key: '3417cdbff482a263165f05f7ec2b669c7eadc184', class: "subtitle-item", variant: "fs-10", tag: "span" }, this.subtitle)), this.description && (h("bds-typo", { key: 'a9624d1e9b9ca82c497e54f4c79785fd3d6a3316', class: "description-item", variant: "fs-10", tag: "span" }, this.description))), this.subMenu && (h("bds-icon", { key: 'd6c0da8693be8cdf714f9b000980f1854b8aec6f', class: { arrow: true }, name: `arrow-${this.positionSubMenu}`, theme: "outline", size: "small" }))), this.subMenu && (h("div", { key: '3d8d5ba620445ca52daf8019ca952758530ae373', class: {
                 menuaction__submenu: true,
                 menuaction__submenu__open: this.delaySubMenu,
-            }, style: zIndexSubmenu }, h("slot", { key: '39d00f9c031b218910a988058314329aa3e20254' })))));
+            }, style: zIndexSubmenu }, h("slot", { key: '2b3858a827ee390a9fce61680a6f55b6f991f485' })))));
     }
     get element() { return getElement(this); }
     static get watchers() { return {

@@ -15,7 +15,7 @@ export class UaiCardSubtitle {
         this.text = '';
     }
     render() {
-        return (h(Host, { key: '952ad26f59ebde9d46c0935cdcceecfd09178013' }, h("uai-typo", { key: 'fa3dd1ac9329c50bd31a5b7de0544e8918099ace', variant: "body-base", tag: "p", bold: "regular", margin: false }, this.text ? this.text : h("slot", null))));
+        return (h(Host, { key: 'f2009509e57a31b95c1f697289c6241ff59b9781' }, h("uai-typo", { key: '88b46d6d6de341110fbe3a4a77f4456e6e10e9ad', variant: "body-base", tag: "p", bold: "regular", margin: false }, this.text ? this.text : h("slot", null))));
     }
     static get is() { return "uai-card-subtitle"; }
     static get encapsulation() { return "shadow"; }

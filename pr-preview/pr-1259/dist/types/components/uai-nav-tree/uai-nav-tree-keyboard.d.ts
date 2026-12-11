@@ -28,4 +28,6 @@ export declare function focusNode(node: HTMLElement | null | undefined): void;
  * Returns true when the key was handled. Enter and Space (activation) stay with the node.
  */
 export declare function handleTreeKey(event: KeyboardEvent, node: NavNode, hasChildren: boolean, loading: boolean, setOpen: (open: boolean) => void): boolean;
+/** The person asked for less motion: the opening does not animate (and nothing waits for it). */
+export declare const prefersReducedMotion: () => boolean;
 export {};

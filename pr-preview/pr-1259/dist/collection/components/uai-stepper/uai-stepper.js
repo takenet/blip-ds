@@ -90,7 +90,7 @@ export class UaiStepper {
         this.steps.forEach((step) => (step.completed = false));
     }
     render() {
-        return (h(Host, { key: '38b05cd379da236fe084dce639dce39b7177326c', role: "list" }, h("slot", { key: 'acf146a0ab3318a3c604bd45f82a577830eb3377', onSlotchange: this.syncSteps })));
+        return (h(Host, { key: '79e2caefc857ef1f798232a8873f9d7d79361581', role: "list" }, h("slot", { key: '18107ce575767a80ca68d0ac183ce1d55b3fdab6', onSlotchange: this.syncSteps })));
     }
     static get is() { return "uai-stepper"; }
     static get encapsulation() { return "shadow"; }

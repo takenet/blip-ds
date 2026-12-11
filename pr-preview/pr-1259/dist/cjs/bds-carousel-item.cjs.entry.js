@@ -15,7 +15,7 @@ const BdsCarouselItem = class {
         this.bgImageBrightness = 1;
     }
     render() {
-        return (index.h(index.Host, { key: '66fc05d2f01f8469cad8288ab7b4532543a88690', class: "carrosel-item" }, index.h("bds-theme-provider", { key: 'e8130e3afdeedec16bbbfecfd14d4d29e0c88422', theme: this.theme, class: "carrosel-item-frame", style: { background: this.bgColor } }, this.bgImage && (index.h("bds-image", { key: '0aefadcff97c3c7f3f9cbb6d8eed479a235a43ff', class: "image-bg", alt: "Example of a image", width: "100%", height: "100%", brightness: this.bgImageBrightness, "object-fit": "cover", src: this.bgImage })), index.h("slot", { key: 'f8a1e1e13b24a8a41b75403c6403ff37271f048e' }))));
+        return (index.h(index.Host, { key: 'b2cdeee0fa67ff142e334d2eec97cd66b8abb924', class: "carrosel-item" }, index.h("bds-theme-provider", { key: '5def007586300b1653a3e97f35447ca533153b52', theme: this.theme, class: "carrosel-item-frame", style: { background: this.bgColor } }, this.bgImage && (index.h("bds-image", { key: 'fd62ba3c35cb8b23bc4c1a6d52a4e28d88b09aa8', class: "image-bg", alt: "Example of a image", width: "100%", height: "100%", brightness: this.bgImageBrightness, "object-fit": "cover", src: this.bgImage })), index.h("slot", { key: '6805f62b10ba89018f2f3fe3e9a041f7423bd8f5' }))));
     }
 };
 BdsCarouselItem.style = carouselItemCss();

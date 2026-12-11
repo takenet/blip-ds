@@ -37,7 +37,7 @@ const UaiAccordionGroup = class {
         itemsOf(this.el).forEach((item, index) => item.reciveNumber(index));
     }
     render() {
-        return (h(Host, { key: '36d919e937f0bd496a45fff1e615e31cbac68e58' }, h("slot", { key: '94987834532f9e59912aecb297c2d4a69dc5a7f2' })));
+        return (h(Host, { key: 'c465010cb9ca544240ec2b4fb95c7af1010cb9b8' }, h("slot", { key: '5e72ca79e30199e072ec91e57016cde7e8157c13' })));
     }
     get el() { return getElement(this); }
     static get watchers() { return {

@@ -11,10 +11,10 @@ export class BdsMenuSeparation {
         this.size = null;
     }
     render() {
-        return (h("div", { key: '44f17bb5d6cb709e495b303c6bf66fb05cd33482', class: {
+        return (h("div", { key: '7d870be789787dec4e7dd91408b7d3b5de63dbd9', class: {
                 menuseparation: true,
                 [`menuseparation__${this.size}`]: true,
-            } }, this.value && (h("bds-typo", { key: '35c0b700f511ace2c356861703a3721b85c03c3b', class: "title-item", variant: "fs-10", tag: "span" }, this.value)), h("div", { key: '6272eccea9e76ce2a136a18ca911d2de9c7ca983', class: "dividor-item" })));
+            } }, this.value && (h("bds-typo", { key: '26fb0de927668e8c890e325016a7b62396caee64', class: "title-item", variant: "fs-10", tag: "span" }, this.value)), h("div", { key: 'ce3f0903b54485b7b176c3d58bcd7c12da8209e0', class: "dividor-item" })));
     }
     static get is() { return "bds-menu-separation"; }
     static get encapsulation() { return "shadow"; }

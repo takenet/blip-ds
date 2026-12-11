@@ -1,7 +1,7 @@
 import { Host, h } from "@stencil/core";
 import { isTag } from "../../utils/tag-name";
 import { NavTreeNode } from "./uai-nav-tree-header";
-import { handleTreeKey, syncTabStops } from "./uai-nav-tree-keyboard";
+import { handleTreeKey, prefersReducedMotion, syncTabStops } from "./uai-nav-tree-keyboard";
 /**
  * A node inside a uai-nav-tree (the 1:1 migration of bds-nav-tree-item), indented with a guide line (border-width/default, border/default) aligned with
  * the parent's icon. It can hold its own uai-nav-tree-item children. Use for the pages of a section; pair with
@@ -40,6 +40,8 @@ export class UaiNavTreeItem {
         this.iconOnly = false;
         /** A › chevron at the end, for an item that opens a subpanel. Avoid it with children. */
         this.hasSubpanel = false;
+        /** The children finished opening: nothing is clipped any more (with reduced motion, at once). */
+        this.settled = false;
         this.handler = () => {
             if (!this.loading && !this.disable) {
                 if (this.navTreeParent && this.navTreeParent.collapse == 'single' && this.itensElement) {
@@ -73,6 +75,7 @@ export class UaiNavTreeItem {
         this.isOpen = !this.isOpen;
     }
     isOpenChanged(value) {
+        this.settled = Boolean(value) && prefersReducedMotion();
         this.uaiToogleChange.emit({ value: value, element: this.element });
     }
     componentWillLoad() {
@@ -107,7 +110,14 @@ export class UaiNavTreeItem {
         return index === siblings.length - 1 ? 'last' : 'middle';
     }
     render() {
-        return (h(Host, { key: '8f0c69c8815ebf635fafb6632d4008bad69a851a', "data-guide": this.guide }, h("span", { key: '101c7d2d9c332eef0c629256c47bd107fe86851b', class: "guide-wrap", "aria-hidden": "true" }, h("span", { key: 'a86c60ccafbd9875c5f61403ec33e0b5048e88d7', class: "guide" })), h(NavTreeNode, { key: '2ffb46daa44c94014b0162024cdc1e26a90093f8', level: "item", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen && this.navTreeChild, selected: this.selected, highlighted: this.isOpen && !this.navTreeChild, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: '40d68d708ac7b4ddc1aff6b2d1126b9dc3b364a3', class: { children: true, 'children--open': this.isOpen }, role: "group", hidden: !this.isOpen }, h("slot", { key: '0d5c4c61f33c47ce278888236115edea7fd3adaa' }))))));
+        return (h(Host, { key: '543b9f11ca10cee55f26cf6f3f01a5aed6e2b754', "data-guide": this.guide }, h("span", { key: '91720dc6c6f73788271ca1849dea8102ade017ee', class: "guide-wrap", "aria-hidden": "true" }, h("span", { key: '9b30ca5cd9b7597fd20f304369d8f675c7a04cd4', class: "guide" })), h(NavTreeNode, { key: 'f96f53f8db411159ca6035839cc142303c6afd6c', level: "item", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen && this.navTreeChild, selected: this.selected, highlighted: this.isOpen && !this.navTreeChild, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: '6975892a1d32bbe8305752b1ce9737dade56ed81', class: {
+                children: true,
+                'children--open': this.isOpen,
+                'children--settled': this.isOpen && this.settled,
+            }, role: "group", inert: !this.isOpen, onTransitionEnd: (event) => {
+                if (event.target === event.currentTarget && event.propertyName === 'grid-template-rows')
+                    this.settled = this.isOpen;
+            } }, h("div", { key: '90e616a264b5bfd6c5e23a8238fdfb660c44b9dc', class: "children__inner" }, h("slot", { key: '96256c2cd4a6ac5264fafc0ec4b404f2338e3651' })))))));
     }
     static get is() { return "uai-nav-tree-item"; }
     static get encapsulation() { return "shadow"; }
@@ -393,7 +403,8 @@ export class UaiNavTreeItem {
     }
     static get states() {
         return {
-            "navTreeChild": {}
+            "navTreeChild": {},
+            "settled": {}
         };
     }
     static get events() {

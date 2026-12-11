@@ -1,1 +1,1 @@
-import{U as o,d as s}from"./p-BvDXE4cE.js";const p=o,r=s;export{p as UaiTypo,r as defineCustomElement}
+import{U as o,d as s}from"./p-CGF-tSco.js";const t=o,p=s;export{t as UaiTypo,p as defineCustomElement}

@@ -12,13 +12,8 @@ export const NavTreeNode = (props, children) => {
     const blocked = props.disable || props.loading;
     const Tag = props.href && !blocked ? 'a' : 'div';
     const linkProps = Tag === 'a' ? { href: props.href, target: props.target, tabindex: '-1' } : {};
-    const chevron = props.hasChildren
-        ? props.isOpen
-            ? 'arrow-up'
-            : 'arrow-down'
-        : props.hasSubpanel
-            ? 'arrow-right'
-            : null;
+    // One chevron that turns when the node opens (the CSS rotates it); › for a subpanel.
+    const chevron = props.hasChildren ? 'arrow-down' : props.hasSubpanel ? 'arrow-right' : null;
     const header = (h(Tag, Object.assign({}, linkProps, { ref: props.headerRef, part: "header", class: {
             header: true,
             [`header--${props.level}`]: true,

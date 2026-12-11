@@ -57,6 +57,8 @@ export declare class UaiNavTree {
     open(): Promise<void>;
     /** Closes the node. */
     close(): Promise<void>;
+    /** The children finished opening: nothing is clipped any more (with reduced motion, at once). */
+    settled: boolean;
     protected isOpenChanged(value?: boolean): void;
     componentWillLoad(): void;
     private get compact();

@@ -42,11 +42,11 @@ export class BdsAlert {
             document.removeEventListener('keydown', this.listener, false);
     }
     render() {
-        return (h("div", { key: '9fefb96648784dc3dcffa531099d7c106898bb96', class: {
+        return (h("div", { key: '56656b7f53a51e0a585a26c72e439fa888bab6e5', class: {
                 alert__dialog: true,
                 'alert__dialog--open': this.open,
                 [`alert__dialog--${this.position}`]: true,
-            } }, h("div", { key: '928c416f7065cc04b0cb15066f3f78e86d4d89d9', class: "alert", "data-test": this.dataTest }, h("slot", { key: 'b2562323b11500afc250e6ff0b6eabaf70b7e915' }))));
+            } }, h("div", { key: '543aaf06954872e6798ec86e38315ce33efc65dc', class: "alert", "data-test": this.dataTest }, h("slot", { key: '6fbc37a0b438207854c6520c8713813658c5433d' }))));
     }
     static get is() { return "bds-alert"; }
     static get encapsulation() { return "shadow"; }
