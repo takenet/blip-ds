@@ -73,10 +73,16 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
     cursor: progress;
   }
 
-  // Disabled: the same colors, softened by opacity/disabled.
+  // Disabled (Figma): opacity/disabled, the icon in content/disabled and the text in content/secondary.
   &--disable {
     opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
+    color: var(--uai-content-secondary, #{$uai-content-secondary});
     cursor: not-allowed;
+
+    .header__icon,
+    .header__chevron {
+      color: var(--uai-content-disabled, #{$uai-content-disabled});
+    }
 
     // No hover: the row keeps its own background (action/outline/pressed when selected).
     &:hover {
