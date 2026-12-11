@@ -13,6 +13,8 @@ var index = require('./index-JW9Yq-qX.js');
 const NavTreeNode = (props, children) => {
     const label = props.text + (props.secondaryText ? `: ${props.secondaryText}` : '');
     const blocked = props.disable || props.loading;
+    // The text is regular, and medium on the selected row (owner), on both levels.
+    const marked = props.selected || Boolean(props.highlighted);
     const Tag = props.href && !blocked ? 'a' : 'div';
     const linkProps = Tag === 'a' ? { href: props.href, target: props.target, tabindex: '-1' } : {};
     // One chevron that turns when the node opens (the CSS rotates it); › for a subpanel.
@@ -21,11 +23,11 @@ const NavTreeNode = (props, children) => {
             header: true,
             [`header--${props.level}`]: true,
             'header--open': props.isOpen,
-            'header--selected': props.selected || Boolean(props.highlighted),
+            'header--selected': marked,
             'header--loading': props.loading,
             'header--disable': props.disable,
             'header--icon-only': props.iconOnly,
-        }, "data-test": props.dataTest, onClick: props.onActivate }), props.loading ? (index.h("span", { class: "header__spinner", "aria-hidden": "true" })) : (props.icon && (index.h("uai-icon", { class: "header__icon", size: "medium", name: props.icon, theme: "outline", "aria-hidden": "true" }))), !props.iconOnly && (index.h("span", { class: "header__text" }, index.h("uai-typo", { class: "header__title", variant: "body-base", bold: "medium", tag: "span", margin: false, "no-wrap": true }, props.text), props.secondaryText && (index.h("uai-typo", { class: "header__subtitle", variant: "body-sm", tag: "span", margin: false, "no-wrap": true }, props.secondaryText)))), !props.iconOnly && (index.h("span", { class: "header__content" }, index.h("slot", { name: "header-content" }))), !props.iconOnly && chevron && (index.h("uai-icon", { class: "header__chevron", size: "small", name: chevron, "aria-hidden": "true" }))));
+        }, "data-test": props.dataTest, onClick: props.onActivate }), props.loading ? (index.h("span", { class: "header__spinner", "aria-hidden": "true" })) : (props.icon && (index.h("uai-icon", { class: "header__icon", size: "medium", name: props.icon, theme: "outline", "aria-hidden": "true" }))), !props.iconOnly && (index.h("span", { class: "header__text" }, index.h("uai-typo", { class: "header__title", variant: "body-base", bold: marked ? 'medium' : 'regular', tag: "span", margin: false, "no-wrap": true }, props.text), props.secondaryText && (index.h("uai-typo", { class: "header__subtitle", variant: "body-sm", tag: "span", margin: false, "no-wrap": true }, props.secondaryText)))), !props.iconOnly && (index.h("span", { class: "header__content" }, index.h("slot", { name: "header-content" }))), !props.iconOnly && chevron && (index.h("uai-icon", { class: "header__chevron", size: "small", name: chevron, "aria-hidden": "true" }))));
     return (index.h("div", { class: { node: true, 'node--icon-only': props.iconOnly }, role: "treeitem", "aria-label": label, "aria-expanded": props.hasChildren ? String(props.isOpen) : undefined, "aria-current": props.selected ? 'page' : undefined, "aria-disabled": blocked ? 'true' : undefined, "aria-busy": props.loading ? 'true' : undefined, onKeyDown: props.onKeyDown, onFocus: props.onFocus }, props.iconOnly ? (index.h("uai-tooltip", { class: "header-tooltip", position: "right-center", "tooltip-text": props.text }, header)) : (header), children));
 };
 

@@ -1,4 +1,4 @@
-System.register(["./p-DuRf6Kv_.system.js","./p-BEAvHsPP.system.js"],(function(r){"use strict";var e,n;return{setters:[function(t){e=t.a;n=t.t;r({setTagTransformer:t.a,transformTag:t.t})},function(e){r({UAI_TOAST_POSITIONS:e.U,showToast:e.s})}],execute:function(){r("scopeTags",c);var t="ds-6f4fa87d";var a={prefix:t};
+System.register(["./p-DuRf6Kv_.system.js","./p-BEAvHsPP.system.js"],(function(r){"use strict";var e,n;return{setters:[function(t){e=t.a;n=t.t;r({setTagTransformer:t.a,transformTag:t.t})},function(e){r({UAI_TOAST_POSITIONS:e.U,showToast:e.s})}],execute:function(){r("scopeTags",c);var t="ds-34cb55fb";var a={prefix:t};
 /**
              * Tag prefix of this build of blip-ds, such as `ds-1a2b3c4d`. It is a hash of the component sources, so every app on
              * the same release gets the same prefix and shares the same registered components, and different releases never clash.

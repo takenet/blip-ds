@@ -1,0 +1,34 @@
+var __spreadArray=this&&this.__spreadArray||function(e,r,a){if(a||arguments.length===2)for(var n=0,t=r.length,o;n<t;n++){if(o||!(n in r)){if(!o)o=Array.prototype.slice.call(r,0,n);o[n]=r[n]}}return e.concat(o||Array.prototype.slice.call(r))};import{h,t as transformTag}from"./index-DUwG7Zwx.js";
+/**
+ * A node of the tree: one treeitem that owns its row and, with children, its group (role="group" with the slot), so
+ * the children belong to the expandable node. The treeitem takes the focus (roving tabindex, set by syncTabStops) and
+ * carries aria-expanded (with children), aria-current="page" (selected only), aria-disabled and aria-busy.
+ *
+ * The row: icon (or the loading spinner), text and secondary text, the header-content slot and the chevron (⌄/⌃ with
+ * children, › for a subpanel). With href it is a native link, out of the tab order (the treeitem has the focus).
+ */var NavTreeNode=function(e,r){var a;var n=e.text+(e.secondaryText?": ".concat(e.secondaryText):"");var t=e.disable||e.loading;
+// The text is regular, and medium on the selected row (owner), on both levels.
+var o=e.selected||Boolean(e.highlighted);var i=e.href&&!t?"a":"div";var u=i==="a"?{href:e.href,target:e.target,tabindex:"-1"}:{};
+// One chevron that turns when the node opens (the CSS rotates it); › for a subpanel.
+var d=e.hasChildren?"arrow-down":e.hasSubpanel?"arrow-right":null;var s=h(i,Object.assign({},u,{ref:e.headerRef,part:"header",class:(a={header:true},a["header--".concat(e.level)]=true,a["header--open"]=e.isOpen,a["header--selected"]=o,a["header--loading"]=e.loading,a["header--disable"]=e.disable,a["header--icon-only"]=e.iconOnly,a),"data-test":e.dataTest,onClick:e.onActivate}),e.loading?h("span",{class:"header__spinner","aria-hidden":"true"}):e.icon&&h("uai-icon",{class:"header__icon",size:"medium",name:e.icon,theme:"outline","aria-hidden":"true"}),!e.iconOnly&&h("span",{class:"header__text"},h("uai-typo",{class:"header__title",variant:"body-base",bold:o?"medium":"regular",tag:"span",margin:false,"no-wrap":true},e.text),e.secondaryText&&h("uai-typo",{class:"header__subtitle",variant:"body-sm",tag:"span",margin:false,"no-wrap":true},e.secondaryText)),!e.iconOnly&&h("span",{class:"header__content"},h("slot",{name:"header-content"})),!e.iconOnly&&d&&h("uai-icon",{class:"header__chevron",size:"small",name:d,"aria-hidden":"true"}));return h("div",{class:{node:true,"node--icon-only":e.iconOnly},role:"treeitem","aria-label":n,"aria-expanded":e.hasChildren?String(e.isOpen):undefined,"aria-current":e.selected?"page":undefined,"aria-disabled":t?"true":undefined,"aria-busy":e.loading?"true":undefined,onKeyDown:e.onKeyDown,onFocus:e.onFocus},e.iconOnly?h("uai-tooltip",{class:"header-tooltip",position:"right-center","tooltip-text":e.text},s):s,r)};
+/** The nodes of a uai-nav-tree hierarchy: the root nodes and their items, at any depth. */var NODE_SELECTOR="uai-nav-tree, uai-nav-tree-item";
+/** The element of a node that is the treeitem: it takes the focus (one tab stop per tree, roving tabindex). */var itemOf=function(e){var r,a;return(a=(r=e===null||e===void 0?void 0:e.shadowRoot)===null||r===void 0?void 0:r.querySelector(".node"))!==null&&a!==void 0?a:null};
+/** The tree a node belongs to: its uai-nav-tree-group, or its outermost uai-nav-tree when there is no group. */function treeRootOf(e){var r=e.closest("".concat(transformTag("uai-nav-tree-group")));if(r)return r;var a=e;var n=parentNodeOf(a);while(n){a=n;n=parentNodeOf(a)}return a}
+/** The node that holds this one (its parent in the tree), if any. */function parentNodeOf(e){var r,a;return(a=(r=e.parentElement)===null||r===void 0?void 0:r.closest(NODE_SELECTOR))!==null&&a!==void 0?a:null}
+/** A node is shown when every node above it is open. */function isShown(e){var r=parentNodeOf(e);while(r){if(!r.isOpen)return false;r=parentNodeOf(r)}return true}
+/** Every node of the tree, the root included when there is no group. */function nodesOf(e){var r=Array.from(e.querySelectorAll(NODE_SELECTOR));return e.matches(NODE_SELECTOR)?__spreadArray([e],r,true):r}
+/** The nodes the keyboard reaches, in reading order: the shown ones that are not disabled. */function visibleNodes(e){return nodesOf(treeRootOf(e)).filter((function(e){return isShown(e)&&!e.disable}))}
+/** The first child the keyboard reaches (shown and not disabled), if any. */function firstChildOf(e){var r;return(r=visibleNodes(e).find((function(r){return parentNodeOf(r)===e})))!==null&&r!==void 0?r:null}
+/**
+ * The one tab stop of a tree (roving tabindex): the selected node when it is reachable, else the node that had the
+ * focus last, else the first reachable node. Every other treeitem gets tabindex -1.
+ */function syncTabStops(e,r){var a;var n=treeRootOf(e);var t=nodesOf(n);var o=visibleNodes(e);var i=t.find((function(e){var r;return((r=itemOf(e))===null||r===void 0?void 0:r.getAttribute("tabindex"))==="0"}));var u=r&&o.includes(r)&&r||o.find((function(e){return e.selected}))||i&&o.includes(i)&&i||o[0];for(var d=0,s=t;d<s.length;d++){var f=s[d];(a=itemOf(f))===null||a===void 0?void 0:a.setAttribute("tabindex",f===u?"0":"-1")}}
+/** Moves the focus (and the tab stop) to a node; never to a disabled or hidden one. */function focusNode(e){var r;if(!e||!visibleNodes(e).includes(e))return;syncTabStops(e,e);(r=itemOf(e))===null||r===void 0?void 0:r.focus()}
+/**
+ * WAI-ARIA tree keys: ↑/↓ move between the reachable nodes, Home/End go to the first and the last, → opens a closed
+ * parent (not while it loads) or enters its first reachable child, ← closes an open parent or goes up to its parent.
+ * Returns true when the key was handled. Enter and Space (activation) stay with the node.
+ */function handleTreeKey(e,r,a,n,t){var o=visibleNodes(r);var i=o.indexOf(r);switch(e.key){case"ArrowDown":focusNode(o[i+1]);return true;case"ArrowUp":focusNode(o[i-1]);return true;case"Home":focusNode(o[0]);return true;case"End":focusNode(o[o.length-1]);return true;case"ArrowRight":if(!a)return false;if(!r.isOpen){
+// Loading: the node does not open by the keyboard either (it is aria-disabled while it loads).
+if(!n)t(true)}else focusNode(firstChildOf(r));return true;case"ArrowLeft":if(a&&r.isOpen&&!n){t(false);return true}focusNode(parentNodeOf(r));return true;default:return false}}
+/** The person asked for less motion: the opening does not animate (and nothing waits for it). */var prefersReducedMotion=function(){var e;return typeof window!=="undefined"&&Boolean((e=window.matchMedia)===null||e===void 0?void 0:e.call(window,"(prefers-reduced-motion: reduce)").matches)};export{NavTreeNode as N,handleTreeKey as h,prefersReducedMotion as p,syncTabStops as s};
