@@ -23,7 +23,9 @@
 */
 :host {
   display: block;
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
 }
 
 :host([hidden]) {
@@ -125,7 +127,7 @@
 }
 
 .header__chevron {
-  transition: transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
+  transition: transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
 }
 @media (prefers-reduced-motion: reduce) {
   .header__chevron {

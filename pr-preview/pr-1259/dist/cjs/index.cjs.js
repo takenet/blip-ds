@@ -3,7 +3,7 @@
 var index = require('./index-JW9Yq-qX.js');
 var uaiToast = require('./uai-toast-BcPOdDHw.js');
 
-const prefix = "ds-12354632";
+const prefix = "ds-6f4fa87d";
 var scope = {
 	prefix: prefix
 };
