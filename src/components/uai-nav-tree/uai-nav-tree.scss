@@ -20,8 +20,8 @@ $icon-size: var(--uai-sizing-md, #{$uai-sizing-md});
   align-items: center;
   gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
   width: 100%;
-  min-height: var(--uai-sizing-2xl, #{$uai-sizing-2xl});
-  padding: var(--uai-spacing-2xs, #{$uai-spacing-2xs}) $header-padding-x;
+  // Height from the content (owner): spacing/xs above and below, spacing/sm at the sides.
+  padding: var(--uai-spacing-xs, #{$uai-spacing-xs}) $header-padding-x;
   border-radius: var(--uai-radius-md, #{$uai-radius-md});
   // Default text and icon in content/primary (owner, item 414); the secondary text stays content/secondary.
   color: var(--uai-content-primary, #{$uai-content-primary});
@@ -59,11 +59,11 @@ $icon-size: var(--uai-sizing-md, #{$uai-sizing-md});
     }
   }
 
-  // Only the icon: a 40×40 square.
+  // Only the icon: spacing/xs on every side.
   &--icon-only {
     justify-content: center;
-    width: var(--uai-sizing-2xl, #{$uai-sizing-2xl});
-    padding: 0;
+    width: auto;
+    padding: var(--uai-spacing-xs, #{$uai-spacing-xs});
   }
 }
 

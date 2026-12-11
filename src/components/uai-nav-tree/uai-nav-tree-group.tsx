@@ -19,7 +19,7 @@ export class UaiNavTreeGroup {
 
   /** Interaction of the nodes: 'single' closes the others when one opens, 'multiple' keeps several open. */
   @Prop() collapse?: UaiNavTreeCollapse = 'single';
-  /** Only the icons show (40×40 each), with the text in tooltips. Use in narrow rails; the app decides when. */
+  /** Only the icons show with the text in tooltips. Use in narrow rails; the app decides when. */
   @Prop({ reflect: true }) iconOnly?: boolean = false;
   /** Accessible name of the tree. Use the name of the navigation ("Menu da solução"). */
   @Prop() treeLabel?: string = null;
