@@ -1,5 +1,0 @@
-System.register(["./p-DuRf6Kv_.system.js"],(function(t){"use strict";var e,i,a;return{setters:[function(t){e=t.r;i=t.h;a=t.H}],execute:function(){var n=function(){return":host{display:block;width:100%;min-width:0;color:var(--uai-content-primary, #242729)}.card-title__text{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"};var r=t("uai_card_title",/** @class */function(){function t(t){e(this,t);
-/**
-                     * Text rendered as the card title.
-                     * Use a concise label; pair with `UaiCardHeader`; avoid duplicating the default slot content.
-                     */this.text=""}t.prototype.render=function(){return i(a,{key:"a84052040ce703246faabe1c98ab377dff5cec07"},i("uai-typo",{key:"709d89baf57209a6b799e914ea6801274026cb30",class:"card-title__text",variant:"title",tag:"h4",bold:"medium",margin:false},this.text?this.text:i("slot",null)))};return t}());r.style=n()}}}));

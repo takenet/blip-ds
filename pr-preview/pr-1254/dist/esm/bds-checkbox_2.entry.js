@@ -114,10 +114,10 @@ const Checkbox = class {
     }
     render() {
         const styleState = this.getStyleState();
-        return (h("div", { key: '102eacba711396324d84088e519e25dc7210800d', class: {
+        return (h("div", { key: '5a37fd726ef8ae33165989f529f521968a9cb280', class: {
                 checkbox: true,
                 [styleState]: true,
-            } }, h("input", { key: '71025bee03d9a68b12c95617389aaec7185ba73a', type: "checkbox", ref: this.refNativeInput, id: this.checkBoxId, name: this.name, onClick: (ev) => this.onClick(ev), checked: this.checked, disabled: this.disabled, "data-test": this.dataTest }), h("label", { key: '9eafc606c894f1674038edb052285db2abee0984', class: "checkbox__label", htmlFor: this.checkBoxId }, h("div", { key: '57d9ccce4dbce4a1ca82c3d05fa7130d047300d1', class: "checkbox__icon", tabindex: "0", onKeyDown: this.handleKeyDown.bind(this) }, h("bds-icon", { key: '052a647ac528604a79b513a3124bdf23aed8e810', class: "checkbox__icon__svg", size: "x-small", name: this.getIconName(), color: "inherit" })), this.label && (h("bds-typo", { key: 'f21b6d728b85f23158c0fe66d61cdf49e6e4ed6e', class: "checkbox__text", variant: "fs-14", tag: "span" }, this.label)))));
+            } }, h("input", { key: 'c780b634a1cda3ab25652ed035bdc2ed6f32060d', type: "checkbox", ref: this.refNativeInput, id: this.checkBoxId, name: this.name, onClick: (ev) => this.onClick(ev), checked: this.checked, disabled: this.disabled, "data-test": this.dataTest }), h("label", { key: '3323a65a80ae6aafbbad82f69622bd411d005dd8', class: "checkbox__label", htmlFor: this.checkBoxId }, h("div", { key: '4f19220c1cffc243ac4f058edcc05cd318dab5fc', class: "checkbox__icon", tabindex: "0", onKeyDown: this.handleKeyDown.bind(this) }, h("bds-icon", { key: 'c949e13ee28d69d9172e2c15cd34eabe8a7ee08b', class: "checkbox__icon__svg", size: "x-small", name: this.getIconName(), color: "inherit" })), this.label && (h("bds-typo", { key: 'dbfdcc225beb3d6cc6bcf79c2579bc7edd278fe6', class: "checkbox__text", variant: "fs-14", tag: "span" }, this.label)))));
     }
 };
 Checkbox.style = checkboxCss();

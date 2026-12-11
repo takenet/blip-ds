@@ -435,10 +435,18 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-accordion-header.entry.js').then(processMod, consoleError);
+                case 'uai-action-bar':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-action-bar.entry.js').then(processMod, consoleError);
                 case 'uai-autocomplete':
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-autocomplete.entry.js').then(processMod, consoleError);
+                case 'uai-avatar-group':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-avatar-group.entry.js').then(processMod, consoleError);
                 case 'uai-banner':
                     return import(
                       /* webpackMode: "lazy" */
@@ -487,6 +495,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-dialog.entry.js').then(processMod, consoleError);
+                case 'uai-divider':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-divider.entry.js').then(processMod, consoleError);
                 case 'uai-emoji':
                     return import(
                       /* webpackMode: "lazy" */
@@ -503,10 +515,6 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-icon-box.entry.js').then(processMod, consoleError);
-                case 'uai-icon-button':
-                    return import(
-                      /* webpackMode: "lazy" */
-                      './uai-icon-button.entry.js').then(processMod, consoleError);
                 case 'uai-input-chips':
                     return import(
                       /* webpackMode: "lazy" */
@@ -651,6 +659,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-textarea.entry.js').then(processMod, consoleError);
+                case 'uai-textarea-ai':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-textarea-ai.entry.js').then(processMod, consoleError);
                 case 'uai-theme-provider':
                     return import(
                       /* webpackMode: "lazy" */
@@ -707,6 +719,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-dropdown.entry.js').then(processMod, consoleError);
+                case 'uai-icon-button':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-icon-button.entry.js').then(processMod, consoleError);
                 case 'uai-list-item':
                     return import(
                       /* webpackMode: "lazy" */
@@ -731,10 +747,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './bds-radio_2.entry.js').then(processMod, consoleError);
-                case 'uai-avatar_5':
+                case 'uai-checkbox_4':
                     return import(
                       /* webpackMode: "lazy" */
-                      './uai-avatar_5.entry.js').then(processMod, consoleError);
+                      './uai-checkbox_4.entry.js').then(processMod, consoleError);
                 case 'uai-select':
                     return import(
                       /* webpackMode: "lazy" */
@@ -747,6 +763,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './bds-counter-text.entry.js').then(processMod, consoleError);
+                case 'uai-avatar':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-avatar.entry.js').then(processMod, consoleError);
                 case 'uai-grid':
                     return import(
                       /* webpackMode: "lazy" */

@@ -17,10 +17,10 @@ const BdsMenuSeparation = class {
         this.size = null;
     }
     render() {
-        return (index.h("div", { key: '3e6a45a459ad9e2246bce8c1e8e16a14b2b376e5', class: {
+        return (index.h("div", { key: '727c5f19dfc00e5331259aefab9ceb5dfe1a8a19', class: {
                 menuseparation: true,
                 [`menuseparation__${this.size}`]: true,
-            } }, this.value && (index.h("bds-typo", { key: '9cb91c8963debe9d9daf06720435f65549ce21cd', class: "title-item", variant: "fs-10", tag: "span" }, this.value)), index.h("div", { key: '1b5f170adbeb351af895cebfc4a4486767647200', class: "dividor-item" })));
+            } }, this.value && (index.h("bds-typo", { key: '5612df63239f1050220274c30e7c3c61b2bf2063', class: "title-item", variant: "fs-10", tag: "span" }, this.value)), index.h("div", { key: 'efe742133ac8d6971974d0f9c2c8c22928b0e1dc', class: "dividor-item" })));
     }
 };
 BdsMenuSeparation.style = menuSeparationCss();

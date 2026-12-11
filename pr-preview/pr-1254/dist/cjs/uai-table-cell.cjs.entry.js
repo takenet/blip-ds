@@ -13,7 +13,7 @@ const UaiTableCell = class {
         this.sticky = null;
     }
     render() {
-        return (index.h(index.Host, { key: '890d4182c5148fa0649a1e42922de5dcef1ffc1a', role: "cell" }, index.h("uai-typo", { key: '387fee377823c9e00f27682af41e681e368c1a20', tag: "span", variant: "body-base", margin: false }, index.h("slot", { key: 'd82b4903252935cfb136e17f4626e305b719ee70' }))));
+        return (index.h(index.Host, { key: '326605f0a1fd1651673e28902176a47e3a0484bc', role: "cell" }, index.h("uai-typo", { key: 'cc04a544275aa899d43856b4cce19f115e34edff', tag: "span", variant: "body-base", margin: false }, index.h("slot", { key: '51662b95e7aad80586c7e695a838996b01f09eb9' }))));
     }
 };
 UaiTableCell.style = uaiTableCellCss();

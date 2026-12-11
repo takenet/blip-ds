@@ -1,1 +1,1 @@
-import{U as o,d as r}from"./p-DrynPlJ9.js";const s=o,p=r;export{s as UaiBadge,p as defineCustomElement}
+import{U as o,d as s}from"./p-BIAhqotS.js";const t=o,p=s;export{t as UaiBadge,p as defineCustomElement}

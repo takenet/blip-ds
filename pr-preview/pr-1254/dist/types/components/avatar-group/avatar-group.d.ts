@@ -1,6 +1,9 @@
 import { EventEmitter } from '../../stencil-public-runtime';
 import { AvatarDataList } from './avatar-group-interface';
 export type avatarSize = 'extra-small' | 'small' | 'standard';
+/**
+ * @deprecated Use uai-avatar-group with UaiThemeProvider for tokenized styling and micro size support.
+ */
 export declare class AvatarGroup {
     internalUsers: AvatarDataList[];
     leftoversUsers: number;
