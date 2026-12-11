@@ -17,7 +17,6 @@ const editableSource = readFileSync(new URL('./uai-input-editable.figma.ts', imp
 const checkboxSource = readFileSync(new URL('./uai-checkbox.figma.ts', import.meta.url), 'utf8');
 const radioSource = readFileSync(new URL('./uai-radio.figma.ts', import.meta.url), 'utf8');
 const switchSource = readFileSync(new URL('./uai-switch.figma.ts', import.meta.url), 'utf8');
-const sliderSource = readFileSync(new URL('./uai-slider.figma.ts', import.meta.url), 'utf8');
 
 const evaluate = (source, properties = {}, swaps = {}, instances = {}) => {
   const figma = {
@@ -1182,27 +1181,4 @@ test('skeleton, tab group, table, select, autocomplete and datepicker produce va
     assert.equal(dp.id, 'uai-datepicker');
     assert.ok(dp.example.includes('typeOfDate="period"'));
   }
-});
-
-test('slider covers every type and state with valid React', () => {
-  for (const type of ['fill', 'range', 'no-linear'])
-    for (const state of ['default', 'hover', 'focus', 'disabled']) {
-      const sl = evaluate(sliderSource, {
-        type,
-        state,
-        markers: true,
-        label: true,
-        showTooltip: true,
-        showHeader: true,
-        headerLabel: 'Temperatura',
-        valueText: type === 'range' ? '20 – 80' : '50',
-      });
-      assertJsx(sl.example);
-      assert.equal(sl.id, 'uai-slider');
-      assert.equal(sl.example.includes('disabled'), state === 'disabled');
-      assert.equal(sl.example.includes('value={[20, 80]}'), type === 'range');
-      assert.equal(sl.example.includes(`type={"${type}"}`), type !== 'fill');
-      assert.ok(sl.example.includes('showHeader'));
-      assert.ok(sl.example.includes('headerLabel={"Temperatura"}'));
-    }
 });

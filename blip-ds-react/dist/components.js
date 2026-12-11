@@ -169,7 +169,6 @@ import { UaiSelectChips as UaiSelectChipsElement, defineCustomElement as defineU
 import { UaiSelectOption as UaiSelectOptionElement, defineCustomElement as defineUaiSelectOption } from "blip-ds/dist/components/uai-select-option.js";
 import { UaiSelect as UaiSelectElement, defineCustomElement as defineUaiSelect } from "blip-ds/dist/components/uai-select.js";
 import { UaiSkeleton as UaiSkeletonElement, defineCustomElement as defineUaiSkeleton } from "blip-ds/dist/components/uai-skeleton.js";
-import { UaiSlider as UaiSliderElement, defineCustomElement as defineUaiSlider } from "blip-ds/dist/components/uai-slider.js";
 import { UaiSparkline as UaiSparklineElement, defineCustomElement as defineUaiSparkline } from "blip-ds/dist/components/uai-sparkline.js";
 import { UaiStep as UaiStepElement, defineCustomElement as defineUaiStep } from "blip-ds/dist/components/uai-step.js";
 import { UaiStepper as UaiStepperElement, defineCustomElement as defineUaiStepper } from "blip-ds/dist/components/uai-stepper.js";
@@ -1770,14 +1769,6 @@ export const UaiSkeleton = createComponent({
     react: React,
     events: {},
     defineCustomElement: defineUaiSkeleton,
-    transformTag
-});
-export const UaiSlider = createComponent({
-    tagName: 'uai-slider',
-    elementClass: UaiSliderElement,
-    react: React,
-    events: { onUaiChange: 'uaiChange' },
-    defineCustomElement: defineUaiSlider,
     transformTag
 });
 export const UaiSparkline = createComponent({
