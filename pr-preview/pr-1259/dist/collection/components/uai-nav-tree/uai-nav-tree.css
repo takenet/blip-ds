@@ -83,7 +83,12 @@
 }
 .header--disable {
   opacity: var(--uai-opacity-disabled, 0.5);
+  color: var(--uai-content-secondary, #5f676d);
   cursor: not-allowed;
+}
+.header--disable .header__icon,
+.header--disable .header__chevron {
+  color: var(--uai-content-disabled, #848e94);
 }
 .header--disable:hover {
   background-color: transparent;
