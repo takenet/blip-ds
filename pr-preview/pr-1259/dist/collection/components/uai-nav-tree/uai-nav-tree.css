@@ -179,7 +179,7 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
+  transition: grid-template-rows var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), margin-block-start var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
 }
 @media (prefers-reduced-motion: reduce) {
   .children {
@@ -253,8 +253,8 @@
   gap: var(--uai-spacing-3xs, 0.125rem);
 }
 
-:host(:not([data-guide])) .children__inner {
-  padding-block-start: var(--uai-spacing-3xs, 0.125rem);
+:host(:not([data-guide])) .children--open {
+  margin-block-start: var(--uai-spacing-3xs, 0.125rem);
 }
 
 .header__chevron--subpanel {
