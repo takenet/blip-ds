@@ -230,4 +230,23 @@ describe('uai-nav-tree accessibility (browser)', () => {
       await page.evaluate(() => Boolean(document.getElementById('a').shadowRoot.querySelector('.children slot'))),
     ).toBe(true);
   });
+
+  it('spacing/3xs between the group nodes, with the branch closed or open; open, also between the row and its children', async () => {
+    const page = await create(`<div style="width:300px"><uai-nav-tree-group>
+      <uai-nav-tree id="c" text="Campanhas"><uai-nav-tree-item text="A"></uai-nav-tree-item></uai-nav-tree>
+      <uai-nav-tree id="a" text="Atendimento" is-open><uai-nav-tree-item text="Filas"></uai-nav-tree-item></uai-nav-tree>
+      <uai-nav-tree id="m" text="Monitor"></uai-nav-tree>
+    </uai-nav-tree-group></div>`);
+    const gaps = await page.evaluate(() => {
+      const box = (id: string) => document.getElementById(id).getBoundingClientRect();
+      const row = document.getElementById('a').shadowRoot.querySelector('.header').getBoundingClientRect();
+      const child = document.getElementById('a').querySelector('uai-nav-tree-item').getBoundingClientRect();
+      return [
+        Math.round(box('a').top - box('c').bottom),
+        Math.round(child.top - row.bottom),
+        Math.round(box('m').top - box('a').bottom),
+      ];
+    });
+    expect(gaps).toEqual([2, 2, 2]);
+  });
 });

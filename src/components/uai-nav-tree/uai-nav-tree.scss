@@ -183,7 +183,7 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 0fr;
   opacity: 0;
-  @include uai-transition((grid-template-rows, opacity), moderate);
+  @include uai-transition((grid-template-rows, opacity, margin-block-start), moderate);
 
   &--open {
     grid-template-rows: 1fr;
@@ -265,10 +265,10 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
   gap: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
 }
 
-// Level 1: spacing/3xs between the node's row and its children (owner, Figma 5298-3172), inside the area that opens, so
-// a closed node takes no extra space. The items inside a branch keep gap 0, so the guide line never breaks.
-:host(:not([data-guide])) .children__inner {
-  padding-block-start: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
+// Level 1: spacing/3xs between the node's row and its children only while open (owner, Figma 5298-3172); closed, 0,
+// so the next node stays spacing/3xs away. The margin moves with the opening. The items inside a branch keep gap 0.
+:host(:not([data-guide])) .children--open {
+  margin-block-start: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
 }
 
 // The › of a subpanel stays content/secondary; the open/close chevron is content/primary.
