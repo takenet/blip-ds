@@ -68,6 +68,8 @@ without the FontFace API.
  - [uai-list-item](../uai-list-item)
  - [uai-modal](../uai-modal)
  - [uai-modal-close-button](../uai-modal-close-button)
+ - [uai-nav-tree](../uai-nav-tree)
+ - [uai-nav-tree-item](../uai-nav-tree)
  - [uai-select](../uai-select)
  - [uai-select-chips](../uai-select-chips)
  - [uai-step](../uai-step)
@@ -105,6 +107,8 @@ graph TD;
   uai-list-item --> uai-icon
   uai-modal --> uai-icon
   uai-modal-close-button --> uai-icon
+  uai-nav-tree --> uai-icon
+  uai-nav-tree-item --> uai-icon
   uai-select --> uai-icon
   uai-select-chips --> uai-icon
   uai-step --> uai-icon

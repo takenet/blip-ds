@@ -2,6 +2,9 @@ import { Component, Host, Element, State, Prop, h, EventEmitter, Event, Method }
 
 export type collapses = 'single' | 'multiple';
 
+/**
+ * @deprecated Use uai-nav-tree-group with UaiThemeProvider for tokenized styling.
+ */
 @Component({
   tag: 'bds-nav-tree-group',
   styleUrl: 'nav-tree.scss',

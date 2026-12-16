@@ -474,9 +474,9 @@ export const WAVE_4: ComponentEntry[] = [
   },
   {
     tag: 'bds-nav-tree',
-    name: 'Nav Tree',
-    primaryStory: 'components-nav-tree--properties',
-    stories: [{ storyId: 'components-nav-tree--properties', label: 'Properties' }],
+    name: '[deprecated] Nav Tree',
+    primaryStory: 'bds-components-deprecated-nav-tree--properties',
+    stories: [{ storyId: 'bds-components-deprecated-nav-tree--properties', label: 'Properties' }],
   },
   {
     tag: 'bds-list',
