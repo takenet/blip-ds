@@ -1,1 +1,0 @@
-import{S as s,d as o}from"./p-BHsMscar.js";const r=s,a=o;export{r as BdsSelectOption,a as defineCustomElement}
