@@ -119,4 +119,25 @@ describe('uai-chip-tag', () => {
     expect(link.getAttribute('aria-disabled')).toBe('true');
     expect(link.getAttribute('role')).toBe('link');
   });
+
+  it('the disabled color acts disabled too: no focus, no uaiClick, the link without an address', async () => {
+    const page = await newSpecPage({ components: [UaiChipTag], html: '<uai-chip-tag clickable color="disabled">Texto</uai-chip-tag>' });
+    const button = page.root.shadowRoot.querySelector('button');
+    expect(button.hasAttribute('disabled')).toBe(true);
+    expect(button.classList.contains('chip--inactive')).toBe(true);
+    const spy = jest.fn();
+    page.root.addEventListener('uaiClick', spy);
+    button.dispatchEvent(new MouseEvent('click'));
+    await page.waitForChanges();
+    expect(spy).not.toHaveBeenCalled();
+    const link = await newSpecPage({ components: [UaiChipTag], html: '<uai-chip-tag href="/a" color="disabled">Texto</uai-chip-tag>' });
+    const anchor = link.root.shadowRoot.querySelector('a');
+    expect(anchor.getAttribute('href')).toBeNull();
+    expect(anchor.getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('takes its accessible name from the aria-label attribute', async () => {
+    const page = await newSpecPage({ components: [UaiChipTag], html: '<uai-chip-tag clickable aria-label="Ir para B">B</uai-chip-tag>' });
+    expect(page.root.shadowRoot.querySelector('button').getAttribute('aria-label')).toBe('Ir para B');
+  });
 });

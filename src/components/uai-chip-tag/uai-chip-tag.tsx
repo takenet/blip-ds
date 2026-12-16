@@ -59,13 +59,18 @@ export class UaiChipTag {
   @Prop({ reflect: true }) disabled?: boolean = false;
 
   /** Accessible name of the action, when the text alone does not say where it goes. Only with clickable or href. */
-  @Prop() ariaLabel?: string = null;
+  @Prop({ attribute: 'aria-label' }) ariaLabel: string = null;
 
   /** Emitted when the clickable chip (or link) is activated by a click, Enter or Space. Not emitted while disabled. */
   @Event() uaiClick: EventEmitter<MouseEvent>;
 
+  /** Disabled by the prop or by the disabled color: it looks disabled, so it acts disabled (no focus, no uaiClick). */
+  private get inactive(): boolean {
+    return this.disabled || this.resolveColor() === 'disabled';
+  }
+
   private handleClick = (ev: MouseEvent): void => {
-    if (this.disabled) {
+    if (this.inactive) {
       ev.preventDefault();
       ev.stopPropagation();
       return;
@@ -102,13 +107,14 @@ export class UaiChipTag {
     const isMd = size === 'md';
 
     const interactive = this.clickable || !!this.href;
+    const inactive = this.inactive;
     const classes = {
       chip: true,
       [`chip--${color}`]: true,
       [`chip--variant-${variant}`]: true,
       [`chip--size-${size}`]: true,
       'chip--interactive': interactive,
-      'chip--inactive': interactive && this.disabled,
+      'chip--inactive': interactive && inactive,
     };
     const content = [
       this.icon && <uai-icon class="chip__icon" size={isMd ? 'small' : 'x-small'} name={this.icon} />,
@@ -132,11 +138,11 @@ export class UaiChipTag {
           <a
             class={classes}
             part="chip"
-            href={this.disabled ? undefined : this.href}
-            target={this.disabled ? undefined : this.target || undefined}
-            rel={this.disabled ? undefined : rel}
-            role={this.disabled ? 'link' : undefined}
-            aria-disabled={this.disabled ? 'true' : undefined}
+            href={inactive ? undefined : this.href}
+            target={inactive ? undefined : this.target || undefined}
+            rel={inactive ? undefined : rel}
+            role={inactive ? 'link' : undefined}
+            aria-disabled={inactive ? 'true' : undefined}
             aria-label={this.ariaLabel || undefined}
             data-test={this.dataTest}
             onClick={this.handleClick}
@@ -154,7 +160,7 @@ export class UaiChipTag {
             class={classes}
             part="chip"
             type="button"
-            disabled={this.disabled}
+            disabled={inactive}
             aria-label={this.ariaLabel || undefined}
             data-test={this.dataTest}
             onClick={this.handleClick}

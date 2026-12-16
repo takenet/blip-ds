@@ -1354,7 +1354,7 @@ export const UaiChipTag = createComponent({
     tagName: 'uai-chip-tag',
     elementClass: UaiChipTagElement,
     react: React,
-    events: {},
+    events: { onUaiClick: 'uaiClick' },
     defineCustomElement: defineUaiChipTag,
     transformTag
 });
