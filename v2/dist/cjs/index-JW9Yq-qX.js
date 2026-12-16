@@ -587,6 +587,18 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
                         /* webpackMode: "lazy" */
                         './uai-modal-close-button.cjs.entry.js')); }).then(processMod, consoleError);
+                case 'uai-nav-tree.cjs':
+                    return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
+                        /* webpackMode: "lazy" */
+                        './uai-nav-tree.cjs.entry.js')); }).then(processMod, consoleError);
+                case 'uai-nav-tree-group.cjs':
+                    return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
+                        /* webpackMode: "lazy" */
+                        './uai-nav-tree-group.cjs.entry.js')); }).then(processMod, consoleError);
+                case 'uai-nav-tree-item.cjs':
+                    return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
+                        /* webpackMode: "lazy" */
+                        './uai-nav-tree-item.cjs.entry.js')); }).then(processMod, consoleError);
                 case 'uai-navbar.cjs':
                     return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
                         /* webpackMode: "lazy" */
@@ -771,10 +783,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
                         /* webpackMode: "lazy" */
                         './bds-radio_2.cjs.entry.js')); }).then(processMod, consoleError);
-                case 'uai-checkbox_4.cjs':
+                case 'uai-checkbox_3.cjs':
                     return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
                         /* webpackMode: "lazy" */
-                        './uai-checkbox_4.cjs.entry.js')); }).then(processMod, consoleError);
+                        './uai-checkbox_3.cjs.entry.js')); }).then(processMod, consoleError);
                 case 'uai-select.cjs':
                     return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
                         /* webpackMode: "lazy" */
@@ -803,6 +815,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
                         /* webpackMode: "lazy" */
                         './bds-button.cjs.entry.js')); }).then(processMod, consoleError);
+                case 'uai-tooltip.cjs':
+                    return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
+                        /* webpackMode: "lazy" */
+                        './uai-tooltip.cjs.entry.js')); }).then(processMod, consoleError);
                 case 'bds-checkbox_2.cjs':
                     return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
                         /* webpackMode: "lazy" */

@@ -11,7 +11,7 @@ const UaiTableCell = class {
         this.sticky = null;
     }
     render() {
-        return (h(Host, { key: '52419e2f52794a4753348263b9017036fb67296c', role: "cell" }, h("uai-typo", { key: '40ea800e97416419ea88ce3cf93361ea03178b3d', tag: "span", variant: "body-base", margin: false }, h("slot", { key: 'd61e1848445d7d95027da9005c9c4161c4a7eaa0' }))));
+        return (h(Host, { key: 'a4dae776764f2093d1b814b8b740ac2b6a045a17', role: "cell" }, h("uai-typo", { key: '6e3b925b7a0705a1c6ed9f5c6735b157eeae00bd', tag: "span", variant: "body-base", margin: false }, h("slot", { key: '59068fa4987c84b2513b62fdb1fa3054b490d547' }))));
     }
 };
 UaiTableCell.style = uaiTableCellCss();

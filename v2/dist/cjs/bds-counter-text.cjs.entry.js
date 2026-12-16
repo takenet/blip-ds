@@ -34,11 +34,11 @@ const CounterText = class {
     render() {
         const state = this.getState();
         const actualLength = this.getActualLength();
-        return (index.h("div", { key: '1385bb01905ec9dc70d2effd3436e1116373dda3', class: {
+        return (index.h("div", { key: '4f81ac2c01f172907158e7fa416c0eef64370389', class: {
                 'counter-text': true,
                 'counter-text--active': this.active,
                 [`counter-text--${state}`]: true,
-            } }, index.h("bds-typo", { key: '618e4ea5ba39d490b44f3c284468a1a9f6b6b5fb', variant: "fs-10" }, actualLength)));
+            } }, index.h("bds-typo", { key: 'c373a0173cfa2dc8d434b6ffe0542d145d2afd97', variant: "fs-10" }, actualLength)));
     }
 };
 CounterText.style = counterTextCss();

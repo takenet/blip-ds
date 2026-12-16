@@ -34,7 +34,7 @@ const BdsLoading = class {
         this.setSvgContent();
     }
     render() {
-        return (h(Host, { key: '007b03700a0ee54cc1491a815183170b2dafa045' }, h("div", { key: '04167d2742a89caa8f05adfc3d208f1637e40a56', class: "loading-container", "data-test": this.dataTest }, h("div", { key: 'e86b6a996416ad21d8aef567753e32eb357ed266', class: { page_loading: true }, innerHTML: this.svgContent }))));
+        return (h(Host, { key: 'fd492e115b1f42129fec7505178e40025eb63ae2' }, h("div", { key: 'aca8ea3e30633b08393d5e117824cd9eaa9b1e72', class: "loading-container", "data-test": this.dataTest }, h("div", { key: 'af54d5785f872bfcbe8e2ea5ac6fdd842672a691', class: { page_loading: true }, innerHTML: this.svgContent }))));
     }
 };
 BdsLoading.style = loadingPageCss();

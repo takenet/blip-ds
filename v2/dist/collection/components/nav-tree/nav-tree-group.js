@@ -1,4 +1,7 @@
 import { Host, h } from "@stencil/core";
+/**
+ * @deprecated Use uai-nav-tree-group with UaiThemeProvider for tokenized styling.
+ */
 export class NavTreeGroup {
     constructor() {
         this.itemsElement = null;
@@ -40,7 +43,7 @@ export class NavTreeGroup {
         }
     }
     render() {
-        return (h(Host, { key: 'ae54130d5b6d060f9617f94808b1674d0bb3a879' }, h("slot", { key: 'cfd373c2176dc112d38f18b1b90a8f56af92e020' })));
+        return (h(Host, { key: '1f1d60c29dce49b7b99ede96adc28a204d9ca5a7' }, h("slot", { key: 'fc1c03982904adc3c3943c832e2d87b75794855a' })));
     }
     static get is() { return "bds-nav-tree-group"; }
     static get encapsulation() { return "shadow"; }

@@ -1,0 +1,4 @@
+System.register(["./p-DuRf6Kv_.system.js"],(function(t){"use strict";var n,e,a;return{setters:[function(t){n=t.r;e=t.h;a=t.H}],execute:function(){var s=function(){return'.bds-tab-panel{display:none;font-family:"Nunito Sans", "Carbona", "Tahoma", "Helvetica", "Arial", sans-serif;font-size:1rem;font-style:normal;font-weight:normal}.bds-tab-panel--selected{display:block}'};var f=t("bds_tab_panel",/** @class */function(){function t(t){n(this,t);
+/**
+                     * State to control if a tab panel is current active
+                     */this.isActive=false}t.prototype.handleTabChange=function(t){this.isActive=t.detail==this.group};t.prototype.render=function(){var t;return e(a,{key:"ca81358afc91a75ffd08f707d4d8732befc987f2",class:(t={"bds-tab-panel":true},t["bds-tab-panel--selected"]=this.isActive,t)},e("slot",{key:"0644fdbacf9461e825ab571c01c519a2e0cd005c"}))};return t}());f.style=s()}}}));

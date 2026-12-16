@@ -48,7 +48,7 @@ const NavTreeGroup = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: 'ae54130d5b6d060f9617f94808b1674d0bb3a879' }, index.h("slot", { key: 'cfd373c2176dc112d38f18b1b90a8f56af92e020' })));
+        return (index.h(index.Host, { key: '1f1d60c29dce49b7b99ede96adc28a204d9ca5a7' }, index.h("slot", { key: 'fc1c03982904adc3c3943c832e2d87b75794855a' })));
     }
     get element() { return index.getElement(this); }
 };
