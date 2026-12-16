@@ -23,6 +23,9 @@ export default {
     variant: { options: ['filled', 'outline'], control: 'select' },
     size: { options: ['sm', 'md'], control: 'select' },
     icon: { control: 'text' },
+    clickable: { control: 'boolean' },
+    disabled: { control: 'boolean' },
+    href: { control: 'text' },
   },
 };
 
@@ -65,5 +68,31 @@ export const WithoutIcon = () => (
         {color}
       </UaiChipTag>
     ))}
+  </div>
+);
+
+const CLICKABLE_COLORS = ['system', 'outline', 'info', 'success', 'warning', 'danger'];
+
+/** The clickable chip: an action that leads to what it names (a native button; with href, a link). Hover, press and focus by token. */
+export const Clickable = () => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--uai-spacing-md)' }}>
+      {CLICKABLE_COLORS.map((color) => (
+        <UaiChipTag key={color} clickable color={color} icon="arrow-right" onUaiClick={() => undefined}>
+          {`→ ${color}`}
+        </UaiChipTag>
+      ))}
+      <UaiChipTag clickable disabled icon="arrow-right">
+        → desabilitado
+      </UaiChipTag>
+    </div>
+    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--uai-spacing-md)' }}>
+      <UaiChipTag href="#jornada" icon="arrow-right">
+        → link
+      </UaiChipTag>
+      <UaiChipTag clickable variant="outline" color="success" size="md" icon="arrow-right">
+        → outline md
+      </UaiChipTag>
+    </div>
   </div>
 );

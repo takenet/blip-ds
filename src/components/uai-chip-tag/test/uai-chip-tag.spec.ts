@@ -68,4 +68,55 @@ describe('uai-chip-tag', () => {
     expect(chip.classList.contains('chip--variant-filled')).toBe(true);
     expect(chip.classList.contains('chip--size-sm')).toBe(true);
   });
+
+  it('without clickable or href, it stays a passive div (the same DOM as before)', async () => {
+    const page = await newSpecPage({ components: [UaiChipTag], html: '<uai-chip-tag>Texto</uai-chip-tag>' });
+    const chip = page.root.shadowRoot.querySelector('.chip');
+    expect(chip.tagName).toBe('DIV');
+    expect(chip.classList.contains('chip--interactive')).toBe(false);
+    expect(page.root.shadowRoot.querySelector('button, a')).toBeNull();
+  });
+
+  it('clickable renders a native button that emits uaiClick', async () => {
+    const page = await newSpecPage({ components: [UaiChipTag], html: '<uai-chip-tag clickable aria-label="Ir para Nascimento">→ Nascimento</uai-chip-tag>' });
+    const button = page.root.shadowRoot.querySelector('button');
+    expect(button).not.toBeNull();
+    expect(button.getAttribute('type')).toBe('button');
+    expect(button.getAttribute('part')).toBe('chip');
+    expect(button.classList.contains('chip--interactive')).toBe(true);
+    expect(button.getAttribute('aria-label')).toBe('Ir para Nascimento');
+    const spy = jest.fn();
+    page.root.addEventListener('uaiClick', spy);
+    button.click();
+    await page.waitForChanges();
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  it('disabled clickable is a disabled button with no uaiClick', async () => {
+    const page = await newSpecPage({ components: [UaiChipTag], html: '<uai-chip-tag clickable disabled>Texto</uai-chip-tag>' });
+    const button = page.root.shadowRoot.querySelector('button');
+    expect(button.hasAttribute('disabled')).toBe(true);
+    expect(button.classList.contains('chip--inactive')).toBe(true);
+    const spy = jest.fn();
+    page.root.addEventListener('uaiClick', spy);
+    button.dispatchEvent(new MouseEvent('click'));
+    await page.waitForChanges();
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  it('href renders a native link with target and rel (noopener for _blank); disabled drops the address', async () => {
+    const page = await newSpecPage({
+      components: [UaiChipTag],
+      html: '<uai-chip-tag href="/jornadas/a" target="_blank" rel="external">Jornada A</uai-chip-tag>',
+    });
+    const link = page.root.shadowRoot.querySelector('a');
+    expect(link.getAttribute('href')).toBe('/jornadas/a');
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toBe('external noopener');
+    page.root.disabled = true;
+    await page.waitForChanges();
+    expect(link.getAttribute('href')).toBeNull();
+    expect(link.getAttribute('aria-disabled')).toBe('true');
+    expect(link.getAttribute('role')).toBe('link');
+  });
 });
