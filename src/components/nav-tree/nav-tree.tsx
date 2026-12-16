@@ -3,6 +3,9 @@ import { isTag } from '../../utils/tag-name';
 
 export type collapses = 'single' | 'multiple';
 
+/**
+ * @deprecated Use uai-nav-tree with UaiThemeProvider for tokenized styling.
+ */
 @Component({
   tag: 'bds-nav-tree',
   styleUrl: 'nav-tree.scss',
