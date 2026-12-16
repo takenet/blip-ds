@@ -1,1 +1,0 @@
-import{G as s,d as o}from"./p-BdsqhGD7.js";const p=s,r=o;export{p as BdsGrid,r as defineCustomElement}

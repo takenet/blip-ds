@@ -1,1 +1,0 @@
-import{L as o,d as p}from"./p-BGPOnqpQ.js";const s=o,r=p;export{s as BdsListItem,r as defineCustomElement}

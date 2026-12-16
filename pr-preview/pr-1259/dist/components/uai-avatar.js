@@ -1,1 +1,0 @@
-import{U as o,d as s}from"./p-CYobIU_B.js";const p=o,r=s;export{p as UaiAvatar,r as defineCustomElement}

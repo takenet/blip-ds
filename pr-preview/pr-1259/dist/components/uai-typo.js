@@ -1,1 +1,0 @@
-import{U as o,d as s}from"./p-CGF-tSco.js";const t=o,p=s;export{t as UaiTypo,p as defineCustomElement}
