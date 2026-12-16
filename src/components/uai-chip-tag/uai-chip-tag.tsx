@@ -1,5 +1,6 @@
-import { Component, Host, Prop, h } from '@stencil/core';
+import { Component, Event, EventEmitter, Host, Prop, h } from '@stencil/core';
 import { warnLegacyValue } from '../../utils/deprecation';
+import { linkRel } from '../../utils/link-rel';
 
 export type UaiChipTagColor = 'system' | 'outline' | 'info' | 'success' | 'warning' | 'danger' | 'disabled';
 export type UaiChipTagVariant = 'filled' | 'outline';
@@ -10,11 +11,12 @@ const VARIANTS: readonly UaiChipTagVariant[] = ['filled', 'outline'];
 const SIZES: readonly UaiChipTagSize[] = ['sm', 'md'];
 
 /**
- * Small passive label that categorizes or tags an item. Use for short keywords or statuses;
- * pair with a text label; avoid using color alone to convey meaning or using it as an action.
+ * Small label that categorizes or tags an item. Use for short keywords or statuses; pair with a text label; avoid using
+ * color alone to convey meaning. Passive by default; with `clickable` (or `href`) it is also an action that leads to what
+ * it names (a destination, a filter): a native button (or link) inside, with the focus ring, Enter and Space, and `uaiClick`.
  *
  * @slot - The chip text.
- * @part chip - The chip container.
+ * @part chip - The chip container: a `div`, or the native `button` (clickable) or `a` (href).
  */
 @Component({
   tag: 'uai-chip-tag',
@@ -36,6 +38,45 @@ export class UaiChipTag {
 
   /** Test selector on the chip. Use for automation; pair with semantic queries. Avoid styling by it. */
   @Prop() dataTest?: string = null;
+
+  /**
+   * If true, the chip is an action: a native button inside, with the focus ring, Enter and Space, and `uaiClick`. Use when the
+   * chip leads to what it names (go to a destination, apply a filter); pair with a label that says where it goes; avoid it for
+   * passive labels and for actions that need a full button.
+   */
+  @Prop({ reflect: true }) clickable?: boolean = false;
+
+  /** Address the chip leads to: it renders a native link (`a`) and is an action too. Use for navigation; pair with the text; avoid it for in-page actions (use clickable). */
+  @Prop() href?: string = null;
+
+  /** Where the link opens, such as `_blank` for another tab. Only with href. */
+  @Prop() target?: string = null;
+
+  /** Relationship of the link to the page it leads to. Only with href; `noopener` is added with target `_blank` (any case). */
+  @Prop() rel?: string = null;
+
+  /** If true, the clickable chip (or link) is disabled: no uaiClick, no navigation, the disabled look. Only with clickable or href. */
+  @Prop({ reflect: true }) disabled?: boolean = false;
+
+  /** Accessible name of the action, when the text alone does not say where it goes. Only with clickable or href. */
+  @Prop({ attribute: 'aria-label' }) ariaLabel: string = null;
+
+  /** Emitted when the clickable chip (or link) is activated by a click, Enter or Space. Not emitted while disabled. */
+  @Event() uaiClick: EventEmitter<MouseEvent>;
+
+  /** Disabled by the prop or by the disabled color: it looks disabled, so it acts disabled (no focus, no uaiClick). */
+  private get inactive(): boolean {
+    return this.disabled || this.resolveColor() === 'disabled';
+  }
+
+  private handleClick = (ev: MouseEvent): void => {
+    if (this.inactive) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      return;
+    }
+    this.uaiClick.emit(ev);
+  };
 
   private resolveColor(): UaiChipTagColor {
     if (this.color === 'default') return 'system';
@@ -65,29 +106,75 @@ export class UaiChipTag {
     const size = this.resolveSize();
     const isMd = size === 'md';
 
+    const interactive = this.clickable || !!this.href;
+    const inactive = this.inactive;
+    const classes = {
+      chip: true,
+      [`chip--${color}`]: true,
+      [`chip--variant-${variant}`]: true,
+      [`chip--size-${size}`]: true,
+      'chip--interactive': interactive,
+      'chip--inactive': interactive && inactive,
+    };
+    const content = [
+      this.icon && <uai-icon class="chip__icon" size={isMd ? 'small' : 'x-small'} name={this.icon} />,
+      <uai-typo
+        class="chip__text"
+        tag="span"
+        variant={isMd ? 'body-base' : 'caption'}
+        bold={isMd ? 'medium' : undefined}
+        margin={false}
+        noWrap
+      >
+        <slot />
+      </uai-typo>,
+    ];
+
+    if (this.href) {
+      // A link: no address while disabled (it does not navigate, and says so).
+      const rel = linkRel(this.target, this.rel);
+      return (
+        <Host>
+          <a
+            class={classes}
+            part="chip"
+            href={inactive ? undefined : this.href}
+            target={inactive ? undefined : this.target || undefined}
+            rel={inactive ? undefined : rel}
+            role={inactive ? 'link' : undefined}
+            aria-disabled={inactive ? 'true' : undefined}
+            aria-label={this.ariaLabel || undefined}
+            data-test={this.dataTest}
+            onClick={this.handleClick}
+          >
+            {content}
+          </a>
+        </Host>
+      );
+    }
+
+    if (this.clickable) {
+      return (
+        <Host>
+          <button
+            class={classes}
+            part="chip"
+            type="button"
+            disabled={inactive}
+            aria-label={this.ariaLabel || undefined}
+            data-test={this.dataTest}
+            onClick={this.handleClick}
+          >
+            {content}
+          </button>
+        </Host>
+      );
+    }
+
     return (
       <Host>
-        <div
-          class={{
-            chip: true,
-            [`chip--${color}`]: true,
-            [`chip--variant-${variant}`]: true,
-            [`chip--size-${size}`]: true,
-          }}
-          part="chip"
-          data-test={this.dataTest}
-        >
-          {this.icon && <uai-icon class="chip__icon" size={isMd ? 'small' : 'x-small'} name={this.icon} />}
-          <uai-typo
-            class="chip__text"
-            tag="span"
-            variant={isMd ? 'body-base' : 'caption'}
-            bold={isMd ? 'medium' : undefined}
-            margin={false}
-            noWrap
-          >
-            <slot />
-          </uai-typo>
+        <div class={classes} part="chip" data-test={this.dataTest}>
+          {content}
         </div>
       </Host>
     );

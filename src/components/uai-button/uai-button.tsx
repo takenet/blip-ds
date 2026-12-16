@@ -3,6 +3,7 @@ import { colorsVariants, LoadingSpinnerVariant } from '../loading-spinner/loadin
 import { IconSize } from '../icon/icon-interface';
 import { isUaiIcon } from '../../globals/uai-icons';
 import { warnDeprecated, warnLegacyValue, warnOnce } from '../../utils/deprecation';
+import { linkRel } from '../../utils/link-rel';
 
 export type UaiButtonVariant = 'solid' | 'outline' | 'text';
 export type UaiButtonColor = 'primary' | 'content' | 'negative' | 'positive';
@@ -442,7 +443,7 @@ export class UaiButton {
     if (this.href) {
       // A link: no address while disabled or loading (it does not navigate, and says so).
       const inactive = this.disabled || this.loading;
-      const rel = this.target === '_blank' ? [this.rel, 'noopener'].filter(Boolean).join(' ') : this.rel || undefined;
+      const rel = linkRel(this.target, this.rel);
       return (
         <Host class={host}>
           <a

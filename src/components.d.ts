@@ -5048,10 +5048,21 @@ export namespace Components {
         "value": string;
     }
     /**
-     * Small passive label that categorizes or tags an item. Use for short keywords or statuses;
-     * pair with a text label; avoid using color alone to convey meaning or using it as an action.
+     * Small label that categorizes or tags an item. Use for short keywords or statuses; pair with a text label; avoid using
+     * color alone to convey meaning. Passive by default; with `clickable` (or `href`) it is also an action that leads to what
+     * it names (a destination, a filter): a native button (or link) inside, with the focus ring, Enter and Space, and `uaiClick`.
      */
     interface UaiChipTag {
+        /**
+          * Accessible name of the action, when the text alone does not say where it goes. Only with clickable or href.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * If true, the chip is an action: a native button inside, with the focus ring, Enter and Space, and `uaiClick`. Use when the chip leads to what it names (go to a destination, apply a filter); pair with a label that says where it goes; avoid it for passive labels and for actions that need a full button.
+          * @default false
+         */
+        "clickable"?: boolean;
         /**
           * Semantic color: system, outline, info, success, warning, danger or disabled. Use for status; pair with the text; avoid arbitrary colors. The legacy default value maps to system.
           * @default 'system'
@@ -5063,14 +5074,34 @@ export namespace Components {
          */
         "dataTest"?: string;
         /**
+          * If true, the clickable chip (or link) is disabled: no uaiClick, no navigation, the disabled look. Only with clickable or href.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Address the chip leads to: it renders a native link (`a`) and is an action too. Use for navigation; pair with the text; avoid it for in-page actions (use clickable).
+          * @default null
+         */
+        "href"?: string;
+        /**
           * Icon name shown before the text. Use to reinforce the meaning; pair with the text; avoid decorative icons.
          */
         "icon"?: string;
+        /**
+          * Relationship of the link to the page it leads to. Only with href; `noopener` is added with target `_blank` (any case).
+          * @default null
+         */
+        "rel"?: string;
         /**
           * Vertical density: sm (compact) or md (short). Use md when the tag stands alone or pairs with larger controls; avoid mixing sizes in the same list.
           * @default 'sm'
          */
         "size"?: UaiChipTagSize;
+        /**
+          * Where the link opens, such as `_blank` for another tab. Only with href.
+          * @default null
+         */
+        "target"?: string;
         /**
           * Visual treatment: filled (soft/solid surface) or outline (transparent surface with semantic border). Use outline for lower visual weight; pair with color; avoid mixing styles arbitrarily in one table column.
           * @default 'filled'
@@ -9524,6 +9555,10 @@ export interface UaiCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiCheckboxElement;
 }
+export interface UaiChipTagCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiChipTagElement;
+}
 export interface UaiDatepickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiDatepickerElement;
@@ -11574,11 +11609,23 @@ declare global {
         prototype: HTMLUaiCheckboxElement;
         new (): HTMLUaiCheckboxElement;
     };
+    interface HTMLUaiChipTagElementEventMap {
+        "uaiClick": MouseEvent;
+    }
     /**
-     * Small passive label that categorizes or tags an item. Use for short keywords or statuses;
-     * pair with a text label; avoid using color alone to convey meaning or using it as an action.
+     * Small label that categorizes or tags an item. Use for short keywords or statuses; pair with a text label; avoid using
+     * color alone to convey meaning. Passive by default; with `clickable` (or `href`) it is also an action that leads to what
+     * it names (a destination, a filter): a native button (or link) inside, with the focus ring, Enter and Space, and `uaiClick`.
      */
     interface HTMLUaiChipTagElement extends Components.UaiChipTag, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiChipTagElementEventMap>(type: K, listener: (this: HTMLUaiChipTagElement, ev: UaiChipTagCustomEvent<HTMLUaiChipTagElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiChipTagElementEventMap>(type: K, listener: (this: HTMLUaiChipTagElement, ev: UaiChipTagCustomEvent<HTMLUaiChipTagElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLUaiChipTagElement: {
         prototype: HTMLUaiChipTagElement;
@@ -17983,10 +18030,21 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * Small passive label that categorizes or tags an item. Use for short keywords or statuses;
-     * pair with a text label; avoid using color alone to convey meaning or using it as an action.
+     * Small label that categorizes or tags an item. Use for short keywords or statuses; pair with a text label; avoid using
+     * color alone to convey meaning. Passive by default; with `clickable` (or `href`) it is also an action that leads to what
+     * it names (a destination, a filter): a native button (or link) inside, with the focus ring, Enter and Space, and `uaiClick`.
      */
     interface UaiChipTag {
+        /**
+          * Accessible name of the action, when the text alone does not say where it goes. Only with clickable or href.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * If true, the chip is an action: a native button inside, with the focus ring, Enter and Space, and `uaiClick`. Use when the chip leads to what it names (go to a destination, apply a filter); pair with a label that says where it goes; avoid it for passive labels and for actions that need a full button.
+          * @default false
+         */
+        "clickable"?: boolean;
         /**
           * Semantic color: system, outline, info, success, warning, danger or disabled. Use for status; pair with the text; avoid arbitrary colors. The legacy default value maps to system.
           * @default 'system'
@@ -17998,14 +18056,38 @@ declare namespace LocalJSX {
          */
         "dataTest"?: string;
         /**
+          * If true, the clickable chip (or link) is disabled: no uaiClick, no navigation, the disabled look. Only with clickable or href.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Address the chip leads to: it renders a native link (`a`) and is an action too. Use for navigation; pair with the text; avoid it for in-page actions (use clickable).
+          * @default null
+         */
+        "href"?: string;
+        /**
           * Icon name shown before the text. Use to reinforce the meaning; pair with the text; avoid decorative icons.
          */
         "icon"?: string;
+        /**
+          * Emitted when the clickable chip (or link) is activated by a click, Enter or Space. Not emitted while disabled.
+         */
+        "onUaiClick"?: (event: UaiChipTagCustomEvent<MouseEvent>) => void;
+        /**
+          * Relationship of the link to the page it leads to. Only with href; `noopener` is added with target `_blank` (any case).
+          * @default null
+         */
+        "rel"?: string;
         /**
           * Vertical density: sm (compact) or md (short). Use md when the tag stands alone or pairs with larger controls; avoid mixing sizes in the same list.
           * @default 'sm'
          */
         "size"?: UaiChipTagSize;
+        /**
+          * Where the link opens, such as `_blank` for another tab. Only with href.
+          * @default null
+         */
+        "target"?: string;
         /**
           * Visual treatment: filled (soft/solid surface) or outline (transparent surface with semantic border). Use outline for lower visual weight; pair with color; avoid mixing styles arbitrarily in one table column.
           * @default 'filled'
@@ -23388,6 +23470,12 @@ declare namespace LocalJSX {
         "variant": UaiChipTagVariant;
         "size": UaiChipTagSize;
         "dataTest": string;
+        "clickable": boolean;
+        "href": string;
+        "target": string;
+        "rel": string;
+        "disabled": boolean;
+        "ariaLabel": string;
     }
     interface UaiDatepickerAttributes {
         "name": string;
@@ -24857,8 +24945,9 @@ declare module "@stencil/core" {
              */
             "uai-checkbox": LocalJSX.IntrinsicElements["uai-checkbox"] & JSXBase.HTMLAttributes<HTMLUaiCheckboxElement>;
             /**
-             * Small passive label that categorizes or tags an item. Use for short keywords or statuses;
-             * pair with a text label; avoid using color alone to convey meaning or using it as an action.
+             * Small label that categorizes or tags an item. Use for short keywords or statuses; pair with a text label; avoid using
+             * color alone to convey meaning. Passive by default; with `clickable` (or `href`) it is also an action that leads to what
+             * it names (a destination, a filter): a native button (or link) inside, with the focus ring, Enter and Space, and `uaiClick`.
              */
             "uai-chip-tag": LocalJSX.IntrinsicElements["uai-chip-tag"] & JSXBase.HTMLAttributes<HTMLUaiChipTagElement>;
             /**
