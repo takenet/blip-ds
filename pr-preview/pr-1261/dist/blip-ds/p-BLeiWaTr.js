@@ -1,0 +1,1 @@
+function n(n,o){const e="_blank"===(null!=n?n:"").trim().toLowerCase(),l=(null!=o?o:"").split(/\s+/).filter(Boolean);return e&&!l.some((n=>"noopener"===n.toLowerCase()))&&l.push("noopener"),l.length?l.join(" "):void 0}export{n as l}
