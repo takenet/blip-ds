@@ -5075,7 +5075,7 @@ export namespace Components {
          */
         "icon"?: string;
         /**
-          * Relationship of the link to the page it leads to. Only with href; `noopener` is added with target `_blank`.
+          * Relationship of the link to the page it leads to. Only with href; `noopener` is added with target `_blank` (any case).
           * @default null
          */
         "rel"?: string;
@@ -17763,7 +17763,7 @@ declare namespace LocalJSX {
          */
         "onUaiClick"?: (event: UaiChipTagCustomEvent<MouseEvent>) => void;
         /**
-          * Relationship of the link to the page it leads to. Only with href; `noopener` is added with target `_blank`.
+          * Relationship of the link to the page it leads to. Only with href; `noopener` is added with target `_blank` (any case).
           * @default null
          */
         "rel"?: string;

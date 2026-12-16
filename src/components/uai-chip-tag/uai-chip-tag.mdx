@@ -34,7 +34,7 @@ No React, importe `UaiChipTag` e `UaiThemeProvider` de `blip-ds-react/dist/compo
 
 ## Clicável
 
-Com `clickable`, o chip renderiza um `button` nativo por dentro: recebe o foco pelo Tab (com o anel `border/ring`, `border-width/thick`), é acionado por Enter e Espaço e emite `uaiClick`. Com `href` (e `target`/`rel`), renderiza um link `a`. `disabled` desliga a ação (sem `uaiClick` nem navegação). Use `ariaLabel` quando o texto não diz para onde leva.
+Com `clickable`, o chip renderiza um `button` nativo por dentro: recebe o foco pelo Tab (com o anel `border/ring`, `border-width/thick`), é acionado por Enter e Espaço e emite `uaiClick`. Com `href` (e `target`/`rel`), renderiza um link `a`, acionado por Enter (como todo link; Espaço rola a página). `disabled` desliga a ação: sem `uaiClick` nem navegação, fora da ordem do Tab e sem mudar de cor sob o ponteiro. Use `ariaLabel` quando o texto não diz para onde leva.
 
 ```jsx
 <UaiChipTag clickable color="outline" icon="arrow-right" ariaLabel="Ir para Nascimento" onUaiClick={goTo}>

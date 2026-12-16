@@ -247,12 +247,13 @@
 
 // The clickable chip (a native button or link): the same chip, an action. Each color answers the pointer and the press with
 // its tokens (the Figma UAI Core, chip-tag clickable): system with action/primary, outline with action/outline and
-// content/secondary, the feedback colors with their subtle surface under overlay/hover and overlay/pressed.
+// content/secondary, the feedback colors with their subtle surface under overlay/hover and overlay/pressed. Only an enabled
+// chip answers: disabled (the prop, or the disabled color) keeps its look under the pointer and the press.
 .chip--interactive {
   --chip-bg-hover: var(--chip-bg);
   --chip-bg-pressed: var(--chip-bg);
-  --chip-overlay-hover: var(--uai-overlay-hover, #{$uai-overlay-hover});
-  --chip-overlay-pressed: var(--uai-overlay-pressed, #{$uai-overlay-pressed});
+  --chip-image-hover: none;
+  --chip-image-pressed: none;
 
   appearance: none;
   margin: 0;
@@ -264,48 +265,60 @@
 
   @include uai-focus-visible;
 
-  &:hover {
-    background-color: var(--chip-bg-hover);
-    background-image: linear-gradient(var(--chip-overlay-hover), var(--chip-overlay-hover));
+  &.chip--info,
+  &.chip--success,
+  &.chip--warning,
+  &.chip--danger {
+    --chip-image-hover: linear-gradient(
+      var(--uai-overlay-hover, #{$uai-overlay-hover}),
+      var(--uai-overlay-hover, #{$uai-overlay-hover})
+    );
+    --chip-image-pressed: linear-gradient(
+      var(--uai-overlay-pressed, #{$uai-overlay-pressed}),
+      var(--uai-overlay-pressed, #{$uai-overlay-pressed})
+    );
   }
 
-  &:active {
-    background-color: var(--chip-bg-pressed);
-    background-image: linear-gradient(var(--chip-overlay-pressed), var(--chip-overlay-pressed));
-  }
-
-  &.chip--system:not(.chip--variant-outline) {
+  &.chip--system {
     --chip-bg-hover: var(--uai-action-primary-hover, #{$uai-action-primary-hover});
     --chip-bg-pressed: var(--uai-action-primary-pressed, #{$uai-action-primary-pressed});
-    --chip-overlay-hover: transparent;
-    --chip-overlay-pressed: transparent;
   }
 
   &.chip--outline,
   &.chip--variant-outline {
     --chip-bg-hover: var(--uai-action-outline-hover, #{$uai-action-outline-hover});
     --chip-bg-pressed: var(--uai-action-outline-pressed, #{$uai-action-outline-pressed});
-    --chip-overlay-hover: transparent;
-    --chip-overlay-pressed: transparent;
+    --chip-image-hover: none;
+    --chip-image-pressed: none;
+  }
 
-    &:hover,
+  &:not(.chip--inactive):not(.chip--disabled) {
+    &:hover {
+      background-color: var(--chip-bg-hover);
+      background-image: var(--chip-image-hover);
+    }
+
     &:active {
+      background-color: var(--chip-bg-pressed);
+      background-image: var(--chip-image-pressed);
+    }
+
+    &.chip--outline:hover,
+    &.chip--outline:active,
+    &.chip--variant-outline:hover,
+    &.chip--variant-outline:active {
       --chip-fg: var(--uai-content-secondary, #{$uai-content-secondary});
       --chip-icon: var(--uai-content-secondary, #{$uai-content-secondary});
     }
   }
 
-  // Disabled (the prop, or the disabled color): action/outline/pressed, border/input and content/disabled; no hover, no press.
+  // Disabled (the prop, or the disabled color): action/outline/pressed, border/input and content/disabled.
   &.chip--inactive,
   &.chip--disabled {
     --chip-bg: var(--uai-action-outline-pressed, #{$uai-action-outline-pressed});
-    --chip-bg-hover: var(--chip-bg);
-    --chip-bg-pressed: var(--chip-bg);
     --chip-border: var(--uai-border-input, #{$uai-border-input});
     --chip-fg: var(--uai-content-disabled, #{$uai-content-disabled});
     --chip-icon: var(--uai-content-disabled, #{$uai-content-disabled});
-    --chip-overlay-hover: transparent;
-    --chip-overlay-pressed: transparent;
   }
 
   &.chip--inactive {

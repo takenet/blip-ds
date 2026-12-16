@@ -1,5 +1,6 @@
 import { Component, Event, EventEmitter, Host, Prop, h } from '@stencil/core';
 import { warnLegacyValue } from '../../utils/deprecation';
+import { linkRel } from '../../utils/link-rel';
 
 export type UaiChipTagColor = 'system' | 'outline' | 'info' | 'success' | 'warning' | 'danger' | 'disabled';
 export type UaiChipTagVariant = 'filled' | 'outline';
@@ -51,7 +52,7 @@ export class UaiChipTag {
   /** Where the link opens, such as `_blank` for another tab. Only with href. */
   @Prop() target?: string = null;
 
-  /** Relationship of the link to the page it leads to. Only with href; `noopener` is added with target `_blank`. */
+  /** Relationship of the link to the page it leads to. Only with href; `noopener` is added with target `_blank` (any case). */
   @Prop() rel?: string = null;
 
   /** If true, the clickable chip (or link) is disabled: no uaiClick, no navigation, the disabled look. Only with clickable or href. */
@@ -125,7 +126,7 @@ export class UaiChipTag {
 
     if (this.href) {
       // A link: no address while disabled (it does not navigate, and says so).
-      const rel = this.target === '_blank' ? [this.rel, 'noopener'].filter(Boolean).join(' ') : this.rel || undefined;
+      const rel = linkRel(this.target, this.rel);
       return (
         <Host>
           <a
