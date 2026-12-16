@@ -13,7 +13,7 @@ export class TableBody {
         }
     }
     render() {
-        return (h(Host, { key: '493eb65c7dc41334f2c0b13d519f2271f86f144e', class: { host: true, multiple: this.multipleRows } }, h("slot", { key: 'ea62e8aa140504d0e39320eb339b78de75b2be1a' })));
+        return (h(Host, { key: 'ead6a1ad0e785a80f01cec98d17efb1e08abecb1', class: { host: true, multiple: this.multipleRows } }, h("slot", { key: '8a5d9696004ffd7493b1365c8cc8f52f09ffe7c1' })));
     }
     static get is() { return "bds-table-body"; }
     static get encapsulation() { return "scoped"; }
