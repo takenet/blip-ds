@@ -37,13 +37,17 @@ const UaiChipTag = class {
         /** Accessible name of the action, when the text alone does not say where it goes. Only with clickable or href. */
         this.ariaLabel = null;
         this.handleClick = (ev) => {
-            if (this.disabled) {
+            if (this.inactive) {
                 ev.preventDefault();
                 ev.stopPropagation();
                 return;
             }
             this.uaiClick.emit(ev);
         };
+    }
+    /** Disabled by the prop or by the disabled color: it looks disabled, so it acts disabled (no focus, no uaiClick). */
+    get inactive() {
+        return this.disabled || this.resolveColor() === 'disabled';
     }
     resolveColor() {
         if (this.color === 'default')
@@ -71,13 +75,14 @@ const UaiChipTag = class {
         const size = this.resolveSize();
         const isMd = size === 'md';
         const interactive = this.clickable || !!this.href;
+        const inactive = this.inactive;
         const classes = {
             chip: true,
             [`chip--${color}`]: true,
             [`chip--variant-${variant}`]: true,
             [`chip--size-${size}`]: true,
             'chip--interactive': interactive,
-            'chip--inactive': interactive && this.disabled,
+            'chip--inactive': interactive && inactive,
         };
         const content = [
             this.icon && index.h("uai-icon", { class: "chip__icon", size: isMd ? 'small' : 'x-small', name: this.icon }),
@@ -86,10 +91,10 @@ const UaiChipTag = class {
         if (this.href) {
             // A link: no address while disabled (it does not navigate, and says so).
             const rel = linkRel.linkRel(this.target, this.rel);
-            return (index.h(index.Host, null, index.h("a", { class: classes, part: "chip", href: this.disabled ? undefined : this.href, target: this.disabled ? undefined : this.target || undefined, rel: this.disabled ? undefined : rel, role: this.disabled ? 'link' : undefined, "aria-disabled": this.disabled ? 'true' : undefined, "aria-label": this.ariaLabel || undefined, "data-test": this.dataTest, onClick: this.handleClick }, content)));
+            return (index.h(index.Host, null, index.h("a", { class: classes, part: "chip", href: inactive ? undefined : this.href, target: inactive ? undefined : this.target || undefined, rel: inactive ? undefined : rel, role: inactive ? 'link' : undefined, "aria-disabled": inactive ? 'true' : undefined, "aria-label": this.ariaLabel || undefined, "data-test": this.dataTest, onClick: this.handleClick }, content)));
         }
         if (this.clickable) {
-            return (index.h(index.Host, null, index.h("button", { class: classes, part: "chip", type: "button", disabled: this.disabled, "aria-label": this.ariaLabel || undefined, "data-test": this.dataTest, onClick: this.handleClick }, content)));
+            return (index.h(index.Host, null, index.h("button", { class: classes, part: "chip", type: "button", disabled: inactive, "aria-label": this.ariaLabel || undefined, "data-test": this.dataTest, onClick: this.handleClick }, content)));
         }
         return (index.h(index.Host, null, index.h("div", { class: classes, part: "chip", "data-test": this.dataTest }, content)));
     }

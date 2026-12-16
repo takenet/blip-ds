@@ -36,9 +36,11 @@ export declare class UaiChipTag {
     /** If true, the clickable chip (or link) is disabled: no uaiClick, no navigation, the disabled look. Only with clickable or href. */
     disabled?: boolean;
     /** Accessible name of the action, when the text alone does not say where it goes. Only with clickable or href. */
-    ariaLabel?: string;
+    ariaLabel: string;
     /** Emitted when the clickable chip (or link) is activated by a click, Enter or Space. Not emitted while disabled. */
     uaiClick: EventEmitter<MouseEvent>;
+    /** Disabled by the prop or by the disabled color: it looks disabled, so it acts disabled (no focus, no uaiClick). */
+    private get inactive();
     private handleClick;
     private resolveColor;
     private resolveVariant;

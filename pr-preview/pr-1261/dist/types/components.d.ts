@@ -5057,7 +5057,7 @@ export namespace Components {
           * Accessible name of the action, when the text alone does not say where it goes. Only with clickable or href.
           * @default null
          */
-        "ariaLabel"?: string;
+        "ariaLabel": string;
         /**
           * If true, the chip is an action: a native button inside, with the focus ring, Enter and Space, and `uaiClick`. Use when the chip leads to what it names (go to a destination, apply a filter); pair with a label that says where it goes; avoid it for passive labels and for actions that need a full button.
           * @default false
