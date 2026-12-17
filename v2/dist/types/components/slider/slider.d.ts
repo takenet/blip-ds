@@ -1,5 +1,8 @@
 import { EventEmitter } from '../../stencil-public-runtime';
 import { typeRange, StepOption } from './slider-interface';
+/**
+ * @deprecated Use uai-slider with UaiThemeProvider for tokenized styling.
+ */
 export declare class Slider {
     private inputSlide?;
     private bdsTooltip?;
