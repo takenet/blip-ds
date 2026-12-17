@@ -567,6 +567,18 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-modal-close-button.entry.js').then(processMod, consoleError);
+                case 'uai-nav-tree':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-nav-tree.entry.js').then(processMod, consoleError);
+                case 'uai-nav-tree-group':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-nav-tree-group.entry.js').then(processMod, consoleError);
+                case 'uai-nav-tree-item':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-nav-tree-item.entry.js').then(processMod, consoleError);
                 case 'uai-navbar':
                     return import(
                       /* webpackMode: "lazy" */
@@ -755,10 +767,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './bds-radio_2.entry.js').then(processMod, consoleError);
-                case 'uai-checkbox_4':
+                case 'uai-checkbox_3':
                     return import(
                       /* webpackMode: "lazy" */
-                      './uai-checkbox_4.entry.js').then(processMod, consoleError);
+                      './uai-checkbox_3.entry.js').then(processMod, consoleError);
                 case 'uai-select':
                     return import(
                       /* webpackMode: "lazy" */
@@ -787,6 +799,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './bds-button.entry.js').then(processMod, consoleError);
+                case 'uai-tooltip':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-tooltip.entry.js').then(processMod, consoleError);
                 case 'bds-checkbox_2':
                     return import(
                       /* webpackMode: "lazy" */

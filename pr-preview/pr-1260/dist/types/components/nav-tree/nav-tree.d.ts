@@ -1,5 +1,8 @@
 import { EventEmitter } from '../../stencil-public-runtime';
 export type collapses = 'single' | 'multiple';
+/**
+ * @deprecated Use uai-nav-tree with UaiThemeProvider for tokenized styling.
+ */
 export declare class NavTree {
     private itemsGroup?;
     private element;

@@ -1,6 +1,7 @@
 import { Host, h } from "@stencil/core";
 import { isUaiIcon } from "../../globals/uai-icons";
 import { warnDeprecated, warnLegacyValue, warnOnce } from "../../utils/deprecation";
+import { linkRel } from "../../utils/link-rel";
 const VARIANTS = ['solid', 'outline', 'text'];
 const COLORS = ['primary', 'content', 'negative', 'positive'];
 const SIZES = ['compact', 'short', 'medium', 'large'];
@@ -302,7 +303,7 @@ export class UaiButton {
         if (this.href) {
             // A link: no address while disabled or loading (it does not navigate, and says so).
             const inactive = this.disabled || this.loading;
-            const rel = this.target === '_blank' ? [this.rel, 'noopener'].filter(Boolean).join(' ') : this.rel || undefined;
+            const rel = linkRel(this.target, this.rel);
             return (h(Host, { class: host }, h("a", { class: Object.assign(Object.assign({}, classes), { 'button--disabled': this.disabled }), part: "button", href: inactive ? undefined : this.href, target: inactive ? undefined : this.target || undefined, rel: inactive ? undefined : rel, role: inactive ? 'link' : undefined, "aria-disabled": inactive ? 'true' : undefined, "aria-busy": this.loading ? 'true' : undefined, "aria-label": this.ariaLabel || undefined, "data-test": this.dataTest, onClick: this.handleClick }, content)));
         }
         return (h(Host, { class: host }, h("button", { class: classes, part: "button", type: "button", disabled: this.disabled, "aria-disabled": this.loading ? 'true' : undefined, "aria-busy": this.loading ? 'true' : undefined, "aria-label": this.ariaLabel || undefined, "aria-expanded": this.ariaExpanded, "aria-haspopup": this.ariaHaspopup || undefined, "aria-pressed": this.active === undefined ? undefined : String(this.active), "data-test": this.dataTest, onClick: this.handleClick }, content)));

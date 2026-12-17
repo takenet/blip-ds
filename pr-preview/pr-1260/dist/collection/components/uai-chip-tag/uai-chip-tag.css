@@ -252,6 +252,65 @@
   }
 }
 
+.chip--interactive {
+  --chip-bg-hover: var(--chip-bg);
+  --chip-bg-pressed: var(--chip-bg);
+  --chip-image-hover: none;
+  --chip-image-pressed: none;
+  appearance: none;
+  margin: 0;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+}
+.chip--interactive:focus-visible {
+  outline: var(--uai-border-width-thick, 2px) solid var(--uai-border-ring, #242729);
+  outline-offset: var(--uai-spacing-3xs, 0.125rem);
+}
+.chip--interactive.chip--info, .chip--interactive.chip--success, .chip--interactive.chip--warning, .chip--interactive.chip--danger {
+  --chip-image-hover: linear-gradient(
+    var(--uai-overlay-hover, rgba(0, 0, 0, 0.08)),
+    var(--uai-overlay-hover, rgba(0, 0, 0, 0.08))
+  );
+  --chip-image-pressed: linear-gradient(
+    var(--uai-overlay-pressed, rgba(0, 0, 0, 0.16)),
+    var(--uai-overlay-pressed, rgba(0, 0, 0, 0.16))
+  );
+}
+.chip--interactive.chip--system {
+  --chip-bg-hover: var(--uai-action-primary-hover, #181a1b);
+  --chip-bg-pressed: var(--uai-action-primary-pressed, #0a0a0a);
+}
+.chip--interactive.chip--outline, .chip--interactive.chip--variant-outline {
+  --chip-bg-hover: var(--uai-action-outline-hover, #f2f3f3);
+  --chip-bg-pressed: var(--uai-action-outline-pressed, #e4e6e7);
+  --chip-image-hover: none;
+  --chip-image-pressed: none;
+}
+.chip--interactive:not(.chip--inactive):not(.chip--disabled):hover {
+  background-color: var(--chip-bg-hover);
+  background-image: var(--chip-image-hover);
+}
+.chip--interactive:not(.chip--inactive):not(.chip--disabled):active {
+  background-color: var(--chip-bg-pressed);
+  background-image: var(--chip-image-pressed);
+}
+.chip--interactive:not(.chip--inactive):not(.chip--disabled).chip--outline:hover, .chip--interactive:not(.chip--inactive):not(.chip--disabled).chip--outline:active, .chip--interactive:not(.chip--inactive):not(.chip--disabled).chip--variant-outline:hover, .chip--interactive:not(.chip--inactive):not(.chip--disabled).chip--variant-outline:active {
+  --chip-fg: var(--uai-content-secondary, #5f676d);
+  --chip-icon: var(--uai-content-secondary, #5f676d);
+}
+.chip--interactive.chip--inactive, .chip--interactive.chip--disabled {
+  --chip-bg: var(--uai-action-outline-pressed, #e4e6e7);
+  --chip-border: var(--uai-border-input, #adb4b8);
+  --chip-fg: var(--uai-content-disabled, #848e94);
+  --chip-icon: var(--uai-content-disabled, #848e94);
+}
+.chip--interactive.chip--inactive {
+  cursor: not-allowed;
+}
+
 .chip__icon {
   flex: none;
   color: var(--chip-icon);

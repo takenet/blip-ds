@@ -77,7 +77,7 @@ const NavTreeItem = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: '32593e82a968de10f9a623cc2248350035f0a38c' }, index.h("div", { key: 'e814279025396c2a8e99285ac2ce55ea7210600d', tabindex: "0", onKeyDown: this.handleKeyDown.bind(this), class: "focus" }, index.h("div", { key: '1f9d7da0121f86801740fcff248725dd6a3a14e6', class: {
+        return (index.h(index.Host, { key: '7578df5387f8a2c7eff9f8a63f973d07f04c7d87' }, index.h("div", { key: '2d482ecad496e4031d8564858746be3b8c483ed6', tabindex: "0", onKeyDown: this.handleKeyDown.bind(this), class: "focus" }, index.h("div", { key: 'b50a404857a053ad0a692ceb040c54466a4ee287', class: {
                 nav_tree_item: true,
                 nav_tree_item_active: this.isOpen,
                 nav_tree_item_button: !this.navTreeChild,
@@ -87,14 +87,14 @@ const NavTreeItem = class {
             }, onClick: () => this.handler(), "data-test": this.dataTest, "aria-label": this.text + (this.secondaryText && `: ${this.secondaryText}`) }, this.loading ? (index.h("bds-loading-spinner", { size: "extra-small" })) : this.icon ? (index.h("bds-icon", { class: {
                 [`icon-item`]: true,
                 [`icon-item-active`]: this.isOpen,
-            }, size: "medium", name: this.icon, color: "inherit", theme: "outline" })) : (''), index.h("div", { key: '38c137dcdd8c26107d4b8c794d2e43af21dbf9fb', class: "nav_tree_item_content" }, this.text && (index.h("bds-typo", { key: 'a48407f02ed571e1df7f0210b43ebe6e29795b09', class: { ['title-item']: true, [`title-item--loading`]: this.loading }, variant: "fs-14", tag: "span", "line-height": "small", bold: this.isOpen ? 'bold' : 'semi-bold' }, this.text)), this.secondaryText && (index.h("bds-typo", { key: '725e434e478da44825546c866d3826def8eb540f', class: { ['subtitle-item']: true, [`subtitle-item--loading`]: this.loading }, variant: "fs-12", "line-height": "small", tag: "span", margin: false }, this.secondaryText))), index.h("div", { key: '59652b0cb5df47b06ed90f07a35b9f17ee7c621f', class: "nav_tree_item_slot" }, index.h("slot", { key: 'f496911217e599a7bf9ec2438df22146df4bca18', name: "header-content" })), this.navTreeChild && (index.h("bds-icon", { key: 'c00700d5891fd86a28f6bccc39e424b160954077', class: {
+            }, size: "medium", name: this.icon, color: "inherit", theme: "outline" })) : (''), index.h("div", { key: '48381147bafe5912b08ad121295f59b1343c907c', class: "nav_tree_item_content" }, this.text && (index.h("bds-typo", { key: '79b20384fe837f881362acbb486e48b957c07dec', class: { ['title-item']: true, [`title-item--loading`]: this.loading }, variant: "fs-14", tag: "span", "line-height": "small", bold: this.isOpen ? 'bold' : 'semi-bold' }, this.text)), this.secondaryText && (index.h("bds-typo", { key: 'f0441db11b8452b097047144a64093e931ff4823', class: { ['subtitle-item']: true, [`subtitle-item--loading`]: this.loading }, variant: "fs-12", "line-height": "small", tag: "span", margin: false }, this.secondaryText))), index.h("div", { key: '4c0d2523a457e11b98d63c86656eb2cc3c267bc5', class: "nav_tree_item_slot" }, index.h("slot", { key: 'fa147f45c387c52b714dfca8be4eac07eee0670c', name: "header-content" })), this.navTreeChild && (index.h("bds-icon", { key: '28da9ab7c44f8016b2ba7a47635a39e20b076d0f', class: {
                 [`nav_main_arrow`]: true,
                 [`nav_main_arrow_active`]: this.isOpen,
                 [`nav_main_arrow--loading`]: this.loading,
-            }, name: "arrow-down" })))), this.navTreeChild && (index.h("div", { key: '069a08b7475a9ef4e04e004ed58eb856dfe74c30', class: {
+            }, name: "arrow-down" })))), this.navTreeChild && (index.h("div", { key: '3c8c7299c4153457abab7e5cb349714226758474', class: {
                 accordion: true,
                 accordion_open: this.isOpen,
-            } }, index.h("div", { key: 'b9f28de4a3b11abf7940bec471d3378c84c27052', class: "container" }, index.h("slot", { key: '8cf9032239827dadded9abddc8e4e0764198fe04' }))))));
+            } }, index.h("div", { key: '3356f2ae241870f6f7a72d2ef11cd1d597834717', class: "container" }, index.h("slot", { key: 'a057dc2b68b7de65231dcb1059fb60ceceba0257' }))))));
     }
     get element() { return index.getElement(this); }
     static get watchers() { return {

@@ -80,9 +80,9 @@ const NavTree = class {
         }
     }
     render() {
-        return (h(Host, { key: '8111e3ced4505d5d59ce9c8b742eecad9fcca4d1' }, h("div", { key: '0245106f44b93f43102dd3c9d532abea5702d660', tabindex: "0", onKeyDown: this.handleKeyDown.bind(this), class: "focus" }, h("div", { key: '614bf406745e58584f89ddb501d2ce80eb6a8b9c', class: {
+        return (h(Host, { key: '098fe2396ced8ec17b9742c9c418f9ff2d71d10d' }, h("div", { key: '54894b14883e203ec44b26c18dfd28164ba673a5', tabindex: "0", onKeyDown: this.handleKeyDown.bind(this), class: "focus" }, h("div", { key: '6dd10e3a76d6768c6303f3c479fe85c24c9817e4', class: {
                 [`nav_main--disable`]: this.disable,
-            } }, h("div", { key: '707d21c2a8df053f72172c341a6e64646e5a5ec1', onClick: this.handler, class: {
+            } }, h("div", { key: 'b44da5891d8a4e81afc108e3d35df9222f626614', onClick: this.handler, class: {
                 nav_main: true,
                 nav_main_active: this.isOpen,
                 [`nav_main--loading`]: this.loading,
@@ -90,14 +90,14 @@ const NavTree = class {
             }, "data-test": this.dataTest, "aria-label": this.text + (this.secondaryText && `: ${this.secondaryText}`) }, this.loading ? (h("bds-loading-spinner", { size: "extra-small" })) : this.icon ? (h("bds-icon", { class: {
                 [`icon-item`]: true,
                 [`icon-item-active`]: this.isOpen,
-            }, size: "medium", name: this.icon, color: "inherit", theme: "outline" })) : (''), h("div", { key: '67d6dc0334f19a35920fb130c226b128d7a9feff', class: "nav_main_text" }, this.text && (h("bds-typo", { key: 'df38b5a25b06f26ac37e39ecd310f4a770674bba', class: { ['title-item']: true, [`title-item--loading`]: this.loading }, variant: "fs-14", tag: "span", "line-height": "small", bold: this.isOpen ? 'bold' : 'semi-bold' }, this.text)), this.secondaryText && (h("bds-typo", { key: 'd9e69caaabd494474deadc44e4a1cc73e121a091', class: { ['subtitle-item']: true, [`subtitle-item--loading`]: this.loading }, variant: "fs-12", "line-height": "small", tag: "span", margin: false }, this.secondaryText))), h("div", { key: 'e4b3ba17d9de7f03c8b0dab45b77eb8b02e3335f', class: "nav_main_content" }, h("slot", { key: '9274ff6b35cf4431d0b442741058024c42395e8f', name: "header-content" })), this.navTreeChild && (h("bds-icon", { key: 'b3b0e5bb41186e6e4c68a6ab1e58273039dc5ef9', name: "arrow-down", class: {
+            }, size: "medium", name: this.icon, color: "inherit", theme: "outline" })) : (''), h("div", { key: '906df89ec86b72e0d60ebcac5cb0c23787803451', class: "nav_main_text" }, this.text && (h("bds-typo", { key: '7d442441945c9a7b1029ce7bd5abc6e496804970', class: { ['title-item']: true, [`title-item--loading`]: this.loading }, variant: "fs-14", tag: "span", "line-height": "small", bold: this.isOpen ? 'bold' : 'semi-bold' }, this.text)), this.secondaryText && (h("bds-typo", { key: '597309c36e1ca800baa0e153f9da1aac2a65ab38', class: { ['subtitle-item']: true, [`subtitle-item--loading`]: this.loading }, variant: "fs-12", "line-height": "small", tag: "span", margin: false }, this.secondaryText))), h("div", { key: '764d66165bb1f81a8559a2923669bc4bfc576041', class: "nav_main_content" }, h("slot", { key: '0590877d4cafcf8f95505bd518e729e2be76d2aa', name: "header-content" })), this.navTreeChild && (h("bds-icon", { key: '1730865a14a74921e72ebe9b1987eded47c860b8', name: "arrow-down", class: {
                 [`nav_main_arrow`]: true,
                 [`nav_main_arrow_active`]: this.isOpen,
                 [`nav_main_arrow--loading`]: this.loading,
-            } }))))), h("div", { key: 'c89a0aa03f72aeedd6f08bee6687f2ffc6255dd4', class: {
+            } }))))), h("div", { key: 'db37a54eec623f056de375ab0b5a481fe9d797e3', class: {
                 accordion: true,
                 accordion_open: this.isOpen && this.navTreeChild,
-            } }, h("div", { key: '148d069efcbcd20eb72532fdf5bb5c7af229e571', class: { ['container']: true, [`container--disable`]: this.disable } }, h("slot", { key: 'bf8d9067b732770d36feac1b215b15b76dfb82d3' })))));
+            } }, h("div", { key: 'a05b845139c4af2d288d5ffe027be9622513cd19', class: { ['container']: true, [`container--disable`]: this.disable } }, h("slot", { key: '507f77f75802171dbbd00044db670d2ffab59ca6' })))));
     }
     get element() { return getElement(this); }
     static get watchers() { return {

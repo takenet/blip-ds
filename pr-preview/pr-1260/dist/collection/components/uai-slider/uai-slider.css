@@ -189,20 +189,20 @@
 }
 
 .slider__markers {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 var(--uai-spacing-xs, 0.5rem);
+  position: relative;
   width: 100%;
-  box-sizing: border-box;
+  height: var(--uai-sizing-2xs, 0.5rem);
 }
 
 .slider__tick {
+  position: absolute;
+  top: 0;
   display: inline-block;
   width: 0;
   height: var(--uai-sizing-2xs, 0.5rem);
   border-left: var(--uai-border-width-thick, 2px) solid var(--uai-content-disabled, #848e94);
   border-radius: var(--uai-radius-full, 624.9375rem);
+  transform: translateX(-50%);
 }
 
 .slider__labels {

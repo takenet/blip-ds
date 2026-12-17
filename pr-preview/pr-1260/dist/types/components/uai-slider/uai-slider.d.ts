@@ -157,6 +157,7 @@ export declare class UaiSlider {
     private syncSteps;
     private syncValueFromProp;
     private toPercent;
+    private getStepPercent;
     private resolveStepOption;
     private getTooltipLabel;
     private getHeaderDisplayValue;
