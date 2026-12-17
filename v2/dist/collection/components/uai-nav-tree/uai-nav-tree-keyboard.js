@@ -1,10 +1,15 @@
-/** The nodes of a uai-nav-tree hierarchy: the root nodes and their items, at any depth. */
-export const NODE_SELECTOR = 'uai-nav-tree, uai-nav-tree-item';
+import { transformTag } from "@stencil/core";
+/**
+ * The nodes of a uai-nav-tree hierarchy: the root nodes and their items, at any depth, under their registered names. The
+ * compiler only rewrites literal selectors (see scopeTags); this one is built here, so an app that scopes the tags
+ * (`<prefix>-uai-nav-tree`) still finds the nodes, and the roving tabindex and the arrows work.
+ */
+export const nodeSelector = () => `${transformTag('uai-nav-tree')}, ${transformTag('uai-nav-tree-item')}`;
 /** The element of a node that is the treeitem: it takes the focus (one tab stop per tree, roving tabindex). */
 export const itemOf = (node) => { var _a, _b; return (_b = (_a = node === null || node === void 0 ? void 0 : node.shadowRoot) === null || _a === void 0 ? void 0 : _a.querySelector('.node')) !== null && _b !== void 0 ? _b : null; };
 /** The tree a node belongs to: its uai-nav-tree-group, or its outermost uai-nav-tree when there is no group. */
 export function treeRootOf(node) {
-    const group = node.closest('uai-nav-tree-group');
+    const group = node.closest(transformTag('uai-nav-tree-group'));
     if (group)
         return group;
     let root = node;
@@ -18,7 +23,7 @@ export function treeRootOf(node) {
 /** The node that holds this one (its parent in the tree), if any. */
 export function parentNodeOf(node) {
     var _a, _b;
-    return (_b = (_a = node.parentElement) === null || _a === void 0 ? void 0 : _a.closest(NODE_SELECTOR)) !== null && _b !== void 0 ? _b : null;
+    return (_b = (_a = node.parentElement) === null || _a === void 0 ? void 0 : _a.closest(nodeSelector())) !== null && _b !== void 0 ? _b : null;
 }
 /** A node is shown when every node above it is open. */
 function isShown(node) {
@@ -32,8 +37,9 @@ function isShown(node) {
 }
 /** Every node of the tree, the root included when there is no group. */
 function nodesOf(root) {
-    const inside = Array.from(root.querySelectorAll(NODE_SELECTOR));
-    return root.matches(NODE_SELECTOR) ? [root, ...inside] : inside;
+    const selector = nodeSelector();
+    const inside = Array.from(root.querySelectorAll(selector));
+    return root.matches(selector) ? [root, ...inside] : inside;
 }
 /** The nodes the keyboard reaches, in reading order: the shown ones that are not disabled. */
 export function visibleNodes(node) {
