@@ -1,4 +1,4 @@
-import { Component, Host, Element, Prop, h, EventEmitter, Event, Method, Watch, forceUpdate } from '@stencil/core';
+import { Component, Host, Element, Prop, h, EventEmitter, Event, Method, Watch, forceUpdate, transformTag } from '@stencil/core';
 import type { UaiNavTreeCollapse } from './uai-nav-tree';
 
 /**
@@ -36,7 +36,8 @@ export class UaiNavTreeGroup {
   }
 
   componentWillRender() {
-    this.itemsElement = this.element.getElementsByTagName('uai-nav-tree') as HTMLCollectionOf<HTMLUaiNavTreeElement>;
+    // getElementsByTagName is not rewritten by the compiler like querySelector, so it takes the registered name.
+    this.itemsElement = this.element.getElementsByTagName(transformTag('uai-nav-tree')) as HTMLCollectionOf<HTMLUaiNavTreeElement>;
     for (let i = 0; i < this.itemsElement.length; i++) {
       this.itemsElement[i].reciveNumber(i);
     }

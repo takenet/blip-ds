@@ -155,7 +155,7 @@ export class UaiNavTreeItem {
       forceUpdate(this.element);
       // The items' guide line depends on their siblings (single, first, middle, last).
       Array.from(this.element.children).forEach((child) => {
-        if (child.matches('uai-nav-tree-item')) forceUpdate(child);
+        if (isTag(child, 'uai-nav-tree-item')) forceUpdate(child);
       });
     });
   }

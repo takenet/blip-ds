@@ -63,4 +63,66 @@ describe('uai-nav-tree keyboard with scoped tags', () => {
     await page.waitForChanges();
     expect(stops(page)).toEqual(['a']);
   });
+
+  it('without a group, the outermost node is the tree (root.matches with the scoped names)', async () => {
+    const page = await render(`
+      <${TREE} id="r" icon="megaphone" text="Campanhas" is-open>
+        <${ITEM} id="r1" text="Anúncios"></${ITEM}>
+        <${ITEM} id="r2" text="Mensagens"></${ITEM}>
+      </${TREE}>`);
+    expect(visibleNodes(byId(page, 'r1')).map((element) => element.id)).toEqual(['r', 'r1', 'r2']);
+    expect(stops(page)).toEqual(['r']);
+  });
+});
+
+describe('uai-nav-tree with scoped tags: group and guide line (review #1263)', () => {
+  beforeAll(() => setTagTransformer(createTagTransformer(PREFIX)));
+  afterAll(() => setTagTransformer((name) => name));
+
+  it('the group finds its nodes: openAll and closeAll reach them', async () => {
+    const page = await render(MENU.replace(`<${GROUP}>`, `<${GROUP} collapse="multiple">`));
+    const group = page.body.querySelector(GROUP) as HTMLUaiNavTreeGroupElement;
+    await group.openAll();
+    await page.waitForChanges();
+    expect(['a', 'b', 'c'].map((id) => byId(page, id).isOpen)).toEqual([true, true, true]);
+    await group.closeAll();
+    await page.waitForChanges();
+    expect(['a', 'b', 'c'].map((id) => byId(page, id).isOpen)).toEqual([false, false, false]);
+  });
+
+  it('collapse single: opening one node closes the others', async () => {
+    const page = await render(MENU);
+    await byId(page, 'a').open();
+    await page.waitForChanges();
+    await byId(page, 'b').open();
+    await page.waitForChanges();
+    expect(['a', 'b', 'c'].map((id) => byId(page, id).isOpen)).toEqual([false, true, false]);
+  });
+
+  it('an item added later re-renders its siblings: the guide line follows', async () => {
+    // The spec environment has no MutationObserver: a stand-in keeps the callbacks, the test fires them.
+    const changed: Array<() => void> = [];
+    const original = (globalThis as any).MutationObserver;
+    (globalThis as any).MutationObserver = class {
+      constructor(callback: () => void) {
+        changed.push(callback);
+      }
+      observe() {}
+      disconnect() {}
+    };
+    try {
+      const page = await render(`<${TREE} id="r" text="Campanhas" is-open><${ITEM} id="r1" text="1"></${ITEM}></${TREE}>`);
+      const guide = (id: string) => page.body.querySelector(`#${id}`).getAttribute('data-guide');
+      expect(guide('r1')).toBe('single');
+      const added = page.doc.createElement(ITEM);
+      added.id = 'r2';
+      added.setAttribute('text', '2');
+      byId(page, 'r').appendChild(added);
+      changed.forEach((callback) => callback());
+      await page.waitForChanges();
+      expect([guide('r1'), guide('r2')]).toEqual(['first', 'last']);
+    } finally {
+      (globalThis as any).MutationObserver = original;
+    }
+  });
 });
