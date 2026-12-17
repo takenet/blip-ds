@@ -50,8 +50,8 @@ const NavTreeNode = (props, children) => {
 
 /**
  * The nodes of a uai-nav-tree hierarchy: the root nodes and their items, at any depth, under their registered names. The
- * compiler only rewrites literal selectors (see scopeTags); this one is built here, so an app that scopes the tags (the
- * Blip Solutions MFE: `<prefix>-uai-nav-tree`) still finds the nodes, and the roving tabindex and the arrows work.
+ * compiler only rewrites literal selectors (see scopeTags); this one is built here, so an app that scopes the tags
+ * (`<prefix>-uai-nav-tree`) still finds the nodes, and the roving tabindex and the arrows work.
  */
 const nodeSelector = () => `${transformTag('uai-nav-tree')}, ${transformTag('uai-nav-tree-item')}`;
 /** The element of a node that is the treeitem: it takes the focus (one tab stop per tree, roving tabindex). */

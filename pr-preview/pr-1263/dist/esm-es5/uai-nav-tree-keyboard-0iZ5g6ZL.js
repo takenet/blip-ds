@@ -17,8 +17,8 @@ onMouseDown:function(e){var r;if(d!=="a")return;e.preventDefault();(r=e.currentT
 if(e.iconOnly&&r.currentTarget.matches(":focus-visible"))void(t===null||t===void 0?void 0:t.visible())},onBlur:function(){var r;(r=e.onBlur)===null||r===void 0?void 0:r.call(e);if(e.iconOnly)void(t===null||t===void 0?void 0:t.invisible())}},e.iconOnly?h("uai-tooltip",{class:"header-tooltip",position:"right-center","tooltip-text":e.text,ref:function(e){return t=e}},f):f,r)};
 /**
  * The nodes of a uai-nav-tree hierarchy: the root nodes and their items, at any depth, under their registered names. The
- * compiler only rewrites literal selectors (see scopeTags); this one is built here, so an app that scopes the tags (the
- * Blip Solutions MFE: `<prefix>-uai-nav-tree`) still finds the nodes, and the roving tabindex and the arrows work.
+ * compiler only rewrites literal selectors (see scopeTags); this one is built here, so an app that scopes the tags
+ * (`<prefix>-uai-nav-tree`) still finds the nodes, and the roving tabindex and the arrows work.
  */var nodeSelector=function(){return"".concat(transformTag("uai-nav-tree"),", ").concat(transformTag("uai-nav-tree-item"))};
 /** The element of a node that is the treeitem: it takes the focus (one tab stop per tree, roving tabindex). */var itemOf=function(e){var r,n;return(n=(r=e===null||e===void 0?void 0:e.shadowRoot)===null||r===void 0?void 0:r.querySelector(".node"))!==null&&n!==void 0?n:null};
 /** The tree a node belongs to: its uai-nav-tree-group, or its outermost uai-nav-tree when there is no group. */function treeRootOf(e){var r=e.closest(transformTag("uai-nav-tree-group"));if(r)return r;var n=e;var a=parentNodeOf(n);while(a){n=a;a=parentNodeOf(n)}return n}

@@ -112,7 +112,7 @@ export class UaiNavTreeItem {
             forceUpdate(this.element);
             // The items' guide line depends on their siblings (single, first, middle, last).
             Array.from(this.element.children).forEach((child) => {
-                if (child.matches('uai-nav-tree-item'))
+                if (isTag(child, 'uai-nav-tree-item'))
                     forceUpdate(child);
             });
         });
@@ -134,14 +134,14 @@ export class UaiNavTreeItem {
         return index === siblings.length - 1 ? 'last' : 'middle';
     }
     render() {
-        return (h(Host, { key: '3a4e651aa95c2001dc110fb07d5f00c33605cb74', "data-guide": this.guide, class: { 'icon-only': this.compact } }, h("span", { key: '33b8979e43183d8e191f4d405d3b7134e8cebce6', class: "guide-wrap", "aria-hidden": "true" }, h("span", { key: '8104ce0d2a5e319884563c47251c0e904cad675e', class: "guide" })), h(NavTreeNode, { key: 'c46f60385530f7f94ddf81b1cf97d2f9fa6bcaf2', level: "item", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen && this.navTreeChild, selected: this.selected, highlighted: this.isOpen && !this.navTreeChild, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, hasHeaderContent: Array.from(this.element.children).some((child) => child.getAttribute('slot') === 'header-content'), href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: '0935296b36fa20783d5493056fd0923a8ef7833c', class: {
+        return (h(Host, { key: 'acafeade35e5946e37458ecefde3fa8e8e49b713', "data-guide": this.guide, class: { 'icon-only': this.compact } }, h("span", { key: 'ce74b0676a49b741155dfc2fa60afa184944ba3d', class: "guide-wrap", "aria-hidden": "true" }, h("span", { key: '553a7522f4aa04e21636a516173b57b4cf648334', class: "guide" })), h(NavTreeNode, { key: 'd49c228acb1282a7d8ab0bd00fc8aae9e3ac9a1b', level: "item", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen && this.navTreeChild, selected: this.selected, highlighted: this.isOpen && !this.navTreeChild, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, hasHeaderContent: Array.from(this.element.children).some((child) => child.getAttribute('slot') === 'header-content'), href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: '7dea609fa5e6d9570ff3dbeaa9895d8bb08f1366', class: {
                 children: true,
                 'children--open': this.isOpen,
                 'children--settled': this.isOpen && this.settled,
             }, role: "group", inert: !this.isOpen, onTransitionEnd: (event) => {
                 if (event.target === event.currentTarget && event.propertyName === 'grid-template-rows')
                     this.settled = this.isOpen;
-            } }, h("div", { key: '2b51750bd3e055199db2f15eb99bfbfc159dbf16', class: "children__inner" }, h("slot", { key: 'abacfd80d67996bb85316504d46b2d8765cbd955' })))))));
+            } }, h("div", { key: 'c10db7f31c94a4d53433a6f644c5730eab8575aa', class: "children__inner" }, h("slot", { key: '55811d46429257fd5dea1d9aa8b30ad941e533f3' })))))));
     }
     static get is() { return "uai-nav-tree-item"; }
     static get encapsulation() { return "shadow"; }

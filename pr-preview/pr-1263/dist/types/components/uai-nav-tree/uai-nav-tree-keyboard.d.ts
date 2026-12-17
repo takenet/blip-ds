@@ -1,7 +1,7 @@
 /**
  * The nodes of a uai-nav-tree hierarchy: the root nodes and their items, at any depth, under their registered names. The
- * compiler only rewrites literal selectors (see scopeTags); this one is built here, so an app that scopes the tags (the
- * Blip Solutions MFE: `<prefix>-uai-nav-tree`) still finds the nodes, and the roving tabindex and the arrows work.
+ * compiler only rewrites literal selectors (see scopeTags); this one is built here, so an app that scopes the tags
+ * (`<prefix>-uai-nav-tree`) still finds the nodes, and the roving tabindex and the arrows work.
  */
 export declare const nodeSelector: () => string;
 type NavNode = HTMLElement & {

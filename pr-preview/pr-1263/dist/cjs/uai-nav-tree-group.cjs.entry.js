@@ -22,7 +22,8 @@ const UaiNavTreeGroup = class {
         this.element.querySelectorAll(`${index.transformTag("uai-nav-tree")}, ${index.transformTag("uai-nav-tree-item")}`).forEach((node) => index.forceUpdate(node));
     }
     componentWillRender() {
-        this.itemsElement = this.element.getElementsByTagName('uai-nav-tree');
+        // getElementsByTagName is not rewritten by the compiler like querySelector, so it takes the registered name.
+        this.itemsElement = this.element.getElementsByTagName(index.transformTag('uai-nav-tree'));
         for (let i = 0; i < this.itemsElement.length; i++) {
             this.itemsElement[i].reciveNumber(i);
         }
@@ -54,7 +55,7 @@ const UaiNavTreeGroup = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: 'b6b2ef521ea22169a76a099bc1c4bc792d45428c', role: "tree", "aria-label": this.treeLabel }, index.h("div", { key: '6a41c2c2fa26b9d53825933125b2ff39461f658d', class: "group" }, index.h("slot", { key: '77964eb97099e8605ceb1406e29a3e20da5e684c' }))));
+        return (index.h(index.Host, { key: '13046452bcd67bc4cbfffe98854d0a0cf504030e', role: "tree", "aria-label": this.treeLabel }, index.h("div", { key: '56e9c0fc8810d084ca605cbca72107122b594701', class: "group" }, index.h("slot", { key: 'd5cd40c05d68308bf5c98abc6279dfd477378615' }))));
     }
     get element() { return index.getElement(this); }
     static get watchers() { return {

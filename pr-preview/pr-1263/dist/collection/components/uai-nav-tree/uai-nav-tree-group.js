@@ -1,4 +1,4 @@
-import { Host, h, forceUpdate } from "@stencil/core";
+import { Host, h, forceUpdate, transformTag, } from "@stencil/core";
 /**
  * Groups uai-nav-tree nodes into one tree (the 1:1 migration of bds-nav-tree-group): coordinates collapse, emits
  * closeAll/openAll and passes iconOnly to its nodes. Use one per navigation; pair with the app's container; avoid
@@ -21,7 +21,8 @@ export class UaiNavTreeGroup {
         this.element.querySelectorAll('uai-nav-tree, uai-nav-tree-item').forEach((node) => forceUpdate(node));
     }
     componentWillRender() {
-        this.itemsElement = this.element.getElementsByTagName('uai-nav-tree');
+        // getElementsByTagName is not rewritten by the compiler like querySelector, so it takes the registered name.
+        this.itemsElement = this.element.getElementsByTagName(transformTag('uai-nav-tree'));
         for (let i = 0; i < this.itemsElement.length; i++) {
             this.itemsElement[i].reciveNumber(i);
         }
@@ -53,7 +54,7 @@ export class UaiNavTreeGroup {
         }
     }
     render() {
-        return (h(Host, { key: 'b6b2ef521ea22169a76a099bc1c4bc792d45428c', role: "tree", "aria-label": this.treeLabel }, h("div", { key: '6a41c2c2fa26b9d53825933125b2ff39461f658d', class: "group" }, h("slot", { key: '77964eb97099e8605ceb1406e29a3e20da5e684c' }))));
+        return (h(Host, { key: '13046452bcd67bc4cbfffe98854d0a0cf504030e', role: "tree", "aria-label": this.treeLabel }, h("div", { key: '56e9c0fc8810d084ca605cbca72107122b594701', class: "group" }, h("slot", { key: 'd5cd40c05d68308bf5c98abc6279dfd477378615' }))));
     }
     static get is() { return "uai-nav-tree-group"; }
     static get encapsulation() { return "shadow"; }
