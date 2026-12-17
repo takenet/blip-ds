@@ -100,16 +100,34 @@ describe('uai-slider', () => {
     expect(headerVal.textContent).toBe('80 – 80');
   });
 
-  it('elevates start input z-index when both range thumbs coincide at max', async () => {
+  it('elevates start input z-index whenever both range thumbs coincide above min', async () => {
     const page = await newSpecPage({
       components: [UaiSlider],
       html: '<uai-slider type="range" min="0" max="100" step="10"></uai-slider>',
     });
+    const startInput = page.root.shadowRoot.querySelector('.slider__input--start') as HTMLInputElement;
+
+    page.rootInstance.value = [50, 50];
+    await page.waitForChanges();
+    expect(startInput.classList.contains('slider__input--top')).toBe(true);
+
     page.rootInstance.value = [100, 100];
     await page.waitForChanges();
-
-    const startInput = page.root.shadowRoot.querySelector('.slider__input--start') as HTMLInputElement;
     expect(startInput.classList.contains('slider__input--top')).toBe(true);
+
+    page.rootInstance.value = [0, 0];
+    await page.waitForChanges();
+    expect(startInput.classList.contains('slider__input--top')).toBe(false);
+  });
+
+  it('positions marker ticks by exact value percentage even when (max - min) / step is not integer', async () => {
+    const page = await newSpecPage({
+      components: [UaiSlider],
+      html: '<uai-slider min="0" max="10" step="3" value="3" markers></uai-slider>',
+    });
+
+    const ticks = Array.from(page.root.shadowRoot.querySelectorAll('.slider__tick')) as HTMLElement[];
+    expect(ticks.map((tick) => tick.style.left)).toEqual(['0%', '30%', '60%', '90%']);
   });
 
   it('localizes accessible names via language prop and exposes aria-valuetext without redundant aria-value* attrs', async () => {

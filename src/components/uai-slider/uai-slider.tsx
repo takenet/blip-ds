@@ -292,6 +292,11 @@ export class UaiSlider {
     return ((val - min) * 100) / (max - min);
   }
 
+  private getStepPercent(item: UaiSliderStepOption, index: number): number {
+    const numericValue = this.internalOptions ? index : Number(item.name);
+    return this.toPercent(numericValue);
+  }
+
   private resolveStepOption(val: number): UaiSliderStepOption | undefined {
     if (this.internalOptions) {
       return this.stepArray[val];
@@ -379,10 +384,7 @@ export class UaiSlider {
     const isNoLinear = this.type === 'no-linear';
     const labels = SLIDER_LABELS[this.language] ?? SLIDER_LABELS.pt_BR;
     const accessibleName = this.ariaLabel || this.headerLabel || labels.defaultLabel;
-    const startOnTop =
-      isRange &&
-      this.rangeValues[0] === this.rangeValues[1] &&
-      (this.rangeValues[0] === max || this.activeThumb === 'start');
+    const startOnTop = isRange && this.rangeValues[0] === this.rangeValues[1] && this.rangeValues[0] > min;
 
     const startPercent = isRange ? this.toPercent(this.rangeValues[0]) : 0;
     const endPercent = isRange ? this.toPercent(this.rangeValues[1]) : this.toPercent(this.singleValue);
@@ -541,9 +543,16 @@ export class UaiSlider {
 
           {this.markers && visibleSteps.length > 0 && (
             <div part="markers" class="slider__markers" aria-hidden="true">
-              {visibleSteps.map((_, index) => (
-                <span key={index} class="slider__tick"></span>
-              ))}
+              {visibleSteps.map((item) => {
+                const stepIndex = this.stepArray.indexOf(item);
+                return (
+                  <span
+                    key={stepIndex}
+                    class="slider__tick"
+                    style={{ left: `${this.getStepPercent(item, stepIndex)}%` }}
+                  ></span>
+                );
+              })}
             </div>
           )}
 

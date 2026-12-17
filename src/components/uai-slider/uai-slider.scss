@@ -158,21 +158,21 @@
 }
 
 .slider__markers {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 var(--uai-spacing-xs, #{$uai-spacing-xs});
+  position: relative;
   width: 100%;
-  box-sizing: border-box;
+  height: var(--uai-sizing-2xs, #{$uai-sizing-2xs});
 }
 
 .slider__tick {
+  position: absolute;
+  top: 0;
   display: inline-block;
   width: 0;
   height: var(--uai-sizing-2xs, #{$uai-sizing-2xs});
   border-left: var(--uai-border-width-thick, #{$uai-border-width-thick}) solid
     var(--uai-content-disabled, #{$uai-content-disabled});
   border-radius: var(--uai-radius-full, #{$uai-radius-full});
+  transform: translateX(-50%);
 }
 
 .slider__labels {

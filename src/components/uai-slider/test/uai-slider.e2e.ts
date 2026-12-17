@@ -14,6 +14,16 @@ describe('uai-slider e2e', () => {
     const headerValue = await page.find('uai-slider >>> .slider__header-value');
     expect(headerLabel.textContent).toBe('Temperatura');
     expect(headerValue.textContent).toBe('30');
+
+    const uaiChange = await slider.spyOnEvent('uaiChange');
+    const input = await page.find('uai-slider >>> input[type="range"]');
+    await input.focus();
+    await page.keyboard.press('ArrowRight');
+    await page.waitForChanges();
+
+    expect(uaiChange).toHaveReceivedEventTimes(1);
+    expect(headerValue.textContent).toBe('40');
+    expect(await slider.getProperty('value')).toBe(40);
   });
 
   it('applies disabled attribute and prevents interaction', async () => {
