@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { UaiButton, UaiInputPhone, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiButton, UaiInputPhone } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-input-phone.mdx';
 
 export default {
@@ -7,17 +8,12 @@ export default {
   component: UaiInputPhone,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme()],
 };
 
 const grid = {

@@ -1,5 +1,6 @@
 import React from 'react';
-import { UaiDivider, UaiThemeProvider, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { UaiDivider, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-divider.mdx';
 
 const styleTypes = ['solid', 'dashed', 'dotted'];
@@ -8,14 +9,11 @@ export default {
   title: 'UAI Components/Divider',
   component: UaiDivider,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme()],
 };
 
 export const Playground = (args) => (

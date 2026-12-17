@@ -1,5 +1,6 @@
 import React from 'react';
-import { UaiChipTag, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiChipTag } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-chip-tag.mdx';
 
 const COLORS = ['system', 'info', 'success', 'warning', 'danger', 'disabled'];
@@ -8,16 +9,11 @@ export default {
   title: 'UAI Components/Chip Tag',
   component: UaiChipTag,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div style={{ padding: 'var(--uai-spacing-xl)' }}>
-          <Story />
-        </div>
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme({ style: { padding: 'var(--uai-spacing-xl)' } })],
   argTypes: {
     color: { options: COLORS, control: 'select' },
     variant: { options: ['filled', 'outline'], control: 'select' },

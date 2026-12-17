@@ -10,6 +10,7 @@ export default {
   title: 'UAI Components/Paper',
   component: UaiPaper,
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },

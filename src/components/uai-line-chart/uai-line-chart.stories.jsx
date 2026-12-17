@@ -1,5 +1,6 @@
 import React from 'react';
-import { UaiLineChart, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiLineChart } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-line-chart.mdx';
 
 const SERIES = [
@@ -19,16 +20,11 @@ export default {
   title: 'UAI Components/Line Chart',
   component: UaiLineChart,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div style={{ padding: 'var(--uai-spacing-xl)' }}>
-          <Story />
-        </div>
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme({ style: { padding: 'var(--uai-spacing-xl)' } })],
   argTypes: {
     tooltipTitle: { control: 'text' },
     format: { options: ['number', 'currency', 'percent'], control: 'select' },

@@ -1,5 +1,6 @@
 import React from 'react';
-import { UaiButton, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiButton } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-button.mdx';
 
 export default {
@@ -7,17 +8,12 @@ export default {
   component: UaiButton,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme()],
 };
 
 const VARIANTS = ['solid', 'outline', 'text'];

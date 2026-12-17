@@ -1,5 +1,6 @@
 import React from 'react';
-import { UaiBarChart, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiBarChart } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-bar-chart.mdx';
 
 const ROI_DATA = [
@@ -14,16 +15,11 @@ export default {
   title: 'UAI Components/Bar Chart',
   component: UaiBarChart,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div style={{ padding: 'var(--uai-spacing-xl)' }}>
-          <Story />
-        </div>
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme({ style: { padding: 'var(--uai-spacing-xl)' } })],
   argTypes: {
     seriesLabel: { control: 'text' },
     showLegend: { control: 'boolean' },

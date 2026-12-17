@@ -1,5 +1,6 @@
 import React from 'react';
-import { UaiButton, UaiSectionTitle, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiButton, UaiSectionTitle } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-section-title.mdx';
 
 export default {
@@ -7,17 +8,12 @@ export default {
   component: UaiSectionTitle,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme()],
   argTypes: {
     heading: { control: 'text', description: 'Texto principal do título da seção.' },
     description: { control: 'text', description: 'Descrição complementar opcional abaixo do título.' },

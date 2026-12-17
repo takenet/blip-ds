@@ -1,6 +1,7 @@
 import React from 'react';
-import { UaiEmoji, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiEmoji } from '../../../blip-ds-react/dist/components';
 import assetConfig from '../../utils/asset-config.json';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-emoji.mdx';
 
 export default {
@@ -8,17 +9,12 @@ export default {
   component: UaiEmoji,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme()],
 };
 
 const EMOJI_PREFIX = 'asset-emoji-';

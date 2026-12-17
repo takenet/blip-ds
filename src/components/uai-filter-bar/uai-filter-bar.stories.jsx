@@ -21,6 +21,7 @@ export default {
   title: 'UAI Components/Filter Bar',
   component: UaiFilterBar,
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },

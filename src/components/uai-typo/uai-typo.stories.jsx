@@ -1,5 +1,6 @@
 import React from 'react';
-import { UaiTypo, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiTypo } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-typo.mdx';
 
 export default {
@@ -7,17 +8,12 @@ export default {
   component: UaiTypo,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme()],
 };
 
 // Text styles from the UAI Core Figma file; weights follow the published styles.

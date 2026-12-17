@@ -1,5 +1,6 @@
 import React from 'react';
-import { UaiSelectChips, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiSelectChips } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-select-chips.mdx';
 
 const SAMPLE_OPTIONS = [
@@ -15,24 +16,16 @@ export default {
   component: UaiSelectChips,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
   },
   decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div
-          style={{
-            width: '100%',
-            maxWidth: 'var(--uai-width-menu)',
-            minHeight: 'calc(6 * var(--uai-control-height-medium))',
-          }}
-        >
-          <Story />
-        </div>
-      </UaiThemeProvider>
-    ),
+    withUaiTheme({
+      maxWidth: 'var(--uai-width-menu)',
+      minHeight: 'calc(6 * var(--uai-control-height-medium))',
+    }),
   ],
   argTypes: {
     size: {

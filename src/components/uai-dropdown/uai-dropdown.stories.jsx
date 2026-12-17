@@ -1,21 +1,17 @@
 import React from 'react';
-import { UaiButton, UaiDropdown, UaiInput, UaiThemeProvider, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { UaiButton, UaiDropdown, UaiInput, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-dropdown.mdx';
 
 export default {
   title: 'UAI Components/Dropdown',
   component: UaiDropdown,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <div style={{ minHeight: 'calc(var(--uai-width-panel) * 2)' }}>
-          <Story />
-        </div>
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme({ minHeight: 'calc(var(--uai-width-panel) * 2)' })],
 };
 
 const BRANCHES = [

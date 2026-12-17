@@ -1,19 +1,17 @@
 import React, { useRef, useState } from 'react';
-import { UaiActionBar, UaiCheckbox, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiActionBar, UaiCheckbox } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-action-bar.mdx';
 
 export default {
   title: 'UAI Components/ActionBar',
   component: UaiActionBar,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme()],
 };
 
 export const Playground = (args) => <UaiActionBar {...args} />;

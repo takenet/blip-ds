@@ -13,9 +13,9 @@ import {
   UaiTableHeader,
   UaiTableRow,
   UaiTableTh,
-  UaiThemeProvider,
   UaiTypo,
 } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-table.mdx';
 
 export default {
@@ -26,13 +26,7 @@ export default {
     layout: 'padded',
     docs: { page: DocumentationTemplate },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'} style={{ display: 'block', width: '100%' }}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  decorators: [withUaiTheme()],
 };
 
 const COLUMNS = 'var(--uai-spacing-8xl) minmax(0, 2.2fr) minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 1fr) var(--uai-spacing-8xl)';

@@ -18,6 +18,7 @@ export default {
   title: 'UAI Components/Card',
   component: UaiCard,
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
