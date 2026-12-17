@@ -1,5 +1,11 @@
-/** The nodes of a uai-nav-tree hierarchy: the root nodes and their items, at any depth. */
-export const NODE_SELECTOR = 'uai-nav-tree, uai-nav-tree-item';
+import { transformTag } from '@stencil/core';
+
+/**
+ * The nodes of a uai-nav-tree hierarchy: the root nodes and their items, at any depth, under their registered names. The
+ * compiler only rewrites literal selectors (see scopeTags); this one is built here, so an app that scopes the tags
+ * (`<prefix>-uai-nav-tree`) still finds the nodes, and the roving tabindex and the arrows work.
+ */
+export const nodeSelector = (): string => `${transformTag('uai-nav-tree')}, ${transformTag('uai-nav-tree-item')}`;
 
 type NavNode = HTMLElement & { isOpen?: boolean; disable?: boolean; selected?: boolean };
 
@@ -9,7 +15,7 @@ export const itemOf = (node: HTMLElement | null | undefined): HTMLElement | null
 
 /** The tree a node belongs to: its uai-nav-tree-group, or its outermost uai-nav-tree when there is no group. */
 export function treeRootOf(node: HTMLElement): HTMLElement {
-  const group = node.closest('uai-nav-tree-group');
+  const group = node.closest(transformTag('uai-nav-tree-group'));
   if (group) return group as HTMLElement;
   let root: HTMLElement = node;
   let parent = parentNodeOf(root);
@@ -22,7 +28,7 @@ export function treeRootOf(node: HTMLElement): HTMLElement {
 
 /** The node that holds this one (its parent in the tree), if any. */
 export function parentNodeOf(node: HTMLElement): NavNode | null {
-  return (node.parentElement?.closest(NODE_SELECTOR) as NavNode | null) ?? null;
+  return (node.parentElement?.closest(nodeSelector()) as NavNode | null) ?? null;
 }
 
 /** A node is shown when every node above it is open. */
@@ -37,8 +43,9 @@ function isShown(node: HTMLElement): boolean {
 
 /** Every node of the tree, the root included when there is no group. */
 function nodesOf(root: HTMLElement): NavNode[] {
-  const inside = Array.from(root.querySelectorAll<NavNode>(NODE_SELECTOR));
-  return root.matches(NODE_SELECTOR) ? [root as NavNode, ...inside] : inside;
+  const selector = nodeSelector();
+  const inside = Array.from(root.querySelectorAll<NavNode>(selector));
+  return root.matches(selector) ? [root as NavNode, ...inside] : inside;
 }
 
 /** The nodes the keyboard reaches, in reading order: the shown ones that are not disabled. */
