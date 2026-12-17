@@ -1,6 +1,9 @@
 import { Component, Host, h, State, Prop, EventEmitter, Event } from '@stencil/core';
 import { typeRange, StepOption } from './slider-interface';
 
+/**
+ * @deprecated Use uai-slider with UaiThemeProvider for tokenized styling.
+ */
 @Component({
   tag: 'bds-slider',
   styleUrl: 'slider.scss',
