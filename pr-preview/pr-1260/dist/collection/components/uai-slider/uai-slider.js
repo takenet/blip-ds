@@ -336,7 +336,15 @@ export class UaiSlider {
         ])), this.markers && visibleSteps.length > 0 && (h("div", { key: 'b16bf6b753cfc2bb384543337db278bd261eaea5', part: "markers", class: "slider__markers", "aria-hidden": "true" }, visibleSteps.map((item) => {
             const stepIndex = this.stepArray.indexOf(item);
             return (h("span", { key: stepIndex, class: "slider__tick", style: { left: `${this.getStepPercent(item, stepIndex)}%` } }));
-        }))), this.label && visibleSteps.length > 0 && (h("div", { key: 'a1515eacafd773db8273b1b824f72c6ec2c4cef7', part: "labels", class: "slider__labels", "aria-hidden": "true" }, visibleSteps.map((item, index) => (h("span", { key: index, class: "slider__step-label" }, item.name))))))));
+        }))), this.label && visibleSteps.length > 0 && (h("div", { key: 'a1515eacafd773db8273b1b824f72c6ec2c4cef7', part: "labels", class: "slider__labels", "aria-hidden": "true" }, visibleSteps.map((item) => {
+            const stepIndex = this.stepArray.indexOf(item);
+            const percent = this.getStepPercent(item, stepIndex);
+            return (h("span", { key: stepIndex, class: {
+                    'slider__step-label': true,
+                    'slider__step-label--start': percent <= 0,
+                    'slider__step-label--end': percent >= 100,
+                }, style: { left: `${percent}%` } }, item.name));
+        }))))));
     }
     static get is() { return "uai-slider"; }
     static get encapsulation() { return "shadow"; }

@@ -206,18 +206,26 @@
 }
 
 .slider__labels {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  position: relative;
   width: 100%;
+  height: var(--uai-sizing-md, 1.25rem);
 }
 
 .slider__step-label {
+  position: absolute;
+  top: 0;
   color: var(--uai-content-secondary, #5f676d);
   font-size: var(--uai-caption-font-size, 0.75rem);
   font-weight: var(--uai-font-weight-regular, 400);
   line-height: var(--uai-caption-line-height, 1.25rem);
   white-space: nowrap;
+  transform: translateX(-50%);
+}
+.slider__step-label--start {
+  transform: translateX(0);
+}
+.slider__step-label--end {
+  transform: translateX(-100%);
 }
 
 .slider--disabled .slider__input {
