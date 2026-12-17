@@ -9,7 +9,9 @@ import { visibleNodes } from '../uai-nav-tree-keyboard';
 // Apps such as the Blip Solutions MFE register the components as `<prefix>-uai-*` (see scopeTags), so the keyboard
 // (roving tabindex and arrows) must find the nodes under the registered names (SOLFAC-291).
 const PREFIX = 'ds-test';
-const [TREE, ITEM, GROUP] = ['uai-nav-tree', 'uai-nav-tree-item', 'uai-nav-tree-group'].map((name) => `${PREFIX}-${name}`);
+const [TREE, ITEM, GROUP] = ['uai-nav-tree', 'uai-nav-tree-item', 'uai-nav-tree-group'].map(
+  (name) => `${PREFIX}-${name}`,
+);
 
 const components = [UaiNavTree, UaiNavTreeItem, UaiNavTreeGroup];
 const render = (html: string) => newSpecPage({ components, html });
@@ -111,7 +113,9 @@ describe('uai-nav-tree with scoped tags: group and guide line (review #1263)', (
       disconnect() {}
     };
     try {
-      const page = await render(`<${TREE} id="r" text="Campanhas" is-open><${ITEM} id="r1" text="1"></${ITEM}></${TREE}>`);
+      const page = await render(
+        `<${TREE} id="r" text="Campanhas" is-open><${ITEM} id="r1" text="1"></${ITEM}></${TREE}>`,
+      );
       const guide = (id: string) => page.body.querySelector(`#${id}`).getAttribute('data-guide');
       expect(guide('r1')).toBe('single');
       const added = page.doc.createElement(ITEM);
