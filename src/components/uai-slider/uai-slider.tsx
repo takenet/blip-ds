@@ -558,11 +558,23 @@ export class UaiSlider {
 
           {this.label && visibleSteps.length > 0 && (
             <div part="labels" class="slider__labels" aria-hidden="true">
-              {visibleSteps.map((item, index) => (
-                <span key={index} class="slider__step-label">
-                  {item.name}
-                </span>
-              ))}
+              {visibleSteps.map((item) => {
+                const stepIndex = this.stepArray.indexOf(item);
+                const percent = this.getStepPercent(item, stepIndex);
+                return (
+                  <span
+                    key={stepIndex}
+                    class={{
+                      'slider__step-label': true,
+                      'slider__step-label--start': percent <= 0,
+                      'slider__step-label--end': percent >= 100,
+                    }}
+                    style={{ left: `${percent}%` }}
+                  >
+                    {item.name}
+                  </span>
+                );
+              })}
             </div>
           )}
         </div>

@@ -176,18 +176,28 @@
 }
 
 .slider__labels {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  position: relative;
   width: 100%;
+  height: var(--uai-sizing-md, #{$uai-sizing-md});
 }
 
 .slider__step-label {
+  position: absolute;
+  top: 0;
   color: var(--uai-content-secondary, #{$uai-content-secondary});
   font-size: var(--uai-caption-font-size, #{$uai-caption-font-size});
   font-weight: var(--uai-font-weight-regular, #{$uai-font-weight-regular});
   line-height: var(--uai-caption-line-height, #{$uai-caption-line-height});
   white-space: nowrap;
+  transform: translateX(-50%);
+
+  &--start {
+    transform: translateX(0);
+  }
+
+  &--end {
+    transform: translateX(-100%);
+  }
 }
 
 .slider--disabled {

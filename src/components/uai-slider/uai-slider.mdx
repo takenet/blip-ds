@@ -28,7 +28,7 @@ Suporta três modos (`fill`, `range` e `no-linear`), cabeçalho opcional (`showH
 
 ## Marcadores e degraus
 
-Ative `markers` e `label` para escalas discretas numéricas ou nominais via `dataMarkers`.
+Ative `markers` e `label` para escalas discretas numéricas ou nominais via `dataMarkers`. Tanto os ticks quanto os rótulos são posicionados proporcionalmente ao valor de cada passo; em escalas com mais de 12 passos, apenas os dois extremos (inicial e final) são exibidos para evitar sobreposição visual.
 
 <Canvas of={SliderStories.MarkersAndLabels} />
 
@@ -43,7 +43,7 @@ Ative `markers` e `label` para escalas discretas numéricas ou nominais via `dat
 
 ## Acessibilidade
 
-Utiliza `<input type="range">` nativos com `aria-label`, `aria-valuemin`, `aria-valuemax` e `aria-valuenow`. O foco por teclado exibe contorno semântico via `border-ring` e navegação completa por setas, Home, End, PageUp e PageDown.
+Utiliza `<input type="range">` nativos com `aria-label` (localizável via `language`) e `aria-valuetext`. O foco por teclado exibe contorno semântico via `border-ring` e navegação completa por setas, Home, End, PageUp e PageDown.
 
 ## Migração do bds-slider
 

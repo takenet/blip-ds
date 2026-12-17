@@ -120,14 +120,26 @@ describe('uai-slider', () => {
     expect(startInput.classList.contains('slider__input--top')).toBe(false);
   });
 
-  it('positions marker ticks by exact value percentage even when (max - min) / step is not integer', async () => {
+  it('positions marker ticks and labels by exact value percentage even when (max - min) / step is not integer', async () => {
     const page = await newSpecPage({
       components: [UaiSlider],
-      html: '<uai-slider min="0" max="10" step="3" value="3" markers></uai-slider>',
+      html: '<uai-slider min="0" max="10" step="3" value="3" markers label></uai-slider>',
     });
 
     const ticks = Array.from(page.root.shadowRoot.querySelectorAll('.slider__tick')) as HTMLElement[];
+    const labels = Array.from(page.root.shadowRoot.querySelectorAll('.slider__step-label')) as HTMLElement[];
     expect(ticks.map((tick) => tick.style.left)).toEqual(['0%', '30%', '60%', '90%']);
+    expect(labels.map((lbl) => lbl.style.left)).toEqual(['0%', '30%', '60%', '90%']);
+    expect(labels[0].classList.contains('slider__step-label--start')).toBe(true);
+    expect(labels[3].classList.contains('slider__step-label--end')).toBe(false);
+
+    const exactPage = await newSpecPage({
+      components: [UaiSlider],
+      html: '<uai-slider min="0" max="10" step="5" value="5" label></uai-slider>',
+    });
+    const exactLabels = Array.from(exactPage.root.shadowRoot.querySelectorAll('.slider__step-label')) as HTMLElement[];
+    expect(exactLabels[0].classList.contains('slider__step-label--start')).toBe(true);
+    expect(exactLabels[2].classList.contains('slider__step-label--end')).toBe(true);
   });
 
   it('localizes accessible names via language prop and exposes aria-valuetext without redundant aria-value* attrs', async () => {
