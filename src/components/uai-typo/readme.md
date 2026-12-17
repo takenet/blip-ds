@@ -64,6 +64,8 @@ tag sets the HTML element, so use h1-h6 for titles. Default: body-base, regular,
  - [uai-input-time](../uai-input-time)
  - [uai-list-item](../uai-list-item)
  - [uai-modal](../uai-modal)
+ - [uai-nav-tree](../uai-nav-tree)
+ - [uai-nav-tree-item](../uai-nav-tree)
  - [uai-page-header](../uai-page-header)
  - [uai-pagination](../uai-pagination)
  - [uai-rich-text](../uai-rich-text)
@@ -100,6 +102,8 @@ graph TD;
   uai-input-time --> uai-typo
   uai-list-item --> uai-typo
   uai-modal --> uai-typo
+  uai-nav-tree --> uai-typo
+  uai-nav-tree-item --> uai-typo
   uai-page-header --> uai-typo
   uai-pagination --> uai-typo
   uai-rich-text --> uai-typo

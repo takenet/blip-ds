@@ -119,6 +119,8 @@ import { UaiLineChartDatum, UaiLineChartFormat, UaiLineChartLanguage, UaiLineCha
 import { UaiListActionButtonDetail, UaiListChangeDetail, UaiListData, UaiListItemCheckedDetail, UaiListTypeList } from "./components/uai-list/uai-list-interface";
 import { UaiListItemSize } from "./components/uai-list-item/uai-list-item";
 import { UaiModalSize } from "./components/uai-modal/uai-modal";
+import { UaiNavTreeCollapse } from "./components/uai-nav-tree/uai-nav-tree";
+import { UaiNavTreeCollapse as UaiNavTreeCollapse1 } from "./components/uai-nav-tree/uai-nav-tree";
 import { uaiNavbarBackground, uaiNavbarJustifyContent, uaiNavbarOrientation } from "./components/uai-navbar/uai-navbar";
 import { UaiPageHeaderLevel } from "./components/uai-page-header/uai-page-header";
 import { UaiBreadcrumbEditDetail as UaiBreadcrumbEditDetail1, UaiBreadcrumbItem as UaiBreadcrumbItem1, UaiBreadcrumbLabels as UaiBreadcrumbLabels1, UaiBreadcrumbLanguage as UaiBreadcrumbLanguage1 } from "./components/uai-breadcrumb/uai-breadcrumb";
@@ -255,6 +257,8 @@ export { UaiLineChartDatum, UaiLineChartFormat, UaiLineChartLanguage, UaiLineCha
 export { UaiListActionButtonDetail, UaiListChangeDetail, UaiListData, UaiListItemCheckedDetail, UaiListTypeList } from "./components/uai-list/uai-list-interface";
 export { UaiListItemSize } from "./components/uai-list-item/uai-list-item";
 export { UaiModalSize } from "./components/uai-modal/uai-modal";
+export { UaiNavTreeCollapse } from "./components/uai-nav-tree/uai-nav-tree";
+export { UaiNavTreeCollapse as UaiNavTreeCollapse1 } from "./components/uai-nav-tree/uai-nav-tree";
 export { uaiNavbarBackground, uaiNavbarJustifyContent, uaiNavbarOrientation } from "./components/uai-navbar/uai-navbar";
 export { UaiPageHeaderLevel } from "./components/uai-page-header/uai-page-header";
 export { UaiBreadcrumbEditDetail as UaiBreadcrumbEditDetail1, UaiBreadcrumbItem as UaiBreadcrumbItem1, UaiBreadcrumbLabels as UaiBreadcrumbLabels1, UaiBreadcrumbLanguage as UaiBreadcrumbLanguage1 } from "./components/uai-breadcrumb/uai-breadcrumb";
@@ -2648,6 +2652,9 @@ export namespace Components {
          */
         "active"?: boolean;
     }
+    /**
+     * @deprecated Use uai-nav-tree with UaiThemeProvider for tokenized styling.
+     */
     interface BdsNavTree {
         "close": () => Promise<void>;
         /**
@@ -2693,6 +2700,9 @@ export namespace Components {
         "text": string;
         "toggle": () => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-nav-tree-group with UaiThemeProvider for tokenized styling.
+     */
     interface BdsNavTreeGroup {
         "closeAll": (actNumber?: any) => Promise<void>;
         /**
@@ -2702,6 +2712,9 @@ export namespace Components {
         "collapse"?: collapses2;
         "openAll": (actNumber?: any) => Promise<void>;
     }
+    /**
+     * @deprecated Use uai-nav-tree-item with UaiThemeProvider for tokenized styling.
+     */
     interface BdsNavTreeItem {
         /**
           * Focus Selected. Used to add title in header accordion.
@@ -5040,10 +5053,21 @@ export namespace Components {
         "value": string;
     }
     /**
-     * Small passive label that categorizes or tags an item. Use for short keywords or statuses;
-     * pair with a text label; avoid using color alone to convey meaning or using it as an action.
+     * Small label that categorizes or tags an item. Use for short keywords or statuses; pair with a text label; avoid using
+     * color alone to convey meaning. Passive by default; with `clickable` (or `href`) it is also an action that leads to what
+     * it names (a destination, a filter): a native button (or link) inside, with the focus ring, Enter and Space, and `uaiClick`.
      */
     interface UaiChipTag {
+        /**
+          * Accessible name of the action, when the text alone does not say where it goes. Only with clickable or href.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * If true, the chip is an action: a native button inside, with the focus ring, Enter and Space, and `uaiClick`. Use when the chip leads to what it names (go to a destination, apply a filter); pair with a label that says where it goes; avoid it for passive labels and for actions that need a full button.
+          * @default false
+         */
+        "clickable"?: boolean;
         /**
           * Semantic color: system, outline, info, success, warning, danger or disabled. Use for status; pair with the text; avoid arbitrary colors. The legacy default value maps to system.
           * @default 'system'
@@ -5055,14 +5079,34 @@ export namespace Components {
          */
         "dataTest"?: string;
         /**
+          * If true, the clickable chip (or link) is disabled: no uaiClick, no navigation, the disabled look. Only with clickable or href.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Address the chip leads to: it renders a native link (`a`) and is an action too. Use for navigation; pair with the text; avoid it for in-page actions (use clickable).
+          * @default null
+         */
+        "href"?: string;
+        /**
           * Icon name shown before the text. Use to reinforce the meaning; pair with the text; avoid decorative icons.
          */
         "icon"?: string;
+        /**
+          * Relationship of the link to the page it leads to. Only with href; `noopener` is added with target `_blank` (any case).
+          * @default null
+         */
+        "rel"?: string;
         /**
           * Vertical density: sm (compact) or md (short). Use md when the tag stands alone or pairs with larger controls; avoid mixing sizes in the same list.
           * @default 'sm'
          */
         "size"?: UaiChipTagSize;
+        /**
+          * Where the link opens, such as `_blank` for another tab. Only with href.
+          * @default null
+         */
+        "target"?: string;
         /**
           * Visual treatment: filled (soft/solid surface) or outline (transparent surface with semantic border). Use outline for lower visual weight; pair with color; avoid mixing styles arbitrarily in one table column.
           * @default 'filled'
@@ -7244,6 +7288,201 @@ export namespace Components {
         "label"?: string;
     }
     /**
+     * Root node of a navigation tree (the 1:1 migration of bds-nav-tree): icon, text and secondary text, the
+     * header-content slot (a uai-badge, for instance) and, inside, its uai-nav-tree-item children, shown while it is open.
+     * Use it inside a uai-nav-tree-group; pair the container (side menu, docs index, side panel) on the app side; avoid
+     * putting the container's header, footer or rail inside it.
+     * Keyboard (WAI-ARIA tree): ↑/↓ move between the shown nodes, → opens or enters, ← closes or goes up, Enter and
+     * Space activate.
+     */
+    interface UaiNavTree {
+        /**
+          * Closes the node.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Kept from bds-nav-tree: how the group closes the others. Use collapse on uai-nav-tree-group; avoid relying on it here.
+          * @default 'single'
+         */
+        "collapse"?: UaiNavTreeCollapse;
+        /**
+          * Data test is the prop to specifically test the component action object.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Disabled state: dimmed, not focusable, clicks and keys ignored. Use for sections the user cannot reach.
+          * @default false
+         */
+        "disable"?: boolean;
+        /**
+          * A › chevron at the end, for a node that opens a subpanel. Use on nodes without children; avoid it with children.
+          * @default false
+         */
+        "hasSubpanel"?: boolean;
+        /**
+          * Address of the page: the row is a native link (Ctrl+click opens a tab). Pair with target; avoid it on parents with children.
+          * @default null
+         */
+        "href"?: string;
+        /**
+          * UAI icon name before the text (outline in every state, as in the Figma). Use to identify the section; avoid icons that repeat the text.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Only the icon shows, with the text in a tooltip and the aria-label. Use in narrow rails; pair with icon.
+          * @default false
+         */
+        "iconOnly"?: boolean;
+        /**
+          * Whether the node is open (its children shown). Use to open it from the start; pair with uaiToogleChange. Avoid it on nodes without children.
+          * @default false
+         */
+        "isOpen"?: boolean;
+        /**
+          * Loading state: a spinner in place of the icon, and clicks are ignored. Use while the node's content loads.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Opens the node.
+         */
+        "open": () => Promise<void>;
+        /**
+          * The position of the node in its group (the group calls it).
+         */
+        "reciveNumber": (number: any) => Promise<void>;
+        /**
+          * Supporting text below the text. Use for a short detail; avoid long sentences.
+          * @default null
+         */
+        "secondaryText"?: string;
+        /**
+          * Marks the node as the current page (aria-current="page", the selected look). Use on the node of the page being shown.
+          * @default false
+         */
+        "selected"?: boolean;
+        /**
+          * Target of the link (with href). Use '_blank' for external pages.
+          * @default null
+         */
+        "target"?: string;
+        /**
+          * Text of the node. Use a short label; pair with secondaryText for details.
+         */
+        "text": string;
+        /**
+          * Opens or closes the node (not while disabled).
+         */
+        "toggle": () => Promise<void>;
+    }
+    /**
+     * Groups uai-nav-tree nodes into one tree (the 1:1 migration of bds-nav-tree-group): coordinates collapse, emits
+     * closeAll/openAll and passes iconOnly to its nodes. Use one per navigation; pair with the app's container; avoid
+     * putting the container's header, footer or rail inside it.
+     */
+    interface UaiNavTreeGroup {
+        /**
+          * Closes the nodes; with 'single', all but the one at actNumber.
+         */
+        "closeAll": (actNumber?: any) => Promise<void>;
+        /**
+          * Interaction of the nodes: 'single' closes the others when one opens, 'multiple' keeps several open.
+          * @default 'single'
+         */
+        "collapse"?: UaiNavTreeCollapse1;
+        /**
+          * Only the icons show with the text in tooltips. Use in narrow rails; the app decides when.
+          * @default false
+         */
+        "iconOnly"?: boolean;
+        /**
+          * Opens the nodes; with 'single', all but the one at actNumber.
+         */
+        "openAll": (actNumber?: any) => Promise<void>;
+        /**
+          * Accessible name of the tree. Use the name of the navigation ("Menu da solução").
+          * @default null
+         */
+        "treeLabel"?: string;
+    }
+    /**
+     * A node inside a uai-nav-tree (the 1:1 migration of bds-nav-tree-item), indented with a guide line (border-width/default, border/default) aligned with
+     * the parent's icon. It can hold its own uai-nav-tree-item children. Use for the pages of a section; pair with
+     * selected and href for the current page; avoid it outside a uai-nav-tree.
+     */
+    interface UaiNavTreeItem {
+        /**
+          * Kept from bds-nav-tree-item: how the children of this item close each other ('single' closes the siblings).
+          * @default 'single'
+         */
+        "collapse"?: UaiNavTreeCollapse1;
+        /**
+          * Data test is the prop to specifically test the component action object.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Disabled state: dimmed, not focusable, clicks and keys ignored.
+          * @default false
+         */
+        "disable"?: boolean;
+        /**
+          * A › chevron at the end, for an item that opens a subpanel. Avoid it with children.
+          * @default false
+         */
+        "hasSubpanel"?: boolean;
+        /**
+          * Address of the page: the row is a native link (Ctrl+click opens a tab). Pair with target.
+          * @default null
+         */
+        "href"?: string;
+        /**
+          * UAI icon name before the text. Use sparingly in items; avoid icons that repeat the text.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Only the icon shows, with the text in a tooltip. Use with icon, in narrow rails.
+          * @default false
+         */
+        "iconOnly"?: boolean;
+        /**
+          * Whether the item is open (its children shown) or, without children, highlighted as in bds-nav-tree-item.
+          * @default false
+         */
+        "isOpen"?: boolean;
+        /**
+          * Loading state: a spinner in place of the icon, and clicks are ignored.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Supporting text below the text.
+          * @default null
+         */
+        "secondaryText"?: string;
+        /**
+          * Marks the item as the current page (aria-current="page", the selected look).
+          * @default false
+         */
+        "selected"?: boolean;
+        /**
+          * Target of the link (with href).
+          * @default null
+         */
+        "target"?: string;
+        /**
+          * Text of the item. Use a short label.
+         */
+        "text": string;
+        /**
+          * Opens or closes the item.
+         */
+        "toggle": () => Promise<void>;
+    }
+    /**
      * Navigation bar container. Set orientation, background and justifyContent; put uai-navbar-content items inside.
      */
     interface UaiNavbar {
@@ -9407,6 +9646,10 @@ export interface UaiCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiCheckboxElement;
 }
+export interface UaiChipTagCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiChipTagElement;
+}
 export interface UaiDatepickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiDatepickerElement;
@@ -9474,6 +9717,18 @@ export interface UaiListItemCustomEvent<T> extends CustomEvent<T> {
 export interface UaiModalCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiModalElement;
+}
+export interface UaiNavTreeCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiNavTreeElement;
+}
+export interface UaiNavTreeGroupCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiNavTreeGroupElement;
+}
+export interface UaiNavTreeItemCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiNavTreeItemElement;
 }
 export interface UaiPageHeaderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10508,6 +10763,9 @@ declare global {
     interface HTMLBdsNavTreeElementEventMap {
         "bdsToogleChange": { value?: boolean; element: HTMLElement };
     }
+    /**
+     * @deprecated Use uai-nav-tree with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsNavTreeElement extends Components.BdsNavTree, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsNavTreeElementEventMap>(type: K, listener: (this: HTMLBdsNavTreeElement, ev: BdsNavTreeCustomEvent<HTMLBdsNavTreeElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10526,6 +10784,9 @@ declare global {
         "bdsNavTreeGroupCloseAll": void;
         "bdsNavTreeGroupOpenAll": void;
     }
+    /**
+     * @deprecated Use uai-nav-tree-group with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsNavTreeGroupElement extends Components.BdsNavTreeGroup, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsNavTreeGroupElementEventMap>(type: K, listener: (this: HTMLBdsNavTreeGroupElement, ev: BdsNavTreeGroupCustomEvent<HTMLBdsNavTreeGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10543,6 +10804,9 @@ declare global {
     interface HTMLBdsNavTreeItemElementEventMap {
         "bdsToogleChange": { value?: boolean; element: HTMLElement };
     }
+    /**
+     * @deprecated Use uai-nav-tree-item with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsNavTreeItemElement extends Components.BdsNavTreeItem, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsNavTreeItemElementEventMap>(type: K, listener: (this: HTMLBdsNavTreeItemElement, ev: BdsNavTreeItemCustomEvent<HTMLBdsNavTreeItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11443,11 +11707,23 @@ declare global {
         prototype: HTMLUaiCheckboxElement;
         new (): HTMLUaiCheckboxElement;
     };
+    interface HTMLUaiChipTagElementEventMap {
+        "uaiClick": MouseEvent;
+    }
     /**
-     * Small passive label that categorizes or tags an item. Use for short keywords or statuses;
-     * pair with a text label; avoid using color alone to convey meaning or using it as an action.
+     * Small label that categorizes or tags an item. Use for short keywords or statuses; pair with a text label; avoid using
+     * color alone to convey meaning. Passive by default; with `clickable` (or `href`) it is also an action that leads to what
+     * it names (a destination, a filter): a native button (or link) inside, with the focus ring, Enter and Space, and `uaiClick`.
      */
     interface HTMLUaiChipTagElement extends Components.UaiChipTag, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiChipTagElementEventMap>(type: K, listener: (this: HTMLUaiChipTagElement, ev: UaiChipTagCustomEvent<HTMLUaiChipTagElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiChipTagElementEventMap>(type: K, listener: (this: HTMLUaiChipTagElement, ev: UaiChipTagCustomEvent<HTMLUaiChipTagElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLUaiChipTagElement: {
         prototype: HTMLUaiChipTagElement;
@@ -11988,6 +12264,76 @@ declare global {
     var HTMLUaiModalCloseButtonElement: {
         prototype: HTMLUaiModalCloseButtonElement;
         new (): HTMLUaiModalCloseButtonElement;
+    };
+    interface HTMLUaiNavTreeElementEventMap {
+        "uaiToogleChange": { value?: boolean; element: HTMLElement };
+    }
+    /**
+     * Root node of a navigation tree (the 1:1 migration of bds-nav-tree): icon, text and secondary text, the
+     * header-content slot (a uai-badge, for instance) and, inside, its uai-nav-tree-item children, shown while it is open.
+     * Use it inside a uai-nav-tree-group; pair the container (side menu, docs index, side panel) on the app side; avoid
+     * putting the container's header, footer or rail inside it.
+     * Keyboard (WAI-ARIA tree): ↑/↓ move between the shown nodes, → opens or enters, ← closes or goes up, Enter and
+     * Space activate.
+     */
+    interface HTMLUaiNavTreeElement extends Components.UaiNavTree, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiNavTreeElementEventMap>(type: K, listener: (this: HTMLUaiNavTreeElement, ev: UaiNavTreeCustomEvent<HTMLUaiNavTreeElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiNavTreeElementEventMap>(type: K, listener: (this: HTMLUaiNavTreeElement, ev: UaiNavTreeCustomEvent<HTMLUaiNavTreeElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiNavTreeElement: {
+        prototype: HTMLUaiNavTreeElement;
+        new (): HTMLUaiNavTreeElement;
+    };
+    interface HTMLUaiNavTreeGroupElementEventMap {
+        "uaiNavTreeGroupCloseAll": void;
+        "uaiNavTreeGroupOpenAll": void;
+    }
+    /**
+     * Groups uai-nav-tree nodes into one tree (the 1:1 migration of bds-nav-tree-group): coordinates collapse, emits
+     * closeAll/openAll and passes iconOnly to its nodes. Use one per navigation; pair with the app's container; avoid
+     * putting the container's header, footer or rail inside it.
+     */
+    interface HTMLUaiNavTreeGroupElement extends Components.UaiNavTreeGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiNavTreeGroupElementEventMap>(type: K, listener: (this: HTMLUaiNavTreeGroupElement, ev: UaiNavTreeGroupCustomEvent<HTMLUaiNavTreeGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiNavTreeGroupElementEventMap>(type: K, listener: (this: HTMLUaiNavTreeGroupElement, ev: UaiNavTreeGroupCustomEvent<HTMLUaiNavTreeGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiNavTreeGroupElement: {
+        prototype: HTMLUaiNavTreeGroupElement;
+        new (): HTMLUaiNavTreeGroupElement;
+    };
+    interface HTMLUaiNavTreeItemElementEventMap {
+        "uaiToogleChange": { value?: boolean; element: HTMLElement };
+    }
+    /**
+     * A node inside a uai-nav-tree (the 1:1 migration of bds-nav-tree-item), indented with a guide line (border-width/default, border/default) aligned with
+     * the parent's icon. It can hold its own uai-nav-tree-item children. Use for the pages of a section; pair with
+     * selected and href for the current page; avoid it outside a uai-nav-tree.
+     */
+    interface HTMLUaiNavTreeItemElement extends Components.UaiNavTreeItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiNavTreeItemElementEventMap>(type: K, listener: (this: HTMLUaiNavTreeItemElement, ev: UaiNavTreeItemCustomEvent<HTMLUaiNavTreeItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiNavTreeItemElementEventMap>(type: K, listener: (this: HTMLUaiNavTreeItemElement, ev: UaiNavTreeItemCustomEvent<HTMLUaiNavTreeItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiNavTreeItemElement: {
+        prototype: HTMLUaiNavTreeItemElement;
+        new (): HTMLUaiNavTreeItemElement;
     };
     /**
      * Navigation bar container. Set orientation, background and justifyContent; put uai-navbar-content items inside.
@@ -12723,6 +13069,9 @@ declare global {
         "uai-modal": HTMLUaiModalElement;
         "uai-modal-action": HTMLUaiModalActionElement;
         "uai-modal-close-button": HTMLUaiModalCloseButtonElement;
+        "uai-nav-tree": HTMLUaiNavTreeElement;
+        "uai-nav-tree-group": HTMLUaiNavTreeGroupElement;
+        "uai-nav-tree-item": HTMLUaiNavTreeItemElement;
         "uai-navbar": HTMLUaiNavbarElement;
         "uai-navbar-content": HTMLUaiNavbarContentElement;
         "uai-page-header": HTMLUaiPageHeaderElement;
@@ -15363,6 +15712,9 @@ declare namespace LocalJSX {
          */
         "active"?: boolean;
     }
+    /**
+     * @deprecated Use uai-nav-tree with UaiThemeProvider for tokenized styling.
+     */
     interface BdsNavTree {
         /**
           * Focus Selected. Used to add title in header accordion.
@@ -15408,6 +15760,9 @@ declare namespace LocalJSX {
          */
         "text": string;
     }
+    /**
+     * @deprecated Use uai-nav-tree-group with UaiThemeProvider for tokenized styling.
+     */
     interface BdsNavTreeGroup {
         /**
           * Collapse. Used to set mode of iteraction of componente when navigate with menu. You can choose a option single or multiple.
@@ -15417,6 +15772,9 @@ declare namespace LocalJSX {
         "onBdsNavTreeGroupCloseAll"?: (event: BdsNavTreeGroupCustomEvent<void>) => void;
         "onBdsNavTreeGroupOpenAll"?: (event: BdsNavTreeGroupCustomEvent<void>) => void;
     }
+    /**
+     * @deprecated Use uai-nav-tree-item with UaiThemeProvider for tokenized styling.
+     */
     interface BdsNavTreeItem {
         /**
           * Focus Selected. Used to add title in header accordion.
@@ -17794,10 +18152,21 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * Small passive label that categorizes or tags an item. Use for short keywords or statuses;
-     * pair with a text label; avoid using color alone to convey meaning or using it as an action.
+     * Small label that categorizes or tags an item. Use for short keywords or statuses; pair with a text label; avoid using
+     * color alone to convey meaning. Passive by default; with `clickable` (or `href`) it is also an action that leads to what
+     * it names (a destination, a filter): a native button (or link) inside, with the focus ring, Enter and Space, and `uaiClick`.
      */
     interface UaiChipTag {
+        /**
+          * Accessible name of the action, when the text alone does not say where it goes. Only with clickable or href.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * If true, the chip is an action: a native button inside, with the focus ring, Enter and Space, and `uaiClick`. Use when the chip leads to what it names (go to a destination, apply a filter); pair with a label that says where it goes; avoid it for passive labels and for actions that need a full button.
+          * @default false
+         */
+        "clickable"?: boolean;
         /**
           * Semantic color: system, outline, info, success, warning, danger or disabled. Use for status; pair with the text; avoid arbitrary colors. The legacy default value maps to system.
           * @default 'system'
@@ -17809,14 +18178,38 @@ declare namespace LocalJSX {
          */
         "dataTest"?: string;
         /**
+          * If true, the clickable chip (or link) is disabled: no uaiClick, no navigation, the disabled look. Only with clickable or href.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Address the chip leads to: it renders a native link (`a`) and is an action too. Use for navigation; pair with the text; avoid it for in-page actions (use clickable).
+          * @default null
+         */
+        "href"?: string;
+        /**
           * Icon name shown before the text. Use to reinforce the meaning; pair with the text; avoid decorative icons.
          */
         "icon"?: string;
+        /**
+          * Emitted when the clickable chip (or link) is activated by a click, Enter or Space. Not emitted while disabled.
+         */
+        "onUaiClick"?: (event: UaiChipTagCustomEvent<MouseEvent>) => void;
+        /**
+          * Relationship of the link to the page it leads to. Only with href; `noopener` is added with target `_blank` (any case).
+          * @default null
+         */
+        "rel"?: string;
         /**
           * Vertical density: sm (compact) or md (short). Use md when the tag stands alone or pairs with larger controls; avoid mixing sizes in the same list.
           * @default 'sm'
          */
         "size"?: UaiChipTagSize;
+        /**
+          * Where the link opens, such as `_blank` for another tab. Only with href.
+          * @default null
+         */
+        "target"?: string;
         /**
           * Visual treatment: filled (soft/solid surface) or outline (transparent surface with semantic border). Use outline for lower visual weight; pair with color; avoid mixing styles arbitrarily in one table column.
           * @default 'filled'
@@ -20080,6 +20473,189 @@ declare namespace LocalJSX {
           * @default 'Fechar'
          */
         "label"?: string;
+    }
+    /**
+     * Root node of a navigation tree (the 1:1 migration of bds-nav-tree): icon, text and secondary text, the
+     * header-content slot (a uai-badge, for instance) and, inside, its uai-nav-tree-item children, shown while it is open.
+     * Use it inside a uai-nav-tree-group; pair the container (side menu, docs index, side panel) on the app side; avoid
+     * putting the container's header, footer or rail inside it.
+     * Keyboard (WAI-ARIA tree): ↑/↓ move between the shown nodes, → opens or enters, ← closes or goes up, Enter and
+     * Space activate.
+     */
+    interface UaiNavTree {
+        /**
+          * Kept from bds-nav-tree: how the group closes the others. Use collapse on uai-nav-tree-group; avoid relying on it here.
+          * @default 'single'
+         */
+        "collapse"?: UaiNavTreeCollapse;
+        /**
+          * Data test is the prop to specifically test the component action object.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Disabled state: dimmed, not focusable, clicks and keys ignored. Use for sections the user cannot reach.
+          * @default false
+         */
+        "disable"?: boolean;
+        /**
+          * A › chevron at the end, for a node that opens a subpanel. Use on nodes without children; avoid it with children.
+          * @default false
+         */
+        "hasSubpanel"?: boolean;
+        /**
+          * Address of the page: the row is a native link (Ctrl+click opens a tab). Pair with target; avoid it on parents with children.
+          * @default null
+         */
+        "href"?: string;
+        /**
+          * UAI icon name before the text (outline in every state, as in the Figma). Use to identify the section; avoid icons that repeat the text.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Only the icon shows, with the text in a tooltip and the aria-label. Use in narrow rails; pair with icon.
+          * @default false
+         */
+        "iconOnly"?: boolean;
+        /**
+          * Whether the node is open (its children shown). Use to open it from the start; pair with uaiToogleChange. Avoid it on nodes without children.
+          * @default false
+         */
+        "isOpen"?: boolean;
+        /**
+          * Loading state: a spinner in place of the icon, and clicks are ignored. Use while the node's content loads.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * When the node opens or closes.
+         */
+        "onUaiToogleChange"?: (event: UaiNavTreeCustomEvent<{ value?: boolean; element: HTMLElement }>) => void;
+        /**
+          * Supporting text below the text. Use for a short detail; avoid long sentences.
+          * @default null
+         */
+        "secondaryText"?: string;
+        /**
+          * Marks the node as the current page (aria-current="page", the selected look). Use on the node of the page being shown.
+          * @default false
+         */
+        "selected"?: boolean;
+        /**
+          * Target of the link (with href). Use '_blank' for external pages.
+          * @default null
+         */
+        "target"?: string;
+        /**
+          * Text of the node. Use a short label; pair with secondaryText for details.
+         */
+        "text": string;
+    }
+    /**
+     * Groups uai-nav-tree nodes into one tree (the 1:1 migration of bds-nav-tree-group): coordinates collapse, emits
+     * closeAll/openAll and passes iconOnly to its nodes. Use one per navigation; pair with the app's container; avoid
+     * putting the container's header, footer or rail inside it.
+     */
+    interface UaiNavTreeGroup {
+        /**
+          * Interaction of the nodes: 'single' closes the others when one opens, 'multiple' keeps several open.
+          * @default 'single'
+         */
+        "collapse"?: UaiNavTreeCollapse1;
+        /**
+          * Only the icons show with the text in tooltips. Use in narrow rails; the app decides when.
+          * @default false
+         */
+        "iconOnly"?: boolean;
+        /**
+          * When closeAll runs.
+         */
+        "onUaiNavTreeGroupCloseAll"?: (event: UaiNavTreeGroupCustomEvent<void>) => void;
+        /**
+          * When openAll runs.
+         */
+        "onUaiNavTreeGroupOpenAll"?: (event: UaiNavTreeGroupCustomEvent<void>) => void;
+        /**
+          * Accessible name of the tree. Use the name of the navigation ("Menu da solução").
+          * @default null
+         */
+        "treeLabel"?: string;
+    }
+    /**
+     * A node inside a uai-nav-tree (the 1:1 migration of bds-nav-tree-item), indented with a guide line (border-width/default, border/default) aligned with
+     * the parent's icon. It can hold its own uai-nav-tree-item children. Use for the pages of a section; pair with
+     * selected and href for the current page; avoid it outside a uai-nav-tree.
+     */
+    interface UaiNavTreeItem {
+        /**
+          * Kept from bds-nav-tree-item: how the children of this item close each other ('single' closes the siblings).
+          * @default 'single'
+         */
+        "collapse"?: UaiNavTreeCollapse1;
+        /**
+          * Data test is the prop to specifically test the component action object.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Disabled state: dimmed, not focusable, clicks and keys ignored.
+          * @default false
+         */
+        "disable"?: boolean;
+        /**
+          * A › chevron at the end, for an item that opens a subpanel. Avoid it with children.
+          * @default false
+         */
+        "hasSubpanel"?: boolean;
+        /**
+          * Address of the page: the row is a native link (Ctrl+click opens a tab). Pair with target.
+          * @default null
+         */
+        "href"?: string;
+        /**
+          * UAI icon name before the text. Use sparingly in items; avoid icons that repeat the text.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Only the icon shows, with the text in a tooltip. Use with icon, in narrow rails.
+          * @default false
+         */
+        "iconOnly"?: boolean;
+        /**
+          * Whether the item is open (its children shown) or, without children, highlighted as in bds-nav-tree-item.
+          * @default false
+         */
+        "isOpen"?: boolean;
+        /**
+          * Loading state: a spinner in place of the icon, and clicks are ignored.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * When the item opens or closes (or, without children, is highlighted).
+         */
+        "onUaiToogleChange"?: (event: UaiNavTreeItemCustomEvent<{ value?: boolean; element: HTMLElement }>) => void;
+        /**
+          * Supporting text below the text.
+          * @default null
+         */
+        "secondaryText"?: string;
+        /**
+          * Marks the item as the current page (aria-current="page", the selected look).
+          * @default false
+         */
+        "selected"?: boolean;
+        /**
+          * Target of the link (with href).
+          * @default null
+         */
+        "target"?: string;
+        /**
+          * Text of the item. Use a short label.
+         */
+        "text": string;
     }
     /**
      * Navigation bar container. Set orientation, background and justifyContent; put uai-navbar-content items inside.
@@ -23106,6 +23682,12 @@ declare namespace LocalJSX {
         "variant": UaiChipTagVariant;
         "size": UaiChipTagSize;
         "dataTest": string;
+        "clickable": boolean;
+        "href": string;
+        "target": string;
+        "rel": string;
+        "disabled": boolean;
+        "ariaLabel": string;
     }
     interface UaiDatepickerAttributes {
         "name": string;
@@ -23533,6 +24115,41 @@ declare namespace LocalJSX {
         "active": boolean;
         "label": string;
         "dtButton": string;
+    }
+    interface UaiNavTreeAttributes {
+        "collapse": UaiNavTreeCollapse;
+        "isOpen": boolean;
+        "icon": string;
+        "text": string;
+        "secondaryText": string;
+        "dataTest": string;
+        "loading": boolean;
+        "disable": boolean;
+        "selected": boolean;
+        "href": string;
+        "target": string;
+        "iconOnly": boolean;
+        "hasSubpanel": boolean;
+    }
+    interface UaiNavTreeGroupAttributes {
+        "collapse": UaiNavTreeCollapse;
+        "iconOnly": boolean;
+        "treeLabel": string;
+    }
+    interface UaiNavTreeItemAttributes {
+        "collapse": UaiNavTreeCollapse;
+        "icon": string;
+        "text": string;
+        "secondaryText": string;
+        "isOpen": boolean;
+        "loading": boolean;
+        "disable": boolean;
+        "dataTest": string;
+        "selected": boolean;
+        "href": string;
+        "target": string;
+        "iconOnly": boolean;
+        "hasSubpanel": boolean;
     }
     interface UaiNavbarAttributes {
         "orientation": uaiNavbarOrientation;
@@ -24065,6 +24682,9 @@ declare namespace LocalJSX {
         "uai-modal": Omit<UaiModal, keyof UaiModalAttributes> & { [K in keyof UaiModal & keyof UaiModalAttributes]?: UaiModal[K] } & { [K in keyof UaiModal & keyof UaiModalAttributes as `attr:${K}`]?: UaiModalAttributes[K] } & { [K in keyof UaiModal & keyof UaiModalAttributes as `prop:${K}`]?: UaiModal[K] };
         "uai-modal-action": UaiModalAction;
         "uai-modal-close-button": Omit<UaiModalCloseButton, keyof UaiModalCloseButtonAttributes> & { [K in keyof UaiModalCloseButton & keyof UaiModalCloseButtonAttributes]?: UaiModalCloseButton[K] } & { [K in keyof UaiModalCloseButton & keyof UaiModalCloseButtonAttributes as `attr:${K}`]?: UaiModalCloseButtonAttributes[K] } & { [K in keyof UaiModalCloseButton & keyof UaiModalCloseButtonAttributes as `prop:${K}`]?: UaiModalCloseButton[K] };
+        "uai-nav-tree": Omit<UaiNavTree, keyof UaiNavTreeAttributes> & { [K in keyof UaiNavTree & keyof UaiNavTreeAttributes]?: UaiNavTree[K] } & { [K in keyof UaiNavTree & keyof UaiNavTreeAttributes as `attr:${K}`]?: UaiNavTreeAttributes[K] } & { [K in keyof UaiNavTree & keyof UaiNavTreeAttributes as `prop:${K}`]?: UaiNavTree[K] } & OneOf<"text", UaiNavTree["text"], UaiNavTreeAttributes["text"]>;
+        "uai-nav-tree-group": Omit<UaiNavTreeGroup, keyof UaiNavTreeGroupAttributes> & { [K in keyof UaiNavTreeGroup & keyof UaiNavTreeGroupAttributes]?: UaiNavTreeGroup[K] } & { [K in keyof UaiNavTreeGroup & keyof UaiNavTreeGroupAttributes as `attr:${K}`]?: UaiNavTreeGroupAttributes[K] } & { [K in keyof UaiNavTreeGroup & keyof UaiNavTreeGroupAttributes as `prop:${K}`]?: UaiNavTreeGroup[K] };
+        "uai-nav-tree-item": Omit<UaiNavTreeItem, keyof UaiNavTreeItemAttributes> & { [K in keyof UaiNavTreeItem & keyof UaiNavTreeItemAttributes]?: UaiNavTreeItem[K] } & { [K in keyof UaiNavTreeItem & keyof UaiNavTreeItemAttributes as `attr:${K}`]?: UaiNavTreeItemAttributes[K] } & { [K in keyof UaiNavTreeItem & keyof UaiNavTreeItemAttributes as `prop:${K}`]?: UaiNavTreeItem[K] } & OneOf<"text", UaiNavTreeItem["text"], UaiNavTreeItemAttributes["text"]>;
         "uai-navbar": Omit<UaiNavbar, keyof UaiNavbarAttributes> & { [K in keyof UaiNavbar & keyof UaiNavbarAttributes]?: UaiNavbar[K] } & { [K in keyof UaiNavbar & keyof UaiNavbarAttributes as `attr:${K}`]?: UaiNavbarAttributes[K] } & { [K in keyof UaiNavbar & keyof UaiNavbarAttributes as `prop:${K}`]?: UaiNavbar[K] };
         "uai-navbar-content": UaiNavbarContent;
         "uai-page-header": Omit<UaiPageHeader, keyof UaiPageHeaderAttributes> & { [K in keyof UaiPageHeader & keyof UaiPageHeaderAttributes]?: UaiPageHeader[K] } & { [K in keyof UaiPageHeader & keyof UaiPageHeaderAttributes as `attr:${K}`]?: UaiPageHeaderAttributes[K] } & { [K in keyof UaiPageHeader & keyof UaiPageHeaderAttributes as `prop:${K}`]?: UaiPageHeader[K] };
@@ -24298,8 +24918,17 @@ declare module "@stencil/core" {
              * @deprecated Use uai-modal-close-button with UaiThemeProvider for tokenized styling.
              */
             "bds-modal-close-button": LocalJSX.IntrinsicElements["bds-modal-close-button"] & JSXBase.HTMLAttributes<HTMLBdsModalCloseButtonElement>;
+            /**
+             * @deprecated Use uai-nav-tree with UaiThemeProvider for tokenized styling.
+             */
             "bds-nav-tree": LocalJSX.IntrinsicElements["bds-nav-tree"] & JSXBase.HTMLAttributes<HTMLBdsNavTreeElement>;
+            /**
+             * @deprecated Use uai-nav-tree-group with UaiThemeProvider for tokenized styling.
+             */
             "bds-nav-tree-group": LocalJSX.IntrinsicElements["bds-nav-tree-group"] & JSXBase.HTMLAttributes<HTMLBdsNavTreeGroupElement>;
+            /**
+             * @deprecated Use uai-nav-tree-item with UaiThemeProvider for tokenized styling.
+             */
             "bds-nav-tree-item": LocalJSX.IntrinsicElements["bds-nav-tree-item"] & JSXBase.HTMLAttributes<HTMLBdsNavTreeItemElement>;
             /**
              * @deprecated Use uai-navbar with UaiNavbarContent and UaiThemeProvider for tokenized styling.
@@ -24551,8 +25180,9 @@ declare module "@stencil/core" {
              */
             "uai-checkbox": LocalJSX.IntrinsicElements["uai-checkbox"] & JSXBase.HTMLAttributes<HTMLUaiCheckboxElement>;
             /**
-             * Small passive label that categorizes or tags an item. Use for short keywords or statuses;
-             * pair with a text label; avoid using color alone to convey meaning or using it as an action.
+             * Small label that categorizes or tags an item. Use for short keywords or statuses; pair with a text label; avoid using
+             * color alone to convey meaning. Passive by default; with `clickable` (or `href`) it is also an action that leads to what
+             * it names (a destination, a filter): a native button (or link) inside, with the focus ring, Enter and Space, and `uaiClick`.
              */
             "uai-chip-tag": LocalJSX.IntrinsicElements["uai-chip-tag"] & JSXBase.HTMLAttributes<HTMLUaiChipTagElement>;
             /**
@@ -24729,6 +25359,27 @@ declare module "@stencil/core" {
              * to close the modal; avoid it as the only way to dismiss a modal.
              */
             "uai-modal-close-button": LocalJSX.IntrinsicElements["uai-modal-close-button"] & JSXBase.HTMLAttributes<HTMLUaiModalCloseButtonElement>;
+            /**
+             * Root node of a navigation tree (the 1:1 migration of bds-nav-tree): icon, text and secondary text, the
+             * header-content slot (a uai-badge, for instance) and, inside, its uai-nav-tree-item children, shown while it is open.
+             * Use it inside a uai-nav-tree-group; pair the container (side menu, docs index, side panel) on the app side; avoid
+             * putting the container's header, footer or rail inside it.
+             * Keyboard (WAI-ARIA tree): ↑/↓ move between the shown nodes, → opens or enters, ← closes or goes up, Enter and
+             * Space activate.
+             */
+            "uai-nav-tree": LocalJSX.IntrinsicElements["uai-nav-tree"] & JSXBase.HTMLAttributes<HTMLUaiNavTreeElement>;
+            /**
+             * Groups uai-nav-tree nodes into one tree (the 1:1 migration of bds-nav-tree-group): coordinates collapse, emits
+             * closeAll/openAll and passes iconOnly to its nodes. Use one per navigation; pair with the app's container; avoid
+             * putting the container's header, footer or rail inside it.
+             */
+            "uai-nav-tree-group": LocalJSX.IntrinsicElements["uai-nav-tree-group"] & JSXBase.HTMLAttributes<HTMLUaiNavTreeGroupElement>;
+            /**
+             * A node inside a uai-nav-tree (the 1:1 migration of bds-nav-tree-item), indented with a guide line (border-width/default, border/default) aligned with
+             * the parent's icon. It can hold its own uai-nav-tree-item children. Use for the pages of a section; pair with
+             * selected and href for the current page; avoid it outside a uai-nav-tree.
+             */
+            "uai-nav-tree-item": LocalJSX.IntrinsicElements["uai-nav-tree-item"] & JSXBase.HTMLAttributes<HTMLUaiNavTreeItemElement>;
             /**
              * Navigation bar container. Set orientation, background and justifyContent; put uai-navbar-content items inside.
              */
