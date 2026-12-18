@@ -81,3 +81,23 @@ export const Methods = () => {
     </div>
   );
 };
+
+/**
+ * Inside a container that scrolls (`overflow`), as the icons of a side menu on its rail: the tip opens in the top layer
+ * and is not cut by the container (SOLFAC-292).
+ */
+export const InScrollingContainer = () => (
+  <div
+    data-test="scrolling-container"
+    style={{
+      overflowY: 'auto',
+      width: 'var(--uai-spacing-5xl)',
+      height: 'var(--uai-spacing-9xl)',
+      border: 'var(--uai-border-width-default) solid var(--uai-border-default)',
+    }}
+  >
+    <UaiTooltip position="right-center" tooltipText="Fora do contêiner" ref={(el) => el?.visible()}>
+      <UaiIcon name="home" />
+    </UaiTooltip>
+  </div>
+);

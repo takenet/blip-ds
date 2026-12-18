@@ -134,4 +134,51 @@ describe('uai-tooltip', () => {
     expect((page.root.shadowRoot.querySelector('.tooltip__tip') as HTMLElement).style.maxWidth).toBe('200px');
     expect(page.root.shadowRoot.querySelector('.tooltip__trigger').getAttribute('data-test')).toBe('tt');
   });
+
+  describe('outside scrolling containers (SOLFAC-292)', () => {
+    it('keeps the tip in a layer laid over the wrapped element', async () => {
+      const page = await newSpecPage({
+        components: [UaiTooltip],
+        html: '<uai-tooltip><button>x</button></uai-tooltip>',
+      });
+      const layer = page.root.shadowRoot.querySelector('.tooltip__layer');
+      expect(layer.querySelector('.tooltip__tip')).not.toBeNull();
+    });
+
+    it('opens the layer in the top layer while shown, and closes it after', async () => {
+      const proto = HTMLElement.prototype as unknown as Record<string, unknown>;
+      const shown = new Set<Element>();
+      proto.popover = null;
+      proto.showPopover = function (this: Element) {
+        shown.add(this);
+      };
+      proto.hidePopover = function (this: Element) {
+        shown.delete(this);
+      };
+      const matches = Element.prototype.matches;
+      Element.prototype.matches = function (this: Element, selector: string) {
+        return selector === ':popover-open' ? shown.has(this) : matches.call(this, selector);
+      };
+      try {
+        const page = await newSpecPage({
+          components: [UaiTooltip],
+          html: '<uai-tooltip><button>x</button></uai-tooltip>',
+        });
+        const layer = page.root.shadowRoot.querySelector('.tooltip__layer');
+        expect(layer.getAttribute('popover')).toBe('manual');
+        expect(shown.has(layer)).toBe(false);
+        await page.root.visible();
+        await page.waitForChanges();
+        expect(shown.has(layer)).toBe(true);
+        await page.root.invisible();
+        await page.waitForChanges();
+        expect(shown.has(layer)).toBe(false);
+      } finally {
+        delete proto.popover;
+        delete proto.showPopover;
+        delete proto.hidePopover;
+        Element.prototype.matches = matches;
+      }
+    });
+  });
 });

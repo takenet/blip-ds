@@ -1,5 +1,6 @@
 import { Component, Element, Host, Method, Prop, State, Watch, h } from '@stencil/core';
 import { warnLegacyValue } from '../../utils/deprecation';
+import { supportsPopover } from '../../utils/uai-overlay';
 
 export type UaiTooltipPositionType =
   | 'top-center'
@@ -38,6 +39,9 @@ const formatText = (text: string): string => (text ? text.replace(/<br>/gi, '\r\
  * Short supplementary text shown on hover or keyboard focus of the wrapped element.
  * Use for brief hints; pair with UaiThemeProvider; avoid essential information or interactive content.
  *
+ * The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
+ * wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
+ *
  * @slot - The element that triggers the tooltip.
  * @part tip - The floating tooltip container.
  */
@@ -54,6 +58,12 @@ export class UaiTooltip {
   @State() maxWidthTooltip: string;
 
   private readonly tipId = `uai-tooltip-${++tooltipIds}`;
+  private readonly popover = supportsPopover();
+  private wrapper?: HTMLElement;
+  private layer?: HTMLElement;
+  private tip?: HTMLElement;
+  private frame = 0;
+  private following = false;
 
   /** Tooltip text; <br> breaks the line. Use short hints; pair with the wrapped element; avoid essential information. */
   @Prop({ mutable: true }) tooltipText = 'Tooltip';
@@ -97,6 +107,72 @@ export class UaiTooltip {
     if (this.disabled) this.isVisible = false;
   }
 
+  @Watch('isVisible')
+  isVisibleChanged(visible: boolean): void {
+    if (visible) this.openLayer();
+    else this.closeLayerAfterFade();
+  }
+
+  disconnectedCallback(): void {
+    this.follow(false);
+    this.closeLayer();
+  }
+
+  /** Lays the layer over the wrapped element, in viewport coordinates: the tip keeps its place around it. */
+  private place = (): void => {
+    if (!this.wrapper || !this.layer) return;
+    const box = this.wrapper.getBoundingClientRect();
+    const style = this.layer.style;
+    style.top = `${box.top}px`;
+    style.left = `${box.left}px`;
+    style.width = `${box.width}px`;
+    style.height = `${box.height}px`;
+  };
+
+  private schedule = (): void => {
+    cancelAnimationFrame(this.frame);
+    this.frame = requestAnimationFrame(this.place);
+  };
+
+  /** While shown, the layer follows the wrapped element through any scroll and resize. */
+  private follow(active: boolean): void {
+    if (active === this.following || typeof window === 'undefined') return;
+    this.following = active;
+    const method = active ? 'addEventListener' : 'removeEventListener';
+    window[method]('scroll', this.schedule, { capture: true, passive: true } as AddEventListenerOptions);
+    window[method]('resize', this.schedule, { passive: true } as AddEventListenerOptions);
+    if (!active) cancelAnimationFrame(this.frame);
+  }
+
+  private openLayer(): void {
+    if (!this.layer) return;
+    this.place();
+    if (this.popover && !this.layer.matches(':popover-open')) this.layer.showPopover();
+    this.follow(true);
+  }
+
+  private closeLayer(): void {
+    if (this.popover && this.layer?.matches(':popover-open')) this.layer.hidePopover();
+  }
+
+  /** The tip fades out before the layer leaves the top layer (at once without a transition). */
+  private closeLayerAfterFade(): void {
+    this.follow(false);
+    const tip = this.tip;
+    const duration =
+      tip && typeof getComputedStyle === 'function' ? parseFloat(getComputedStyle(tip).transitionDuration) : 0;
+    if (!tip || !duration) {
+      this.closeLayer();
+      return;
+    }
+    const done = (event: TransitionEvent) => {
+      if (event.target !== tip) return;
+      tip.removeEventListener('transitionend', done);
+      if (!this.isVisible) this.closeLayer();
+    };
+    tip.addEventListener('transitionend', done);
+  }
+
   componentWillLoad(): void {
     this.textVerify = formatText(this.tooltipText);
     this.maxWidthTooltip = this.maxWidth;
@@ -116,7 +192,7 @@ export class UaiTooltip {
 
     return (
       <Host>
-        <div class="tooltip__wrapper">
+        <div class="tooltip__wrapper" ref={(element) => (this.wrapper = element)}>
           <div
             class="tooltip__trigger"
             onMouseEnter={() => this.setVisibility(true)}
@@ -130,19 +206,26 @@ export class UaiTooltip {
             <slot />
           </div>
           <div
-            id={this.tipId}
-            part="tip"
-            role="tooltip"
-            class={{
-              tooltip__tip: true,
-              [`tooltip__tip--${position}`]: true,
-              'tooltip__tip--visible': this.isVisible,
-            }}
-            style={{ maxWidth: this.maxWidthTooltip }}
+            class="tooltip__layer"
+            popover={this.popover ? 'manual' : undefined}
+            ref={(element) => (this.layer = element)}
           >
-            <uai-typo class="tooltip__text" tag="span" variant="caption" margin={false}>
-              {this.textVerify}
-            </uai-typo>
+            <div
+              id={this.tipId}
+              ref={(element) => (this.tip = element)}
+              part="tip"
+              role="tooltip"
+              class={{
+                tooltip__tip: true,
+                [`tooltip__tip--${position}`]: true,
+                'tooltip__tip--visible': this.isVisible,
+              }}
+              style={{ maxWidth: this.maxWidthTooltip }}
+            >
+              <uai-typo class="tooltip__text" tag="span" variant="caption" margin={false}>
+                {this.textVerify}
+              </uai-typo>
+            </div>
           </div>
         </div>
       </Host>
