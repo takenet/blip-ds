@@ -58,10 +58,6 @@ export class UaiTooltip {
             event.preventDefault();
             this.isVisible = false;
         };
-        this.onKeyDown = (event) => {
-            if (event.key === 'Escape' && this.isVisible)
-                this.isVisible = false;
-        };
     }
     /** Shows the tooltip. Use for imperative control; pair with invisible. Avoid calling it while disabled. */
     async visible() {
@@ -191,11 +187,11 @@ export class UaiTooltip {
         const position = POSITIONS.find((candidate) => candidate === this.position) || 'left-center';
         if (position !== this.position)
             warnLegacyValue('uai-tooltip', 'position', this.position, position);
-        return (h(Host, { key: '81fc4df5800f5857a0460b23f066e853d7038fdd' }, h("div", { key: '5e11f04e552309ed0aeaa945cfeadd320597a0d8', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, h("div", { key: 'd6068da7768cd6b8c1322a13290ea664a14c5861', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), onKeyDown: this.onKeyDown, "data-test": this.dataTest, "aria-describedby": this.tipId }, h("slot", { key: '7a0513fa4f65eeca6f85283b09c2963f1e63f4e0' })), h("div", { key: '405308256b8429707175e47c96e373a4a77fd1b1', class: "tooltip__layer", popover: this.popover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, h("div", { key: 'bce8de0530d9c18da304757c8c3438620fd05648', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
+        return (h(Host, { key: '88278a62d64fe46542516d698781400b229ea1f6' }, h("div", { key: 'a90599506edf765f7ec21f150c503f43b0a4cfe6', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, h("div", { key: 'd1d2a5733a23d91766f794cab63ad840f0abf57a', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), "data-test": this.dataTest, "aria-describedby": this.tipId }, h("slot", { key: '5ddeddb650d1887edb5e5d3dbf1deb4ae7a8616d' })), h("div", { key: '0004cdb1ecb83ecad7b8b9f93e3d1bda5306461b', class: "tooltip__layer", popover: this.popover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, h("div", { key: 'de94306bae4de814728a07a3fb3bb33aa5b8143a', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
                 tooltip__tip: true,
                 [`tooltip__tip--${position}`]: true,
                 'tooltip__tip--visible': this.isVisible,
-            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: 'ef61bf865f6d5c991ac673eef10056b71f402bbe', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
+            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: '435e3ceb22a1651df3fe19fd37ee9a62c9c72d34', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
     }
     static get is() { return "uai-tooltip"; }
     static get encapsulation() { return "shadow"; }

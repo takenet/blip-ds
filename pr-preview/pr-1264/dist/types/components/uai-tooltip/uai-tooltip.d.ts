@@ -67,6 +67,5 @@ export declare class UaiTooltip {
     private onDocumentKeyDown;
     componentWillLoad(): void;
     private setVisibility;
-    private onKeyDown;
     render(): HTMLElement;
 }
