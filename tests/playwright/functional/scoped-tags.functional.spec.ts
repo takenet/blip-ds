@@ -176,4 +176,33 @@ test.describe('Scoped tags', () => {
     });
     expect(result).toEqual({ plain: true, transformed: 'uai-button', scope: null });
   });
+
+  // SOLFAC-292: in the custom elements build the component class is the element itself, so a field named after an
+  // element property (as `popover`) is set on the element in its constructor. Created with createElement (React, the
+  // vdom of another component), such an element is refused and never upgrades.
+  test('a scoped tooltip created with createElement upgrades and opens in the top layer', async ({ page }) => {
+    await serve(page, PORTAL_PAGE);
+    await page.waitForFunction(() => (window as any).portalReady);
+    const prefix = await startScopedApp(page);
+    const state = await page.evaluate(async (prefix) => {
+      (await import('/dist/components/uai-tooltip.js' as string)).defineCustomElement();
+      const tooltip = document.createElement(`${prefix}-uai-tooltip`) as HTMLElement & {
+        componentOnReady?: () => Promise<unknown>;
+        visible: () => Promise<void>;
+      };
+      tooltip.setAttribute('tooltip-text', 'Dica');
+      tooltip.textContent = 'Gatilho';
+      document.getElementById('app').append(tooltip);
+      await tooltip.componentOnReady?.();
+      const upgraded = tooltip instanceof customElements.get(tooltip.localName)!;
+      await tooltip.visible();
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return {
+        upgraded,
+        shadow: !!tooltip.shadowRoot,
+        open: !!tooltip.shadowRoot?.querySelector('.tooltip__layer')?.matches(':popover-open'),
+      };
+    }, prefix);
+    expect(state).toEqual({ upgraded: true, shadow: true, open: true });
+  });
 });
