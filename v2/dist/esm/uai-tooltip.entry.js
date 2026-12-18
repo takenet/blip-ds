@@ -24,7 +24,9 @@ const UaiTooltip = class {
         registerInstance(this, hostRef);
         this.isVisible = false;
         this.tipId = `uai-tooltip-${++tooltipIds}`;
-        this.popover = supportsPopover();
+        // Not `popover`: in the custom elements build this class is the element itself, and a `popover` field would set the
+        // element's own popover attribute in its constructor, which the browser refuses (the element never upgrades).
+        this.usesPopover = supportsPopover();
         this.frame = 0;
         /** Whether the layer is open (in the top layer, or shown where the Popover API is missing). */
         this.layerOpen = false;
@@ -137,7 +139,7 @@ const UaiTooltip = class {
         // While open, Escape pressed anywhere (the focus may be on an element around the trigger, as a uai-nav-tree item)
         // hides it without moving the focus.
         document.addEventListener('keydown', this.onDocumentKeyDown, true);
-        if (this.popover && !this.layer.matches(':popover-open'))
+        if (this.usesPopover && !this.layer.matches(':popover-open'))
             this.layer.showPopover();
         this.follow(true);
     }
@@ -149,7 +151,7 @@ const UaiTooltip = class {
             return;
         this.layerOpen = false;
         document.removeEventListener('keydown', this.onDocumentKeyDown, true);
-        if (this.popover && ((_a = this.layer) === null || _a === void 0 ? void 0 : _a.matches(':popover-open')))
+        if (this.usesPopover && ((_a = this.layer) === null || _a === void 0 ? void 0 : _a.matches(':popover-open')))
             this.layer.hidePopover();
     }
     /**
@@ -178,11 +180,11 @@ const UaiTooltip = class {
     }
     render() {
         const position = POSITIONS.find((candidate) => candidate === this.position) || 'left-center';
-        return (h(Host, { key: '88278a62d64fe46542516d698781400b229ea1f6' }, h("div", { key: 'a90599506edf765f7ec21f150c503f43b0a4cfe6', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, h("div", { key: 'd1d2a5733a23d91766f794cab63ad840f0abf57a', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), "data-test": this.dataTest, "aria-describedby": this.tipId }, h("slot", { key: '5ddeddb650d1887edb5e5d3dbf1deb4ae7a8616d' })), h("div", { key: '0004cdb1ecb83ecad7b8b9f93e3d1bda5306461b', class: "tooltip__layer", popover: this.popover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, h("div", { key: 'de94306bae4de814728a07a3fb3bb33aa5b8143a', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
+        return (h(Host, { key: '348223076568e8ac9fc993d22e473eb3339eada1' }, h("div", { key: '483705a09b295e227568d035cb8b11acd1603314', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, h("div", { key: 'f1ff09b001b44967424050df861f736a45c3010f', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), "data-test": this.dataTest, "aria-describedby": this.tipId }, h("slot", { key: '2c37087a0c037071491dc878a62f38dbd2b43d87' })), h("div", { key: '892d213e0b50c0f43780fe3fcf25eaabbca1fcc1', class: "tooltip__layer", popover: this.usesPopover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, h("div", { key: '9b56717c53c155a81b35aa5a6faf6d5df20eca77', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
                 tooltip__tip: true,
                 [`tooltip__tip--${position}`]: true,
                 'tooltip__tip--visible': this.isVisible,
-            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: '435e3ceb22a1651df3fe19fd37ee9a62c9c72d34', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
+            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: '031c031990a2a4747c1fd2ccd3e7e12b2793356b', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
     }
     get el() { return getElement(this); }
     static get watchers() { return {

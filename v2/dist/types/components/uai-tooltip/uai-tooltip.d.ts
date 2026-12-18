@@ -15,7 +15,7 @@ export declare class UaiTooltip {
     textVerify: string;
     maxWidthTooltip: string;
     private readonly tipId;
-    private readonly popover;
+    private readonly usesPopover;
     private wrapper?;
     private layer?;
     private tip?;
