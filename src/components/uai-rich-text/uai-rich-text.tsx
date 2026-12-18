@@ -378,6 +378,16 @@ export class UaiRichText {
     this.syncPressedButtons();
   }
 
+  // Moving the element in the DOM disconnects and reconnects it: the editor destroyed on disconnect is built again with
+  // the value it had.
+  connectedCallback(): void {
+    if (this.editor || !this.formControl || !this.editorEl) return;
+    this.createEditor(this.value || '');
+    this.syncForm();
+    this.syncEditorAttributes();
+    this.syncPressedButtons();
+  }
+
   disconnectedCallback(): void {
     this.editor?.destroy();
     this.editor = undefined;
