@@ -1,5 +1,12 @@
 import React from 'react';
-import { UaiButton, UaiIcon, UaiThemeProvider, UaiTooltip } from '../../../blip-ds-react/dist/components';
+import {
+  UaiButton,
+  UaiIcon,
+  UaiModal,
+  UaiThemeProvider,
+  UaiTooltip,
+  UaiTypo,
+} from '../../../blip-ds-react/dist/components';
 import DocumentationTemplate from './uai-tooltip.mdx';
 
 export default {
@@ -100,4 +107,21 @@ export const InScrollingContainer = () => (
       <UaiIcon name="home" />
     </UaiTooltip>
   </div>
+);
+
+/**
+ * Inside an open modal whose body scrolls: the tip follows its trigger when the body scrolls inside the modal's shadow
+ * root (SOLFAC-292).
+ */
+export const InScrollingModal = () => (
+  <UaiModal open heading="Rolagem dentro do modal">
+    <UaiTooltip position="right-center" tooltipText="Segue o gatilho" ref={(el) => el?.visible()}>
+      <UaiIcon name="home" />
+    </UaiTooltip>
+    {Array.from({ length: 40 }, (_, index) => (
+      <UaiTypo key={index} variant="body-base">
+        Conteúdo do modal para rolar, linha {index + 1}.
+      </UaiTypo>
+    ))}
+  </UaiModal>
 );

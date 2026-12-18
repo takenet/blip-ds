@@ -40,4 +40,58 @@ test.describe('UaiTooltip - Storybook', () => {
     );
     expect(hit).toBe(true);
   });
+
+  test('inside a modal, the tip follows its trigger when the modal body scrolls', async ({ page }) => {
+    await page.goto('/iframe.html?id=uai-components-tooltip--in-scrolling-modal&viewMode=story');
+    const tooltip = page.locator('uai-tooltip');
+    const tip = tooltip.locator('.tooltip__tip');
+    await expect(tip).toHaveCSS('opacity', '1');
+    const offset = () =>
+      tooltip.evaluate((element) => {
+        const trigger = element.shadowRoot!.querySelector('.tooltip__trigger')!.getBoundingClientRect();
+        const box = element.shadowRoot!.querySelector('.tooltip__tip')!.getBoundingClientRect();
+        return { x: Math.round(box.left - trigger.left), y: Math.round(box.top - trigger.top), top: trigger.top };
+      });
+    const before = await offset();
+    // The body scrolls inside the modal's shadow root: its scroll does not reach the window.
+    await page.locator('uai-modal').evaluate((modal) => {
+      const body = modal.shadowRoot!.querySelector('.modal__body') as HTMLElement;
+      body.scrollTop = 40;
+    });
+    await expect.poll(async () => (await offset()).top).not.toBe(before.top);
+    await expect
+      .poll(async () => {
+        const after = await offset();
+        return [after.x, after.y];
+      })
+      .toEqual([before.x, before.y]);
+  });
+
+  test('a quick show and hide sequence leaves nothing open', async ({ page }) => {
+    await page.goto('/iframe.html?id=uai-components-tooltip--playground&viewMode=story');
+    const tooltip = page.locator('uai-tooltip');
+    await tooltip.evaluate(async (element: HTMLUaiTooltipElement) => {
+      await element.visible();
+      await element.invisible();
+      await element.visible();
+      await element.invisible();
+    });
+    const layer = tooltip.locator('.tooltip__layer');
+    await expect.poll(() => layer.evaluate((element) => element.matches(':popover-open'))).toBe(false);
+    await tooltip.evaluate((element: HTMLUaiTooltipElement) => element.visible());
+    await expect.poll(() => layer.evaluate((element) => element.matches(':popover-open'))).toBe(true);
+  });
+
+  test('on a uai-nav-tree rail, Escape hides the tooltip of the focused item and keeps the focus', async ({ page }) => {
+    await page.goto('/iframe.html?id=uai-components-nav-tree--icon-only&viewMode=story');
+    const item = page.locator('uai-nav-tree').first();
+    await item.waitFor();
+    await page.keyboard.press('Tab');
+    const tip = item.locator('uai-tooltip .tooltip__tip');
+    await expect(tip).toHaveClass(/tooltip__tip--visible/);
+    await page.keyboard.press('Escape');
+    await expect(tip).not.toHaveClass(/tooltip__tip--visible/);
+    const focused = await item.evaluate((element) => element.shadowRoot!.activeElement?.getAttribute('role'));
+    expect(focused).toBe('treeitem');
+  });
 });

@@ -145,7 +145,7 @@ describe('uai-tooltip', () => {
       expect(layer.querySelector('.tooltip__tip')).not.toBeNull();
     });
 
-    it('opens the layer in the top layer while shown, and closes it after', async () => {
+    const withPopover = async (run: (shown: Set<Element>) => Promise<void>) => {
       const proto = HTMLElement.prototype as unknown as Record<string, unknown>;
       const shown = new Set<Element>();
       proto.popover = null;
@@ -160,11 +160,22 @@ describe('uai-tooltip', () => {
         return selector === ':popover-open' ? shown.has(this) : matches.call(this, selector);
       };
       try {
-        const page = await newSpecPage({
-          components: [UaiTooltip],
-          html: '<uai-tooltip><button>x</button></uai-tooltip>',
-        });
-        const layer = page.root.shadowRoot.querySelector('.tooltip__layer');
+        await run(shown);
+      } finally {
+        delete proto.popover;
+        delete proto.showPopover;
+        delete proto.hidePopover;
+        Element.prototype.matches = matches;
+      }
+    };
+    const render = () =>
+      newSpecPage({ components: [UaiTooltip], html: '<uai-tooltip><button>x</button></uai-tooltip>' });
+    const layerOf = (page: { root: HTMLElement }) => page.root.shadowRoot.querySelector('.tooltip__layer');
+
+    it('opens the layer in the top layer while shown, and closes it after', () =>
+      withPopover(async (shown) => {
+        const page = await render();
+        const layer = layerOf(page);
         expect(layer.getAttribute('popover')).toBe('manual');
         expect(shown.has(layer)).toBe(false);
         await page.root.visible();
@@ -173,12 +184,50 @@ describe('uai-tooltip', () => {
         await page.root.invisible();
         await page.waitForChanges();
         expect(shown.has(layer)).toBe(false);
-      } finally {
-        delete proto.popover;
-        delete proto.showPopover;
-        delete proto.hidePopover;
-        Element.prototype.matches = matches;
-      }
+      }));
+
+    it('a quick show/hide sequence ends as the last call says, with nothing left open', () =>
+      withPopover(async (shown) => {
+        const page = await render();
+        const layer = layerOf(page);
+        const tooltip = page.root as HTMLUaiTooltipElement;
+        await tooltip.visible();
+        await tooltip.invisible();
+        await tooltip.visible();
+        await tooltip.invisible();
+        await page.waitForChanges();
+        expect(shown.has(layer)).toBe(false);
+        await tooltip.visible();
+        await tooltip.invisible();
+        await tooltip.visible();
+        await page.waitForChanges();
+        expect(shown.has(layer)).toBe(true);
+      }));
+
+    it('taken out of the page while shown and put back, it opens again', () =>
+      withPopover(async (shown) => {
+        const page = await render();
+        const tooltip = page.root as HTMLUaiTooltipElement;
+        await tooltip.visible();
+        await page.waitForChanges();
+        const parent = tooltip.parentElement;
+        tooltip.remove();
+        await page.waitForChanges();
+        expect(shown.has(layerOf(page))).toBe(false);
+        parent.appendChild(tooltip);
+        await page.waitForChanges();
+        await tooltip.visible();
+        await page.waitForChanges();
+        expect(shown.has(layerOf(page))).toBe(true);
+      }));
+
+    it('Escape anywhere hides it, the focus staying where it is', async () => {
+      const page = await render();
+      await (page.root as HTMLUaiTooltipElement).visible();
+      await page.waitForChanges();
+      page.doc.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      await page.waitForChanges();
+      expect(page.rootInstance.isVisible).toBe(false);
     });
   });
 });

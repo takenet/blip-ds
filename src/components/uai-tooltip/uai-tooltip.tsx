@@ -63,7 +63,12 @@ export class UaiTooltip {
   private layer?: HTMLElement;
   private tip?: HTMLElement;
   private frame = 0;
-  private following = false;
+  /** Whether the layer is open (in the top layer, or shown where the Popover API is missing). */
+  private layerOpen = false;
+  /** The wrapped element's box the layer was last laid over. */
+  private placed?: DOMRect;
+  /** Bumped by every open and close: a fade-out that ends after the tooltip reopened does not close it. */
+  private closing = 0;
 
   /** Tooltip text; <br> breaks the line. Use short hints; pair with the wrapped element; avoid essential information. */
   @Prop({ mutable: true }) tooltipText = 'Tooltip';
@@ -107,71 +112,98 @@ export class UaiTooltip {
     if (this.disabled) this.isVisible = false;
   }
 
-  @Watch('isVisible')
-  isVisibleChanged(visible: boolean): void {
-    if (visible) this.openLayer();
-    else this.closeLayerAfterFade();
+  componentDidRender(): void {
+    if (this.isVisible) this.openLayer();
+    else if (this.layerOpen) this.closeLayerAfterFade();
+  }
+
+  connectedCallback(): void {
+    // Shown and Escape pressed anywhere (the focus may be on an element around the trigger, as a uai-nav-tree item):
+    // it hides without moving the focus.
+    if (typeof document !== 'undefined') document.addEventListener('keydown', this.onDocumentKeyDown, true);
   }
 
   disconnectedCallback(): void {
-    this.follow(false);
+    if (typeof document !== 'undefined') document.removeEventListener('keydown', this.onDocumentKeyDown, true);
+    // Taken out of the page: closed, so being put back and shown again opens it as new.
+    this.isVisible = false;
     this.closeLayer();
   }
 
   /** Lays the layer over the wrapped element, in viewport coordinates: the tip keeps its place around it. */
-  private place = (): void => {
+  private place(): void {
     if (!this.wrapper || !this.layer) return;
     const box = this.wrapper.getBoundingClientRect();
+    if (
+      box.top === this.placed?.top &&
+      box.left === this.placed.left &&
+      box.width === this.placed.width &&
+      box.height === this.placed.height
+    )
+      return;
+    this.placed = box;
     const style = this.layer.style;
     style.top = `${box.top}px`;
     style.left = `${box.left}px`;
     style.width = `${box.width}px`;
     style.height = `${box.height}px`;
-  };
+  }
 
-  private schedule = (): void => {
-    cancelAnimationFrame(this.frame);
-    this.frame = requestAnimationFrame(this.place);
-  };
-
-  /** While shown, the layer follows the wrapped element through any scroll and resize. */
+  /**
+   * While shown, the layer follows the wrapped element on every frame: a scroll anywhere (also inside a shadow root, as
+   * a uai-modal's body, whose scroll does not reach the window), a resize, a reflow or an animation that moves it (a
+   * modal opening). It only reads the element's box and writes when it moved; it stops when the tooltip closes.
+   */
   private follow(active: boolean): void {
-    if (active === this.following || typeof window === 'undefined') return;
-    this.following = active;
-    const method = active ? 'addEventListener' : 'removeEventListener';
-    window[method]('scroll', this.schedule, { capture: true, passive: true } as AddEventListenerOptions);
-    window[method]('resize', this.schedule, { passive: true } as AddEventListenerOptions);
-    if (!active) cancelAnimationFrame(this.frame);
+    if (typeof requestAnimationFrame === 'undefined') return;
+    cancelAnimationFrame(this.frame);
+    this.frame = 0;
+    if (!active) return;
+    const tick = () => {
+      this.place();
+      this.frame = requestAnimationFrame(tick);
+    };
+    this.frame = requestAnimationFrame(tick);
   }
 
   private openLayer(): void {
+    this.closing++;
     if (!this.layer) return;
+    if (this.layerOpen) return;
+    this.placed = undefined;
     this.place();
+    this.layerOpen = true;
     if (this.popover && !this.layer.matches(':popover-open')) this.layer.showPopover();
     this.follow(true);
   }
 
   private closeLayer(): void {
+    this.closing++;
+    this.follow(false);
+    if (!this.layerOpen) return;
+    this.layerOpen = false;
     if (this.popover && this.layer?.matches(':popover-open')) this.layer.hidePopover();
   }
 
-  /** The tip fades out before the layer leaves the top layer (at once without a transition). */
+  /**
+   * The tip fades out before the layer closes: after the fade that is running ends (or is cancelled), at once when none
+   * is (no transition, reduced motion, hidden before it was painted).
+   */
   private closeLayerAfterFade(): void {
-    this.follow(false);
-    const tip = this.tip;
-    const duration =
-      tip && typeof getComputedStyle === 'function' ? parseFloat(getComputedStyle(tip).transitionDuration) : 0;
-    if (!tip || !duration) {
+    const running = this.tip?.getAnimations?.() ?? [];
+    if (!running.length) {
       this.closeLayer();
       return;
     }
-    const done = (event: TransitionEvent) => {
-      if (event.target !== tip) return;
-      tip.removeEventListener('transitionend', done);
-      if (!this.isVisible) this.closeLayer();
-    };
-    tip.addEventListener('transitionend', done);
+    const ticket = ++this.closing;
+    void Promise.allSettled(running.map((animation) => animation.finished)).then(() => {
+      if (ticket === this.closing && !this.isVisible) this.closeLayer();
+    });
   }
+
+  private onDocumentKeyDown = (event: KeyboardEvent): void => {
+    if (event.key === 'Escape' && this.isVisible) this.isVisible = false;
+  };
 
   componentWillLoad(): void {
     this.textVerify = formatText(this.tooltipText);
