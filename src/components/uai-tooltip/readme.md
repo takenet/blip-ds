@@ -13,6 +13,11 @@ Use for brief hints; pair with UaiThemeProvider; avoid essential information or 
 The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
 wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
 
+The focusable element in the slot is described by the tooltip text: the component keeps a hidden copy of the text in
+its light DOM and adds its id to that element's `aria-describedby` (an id does not cross a shadow root). When the
+focus lands inside a component in the slot (the inner button of a uai-button), that element gets it through
+`ariaDescribedByElements`.
+
 ## Properties
 
 | Property      | Attribute      | Description                                                                                                                                  | Type                                                                                                                                                                                                 | Default         |
