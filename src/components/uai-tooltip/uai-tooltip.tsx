@@ -193,7 +193,9 @@ export class UaiTooltip {
 
   /**
    * The tip fades out before the layer closes: after the fade that is running ends (or is cancelled), at once when none
-   * is (no transition, reduced motion, hidden before it was painted).
+   * is (no transition, reduced motion, hidden before it was painted). It waits on the animations' own finish and cancel
+   * events, not on promises: a page may replace Promise with a polyfill without allSettled (an older Portal), and the
+   * layer would then stay open in the top layer.
    */
   private closeLayerAfterFade(): void {
     const running = this.tip?.getAnimations?.() ?? [];
@@ -202,15 +204,25 @@ export class UaiTooltip {
       return;
     }
     const ticket = ++this.closing;
-    void Promise.allSettled(running.map((animation) => animation.finished)).then(() => {
-      if (ticket === this.closing && !this.isVisible) this.closeLayer();
+    let left = running.length;
+    const ended = () => {
+      left -= 1;
+      if (left === 0 && ticket === this.closing && !this.isVisible) this.closeLayer();
+    };
+    running.forEach((animation) => {
+      if (animation.playState === 'finished' || animation.playState === 'idle') ended();
+      else {
+        const once = () => {
+          animation.removeEventListener('finish', once);
+          animation.removeEventListener('cancel', once);
+          ended();
+        };
+        animation.addEventListener('finish', once);
+        animation.addEventListener('cancel', once);
+      }
     });
   }
 
-  /**
-   * Escape closes the tooltip first and is used up there, as the top overlay (the same rule as UaiOverlay): a modal or
-   * overlay below it closes on the next Escape.
-   */
   private onDocumentKeyDown = (event: KeyboardEvent): void => {
     if (event.key !== 'Escape' || !this.isVisible) return;
     event.stopPropagation();

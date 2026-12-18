@@ -205,4 +205,33 @@ test.describe('Scoped tags', () => {
     }, prefix);
     expect(state).toEqual({ upgraded: true, shadow: true, open: true });
   });
+
+  // SOLFAC-292: a page may replace Promise with a polyfill without allSettled (an older Portal). The tooltip closes its
+  // layer without it: shown, then hidden, the layer leaves the top layer once the fade ends.
+  test('a scoped tooltip closes its layer on a page whose Promise has no allSettled', async ({ page }) => {
+    await serve(page, PORTAL_PAGE);
+    await page.waitForFunction(() => (window as any).portalReady);
+    const prefix = await startScopedApp(page);
+    const open = await page.evaluate(async (prefix) => {
+      (Promise as unknown as { allSettled?: unknown }).allSettled = undefined;
+      (await import('/dist/components/uai-tooltip.js' as string)).defineCustomElement();
+      const tooltip = document.createElement(`${prefix}-uai-tooltip`) as HTMLElement & {
+        componentOnReady?: () => Promise<unknown>;
+        visible: () => Promise<void>;
+        invisible: () => Promise<void>;
+      };
+      tooltip.setAttribute('tooltip-text', 'Dica');
+      tooltip.textContent = 'Gatilho';
+      document.getElementById('app').append(tooltip);
+      await tooltip.componentOnReady?.();
+      const layer = () => tooltip.shadowRoot!.querySelector('.tooltip__layer')!;
+      await tooltip.visible();
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      const shown = layer().matches(':popover-open');
+      await tooltip.invisible();
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      return { shown, afterHide: layer().matches(':popover-open') };
+    }, prefix);
+    expect(open).toEqual({ shown: true, afterHide: false });
+  });
 });
