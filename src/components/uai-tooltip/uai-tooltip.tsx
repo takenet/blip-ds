@@ -58,7 +58,9 @@ export class UaiTooltip {
   @State() maxWidthTooltip: string;
 
   private readonly tipId = `uai-tooltip-${++tooltipIds}`;
-  private readonly popover = supportsPopover();
+  // Not `popover`: in the custom elements build this class is the element itself, and a `popover` field would set the
+  // element's own popover attribute in its constructor, which the browser refuses (the element never upgrades).
+  private readonly usesPopover = supportsPopover();
   private wrapper?: HTMLElement;
   private layer?: HTMLElement;
   private tip?: HTMLElement;
@@ -176,7 +178,7 @@ export class UaiTooltip {
     // While open, Escape pressed anywhere (the focus may be on an element around the trigger, as a uai-nav-tree item)
     // hides it without moving the focus.
     document.addEventListener('keydown', this.onDocumentKeyDown, true);
-    if (this.popover && !this.layer.matches(':popover-open')) this.layer.showPopover();
+    if (this.usesPopover && !this.layer.matches(':popover-open')) this.layer.showPopover();
     this.follow(true);
   }
 
@@ -186,7 +188,7 @@ export class UaiTooltip {
     if (!this.layerOpen) return;
     this.layerOpen = false;
     document.removeEventListener('keydown', this.onDocumentKeyDown, true);
-    if (this.popover && this.layer?.matches(':popover-open')) this.layer.hidePopover();
+    if (this.usesPopover && this.layer?.matches(':popover-open')) this.layer.hidePopover();
   }
 
   /**
@@ -245,7 +247,7 @@ export class UaiTooltip {
           </div>
           <div
             class="tooltip__layer"
-            popover={this.popover ? 'manual' : undefined}
+            popover={this.usesPopover ? 'manual' : undefined}
             ref={(element) => (this.layer = element)}
           >
             <div
