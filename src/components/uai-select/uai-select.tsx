@@ -72,6 +72,7 @@ export class UaiSelect {
   @State() isOpen = false;
   @State() activeIndex = -1;
   @State() slottedOptions: UaiSelectOptionData[] = [];
+  @State() parsedOptions: UaiSelectOptionData[] = [];
   @State() validationDanger = false;
   @State() disabledByForm = false;
 
@@ -89,8 +90,12 @@ export class UaiSelect {
   /** Chosen value. Use it to preselect or control the field; pair with the uaiChange event; avoid values missing from the options. */
   @Prop({ mutable: true }) value?: UaiSelectValue | null = null;
 
-  /** Options as an array of { value, label, icon?, disabled? }. Use for dynamic lists; takes precedence over uai-select-option children; avoid JSON strings. */
-  @Prop() options?: UaiSelectOptionData[] = null;
+  /**
+   * Options as an array of { value, label, icon?, disabled? } or, in HTML, a JSON array
+   * (options='[{"value": "1", "label": "Um"}]'). Use for dynamic lists; takes precedence over uai-select-option
+   * children. Pair with value. Avoid invalid JSON: it warns in the console and falls back to the children.
+   */
+  @Prop() options?: UaiSelectOptionData[] | string = null;
 
   /** Visible label above the field. Use a short noun; pair with helperMessage; avoid it only when aria-label names the field. */
   @Prop() label?: string = '';
@@ -158,6 +163,11 @@ export class UaiSelect {
     this.closeList();
   }
 
+  @Watch('options')
+  optionsChanged(): void {
+    this.parsedOptions = this.parseOptions();
+  }
+
   @Watch('value')
   valueChanged(): void {
     this.syncFormValue();
@@ -170,6 +180,7 @@ export class UaiSelect {
 
   componentWillLoad() {
     this.defaultValue = this.value ?? null;
+    this.parsedOptions = this.parseOptions();
     this.readSlotted();
     if (typeof this.internals?.setFormValue === 'function') {
       this.formControl = new UaiFormControl({
@@ -254,8 +265,25 @@ export class UaiSelect {
     }));
   }
 
+  private parseOptions(): UaiSelectOptionData[] {
+    let options: unknown = this.options;
+    if (typeof options === 'string') {
+      if (!options.trim()) return [];
+      try {
+        options = JSON.parse(options);
+      } catch {
+        options = null;
+      }
+      if (!Array.isArray(options)) {
+        warnOnce(TAG, 'options', 'options must be an array or a JSON array of { value, label }.');
+        return [];
+      }
+    }
+    return Array.isArray(options) ? options : [];
+  }
+
   private get items(): UaiSelectOptionData[] {
-    return Array.isArray(this.options) && this.options.length ? this.options : this.slottedOptions;
+    return this.parsedOptions.length ? this.parsedOptions : this.slottedOptions;
   }
 
   private get sizeValue(): UaiSelectSize {

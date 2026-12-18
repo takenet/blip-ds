@@ -8091,10 +8091,10 @@ export namespace Components {
          */
         "open": () => Promise<void>;
         /**
-          * Options as an array of { value, label, icon?, disabled? }. Use for dynamic lists; takes precedence over uai-select-option children; avoid JSON strings.
+          * Options as an array of { value, label, icon?, disabled? } or, in HTML, a JSON array (options='[{"value": "1", "label": "Um"}]'). Use for dynamic lists; takes precedence over uai-select-option children. Pair with value. Avoid invalid JSON: it warns in the console and falls back to the children.
           * @default null
          */
-        "options"?: UaiSelectOptionData[];
+        "options"?: UaiSelectOptionData[] | string;
         /**
           * Text shown while no option is chosen. Use a short prompt such as "Selecione"; avoid repeating the label.
           * @default ''
@@ -21302,10 +21302,10 @@ declare namespace LocalJSX {
          */
         "onUaiFocus"?: (event: UaiSelectCustomEvent<void>) => void;
         /**
-          * Options as an array of { value, label, icon?, disabled? }. Use for dynamic lists; takes precedence over uai-select-option children; avoid JSON strings.
+          * Options as an array of { value, label, icon?, disabled? } or, in HTML, a JSON array (options='[{"value": "1", "label": "Um"}]'). Use for dynamic lists; takes precedence over uai-select-option children. Pair with value. Avoid invalid JSON: it warns in the console and falls back to the children.
           * @default null
          */
-        "options"?: UaiSelectOptionData[];
+        "options"?: UaiSelectOptionData[] | string;
         /**
           * Text shown while no option is chosen. Use a short prompt such as "Selecione"; avoid repeating the label.
           * @default ''
@@ -24269,6 +24269,7 @@ declare namespace LocalJSX {
     interface UaiSelectAttributes {
         "name": string;
         "value": string;
+        "options": UaiSelectOptionData[] | string;
         "label": string;
         "placeholder": string;
         "icon": string;
