@@ -1,5 +1,6 @@
 import { Host, h } from "@stencil/core";
 import { warnLegacyValue } from "../../utils/deprecation";
+import { supportsPopover } from "../../utils/uai-overlay";
 const POSITIONS = [
     'top-center',
     'top-left',
@@ -20,6 +21,9 @@ const formatText = (text) => (text ? text.replace(/<br>/gi, '\r\n') : '');
  * Short supplementary text shown on hover or keyboard focus of the wrapped element.
  * Use for brief hints; pair with UaiThemeProvider; avoid essential information or interactive content.
  *
+ * The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
+ * wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
+ *
  * @slot - The element that triggers the tooltip.
  * @part tip - The floating tooltip container.
  */
@@ -27,6 +31,12 @@ export class UaiTooltip {
     constructor() {
         this.isVisible = false;
         this.tipId = `uai-tooltip-${++tooltipIds}`;
+        this.popover = supportsPopover();
+        this.frame = 0;
+        /** Whether the layer is open (in the top layer, or shown where the Popover API is missing). */
+        this.layerOpen = false;
+        /** Bumped by every open and close: a fade-out that ends after the tooltip reopened does not close it. */
+        this.closing = 0;
         /** Tooltip text; <br> breaks the line. Use short hints; pair with the wrapped element; avoid essential information. */
         this.tooltipText = 'Tooltip';
         /** Prevents the tooltip from showing. Use when the wrapped element is unavailable; pair with explanatory text elsewhere. */
@@ -37,9 +47,16 @@ export class UaiTooltip {
         this.maxWidth = null;
         /** Test selector on the trigger wrapper. Use for automation; pair with semantic queries. Avoid styling by it. */
         this.dataTest = null;
-        this.onKeyDown = (event) => {
-            if (event.key === 'Escape' && this.isVisible)
-                this.isVisible = false;
+        /**
+         * Escape closes the tooltip first and is used up there, as the top overlay (the same rule as UaiOverlay): a modal or
+         * overlay below it closes on the next Escape.
+         */
+        this.onDocumentKeyDown = (event) => {
+            if (event.key !== 'Escape' || !this.isVisible)
+                return;
+            event.stopPropagation();
+            event.preventDefault();
+            this.isVisible = false;
         };
     }
     /** Shows the tooltip. Use for imperative control; pair with invisible. Avoid calling it while disabled. */
@@ -60,6 +77,105 @@ export class UaiTooltip {
         if (this.disabled)
             this.isVisible = false;
     }
+    componentDidRender() {
+        if (this.isVisible)
+            this.openLayer();
+        else if (this.layerOpen)
+            this.closeLayerAfterFade();
+    }
+    disconnectedCallback() {
+        // Taken out of the page: closed, so being put back and shown again opens it as new.
+        this.isVisible = false;
+        this.closeLayer();
+    }
+    /** Lays the layer over the wrapped element, in viewport coordinates: the tip keeps its place around it. */
+    place() {
+        var _a;
+        if (!this.wrapper || !this.layer)
+            return;
+        const box = this.wrapper.getBoundingClientRect();
+        if (box.top === ((_a = this.placed) === null || _a === void 0 ? void 0 : _a.top) &&
+            box.left === this.placed.left &&
+            box.width === this.placed.width &&
+            box.height === this.placed.height)
+            return;
+        this.placed = box;
+        const style = this.layer.style;
+        style.top = `${box.top}px`;
+        style.left = `${box.left}px`;
+        style.width = `${box.width}px`;
+        style.height = `${box.height}px`;
+    }
+    /**
+     * While shown, the layer follows the wrapped element on every frame: a scroll anywhere (also inside a shadow root, as
+     * a uai-modal's body, whose scroll does not reach the window), a resize, a reflow or an animation that moves it (a
+     * modal opening). It only reads the element's box and writes when it moved; it stops when the tooltip closes.
+     */
+    follow(active) {
+        if (typeof requestAnimationFrame === 'undefined')
+            return;
+        cancelAnimationFrame(this.frame);
+        this.frame = 0;
+        if (!active)
+            return;
+        const tick = () => {
+            var _a;
+            // The wrapped element lost its layout box (a dialog closed around it, display: none above it): nothing to point at,
+            // so the tooltip closes and the loop stops. Out of the visible area it still has a box and keeps following.
+            if (!((_a = this.wrapper) === null || _a === void 0 ? void 0 : _a.isConnected) || this.wrapper.getClientRects().length === 0) {
+                this.frame = 0;
+                this.isVisible = false;
+                return;
+            }
+            this.place();
+            this.frame = requestAnimationFrame(tick);
+        };
+        this.frame = requestAnimationFrame(tick);
+    }
+    openLayer() {
+        this.closing++;
+        if (!this.layer)
+            return;
+        if (this.layerOpen)
+            return;
+        this.placed = undefined;
+        this.place();
+        this.layerOpen = true;
+        // While open, Escape pressed anywhere (the focus may be on an element around the trigger, as a uai-nav-tree item)
+        // hides it without moving the focus.
+        document.addEventListener('keydown', this.onDocumentKeyDown, true);
+        if (this.popover && !this.layer.matches(':popover-open'))
+            this.layer.showPopover();
+        this.follow(true);
+    }
+    closeLayer() {
+        var _a;
+        this.closing++;
+        this.follow(false);
+        if (!this.layerOpen)
+            return;
+        this.layerOpen = false;
+        document.removeEventListener('keydown', this.onDocumentKeyDown, true);
+        if (this.popover && ((_a = this.layer) === null || _a === void 0 ? void 0 : _a.matches(':popover-open')))
+            this.layer.hidePopover();
+    }
+    /**
+     * The tip fades out before the layer closes: after the fade that is running ends (or is cancelled), at once when none
+     * is (no transition, reduced motion, hidden before it was painted).
+     */
+    closeLayerAfterFade() {
+        var _a, _b, _c;
+        const running = (_c = (_b = (_a = this.tip) === null || _a === void 0 ? void 0 : _a.getAnimations) === null || _b === void 0 ? void 0 : _b.call(_a)) !== null && _c !== void 0 ? _c : [];
+        if (!running.length) {
+            this.closeLayer();
+            return;
+        }
+        const ticket = ++this.closing;
+        void Promise.allSettled(running.map((animation) => animation.finished)).then(() => {
+            if (ticket === this.closing && !this.isVisible)
+                this.closeLayer();
+        });
+    }
     componentWillLoad() {
         this.textVerify = formatText(this.tooltipText);
         this.maxWidthTooltip = this.maxWidth;
@@ -71,11 +187,11 @@ export class UaiTooltip {
         const position = POSITIONS.find((candidate) => candidate === this.position) || 'left-center';
         if (position !== this.position)
             warnLegacyValue('uai-tooltip', 'position', this.position, position);
-        return (h(Host, { key: 'ec66dfd407f0518593020530ad17c81b3dde8ec0' }, h("div", { key: 'a2c75e5d2b0c67fd29b8920af89425e4713ceb58', class: "tooltip__wrapper" }, h("div", { key: '68c03b2eb862a1cf6ce65c7391b65d12a62bc37e', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), onKeyDown: this.onKeyDown, "data-test": this.dataTest, "aria-describedby": this.tipId }, h("slot", { key: '706fa37b99951880fb6759a2dae5616ecc319e82' })), h("div", { key: '668731140ca02067c35548dc596acb87b2a0816a', id: this.tipId, part: "tip", role: "tooltip", class: {
+        return (h(Host, { key: '88278a62d64fe46542516d698781400b229ea1f6' }, h("div", { key: 'a90599506edf765f7ec21f150c503f43b0a4cfe6', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, h("div", { key: 'd1d2a5733a23d91766f794cab63ad840f0abf57a', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), "data-test": this.dataTest, "aria-describedby": this.tipId }, h("slot", { key: '5ddeddb650d1887edb5e5d3dbf1deb4ae7a8616d' })), h("div", { key: '0004cdb1ecb83ecad7b8b9f93e3d1bda5306461b', class: "tooltip__layer", popover: this.popover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, h("div", { key: 'de94306bae4de814728a07a3fb3bb33aa5b8143a', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
                 tooltip__tip: true,
                 [`tooltip__tip--${position}`]: true,
                 'tooltip__tip--visible': this.isVisible,
-            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: '074823a0f22dbba66667b077c50a97ca21d3b9cd', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify)))));
+            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: '435e3ceb22a1651df3fe19fd37ee9a62c9c72d34', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
     }
     static get is() { return "uai-tooltip"; }
     static get encapsulation() { return "shadow"; }

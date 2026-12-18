@@ -7,7 +7,7 @@ const BdsToastContainer = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h(Host, { key: '061085ee65872bcc36a55100b9bbfb5953b80a0e' }, h("slot", { key: '411df36031f4e8edc3839ada431d7ffe71362dca' })));
+        return (h(Host, { key: '41e4260b18b85bcd7258653aa3b863ac7f03b18a' }, h("slot", { key: '2f60ad1e3a7c58798fcf0f019e0514e1d8c3d84a' })));
     }
 };
 BdsToastContainer.style = toastContainerCss();

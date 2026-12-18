@@ -1,8 +1,9 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
+var uaiOverlay = require('./uai-overlay-7jqHd5u2.js');
 
-const uaiTooltipCss = () => `:host{display:inline-block;vertical-align:middle}.tooltip__wrapper{display:inline-block;position:relative}.tooltip__trigger{display:inline-block}.tooltip__tip{--tooltip-bg:var(--uai-surface-inverse, #242729);--tooltip-arrow-size:var(--uai-sizing-2xs, 0.5rem);--tooltip-hairline:var(--uai-border-width-default, 1px);--tooltip-gap:calc(var(--tooltip-arrow-size) + var(--uai-spacing-3xs, 0.125rem));position:absolute;left:50%;-webkit-box-sizing:border-box;box-sizing:border-box;width:-webkit-max-content;width:-moz-max-content;width:max-content;min-width:var(--uai-sizing-lg, 1.5rem);max-width:var(--uai-width-tooltip, 15rem);padding:var(--uai-spacing-xs, 0.5rem);border-radius:var(--uai-radius-md, 0.5rem);background:var(--tooltip-bg);-webkit-box-shadow:var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16));box-shadow:var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16));color:var(--uai-content-inverse, #ffffff);font-family:var(--uai-font-family-sans, Figtree), sans-serif;white-space:break-spaces;cursor:default;z-index:9000;visibility:hidden;opacity:0;pointer-events:none;-webkit-transition:opacity var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:opacity var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.tooltip__tip{-webkit-transition:none;transition:none}}.tooltip__tip--visible{visibility:visible;opacity:1}.tooltip__tip::before{content:"";left:50%;border:solid transparent;height:0;width:0;position:absolute;pointer-events:none;margin-left:calc(-1 * var(--tooltip-arrow-size));border-width:var(--tooltip-arrow-size)}.tooltip__tip--top-center,.tooltip__tip--top-left,.tooltip__tip--top-right{bottom:calc(100% + var(--tooltip-gap))}.tooltip__tip--top-center::before,.tooltip__tip--top-left::before,.tooltip__tip--top-right::before{top:100%;border-top-color:var(--tooltip-bg)}.tooltip__tip--top-left{left:0;-webkit-transform:translateX(-15%);transform:translateX(-15%)}.tooltip__tip--top-left::before{left:calc(15% + var(--tooltip-arrow-size))}.tooltip__tip--top-right{left:initial;right:0;-webkit-transform:translateX(15%);transform:translateX(15%)}.tooltip__tip--top-right::before{left:calc(85% - var(--tooltip-arrow-size))}.tooltip__tip--bottom-center,.tooltip__tip--top-center{-webkit-transform:translateX(-50%);transform:translateX(-50%)}.tooltip__tip--left-center,.tooltip__tip--right-center{-webkit-transform:translateX(0) translateY(-50%);transform:translateX(0) translateY(-50%)}.tooltip__tip--right-center,.tooltip__tip--right-top,.tooltip__tip--right-bottom{left:calc(100% + var(--tooltip-gap));top:50%}.tooltip__tip--right-center::before,.tooltip__tip--right-top::before,.tooltip__tip--right-bottom::before{left:calc(var(--tooltip-hairline) - var(--tooltip-arrow-size));top:50%;-webkit-transform:translateX(0) translateY(-50%);transform:translateX(0) translateY(-50%);border-right-color:var(--tooltip-bg)}.tooltip__tip--right-top{top:0}.tooltip__tip--right-top::before{top:40%}.tooltip__tip--right-bottom{top:initial;bottom:0}.tooltip__tip--right-bottom::before{top:60%}.tooltip__tip--bottom-center,.tooltip__tip--bottom-right,.tooltip__tip--bottom-left{top:calc(100% + var(--tooltip-gap))}.tooltip__tip--bottom-center::before,.tooltip__tip--bottom-right::before,.tooltip__tip--bottom-left::before{bottom:100%;border-bottom-color:var(--tooltip-bg)}.tooltip__tip--bottom-right{left:initial;right:0;-webkit-transform:translateX(15%);transform:translateX(15%)}.tooltip__tip--bottom-right::before{left:calc(85% - var(--tooltip-arrow-size))}.tooltip__tip--bottom-left{left:0;-webkit-transform:translateX(-15%);transform:translateX(-15%)}.tooltip__tip--bottom-left::before{left:calc(15% + var(--tooltip-arrow-size))}.tooltip__tip--left-center,.tooltip__tip--left-top,.tooltip__tip--left-bottom{left:auto;right:calc(100% + var(--tooltip-gap));top:50%}.tooltip__tip--left-center::before,.tooltip__tip--left-top::before,.tooltip__tip--left-bottom::before{left:auto;right:calc(var(--tooltip-hairline) - 2 * var(--tooltip-arrow-size));top:50%;-webkit-transform:translateX(0) translateY(-50%);transform:translateX(0) translateY(-50%);border-left-color:var(--tooltip-bg)}.tooltip__tip--left-top{top:0}.tooltip__tip--left-top::before{top:40%}.tooltip__tip--left-bottom{top:initial;bottom:0}.tooltip__tip--left-bottom::before{top:60%}.tooltip__text{--uai-typo-color:currentColor;display:block;white-space:break-spaces}`;
+const uaiTooltipCss = () => `:host{display:inline-block;vertical-align:middle}.tooltip__wrapper{display:inline-block;position:relative}.tooltip__trigger{display:inline-block}.tooltip__layer{position:fixed;inset:auto;-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0;border:0;background:none;color:inherit;overflow:visible;pointer-events:none;z-index:9000}.tooltip__tip{--tooltip-bg:var(--uai-surface-inverse, #242729);--tooltip-arrow-size:var(--uai-sizing-2xs, 0.5rem);--tooltip-hairline:var(--uai-border-width-default, 1px);--tooltip-gap:calc(var(--tooltip-arrow-size) + var(--uai-spacing-3xs, 0.125rem));position:absolute;left:50%;-webkit-box-sizing:border-box;box-sizing:border-box;width:-webkit-max-content;width:-moz-max-content;width:max-content;min-width:var(--uai-sizing-lg, 1.5rem);max-width:var(--uai-width-tooltip, 15rem);padding:var(--uai-spacing-xs, 0.5rem);border-radius:var(--uai-radius-md, 0.5rem);background:var(--tooltip-bg);-webkit-box-shadow:var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16));box-shadow:var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16));color:var(--uai-content-inverse, #ffffff);font-family:var(--uai-font-family-sans, Figtree), sans-serif;white-space:break-spaces;cursor:default;visibility:hidden;opacity:0;pointer-events:none;-webkit-transition:opacity var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:opacity var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), visibility var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.tooltip__tip{-webkit-transition:none;transition:none}}.tooltip__tip--visible{visibility:visible;opacity:1}.tooltip__tip::before{content:"";left:50%;border:solid transparent;height:0;width:0;position:absolute;pointer-events:none;margin-left:calc(-1 * var(--tooltip-arrow-size));border-width:var(--tooltip-arrow-size)}.tooltip__tip--top-center,.tooltip__tip--top-left,.tooltip__tip--top-right{bottom:calc(100% + var(--tooltip-gap))}.tooltip__tip--top-center::before,.tooltip__tip--top-left::before,.tooltip__tip--top-right::before{top:100%;border-top-color:var(--tooltip-bg)}.tooltip__tip--top-left{left:0;-webkit-transform:translateX(-15%);transform:translateX(-15%)}.tooltip__tip--top-left::before{left:calc(15% + var(--tooltip-arrow-size))}.tooltip__tip--top-right{left:initial;right:0;-webkit-transform:translateX(15%);transform:translateX(15%)}.tooltip__tip--top-right::before{left:calc(85% - var(--tooltip-arrow-size))}.tooltip__tip--bottom-center,.tooltip__tip--top-center{-webkit-transform:translateX(-50%);transform:translateX(-50%)}.tooltip__tip--left-center,.tooltip__tip--right-center{-webkit-transform:translateX(0) translateY(-50%);transform:translateX(0) translateY(-50%)}.tooltip__tip--right-center,.tooltip__tip--right-top,.tooltip__tip--right-bottom{left:calc(100% + var(--tooltip-gap));top:50%}.tooltip__tip--right-center::before,.tooltip__tip--right-top::before,.tooltip__tip--right-bottom::before{left:calc(var(--tooltip-hairline) - var(--tooltip-arrow-size));top:50%;-webkit-transform:translateX(0) translateY(-50%);transform:translateX(0) translateY(-50%);border-right-color:var(--tooltip-bg)}.tooltip__tip--right-top{top:0}.tooltip__tip--right-top::before{top:40%}.tooltip__tip--right-bottom{top:initial;bottom:0}.tooltip__tip--right-bottom::before{top:60%}.tooltip__tip--bottom-center,.tooltip__tip--bottom-right,.tooltip__tip--bottom-left{top:calc(100% + var(--tooltip-gap))}.tooltip__tip--bottom-center::before,.tooltip__tip--bottom-right::before,.tooltip__tip--bottom-left::before{bottom:100%;border-bottom-color:var(--tooltip-bg)}.tooltip__tip--bottom-right{left:initial;right:0;-webkit-transform:translateX(15%);transform:translateX(15%)}.tooltip__tip--bottom-right::before{left:calc(85% - var(--tooltip-arrow-size))}.tooltip__tip--bottom-left{left:0;-webkit-transform:translateX(-15%);transform:translateX(-15%)}.tooltip__tip--bottom-left::before{left:calc(15% + var(--tooltip-arrow-size))}.tooltip__tip--left-center,.tooltip__tip--left-top,.tooltip__tip--left-bottom{left:auto;right:calc(100% + var(--tooltip-gap));top:50%}.tooltip__tip--left-center::before,.tooltip__tip--left-top::before,.tooltip__tip--left-bottom::before{left:auto;right:calc(var(--tooltip-hairline) - 2 * var(--tooltip-arrow-size));top:50%;-webkit-transform:translateX(0) translateY(-50%);transform:translateX(0) translateY(-50%);border-left-color:var(--tooltip-bg)}.tooltip__tip--left-top{top:0}.tooltip__tip--left-top::before{top:40%}.tooltip__tip--left-bottom{top:initial;bottom:0}.tooltip__tip--left-bottom::before{top:60%}.tooltip__text{--uai-typo-color:currentColor;display:block;white-space:break-spaces}@starting-style{.tooltip__tip--visible{visibility:hidden;opacity:0}}`;
 
 const POSITIONS = [
     'top-center',
@@ -25,6 +26,12 @@ const UaiTooltip = class {
         index.registerInstance(this, hostRef);
         this.isVisible = false;
         this.tipId = `uai-tooltip-${++tooltipIds}`;
+        this.popover = uaiOverlay.supportsPopover();
+        this.frame = 0;
+        /** Whether the layer is open (in the top layer, or shown where the Popover API is missing). */
+        this.layerOpen = false;
+        /** Bumped by every open and close: a fade-out that ends after the tooltip reopened does not close it. */
+        this.closing = 0;
         /** Tooltip text; <br> breaks the line. Use short hints; pair with the wrapped element; avoid essential information. */
         this.tooltipText = 'Tooltip';
         /** Prevents the tooltip from showing. Use when the wrapped element is unavailable; pair with explanatory text elsewhere. */
@@ -35,9 +42,16 @@ const UaiTooltip = class {
         this.maxWidth = null;
         /** Test selector on the trigger wrapper. Use for automation; pair with semantic queries. Avoid styling by it. */
         this.dataTest = null;
-        this.onKeyDown = (event) => {
-            if (event.key === 'Escape' && this.isVisible)
-                this.isVisible = false;
+        /**
+         * Escape closes the tooltip first and is used up there, as the top overlay (the same rule as UaiOverlay): a modal or
+         * overlay below it closes on the next Escape.
+         */
+        this.onDocumentKeyDown = (event) => {
+            if (event.key !== 'Escape' || !this.isVisible)
+                return;
+            event.stopPropagation();
+            event.preventDefault();
+            this.isVisible = false;
         };
     }
     /** Shows the tooltip. Use for imperative control; pair with invisible. Avoid calling it while disabled. */
@@ -58,6 +72,105 @@ const UaiTooltip = class {
         if (this.disabled)
             this.isVisible = false;
     }
+    componentDidRender() {
+        if (this.isVisible)
+            this.openLayer();
+        else if (this.layerOpen)
+            this.closeLayerAfterFade();
+    }
+    disconnectedCallback() {
+        // Taken out of the page: closed, so being put back and shown again opens it as new.
+        this.isVisible = false;
+        this.closeLayer();
+    }
+    /** Lays the layer over the wrapped element, in viewport coordinates: the tip keeps its place around it. */
+    place() {
+        var _a;
+        if (!this.wrapper || !this.layer)
+            return;
+        const box = this.wrapper.getBoundingClientRect();
+        if (box.top === ((_a = this.placed) === null || _a === void 0 ? void 0 : _a.top) &&
+            box.left === this.placed.left &&
+            box.width === this.placed.width &&
+            box.height === this.placed.height)
+            return;
+        this.placed = box;
+        const style = this.layer.style;
+        style.top = `${box.top}px`;
+        style.left = `${box.left}px`;
+        style.width = `${box.width}px`;
+        style.height = `${box.height}px`;
+    }
+    /**
+     * While shown, the layer follows the wrapped element on every frame: a scroll anywhere (also inside a shadow root, as
+     * a uai-modal's body, whose scroll does not reach the window), a resize, a reflow or an animation that moves it (a
+     * modal opening). It only reads the element's box and writes when it moved; it stops when the tooltip closes.
+     */
+    follow(active) {
+        if (typeof requestAnimationFrame === 'undefined')
+            return;
+        cancelAnimationFrame(this.frame);
+        this.frame = 0;
+        if (!active)
+            return;
+        const tick = () => {
+            var _a;
+            // The wrapped element lost its layout box (a dialog closed around it, display: none above it): nothing to point at,
+            // so the tooltip closes and the loop stops. Out of the visible area it still has a box and keeps following.
+            if (!((_a = this.wrapper) === null || _a === void 0 ? void 0 : _a.isConnected) || this.wrapper.getClientRects().length === 0) {
+                this.frame = 0;
+                this.isVisible = false;
+                return;
+            }
+            this.place();
+            this.frame = requestAnimationFrame(tick);
+        };
+        this.frame = requestAnimationFrame(tick);
+    }
+    openLayer() {
+        this.closing++;
+        if (!this.layer)
+            return;
+        if (this.layerOpen)
+            return;
+        this.placed = undefined;
+        this.place();
+        this.layerOpen = true;
+        // While open, Escape pressed anywhere (the focus may be on an element around the trigger, as a uai-nav-tree item)
+        // hides it without moving the focus.
+        document.addEventListener('keydown', this.onDocumentKeyDown, true);
+        if (this.popover && !this.layer.matches(':popover-open'))
+            this.layer.showPopover();
+        this.follow(true);
+    }
+    closeLayer() {
+        var _a;
+        this.closing++;
+        this.follow(false);
+        if (!this.layerOpen)
+            return;
+        this.layerOpen = false;
+        document.removeEventListener('keydown', this.onDocumentKeyDown, true);
+        if (this.popover && ((_a = this.layer) === null || _a === void 0 ? void 0 : _a.matches(':popover-open')))
+            this.layer.hidePopover();
+    }
+    /**
+     * The tip fades out before the layer closes: after the fade that is running ends (or is cancelled), at once when none
+     * is (no transition, reduced motion, hidden before it was painted).
+     */
+    closeLayerAfterFade() {
+        var _a, _b, _c;
+        const running = (_c = (_b = (_a = this.tip) === null || _a === void 0 ? void 0 : _a.getAnimations) === null || _b === void 0 ? void 0 : _b.call(_a)) !== null && _c !== void 0 ? _c : [];
+        if (!running.length) {
+            this.closeLayer();
+            return;
+        }
+        const ticket = ++this.closing;
+        void Promise.allSettled(running.map((animation) => animation.finished)).then(() => {
+            if (ticket === this.closing && !this.isVisible)
+                this.closeLayer();
+        });
+    }
     componentWillLoad() {
         this.textVerify = formatText(this.tooltipText);
         this.maxWidthTooltip = this.maxWidth;
@@ -67,11 +180,11 @@ const UaiTooltip = class {
     }
     render() {
         const position = POSITIONS.find((candidate) => candidate === this.position) || 'left-center';
-        return (index.h(index.Host, { key: 'ec66dfd407f0518593020530ad17c81b3dde8ec0' }, index.h("div", { key: 'a2c75e5d2b0c67fd29b8920af89425e4713ceb58', class: "tooltip__wrapper" }, index.h("div", { key: '68c03b2eb862a1cf6ce65c7391b65d12a62bc37e', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), onKeyDown: this.onKeyDown, "data-test": this.dataTest, "aria-describedby": this.tipId }, index.h("slot", { key: '706fa37b99951880fb6759a2dae5616ecc319e82' })), index.h("div", { key: '668731140ca02067c35548dc596acb87b2a0816a', id: this.tipId, part: "tip", role: "tooltip", class: {
+        return (index.h(index.Host, { key: '88278a62d64fe46542516d698781400b229ea1f6' }, index.h("div", { key: 'a90599506edf765f7ec21f150c503f43b0a4cfe6', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, index.h("div", { key: 'd1d2a5733a23d91766f794cab63ad840f0abf57a', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), "data-test": this.dataTest, "aria-describedby": this.tipId }, index.h("slot", { key: '5ddeddb650d1887edb5e5d3dbf1deb4ae7a8616d' })), index.h("div", { key: '0004cdb1ecb83ecad7b8b9f93e3d1bda5306461b', class: "tooltip__layer", popover: this.popover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, index.h("div", { key: 'de94306bae4de814728a07a3fb3bb33aa5b8143a', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
                 tooltip__tip: true,
                 [`tooltip__tip--${position}`]: true,
                 'tooltip__tip--visible': this.isVisible,
-            }, style: { maxWidth: this.maxWidthTooltip } }, index.h("uai-typo", { key: '074823a0f22dbba66667b077c50a97ca21d3b9cd', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify)))));
+            }, style: { maxWidth: this.maxWidthTooltip } }, index.h("uai-typo", { key: '435e3ceb22a1651df3fe19fd37ee9a62c9c72d34', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

@@ -4,7 +4,7 @@ import { h, Host } from "@stencil/core";
  */
 export class TableHeader {
     render() {
-        return (h(Host, { key: '03be022c1034d62f5d710444899fd7a317b31ac1' }, h("slot", { key: '9d5ebbfca1691e255d50a3f19b2402089e4d971d' })));
+        return (h(Host, { key: '217867f81c2631434a887d1daf1061575e273f76' }, h("slot", { key: '7c638ee2859c050420035685a569d53b135f4877' })));
     }
     static get is() { return "bds-table-header"; }
     static get encapsulation() { return "scoped"; }

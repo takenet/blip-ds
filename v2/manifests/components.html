@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">128/128 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">128/128 infos</a><span class="filter-pill ok" aria-disabled="true">570 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/570 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">32 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">128/128 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">128/128 infos</a><span class="filter-pill ok" aria-disabled="true">572 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/572 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">32 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.9s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.7s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -159092,7 +159092,7 @@ para abrir a pilha; o tempo de todos pausa enquanto ela está aberta. A linha na
       <div class="badges">
         <label for="c-125-uai-components-tooltip-err" class="badge err as-toggle">API error</label>
         <label for="c-125-uai-components-tooltip-info" class="badge info as-toggle">1 info</label>
-        <label for="c-125-uai-components-tooltip-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-125-uai-components-tooltip-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -161125,7 +161125,7 @@ export const UaiTypo = createComponent({
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { UaiButton, UaiIcon, UaiThemeProvider, UaiTooltip } from 'blip-ds-react';</code></pre>
+                <pre><code>import { UaiButton, UaiIcon, UaiModal, UaiThemeProvider, UaiTooltip, UaiTypo } from 'blip-ds-react';</code></pre>
               </div>
           
           
@@ -161190,6 +161190,53 @@ export const UaiTypo = createComponent({
     &lt;/div&gt;
   );
 };</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Scrolling Container</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Inside a container that scrolls (`overflow`), as the icons of a side menu on its rail: the tip opens in the top layer
+and is not cut by the container (SOLFAC-292).</div>
+              <pre><code>const InScrollingContainer = () =&gt; (
+  &lt;div
+    data-test=&quot;scrolling-container&quot;
+    style={{
+      overflowY: &#39;auto&#39;,
+      width: &#39;var(--uai-spacing-5xl)&#39;,
+      height: &#39;var(--uai-spacing-9xl)&#39;,
+      border: &#39;var(--uai-border-width-default) solid var(--uai-border-default)&#39;,
+    }}
+  &gt;
+    &lt;UaiTooltip position=&quot;right-center&quot; tooltipText=&quot;Fora do contêiner&quot; ref={(el) =&gt; el?.visible()}&gt;
+      &lt;UaiIcon name=&quot;home&quot; /&gt;
+    &lt;/UaiTooltip&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Scrolling Modal</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Inside an open modal whose body scrolls: the tip follows its trigger when the body scrolls inside the modal&#39;s shadow
+root (SOLFAC-292).</div>
+              <pre><code>const InScrollingModal = () =&gt; (
+  &lt;UaiModal open heading=&quot;Rolagem dentro do modal&quot;&gt;
+    &lt;UaiTooltip position=&quot;right-center&quot; tooltipText=&quot;Segue o gatilho&quot; ref={(el) =&gt; el?.visible()}&gt;
+      &lt;UaiIcon name=&quot;home&quot; /&gt;
+    &lt;/UaiTooltip&gt;
+    {Array.from({ length: 40 }, (_, index) =&gt; (
+      &lt;UaiTypo key={index} variant=&quot;body-base&quot;&gt;
+        Conteúdo do modal para rolar, linha {index + 1}.
+      &lt;/UaiTypo&gt;
+    ))}
+  &lt;/UaiModal&gt;
+);</code></pre>
               
             </div>
         </div>
@@ -322392,7 +322439,7 @@ para abrir a pilha; o tempo de todos pausa enquanto ela está aberta. A linha na
       <div class="badges">
         <label for="c-error-58-uai-components-tooltip-err" class="badge err as-toggle">API error</label>
         <label for="c-error-58-uai-components-tooltip-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-58-uai-components-tooltip-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-58-uai-components-tooltip-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -324425,7 +324472,7 @@ export const UaiTypo = createComponent({
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { UaiButton, UaiIcon, UaiThemeProvider, UaiTooltip } from 'blip-ds-react';</code></pre>
+                <pre><code>import { UaiButton, UaiIcon, UaiModal, UaiThemeProvider, UaiTooltip, UaiTypo } from 'blip-ds-react';</code></pre>
               </div>
           
           
@@ -324490,6 +324537,53 @@ export const UaiTypo = createComponent({
     &lt;/div&gt;
   );
 };</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Scrolling Container</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Inside a container that scrolls (`overflow`), as the icons of a side menu on its rail: the tip opens in the top layer
+and is not cut by the container (SOLFAC-292).</div>
+              <pre><code>const InScrollingContainer = () =&gt; (
+  &lt;div
+    data-test=&quot;scrolling-container&quot;
+    style={{
+      overflowY: &#39;auto&#39;,
+      width: &#39;var(--uai-spacing-5xl)&#39;,
+      height: &#39;var(--uai-spacing-9xl)&#39;,
+      border: &#39;var(--uai-border-width-default) solid var(--uai-border-default)&#39;,
+    }}
+  &gt;
+    &lt;UaiTooltip position=&quot;right-center&quot; tooltipText=&quot;Fora do contêiner&quot; ref={(el) =&gt; el?.visible()}&gt;
+      &lt;UaiIcon name=&quot;home&quot; /&gt;
+    &lt;/UaiTooltip&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Scrolling Modal</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Inside an open modal whose body scrolls: the tip follows its trigger when the body scrolls inside the modal&#39;s shadow
+root (SOLFAC-292).</div>
+              <pre><code>const InScrollingModal = () =&gt; (
+  &lt;UaiModal open heading=&quot;Rolagem dentro do modal&quot;&gt;
+    &lt;UaiTooltip position=&quot;right-center&quot; tooltipText=&quot;Segue o gatilho&quot; ref={(el) =&gt; el?.visible()}&gt;
+      &lt;UaiIcon name=&quot;home&quot; /&gt;
+    &lt;/UaiTooltip&gt;
+    {Array.from({ length: 40 }, (_, index) =&gt; (
+      &lt;UaiTypo key={index} variant=&quot;body-base&quot;&gt;
+        Conteúdo do modal para rolar, linha {index + 1}.
+      &lt;/UaiTypo&gt;
+    ))}
+  &lt;/UaiModal&gt;
+);</code></pre>
               
             </div>
         </div>

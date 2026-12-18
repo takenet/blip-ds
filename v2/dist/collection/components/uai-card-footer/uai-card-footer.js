@@ -39,7 +39,7 @@ export class UaiCardFooter {
     }
     render() {
         const align = this.resolveAlign();
-        return (h(Host, { key: '7f11f9231e8247beb99a7171cf3964bbf4777d71' }, h("uai-grid", { key: '64573e9c759b6fc562b51f84c5f38c4241f6629c', xxs: "12", direction: "row", gap: "2", justifyContent: align, alignItems: "center" }, h("slot", { key: '5e41cfb2dda0df7b94346953da63279f76b77448' }))));
+        return (h(Host, { key: 'fc8fb45a12d1c92249ab7c38002fa5aecb5141ba' }, h("uai-grid", { key: 'f11cf5a1c5bf39686997a96213c70c69b0666ff9', xxs: "12", direction: "row", gap: "2", justifyContent: align, alignItems: "center" }, h("slot", { key: '9d388efd8eabcfaf24dce707c0d3906825858231' }))));
     }
     static get is() { return "uai-card-footer"; }
     static get encapsulation() { return "shadow"; }

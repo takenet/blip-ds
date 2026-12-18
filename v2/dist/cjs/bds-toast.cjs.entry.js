@@ -140,13 +140,13 @@ const BdsToast = class {
         }, 400);
     }
     render() {
-        return (index.h("div", { key: '710f0ad62b6f30d11f08735850918c3dd2bc2a5b', class: {
+        return (index.h("div", { key: '7d5fc5c05d34e18098488f609da15da46b12d72f', class: {
                 toast: true,
                 [`toast--${this.variant}`]: true,
                 [`toast--action--${this.actionType}`]: true,
                 [`show show--${this.position}`]: this.show,
                 hide: this.hide,
-            } }, this.variant === 'notification' && (index.h("bds-icon", { key: '3ca77fe6c8638e191c1e218b8598ba05e7474404', class: "toast__ballon", theme: "solid", name: "blip-chat", size: "brand" })), this.icon && index.h("bds-icon", { key: '13a33f58288a5889d0383494713511acba90eab1', class: "toast__icon", theme: "outline", size: "medium", name: this.icon }), index.h("div", { key: 'a3e3ad45529106a3f12ab138dcbae8d6ebd01032', class: "toast__content" }, this.toastTitle && (index.h("bds-typo", { key: '39e61cd52f04d7c506f9e91bd607ffc43ccea09c', variant: "fs-14", bold: "bold" }, this.toastTitle)), this.toastText && index.h("bds-typo", { key: 'c56aadc78700bfc633f4cceeec0bff0202a850e1', variant: "fs-14", innerHTML: this.toastText })), index.h("div", { key: 'c60e25fcc87bffd1b6acb380b22a145352e94d87', class: {
+            } }, this.variant === 'notification' && (index.h("bds-icon", { key: '516515fb2af61d694ee8654f2d58fd3bc5df959c', class: "toast__ballon", theme: "solid", name: "blip-chat", size: "brand" })), this.icon && index.h("bds-icon", { key: '3822c4d6ce47c8ac23aa3f75bb887ca5e585f9ab', class: "toast__icon", theme: "outline", size: "medium", name: this.icon }), index.h("div", { key: '9cb9710c20cb5532e902b13bddb02a0b4b000d7c', class: "toast__content" }, this.toastTitle && (index.h("bds-typo", { key: '445309719bc81c292b989cda0bf2361d9590d341', variant: "fs-14", bold: "bold" }, this.toastTitle)), this.toastText && index.h("bds-typo", { key: '2fa90d6dfa959d82e36bda0ef48589b1f47bd556', variant: "fs-14", innerHTML: this.toastText })), index.h("div", { key: '1703ba21a21271658eb92aaa60aa1706ea83d7c7', class: {
                 toast__action: true,
                 [`toast__action__${this.actionType}`]: true,
             } }, this.actionType === 'button' ? (index.h("bds-button", { onKeyDown: this._keyPressHandler.bind(this), tabindex: "0", onClick: () => this._buttonClickHandler(), variant: "secondary", size: "standard", dataTest: this.dtButtonAction }, this.buttonText)) : (index.h("bds-button-icon", { onClick: () => this._buttonClickHandler(), size: "short", onKeyDown: this._keyPressHandler.bind(this), tabindex: "0", variant: "secondary", icon: "close", dataTest: this.dtButtonClose })))));

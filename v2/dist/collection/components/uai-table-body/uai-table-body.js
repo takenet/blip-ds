@@ -6,7 +6,7 @@ import { Host, h } from "@stencil/core";
  */
 export class UaiTableBody {
     render() {
-        return (h(Host, { key: '3e7d5af3fecc4d35341e83a65da2d87ec992b762', role: "rowgroup" }, h("slot", { key: '1f5fe4c65a800952d5b14ae75ba2daef07f6d86d' })));
+        return (h(Host, { key: 'e16e3d0df4d2d5061865b06eff97ccd4ac4fa89e', role: "rowgroup" }, h("slot", { key: '1662c7022ad3e707abef5f4c92f8a25b236bc616' })));
     }
     static get is() { return "uai-table-body"; }
     static get encapsulation() { return "shadow"; }

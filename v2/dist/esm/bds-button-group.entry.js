@@ -117,7 +117,7 @@ const ButtonGroup = class {
         button.setColor(this.color);
     }
     render() {
-        return (h(Host, { key: '784f84887cbbd5f9ae391af82af5d5b40be29db3', class: "button_group" }, h("bds-grid", { key: '2020a5676205e9c4b0a39a423784fa5042a4f4f7', direction: this.direction }, h("slot", { key: '38af25045d86d599a95d5ef657f2ecf4540e4478' }))));
+        return (h(Host, { key: 'b62a930486683d745f3c64739d3d8e10818266b9', class: "button_group" }, h("bds-grid", { key: 'd9fb6c41b90bea956102f15c98f0f2cf14622240', direction: this.direction }, h("slot", { key: '7d705432aba35dd8569e5bbdac4732b035e73769' }))));
     }
     get el() { return getElement(this); }
     static get watchers() { return {
