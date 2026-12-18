@@ -1,6 +1,13 @@
 import { Component, ComponentInterface, Host, h, Prop, State, Watch } from '@stencil/core';
 import { PaperElevation, PaperBackground, BorderColor } from './uai-paper-interface';
 
+/**
+ * Surface that groups content on the page, with an optional elevation, border and background. Use as the base of
+ * panels and sections; pair with uai-card when the content has a heading, actions or a footer; avoid nesting papers
+ * to build hierarchy.
+ *
+ * @slot - Content of the surface.
+ */
 @Component({
   tag: 'uai-paper',
   styleUrl: 'uai-paper.scss',
