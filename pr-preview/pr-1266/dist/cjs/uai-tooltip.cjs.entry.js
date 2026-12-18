@@ -44,6 +44,10 @@ const UaiTooltip = class {
         this.maxWidth = null;
         /** Test selector on the trigger wrapper. Use for automation; pair with semantic queries. Avoid styling by it. */
         this.dataTest = null;
+        /**
+         * Escape closes the tooltip first and is used up there, as the top overlay (the same rule as UaiOverlay): a modal or
+         * overlay below it closes on the next Escape.
+         */
         this.onDocumentKeyDown = (event) => {
             if (event.key !== 'Escape' || !this.isVisible)
                 return;
@@ -195,11 +199,11 @@ const UaiTooltip = class {
     }
     render() {
         const position = POSITIONS.find((candidate) => candidate === this.position) || 'left-center';
-        return (index.h(index.Host, { key: '63cd534a42ddd30e79209b9048d9c1b02fb62a13' }, index.h("div", { key: '2647b6a942ac3fbb641775f32158d0e22b382c87', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, index.h("div", { key: 'cde05734fa4b1040e3ecc3b4e0dcd5bb5731b46f', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), "data-test": this.dataTest, "aria-describedby": this.tipId }, index.h("slot", { key: '832be56159eca6e828254322623843b945e65a3c' })), index.h("div", { key: 'f2c426dc5e82b93e635db9b33e8dbdb1e5d6c670', class: "tooltip__layer", popover: this.usesPopover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, index.h("div", { key: '602846e89d7bf4cbd188c132242a0681f1f0306d', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
+        return (index.h(index.Host, { key: '73e4b8db662316c3b3a63b8ca133cdd68a3ac43d' }, index.h("div", { key: '497ae89495e2582a7be4f8addada904b700ed451', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, index.h("div", { key: 'be586db90e8d7af52849c72865b0343638d59dd5', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), "data-test": this.dataTest, "aria-describedby": this.tipId }, index.h("slot", { key: 'f970a0964c4c62e81d5c6219d02ae661603cd194' })), index.h("div", { key: '9b8f1a0614eba2171d7cab0ee2dfe16a61f9f54f', class: "tooltip__layer", popover: this.usesPopover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, index.h("div", { key: '9126da07305b833649721531062625cb999f4278', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
                 tooltip__tip: true,
                 [`tooltip__tip--${position}`]: true,
                 'tooltip__tip--visible': this.isVisible,
-            }, style: { maxWidth: this.maxWidthTooltip } }, index.h("uai-typo", { key: 'fafdc3e0556ec92380a35916520391860be90644', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
+            }, style: { maxWidth: this.maxWidthTooltip } }, index.h("uai-typo", { key: 'ae4bf1979b3ade1f936348af60f102e53970b021', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

@@ -62,6 +62,10 @@ export declare class UaiTooltip {
      * layer would then stay open in the top layer.
      */
     private closeLayerAfterFade;
+    /**
+     * Escape closes the tooltip first and is used up there, as the top overlay (the same rule as UaiOverlay): a modal or
+     * overlay below it closes on the next Escape.
+     */
     private onDocumentKeyDown;
     componentWillLoad(): void;
     private setVisibility;
