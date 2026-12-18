@@ -188,4 +188,48 @@ describe('uai-slider', () => {
 
     expect(listener).not.toHaveBeenCalled();
   });
+
+  it('rounds decimal steps by the step precision and always emits a StepOption in single modes', async () => {
+    const page = await newSpecPage({
+      components: [UaiSlider],
+      html: '<uai-slider min="0" max="1" step="0.1" value="0" label show-tooltip></uai-slider>',
+    });
+    const labels = Array.from(page.root.shadowRoot.querySelectorAll('.slider__step-label')).map(
+      (label) => label.textContent,
+    );
+    expect(labels).toEqual(['0', '0.1', '0.2', '0.3', '0.4', '0.5', '0.6', '0.7', '0.8', '0.9', '1']);
+
+    const listener = jest.fn();
+    page.root.addEventListener('uaiChange', listener);
+    const input = page.root.shadowRoot.querySelector('input[type="range"]') as HTMLInputElement;
+    for (const raw of ['0.1', '0.2', '0.30000000000000004', '0.7000000000000001']) {
+      input.value = raw;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await page.waitForChanges();
+    }
+    expect(listener.mock.calls.map(([event]) => event.detail)).toEqual([
+      { value: 1, name: '0.1' },
+      { value: 2, name: '0.2' },
+      { value: 3, name: '0.3' },
+      { value: 7, name: '0.7' },
+    ]);
+    expect(page.rootInstance.value).toBe(0.7);
+  });
+
+  it('emits a [start, end] tuple of rounded numbers in range mode', async () => {
+    const page = await newSpecPage({
+      components: [UaiSlider],
+      html: '<uai-slider type="range" min="0" max="1" step="0.1" show-header></uai-slider>',
+    });
+    page.rootInstance.value = [0.1, 0.9];
+    await page.waitForChanges();
+    const listener = jest.fn();
+    page.root.addEventListener('uaiChange', listener);
+    const inputs = page.root.shadowRoot.querySelectorAll('input[type="range"]') as NodeListOf<HTMLInputElement>;
+    inputs[0].value = '0.30000000000000004';
+    inputs[0].dispatchEvent(new Event('input', { bubbles: true }));
+    await page.waitForChanges();
+    expect(listener.mock.calls[0][0].detail).toEqual([0.3, 0.9]);
+    expect(page.root.shadowRoot.querySelector('.slider__header-value').textContent).toBe('0.3 – 0.9');
+  });
 });

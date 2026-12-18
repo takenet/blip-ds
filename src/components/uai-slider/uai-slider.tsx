@@ -1,4 +1,5 @@
-import { Component, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
+import { UaiFormControl, UaiFormValue } from '../../utils/uai-form-control';
 import {
   UaiSliderChangeDetail,
   UaiSliderLanguage,
@@ -11,6 +12,14 @@ const SLIDER_LABELS: Record<UaiSliderLanguage, { defaultLabel: string; min: stri
   pt_BR: { defaultLabel: 'Slider', min: 'mínimo', max: 'máximo' },
   en_US: { defaultLabel: 'Slider', min: 'minimum', max: 'maximum' },
   es_ES: { defaultLabel: 'Control deslizante', min: 'mínimo', max: 'máximo' },
+};
+
+// Number of decimal places of a number, including exponent notation (1e-7).
+const decimalsOf = (value: number): number => {
+  if (!Number.isFinite(value)) return 0;
+  const [mantissa, exponent] = String(value).toLowerCase().split('e');
+  const decimals = (mantissa.split('.')[1] || '').length - Number(exponent || 0);
+  return Math.min(20, Math.max(0, decimals));
 };
 
 /**
@@ -30,8 +39,13 @@ const SLIDER_LABELS: Record<UaiSliderLanguage, { defaultLabel: string; min: stri
   tag: 'uai-slider',
   styleUrl: 'uai-slider.scss',
   shadow: true,
+  formAssociated: true,
 })
 export class UaiSlider {
+  @AttachInternals() internals: ElementInternals;
+  @State() private disabledByForm = false;
+  private formControl?: UaiFormControl;
+  private initialValue?: UaiSliderValue;
   @State() private stepArray: UaiSliderStepOption[] = [];
   @State() private internalOptions?: UaiSliderStepOption[];
   @State() private singleValue = 0;
@@ -145,12 +159,14 @@ export class UaiSlider {
   @Prop() showTooltip?: boolean = false;
 
   /**
-   * Form field name applied to the underlying native range input(s).
-   * Use when submitting slider values inside an HTML form.
+   * Name of the value in the submitted form data: the slider joins the parent form (form-associated).
+   * Use when submitting the slider inside an HTML form; fill and no-linear submit the current value as one entry
+   * (the step index with dataMarkers), range submits two entries under the same name, start then end
+   * (read them with formData.getAll(name)). A form reset restores the initial value and a disabled fieldset disables it.
    * Pair with standard form controls.
    * Avoid duplicating names across unrelated sliders in the same form.
    */
-  @Prop() name?: string;
+  @Prop({ reflect: true }) name?: string;
 
   /**
    * Accessible name for the slider when no visible headerLabel is provided.
@@ -177,8 +193,10 @@ export class UaiSlider {
   @Prop() dataTest?: string = null;
 
   /**
-   * Emitted whenever the slider value changes via pointer or keyboard interaction.
-   * Use to update controlled state; preserves StepOption payloads when dataMarkers or numeric steps match bds-slider behavior.
+   * Emitted whenever the slider value changes via pointer, keyboard or form reset.
+   * Use to update controlled state. The detail keeps one shape per type: fill and no-linear always emit a StepOption
+   * ({ value: step index, name: value as text, tooltip? }, the dataMarkers item when dataMarkers is set), like bds-slider;
+   * range always emits a [start, end] tuple of numbers. Numbers are rounded to the precision of step.
    * Pair with value for controlled usage.
    * Avoid mutating the emitted detail object in place.
    */
@@ -199,9 +217,73 @@ export class UaiSlider {
     this.syncValueFromProp();
   }
 
+  @Watch('name')
+  protected handleNameChange(): void {
+    this.syncFormValue();
+  }
+
   componentWillLoad(): void {
+    this.initialValue = Array.isArray(this.value) ? [this.value[0], this.value[1]] : this.value;
+    if (typeof this.internals?.setFormValue === 'function') {
+      this.formControl = new UaiFormControl({
+        internals: this.internals,
+        defaultValue: () => null,
+        onReset: () => this.restoreInitialValue(),
+        onDisabledChange: (disabled) => {
+          this.disabledByForm = disabled;
+        },
+      });
+    }
     this.syncSteps();
     this.syncValueFromProp();
+  }
+
+  formResetCallback(): void {
+    this.formControl?.reset();
+  }
+
+  formDisabledCallback(disabled: boolean): void {
+    this.formControl?.setDisabled(disabled);
+  }
+
+  formStateRestoreCallback(state: string | null): void {
+    if (!state) return;
+    const values = state.split(',').map(Number);
+    if (values.some((value) => Number.isNaN(value))) return;
+    this.value = this.type === 'range' ? [values[0], values[1] ?? values[0]] : values[0];
+  }
+
+  private get isDisabled(): boolean {
+    return Boolean(this.disabled || this.disabledByForm);
+  }
+
+  private restoreInitialValue(): void {
+    const initial = this.initialValue;
+    this.value = Array.isArray(initial) ? [initial[0], initial[1]] : initial;
+    this.syncValueFromProp();
+    this.uaiChange.emit(this.type === 'range' ? [...this.rangeValues] : this.toStepOption(this.singleValue));
+  }
+
+  private formValue(): UaiFormValue {
+    if (this.type !== 'range') return `${this.singleValue}`;
+    if (!this.name) return null;
+    const data = new FormData();
+    data.append(this.name, `${this.rangeValues[0]}`);
+    data.append(this.name, `${this.rangeValues[1]}`);
+    return data;
+  }
+
+  private syncFormValue(): void {
+    if (!this.formControl) return;
+    const state = this.type === 'range' ? this.rangeValues.join(',') : `${this.singleValue}`;
+    this.formControl.setValue(this.formValue(), state);
+  }
+
+  /** Rounds to the precision of step (and min), so 0.1 + 0.2 reads 0.3. */
+  private round(val: number): number {
+    if (this.internalOptions) return Math.round(val);
+    const precision = Math.max(decimalsOf(this.getEffectiveStep()), decimalsOf(this.getEffectiveMin()));
+    return Number(val.toFixed(precision));
   }
 
   private getEffectiveMin(): number {
@@ -225,7 +307,7 @@ export class UaiSlider {
     const min = this.getEffectiveMin();
     const max = this.getEffectiveMax();
     if (Number.isNaN(val)) return min;
-    return Math.min(max, Math.max(min, val));
+    return Math.min(max, Math.max(min, this.round(val)));
   }
 
   private syncSteps(): void {
@@ -257,7 +339,7 @@ export class UaiSlider {
     const total = Number.isInteger(count) ? count + 1 : Math.floor(count) + 1;
     const items: UaiSliderStepOption[] = [];
     for (let i = 0; i < total; i++) {
-      const numericVal = min + i * step;
+      const numericVal = this.round(min + i * step);
       items.push({ value: i, name: `${numericVal}` });
     }
     this.stepArray = items;
@@ -283,6 +365,7 @@ export class UaiSlider {
       const parsed = raw !== undefined && raw !== null && `${raw}`.trim() !== '' ? Number(raw) : Number.NaN;
       this.singleValue = !Number.isNaN(parsed) ? this.clamp(parsed) : min;
     }
+    this.syncFormValue();
   }
 
   private toPercent(val: number): number {
@@ -302,6 +385,13 @@ export class UaiSlider {
       return this.stepArray[val];
     }
     return this.stepArray.find((item) => Number(item.name) === val);
+  }
+
+  // The fill and no-linear payload: always a StepOption, also for values between the generated steps.
+  private toStepOption(val: number): UaiSliderStepOption {
+    const option = this.resolveStepOption(val);
+    if (option) return option;
+    return { value: Math.round((val - this.getEffectiveMin()) / this.getEffectiveStep()), name: `${val}` };
   }
 
   private getTooltipLabel(val: number): string {
@@ -324,17 +414,17 @@ export class UaiSlider {
   }
 
   private handleSingleInput = (event: Event): void => {
-    if (this.disabled) return;
+    if (this.isDisabled) return;
     const target = event.target as HTMLInputElement;
     const next = this.clamp(Number(target.value));
     this.singleValue = next;
     this.value = next;
-    const option = this.resolveStepOption(next);
-    this.uaiChange.emit(option ?? next);
+    this.syncFormValue();
+    this.uaiChange.emit(this.toStepOption(next));
   };
 
   private handleRangeInput = (thumb: 'start' | 'end') => (event: Event): void => {
-    if (this.disabled) return;
+    if (this.isDisabled) return;
     const target = event.target as HTMLInputElement;
     const raw = this.clamp(Number(target.value));
     const [curStart, curEnd] = this.rangeValues;
@@ -347,11 +437,12 @@ export class UaiSlider {
     this.activeThumb = thumb;
     this.rangeValues = [nextStart, nextEnd];
     this.value = [nextStart, nextEnd];
+    this.syncFormValue();
     this.uaiChange.emit([nextStart, nextEnd]);
   };
 
   private handlePointerDown = (thumb: 'start' | 'end') => (): void => {
-    if (!this.disabled) {
+    if (!this.isDisabled) {
       this.activeThumb = thumb;
       this.isFocused = true;
     }
@@ -367,7 +458,7 @@ export class UaiSlider {
   };
 
   private handleMouseEnter = (): void => {
-    if (!this.disabled) {
+    if (!this.isDisabled) {
       this.isHovered = true;
     }
   };
@@ -389,7 +480,7 @@ export class UaiSlider {
     const startPercent = isRange ? this.toPercent(this.rangeValues[0]) : 0;
     const endPercent = isRange ? this.toPercent(this.rangeValues[1]) : this.toPercent(this.singleValue);
     const rangeWidth = Math.max(0, endPercent - startPercent);
-    const tooltipVisible = Boolean(this.showTooltip && !this.disabled && (this.isHovered || this.isFocused));
+    const tooltipVisible = Boolean(this.showTooltip && !this.isDisabled && (this.isHovered || this.isFocused));
 
     const visibleSteps =
       this.stepArray.length <= 12
@@ -397,16 +488,16 @@ export class UaiSlider {
         : this.stepArray.filter((_, idx) => idx === 0 || idx === this.stepArray.length - 1);
 
     return (
-      <Host aria-disabled={this.disabled ? 'true' : null}>
+      <Host aria-disabled={this.isDisabled ? 'true' : null}>
         <div
           part="root"
           class={{
             slider: true,
-            'slider--disabled': Boolean(this.disabled),
+            'slider--disabled': Boolean(this.isDisabled),
             'slider--range': isRange,
             'slider--no-linear': isNoLinear,
-            'slider--hovered': this.isHovered && !this.disabled,
-            'slider--focused': this.isFocused && !this.disabled,
+            'slider--hovered': this.isHovered && !this.isDisabled,
+            'slider--focused': this.isFocused && !this.isDisabled,
           }}
         >
           {this.showHeader && (
@@ -472,12 +563,11 @@ export class UaiSlider {
                     'slider__input--start': true,
                     'slider__input--top': startOnTop,
                   }}
-                  name={this.name ? `${this.name}-start` : undefined}
                   min={`${min}`}
                   max={`${max}`}
                   step={`${step}`}
                   value={`${this.rangeValues[0]}`}
-                  disabled={this.disabled}
+                  disabled={this.isDisabled}
                   aria-label={`${accessibleName} ${labels.min}`}
                   aria-valuetext={this.getTooltipLabel(this.rangeValues[0])}
                   data-test={this.dataTest ? `${this.dataTest}-start` : undefined}
@@ -490,12 +580,11 @@ export class UaiSlider {
                   key="input-end"
                   type="range"
                   class="slider__input slider__input--end"
-                  name={this.name ? `${this.name}-end` : undefined}
                   min={`${min}`}
                   max={`${max}`}
                   step={`${step}`}
                   value={`${this.rangeValues[1]}`}
-                  disabled={this.disabled}
+                  disabled={this.isDisabled}
                   aria-label={`${accessibleName} ${labels.max}`}
                   aria-valuetext={this.getTooltipLabel(this.rangeValues[1])}
                   data-test={this.dataTest ? `${this.dataTest}-end` : undefined}
@@ -523,12 +612,11 @@ export class UaiSlider {
                   key="input-single"
                   type="range"
                   class="slider__input"
-                  name={this.name}
                   min={`${min}`}
                   max={`${max}`}
                   step={`${step}`}
                   value={`${this.singleValue}`}
-                  disabled={this.disabled}
+                  disabled={this.isDisabled}
                   aria-label={accessibleName}
                   aria-valuetext={this.getTooltipLabel(this.singleValue)}
                   data-test={this.dataTest}
