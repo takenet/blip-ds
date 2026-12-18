@@ -1,0 +1,191 @@
+@use '../../globals/helpers' as *;
+
+/**
+ * @prop --uai-upload-width: Width of the field. Defaults to the full width of the container.
+ */
+:host {
+  --upload-border: var(--uai-border-input, #{$uai-border-input});
+  --upload-border-style: dashed;
+  --upload-background: var(--uai-surface-paper, #{$uai-surface-paper});
+  display: block;
+  width: var(--uai-upload-width, 100%);
+}
+
+:host(.uai-upload--error) {
+  --upload-border: var(--uai-feedback-error, #{$uai-feedback-error});
+}
+
+// Dragging files over the field: the solid ring border and the selected overlay, plus the "drop here" text.
+:host(.uai-upload--dragging) {
+  --upload-border: var(--uai-border-ring, #{$uai-border-ring});
+  --upload-border-style: solid;
+  --upload-background: var(--uai-overlay-selected, #{$uai-overlay-selected});
+}
+
+:host(.uai-upload--disabled) {
+  // Same as uai-button: rest colors, border/default and the whole control at opacity/disabled.
+  --upload-border: var(--uai-border-default, #{$uai-border-default});
+  opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
+}
+
+.upload {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
+}
+
+.dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
+  box-sizing: border-box;
+  padding: var(--uai-spacing-lg, #{$uai-spacing-lg}) var(--uai-spacing-md, #{$uai-spacing-md});
+  border: var(--uai-border-width-default, #{$uai-border-width-default}) var(--upload-border-style) var(--upload-border);
+  border-radius: var(--uai-radius-lg, #{$uai-radius-lg});
+  background: var(--upload-background);
+  color: var(--uai-content-secondary, #{$uai-content-secondary});
+  text-align: center;
+  cursor: pointer;
+  @include uai-transition((border-color, background-color));
+
+  // The native input covers the drop zone and holds the focus; the ring is drawn on the drop zone.
+  &:has(.dropzone__input:focus-visible) {
+    @include uai-focus-ring;
+  }
+}
+
+:host(:not(.uai-upload--disabled):not(.uai-upload--dragging):not(.uai-upload--error)) .dropzone:hover {
+  --upload-border: var(--uai-content-secondary, #{$uai-content-secondary});
+  --upload-background: var(--uai-overlay-hover, #{$uai-overlay-hover});
+}
+
+:host(.uai-upload--disabled) .dropzone {
+  cursor: not-allowed;
+}
+
+.dropzone__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
+}
+
+.dropzone__subtitle,
+.dropzone__instruction {
+  --uai-typo-color: var(--uai-content-secondary, #{$uai-content-secondary});
+}
+
+.dropzone__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.message,
+.item__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
+  color: var(--uai-feedback-error, #{$uai-feedback-error});
+  --uai-typo-color: currentColor;
+}
+
+.message {
+  padding: 0 var(--uai-spacing-xs, #{$uai-spacing-xs});
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--uai-spacing-sm, #{$uai-spacing-sm});
+  box-sizing: border-box;
+  padding: var(--uai-spacing-xs, #{$uai-spacing-xs}) var(--uai-spacing-sm, #{$uai-spacing-sm});
+  border: var(--uai-border-width-default, #{$uai-border-width-default}) solid
+    var(--uai-border-default, #{$uai-border-default});
+  border-radius: var(--uai-radius-lg, #{$uai-radius-lg});
+  background: var(--uai-surface-paper, #{$uai-surface-paper});
+  @include uai-transition((border-color));
+}
+
+.item--error {
+  border-color: var(--uai-feedback-error, #{$uai-feedback-error});
+}
+
+.item__media {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--uai-sizing-2xl, #{$uai-sizing-2xl});
+  height: var(--uai-sizing-2xl, #{$uai-sizing-2xl});
+  overflow: hidden;
+  border-radius: var(--uai-radius-md, #{$uai-radius-md});
+  background: var(--uai-surface-muted, #{$uai-surface-muted});
+  color: var(--uai-content-secondary, #{$uai-content-secondary});
+}
+
+.item__thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--uai-spacing-3xs, #{$uai-spacing-3xs});
+  min-width: 0;
+}
+
+.item__description {
+  --uai-typo-color: var(--uai-content-secondary, #{$uai-content-secondary});
+}
+
+.item__progress {
+  padding-top: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
+}
+
+.item__status {
+  flex: 0 0 auto;
+}
+
+.counter {
+  --uai-typo-color: var(--uai-content-secondary, #{$uai-content-secondary});
+  padding: 0 var(--uai-spacing-xs, #{$uai-spacing-xs});
+}
+
+// Visually hidden live region: read by screen readers, takes no space.
+.live {
+  position: absolute;
+  width: var(--uai-sizing-2xs, #{$uai-sizing-2xs});
+  height: var(--uai-sizing-2xs, #{$uai-sizing-2xs});
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .dropzone:has(.dropzone__input:focus-visible) {
+    outline-color: Highlight;
+  }
+}

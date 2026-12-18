@@ -1,0 +1,348 @@
+import { E2EPage, newE2EPage } from '@stencil/core/testing';
+
+type FileSpec = { name: string; size?: number; type?: string };
+
+const setup = async (content: string) => {
+  const page = await newE2EPage({ html: `<uai-theme-provider theme="light">${content}</uai-theme-provider>` });
+  // Tests run in parallel tabs; keep this page focused so focus comes only from the test.
+  const session = await page.target().createCDPSession();
+  await session.send('Emulation.setFocusEmulationEnabled', { enabled: true });
+  await page.evaluate(() => {
+    const w = window as any;
+    w.submissions = [];
+    w.events = [];
+    document.querySelectorAll('form').forEach((form) =>
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        w.submissions.push(
+          [...new FormData(form).entries()].map(([key, value]) => [key, value instanceof File ? value.name : value]),
+        );
+      }),
+    );
+    for (const name of ['uaiUploadChange', 'uaiUploadDelete']) {
+      document.addEventListener(name, (event: CustomEvent) =>
+        w.events.push([name, event.detail.value.map((file: File) => file.name)]),
+      );
+    }
+  });
+  return page;
+};
+
+const submissions = (page: E2EPage) => page.evaluate(() => (window as any).submissions);
+const events = (page: E2EPage) => page.evaluate(() => (window as any).events);
+
+// Drags files over the drop zone with a real DataTransfer, as the browser does.
+const drag = (page: E2EPage, files: FileSpec[], types = ['dragenter', 'dragover', 'drop'], selector = 'uai-upload') =>
+  page.evaluate(
+    (list: FileSpec[], steps: string[], sel: string) => {
+      const zone = document.querySelector(sel).shadowRoot.querySelector('.dropzone');
+      const data = new DataTransfer();
+      list.forEach((file) =>
+        data.items.add(new File(['x'.repeat(file.size || 1)], file.name, { type: file.type || '' })),
+      );
+      steps.forEach((type) =>
+        zone.dispatchEvent(new DragEvent(type, { dataTransfer: data, bubbles: true, composed: true, cancelable: true })),
+      );
+    },
+    files,
+    types,
+    selector,
+  );
+
+const drop = async (page: E2EPage, files: FileSpec[], selector?: string) => {
+  await drag(page, files, undefined, selector);
+  await page.waitForChanges();
+};
+
+const shadowText = (page: E2EPage, selector: string) =>
+  page.$eval('uai-upload', (el, sel: string) => el.shadowRoot.querySelector(sel)?.textContent ?? null, selector);
+
+const fileNames = (page: E2EPage) =>
+  page.$eval('uai-upload', (el) =>
+    [...el.shadowRoot.querySelectorAll('.item__name')].map((item) => item.textContent),
+  );
+
+const activeElement = (page: E2EPage) =>
+  page.evaluate(() => {
+    const host = document.activeElement;
+    const inner = host?.shadowRoot?.activeElement;
+    const deepest = inner?.shadowRoot?.activeElement || inner;
+    return { host: host?.localName, inner: inner?.localName, deepest: deepest?.localName, label: deepest?.getAttribute('aria-label') };
+  });
+
+describe('uai-upload e2e', () => {
+  describe('keyboard', () => {
+    it('focuses the native file input with Tab and opens the picker with Enter and Space', async () => {
+      const page = await setup(`<uai-upload title-name="Comprovantes"></uai-upload>`);
+      await page.keyboard.press('Tab');
+      expect(await activeElement(page)).toEqual(expect.objectContaining({ host: 'uai-upload', inner: 'input' }));
+
+      for (const key of ['Enter', 'Space'] as const) {
+        const [chooser] = await Promise.all([page.waitForFileChooser({ timeout: 3000 }), page.keyboard.press(key)]);
+        expect(chooser.isMultiple()).toBe(false);
+        await chooser.cancel();
+      }
+    });
+
+    it('shows the focus ring on the drop zone only for keyboard focus', async () => {
+      const page = await setup(`<uai-upload title-name="Comprovantes"></uai-upload>`);
+      const outline = () =>
+        page.$eval('uai-upload', (el) => getComputedStyle(el.shadowRoot.querySelector('.dropzone')).outlineStyle);
+      expect(await outline()).toBe('none');
+      await page.keyboard.press('Tab');
+      expect(await outline()).toBe('solid');
+    });
+
+    it('adds the files chosen in the picker and emits uaiUploadChange', async () => {
+      const page = await setup(`<uai-upload multiple></uai-upload>`);
+      await page.keyboard.press('Tab');
+      const [chooser] = await Promise.all([page.waitForFileChooser({ timeout: 3000 }), page.keyboard.press('Enter')]);
+      expect(chooser.isMultiple()).toBe(true);
+      await chooser.accept([__filename]);
+      await page.waitForChanges();
+      expect(await fileNames(page)).toEqual(['uai-upload.e2e.ts']);
+      expect(await events(page)).toEqual([['uaiUploadChange', ['uai-upload.e2e.ts']]]);
+    });
+  });
+
+  describe('drag and drop', () => {
+    it('shows the drop state while dragging and adds the dropped files', async () => {
+      const page = await setup(`<uai-upload multiple></uai-upload>`);
+      await drag(page, [{ name: 'a.pdf' }], ['dragenter', 'dragover']);
+      await page.waitForChanges();
+      const host = await page.find('uai-upload');
+      expect(host).toHaveClass('uai-upload--dragging');
+      expect(await shadowText(page, '.dropzone__instruction')).toBe('Solte aqui para anexar o arquivo');
+
+      await drag(page, [{ name: 'a.pdf' }, { name: 'b.png', type: 'image/png' }], ['drop']);
+      await page.waitForChanges();
+      expect(host).not.toHaveClass('uai-upload--dragging');
+      expect(await fileNames(page)).toEqual(['a.pdf', 'b.png']);
+      expect(await events(page)).toEqual([['uaiUploadChange', ['a.pdf', 'b.png']]]);
+      expect(
+        await page.$eval('uai-upload', (el) => el.shadowRoot.querySelector('.item__thumbnail').getAttribute('src')),
+      ).toMatch(/^blob:/);
+    });
+
+    it('keeps the drop state while the drag moves over inner elements', async () => {
+      const page = await setup(`<uai-upload></uai-upload>`);
+      await drag(page, [{ name: 'a.pdf' }], ['dragenter', 'dragenter', 'dragleave']);
+      await page.waitForChanges();
+      expect(await page.find('uai-upload')).toHaveClass('uai-upload--dragging');
+      await drag(page, [{ name: 'a.pdf' }], ['dragleave']);
+      await page.waitForChanges();
+      expect(await page.find('uai-upload')).not.toHaveClass('uai-upload--dragging');
+    });
+
+    it('replaces the file without multiple', async () => {
+      const page = await setup(`<uai-upload></uai-upload>`);
+      await drop(page, [{ name: 'a.pdf' }, { name: 'b.pdf' }]);
+      await drop(page, [{ name: 'c.pdf' }]);
+      expect(await fileNames(page)).toEqual(['c.pdf']);
+    });
+  });
+
+  describe('limits', () => {
+    it('rejects types, sizes and counts with a message tied to the input', async () => {
+      const page = await setup(
+        `<uai-upload multiple accept=".pdf" max-file-size="1024" max-files="2" subtitle="PDF até 1 KB"></uai-upload>`,
+      );
+      await drop(page, [{ name: 'a.pdf' }, { name: 'b.exe' }, { name: 'c.pdf', size: 4096 }]);
+      expect(await fileNames(page)).toEqual(['a.pdf']);
+      expect(await shadowText(page, '.message')).toBe(
+        'O arquivo b.exe não está em um formato aceito. O arquivo c.pdf passa do tamanho máximo de 1 KB.',
+      );
+
+      await drop(page, [{ name: 'd.pdf' }, { name: 'e.pdf' }]);
+      expect(await fileNames(page)).toEqual(['a.pdf', 'd.pdf']);
+      expect(await shadowText(page, '.message')).toBe('Você pode anexar até 2 arquivos.');
+
+      const input = await page.$eval('uai-upload', (el) => {
+        const field = el.shadowRoot.querySelector('input');
+        const ids = field.getAttribute('aria-describedby').split(' ');
+        return { invalid: field.getAttribute('aria-invalid'), described: ids.map((id) => el.shadowRoot.getElementById(id).textContent) };
+      });
+      expect(input.invalid).toBe('true');
+      expect(input.described).toEqual(['PDF até 1 KB', 'Você pode anexar até 2 arquivos.']);
+      expect(await shadowText(page, '.live')).toBe('Adicionado: d.pdf. Você pode anexar até 2 arquivos.');
+    });
+
+    it('uses data-accept over accept', async () => {
+      const page = await setup(`<uai-upload multiple accept=".png" data-accept='[".pdf"]'></uai-upload>`);
+      await drop(page, [{ name: 'a.pdf' }, { name: 'b.png' }]);
+      expect(await fileNames(page)).toEqual(['a.pdf']);
+    });
+  });
+
+  describe('remove', () => {
+    it('removes a file from its button, emits the events and moves the focus', async () => {
+      const page = await setup(`<uai-upload multiple dt-button-delete="del"></uai-upload>`);
+      await drop(page, [{ name: 'a.pdf' }, { name: 'b.pdf' }]);
+      const button = await page.find('uai-upload >>> [data-test="del-0"] >>> button');
+      expect(button.getAttribute('aria-label')).toBe('Remover a.pdf');
+      await button.click();
+      await page.waitForChanges();
+
+      expect(await fileNames(page)).toEqual(['b.pdf']);
+      expect((await events(page)).slice(1)).toEqual([
+        ['uaiUploadDelete', ['a.pdf']],
+        ['uaiUploadChange', ['b.pdf']],
+      ]);
+      expect(await shadowText(page, '.live')).toBe('Removido: a.pdf.');
+      expect((await activeElement(page)).label).toBe('Remover b.pdf');
+
+      await page.keyboard.press('Enter');
+      await page.waitForChanges();
+      expect(await fileNames(page)).toEqual([]);
+      expect(await activeElement(page)).toEqual(expect.objectContaining({ inner: 'input' }));
+    });
+
+    it('removes by method', async () => {
+      const page = await setup(`<uai-upload multiple></uai-upload>`);
+      await drop(page, [{ name: 'a.pdf' }, { name: 'b.pdf' }, { name: 'c.pdf' }]);
+      await page.$eval('uai-upload', (el: any) => el.deleteFile(1));
+      await page.waitForChanges();
+      expect(await fileNames(page)).toEqual(['a.pdf', 'c.pdf']);
+      await page.$eval('uai-upload', (el: any) => el.deleteAllFiles());
+      await page.waitForChanges();
+      expect(await fileNames(page)).toEqual([]);
+      expect((await events(page)).slice(-2)).toEqual([
+        ['uaiUploadDelete', ['a.pdf', 'c.pdf']],
+        ['uaiUploadChange', []],
+      ]);
+    });
+  });
+
+  describe('file states', () => {
+    it('shows the progress and the result of each file', async () => {
+      const page = await setup(`<uai-upload multiple></uai-upload>`);
+      await drop(page, [{ name: 'a.pdf' }, { name: 'b.pdf' }]);
+      await page.$eval('uai-upload', async (el: any) => {
+        await el.setFileState(0, 'uploading', 30);
+        await el.setFileState(1, 'error', undefined, 'Arquivo corrompido.');
+      });
+      await page.waitForChanges();
+      const bar = await page.find('uai-upload >>> uai-progress-bar >>> [role="progressbar"]');
+      expect(bar.getAttribute('aria-valuenow')).toBe('30');
+      expect(await shadowText(page, '.item--error .item__error')).toBe('Arquivo corrompido.');
+
+      await page.$eval('uai-upload', (el: any) => el.setFileState(0, 'done'));
+      await page.waitForChanges();
+      expect(await page.find('uai-upload >>> uai-progress-bar')).toBeNull();
+      expect(await shadowText(page, '.item--done .item__description')).toContain('Concluído');
+    });
+  });
+
+  describe('form', () => {
+    it('submits each file under its name and nothing without a name', async () => {
+      const page = await setup(`
+        <form>
+          <uai-upload id="named" name="anexos" multiple></uai-upload>
+          <uai-upload id="unnamed" multiple></uai-upload>
+          <button id="submit">Enviar</button>
+        </form>`);
+      await drop(page, [{ name: 'a.pdf' }, { name: 'b.pdf' }], '#named');
+      await drop(page, [{ name: 'c.pdf' }], '#unnamed');
+      await page.click('#submit');
+      expect(await submissions(page)).toEqual([
+        [
+          ['anexos', 'a.pdf'],
+          ['anexos', 'b.pdf'],
+        ],
+      ]);
+    });
+
+    it('clears the files on reset and emits uaiUploadChange', async () => {
+      const page = await setup(`
+        <form>
+          <uai-upload name="anexos"></uai-upload>
+          <button id="reset" type="reset">Limpar</button>
+          <button id="submit">Enviar</button>
+        </form>`);
+      await drop(page, [{ name: 'a.pdf' }]);
+      await page.click('#reset');
+      await page.waitForChanges();
+      expect(await fileNames(page)).toEqual([]);
+      expect((await events(page)).pop()).toEqual(['uaiUploadChange', []]);
+      await page.click('#submit');
+      expect(await submissions(page)).toEqual([[]]);
+    });
+
+    it('blocks the submission while required and empty, with the message tied to the input', async () => {
+      const page = await setup(`
+        <form>
+          <uai-upload name="anexos" required required-error-text="Anexe o comprovante."></uai-upload>
+          <button id="submit">Enviar</button>
+        </form>`);
+      await page.click('#submit');
+      await page.waitForChanges();
+      expect(await submissions(page)).toEqual([]);
+      expect(await shadowText(page, '.message')).toBe('Anexe o comprovante.');
+      expect(await page.$eval('uai-upload', (el) => el.shadowRoot.querySelector('input').getAttribute('aria-invalid'))).toBe(
+        'true',
+      );
+
+      await drop(page, [{ name: 'a.pdf' }]);
+      expect(await shadowText(page, '.message')).toBeNull();
+      await page.click('#submit');
+      expect(await submissions(page)).toEqual([[['anexos', 'a.pdf']]]);
+    });
+
+    it('follows a disabled fieldset', async () => {
+      const page = await setup(`
+        <form>
+          <fieldset id="group">
+            <uai-upload name="anexos"></uai-upload>
+          </fieldset>
+          <button id="submit">Enviar</button>
+        </form>`);
+      await drop(page, [{ name: 'a.pdf' }]);
+      await page.$eval('#group', (el: HTMLFieldSetElement) => (el.disabled = true));
+      await page.waitForChanges();
+
+      expect(await page.find('uai-upload')).toHaveClass('uai-upload--disabled');
+      expect(await page.$eval('uai-upload', (el) => el.shadowRoot.querySelector('input').disabled)).toBe(true);
+      const remove = await page.find('uai-upload >>> .item__remove >>> button');
+      expect(remove).toHaveAttribute('disabled');
+      await drop(page, [{ name: 'b.pdf' }]);
+      expect(await fileNames(page)).toEqual(['a.pdf']);
+      await page.click('#submit');
+      expect(await submissions(page)).toEqual([[]]);
+
+      await page.$eval('#group', (el: HTMLFieldSetElement) => (el.disabled = false));
+      await page.waitForChanges();
+      expect(await page.find('uai-upload')).not.toHaveClass('uai-upload--disabled');
+      await page.click('#submit');
+      expect((await submissions(page))[1]).toEqual([['anexos', 'a.pdf']]);
+    });
+  });
+
+  describe('legacy attributes', () => {
+    it('reads show-list-preview="false" and the data-test attributes', async () => {
+      const page = await setup(
+        `<uai-upload multiple show-list-preview="false" dt-input-files="in" dt-label-add-file="label"></uai-upload>`,
+      );
+      await drop(page, [{ name: 'a.pdf' }, { name: 'b.pdf' }]);
+      expect(await page.find('uai-upload >>> .list')).toBeNull();
+      expect(await page.find('uai-upload >>> [data-test="in"]')).not.toBeNull();
+      expect(await page.find('uai-upload >>> [data-test="label"]')).not.toBeNull();
+    });
+  });
+
+  describe('motion', () => {
+    it('transitions the drop zone with duration/fast and removes the transition with reduced motion', async () => {
+      const page = await setup(`<uai-upload></uai-upload>`);
+      const style = () =>
+        page.$eval('uai-upload', (el) => {
+          const zone = getComputedStyle(el.shadowRoot.querySelector('.dropzone'));
+          return { property: zone.transitionProperty, duration: zone.transitionDuration };
+        });
+      const { property, duration } = await style();
+      expect(property).toBe('border-color, background-color');
+      expect(duration).toBe('0.15s, 0.15s');
+
+      await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+      expect((await style()).duration).toBe('0s');
+    });
+  });
+});

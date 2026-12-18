@@ -1,0 +1,145 @@
+import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
+import * as UaiUploadStories from './uai-upload.stories';
+
+<Meta isTemplate />
+
+# Upload
+
+Campo para anexar arquivos: uma área de soltar que aceita arrastar e soltar ou abre o seletor nativo, e a lista dos arquivos escolhidos, cada um com ícone ou miniatura, nome, tipo e tamanho, estado e a ação de remover. Valida tipo, tamanho e quantidade, participa de formulários nativos e mostra o progresso de cada arquivo quando o app envia na hora. Para trocar a foto de uma pessoa, use o upload do avatar.
+
+## Visão geral
+
+```jsx
+import { UaiThemeProvider, UaiUpload } from 'blip-ds-react/dist/components';
+
+<UaiThemeProvider theme="light">
+  <UaiUpload name="anexos" titleName="Anexos" subtitle="PDF até 5 MB" accept=".pdf" maxFileSize={5 * 1024 * 1024} />
+</UaiThemeProvider>;
+```
+
+Como custom element: `<uai-upload name="anexos" title-name="Anexos" accept=".pdf"></uai-upload>`, com os eventos `uaiUploadChange` e `uaiUploadDelete`. Carregue a fonte **Figtree** e o CSS dos ícones UAI uma vez na aplicação.
+
+## Playground
+
+<Canvas of={UaiUploadStories.Playground} />
+
+<Controls of={UaiUploadStories.Playground} />
+
+## Como usar
+
+Um formulário de comprovantes: o botão de envio acompanha a lista por `onUaiUploadChange`, e os arquivos chegam ao `FormData` pelo `name`. O código abaixo pode ser copiado como ponto de partida.
+
+<Canvas of={UaiUploadStories.Usage} sourceState="shown" />
+
+- O campo ocupa a largura do contêiner. Para fixar a largura, use `--uai-upload-width`.
+- Diga os tipos e limites em `subtitle`: eles fazem parte da descrição do campo para leitores de tela.
+- Para enviar cada arquivo assim que ele é escolhido, chame `setFileState(index, state, progress?, message?)` a cada etapa do envio:
+
+<Canvas of={UaiUploadStories.ImmediateUpload} sourceState="shown" />
+
+## Estados
+
+| Estado | Sinal além da cor |
+| --- | --- |
+| Padrão | Borda tracejada, ícone de envio e instrução |
+| Hover | Fundo `overlay-hover` e borda `content-secondary` |
+| Arrastando arquivos | Borda contínua e texto "Solte aqui para anexar o arquivo" |
+| Foco (teclado) | Anel `border-ring` em volta da área de soltar |
+| Erro do campo | Ícone de erro e mensagem em texto abaixo da área |
+| Desabilitado | Campo inteiro com `opacity-disabled`; seletor, soltar e remover sem efeito |
+| Arquivo `idle` | Tipo e tamanho ("PDF · 2,4 MB") |
+| Arquivo `uploading` / `processing` | Texto "Enviando 45%" ou "Processando" e barra de progresso quando há `progress` |
+| Arquivo `error` | Ícone de erro, borda de erro e o motivo em texto |
+| Arquivo `done` | Ícone de concluído e texto "Concluído" |
+
+<Canvas of={UaiUploadStories.States} />
+
+## Comportamento
+
+### Seleção e validação
+
+| Regra | Teste |
+| --- | --- |
+| Clique, Enter ou Espaço na área abrem o seletor nativo | `uai-upload.e2e.ts` › keyboard |
+| Arrastar mostra o estado de soltar; soltar adiciona os arquivos | `uai-upload.e2e.ts` › drag and drop |
+| Sem `multiple`, o novo arquivo substitui o atual; com `multiple`, é acrescentado | `uai-upload.spec.tsx`, `uai-upload.e2e.ts` |
+| Tipos fora de `accept` (extensões, MIME e `image/*`) ou de `dataAccept` são recusados com o motivo | `uai-upload.spec.tsx` › validation |
+| Arquivos maiores que `maxFileSize` e além de `maxFiles` são recusados com o motivo | `uai-upload.spec.tsx`, `uai-upload.e2e.ts` › limits |
+| Um arquivo recusado não entra na lista nem emite evento; a mensagem fica até a próxima seleção válida ou remoção | `uai-upload.spec.tsx` › validation |
+| Remover pelo botão move o foco para o próximo botão de remover ou para o campo | `uai-upload.e2e.ts` › remove |
+
+### Formulário
+
+- Cada arquivo é enviado no `FormData` com o nome de `name`. Sem `name`, os arquivos não são enviados.
+- O reset do formulário limpa a lista e emite `uaiUploadChange` com `[]`.
+- Com `required`, o formulário sem arquivo não é enviado e o campo mostra `requiredErrorText`.
+- Dentro de um `fieldset` desabilitado, o campo fica desabilitado e não envia os arquivos.
+
+### Eventos e métodos
+
+| React | Custom element | Quando | `detail` |
+| --- | --- | --- | --- |
+| `onUaiUploadChange` | `uaiUploadChange` | Arquivos adicionados, removidos ou limpos pelo reset | `{ value: File[] }` com a lista inteira |
+| `onUaiUploadDelete` | `uaiUploadDelete` | Arquivos removidos, antes de `uaiUploadChange` | `{ value: File[] }` com os removidos |
+
+| Método | Uso |
+| --- | --- |
+| `deleteFile(index)` | Remove o arquivo da posição |
+| `deleteAllFiles()` | Remove todos os arquivos |
+| `setFileState(index, state, progress?, message?)` | Define `idle`, `uploading`, `processing`, `error` ou `done`; `progress` de 0 a 100 mostra a barra; `message` é o motivo do erro |
+
+### Textos
+
+Os textos padrão existem em `pt_BR` (padrão), `en_US` e `es_ES`, pela prop `language`. Cada um pode ser trocado por prop: `dropOrClickText`, `dropHereText`, `uploadedText`, `formatErrorText` (`{name}`), `sizeErrorText` (`{name}`, `{max}`), `maxFilesErrorText` (`{max}`), `requiredErrorText`, `removeLabel` (`{name}`), `addedText` e `removedText` (`{names}`), `uploadingText`, `processingText`, `doneText` e `failedText`.
+
+<Canvas of={UaiUploadStories.Languages} />
+
+### Movimento
+
+Borda e fundo da área de soltar e a borda do arquivo mudam com `duration-fast` e `easing-standard`. Com `prefers-reduced-motion: reduce`, mudam sem transição (`uai-upload.e2e.ts` › motion).
+
+## Acessibilidade
+
+- O elemento focável é o `input type="file"` nativo, que cobre a área de soltar. Seu nome acessível é o título mais a instrução (`aria-labelledby`); `subtitle` e a mensagem de erro são a descrição (`aria-describedby`).
+- Enter e Espaço abrem o seletor. O anel de foco aparece só com o teclado (`:focus-visible`).
+- O erro do campo marca o input com `aria-invalid="true"` e aparece com ícone e texto, não só com cor.
+- Uma região `role="status"` (`aria-live="polite"`) anuncia os arquivos adicionados, removidos e recusados, e o resultado de cada envio.
+- Cada botão de remover é um `uai-icon-button` com o nome do arquivo no `aria-label` ("Remover relatorio.pdf"). Ícone e miniatura são decorativos (`aria-hidden`).
+- A barra de progresso é um `progressbar` com o estado e o nome do arquivo como nome acessível.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Área de soltar | `border-width-default`, `border-input` (tracejada), `radius-lg`, `surface-paper`, `spacing-lg`, `spacing-md`, `spacing-xs`, `spacing-2xs` |
+| Hover e arrastando | `content-secondary`, `overlay-hover`; `border-ring`, `overlay-selected` |
+| Foco | `border-ring`, `border-width-thick`, `spacing-3xs` (mixin `uai-focus-ring`) |
+| Erro | `feedback-error` |
+| Desabilitado | `border-default`, `opacity-disabled` |
+| Arquivo | `border-default`, `radius-lg`, `surface-paper`, `spacing-sm`, `spacing-xs`, `spacing-3xs` |
+| Mídia | `sizing-2xl`, `radius-md`, `surface-muted`, `content-secondary` |
+| Estados do arquivo | `feedback-error`, `feedback-success`; barra do `uai-progress-bar` |
+| Texto | `uai-typo` `body-base` semibold (título), `body-sm` (apoio, instrução e nome), `caption` (metadados, erro e contador) |
+| Movimento | `duration-fast`, `easing-standard`; sem transição com movimento reduzido |
+
+## Migração do `bds-upload`
+
+A API é a do `BdsUpload`, com estas diferenças:
+
+| `BdsUpload` | `UaiUpload` |
+| --- | --- |
+| `onBdsUploadChange`, `onBdsUploadDelete` | `onUaiUploadChange`, `onUaiUploadDelete`, mesmo `detail` (`{ value }`) |
+| `dataAccept` só validava arquivos soltos; `accept` só filtrava o seletor | `dataAccept` e `accept` (extensões, MIME, `image/*`) validam seleção e soltura |
+| Arquivo recusado entrava na lista, emitia `bdsUploadChange` e depois era removido com `bdsUploadDelete` | Arquivo recusado não entra na lista e não emite evento |
+| Erro de formato escrito em `error` e apagado depois de alguns segundos | A mensagem de validação fica até a próxima seleção válida ou remoção; `error` continua sendo só a mensagem do consumidor |
+| Erro em `bds-banner` | Ícone e texto abaixo da área, ligados ao input por `aria-describedby` |
+| Sem foco visível na área | Anel de foco com teclado; Enter e Espaço abrem o seletor |
+| `data-test` dos botões sempre `<dtButtonDelete>-<index>` (inclusive `null-0`) | Só quando `dtButtonDelete` está definido |
+| Fora do `<form>` nativo | `name`, `disabled`, `required`, reset e `fieldset` desabilitado |
+| — | `maxFileSize`, `maxFiles`, `setFileState`, textos por prop (`*Text`, `removeLabel`), `--uai-upload-width` |
+
+Props, valores padrão e métodos herdados (`language`, `titleName`, `subtitle`, `error`, `multiple`, `accept`, `dataAccept`, `dtInputFiles`, `dtLabelAddFile`, `dtButtonDelete`, `showListPreview`, `deleteFile`, `deleteAllFiles`) são os mesmos.
+
+## Design
+
+Ainda não há component set do upload no Figma UAI Core. A composição segue os tokens UAI e os componentes `uai-icon`, `uai-typo`, `uai-icon-button` e `uai-progress-bar`.
