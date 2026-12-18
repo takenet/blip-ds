@@ -1,1 +1,0 @@
-import{U as o,d as p}from"./p-Bumwj2pY.js";const s=o,m=p;export{s as UaiTooltip,m as defineCustomElement}

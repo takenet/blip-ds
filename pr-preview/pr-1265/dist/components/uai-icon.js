@@ -1,1 +1,0 @@
-import{U as o,d as p}from"./p-DM8LpLwg.js";const s=o,r=p;export{s as UaiIcon,r as defineCustomElement}
