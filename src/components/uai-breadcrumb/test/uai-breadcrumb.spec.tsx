@@ -3,6 +3,7 @@ import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { UaiBreadcrumb, UaiBreadcrumbItem } from '../uai-breadcrumb';
 import { UaiButton } from '../../uai-button/uai-button';
 import { UaiInput } from '../../uai-input/uai-input';
+import { resetDeprecationWarnings } from '../../../utils/deprecation';
 
 const items: UaiBreadcrumbItem[] = [
   { label: 'Home', href: '/home' },
@@ -32,6 +33,7 @@ describe('uai-breadcrumb', () => {
   let warning: jest.SpyInstance;
 
   beforeEach(() => {
+    resetDeprecationWarnings();
     warning = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
   });
   afterEach(() => warning.mockRestore());
@@ -73,10 +75,7 @@ describe('uai-breadcrumb', () => {
     'warns for invalid items: %s',
     async (value) => {
       const page = await render({ items: value });
-      expect(warning).toHaveBeenCalledWith(
-        expect.stringContaining('[uai-breadcrumb]'),
-        ...(value === '{' ? [expect.any(Error)] : []),
-      );
+      expect(warning).toHaveBeenCalledWith(expect.stringContaining('[uai-breadcrumb]'));
       expect(root(page).querySelector('nav')).toBeNull();
     },
   );

@@ -1,6 +1,6 @@
 import { Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
 import { UaiOverlay } from '../../utils/uai-overlay';
-import { warnLegacyValue } from '../../utils/deprecation';
+import { warnLegacyValue, warnOnce } from '../../utils/deprecation';
 
 export interface UaiBreadcrumbItem {
   label: string;
@@ -145,13 +145,13 @@ export class UaiBreadcrumb {
       try {
         parsed = JSON.parse(value);
       } catch (error) {
-        console.warn('[uai-breadcrumb] Failed to parse items:', error);
+        warnOnce('uai-breadcrumb', `items:${value}`, `Failed to parse items: ${String(error)}`);
         this.parsedItems = [];
         return;
       }
     }
     if (!Array.isArray(parsed) || !parsed.every(isItem)) {
-      console.warn('[uai-breadcrumb] Expected items to be an array of { label: string; href?: string }.');
+      warnOnce('uai-breadcrumb', `items:${JSON.stringify(parsed)}`, 'Expected items to be an array of { label: string; href?: string }.');
       this.parsedItems = [];
       return;
     }
