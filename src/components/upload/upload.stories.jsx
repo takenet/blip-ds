@@ -3,7 +3,7 @@ import DocumentationTemplate from './upload.mdx';
 import { BdsUpload } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'BDS Components/Upload',
+  title: 'BDS Components/[deprecated] Upload',
   parameters: {
     docs: {
       page: DocumentationTemplate,

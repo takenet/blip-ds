@@ -97,7 +97,7 @@ pair with uaiUploadChange; avoid it for form submission without upload.
 | Name       | Type                                                         | Description |
 | ---------- | ------------------------------------------------------------ | ----------- |
 | `index`    | `number`                                                     |             |
-| `state`    | `"error" \| "done" \| "idle" \| "uploading" \| "processing"` |             |
+| `state`    | `"error" \| "idle" \| "uploading" \| "processing" \| "done"` |             |
 | `progress` | `number`                                                     |             |
 | `message`  | `string`                                                     |             |
 

@@ -3937,6 +3937,9 @@ export namespace Components {
          */
         "variant"?: FontSize;
     }
+    /**
+     * @deprecated Use uai-upload with UaiThemeProvider for tokenized styling.
+     */
     interface BdsUpload {
         /**
           * Used to accept a especific type of file.
@@ -11454,6 +11457,9 @@ declare global {
         "bdsUploadDelete": any;
         "bdsUploadChange": any;
     }
+    /**
+     * @deprecated Use uai-upload with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsUploadElement extends Components.BdsUpload, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsUploadElementEventMap>(type: K, listener: (this: HTMLBdsUploadElement, ev: BdsUploadCustomEvent<HTMLBdsUploadElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -17227,6 +17233,9 @@ declare namespace LocalJSX {
          */
         "variant"?: FontSize;
     }
+    /**
+     * @deprecated Use uai-upload with UaiThemeProvider for tokenized styling.
+     */
     interface BdsUpload {
         /**
           * Used to accept a especific type of file.
@@ -25417,6 +25426,9 @@ declare module "@stencil/core" {
              * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
              */
             "bds-typo": LocalJSX.IntrinsicElements["bds-typo"] & JSXBase.HTMLAttributes<HTMLBdsTypoElement>;
+            /**
+             * @deprecated Use uai-upload with UaiThemeProvider for tokenized styling.
+             */
             "bds-upload": LocalJSX.IntrinsicElements["bds-upload"] & JSXBase.HTMLAttributes<HTMLBdsUploadElement>;
             "bds-warning": LocalJSX.IntrinsicElements["bds-warning"] & JSXBase.HTMLAttributes<HTMLBdsWarningElement>;
             /**
