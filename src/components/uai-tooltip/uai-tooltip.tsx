@@ -117,14 +117,7 @@ export class UaiTooltip {
     else if (this.layerOpen) this.closeLayerAfterFade();
   }
 
-  connectedCallback(): void {
-    // Shown and Escape pressed anywhere (the focus may be on an element around the trigger, as a uai-nav-tree item):
-    // it hides without moving the focus.
-    if (typeof document !== 'undefined') document.addEventListener('keydown', this.onDocumentKeyDown, true);
-  }
-
   disconnectedCallback(): void {
-    if (typeof document !== 'undefined') document.removeEventListener('keydown', this.onDocumentKeyDown, true);
     // Taken out of the page: closed, so being put back and shown again opens it as new.
     this.isVisible = false;
     this.closeLayer();
@@ -160,6 +153,13 @@ export class UaiTooltip {
     this.frame = 0;
     if (!active) return;
     const tick = () => {
+      // The wrapped element lost its layout box (a dialog closed around it, display: none above it): nothing to point at,
+      // so the tooltip closes and the loop stops. Out of the visible area it still has a box and keeps following.
+      if (!this.wrapper?.isConnected || this.wrapper.getClientRects().length === 0) {
+        this.frame = 0;
+        this.isVisible = false;
+        return;
+      }
       this.place();
       this.frame = requestAnimationFrame(tick);
     };
@@ -173,6 +173,9 @@ export class UaiTooltip {
     this.placed = undefined;
     this.place();
     this.layerOpen = true;
+    // While open, Escape pressed anywhere (the focus may be on an element around the trigger, as a uai-nav-tree item)
+    // hides it without moving the focus.
+    document.addEventListener('keydown', this.onDocumentKeyDown, true);
     if (this.popover && !this.layer.matches(':popover-open')) this.layer.showPopover();
     this.follow(true);
   }
@@ -182,6 +185,7 @@ export class UaiTooltip {
     this.follow(false);
     if (!this.layerOpen) return;
     this.layerOpen = false;
+    document.removeEventListener('keydown', this.onDocumentKeyDown, true);
     if (this.popover && this.layer?.matches(':popover-open')) this.layer.hidePopover();
   }
 
@@ -201,8 +205,15 @@ export class UaiTooltip {
     });
   }
 
+  /**
+   * Escape closes the tooltip first and is used up there, as the top overlay (the same rule as UaiOverlay): a modal or
+   * overlay below it closes on the next Escape.
+   */
   private onDocumentKeyDown = (event: KeyboardEvent): void => {
-    if (event.key === 'Escape' && this.isVisible) this.isVisible = false;
+    if (event.key !== 'Escape' || !this.isVisible) return;
+    event.stopPropagation();
+    event.preventDefault();
+    this.isVisible = false;
   };
 
   componentWillLoad(): void {

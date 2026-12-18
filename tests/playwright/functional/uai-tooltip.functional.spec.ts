@@ -94,4 +94,52 @@ test.describe('UaiTooltip - Storybook', () => {
     const focused = await item.evaluate((element) => element.shadowRoot!.activeElement?.getAttribute('role'));
     expect(focused).toBe('treeitem');
   });
+
+  test('inside a modal: out of view it keeps following; closed by its X, the tooltip closes and stops measuring', async ({
+    page,
+  }) => {
+    await page.goto('/iframe.html?id=uai-components-tooltip--in-scrolling-modal&viewMode=story');
+    const tooltip = page.locator('uai-tooltip');
+    const layer = tooltip.locator('.tooltip__layer');
+    await expect(tooltip.locator('.tooltip__tip')).toHaveCSS('opacity', '1');
+    // Scrolled out of view the trigger still has a box: the tooltip stays open.
+    await page.locator('uai-modal').evaluate((modal) => {
+      (modal.shadowRoot!.querySelector('.modal__body') as HTMLElement).scrollTop = 600;
+    });
+    await page.waitForTimeout(300);
+    expect(await layer.evaluate((element) => element.matches(':popover-open'))).toBe(true);
+    // Count the reads of the trigger's box from here on.
+    await tooltip.evaluate((element) => {
+      const wrapper = element.shadowRoot!.querySelector('.tooltip__wrapper') as HTMLElement & { reads?: number };
+      wrapper.reads = 0;
+      const read = wrapper.getBoundingClientRect.bind(wrapper);
+      wrapper.getBoundingClientRect = () => {
+        wrapper.reads! += 1;
+        return read();
+      };
+    });
+    await page.locator('uai-modal').locator('[part="close"]').click();
+    await expect.poll(() => layer.evaluate((element) => element.matches(':popover-open'))).toBe(false);
+    const reads = () =>
+      tooltip.evaluate(
+        (element) => (element.shadowRoot!.querySelector('.tooltip__wrapper') as HTMLElement & { reads: number }).reads,
+      );
+    const settled = await reads();
+    await page.waitForTimeout(300);
+    expect(await reads()).toBe(settled);
+  });
+
+  test('Escape closes the tooltip first; the modal below closes on the next one', async ({ page }) => {
+    await page.goto('/iframe.html?id=uai-components-tooltip--in-scrolling-modal&viewMode=story');
+    const tooltip = page.locator('uai-tooltip');
+    const tip = tooltip.locator('.tooltip__tip');
+    const dialogOpen = () =>
+      page.locator('uai-modal').evaluate((modal) => !!modal.shadowRoot!.querySelector('dialog')?.open);
+    await expect(tip).toHaveCSS('opacity', '1');
+    await page.keyboard.press('Escape');
+    await expect(tip).not.toHaveClass(/tooltip__tip--visible/);
+    expect(await dialogOpen()).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect.poll(dialogOpen).toBe(false);
+  });
 });
