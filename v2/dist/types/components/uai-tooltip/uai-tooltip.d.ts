@@ -57,7 +57,9 @@ export declare class UaiTooltip {
     private closeLayer;
     /**
      * The tip fades out before the layer closes: after the fade that is running ends (or is cancelled), at once when none
-     * is (no transition, reduced motion, hidden before it was painted).
+     * is (no transition, reduced motion, hidden before it was painted). It waits on the animations' own finish and cancel
+     * events, not on promises: a page may replace Promise with a polyfill without allSettled (an older Portal), and the
+     * layer would then stay open in the top layer.
      */
     private closeLayerAfterFade;
     /**

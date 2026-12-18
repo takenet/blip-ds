@@ -163,7 +163,9 @@ export class UaiTooltip {
     }
     /**
      * The tip fades out before the layer closes: after the fade that is running ends (or is cancelled), at once when none
-     * is (no transition, reduced motion, hidden before it was painted).
+     * is (no transition, reduced motion, hidden before it was painted). It waits on the animations' own finish and cancel
+     * events, not on promises: a page may replace Promise with a polyfill without allSettled (an older Portal), and the
+     * layer would then stay open in the top layer.
      */
     closeLayerAfterFade() {
         var _a, _b, _c;
@@ -173,9 +175,24 @@ export class UaiTooltip {
             return;
         }
         const ticket = ++this.closing;
-        void Promise.allSettled(running.map((animation) => animation.finished)).then(() => {
-            if (ticket === this.closing && !this.isVisible)
+        let left = running.length;
+        const ended = () => {
+            left -= 1;
+            if (left === 0 && ticket === this.closing && !this.isVisible)
                 this.closeLayer();
+        };
+        running.forEach((animation) => {
+            if (animation.playState === 'finished' || animation.playState === 'idle')
+                ended();
+            else {
+                const once = () => {
+                    animation.removeEventListener('finish', once);
+                    animation.removeEventListener('cancel', once);
+                    ended();
+                };
+                animation.addEventListener('finish', once);
+                animation.addEventListener('cancel', once);
+            }
         });
     }
     componentWillLoad() {
@@ -189,11 +206,11 @@ export class UaiTooltip {
         const position = POSITIONS.find((candidate) => candidate === this.position) || 'left-center';
         if (position !== this.position)
             warnLegacyValue('uai-tooltip', 'position', this.position, position);
-        return (h(Host, { key: '348223076568e8ac9fc993d22e473eb3339eada1' }, h("div", { key: '483705a09b295e227568d035cb8b11acd1603314', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, h("div", { key: 'f1ff09b001b44967424050df861f736a45c3010f', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), "data-test": this.dataTest, "aria-describedby": this.tipId }, h("slot", { key: '2c37087a0c037071491dc878a62f38dbd2b43d87' })), h("div", { key: '892d213e0b50c0f43780fe3fcf25eaabbca1fcc1', class: "tooltip__layer", popover: this.usesPopover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, h("div", { key: '9b56717c53c155a81b35aa5a6faf6d5df20eca77', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
+        return (h(Host, { key: '73e4b8db662316c3b3a63b8ca133cdd68a3ac43d' }, h("div", { key: '497ae89495e2582a7be4f8addada904b700ed451', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, h("div", { key: 'be586db90e8d7af52849c72865b0343638d59dd5', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), "data-test": this.dataTest, "aria-describedby": this.tipId }, h("slot", { key: 'f970a0964c4c62e81d5c6219d02ae661603cd194' })), h("div", { key: '9b8f1a0614eba2171d7cab0ee2dfe16a61f9f54f', class: "tooltip__layer", popover: this.usesPopover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, h("div", { key: '9126da07305b833649721531062625cb999f4278', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
                 tooltip__tip: true,
                 [`tooltip__tip--${position}`]: true,
                 'tooltip__tip--visible': this.isVisible,
-            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: '031c031990a2a4747c1fd2ccd3e7e12b2793356b', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
+            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: 'ae4bf1979b3ade1f936348af60f102e53970b021', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
     }
     static get is() { return "uai-tooltip"; }
     static get encapsulation() { return "shadow"; }
