@@ -225,10 +225,6 @@ export class UaiTooltip {
     this.isVisible = this.disabled ? false : value;
   }
 
-  private onKeyDown = (event: KeyboardEvent): void => {
-    if (event.key === 'Escape' && this.isVisible) this.isVisible = false;
-  };
-
   render(): HTMLElement {
     const position = POSITIONS.find((candidate) => candidate === this.position) || 'left-center';
     if (position !== this.position) warnLegacyValue('uai-tooltip', 'position', this.position, position);
@@ -242,7 +238,6 @@ export class UaiTooltip {
             onMouseLeave={() => this.setVisibility(false)}
             onFocusin={() => this.setVisibility(true)}
             onFocusout={() => this.setVisibility(false)}
-            onKeyDown={this.onKeyDown}
             data-test={this.dataTest}
             aria-describedby={this.tipId}
           >

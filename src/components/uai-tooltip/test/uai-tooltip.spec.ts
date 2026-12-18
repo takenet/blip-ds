@@ -60,7 +60,7 @@ describe('uai-tooltip', () => {
     trigger.dispatchEvent(new FocusEvent('focusin'));
     await page.waitForChanges();
     expect(tip().classList.contains('tooltip__tip--visible')).toBe(true);
-    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }));
     await page.waitForChanges();
     expect(tip().classList.contains('tooltip__tip--visible')).toBe(false);
 
