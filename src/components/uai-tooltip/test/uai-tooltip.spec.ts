@@ -60,7 +60,7 @@ describe('uai-tooltip', () => {
     trigger.dispatchEvent(new FocusEvent('focusin'));
     await page.waitForChanges();
     expect(tip().classList.contains('tooltip__tip--visible')).toBe(true);
-    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }));
     await page.waitForChanges();
     expect(tip().classList.contains('tooltip__tip--visible')).toBe(false);
 
@@ -133,5 +133,101 @@ describe('uai-tooltip', () => {
     });
     expect((page.root.shadowRoot.querySelector('.tooltip__tip') as HTMLElement).style.maxWidth).toBe('200px');
     expect(page.root.shadowRoot.querySelector('.tooltip__trigger').getAttribute('data-test')).toBe('tt');
+  });
+
+  describe('outside scrolling containers (SOLFAC-292)', () => {
+    it('keeps the tip in a layer laid over the wrapped element', async () => {
+      const page = await newSpecPage({
+        components: [UaiTooltip],
+        html: '<uai-tooltip><button>x</button></uai-tooltip>',
+      });
+      const layer = page.root.shadowRoot.querySelector('.tooltip__layer');
+      expect(layer.querySelector('.tooltip__tip')).not.toBeNull();
+    });
+
+    const withPopover = async (run: (shown: Set<Element>) => Promise<void>) => {
+      const proto = HTMLElement.prototype as unknown as Record<string, unknown>;
+      const shown = new Set<Element>();
+      proto.popover = null;
+      proto.showPopover = function (this: Element) {
+        shown.add(this);
+      };
+      proto.hidePopover = function (this: Element) {
+        shown.delete(this);
+      };
+      const matches = Element.prototype.matches;
+      Element.prototype.matches = function (this: Element, selector: string) {
+        return selector === ':popover-open' ? shown.has(this) : matches.call(this, selector);
+      };
+      try {
+        await run(shown);
+      } finally {
+        delete proto.popover;
+        delete proto.showPopover;
+        delete proto.hidePopover;
+        Element.prototype.matches = matches;
+      }
+    };
+    const render = () =>
+      newSpecPage({ components: [UaiTooltip], html: '<uai-tooltip><button>x</button></uai-tooltip>' });
+    const layerOf = (page: { root: HTMLElement }) => page.root.shadowRoot.querySelector('.tooltip__layer');
+
+    it('opens the layer in the top layer while shown, and closes it after', () =>
+      withPopover(async (shown) => {
+        const page = await render();
+        const layer = layerOf(page);
+        expect(layer.getAttribute('popover')).toBe('manual');
+        expect(shown.has(layer)).toBe(false);
+        await page.root.visible();
+        await page.waitForChanges();
+        expect(shown.has(layer)).toBe(true);
+        await page.root.invisible();
+        await page.waitForChanges();
+        expect(shown.has(layer)).toBe(false);
+      }));
+
+    it('a quick show/hide sequence ends as the last call says, with nothing left open', () =>
+      withPopover(async (shown) => {
+        const page = await render();
+        const layer = layerOf(page);
+        const tooltip = page.root as HTMLUaiTooltipElement;
+        await tooltip.visible();
+        await tooltip.invisible();
+        await tooltip.visible();
+        await tooltip.invisible();
+        await page.waitForChanges();
+        expect(shown.has(layer)).toBe(false);
+        await tooltip.visible();
+        await tooltip.invisible();
+        await tooltip.visible();
+        await page.waitForChanges();
+        expect(shown.has(layer)).toBe(true);
+      }));
+
+    it('taken out of the page while shown and put back, it opens again', () =>
+      withPopover(async (shown) => {
+        const page = await render();
+        const tooltip = page.root as HTMLUaiTooltipElement;
+        await tooltip.visible();
+        await page.waitForChanges();
+        const parent = tooltip.parentElement;
+        tooltip.remove();
+        await page.waitForChanges();
+        expect(shown.has(layerOf(page))).toBe(false);
+        parent.appendChild(tooltip);
+        await page.waitForChanges();
+        await tooltip.visible();
+        await page.waitForChanges();
+        expect(shown.has(layerOf(page))).toBe(true);
+      }));
+
+    it('Escape anywhere hides it, the focus staying where it is', async () => {
+      const page = await render();
+      await (page.root as HTMLUaiTooltipElement).visible();
+      await page.waitForChanges();
+      page.doc.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      await page.waitForChanges();
+      expect(page.rootInstance.isVisible).toBe(false);
+    });
   });
 });

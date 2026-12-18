@@ -15,6 +15,24 @@
     display: inline-block;
   }
 
+  // Laid over the wrapped element in viewport coordinates (top/left/width/height set while shown) and opened in the top
+  // layer, so no scrolling or clipping container cuts the tip; it only carries the tip, without the popover's own look.
+  &__layer {
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    overflow: visible;
+    pointer-events: none;
+    // Without the Popover API the fixed layer is a stacking context of its own: the order goes on it, not on the tip.
+    // The token set has no layer for overlays (they open in the top layer), so it keeps the tip's previous 9000.
+    z-index: 9000;
+  }
+
   &__tip {
     --tooltip-bg: var(--uai-surface-inverse, #{$uai-surface-inverse});
     --tooltip-arrow-size: var(--uai-sizing-2xs, #{$uai-sizing-2xs});
@@ -35,7 +53,6 @@
     font-family: var(--uai-font-family-sans, #{$uai-font-family-sans}), sans-serif;
     white-space: break-spaces;
     cursor: default;
-    z-index: 9000;
     visibility: hidden;
     opacity: 0;
     pointer-events: none;
@@ -186,5 +203,13 @@
 
     display: block;
     white-space: break-spaces;
+  }
+}
+
+// The layer comes out of display: none when it opens: the tip fades in from hidden as before.
+@starting-style {
+  .tooltip__tip--visible {
+    visibility: hidden;
+    opacity: 0;
   }
 }

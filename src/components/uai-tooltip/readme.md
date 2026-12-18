@@ -10,6 +10,9 @@
 Short supplementary text shown on hover or keyboard focus of the wrapped element.
 Use for brief hints; pair with UaiThemeProvider; avoid essential information or interactive content.
 
+The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
+wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
+
 ## Properties
 
 | Property      | Attribute      | Description                                                                                                                                  | Type                                                                                                                                                                                                 | Default         |

@@ -9302,6 +9302,8 @@ export namespace Components {
     /**
      * Short supplementary text shown on hover or keyboard focus of the wrapped element.
      * Use for brief hints; pair with UaiThemeProvider; avoid essential information or interactive content.
+     * The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
+     * wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
      */
     interface UaiTooltip {
         /**
@@ -12898,6 +12900,8 @@ declare global {
     /**
      * Short supplementary text shown on hover or keyboard focus of the wrapped element.
      * Use for brief hints; pair with UaiThemeProvider; avoid essential information or interactive content.
+     * The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
+     * wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
      */
     interface HTMLUaiTooltipElement extends Components.UaiTooltip, HTMLStencilElement {
     }
@@ -22543,6 +22547,8 @@ declare namespace LocalJSX {
     /**
      * Short supplementary text shown on hover or keyboard focus of the wrapped element.
      * Use for brief hints; pair with UaiThemeProvider; avoid essential information or interactive content.
+     * The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
+     * wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
      */
     interface UaiTooltip {
         /**
@@ -25560,6 +25566,8 @@ declare module "@stencil/core" {
             /**
              * Short supplementary text shown on hover or keyboard focus of the wrapped element.
              * Use for brief hints; pair with UaiThemeProvider; avoid essential information or interactive content.
+             * The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
+             * wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
              */
             "uai-tooltip": LocalJSX.IntrinsicElements["uai-tooltip"] & JSXBase.HTMLAttributes<HTMLUaiTooltipElement>;
             /**
