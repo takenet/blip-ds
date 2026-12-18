@@ -41,7 +41,9 @@ const drag = (page: E2EPage, files: FileSpec[], types = ['dragenter', 'dragover'
         data.items.add(new File(['x'.repeat(file.size || 1)], file.name, { type: file.type || '' })),
       );
       steps.forEach((type) =>
-        zone.dispatchEvent(new DragEvent(type, { dataTransfer: data, bubbles: true, composed: true, cancelable: true })),
+        zone.dispatchEvent(
+          new DragEvent(type, { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),
+        ),
       );
     },
     files,
@@ -58,16 +60,19 @@ const shadowText = (page: E2EPage, selector: string) =>
   page.$eval('uai-upload', (el, sel: string) => el.shadowRoot.querySelector(sel)?.textContent ?? null, selector);
 
 const fileNames = (page: E2EPage) =>
-  page.$eval('uai-upload', (el) =>
-    [...el.shadowRoot.querySelectorAll('.item__name')].map((item) => item.textContent),
-  );
+  page.$eval('uai-upload', (el) => [...el.shadowRoot.querySelectorAll('.item__name')].map((item) => item.textContent));
 
 const activeElement = (page: E2EPage) =>
   page.evaluate(() => {
     const host = document.activeElement;
     const inner = host?.shadowRoot?.activeElement;
     const deepest = inner?.shadowRoot?.activeElement || inner;
-    return { host: host?.localName, inner: inner?.localName, deepest: deepest?.localName, label: deepest?.getAttribute('aria-label') };
+    return {
+      host: host?.localName,
+      inner: inner?.localName,
+      deepest: deepest?.localName,
+      label: deepest?.getAttribute('aria-label'),
+    };
   });
 
 describe('uai-upload e2e', () => {
@@ -160,7 +165,10 @@ describe('uai-upload e2e', () => {
       const input = await page.$eval('uai-upload', (el) => {
         const field = el.shadowRoot.querySelector('input');
         const ids = field.getAttribute('aria-describedby').split(' ');
-        return { invalid: field.getAttribute('aria-invalid'), described: ids.map((id) => el.shadowRoot.getElementById(id).textContent) };
+        return {
+          invalid: field.getAttribute('aria-invalid'),
+          described: ids.map((id) => el.shadowRoot.getElementById(id).textContent),
+        };
       });
       expect(input.invalid).toBe('true');
       expect(input.described).toEqual(['PDF até 1 KB', 'Você pode anexar até 2 arquivos.']);
@@ -278,9 +286,9 @@ describe('uai-upload e2e', () => {
       await page.waitForChanges();
       expect(await submissions(page)).toEqual([]);
       expect(await shadowText(page, '.message')).toBe('Anexe o comprovante.');
-      expect(await page.$eval('uai-upload', (el) => el.shadowRoot.querySelector('input').getAttribute('aria-invalid'))).toBe(
-        'true',
-      );
+      expect(
+        await page.$eval('uai-upload', (el) => el.shadowRoot.querySelector('input').getAttribute('aria-invalid')),
+      ).toBe('true');
 
       await drop(page, [{ name: 'a.pdf' }]);
       expect(await shadowText(page, '.message')).toBeNull();

@@ -538,7 +538,11 @@ export class UaiUpload {
       this.formControl.setValue(null);
     }
     const missing = this.required && !this.effectiveDisabled && this.files.length === 0;
-    this.formControl.setValidity({ valueMissing: missing }, missing ? this.text('requiredError') : '', this.inputElement);
+    this.formControl.setValidity(
+      { valueMissing: missing },
+      missing ? this.text('requiredError') : '',
+      this.inputElement,
+    );
   }
 
   private revokePreview(file: File): void {
