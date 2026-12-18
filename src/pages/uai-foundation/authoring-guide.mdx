@@ -16,7 +16,7 @@ Regras para criar ou alterar um componente `uai-*` no blip-ds. Elas valem para q
 
 O `bds-*` equivalente é a linha de base do contrato.
 
-1. **Mesmos nomes.** Props, valores, slots e métodos têm o mesmo nome e o mesmo significado. Toda diferença entra no manifesto de migração; diferença sem registro é defeito.
+1. **Mesmos nomes.** Props, valores, slots e métodos têm o mesmo nome e o mesmo significado. Toda diferença entra no manifesto de migração (`tests/contracts/uai-migration-manifest.json`), com `status` (`quebra`, `restaurar` ou `equivalente`) e motivo; diferença sem registro é defeito. `npm run test:migration` compara o contrato gerado pelo build (`storybook-server/stencil-docs.json`) com o manifesto e roda no CI.
 2. **Eventos.** `bdsChange` vira `uaiChange`; um evento sem prefixo perde o nome do componente e ganha `uai` (`chipClickableClose` vira `uaiClose`). O payload é o mesmo.
 3. **Props legadas não saem.** Uma prop sem lugar no componente UAI continua aceita, marcada como deprecated, mantém o comportamento quando possível e avisa uma única vez por página no console, indicando a substituta.
 4. **Vocabulário atual.** Só os valores atuais são aceitos. Um valor legado ou desconhecido cai no padrão e avisa no console; o manifesto registra o mapeamento (`primary` → `solid`).

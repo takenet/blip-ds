@@ -1,0 +1,959 @@
+{
+  "$comment": "Manifesto de migração bds-* → uai-*. Verificado por scripts/check_uai_migration.cjs contra storybook-server/stencil-docs.json (gerado por npm run build). status: \"quebra\" = diferença aceita e documentada; \"restaurar\" = deve voltar como deprecated; \"equivalente\" = mesmo contrato com tipo renomeado ou nomeado.",
+  "pares": {
+    "bds-accordion": {
+      "uai": "uai-accordion",
+      "diferencas": []
+    },
+    "bds-accordion-body": {
+      "uai": "uai-accordion-body",
+      "diferencas": []
+    },
+    "bds-accordion-group": {
+      "uai": "uai-accordion-group",
+      "diferencas": []
+    },
+    "bds-accordion-header": {
+      "uai": "uai-accordion-header",
+      "diferencas": []
+    },
+    "bds-alert": {
+      "uai": "uai-dialog",
+      "consolidado": true,
+      "motivo": "Consolidado no `uai-dialog` (`variant`, `heading`, `message`, `slot=\"actions\"`)."
+    },
+    "bds-alert-actions": {
+      "uai": "uai-dialog",
+      "consolidado": true,
+      "motivo": "Consolidado no `uai-dialog` (`slot=\"actions\"`)."
+    },
+    "bds-alert-body": {
+      "uai": "uai-dialog",
+      "consolidado": true,
+      "motivo": "Consolidado no `uai-dialog` (`message` ou slot padrão)."
+    },
+    "bds-alert-header": {
+      "uai": "uai-dialog",
+      "consolidado": true,
+      "motivo": "Consolidado no `uai-dialog` (`heading` e `variant`)."
+    },
+    "bds-autocomplete": {
+      "uai": "uai-autocomplete",
+      "diferencas": [
+        {
+          "tipo": "prop",
+          "nome": "selected",
+          "status": "quebra",
+          "motivo": "A seleção vem de `value` e das `options`; não há mais elemento `bds-select-option` selecionado."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsCancel",
+          "status": "equivalente",
+          "motivo": "Mesmo formato `{ value }`, com o tipo renomeado."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsChange",
+          "status": "equivalente",
+          "motivo": "Mesmo formato `{ value }`, com o tipo renomeado; `code` não era emitido."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsInput",
+          "status": "quebra",
+          "motivo": "O `detail` passa a ser o `InputEvent` nativo do campo, não um `KeyboardEvent`."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsMultiselectedChange",
+          "status": "quebra",
+          "motivo": "Itens de `value` seguem `UaiAutocompleteOption` (`label`, `icon`, `disabled`), sem `bulkOption` e `status`."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsSelectedChange",
+          "status": "quebra",
+          "motivo": "O legado emitia o elemento `bds-select-option`; agora emite `{ value, label }`."
+        },
+        {
+          "tipo": "slot",
+          "nome": "",
+          "status": "quebra",
+          "motivo": "As opções vêm da prop `options`; o componente não lê filhos `bds-select-option`."
+        }
+      ]
+    },
+    "bds-avatar": {
+      "uai": "uai-avatar",
+      "diferencas": [
+        {
+          "tipo": "payload",
+          "nome": "bdsClickAvatar",
+          "status": "equivalente",
+          "motivo": "Continua o evento nativo; a ativação por teclado também emite (`KeyboardEvent`)."
+        }
+      ]
+    },
+    "bds-avatar-group": {
+      "uai": "uai-avatar-group",
+      "diferencas": [
+        {
+          "tipo": "payload",
+          "nome": "bdsClickAvatarGroup",
+          "status": "equivalente",
+          "motivo": "Continua o evento nativo; a ativação por teclado também emite (`KeyboardEvent`)."
+        }
+      ]
+    },
+    "bds-badge": {
+      "uai": "uai-badge",
+      "diferencas": []
+    },
+    "bds-banner": {
+      "uai": "uai-banner",
+      "diferencas": []
+    },
+    "bds-breadcrumb": {
+      "uai": "uai-breadcrumb",
+      "diferencas": []
+    },
+    "bds-button": {
+      "uai": "uai-button",
+      "diferencas": [
+        {
+          "tipo": "prop",
+          "nome": "bdsLoading",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated apontando para `loading`."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsClick",
+          "status": "equivalente",
+          "motivo": "Continua o evento de clique nativo; Enter e Espaço chegam como clique do `<button>`."
+        }
+      ]
+    },
+    "bds-button-group": {
+      "uai": "uai-button-group",
+      "eventos": {
+        "buttonSelected": "uaiButtonSelected"
+      },
+      "diferencas": [
+        {
+          "tipo": "payload",
+          "nome": "buttonSelected",
+          "status": "quebra",
+          "motivo": "O legado emitia o `id` (string); agora emite `{ id, index, active }` (o id fica em `detail.id`)."
+        }
+      ]
+    },
+    "bds-button-icon": {
+      "uai": "uai-icon-button",
+      "diferencas": [
+        {
+          "tipo": "payload",
+          "nome": "bdsClick",
+          "status": "equivalente",
+          "motivo": "Continua o evento de clique nativo (`PointerEvent` é um `MouseEvent`)."
+        }
+      ]
+    },
+    "bds-card": {
+      "uai": "uai-card",
+      "diferencas": [
+        {
+          "tipo": "payload",
+          "nome": "bdsClick",
+          "status": "quebra",
+          "motivo": "O `detail` fica vazio; use o próprio evento se precisar do alvo."
+        }
+      ]
+    },
+    "bds-card-body": {
+      "uai": "uai-card-body",
+      "diferencas": []
+    },
+    "bds-card-footer": {
+      "uai": "uai-card-footer",
+      "diferencas": []
+    },
+    "bds-card-header": {
+      "uai": "uai-card-header",
+      "diferencas": []
+    },
+    "bds-card-subtitle": {
+      "uai": "uai-card-subtitle",
+      "diferencas": []
+    },
+    "bds-card-title": {
+      "uai": "uai-card-title",
+      "diferencas": []
+    },
+    "bds-checkbox": {
+      "uai": "uai-checkbox",
+      "diferencas": [
+        {
+          "tipo": "payload",
+          "nome": "bdsChange",
+          "status": "equivalente",
+          "motivo": "O legado já emitia `{ checked, indeterminate }`, só tipado como `any`."
+        }
+      ]
+    },
+    "bds-chip-tag": {
+      "uai": "uai-chip-tag",
+      "diferencas": []
+    },
+    "bds-data-table": {
+      "uai": "uai-table",
+      "consolidado": true,
+      "motivo": "Consolidado no `uai-table*` por composição (`uai-table-th` com `sortable`, células com componentes)."
+    },
+    "bds-datepicker": {
+      "uai": "uai-datepicker",
+      "eventos": {
+        "concludeDatepicker": "uaiConcludeDatepicker",
+        "emptyConcludeDatepicker": "uaiEmptyConcludeDatepicker"
+      },
+      "diferencas": [
+        {
+          "tipo": "payload",
+          "nome": "bdsStartDate",
+          "status": "quebra",
+          "motivo": "`value` era `Date`; agora é texto ISO `YYYY-MM-DD` ou `null`."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsEndDate",
+          "status": "quebra",
+          "motivo": "`value` era `Date`; agora é texto ISO `YYYY-MM-DD` ou `null`."
+        },
+        {
+          "tipo": "payload",
+          "nome": "concludeDatepicker",
+          "status": "quebra",
+          "motivo": "`startDate` e `endDate` eram `DD/MM/YYYY`; agora são ISO `YYYY-MM-DD`."
+        }
+      ]
+    },
+    "bds-divider": {
+      "uai": "uai-divider",
+      "diferencas": [
+        {
+          "tipo": "prop",
+          "nome": "color",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated."
+        }
+      ]
+    },
+    "bds-dropdown": {
+      "uai": "uai-dropdown",
+      "diferencas": [
+        {
+          "tipo": "slot",
+          "nome": "dropdown-activator",
+          "status": "restaurar",
+          "motivo": "Slot legado removido; deve voltar como alias do gatilho."
+        },
+        {
+          "tipo": "slot",
+          "nome": "dropdown-content",
+          "status": "restaurar",
+          "motivo": "Slot legado removido; deve voltar como alias do conteúdo."
+        }
+      ]
+    },
+    "bds-grid": {
+      "uai": "uai-grid",
+      "diferencas": []
+    },
+    "bds-icon": {
+      "uai": "uai-icon",
+      "diferencas": [
+        {
+          "tipo": "prop",
+          "nome": "flipRtl",
+          "status": "quebra",
+          "motivo": "O ícone vem da fonte UAI; não há espelhamento automático em RTL."
+        },
+        {
+          "tipo": "prop",
+          "nome": "icon",
+          "status": "quebra",
+          "motivo": "O ícone vem da fonte UAI pelo `name`; não aceita SVG por prop."
+        },
+        {
+          "tipo": "prop",
+          "nome": "lazy",
+          "status": "quebra",
+          "motivo": "O ícone vem da fonte UAI; não há carregamento sob demanda de SVG."
+        },
+        {
+          "tipo": "prop",
+          "nome": "src",
+          "status": "quebra",
+          "motivo": "O ícone vem da fonte UAI pelo `name`; não carrega SVG por URL."
+        },
+        {
+          "tipo": "prop",
+          "nome": "type",
+          "status": "quebra",
+          "motivo": "`type=\"emoji\"` e `type=\"logo\"` viraram `uai-emoji` e `uai-logo`."
+        }
+      ]
+    },
+    "bds-input": {
+      "uai": "uai-input",
+      "diferencas": []
+    },
+    "bds-input-chips": {
+      "uai": "uai-input-chips",
+      "diferencas": [
+        {
+          "tipo": "payload",
+          "nome": "bdsChange",
+          "status": "equivalente",
+          "motivo": "Mesmo formato `{ data, value }`, com o tipo nomeado."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsChangeChips",
+          "status": "equivalente",
+          "motivo": "Mesmo formato `{ data, value }`, com o tipo nomeado."
+        }
+      ]
+    },
+    "bds-input-editable": {
+      "uai": "uai-input-editable",
+      "diferencas": [
+        {
+          "tipo": "payload",
+          "nome": "bdsChange",
+          "status": "equivalente",
+          "motivo": "Mesmo formato `{ value, oldValue }`, com o tipo renomeado."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsInputEditableSave",
+          "status": "equivalente",
+          "motivo": "Mesmo formato `{ value, oldValue }`, com o tipo renomeado."
+        }
+      ]
+    },
+    "bds-input-password": {
+      "uai": "uai-input-password",
+      "diferencas": [
+        {
+          "tipo": "payload",
+          "nome": "bdsInputPasswordSubmit",
+          "status": "equivalente",
+          "motivo": "Mesmo formato `{ event, value }`; só saiu o `void` do tipo."
+        }
+      ]
+    },
+    "bds-input-phone-number": {
+      "uai": "uai-input-phone",
+      "diferencas": [
+        {
+          "tipo": "payload",
+          "nome": "bdsPhoneNumberChange",
+          "status": "equivalente",
+          "motivo": "Mesmo formato `{ value, code, isoCode, country }`, com o tipo nomeado."
+        }
+      ]
+    },
+    "bds-list": {
+      "uai": "uai-list",
+      "diferencas": [
+        {
+          "tipo": "payload",
+          "nome": "bdsClickActionsButtons",
+          "status": "equivalente",
+          "motivo": "O legado repassava `{ value, icon, elementButton }` tipado como `any`; agora o tipo é nomeado."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsListCheckboxChange",
+          "status": "equivalente",
+          "motivo": "Mesmos campos por item, com o tipo nomeado."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsListRadioChange",
+          "status": "equivalente",
+          "motivo": "Mesmos campos, com o tipo nomeado."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsListSwitchChange",
+          "status": "equivalente",
+          "motivo": "Mesmos campos por item, com o tipo nomeado."
+        }
+      ]
+    },
+    "bds-list-item": {
+      "uai": "uai-list-item",
+      "diferencas": [
+        {
+          "tipo": "payload",
+          "nome": "bdsChecked",
+          "status": "equivalente",
+          "motivo": "Mesmos campos, com o tipo nomeado."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsClickActionButtom",
+          "status": "equivalente",
+          "motivo": "Mesmo formato `{ value, icon, elementButton }`, com o tipo nomeado."
+        }
+      ]
+    },
+    "bds-list-item-content": {
+      "uai": "uai-list-item-content",
+      "diferencas": []
+    },
+    "bds-modal": {
+      "uai": "uai-modal",
+      "diferencas": []
+    },
+    "bds-modal-action": {
+      "uai": "uai-modal-action",
+      "diferencas": []
+    },
+    "bds-modal-close-button": {
+      "uai": "uai-modal-close-button",
+      "diferencas": []
+    },
+    "bds-nav-tree": {
+      "uai": "uai-nav-tree",
+      "diferencas": []
+    },
+    "bds-nav-tree-group": {
+      "uai": "uai-nav-tree-group",
+      "diferencas": []
+    },
+    "bds-nav-tree-item": {
+      "uai": "uai-nav-tree-item",
+      "diferencas": []
+    },
+    "bds-navbar": {
+      "uai": "uai-navbar",
+      "diferencas": []
+    },
+    "bds-navbar-content": {
+      "uai": "uai-navbar-content",
+      "diferencas": []
+    },
+    "bds-pagination": {
+      "uai": "uai-pagination",
+      "diferencas": [
+        {
+          "tipo": "prop",
+          "nome": "startedPage",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated apontando para `page`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "numberItems",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated."
+        },
+        {
+          "tipo": "prop",
+          "nome": "itemsPage",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated."
+        },
+        {
+          "tipo": "prop",
+          "nome": "optionsPosition",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated."
+        },
+        {
+          "tipo": "evento",
+          "nome": "bdsItemsPerPageChange",
+          "status": "restaurar",
+          "motivo": "Evento legado sem `uaiItemsPerPageChange`; deve voltar junto do `uaiPageSizeChange`."
+        }
+      ]
+    },
+    "bds-paper": {
+      "uai": "uai-paper",
+      "diferencas": []
+    },
+    "bds-progress-bar": {
+      "uai": "uai-progress-bar",
+      "diferencas": []
+    },
+    "bds-radio": {
+      "uai": "uai-radio",
+      "diferencas": []
+    },
+    "bds-radio-group": {
+      "uai": "uai-radio-group",
+      "diferencas": []
+    },
+    "bds-rich-text": {
+      "uai": "uai-rich-text",
+      "eventos": {
+        "bdsRichTextChange": "uaiChange",
+        "bdsRichTextInput": "uaiInput"
+      },
+      "diferencas": [
+        {
+          "tipo": "prop",
+          "nome": "weightButton",
+          "status": "quebra",
+          "motivo": "A barra é opt-in por recurso: use `bold`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "italicButton",
+          "status": "quebra",
+          "motivo": "A barra é opt-in por recurso: use `italic`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "strikeThroughButton",
+          "status": "quebra",
+          "motivo": "A barra é opt-in por recurso: use `strike`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "underlineButton",
+          "status": "quebra",
+          "motivo": "A barra é opt-in por recurso: use `underline`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "linkButton",
+          "status": "quebra",
+          "motivo": "A barra é opt-in por recurso: use `link`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "codeButton",
+          "status": "quebra",
+          "motivo": "A barra é opt-in por recurso: use `code`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "alignmentButtons",
+          "status": "quebra",
+          "motivo": "A barra é opt-in por recurso: use `textAlign`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "listButtons",
+          "status": "quebra",
+          "motivo": "A barra é opt-in por recurso: use `bulletList` e `orderedList`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "quoteButton",
+          "status": "quebra",
+          "motivo": "A barra é opt-in por recurso: use `blockquote`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "headingButtons",
+          "status": "quebra",
+          "motivo": "A barra é opt-in por recurso: use `heading`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "unstyledButton",
+          "status": "quebra",
+          "motivo": "A barra é opt-in por recurso: use `clearFormatting`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "height",
+          "status": "quebra",
+          "motivo": "Use `minHeight` (número, em px)."
+        },
+        {
+          "tipo": "prop",
+          "nome": "positionBar",
+          "status": "quebra",
+          "motivo": "A barra fica sempre acima do conteúdo."
+        },
+        {
+          "tipo": "prop",
+          "nome": "language",
+          "status": "restaurar",
+          "motivo": "Os textos da barra estão só em pt-BR; a regra de textos padrão exige `language` (pt_BR, en_US, es_ES)."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsRichTextInput",
+          "status": "quebra",
+          "motivo": "O legado emitia o `InputEvent`; o `uaiInput` emite `{ value }` com o HTML."
+        }
+      ]
+    },
+    "bds-select": {
+      "uai": "uai-select",
+      "diferencas": [
+        {
+          "tipo": "prop",
+          "nome": "optionsPosition",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated (a posição agora é automática, como no `uai-pagination`)."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsChange",
+          "status": "equivalente",
+          "motivo": "Mesmo `value`; acrescenta `label` (texto) e não envia `code` nem `country`."
+        }
+      ]
+    },
+    "bds-select-chips": {
+      "uai": "uai-select-chips",
+      "diferencas": [
+        {
+          "tipo": "prop",
+          "nome": "disableSubmit",
+          "status": "quebra",
+          "motivo": "Use `disabled`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "height",
+          "status": "quebra",
+          "motivo": "A altura segue `size` e os tokens de controle."
+        },
+        {
+          "tipo": "prop",
+          "nome": "maxHeight",
+          "status": "quebra",
+          "motivo": "A altura da lista segue os tokens do painel."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsChange",
+          "status": "restaurar",
+          "motivo": "O legado emitia `{ data }`; agora `{ value }`. Deve voltar a emitir `data`."
+        },
+        {
+          "tipo": "payload",
+          "nome": "bdsChangeChips",
+          "status": "restaurar",
+          "motivo": "`value` era o valor da opção escolhida; agora é a quantidade de chips. Deve voltar ao significado legado."
+        }
+      ]
+    },
+    "bds-select-option": {
+      "uai": "uai-select-option",
+      "diferencas": [
+        {
+          "tipo": "prop",
+          "nome": "bulkOption",
+          "status": "quebra",
+          "motivo": "O `uai-select-option` só declara a opção (`value`, `disabled`, `icon`); a lista é desenhada pelo `uai-select`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "checked",
+          "status": "quebra",
+          "motivo": "O estado é do `uai-select` (`value`)."
+        },
+        {
+          "tipo": "prop",
+          "nome": "danger",
+          "status": "quebra",
+          "motivo": "A validação é do `uai-select` (`danger`)."
+        },
+        {
+          "tipo": "prop",
+          "nome": "dataTest",
+          "status": "quebra",
+          "motivo": "Opção declarativa, sem elemento próprio para teste."
+        },
+        {
+          "tipo": "prop",
+          "nome": "invisible",
+          "status": "quebra",
+          "motivo": "Remova a opção do markup ou de `options`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "selected",
+          "status": "quebra",
+          "motivo": "A seleção é do `uai-select` (`value`)."
+        },
+        {
+          "tipo": "prop",
+          "nome": "slotAlign",
+          "status": "quebra",
+          "motivo": "O alinhamento é do `uai-select`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "status",
+          "status": "quebra",
+          "motivo": "Sem texto de status na opção."
+        },
+        {
+          "tipo": "prop",
+          "nome": "titleText",
+          "status": "quebra",
+          "motivo": "O rótulo é o texto do slot padrão."
+        },
+        {
+          "tipo": "prop",
+          "nome": "typeOption",
+          "status": "quebra",
+          "motivo": "Use `icon` para ícone; checkbox fica a cargo do `uai-select`."
+        },
+        {
+          "tipo": "evento",
+          "nome": "optionChecked",
+          "status": "quebra",
+          "motivo": "A escolha é emitida pelo `uai-select` (`uaiChange`)."
+        },
+        {
+          "tipo": "evento",
+          "nome": "optionSelected",
+          "status": "quebra",
+          "motivo": "A escolha é emitida pelo `uai-select` (`uaiChange`)."
+        },
+        {
+          "tipo": "metodo",
+          "nome": "markOff",
+          "status": "quebra",
+          "motivo": "A seleção é do `uai-select` (`value`)."
+        },
+        {
+          "tipo": "metodo",
+          "nome": "toMark",
+          "status": "quebra",
+          "motivo": "A seleção é do `uai-select` (`value`)."
+        },
+        {
+          "tipo": "metodo",
+          "nome": "toggle",
+          "status": "quebra",
+          "motivo": "A seleção é do `uai-select` (`value`)."
+        },
+        {
+          "tipo": "slot",
+          "nome": "input-left",
+          "status": "quebra",
+          "motivo": "Use a prop `icon`."
+        }
+      ]
+    },
+    "bds-skeleton": {
+      "uai": "uai-skeleton",
+      "diferencas": []
+    },
+    "bds-slider": {
+      "uai": "uai-slider",
+      "diferencas": [
+        {
+          "tipo": "payload",
+          "nome": "bdsChange",
+          "status": "quebra",
+          "motivo": "Sem `options`, o `detail` é o número (ou `[início, fim]` no range); o legado sempre emitia `{ value, name }`."
+        }
+      ]
+    },
+    "bds-step": {
+      "uai": "uai-step",
+      "diferencas": [
+        {
+          "tipo": "slot",
+          "nome": "",
+          "status": "restaurar",
+          "motivo": "Slot padrão legado removido; deve voltar como alias de `heading`."
+        }
+      ]
+    },
+    "bds-stepper": {
+      "uai": "uai-stepper",
+      "diferencas": []
+    },
+    "bds-switch": {
+      "uai": "uai-switch",
+      "diferencas": []
+    },
+    "bds-tab-group": {
+      "uai": "uai-tab-group",
+      "diferencas": []
+    },
+    "bds-tab-item": {
+      "uai": "uai-tab-item",
+      "eventos": {
+        "tabDisabled": "uaiDisabled"
+      },
+      "diferencas": []
+    },
+    "bds-table": {
+      "uai": "uai-table",
+      "diferencas": [
+        {
+          "tipo": "prop",
+          "nome": "collapse",
+          "status": "quebra",
+          "motivo": "Sem linhas expansíveis no `uai-table`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "denseTable",
+          "status": "quebra",
+          "motivo": "Sem modo denso; use `size` (`default`, `large`)."
+        },
+        {
+          "tipo": "prop",
+          "nome": "scrollable",
+          "status": "quebra",
+          "motivo": "A rolagem horizontal já é sempre ativa."
+        }
+      ]
+    },
+    "bds-table-body": {
+      "uai": "uai-table-body",
+      "diferencas": []
+    },
+    "bds-table-cell": {
+      "uai": "uai-table-cell",
+      "diferencas": [
+        {
+          "tipo": "prop",
+          "nome": "sortable",
+          "status": "quebra",
+          "motivo": "A ordenação fica no `uai-table-th` (`sortable`, `sortDirection`)."
+        },
+        {
+          "tipo": "prop",
+          "nome": "type",
+          "status": "quebra",
+          "motivo": "Componha o conteúdo no slot (`uai-chip-tag`, `uai-icon-button`…)."
+        }
+      ]
+    },
+    "bds-table-header": {
+      "uai": "uai-table-header",
+      "diferencas": []
+    },
+    "bds-table-row": {
+      "uai": "uai-table-row",
+      "diferencas": [
+        {
+          "tipo": "prop",
+          "nome": "bodyCollapse",
+          "status": "quebra",
+          "motivo": "Sem linhas expansíveis no `uai-table`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "dataTarget",
+          "status": "quebra",
+          "motivo": "Sem linhas expansíveis no `uai-table`."
+        }
+      ]
+    },
+    "bds-table-th": {
+      "uai": "uai-table-th",
+      "diferencas": [
+        {
+          "tipo": "prop",
+          "nome": "arrow",
+          "status": "quebra",
+          "motivo": "Use `sortDirection` (`none`, `ascending`, `descending`)."
+        }
+      ]
+    },
+    "bds-theme-provider": {
+      "uai": "uai-theme-provider",
+      "diferencas": []
+    },
+    "bds-toast": {
+      "uai": "uai-toast",
+      "eventos": {
+        "toastButtonClick": "uaiToastAction"
+      },
+      "diferencas": [
+        {
+          "tipo": "prop",
+          "nome": "toastTitle",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated apontando para `heading`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "toastText",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated apontando para `message`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "buttonText",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated apontando para `actionLabel`."
+        },
+        {
+          "tipo": "prop",
+          "nome": "actionType",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated."
+        },
+        {
+          "tipo": "prop",
+          "nome": "buttonAction",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated."
+        },
+        {
+          "tipo": "prop",
+          "nome": "icon",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated."
+        },
+        {
+          "tipo": "prop",
+          "nome": "show",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated. Conflita com o método `show()` e exige decidir o nome."
+        },
+        {
+          "tipo": "prop",
+          "nome": "hide",
+          "status": "restaurar",
+          "motivo": "Prop legada removida; deve voltar como deprecated."
+        },
+        {
+          "tipo": "payload",
+          "nome": "toastButtonClick",
+          "status": "quebra",
+          "motivo": "O legado emitia o elemento; o `detail` fica vazio (use `event.target`)."
+        },
+        {
+          "tipo": "metodo",
+          "nome": "create",
+          "status": "quebra",
+          "motivo": "Use `show(options)`."
+        }
+      ]
+    },
+    "bds-toast-container": {
+      "uai": "uai-toast-container",
+      "diferencas": []
+    },
+    "bds-tooltip": {
+      "uai": "uai-tooltip",
+      "diferencas": []
+    },
+    "bds-typo": {
+      "uai": "uai-typo",
+      "diferencas": []
+    }
+  }
+}
