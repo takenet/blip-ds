@@ -7,6 +7,7 @@ export default {
   component: UaiNavbar,
   subcomponents: { UaiNavbarContent },
   parameters: {
+    layout: 'padded',
     docs: {
       page: DocumentationTemplate,
     },
