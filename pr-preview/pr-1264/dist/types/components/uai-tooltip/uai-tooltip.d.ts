@@ -44,7 +44,6 @@ export declare class UaiTooltip {
     maxWidthChanged(): void;
     disabledChanged(): void;
     componentDidRender(): void;
-    connectedCallback(): void;
     disconnectedCallback(): void;
     /** Lays the layer over the wrapped element, in viewport coordinates: the tip keeps its place around it. */
     private place;
@@ -61,6 +60,10 @@ export declare class UaiTooltip {
      * is (no transition, reduced motion, hidden before it was painted).
      */
     private closeLayerAfterFade;
+    /**
+     * Escape closes the tooltip first and is used up there, as the top overlay (the same rule as UaiOverlay): a modal or
+     * overlay below it closes on the next Escape.
+     */
     private onDocumentKeyDown;
     componentWillLoad(): void;
     private setVisibility;
