@@ -1,0 +1,337 @@
+import { Host, h } from "@stencil/core";
+import { warnLegacyValue } from "../../utils/deprecation";
+import { supportsPopover } from "../../utils/uai-overlay";
+const POSITIONS = [
+    'top-center',
+    'top-left',
+    'top-right',
+    'left-center',
+    'left-top',
+    'left-bottom',
+    'bottom-center',
+    'bottom-right',
+    'bottom-left',
+    'right-center',
+    'right-top',
+    'right-bottom',
+];
+let tooltipIds = 0;
+const formatText = (text) => (text ? text.replace(/<br>/gi, '\r\n') : '');
+/**
+ * Short supplementary text shown on hover or keyboard focus of the wrapped element.
+ * Use for brief hints; pair with UaiThemeProvider; avoid essential information or interactive content.
+ *
+ * The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
+ * wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
+ *
+ * @slot - The element that triggers the tooltip.
+ * @part tip - The floating tooltip container.
+ */
+export class UaiTooltip {
+    constructor() {
+        this.isVisible = false;
+        this.tipId = `uai-tooltip-${++tooltipIds}`;
+        this.popover = supportsPopover();
+        this.frame = 0;
+        this.following = false;
+        /** Tooltip text; <br> breaks the line. Use short hints; pair with the wrapped element; avoid essential information. */
+        this.tooltipText = 'Tooltip';
+        /** Prevents the tooltip from showing. Use when the wrapped element is unavailable; pair with explanatory text elsewhere. */
+        this.disabled = false;
+        /** Placement relative to the wrapped element. Use the side with free space; avoid covering related content. */
+        this.position = 'left-center';
+        /** Maximum tooltip width as a CSS length. Defaults to the width/tooltip token; use for long text; avoid widths narrower than the content needs. */
+        this.maxWidth = null;
+        /** Test selector on the trigger wrapper. Use for automation; pair with semantic queries. Avoid styling by it. */
+        this.dataTest = null;
+        /** Lays the layer over the wrapped element, in viewport coordinates: the tip keeps its place around it. */
+        this.place = () => {
+            if (!this.wrapper || !this.layer)
+                return;
+            const box = this.wrapper.getBoundingClientRect();
+            const style = this.layer.style;
+            style.top = `${box.top}px`;
+            style.left = `${box.left}px`;
+            style.width = `${box.width}px`;
+            style.height = `${box.height}px`;
+        };
+        this.schedule = () => {
+            cancelAnimationFrame(this.frame);
+            this.frame = requestAnimationFrame(this.place);
+        };
+        this.onKeyDown = (event) => {
+            if (event.key === 'Escape' && this.isVisible)
+                this.isVisible = false;
+        };
+    }
+    /** Shows the tooltip. Use for imperative control; pair with invisible. Avoid calling it while disabled. */
+    async visible() {
+        this.isVisible = true;
+    }
+    /** Hides the tooltip. Use for imperative control; pair with visible. Avoid leaving it open after the task ends. */
+    async invisible() {
+        this.isVisible = false;
+    }
+    tooltipTextChanged() {
+        this.textVerify = formatText(this.tooltipText);
+    }
+    maxWidthChanged() {
+        this.maxWidthTooltip = this.maxWidth;
+    }
+    disabledChanged() {
+        if (this.disabled)
+            this.isVisible = false;
+    }
+    isVisibleChanged(visible) {
+        if (visible)
+            this.openLayer();
+        else
+            this.closeLayerAfterFade();
+    }
+    disconnectedCallback() {
+        this.follow(false);
+        this.closeLayer();
+    }
+    /** While shown, the layer follows the wrapped element through any scroll and resize. */
+    follow(active) {
+        if (active === this.following || typeof window === 'undefined')
+            return;
+        this.following = active;
+        const method = active ? 'addEventListener' : 'removeEventListener';
+        window[method]('scroll', this.schedule, { capture: true, passive: true });
+        window[method]('resize', this.schedule, { passive: true });
+        if (!active)
+            cancelAnimationFrame(this.frame);
+    }
+    openLayer() {
+        if (!this.layer)
+            return;
+        this.place();
+        if (this.popover && !this.layer.matches(':popover-open'))
+            this.layer.showPopover();
+        this.follow(true);
+    }
+    closeLayer() {
+        var _a;
+        if (this.popover && ((_a = this.layer) === null || _a === void 0 ? void 0 : _a.matches(':popover-open')))
+            this.layer.hidePopover();
+    }
+    /** The tip fades out before the layer leaves the top layer (at once without a transition). */
+    closeLayerAfterFade() {
+        this.follow(false);
+        const tip = this.tip;
+        const duration = tip && typeof getComputedStyle === 'function' ? parseFloat(getComputedStyle(tip).transitionDuration) : 0;
+        if (!tip || !duration) {
+            this.closeLayer();
+            return;
+        }
+        const done = (event) => {
+            if (event.target !== tip)
+                return;
+            tip.removeEventListener('transitionend', done);
+            if (!this.isVisible)
+                this.closeLayer();
+        };
+        tip.addEventListener('transitionend', done);
+    }
+    componentWillLoad() {
+        this.textVerify = formatText(this.tooltipText);
+        this.maxWidthTooltip = this.maxWidth;
+    }
+    setVisibility(value) {
+        this.isVisible = this.disabled ? false : value;
+    }
+    render() {
+        const position = POSITIONS.find((candidate) => candidate === this.position) || 'left-center';
+        if (position !== this.position)
+            warnLegacyValue('uai-tooltip', 'position', this.position, position);
+        return (h(Host, { key: '89a005dba8dafd0223c6054f02a885629c12a295' }, h("div", { key: '0c6c5f9e27ffcda48c74423e1ea8986d45e746af', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, h("div", { key: 'ee8706332c47c9ff386ce5156f031c34a7f76f60', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), onKeyDown: this.onKeyDown, "data-test": this.dataTest, "aria-describedby": this.tipId }, h("slot", { key: '2bf290aedf77cada79315cddd010993446800554' })), h("div", { key: 'ecbd3693067b7be0aa61ea57a57a43281593b1ac', class: "tooltip__layer", popover: this.popover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, h("div", { key: 'd601c62b9495b014f4318fd8b22e97a28ac21c3d', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
+                tooltip__tip: true,
+                [`tooltip__tip--${position}`]: true,
+                'tooltip__tip--visible': this.isVisible,
+            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: 'd33d8a100fe1adaebfaf93104084ee77965a19df', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
+    }
+    static get is() { return "uai-tooltip"; }
+    static get encapsulation() { return "shadow"; }
+    static get originalStyleUrls() {
+        return {
+            "$": ["uai-tooltip.scss"]
+        };
+    }
+    static get styleUrls() {
+        return {
+            "$": ["uai-tooltip.css"]
+        };
+    }
+    static get properties() {
+        return {
+            "tooltipText": {
+                "type": "string",
+                "mutable": true,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "Tooltip text; <br> breaks the line. Use short hints; pair with the wrapped element; avoid essential information."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "tooltip-text",
+                "defaultValue": "'Tooltip'"
+            },
+            "disabled": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Prevents the tooltip from showing. Use when the wrapped element is unavailable; pair with explanatory text elsewhere."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "disabled",
+                "defaultValue": "false"
+            },
+            "position": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "UaiTooltipPositionType",
+                    "resolved": "\"bottom-center\" | \"bottom-left\" | \"bottom-right\" | \"left-bottom\" | \"left-center\" | \"left-top\" | \"right-bottom\" | \"right-center\" | \"right-top\" | \"top-center\" | \"top-left\" | \"top-right\"",
+                    "references": {
+                        "UaiTooltipPositionType": {
+                            "location": "local",
+                            "path": "/home/runner/work/blip-ds/blip-ds/src/components/uai-tooltip/uai-tooltip.tsx",
+                            "id": "src/components/uai-tooltip/uai-tooltip.tsx::UaiTooltipPositionType"
+                        }
+                    }
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "Placement relative to the wrapped element. Use the side with free space; avoid covering related content."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "position",
+                "defaultValue": "'left-center'"
+            },
+            "maxWidth": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Maximum tooltip width as a CSS length. Defaults to the width/tooltip token; use for long text; avoid widths narrower than the content needs."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "max-width",
+                "defaultValue": "null"
+            },
+            "dataTest": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Test selector on the trigger wrapper. Use for automation; pair with semantic queries. Avoid styling by it."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "data-test",
+                "defaultValue": "null"
+            }
+        };
+    }
+    static get states() {
+        return {
+            "isVisible": {},
+            "textVerify": {},
+            "maxWidthTooltip": {}
+        };
+    }
+    static get methods() {
+        return {
+            "visible": {
+                "complexType": {
+                    "signature": "() => Promise<void>",
+                    "parameters": [],
+                    "references": {
+                        "Promise": {
+                            "location": "global",
+                            "id": "global::Promise"
+                        }
+                    },
+                    "return": "Promise<void>"
+                },
+                "docs": {
+                    "text": "Shows the tooltip. Use for imperative control; pair with invisible. Avoid calling it while disabled.",
+                    "tags": []
+                }
+            },
+            "invisible": {
+                "complexType": {
+                    "signature": "() => Promise<void>",
+                    "parameters": [],
+                    "references": {
+                        "Promise": {
+                            "location": "global",
+                            "id": "global::Promise"
+                        }
+                    },
+                    "return": "Promise<void>"
+                },
+                "docs": {
+                    "text": "Hides the tooltip. Use for imperative control; pair with visible. Avoid leaving it open after the task ends.",
+                    "tags": []
+                }
+            }
+        };
+    }
+    static get elementRef() { return "el"; }
+    static get watchers() {
+        return [{
+                "propName": "tooltipText",
+                "methodName": "tooltipTextChanged"
+            }, {
+                "propName": "maxWidth",
+                "methodName": "maxWidthChanged"
+            }, {
+                "propName": "disabled",
+                "methodName": "disabledChanged"
+            }, {
+                "propName": "isVisible",
+                "methodName": "isVisibleChanged"
+            }];
+    }
+}
