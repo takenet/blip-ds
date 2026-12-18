@@ -2460,9 +2460,15 @@
           "name": "In Scrolling Container",
           "snippet": "const InScrollingContainer = () => (\n  <div\n    data-test=\"scrolling-container\"\n    style={{\n      overflowY: 'auto',\n      width: 'var(--uai-spacing-5xl)',\n      height: 'var(--uai-spacing-9xl)',\n      border: 'var(--uai-border-width-default) solid var(--uai-border-default)',\n    }}\n  >\n    <UaiTooltip position=\"right-center\" tooltipText=\"Fora do contêiner\" ref={(el) => el?.visible()}>\n      <UaiIcon name=\"home\" />\n    </UaiTooltip>\n  </div>\n);",
           "description": "Inside a container that scrolls (`overflow`), as the icons of a side menu on its rail: the tip opens in the top layer\nand is not cut by the container (SOLFAC-292)."
+        },
+        {
+          "id": "uai-components-tooltip--in-scrolling-modal",
+          "name": "In Scrolling Modal",
+          "snippet": "const InScrollingModal = () => (\n  <UaiModal open heading=\"Rolagem dentro do modal\">\n    <UaiTooltip position=\"right-center\" tooltipText=\"Segue o gatilho\" ref={(el) => el?.visible()}>\n      <UaiIcon name=\"home\" />\n    </UaiTooltip>\n    {Array.from({ length: 40 }, (_, index) => (\n      <UaiTypo key={index} variant=\"body-base\">\n        Conteúdo do modal para rolar, linha {index + 1}.\n      </UaiTypo>\n    ))}\n  </UaiModal>\n);",
+          "description": "Inside an open modal whose body scrolls: the tip follows its trigger when the body scrolls inside the modal's shadow\nroot (SOLFAC-292)."
         }
       ],
-      "import": "import { UaiButton, UaiIcon, UaiThemeProvider, UaiTooltip } from 'blip-ds-react';"
+      "import": "import { UaiButton, UaiIcon, UaiModal, UaiThemeProvider, UaiTooltip, UaiTypo } from 'blip-ds-react';"
     },
     "uai-components-typo": {
       "id": "uai-components-typo",
@@ -4688,6 +4694,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 2107
+    "durationMs": 2342
   }
 }

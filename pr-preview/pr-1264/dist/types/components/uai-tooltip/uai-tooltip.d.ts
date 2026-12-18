@@ -20,7 +20,12 @@ export declare class UaiTooltip {
     private layer?;
     private tip?;
     private frame;
-    private following;
+    /** Whether the layer is open (in the top layer, or shown where the Popover API is missing). */
+    private layerOpen;
+    /** The wrapped element's box the layer was last laid over. */
+    private placed?;
+    /** Bumped by every open and close: a fade-out that ends after the tooltip reopened does not close it. */
+    private closing;
     /** Tooltip text; <br> breaks the line. Use short hints; pair with the wrapped element; avoid essential information. */
     tooltipText: string;
     /** Prevents the tooltip from showing. Use when the wrapped element is unavailable; pair with explanatory text elsewhere. */
@@ -38,17 +43,25 @@ export declare class UaiTooltip {
     tooltipTextChanged(): void;
     maxWidthChanged(): void;
     disabledChanged(): void;
-    isVisibleChanged(visible: boolean): void;
+    componentDidRender(): void;
+    connectedCallback(): void;
     disconnectedCallback(): void;
     /** Lays the layer over the wrapped element, in viewport coordinates: the tip keeps its place around it. */
     private place;
-    private schedule;
-    /** While shown, the layer follows the wrapped element through any scroll and resize. */
+    /**
+     * While shown, the layer follows the wrapped element on every frame: a scroll anywhere (also inside a shadow root, as
+     * a uai-modal's body, whose scroll does not reach the window), a resize, a reflow or an animation that moves it (a
+     * modal opening). It only reads the element's box and writes when it moved; it stops when the tooltip closes.
+     */
     private follow;
     private openLayer;
     private closeLayer;
-    /** The tip fades out before the layer leaves the top layer (at once without a transition). */
+    /**
+     * The tip fades out before the layer closes: after the fade that is running ends (or is cancelled), at once when none
+     * is (no transition, reduced motion, hidden before it was painted).
+     */
     private closeLayerAfterFade;
+    private onDocumentKeyDown;
     componentWillLoad(): void;
     private setVisibility;
     private onKeyDown;
