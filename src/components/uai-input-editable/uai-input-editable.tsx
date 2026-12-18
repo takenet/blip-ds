@@ -1,6 +1,5 @@
 import {
   AttachInternals,
-  Build,
   Component,
   Element,
   Event,
@@ -319,7 +318,7 @@ export class UaiInputEditable {
     if (this.expand !== undefined && this.expand !== null) {
       warnDeprecated(TAG, 'expand', 'The field takes the width of its container.');
     }
-    if (Build.isDev && !this.label && !this.ariaLabel) {
+    if (!this.label && !this.ariaLabel) {
       warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
     }
   }

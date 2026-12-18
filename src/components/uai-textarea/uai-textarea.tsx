@@ -1,6 +1,5 @@
 import {
   AttachInternals,
-  Build,
   Component,
   Element,
   Event,
@@ -513,7 +512,7 @@ export class UaiTextarea {
     for (const [prop, value, hint] of legacyProps) {
       if (value !== undefined && value !== null) warnDeprecated(TAG, prop, hint);
     }
-    if (Build.isDev && !this.label && !this.ariaLabel) {
+    if (!this.label && !this.ariaLabel) {
       warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
     }
   }
