@@ -4685,6 +4685,10 @@ export namespace Components {
          */
         "arrow"?: boolean;
         /**
+          * @deprecated Use loading instead. Legacy alias of loading kept from bds-button. Use only while migrating; pair with nothing; avoid in new code: true also shows the spinner and blocks uaiClick.
+         */
+        "bdsLoading"?: boolean;
+        /**
           * @deprecated The spinner follows the button variant and color. This prop has no effect.
          */
         "bdsLoadingColor"?: colorsVariants;
@@ -4790,7 +4794,7 @@ export namespace Components {
          */
         "setVariant": (variant: UaiButtonVariant) => Promise<void>;
         /**
-          * Size of the button. Can be one of: 'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`).
+          * Size of the button. Can be one of: 'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`). The legacy bds-button values are deprecated and still accepted with a warning: 'tall' renders 'large' and 'standard' renders 'medium'.
           * @default 'medium'
          */
         "size"?: UaiButtonSize;
@@ -4810,7 +4814,7 @@ export namespace Components {
          */
         "typeIcon": UaiButtonIconType;
         /**
-          * Visual style of the button. Can be one of: 'solid', 'outline', 'text'.
+          * Visual style of the button. Can be one of: 'solid', 'outline', 'text'. The legacy bds-button values are deprecated and still accepted with a warning, mapped to their current pair: 'primary' (solid primary), 'secondary' and 'secondary--white' (outline content), 'tertiary' and 'ghost' (text content), 'delete' (solid negative), 'dashed' (outline content) and 'facebook' (outline). An explicit color wins over the mapped one.
           * @default 'solid'
          */
         "variant"?: UaiButtonVariant;
@@ -17808,6 +17812,10 @@ declare namespace LocalJSX {
          */
         "arrow"?: boolean;
         /**
+          * @deprecated Use loading instead. Legacy alias of loading kept from bds-button. Use only while migrating; pair with nothing; avoid in new code: true also shows the spinner and blocks uaiClick.
+         */
+        "bdsLoading"?: boolean;
+        /**
           * @deprecated The spinner follows the button variant and color. This prop has no effect.
          */
         "bdsLoadingColor"?: colorsVariants;
@@ -17889,7 +17897,7 @@ declare namespace LocalJSX {
          */
         "rel"?: string;
         /**
-          * Size of the button. Can be one of: 'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`).
+          * Size of the button. Can be one of: 'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`). The legacy bds-button values are deprecated and still accepted with a warning: 'tall' renders 'large' and 'standard' renders 'medium'.
           * @default 'medium'
          */
         "size"?: UaiButtonSize;
@@ -17909,7 +17917,7 @@ declare namespace LocalJSX {
          */
         "typeIcon"?: UaiButtonIconType;
         /**
-          * Visual style of the button. Can be one of: 'solid', 'outline', 'text'.
+          * Visual style of the button. Can be one of: 'solid', 'outline', 'text'. The legacy bds-button values are deprecated and still accepted with a warning, mapped to their current pair: 'primary' (solid primary), 'secondary' and 'secondary--white' (outline content), 'tertiary' and 'ghost' (text content), 'delete' (solid negative), 'dashed' (outline content) and 'facebook' (outline). An explicit color wins over the mapped one.
           * @default 'solid'
          */
         "variant"?: UaiButtonVariant;
@@ -23625,6 +23633,7 @@ declare namespace LocalJSX {
         "iconTheme": UaiButtonIconTheme;
         "typeIcon": UaiButtonIconType;
         "loading": boolean;
+        "bdsLoading": boolean;
         "bdsLoadingVariant": LoadingSpinnerVariant;
         "bdsLoadingColor": colorsVariants;
         "ariaLabel": string;

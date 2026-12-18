@@ -29,6 +29,23 @@ const ICON_SIZE: Record<UaiButtonSize, IconSize> = {
   large: 'medium',
 };
 
+// Legacy bds-button values, mapped to the closest current pair (migration guide, table 3.1).
+const LEGACY_VARIANTS: Record<string, { variant: UaiButtonVariant; color?: UaiButtonColor }> = {
+  primary: { variant: 'solid', color: 'primary' },
+  secondary: { variant: 'outline', color: 'content' },
+  'secondary--white': { variant: 'outline', color: 'content' },
+  tertiary: { variant: 'text', color: 'content' },
+  ghost: { variant: 'text', color: 'content' },
+  dashed: { variant: 'outline', color: 'content' },
+  facebook: { variant: 'outline' },
+  delete: { variant: 'solid', color: 'negative' },
+};
+
+const LEGACY_SIZES: Record<string, UaiButtonSize> = {
+  tall: 'large',
+  standard: 'medium',
+};
+
 const supported = <T extends string>(prop: string, value: string, allowed: T[], fallback: T): T => {
   if ((allowed as string[]).includes(value)) return value as T;
   warnLegacyValue('uai-button', prop, value, fallback);
@@ -102,12 +119,16 @@ export class UaiButton {
   /**
    * Size of the button. Can be one of:
    * 'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`).
+   * The legacy bds-button values are deprecated and still accepted with a warning: 'tall' renders 'large' and 'standard' renders 'medium'.
    */
   @Prop({ mutable: true }) size?: UaiButtonSize = 'medium';
 
   /**
    * Visual style of the button. Can be one of:
    * 'solid', 'outline', 'text'.
+   * The legacy bds-button values are deprecated and still accepted with a warning, mapped to their current pair:
+   * 'primary' (solid primary), 'secondary' and 'secondary--white' (outline content), 'tertiary' and 'ghost' (text content),
+   * 'delete' (solid negative), 'dashed' (outline content) and 'facebook' (outline). An explicit color wins over the mapped one.
    */
   @Prop({ mutable: true }) variant?: UaiButtonVariant = 'solid';
 
@@ -171,6 +192,13 @@ export class UaiButton {
    * If true, shows a loading spinner and blocks uaiClick.
    */
   @Prop() loading?: boolean = false;
+
+  /**
+   * @deprecated Use loading instead.
+   * Legacy alias of loading kept from bds-button. Use only while migrating; pair with nothing; avoid in new code: true
+   * also shows the spinner and blocks uaiClick.
+   */
+  @Prop() bdsLoading?: boolean;
 
   /**
    * @deprecated The spinner follows the button variant and color. This prop has no effect.
@@ -272,12 +300,24 @@ export class UaiButton {
     this.variant = variant;
   }
 
+  /** Whether the consumer chose a color; a legacy variant only sets the color when it did not. */
+  private colorIsExplicit = false;
+
+  @Watch('color')
+  protected colorChanged(): void {
+    this.colorIsExplicit = true;
+  }
+
   @Watch('groupIcon')
+  @Watch('bdsLoading')
   @Watch('bdsLoadingVariant')
   @Watch('bdsLoadingColor')
   protected warnDeprecated(): void {
     if (this.groupIcon !== undefined) {
       warnDeprecated('uai-button', 'groupIcon', 'Put the left icon and the label together in the default slot.');
+    }
+    if (this.bdsLoading !== undefined) {
+      warnDeprecated('uai-button', 'bdsLoading', 'Use "loading" instead.');
     }
     if (this.bdsLoadingVariant !== undefined) {
       warnDeprecated('uai-button', 'bdsLoadingVariant');
@@ -288,6 +328,7 @@ export class UaiButton {
   }
 
   componentWillLoad(): void {
+    this.colorIsExplicit = this.el.hasAttribute('color') || (this.color != null && this.color !== 'primary');
     this.warnDeprecated();
     this.updateHasLabel();
   }
@@ -322,6 +363,31 @@ export class UaiButton {
     button.ariaControlsElements = controlled.length ? controlled : null;
   }
 
+  private get isLoading(): boolean {
+    return !!(this.loading || this.bdsLoading);
+  }
+
+  /** Current variant and color; a legacy bds-button variant maps to its pair, and an explicit color wins. */
+  private resolveVariantAndColor(): { variant: UaiButtonVariant; color: UaiButtonColor } {
+    const color = supported('color', this.color, COLORS, 'primary');
+    const raw = String(this.variant ?? 'solid');
+    if ((VARIANTS as string[]).includes(raw)) return { variant: raw as UaiButtonVariant, color };
+    const legacy = LEGACY_VARIANTS[raw];
+    if (!legacy) return { variant: supported('variant', raw, VARIANTS, 'solid'), color };
+    const mappedColor = this.colorIsExplicit ? color : legacy.color || color;
+    warnLegacyValue('uai-button', 'variant', raw, `variant="${legacy.variant}" color="${mappedColor}"`);
+    return { variant: legacy.variant, color: mappedColor };
+  }
+
+  /** Current size; a legacy bds-button size maps to its equivalent. */
+  private resolveSize(): UaiButtonSize {
+    const raw = String(this.size ?? 'medium');
+    const legacy = LEGACY_SIZES[raw];
+    if (!legacy) return supported('size', raw, SIZES, 'medium');
+    warnLegacyValue('uai-button', 'size', raw, legacy);
+    return legacy;
+  }
+
   private updateHasLabel = (): void => {
     this.hasLabel = Array.from(this.el.childNodes).some((node) =>
       node.nodeType === Node.ELEMENT_NODE ? true : node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== '',
@@ -329,7 +395,7 @@ export class UaiButton {
   };
 
   private handleClick = (ev: MouseEvent): void => {
-    if (this.disabled || this.loading) {
+    if (this.disabled || this.isLoading) {
       ev.preventDefault();
       ev.stopPropagation();
       return;
@@ -379,9 +445,9 @@ export class UaiButton {
   }
 
   render(): HTMLElement {
-    const variant = supported('variant', this.variant, VARIANTS, 'solid');
-    const color = supported('color', this.color, COLORS, 'primary');
-    const size = supported('size', this.size, SIZES, 'medium');
+    const { variant, color } = this.resolveVariantAndColor();
+    const size = this.resolveSize();
+    const loading = this.isLoading;
     const justify = supported('justifyContent', this.justifyContent, JUSTIFY, 'center');
 
     const leftIconName = this.icon || this.iconLeft;
@@ -392,12 +458,12 @@ export class UaiButton {
       warnOnce('uai-button', 'icon-only-accessible-name', 'Icon-only buttons require an aria-label.');
     }
 
-    const left = this.loading ? (
+    const left = loading ? (
       <span class="button__spinner" aria-hidden="true"></span>
     ) : leftIconName ? (
       this.renderIcon(leftIconName, size, 'left')
     ) : null;
-    const right = rightIconName && !(iconOnly && this.loading) ? this.renderIcon(rightIconName, size, 'right') : null;
+    const right = rightIconName && !(iconOnly && loading) ? this.renderIcon(rightIconName, size, 'right') : null;
     const label = (
       <span class={{ button__label: true, 'button__label--hidden': !this.hasLabel }}>
         <uai-typo
@@ -422,7 +488,7 @@ export class UaiButton {
       [`button--position-${this.direction}-${this.position}`]: !!this.position,
       'button--icon-only': iconOnly,
       'button--active': !!this.active,
-      'button--loading': this.loading,
+      'button--loading': loading,
     };
     const content = [
       grouped ? (
@@ -442,7 +508,7 @@ export class UaiButton {
 
     if (this.href) {
       // A link: no address while disabled or loading (it does not navigate, and says so).
-      const inactive = this.disabled || this.loading;
+      const inactive = this.disabled || loading;
       const rel = linkRel(this.target, this.rel);
       return (
         <Host class={host}>
@@ -454,7 +520,7 @@ export class UaiButton {
             rel={inactive ? undefined : rel}
             role={inactive ? 'link' : undefined}
             aria-disabled={inactive ? 'true' : undefined}
-            aria-busy={this.loading ? 'true' : undefined}
+            aria-busy={loading ? 'true' : undefined}
             aria-label={this.ariaLabel || undefined}
             data-test={this.dataTest}
             onClick={this.handleClick}
@@ -472,8 +538,8 @@ export class UaiButton {
           part="button"
           type="button"
           disabled={this.disabled}
-          aria-disabled={this.loading ? 'true' : undefined}
-          aria-busy={this.loading ? 'true' : undefined}
+          aria-disabled={loading ? 'true' : undefined}
+          aria-busy={loading ? 'true' : undefined}
           aria-label={this.ariaLabel || undefined}
           aria-expanded={this.ariaExpanded}
           aria-haspopup={this.ariaHaspopup || undefined}

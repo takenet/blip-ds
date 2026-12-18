@@ -1,5 +1,6 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { UaiButton } from '../uai-button';
+import { resetDeprecationWarnings } from '../../../utils/deprecation';
 
 const render = (html: string) => newSpecPage({ components: [UaiButton], html });
 
@@ -9,6 +10,7 @@ describe('uai-button', () => {
   let warn: jest.SpyInstance;
 
   beforeEach(() => {
+    resetDeprecationWarnings();
     warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
   });
 
@@ -79,11 +81,9 @@ describe('uai-button', () => {
     });
 
     it.each([
-      ['variant', 'primary', 'button--solid'],
-      ['variant', 'ghost', 'button--solid'],
       ['color', 'brand', 'button--color-primary'],
-      ['size', 'standard', 'button--size-medium'],
-      ['size', 'tall', 'button--size-medium'],
+      ['variant', 'raised', 'button--solid'],
+      ['size', 'huge', 'button--size-medium'],
     ])('falls back to the default when %s="%s" is not supported', async (prop, value, expectedClass) => {
       const page = await render(`<uai-button ${prop}="${value}">Save</uai-button>`);
 
@@ -324,6 +324,28 @@ describe('uai-button', () => {
       expect(warn).toHaveBeenCalledWith(expect.stringContaining(`"${prop}" is deprecated`));
     });
 
+    it('accepts bdsLoading as an alias of loading: spinner, aria-busy and no uaiClick', async () => {
+      const page = await render(`<uai-button bds-loading>Save</uai-button>`);
+      const click = jest.fn();
+      page.root.addEventListener('uaiClick', click);
+      const button = innerButton(page);
+
+      expect(button).toHaveClass('button--loading');
+      expect(button.getAttribute('aria-busy')).toBe('true');
+      expect(page.root.shadowRoot.querySelector('.button__spinner')).not.toBeNull();
+      button.click();
+      expect(click).not.toHaveBeenCalled();
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('"bdsLoading" is deprecated. Use "loading" instead.'));
+    });
+
+    it('stops loading when bdsLoading turns false', async () => {
+      const page = await render(`<uai-button bds-loading>Save</uai-button>`);
+      page.root.bdsLoading = false;
+      await page.waitForChanges();
+
+      expect(innerButton(page)).not.toHaveClass('button--loading');
+    });
+
     it('keeps the left icon with the label when groupIcon is set with space-between', async () => {
       const page = await render(
         `<uai-button group-icon justify-content="space-between" icon-left="edit" icon-right="arrow-right">Save</uai-button>`,
@@ -332,6 +354,83 @@ describe('uai-button', () => {
 
       expect(group.querySelector('.button__icon--left')).not.toBeNull();
       expect(group.querySelector('.button__label')).not.toBeNull();
+    });
+  });
+
+  describe('legacy bds-button values', () => {
+    it.each([
+      ['primary', 'solid', 'primary'],
+      ['secondary', 'outline', 'content'],
+      ['secondary--white', 'outline', 'content'],
+      ['tertiary', 'text', 'content'],
+      ['ghost', 'text', 'content'],
+      ['delete', 'solid', 'negative'],
+    ])('maps variant="%s" to variant %s and color %s with a warning', async (legacy, variant, color) => {
+      const page = await render(`<uai-button variant="${legacy}">Save</uai-button>`);
+      const button = innerButton(page);
+
+      expect(button).toHaveClasses([`button--${variant}`, `button--color-${color}`]);
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining(`Unsupported variant "${legacy}". Using "variant="${variant}" color="${color}""`),
+      );
+    });
+
+    it.each([
+      ['delete', 'positive'],
+      ['secondary', 'primary'],
+      ['ghost', 'negative'],
+    ])('keeps an explicit color over the one mapped from variant="%s"', async (legacy, color) => {
+      const page = await render(`<uai-button variant="${legacy}" color="${color}">Save</uai-button>`);
+
+      expect(innerButton(page)).toHaveClass(`button--color-${color}`);
+    });
+
+    it('keeps an explicit color="primary" over the one mapped from variant="delete"', async () => {
+      const page = await render(`<uai-button variant="delete" color="primary">Delete</uai-button>`);
+
+      expect(innerButton(page)).toHaveClasses(['button--solid', 'button--color-primary']);
+    });
+
+    it('keeps a color set after load over the mapped one', async () => {
+      const page = await render(`<uai-button variant="ghost">Save</uai-button>`);
+      await page.root.setColor('positive');
+      await page.waitForChanges();
+
+      expect(innerButton(page)).toHaveClasses(['button--text', 'button--color-positive']);
+    });
+
+    it('maps a legacy variant set after load', async () => {
+      const page = await render(`<uai-button>Save</uai-button>`);
+      page.root.variant = 'delete' as never;
+      await page.waitForChanges();
+
+      expect(innerButton(page)).toHaveClasses(['button--solid', 'button--color-negative']);
+    });
+
+    it.each([
+      ['tall', 'large'],
+      ['standard', 'medium'],
+      ['short', 'short'],
+    ])('maps size="%s" to size %s', async (legacy, size) => {
+      const page = await render(`<uai-button size="${legacy}">Save</uai-button>`);
+
+      expect(innerButton(page)).toHaveClass(`button--size-${size}`);
+    });
+
+    it.each([
+      ['tall', 'large'],
+      ['standard', 'medium'],
+    ])('warns that size="%s" is legacy and names %s', async (legacy, size) => {
+      await render(`<uai-button size="${legacy}">Save</uai-button>`);
+
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining(`Unsupported size "${legacy}". Using "${size}"`));
+    });
+
+    it('does not change the current API: solid primary medium without warnings', async () => {
+      const page = await render(`<uai-button variant="outline" color="content" size="large">Save</uai-button>`);
+
+      expect(innerButton(page)).toHaveClasses(['button--outline', 'button--color-content', 'button--size-large']);
+      expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('Unsupported'));
     });
   });
 });

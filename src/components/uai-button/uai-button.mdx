@@ -116,13 +116,20 @@ A API é a mesma do `BdsButton`, com estas diferenças:
 | `BdsButton` | `UaiButton` |
 | --- | --- |
 | `onBdsClick` | `onUaiClick` (o `detail` traz o evento de clique nativo) |
-| `bdsLoading` | `loading` |
-| `variant` `primary`, `secondary`, `tertiary`, `ghost`, `delete`, `dashed`, `facebook`, `secondary--white` | Não aceitos: use `solid`, `outline` ou `text` com `color` |
-| `size` `tall`, `standard` | Não aceitos: use `large` ou `medium` |
+| `bdsLoading` | `loading` (`bdsLoading` continua aceito como alias deprecado, com aviso no console) |
+| `variant="primary"` | `variant="solid" color="primary"` |
+| `variant="secondary"`, `secondary--white` ou `dashed` | `variant="outline" color="content"` |
+| `variant="tertiary"` ou `ghost` | `variant="text" color="content"` |
+| `variant="delete"` | `variant="solid" color="negative"` |
+| `variant="facebook"` | `variant="outline"` |
+| `size="tall"`, `standard`, `short` | `size="large"`, `medium`, `short` |
 | — | `size="compact"` (24px) |
 | `bdsLoadingVariant`, `bdsLoadingColor`, `groupIcon` | Aceitos, mas deprecados (aviso no console) |
 
-Valores não aceitos caem no padrão e avisam no console.
+Os valores legados de `variant` e `size` continuam aceitos, deprecados: o botão renderiza o equivalente da tabela e avisa
+uma vez no console com o valor usado. Sem `color`, o valor legado de `variant` define a cor; com `color`, ela vence
+(`variant="delete" color="primary"` fica sólido e `primary`). Migre para os valores atuais. Valores desconhecidos caem no
+padrão (`solid`, `primary`, `medium`) e também avisam.
 
 ## Design
 
