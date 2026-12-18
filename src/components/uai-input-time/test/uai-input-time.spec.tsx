@@ -249,6 +249,47 @@ describe('uai-input-time', () => {
       expect(page.root).toHaveClass('uai-input-time--open');
     });
 
+    it('confirms the typed time with Enter instead of the highlighted option', async () => {
+      const page = await render(`<uai-input-time></uai-input-time>`);
+      await openByClick(page);
+
+      await type(page, '1437');
+      await key(page, 'Enter');
+
+      expect(page.root.value).toBe('14:37');
+      expect(native(page).value).toBe('14:37');
+      expect(page.root).not.toHaveClass('uai-input-time--open');
+    });
+
+    it('keeps an incomplete typed time on Enter and shows the error', async () => {
+      const page = await render(`<uai-input-time></uai-input-time>`);
+      await openByClick(page);
+
+      await type(page, '143');
+      await key(page, 'Enter');
+
+      expect(native(page).value).toBe('14:3');
+      expect(page.root.value).toBe('');
+      expect(page.root).not.toHaveClass('uai-input-time--open');
+      expect(message(page)).toBe('Informe um horário de 00:00 a 23:59.');
+    });
+
+    it('applies the highlighted option on Enter after the arrows, until the person types again', async () => {
+      const page = await render(`<uai-input-time></uai-input-time>`);
+      await openByClick(page);
+
+      await type(page, '1437');
+      await key(page, 'ArrowDown');
+      await key(page, 'Enter');
+      expect(page.root.value).toBe('15:00');
+      expect(page.root).toHaveClass('uai-input-time--open');
+
+      await type(page, '1612');
+      await key(page, 'Enter');
+      expect(page.root.value).toBe('16:12');
+      expect(page.root).not.toHaveClass('uai-input-time--open');
+    });
+
     it('disables the hours and minutes outside min and max', async () => {
       const page = await render(`<uai-input-time min="08:30" max="18:00"></uai-input-time>`);
       await openByClick(page);

@@ -60,6 +60,7 @@ Um horário de abertura controlado por estado, limitado por `min` e `max`, com v
 | O painel começa na hora e no minuto do `value`, marcados como selecionados | `test/uai-input-time.spec.tsx` |
 | A hora preenche o campo na hora e passa para os minutos; o minuto completa o `value`, emite `uaiChange` e fecha | `test/uai-input-time.spec.tsx` |
 | Setas para cima e para baixo andam na coluna ativa, para a esquerda e para a direita trocam de coluna, Enter escolhe, Esc e clique fora fecham | `test/uai-input-time.spec.tsx` |
+| Com o painel aberto, Enter confirma o horário digitado e fecha (horário incompleto mostra o erro); a opção destacada só vale depois de andar pelo painel com as setas, até a pessoa digitar de novo | `test/uai-input-time.spec.tsx` / `test/uai-input-time.e2e.ts` |
 | Horas e minutos fora de `min` e `max` aparecem desabilitados | `test/uai-input-time.spec.tsx` |
 | `minuteStep` define o intervalo dos minutos (padrão 5) | `test/uai-input-time.spec.tsx` |
 | Em `readonly` o painel não abre e o botão não aparece; em `disabled` nada abre | `test/uai-input-time.spec.tsx` |

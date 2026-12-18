@@ -77,6 +77,9 @@ export class UaiInputTime {
   private formControl?: UaiFormControl;
   private defaultValue = '';
   private typing = false;
+  // True after the arrows move through the open panel, until the person types again: only then Enter picks the
+  // highlighted option instead of confirming the typed time.
+  private navigated = false;
   private readonly inputId = `uai-input-time-${++instances}`;
 
   /**
@@ -442,6 +445,7 @@ export class UaiInputTime {
         ? (minutes.find((candidate) => !this.minuteDisabled(candidate)) ?? 0)
         : minutes.reduce((best, candidate) => (Math.abs(candidate - minute) < Math.abs(best - minute) ? candidate : best));
     this.activeColumn = 'hour';
+    this.navigated = false;
     this.isOpen = true;
   }
 
@@ -478,6 +482,13 @@ export class UaiInputTime {
     this.nativeInput?.focus();
   }
 
+  // Enter without moving through the panel keeps what was typed: a complete time stays, an incomplete one shows the
+  // error. The highlighted option never replaces typed digits.
+  private confirmTyped() {
+    this.closePanel();
+    this.showValidation(true);
+  }
+
   private moveActive(step: 1 | -1) {
     if (this.activeColumn === 'hour') {
       for (let hour = this.activeHour + step; hour >= 0 && hour < 24; hour += step) {
@@ -510,6 +521,7 @@ export class UaiInputTime {
     input.setSelectionRange?.(caret, caret);
 
     this.display = display;
+    this.navigated = false;
     this.typing = true;
     this.value = digitsToTime(digits);
     this.typing = false;
@@ -541,11 +553,15 @@ export class UaiInputTime {
         ArrowUp: () => this.moveActive(-1),
         ArrowRight: () => (this.activeColumn = 'minute'),
         ArrowLeft: () => (this.activeColumn = 'hour'),
-        Enter: () =>
-          this.activeColumn === 'hour' ? this.pickHour(this.activeHour) : this.pickMinute(this.activeMinute),
+        Enter: () => {
+          if (!this.navigated) return this.confirmTyped();
+          if (this.activeColumn === 'hour') this.pickHour(this.activeHour);
+          else this.pickMinute(this.activeMinute);
+        },
       };
       if (keys[event.key]) {
         event.preventDefault();
+        if (event.key.startsWith('Arrow')) this.navigated = true;
         keys[event.key]();
       } else if (event.key === 'Tab') {
         this.closePanel();
