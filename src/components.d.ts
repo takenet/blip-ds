@@ -5705,7 +5705,7 @@ export namespace Components {
      */
     interface UaiIcon {
         /**
-          * Accessible name. Set it when the icon conveys meaning on its own. Without it, the icon is decorative and hidden from assistive technology.
+          * Accessible name, written on the host (`role="img"`) also when set as a property. Use it when the icon conveys meaning on its own; pair with an icon that is not next to the same text. Avoid it on decorative icons: without it (or blank), the icon gets `aria-hidden="true"`.
           * @default null
          */
         "ariaLabel": string;
@@ -18824,7 +18824,7 @@ declare namespace LocalJSX {
      */
     interface UaiIcon {
         /**
-          * Accessible name. Set it when the icon conveys meaning on its own. Without it, the icon is decorative and hidden from assistive technology.
+          * Accessible name, written on the host (`role="img"`) also when set as a property. Use it when the icon conveys meaning on its own; pair with an icon that is not next to the same text. Avoid it on decorative icons: without it (or blank), the icon gets `aria-hidden="true"`.
           * @default null
          */
         "ariaLabel"?: string;

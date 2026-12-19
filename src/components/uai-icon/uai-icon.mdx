@@ -48,8 +48,8 @@ Sem `color`, o ícone usa a cor do texto em volta. Com `color`, ele usa o token 
 
 ## Acessibilidade
 
-- Sem `aria-label`, o ícone é decorativo e fica oculto para leitores de tela.
-- Com `aria-label`, ele vira uma imagem com nome acessível. Use quando o ícone comunica algo que não está escrito ao lado.
+- Sem `aria-label` (ou com ele em branco), o ícone é decorativo e recebe `aria-hidden="true"`: fica oculto para leitores de tela.
+- Com `aria-label`, ele vira uma imagem (`role="img"`) com nome acessível, escrito no próprio elemento mesmo quando o nome chega como propriedade (como no wrapper React). Use quando o ícone comunica algo que não está escrito ao lado.
 - Para ícones clicáveis, coloque o nome acessível no botão, não no ícone.
 
 <Canvas of={UaiIconStories.Accessibility} />

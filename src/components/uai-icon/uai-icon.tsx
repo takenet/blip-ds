@@ -73,7 +73,9 @@ export class UaiIcon {
   @Prop({ reflect: true }) color?: UaiIconColor;
 
   /**
-   * Accessible name. Set it when the icon conveys meaning on its own. Without it, the icon is decorative and hidden from assistive technology.
+   * Accessible name, written on the host (`role="img"`) also when set as a property. Use it when the icon conveys meaning
+   * on its own; pair with an icon that is not next to the same text. Avoid it on decorative icons: without it (or blank),
+   * the icon gets `aria-hidden="true"`.
    */
   @Prop({ attribute: 'aria-label' }) ariaLabel: string = null;
 
@@ -91,6 +93,8 @@ export class UaiIcon {
     const size = supported('size', this.size, SIZES, 'medium');
     const color = this.color ? supported('color', this.color, COLORS, undefined) : undefined;
     const known = isUaiIcon(theme, this.name);
+    // Written on the host: set as a property (as the React wrapper does), the name would not reach the attribute.
+    const label = typeof this.ariaLabel === 'string' ? this.ariaLabel.trim() : '';
 
     if (!known) {
       warnOnce('uai-icon', `name:${theme}:${this.name}`, `"${this.name}" is not a ${theme} icon of the UAI icon font.`);
@@ -99,8 +103,9 @@ export class UaiIcon {
     return (
       <Host
         class={{ [`uai-icon--size-${size}`]: true, [`uai-icon--color-${color}`]: !!color }}
-        role={this.ariaLabel ? 'img' : undefined}
-        aria-hidden={this.ariaLabel ? undefined : 'true'}
+        role={label ? 'img' : undefined}
+        aria-label={label || undefined}
+        aria-hidden={label ? undefined : 'true'}
       >
         <span
           class={{ 'uai-icon': true, [`uai-icon-${theme}-${this.name}`]: known }}
