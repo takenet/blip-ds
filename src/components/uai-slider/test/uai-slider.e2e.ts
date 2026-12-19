@@ -80,6 +80,31 @@ describe('uai-slider e2e', () => {
     expect(uaiChange.events.length).toBeGreaterThanOrEqual(4);
   });
 
+  it('submits the step index when dataMarkers is set', async () => {
+    const markers = JSON.stringify([{ name: 'Free' }, { name: 'Pro' }, { name: 'Enterprise' }]);
+    const page = await newE2EPage({
+      html: `<form>
+        <uai-slider name="plan" value="1" data-markers='${markers}' aria-label="Plano"></uai-slider>
+        <uai-slider name="tiers" type="range" data-markers='${markers}' aria-label="Faixa"></uai-slider>
+      </form>`,
+    });
+    const values = () => page.evaluate(() => Array.from(new FormData(document.querySelector('form')).entries()));
+    expect(await values()).toEqual([
+      ['plan', '1'],
+      ['tiers', '0'],
+      ['tiers', '2'],
+    ]);
+
+    await page.focus('uai-slider[name="plan"] >>> input');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForChanges();
+    expect(await values()).toEqual([
+      ['plan', '2'],
+      ['tiers', '0'],
+      ['tiers', '2'],
+    ]);
+  });
+
   it('rounds decimal steps and keeps the StepOption payload on every change', async () => {
     const page = await newE2EPage({
       html: '<uai-slider min="0" max="1" step="0.1" value="0" label show-header aria-label="Opacidade"></uai-slider>',

@@ -232,4 +232,28 @@ describe('uai-slider', () => {
     expect(listener.mock.calls[0][0].detail).toEqual([0.3, 0.9]);
     expect(page.root.shadowRoot.querySelector('.slider__header-value').textContent).toBe('0.3 – 0.9');
   });
+
+  it('restores the saved form state in range and single modes', async () => {
+    const rangePage = await newSpecPage({
+      components: [UaiSlider],
+      html: '<uai-slider type="range" name="price" aria-label="Preço"></uai-slider>',
+    });
+    rangePage.rootInstance.value = [40, 60];
+    await rangePage.waitForChanges();
+
+    rangePage.rootInstance.formStateRestoreCallback('20,80');
+    await rangePage.waitForChanges();
+    const rangeInputs = rangePage.root.shadowRoot.querySelectorAll('input[type="range"]') as NodeListOf<HTMLInputElement>;
+    expect(rangePage.rootInstance.value).toEqual([20, 80]);
+    expect([rangeInputs[0].value, rangeInputs[1].value]).toEqual(['20', '80']);
+
+    const singlePage = await newSpecPage({
+      components: [UaiSlider],
+      html: '<uai-slider name="volume" value="10" aria-label="Volume"></uai-slider>',
+    });
+    singlePage.rootInstance.formStateRestoreCallback('70');
+    await singlePage.waitForChanges();
+    expect(singlePage.rootInstance.value).toBe(70);
+    expect((singlePage.root.shadowRoot.querySelector('input[type="range"]') as HTMLInputElement).value).toBe('70');
+  });
 });
