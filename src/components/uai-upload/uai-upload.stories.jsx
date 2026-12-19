@@ -46,7 +46,7 @@ Playground.args = {
   maxFileSize: 5 * MB,
   maxFiles: 3,
   showListPreview: true,
-  listLayout: 'list',
+  listLayout: 'row',
   disabled: false,
   required: false,
   error: '',
@@ -63,7 +63,7 @@ Playground.argTypes = {
   listLayout: {
     control: 'inline-radio',
     options: ['list', 'row'],
-    description: 'Lista vertical ou linha de cartões com rolagem lateral.',
+    description: 'Linha de cartões com rolagem lateral (padrão) ou um arquivo por linha.',
   },
   disabled: { control: 'boolean', description: 'Desabilita o campo.' },
   required: { control: 'boolean', description: 'Bloqueia o envio do formulário sem arquivo.' },
@@ -230,22 +230,24 @@ ImmediateUpload.parameters = {
   docs: { source: { code: immediateSource, language: 'jsx' } },
 };
 
-// Sample images drawn on a canvas, so the cards show real thumbnails. Used only to fill the example.
-const sampleImage = (name, hue) =>
+// Sample images drawn on a canvas with two UAI color tokens read from the element, so the cards show real
+// thumbnails. Used only to fill the example.
+const sampleImage = (element, name, from, to) =>
   new Promise((resolve) => {
+    const style = getComputedStyle(element);
     const canvas = document.createElement('canvas');
     canvas.width = 320;
     canvas.height = 240;
     const context = canvas.getContext('2d');
     const gradient = context.createLinearGradient(0, 0, 320, 240);
-    gradient.addColorStop(0, `hsl(${hue} 70% 60%)`);
-    gradient.addColorStop(1, `hsl(${hue + 40} 70% 35%)`);
+    gradient.addColorStop(0, style.getPropertyValue(from).trim());
+    gradient.addColorStop(1, style.getPropertyValue(to).trim());
     context.fillStyle = gradient;
     context.fillRect(0, 0, 320, 240);
     canvas.toBlob((blob) => resolve(new File([blob], name, { type: 'image/png' })), 'image/png');
   });
 
-const rowSource = `<UaiUpload multiple listLayout="row" accept=".pdf,image/*" titleName="Anexos" />`;
+const rowSource = `<UaiUpload multiple accept=".pdf,.csv,image/*" titleName="Anexos" />`;
 
 /** Linha de anexos: cartões lado a lado com miniatura, rolagem lateral e bordas esmaecidas enquanto há mais cartões. */
 export const RowLayout = () => {
@@ -254,9 +256,9 @@ export const RowLayout = () => {
     const element = ref.current;
     element?.componentOnReady?.().then(async () => {
       const images = await Promise.all([
-        sampleImage('escritorio.png', 210),
-        sampleImage('mesa.png', 150),
-        sampleImage('reuniao.png', 20),
+        sampleImage(element, 'escritorio.png', '--uai-feedback-info', '--uai-accent-ai-start'),
+        sampleImage(element, 'mesa.png', '--uai-feedback-success', '--uai-feedback-info'),
+        sampleImage(element, 'reuniao.png', '--uai-feedback-warning', '--uai-feedback-error'),
       ]);
       const data = new DataTransfer();
       images.forEach((file) => data.items.add(file));
@@ -270,16 +272,7 @@ export const RowLayout = () => {
       await element.setFileState(3, 'uploading', 64);
     });
   }, []);
-  return (
-    <UaiUpload
-      ref={ref}
-      multiple
-      listLayout="row"
-      accept=".pdf,.csv,image/*"
-      titleName="Anexos"
-      subtitle="Imagens, PDF ou CSV"
-    />
-  );
+  return <UaiUpload ref={ref} multiple accept=".pdf,.csv,image/*" titleName="Anexos" subtitle="Imagens, PDF ou CSV" />;
 };
 RowLayout.parameters = {
   docs: { source: { code: rowSource, language: 'jsx' } },

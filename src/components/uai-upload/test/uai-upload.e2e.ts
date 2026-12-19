@@ -379,6 +379,27 @@ describe('uai-upload e2e', () => {
       expect(await fade(page)).toBe('left');
     });
 
+    it('is the default and shows every file as a card above the drop zone', async () => {
+      const page = await setup(`<uai-upload multiple></uai-upload>`);
+      await drop(page, [
+        { name: 'foto.png', type: 'image/png' },
+        { name: 'contrato.pdf', type: 'application/pdf' },
+      ]);
+
+      const layout = await page.$eval('uai-upload', (el) => {
+        const root = el.shadowRoot;
+        const list = root.querySelector('.list').getBoundingClientRect();
+        const zone = root.querySelector('.dropzone').getBoundingClientRect();
+        const items = [...root.querySelectorAll('.item')].map((item) => item.getBoundingClientRect().top);
+        return {
+          attribute: el.getAttribute('list-layout'),
+          listAbove: list.bottom <= zone.top,
+          sameRow: items.every((top) => top === items[0]),
+        };
+      });
+      expect(layout).toEqual({ attribute: 'row', listAbove: true, sameRow: true });
+    });
+
     it('mirrors the faded edges in RTL', async () => {
       const page = await setup(`<uai-upload dir="rtl" multiple list-layout="row" style="width: 400px"></uai-upload>`);
       await drop(page, files);
@@ -389,7 +410,7 @@ describe('uai-upload e2e', () => {
 
     it('does not fade when the cards fit or with the default list layout', async () => {
       const page = await setup(
-        `<uai-upload multiple list-layout="row"></uai-upload><uai-upload id="list" multiple></uai-upload>`,
+        `<uai-upload multiple></uai-upload><uai-upload id="list" multiple list-layout="list"></uai-upload>`,
       );
       await drop(page, [{ name: 'a.pdf' }]);
       expect(await fade(page)).toBeNull();

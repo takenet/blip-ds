@@ -219,17 +219,17 @@ export class UaiUpload {
   @Prop() dtButtonDelete?: string = null;
 
   /**
-   * If true (default), shows the list of selected files under the drop zone. Use false when the app shows the
+   * If true (default), shows the list of selected files above the drop zone. Use false when the app shows the
    * files elsewhere; pair with uaiUploadChange; avoid hiding it without another way to remove a file.
    */
   @Prop({ mutable: true }) showListPreview?: boolean = true;
 
   /**
-   * Layout of the file list: 'list' (default) shows one file per line; 'row' shows cards side by side in a row that
-   * scrolls sideways, with faded edges while there is more to scroll. Use 'row' for images and chat attachments;
-   * pair with showListPreview; avoid 'row' when the full file names matter (they are cut with an ellipsis).
+   * Layout of the file list above the drop zone: 'row' (default) shows every file as a card, side by side in a row
+   * that scrolls sideways, with faded edges while there is more to scroll; 'list' shows one file per line. Use 'list'
+   * when the full file names matter (cards cut them with an ellipsis); pair with showListPreview.
    */
-  @Prop({ reflect: true }) listLayout?: UaiUploadListLayout = 'list';
+  @Prop({ reflect: true }) listLayout?: UaiUploadListLayout = 'row';
 
   /**
    * Name used in the submitted form data: each file is appended under this name. Without a name, the files are not
@@ -761,6 +761,16 @@ export class UaiUpload {
         onDrop={this.onDrop}
       >
         <div class="upload">
+          {this.showListPreview && this.files.length > 0 && (
+            <ul class="list" part="list" ref={(list) => (this.listElement = list)} onScroll={this.updateFade}>
+              {this.files.map((file, index) => this.renderItem(file, index))}
+            </ul>
+          )}
+          {this.showListPreview && this.multiple && this.files.length > 1 && (
+            <uai-typo class="counter" part="counter" variant="caption" tag="span">
+              {`${this.files.length} ${this.text('uploaded')}`}
+            </uai-typo>
+          )}
           <label class="dropzone" part="dropzone" htmlFor={inputId} data-test={this.dtLabelAddFile}>
             <uai-icon class="dropzone__icon" name="upload" size="medium" />
             <span class="dropzone__text">
@@ -803,16 +813,6 @@ export class UaiUpload {
                 {message}
               </uai-typo>
             </span>
-          )}
-          {this.showListPreview && this.files.length > 0 && (
-            <ul class="list" part="list" ref={(list) => (this.listElement = list)} onScroll={this.updateFade}>
-              {this.files.map((file, index) => this.renderItem(file, index))}
-            </ul>
-          )}
-          {this.showListPreview && this.multiple && this.files.length > 1 && (
-            <uai-typo class="counter" part="counter" variant="caption" tag="span">
-              {`${this.files.length} ${this.text('uploaded')}`}
-            </uai-typo>
           )}
           <span class="live" role="status" aria-live="polite">
             {this.announcement}
