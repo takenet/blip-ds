@@ -4702,7 +4702,7 @@ export namespace Components {
          */
         "block"?: boolean;
         /**
-          * Color of the button. Can be one of: 'primary', 'content', 'negative', 'positive'.
+          * Color of the button. Can be one of: 'primary' (default), 'content', 'negative', 'positive'. When it is not set, a legacy variant defines the color; any color set as attribute or property wins over it.
           * @default 'primary'
          */
         "color"?: UaiButtonColor;
@@ -17829,7 +17829,7 @@ declare namespace LocalJSX {
          */
         "block"?: boolean;
         /**
-          * Color of the button. Can be one of: 'primary', 'content', 'negative', 'positive'.
+          * Color of the button. Can be one of: 'primary' (default), 'content', 'negative', 'positive'. When it is not set, a legacy variant defines the color; any color set as attribute or property wins over it.
           * @default 'primary'
          */
         "color"?: UaiButtonColor;

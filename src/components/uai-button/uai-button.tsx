@@ -2,7 +2,7 @@ import { Component, Element, Event, EventEmitter, Host, Method, Prop, State, Wat
 import { colorsVariants, LoadingSpinnerVariant } from '../loading-spinner/loading-spinner';
 import { IconSize } from '../icon/icon-interface';
 import { isUaiIcon } from '../../globals/uai-icons';
-import { warnDeprecated, warnLegacyValue, warnOnce } from '../../utils/deprecation';
+import { warnDeprecated, warnDeprecatedValue, warnLegacyValue, warnOnce } from '../../utils/deprecation';
 import { linkRel } from '../../utils/link-rel';
 
 export type UaiButtonVariant = 'solid' | 'outline' | 'text';
@@ -112,9 +112,11 @@ export class UaiButton {
 
   /**
    * Color of the button. Can be one of:
-   * 'primary', 'content', 'negative', 'positive'.
+   * 'primary' (default), 'content', 'negative', 'positive'.
+   * When it is not set, a legacy variant defines the color; any color set as attribute or property wins over it.
+   * @default 'primary'
    */
-  @Prop({ mutable: true }) color?: UaiButtonColor = 'primary';
+  @Prop({ mutable: true }) color?: UaiButtonColor;
 
   /**
    * Size of the button. Can be one of:
@@ -300,14 +302,6 @@ export class UaiButton {
     this.variant = variant;
   }
 
-  /** Whether the consumer chose a color; a legacy variant only sets the color when it did not. */
-  private colorIsExplicit = false;
-
-  @Watch('color')
-  protected colorChanged(): void {
-    this.colorIsExplicit = true;
-  }
-
   @Watch('groupIcon')
   @Watch('bdsLoading')
   @Watch('bdsLoadingVariant')
@@ -328,7 +322,6 @@ export class UaiButton {
   }
 
   componentWillLoad(): void {
-    this.colorIsExplicit = this.el.hasAttribute('color') || (this.color != null && this.color !== 'primary');
     this.warnDeprecated();
     this.updateHasLabel();
   }
@@ -369,14 +362,12 @@ export class UaiButton {
 
   /** Current variant and color; a legacy bds-button variant maps to its pair, and an explicit color wins. */
   private resolveVariantAndColor(): { variant: UaiButtonVariant; color: UaiButtonColor } {
-    const color = supported('color', this.color, COLORS, 'primary');
     const raw = String(this.variant ?? 'solid');
-    if ((VARIANTS as string[]).includes(raw)) return { variant: raw as UaiButtonVariant, color };
-    const legacy = LEGACY_VARIANTS[raw];
+    const legacy = (VARIANTS as string[]).includes(raw) ? undefined : LEGACY_VARIANTS[raw];
+    const color = supported('color', this.color ?? legacy?.color ?? 'primary', COLORS, 'primary');
     if (!legacy) return { variant: supported('variant', raw, VARIANTS, 'solid'), color };
-    const mappedColor = this.colorIsExplicit ? color : legacy.color || color;
-    warnLegacyValue('uai-button', 'variant', raw, `variant="${legacy.variant}" color="${mappedColor}"`);
-    return { variant: legacy.variant, color: mappedColor };
+    warnDeprecatedValue('uai-button', 'variant', raw, `variant="${legacy.variant}" color="${color}"`);
+    return { variant: legacy.variant, color };
   }
 
   /** Current size; a legacy bds-button size maps to its equivalent. */
@@ -384,7 +375,7 @@ export class UaiButton {
     const raw = String(this.size ?? 'medium');
     const legacy = LEGACY_SIZES[raw];
     if (!legacy) return supported('size', raw, SIZES, 'medium');
-    warnLegacyValue('uai-button', 'size', raw, legacy);
+    warnDeprecatedValue('uai-button', 'size', raw, `size="${legacy}"`);
     return legacy;
   }
 

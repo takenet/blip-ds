@@ -127,8 +127,8 @@ A API é a mesma do `BdsButton`, com estas diferenças:
 | `bdsLoadingVariant`, `bdsLoadingColor`, `groupIcon` | Aceitos, mas deprecados (aviso no console) |
 
 Os valores legados de `variant` e `size` continuam aceitos, deprecados: o botão renderiza o equivalente da tabela e avisa
-uma vez no console com o valor usado. Sem `color`, o valor legado de `variant` define a cor; com `color`, ela vence
-(`variant="delete" color="primary"` fica sólido e `primary`). Migre para os valores atuais. Valores desconhecidos caem no
+uma vez no console qual valor usar no lugar. Sem `color`, o valor legado de `variant` define a cor; com `color`, como
+atributo ou propriedade (React, Angular), ela vence (`variant="delete" color="primary"` fica sólido e `primary`). Migre para os valores atuais. Valores desconhecidos caem no
 padrão (`solid`, `primary`, `medium`) e também avisam.
 
 ## Design

@@ -54,7 +54,6 @@ describe('uai-button', () => {
       const instance = page.rootInstance as UaiButton;
 
       expect(instance.variant).toBe('solid');
-      expect(instance.color).toBe('primary');
       expect(instance.size).toBe('medium');
       expect(instance.type).toBe('button');
       expect(instance.iconTheme).toBe('outline');
@@ -371,7 +370,7 @@ describe('uai-button', () => {
 
       expect(button).toHaveClasses([`button--${variant}`, `button--color-${color}`]);
       expect(warn).toHaveBeenCalledWith(
-        expect.stringContaining(`Unsupported variant "${legacy}". Using "variant="${variant}" color="${color}""`),
+        `[uai-button] variant "${legacy}" is deprecated. Use variant="${variant}" color="${color}".`,
       );
     });
 
@@ -389,6 +388,18 @@ describe('uai-button', () => {
       const page = await render(`<uai-button variant="delete" color="primary">Delete</uai-button>`);
 
       expect(innerButton(page)).toHaveClasses(['button--solid', 'button--color-primary']);
+    });
+
+    it('keeps color="primary" set as a property before the first render, as the React wrapper does', async () => {
+      const page = await newSpecPage({ components: [UaiButton], html: '<div></div>' });
+      const button = page.doc.createElement('uai-button') as HTMLUaiButtonElement;
+      button.variant = 'delete' as never;
+      button.color = 'primary';
+      button.textContent = 'Delete';
+      page.body.appendChild(button);
+      await page.waitForChanges();
+
+      expect(button.shadowRoot.querySelector('button')).toHaveClasses(['button--solid', 'button--color-primary']);
     });
 
     it('keeps a color set after load over the mapped one', async () => {
@@ -423,14 +434,14 @@ describe('uai-button', () => {
     ])('warns that size="%s" is legacy and names %s', async (legacy, size) => {
       await render(`<uai-button size="${legacy}">Save</uai-button>`);
 
-      expect(warn).toHaveBeenCalledWith(expect.stringContaining(`Unsupported size "${legacy}". Using "${size}"`));
+      expect(warn).toHaveBeenCalledWith(`[uai-button] size "${legacy}" is deprecated. Use size="${size}".`);
     });
 
-    it('does not change the current API: solid primary medium without warnings', async () => {
+    it('keeps current values as they are, without warnings', async () => {
       const page = await render(`<uai-button variant="outline" color="content" size="large">Save</uai-button>`);
 
       expect(innerButton(page)).toHaveClasses(['button--outline', 'button--color-content', 'button--size-large']);
-      expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('Unsupported'));
+      expect(warn).not.toHaveBeenCalledWith(expect.stringMatching(/deprecated|Unsupported/));
     });
   });
 });
