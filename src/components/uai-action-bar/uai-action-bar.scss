@@ -88,32 +88,11 @@
   white-space: nowrap;
 }
 
-.action-bar__spinner {
-  box-sizing: border-box;
-  width: var(--uai-sizing-sm, #{$uai-sizing-sm});
-  height: var(--uai-sizing-sm, #{$uai-sizing-sm});
-  border: var(--uai-border-width-thick, #{$uai-border-width-thick}) solid
-    var(--uai-border-default, #{$uai-border-default});
-  border-top-color: var(--uai-content-primary, #{$uai-content-primary});
-  border-radius: var(--uai-radius-full, #{$uai-radius-full});
-  animation: uai-action-bar-spin var(--uai-duration-loop, #{$uai-duration-loop}) linear infinite;
-
-  @include uai-reduced-motion {
-    animation: none;
-  }
-}
-
 .action-bar__actions {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
-}
-
-@keyframes uai-action-bar-spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 @keyframes uai-action-bar-shake {

@@ -247,8 +247,8 @@ export const WAVE_4: ComponentEntry[] = [
   {
     tag: 'bds-loading-spinner',
     name: 'Loading Spinner',
-    primaryStory: 'bds-components-loading-spinner--properties',
-    stories: [{ storyId: 'bds-components-loading-spinner--properties', label: 'Properties' }],
+    primaryStory: 'bds-components-deprecated-loading-spinner--properties',
+    stories: [{ storyId: 'bds-components-deprecated-loading-spinner--properties', label: 'Properties' }],
   },
   {
     tag: 'bds-loading-bar',

@@ -223,22 +223,5 @@
 }
 
 .icon-button__spinner {
-  box-sizing: border-box;
-  width: var(--icon-button-icon-size);
-  height: var(--icon-button-icon-size);
-  border: var(--uai-border-width-thick, #{$uai-border-width-thick}) solid currentColor;
-  border-right-color: transparent;
-  border-radius: var(--uai-radius-full, #{$uai-radius-full});
-  animation: uai-icon-button-spin var(--uai-duration-loop, #{$uai-duration-loop})
-    var(--uai-easing-linear, #{$uai-easing-linear}) infinite;
-
-  @include uai-reduced-motion {
-    animation: none;
-  }
-}
-
-@keyframes uai-icon-button-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  --uai-spinner-size: var(--icon-button-icon-size);
 }

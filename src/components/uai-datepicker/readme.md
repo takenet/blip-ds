@@ -130,6 +130,7 @@ graph TD;
   uai-datepicker --> uai-button
   uai-button --> uai-icon
   uai-button --> bds-icon
+  uai-button --> uai-spinner
   uai-button --> uai-typo
   style uai-datepicker fill:#f9f,stroke:#333,stroke-width:4px
 ```

@@ -47,7 +47,7 @@ import 'blip-tokens/uai-icons/css';
 
 ## Estados
 
-Em `loading`, o spinner ocupa o lugar do ícone da esquerda, o botão continua focável e `onUaiClick` não roda.
+Em `loading`, o spinner (`uai-spinner` em anel, na cor do texto do botão) ocupa o lugar do ícone da esquerda, o botão continua focável e `onUaiClick` não roda. Com `prefers-reduced-motion: reduce`, o spinner gira quatro vezes mais devagar.
 
 <Canvas of={UaiButtonStories.States} />
 

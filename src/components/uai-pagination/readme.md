@@ -71,6 +71,7 @@ graph TD;
   uai-pagination --> uai-select
   uai-button --> uai-icon
   uai-button --> bds-icon
+  uai-button --> uai-spinner
   uai-button --> uai-typo
   uai-select --> uai-icon
   uai-select --> uai-typo

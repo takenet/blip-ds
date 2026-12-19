@@ -81,19 +81,21 @@ describe('uai-icon-button e2e', () => {
         outlineStyle: btnStyle.outlineStyle,
         outlineWidth: btnStyle.outlineWidth,
         transition: btnStyle.transition,
-        animationName: getComputedStyle(spinner).animationName,
+        animationDuration: getComputedStyle(spinner.shadowRoot.querySelector('svg')).animationDuration,
       };
     });
 
     expect(result.outlineStyle).toBe('solid');
     expect(result.outlineWidth).not.toBe('0px');
     expect(result.transition).toBe('none');
-    expect(result.animationName).toBe('none');
+    expect(result.animationDuration).toBe('3.2s');
   });
 
   it('applies transparent resting background and pressed token on active ghost button', async () => {
     const page = await newE2EPage({
-      html: withTheme('<uai-icon-button id="ghost" icon="close" variant="ghost" aria-label="Fechar"></uai-icon-button>'),
+      html: withTheme(
+        '<uai-icon-button id="ghost" icon="close" variant="ghost" aria-label="Fechar"></uai-icon-button>',
+      ),
     });
 
     const resting = await buttonStyle(page, '#ghost', ['background-color']);

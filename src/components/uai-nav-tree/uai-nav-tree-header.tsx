@@ -71,7 +71,7 @@ export const NavTreeNode: FunctionalComponent<NavTreeNodeProps> = (props, childr
       }}
     >
       {props.loading ? (
-        <span class="header__spinner" aria-hidden="true"></span>
+        <uai-spinner class="header__spinner" shape="ring" color="current" size="extra-small" decorative />
       ) : (
         props.icon && (
           <uai-icon class="header__icon" size="medium" name={props.icon} theme="outline" aria-hidden="true"></uai-icon>

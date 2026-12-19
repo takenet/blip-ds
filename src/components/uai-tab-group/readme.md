@@ -61,6 +61,7 @@ graph TD;
   uai-badge --> bds-icon
   uai-button --> uai-icon
   uai-button --> bds-icon
+  uai-button --> uai-spinner
   uai-button --> uai-typo
   style uai-tab-group fill:#f9f,stroke:#333,stroke-width:4px
 ```

@@ -3,7 +3,7 @@ import DocumentationTemplate from './loading-spinner.mdx';
 import { BdsLoadingSpinner } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'BDS Components/Loading spinner',
+  title: 'BDS Components/[deprecated] Loading spinner',
   parameters: {
     docs: {
       page: DocumentationTemplate,

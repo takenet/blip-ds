@@ -50,7 +50,7 @@ Em `loading` ou `disabled`, o disparo de `uaiClick` é bloqueado. O estado ativo
 
 - Repassa `aria-label` e `aria-labelledby` ao `<button>` nativo e registra aviso em desenvolvimento caso nenhum nome acessível seja informado.
 - Exibe anel de foco `border/ring` em `:focus-visible`.
-- Desativa transições e animação do spinner sob `prefers-reduced-motion: reduce`.
+- Desativa transições sob `prefers-reduced-motion: reduce`. O spinner (`uai-spinner`) gira quatro vezes mais devagar, sem parar, porque é o único sinal de que a ação continua.
 
 ## Migração de `bds-button-icon`
 
