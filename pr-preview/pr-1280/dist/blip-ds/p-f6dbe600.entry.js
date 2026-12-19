@@ -1,0 +1,1 @@
+import{r as a,h as e,H as r}from"./p-DUwG7Zwx.js";const t=class{constructor(e){a(this,e)}render(){return e(r,{key:"e16e3d0df4d2d5061865b06eff97ccd4ac4fa89e",role:"rowgroup"},e("slot",{key:"1662c7022ad3e707abef5f4c92f8a25b236bc616"}))}};t.style=":host{display:block;width:100%;min-width:var(--uai-table-min-width, 100%)}";export{t as uai_table_body}
