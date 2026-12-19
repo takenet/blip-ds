@@ -1,0 +1,1 @@
+import{U as o,d as s}from"./p-ChmWkutf.js";const t=o,m=s;export{t as UaiBadge,m as defineCustomElement}

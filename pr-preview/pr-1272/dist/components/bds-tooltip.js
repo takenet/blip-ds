@@ -1,0 +1,1 @@
+import{T as o,d as s}from"./p-BG7Hq9-S.js";const p=o,r=s;export{p as BdsTooltip,r as defineCustomElement}
