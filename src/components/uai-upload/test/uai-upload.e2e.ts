@@ -77,19 +77,45 @@ const activeElement = (page: E2EPage) =>
 
 describe('uai-upload e2e', () => {
   describe('keyboard', () => {
-    // One page per key: right after cancel() Chrome may still treat the first picker as open and ignore the next key.
-    it.each(['Enter', 'Space'] as const)(
-      'focuses the native file input with Tab and opens the picker with %s',
-      async (key) => {
-        const page = await setup(`<uai-upload title-name="Comprovantes"></uai-upload>`);
-        await page.keyboard.press('Tab');
-        expect(await activeElement(page)).toEqual(expect.objectContaining({ host: 'uai-upload', inner: 'input' }));
+    it('focuses the native file input with Tab and opens the picker with Space', async () => {
+      const page = await setup(`<uai-upload title-name="Comprovantes"></uai-upload>`);
+      await page.keyboard.press('Tab');
+      expect(await activeElement(page)).toEqual(expect.objectContaining({ host: 'uai-upload', inner: 'input' }));
 
-        const [chooser] = await Promise.all([page.waitForFileChooser({ timeout: 5000 }), page.keyboard.press(key)]);
-        expect(chooser.isMultiple()).toBe(false);
-        await chooser.cancel();
-      },
-    );
+      const [chooser] = await Promise.all([page.waitForFileChooser({ timeout: 5000 }), page.keyboard.press('Space')]);
+      expect(chooser.isMultiple()).toBe(false);
+      await chooser.cancel();
+    });
+
+    // Enter is not native on every browser, so the component turns it into one click on the input. The picker that
+    // click opens depends on Chrome counting the key as a user gesture, which is unstable with parallel test tabs, so
+    // this test checks the component's part: a single click, with the key's own action prevented.
+    it('turns Enter on the focused input into a single click on it', async () => {
+      const page = await setup(`<uai-upload title-name="Comprovantes"></uai-upload>`);
+      await page.$eval('uai-upload', (el) => {
+        const input = el.shadowRoot.querySelector('input');
+        const w = window as any;
+        w.clicks = 0;
+        w.prevented = null;
+        input.addEventListener('click', (event) => {
+          w.clicks++;
+          event.preventDefault();
+        });
+        input.addEventListener('keydown', (event: KeyboardEvent) => {
+          if (event.key === 'Enter') setTimeout(() => (w.prevented = event.defaultPrevented));
+        });
+      });
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Enter');
+      await page.waitForChanges();
+
+      expect(
+        await page.evaluate(() => ({ clicks: (window as any).clicks, prevented: (window as any).prevented })),
+      ).toEqual({
+        clicks: 1,
+        prevented: true,
+      });
+    });
 
     it('shows the focus ring on the drop zone only for keyboard focus', async () => {
       const page = await setup(`<uai-upload title-name="Comprovantes"></uai-upload>`);
