@@ -20,6 +20,27 @@ Controle `value` com estado React e ouça `onUaiChange`. Para seleção de inter
 
 <Canvas of={SliderStories.Usage} sourceState="shown" />
 
+### Evento `uaiChange`
+
+O `detail` tem sempre o mesmo formato para o mesmo `type`:
+
+| `type` | `detail` |
+| --- | --- |
+| `fill` e `no-linear` | `StepOption`: `{ value, name, tooltip? }`. Sem `dataMarkers`, `value` é o índice do passo e `name` é o valor como texto (`'0.3'`); com `dataMarkers`, é o item correspondente. Leia o número com `Number(event.detail.name)`. |
+| `range` | Tupla `[início, fim]` de números. |
+
+Os números são arredondados pela precisão de `step` (e de `min`): com `step={0.1}`, o valor, os rótulos e o `detail` mostram `0.3`, nunca `0.30000000000000004`.
+
+### Formulário
+
+O `uai-slider` participa do `<form>` nativo quando tem `name`. Em `fill` e `no-linear`, envia um campo com o valor atual (o índice do passo quando há `dataMarkers`). Em `range`, envia **dois campos com o mesmo nome**, início e depois fim, como o período do `uai-datepicker`: leia com `formData.getAll('preco')`. O reset do formulário volta ao `value` inicial e emite `uaiChange`; um `fieldset` desabilitado desabilita o slider.
+
+```jsx
+<form onSubmit={(event) => console.log(new FormData(event.currentTarget).getAll('preco'))}>
+  <UaiSlider name="preco" type="range" min={0} max={1000} step={50} value={[100, 600]} ariaLabel="Preço" />
+</form>
+```
+
 ## Estados e modos
 
 Suporta três modos (`fill`, `range` e `no-linear`), cabeçalho opcional (`showHeader`), tooltip flutuante (`showTooltip`) e estado `disabled`.
@@ -39,7 +60,9 @@ Ative `markers` e `label` para escalas discretas numéricas ou nominais via `dat
 | Preserva `min`, `max`, `step`, `value`, `markers`, `label`, `type`, `dataMarkers` e `dataTest` | `uai-slider.spec.ts` |
 | Modo `range` impede cruzamento entre os thumbs inicial e final e emite `[start, end]` | `uai-slider.spec.ts` |
 | `disabled` bloqueia interação de ponteiro e teclado e aplica tokens desabilitados | `uai-slider.spec.ts` / `uai-slider.e2e.ts` |
-| `uaiChange` substitui `bdsChange` preservando payload de `StepOption` quando aplicável | `uai-slider.spec.ts` |
+| `uaiChange` substitui `bdsChange`: `StepOption` sempre em `fill` e `no-linear`, tupla `[início, fim]` em `range` | `uai-slider.spec.ts` / `uai-slider.e2e.ts` |
+| `step` decimal arredonda valor, rótulos e `detail` pela precisão do passo | `uai-slider.spec.ts` / `uai-slider.e2e.ts` |
+| Com `name`, envia o valor no `FormData` (dois campos em `range`), volta ao inicial no reset e segue o `fieldset` desabilitado | `uai-slider.e2e.ts` |
 
 ## Acessibilidade
 
