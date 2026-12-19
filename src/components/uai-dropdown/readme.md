@@ -63,12 +63,14 @@ Type: `Promise<void>`
 
 ## Slots
 
-| Slot          | Description                                                                                                      |
-| ------------- | ---------------------------------------------------------------------------------------------------------------- |
-|               | Panel body. It scrolls when the content is taller than the room available.                                       |
-| `"activator"` | The element that opens the panel, usually a uai-button. Use a native button or uai-button so it takes the focus. |
-| `"footer"`    | Optional fixed footer with the actions. Hidden while empty.                                                      |
-| `"header"`    | Optional fixed header, such as a title and a search field. Hidden while empty.                                   |
+| Slot                   | Description                                                                                                                                                                            |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                        | Panel body. It scrolls when the content is taller than the room available.                                                                                                             |
+| `"activator"`          | The element that opens the panel, usually a uai-button. Use a native button or uai-button so it takes the focus.                                                                       |
+| `"dropdown-activator"` | Deprecated alias of `activator`, kept from bds-dropdown. When the slotted element is a wrapper (such as a div), its first child is the activator, as in bds-dropdown. Use `activator`. |
+| `"dropdown-content"`   | Deprecated alias of the default slot, kept from bds-dropdown. Use the default slot.                                                                                                    |
+| `"footer"`             | Optional fixed footer with the actions. Hidden while empty.                                                                                                                            |
+| `"header"`             | Optional fixed header, such as a title and a search field. Hidden while empty.                                                                                                         |
 
 
 ## Shadow Parts
