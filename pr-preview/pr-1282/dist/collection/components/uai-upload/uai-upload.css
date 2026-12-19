@@ -23,6 +23,7 @@
 */
 /**
  * @prop --uai-upload-width: Width of the field. Defaults to the full width of the container.
+ * @prop --uai-upload-card-width: Width of each file card with list-layout="row". Defaults to three times sizing/4xl.
  */
 :host {
   --upload-border: var(--uai-border-input, #adb4b8);
@@ -195,6 +196,57 @@
 .counter {
   --uai-typo-color: var(--uai-content-secondary, #5f676d);
   padding: 0 var(--uai-spacing-xs, 0.5rem);
+}
+
+:host([list-layout=row]) {
+  --upload-fade: var(--uai-spacing-xl, 2rem);
+}
+:host([list-layout=row]) .list {
+  flex-direction: row;
+  padding-bottom: var(--uai-spacing-2xs, 0.25rem);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--uai-spacing-xl, 2rem);
+  scrollbar-width: thin;
+}
+:host([list-layout=row]) .list[data-fade=left] {
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--upload-fade));
+  mask-image: linear-gradient(to right, transparent, black var(--upload-fade));
+}
+:host([list-layout=row]) .list[data-fade=right] {
+  -webkit-mask-image: linear-gradient(to left, transparent, black var(--upload-fade));
+  mask-image: linear-gradient(to left, transparent, black var(--upload-fade));
+}
+:host([list-layout=row]) .list[data-fade="left right"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--upload-fade), black calc(100% - var(--upload-fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, black var(--upload-fade), black calc(100% - var(--upload-fade)), transparent);
+}
+:host([list-layout=row]) .item {
+  display: grid;
+  flex: none;
+  grid-template-areas: "media media media" "body status remove";
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  row-gap: var(--uai-spacing-xs, 0.5rem);
+  width: var(--uai-upload-card-width, calc(var(--uai-sizing-4xl, 4rem) * 3));
+  padding: var(--uai-spacing-xs, 0.5rem);
+  scroll-snap-align: start;
+}
+:host([list-layout=row]) .item__media {
+  grid-area: media;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+}
+:host([list-layout=row]) .item__body {
+  grid-area: body;
+  padding-inline-end: var(--uai-spacing-2xs, 0.25rem);
+}
+:host([list-layout=row]) .item__status {
+  grid-area: status;
+}
+:host([list-layout=row]) .item__remove {
+  grid-area: remove;
 }
 
 .live {

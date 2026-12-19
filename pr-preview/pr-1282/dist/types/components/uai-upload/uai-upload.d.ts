@@ -1,6 +1,7 @@
 import { EventEmitter } from '../../stencil-public-runtime';
 export type UaiUploadLanguage = 'pt_BR' | 'en_US' | 'es_ES';
 export type UaiUploadFileState = 'idle' | 'uploading' | 'processing' | 'error' | 'done';
+export type UaiUploadListLayout = 'list' | 'row';
 /** Detail of uaiUploadChange and uaiUploadDelete: the same `{ value }` payload as bds-upload. */
 export interface UaiUploadEventDetail {
     value: File[];
@@ -39,6 +40,8 @@ export declare class UaiUpload {
     private dragDepth;
     private pendingFocus;
     private previews;
+    private listElement?;
+    private resizeObserver?;
     private readonly id;
     /**
      * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair
@@ -93,6 +96,12 @@ export declare class UaiUpload {
      * files elsewhere; pair with uaiUploadChange; avoid hiding it without another way to remove a file.
      */
     showListPreview?: boolean;
+    /**
+     * Layout of the file list: 'list' (default) shows one file per line; 'row' shows cards side by side in a row that
+     * scrolls sideways, with faded edges while there is more to scroll. Use 'row' for images and chat attachments;
+     * pair with showListPreview; avoid 'row' when the full file names matter (they are cut with an ellipsis).
+     */
+    listLayout?: UaiUploadListLayout;
     /**
      * Name used in the submitted form data: each file is appended under this name. Without a name, the files are not
      * submitted. Use the field name the backend expects; pair with a native form; avoid it when uploading on select.
@@ -178,6 +187,7 @@ export declare class UaiUpload {
     protected onInvalid(): void;
     componentWillLoad(): void;
     componentDidRender(): void;
+    componentDidLoad(): void;
     disconnectedCallback(): void;
     formResetCallback(): void;
     formDisabledCallback(disabled: boolean): void;
@@ -205,6 +215,11 @@ export declare class UaiUpload {
     private onRemove;
     /** After a removal from the list, focus moves to the remove button now at that position, or to the input. */
     private restoreFocus;
+    /**
+     * In the row layout, fades the physical edges (left, right) that still hide cards. Set as an attribute, outside the
+     * render, so scrolling does not re-render the list. In RTL, scrollLeft runs from -max to 0.
+     */
+    private updateFade;
     private renderItem;
     render(): any;
 }

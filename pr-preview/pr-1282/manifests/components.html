@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">129/129 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">129/129 infos</a><span class="filter-pill ok" aria-disabled="true">577 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/577 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">32 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">129/129 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">129/129 infos</a><span class="filter-pill ok" aria-disabled="true">578 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/578 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">32 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.1s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.7s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -164424,7 +164424,7 @@ import { UaiThemeProvider, UaiTypo } from 'blip-ds-react';</code></pre>
       <div class="badges">
         <label for="c-128-uai-components-upload-err" class="badge err as-toggle">API error</label>
         <label for="c-128-uai-components-upload-info" class="badge info as-toggle">1 info</label>
-        <label for="c-128-uai-components-upload-stories" class="badge ok as-toggle">5 stories · 1 incomplete</label>
+        <label for="c-128-uai-components-upload-stories" class="badge ok as-toggle">6 stories · 1 incomplete</label>
         
         
       </div>
@@ -166489,6 +166489,7 @@ export const UaiUpload = createComponent({
     maxFileSize={5 * MB}
     maxFiles={3}
     showListPreview
+    listLayout=&quot;list&quot;
     disabled={false}
     required={false}
     error=&quot;&quot; /&gt;;</code></pre>
@@ -166582,6 +166583,48 @@ export const UaiUpload = createComponent({
       titleName=&quot;Anexos&quot;
       subtitle=&quot;Cada arquivo é enviado assim que é escolhido&quot;
       onUaiUploadChange={handleChange}
+    /&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Row Layout</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Linha de anexos: cartões lado a lado com miniatura, rolagem lateral e bordas esmaecidas enquanto há mais cartões.</div>
+              <pre><code>const RowLayout = () =&gt; {
+  const ref = useRef(null);
+  useEffect(() =&gt; {
+    const element = ref.current;
+    element?.componentOnReady?.().then(async () =&gt; {
+      const images = await Promise.all([
+        sampleImage(&#39;escritorio.png&#39;, 210),
+        sampleImage(&#39;mesa.png&#39;, 150),
+        sampleImage(&#39;reuniao.png&#39;, 20),
+      ]);
+      const data = new DataTransfer();
+      images.forEach((file) =&gt; data.items.add(file));
+      [
+        { name: &#39;briefing.pdf&#39;, size: 1.4 * MB, type: &#39;application/pdf&#39; },
+        { name: &#39;clientes.csv&#39;, size: 0.02 * MB, type: &#39;text/csv&#39; },
+      ].forEach(({ name, size, type }) =&gt; data.items.add(new File([new Uint8Array(size)], name, { type })));
+      element.dispatchEvent(
+        new DragEvent(&#39;drop&#39;, { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),
+      );
+      await element.setFileState(3, &#39;uploading&#39;, 64);
+    });
+  }, []);
+  return (
+    &lt;UaiUpload
+      ref={ref}
+      multiple
+      listLayout=&quot;row&quot;
+      accept=&quot;.pdf,.csv,image/*&quot;
+      titleName=&quot;Anexos&quot;
+      subtitle=&quot;Imagens, PDF ou CSV&quot;
     /&gt;
   );
 };</code></pre>
@@ -330416,7 +330459,7 @@ import { UaiThemeProvider, UaiTypo } from 'blip-ds-react';</code></pre>
       <div class="badges">
         <label for="c-error-60-uai-components-upload-err" class="badge err as-toggle">API error</label>
         <label for="c-error-60-uai-components-upload-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-60-uai-components-upload-stories" class="badge ok as-toggle">5 stories · 1 incomplete</label>
+        <label for="c-error-60-uai-components-upload-stories" class="badge ok as-toggle">6 stories · 1 incomplete</label>
         
         
       </div>
@@ -332481,6 +332524,7 @@ export const UaiUpload = createComponent({
     maxFileSize={5 * MB}
     maxFiles={3}
     showListPreview
+    listLayout=&quot;list&quot;
     disabled={false}
     required={false}
     error=&quot;&quot; /&gt;;</code></pre>
@@ -332574,6 +332618,48 @@ export const UaiUpload = createComponent({
       titleName=&quot;Anexos&quot;
       subtitle=&quot;Cada arquivo é enviado assim que é escolhido&quot;
       onUaiUploadChange={handleChange}
+    /&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Row Layout</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Linha de anexos: cartões lado a lado com miniatura, rolagem lateral e bordas esmaecidas enquanto há mais cartões.</div>
+              <pre><code>const RowLayout = () =&gt; {
+  const ref = useRef(null);
+  useEffect(() =&gt; {
+    const element = ref.current;
+    element?.componentOnReady?.().then(async () =&gt; {
+      const images = await Promise.all([
+        sampleImage(&#39;escritorio.png&#39;, 210),
+        sampleImage(&#39;mesa.png&#39;, 150),
+        sampleImage(&#39;reuniao.png&#39;, 20),
+      ]);
+      const data = new DataTransfer();
+      images.forEach((file) =&gt; data.items.add(file));
+      [
+        { name: &#39;briefing.pdf&#39;, size: 1.4 * MB, type: &#39;application/pdf&#39; },
+        { name: &#39;clientes.csv&#39;, size: 0.02 * MB, type: &#39;text/csv&#39; },
+      ].forEach(({ name, size, type }) =&gt; data.items.add(new File([new Uint8Array(size)], name, { type })));
+      element.dispatchEvent(
+        new DragEvent(&#39;drop&#39;, { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),
+      );
+      await element.setFileState(3, &#39;uploading&#39;, 64);
+    });
+  }, []);
+  return (
+    &lt;UaiUpload
+      ref={ref}
+      multiple
+      listLayout=&quot;row&quot;
+      accept=&quot;.pdf,.csv,image/*&quot;
+      titleName=&quot;Anexos&quot;
+      subtitle=&quot;Imagens, PDF ou CSV&quot;
     /&gt;
   );
 };</code></pre>
