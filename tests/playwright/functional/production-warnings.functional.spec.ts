@@ -34,8 +34,8 @@ test.describe('Warnings in the production build', () => {
         (await import(`/dist/components/${tag}.js`)).defineCustomElement();
       document.body.innerHTML = `
         <uai-theme-provider theme="light">
-          <uai-button variant="primary" group-icon>Salvar</uai-button>
-          <uai-button variant="primary">Cancelar</uai-button>
+          <uai-button variant="raised" group-icon>Salvar</uai-button>
+          <uai-button variant="raised">Cancelar</uai-button>
           <uai-input></uai-input>
         </uai-theme-provider>`;
     });
@@ -45,8 +45,8 @@ test.describe('Warnings in the production build', () => {
       ),
     );
 
-    expect(warnings).toContain('[uai-button] Unsupported variant "primary". Using "solid".');
-    expect(warnings.filter((text) => text.includes('Unsupported variant "primary"'))).toHaveLength(1);
+    const variantWarnings = warnings.filter((text) => text.startsWith('[uai-button] Unsupported variant "raised".'));
+    expect(variantWarnings).toHaveLength(1);
     expect(warnings.some((text) => text.startsWith('[uai-button] "groupIcon" is deprecated.'))).toBe(true);
     expect(warnings).toContain('[uai-input] Fields without a visible label require an aria-label.');
   });

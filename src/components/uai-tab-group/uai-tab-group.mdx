@@ -129,7 +129,7 @@ Nenhuma tag legada é removida nem muda de comportamento. O par atual tem substi
 | `tabDisabled` do item atual | `uaiDisabled` | `{ item: numberElement, disable }` |
 | `bdsTabInit` / `bdsTabChange` do **trio antigo** | Refaça a associação com itens e `uaiTabChange` | Antes: string `group` e comunicação global no body; agora: elemento do item no grupo |
 
-`disable` não vira `disabled`, `open` não vira `selected`, e `reciveNumber` não é corrigido para outro nome. `headerStyle`/`contentStyle` continuam aplicados conforme o item aberto, mas são deprecated e avisam em desenvolvimento, orientando composição com tokens; não use novos overrides internos.
+`disable` não vira `disabled`, `open` não vira `selected`, e `reciveNumber` não é corrigido para outro nome. `headerStyle`/`contentStyle` continuam aplicados conforme o item aberto, mas são deprecated e avisam no console, orientando composição com tokens; não use novos overrides internos.
 
 O item preserva os defaults: `numberElement`, `label`, `icon`, `badgeIcon`, `badgeNumber`, `headerStyle`, `contentStyle` e `dataTest` nulos; `iconPosition`/`badgePosition="left"`, `iconTheme="outline"`, `badgeShape="circle"`, `badgeColor="system"`; `badge`, `badgeAnimation`, `disable`, `error` e `open` falsos. Os aditivos são `iconOnly=false` e `ariaLabel`.
 
