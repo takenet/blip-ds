@@ -316,5 +316,19 @@ describe('uai-dropdown', () => {
 
       expect(page.body.querySelector('#activator').getAttribute('aria-haspopup')).toBe('dialog');
     });
+
+    it.each(['activator', 'dropdown-activator'])(
+      'announces the popup on an activator added to the %s slot after load',
+      async (name) => {
+        const page = await create(`<uai-dropdown label="Filtros" open><p>Corpo</p></uai-dropdown>`);
+        const activator = page.doc.createElement('button');
+        activator.setAttribute('slot', name);
+        page.root.appendChild(activator);
+        page.root.shadowRoot.querySelector(`slot[name="${name}"]`).dispatchEvent(new Event('slotchange'));
+
+        expect(activator.getAttribute('aria-haspopup')).toBe('dialog');
+        expect(activator.getAttribute('aria-expanded')).toBe('true');
+      },
+    );
   });
 });

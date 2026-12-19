@@ -238,6 +238,12 @@ export class UaiDropdown {
     activator.setAttribute('aria-expanded', this.open ? 'true' : 'false');
   }
 
+  // An activator slotted after the first render announces the popup right away, not only after the next render.
+  private onActivatorSlotChange = (): void => {
+    this.warnLegacySlots();
+    this.syncActivatorAria();
+  };
+
   private onOverlayClose = (reason: UaiOverlayCloseReason): void => {
     if (this.open) this.open = false;
     if (reason === 'escape') this.focusActivator();
@@ -273,8 +279,8 @@ export class UaiDropdown {
     return (
       <Host onFocusout={this.onFocusout}>
         <div class="dropdown__activator" ref={(el) => (this.activatorEl = el)} onClick={() => this.toggle()}>
-          <slot name="activator"></slot>
-          <slot name="dropdown-activator" onSlotchange={this.warnLegacySlots}></slot>
+          <slot name="activator" onSlotchange={this.onActivatorSlotChange}></slot>
+          <slot name="dropdown-activator" onSlotchange={this.onActivatorSlotChange}></slot>
         </div>
         <div
           class="dropdown__panel"
