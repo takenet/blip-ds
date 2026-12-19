@@ -77,6 +77,43 @@ describe('uai-list-item e2e', () => {
     expect(ring).toEqual({ style: 'solid', width: '2px' });
   });
 
+  it('lets the mouse through the button layer of a clickable row: chip tooltip, text title and slot content', async () => {
+    const long = 'Etiqueta com mais de trinta caracteres';
+    const page = await newE2EPage({
+      html: `<uai-list-item id="row" clickable text="Abrir conversa" chips='["${long}"]'>
+        <button id="inner" type="button">Ação</button>
+      </uai-list-item>`,
+    });
+    await page.evaluate(() => {
+      (window as any).inner = 0;
+      (window as any).row = 0;
+      document.getElementById('inner').addEventListener('click', () => (window as any).inner++);
+      document.getElementById('row').addEventListener('click', () => (window as any).row++);
+    });
+    // The text under the pointer is the title element itself, so its native tooltip shows.
+    const underText = await page.evaluate(() => {
+      const root = document.getElementById('row').shadowRoot;
+      const box = root.querySelector('.title-item').getBoundingClientRect();
+      const target = (root as any).elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) as HTMLElement;
+      return target.closest('.title-item')?.getAttribute('title');
+    });
+    expect(underText).toBe('Abrir conversa');
+    const chip = await page.evaluate(() => {
+      const box = document.getElementById('row').shadowRoot.querySelector('.chip').getBoundingClientRect();
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    });
+    await page.mouse.move(chip.x, chip.y);
+    await page.waitForChanges();
+    const tooltipVisible = await page.evaluate(() => {
+      const tooltip = document.getElementById('row').shadowRoot.querySelector('uai-tooltip');
+      return !!tooltip.shadowRoot.querySelector('.tooltip__tip--visible');
+    });
+    expect(tooltipVisible).toBe(true);
+    await page.click('#inner');
+    await page.waitForChanges();
+    expect(await page.evaluate(() => ({ inner: (window as any).inner, row: (window as any).row }))).toEqual({ inner: 1, row: 1 });
+  });
+
   it('shows hover with overlay/hover only on clickable rows', async () => {
     const page = await newE2EPage({
       html: `<uai-list-item id="plain" text="Texto"></uai-list-item>

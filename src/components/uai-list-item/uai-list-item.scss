@@ -61,7 +61,6 @@
     &:active::before {
       background-color: var(--uai-overlay-pressed, #{$uai-overlay-pressed});
     }
-
   }
 
   // SOLFAC-117 (a): visible focus ring (border/ring, border-width/thick), drawn inside the row so a list with
@@ -82,12 +81,14 @@
     position: relative;
   }
 
-  // The hit layer covers the whole row and takes its clicks; the action area sits above it.
+  // The hit layer covers the whole row to carry focus, role and keyboard. It lets the mouse through, so hover reaches
+  // the chip tooltips, the title of cut text and the content slots; a click falls on the row and bubbles to the host.
   > .list-item__hit {
     position: absolute;
     z-index: 1;
     inset: 0;
     border-radius: inherit;
+    pointer-events: none;
   }
 
   > .action-area {
