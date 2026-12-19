@@ -760,8 +760,8 @@
         {
           "tipo": "payload",
           "nome": "bdsChange",
-          "status": "quebra",
-          "motivo": "Sem `options`, o `detail` é o número (ou `[início, fim]` no range); o legado sempre emitia `{ value, name }`."
+          "status": "equivalente",
+          "motivo": "Com `type` `fill` ou `no-linear` o `detail` continua `{ value, name }`; `[início, fim]` só no novo `type=\"range\"`."
         }
       ]
     },
