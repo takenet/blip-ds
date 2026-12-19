@@ -1,6 +1,5 @@
 import {
   AttachInternals,
-  Build,
   Component,
   Element,
   Event,
@@ -339,7 +338,7 @@ export class UaiInputDate {
         },
       });
     }
-    if (Build.isDev && this.label === '' && !this.ariaLabel) {
+    if (this.label === '' && !this.ariaLabel) {
       warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
     }
   }

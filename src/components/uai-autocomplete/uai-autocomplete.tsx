@@ -1,6 +1,5 @@
 import {
   AttachInternals,
-  Build,
   Component,
   Element,
   Event,
@@ -265,7 +264,7 @@ export class UaiAutocomplete {
       this.syncFormValue();
     }
     if (this.searchOnlyTitle !== undefined) warnDeprecated(TAG, 'searchOnlyTitle', 'The search always uses the label.');
-    if (Build.isDev && !this.label && !this.ariaLabel) {
+    if (!this.label && !this.ariaLabel) {
       warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
     }
   }
