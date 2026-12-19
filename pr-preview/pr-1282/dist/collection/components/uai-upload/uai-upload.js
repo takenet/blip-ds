@@ -1,0 +1,1240 @@
+import { Host, h, } from "@stencil/core";
+import { warnLegacyValue } from "../../utils/deprecation";
+import { UaiFormControl } from "../../utils/uai-form-control";
+const TAG = 'uai-upload';
+const LANGUAGES = ['pt_BR', 'en_US', 'es_ES'];
+const STATES = ['idle', 'uploading', 'processing', 'error', 'done'];
+const LOCALES = { pt_BR: 'pt-BR', en_US: 'en-US', es_ES: 'es-ES' };
+const UAI_UPLOAD_TEXTS = {
+    pt_BR: {
+        dropOrClick: 'Arraste e solte seus arquivos aqui ou clique para fazer upload do arquivo',
+        dropHere: 'Solte aqui para anexar o arquivo',
+        uploaded: 'Arquivos enviados',
+        formatError: 'O arquivo {name} não está em um formato aceito.',
+        sizeError: 'O arquivo {name} passa do tamanho máximo de {max}.',
+        maxFilesError: 'Você pode anexar até {max} arquivos.',
+        requiredError: 'Selecione um arquivo.',
+        remove: 'Remover {name}',
+        added: 'Adicionado: {names}.',
+        removed: 'Removido: {names}.',
+        uploading: 'Enviando',
+        processing: 'Processando',
+        done: 'Concluído',
+        failed: 'Falha no envio',
+    },
+    en_US: {
+        dropOrClick: 'Drag and drop your files here or click to upload file',
+        dropHere: 'Drop here to attach file',
+        uploaded: 'Files uploaded',
+        formatError: 'The file {name} is not in an accepted format.',
+        sizeError: 'The file {name} is larger than the maximum size of {max}.',
+        maxFilesError: 'You can attach up to {max} files.',
+        requiredError: 'Select a file.',
+        remove: 'Remove {name}',
+        added: 'Added: {names}.',
+        removed: 'Removed: {names}.',
+        uploading: 'Uploading',
+        processing: 'Processing',
+        done: 'Done',
+        failed: 'Upload failed',
+    },
+    es_ES: {
+        dropOrClick: 'Arrastre y suelte sus archivos aquí o haga clic para cargar el archivo',
+        dropHere: 'Soltar aquí para adjuntar archivo',
+        uploaded: 'Archivos subidos',
+        formatError: 'El archivo {name} no está en un formato aceptado.',
+        sizeError: 'El archivo {name} supera el tamaño máximo de {max}.',
+        maxFilesError: 'Puede adjuntar hasta {max} archivos.',
+        requiredError: 'Seleccione un archivo.',
+        remove: 'Eliminar {name}',
+        added: 'Agregado: {names}.',
+        removed: 'Eliminado: {names}.',
+        uploading: 'Subiendo',
+        processing: 'Procesando',
+        done: 'Completado',
+        failed: 'Error al subir',
+    },
+};
+const ICONS = [
+    [/\.pdf$/, 'file-pdf'],
+    [/\.csv$/, 'file-csv'],
+    [/\.(doc|docx|odt|rtf)$/, 'file-doc'],
+    [/\.(ppt|pptx|odp)$/, 'file-ppt'],
+    [/\.(xls|xlsx|ods)$/, 'file-name-xls'],
+    [/\.(zip|rar|7z|gz|tar)$/, 'file-name-zip'],
+    [/\.json$/, 'file-json'],
+    [/\.(txt|md)$/, 'file-txt'],
+];
+const format = (template, values) => template.replace(/\{(\w+)\}/g, (match, key) => (key in values ? String(values[key]) : match));
+let uploadIds = 0;
+/**
+ * File upload with a drop zone and a list of the selected files. Use it to attach one or more files to a form:
+ * drag and drop or choose with the native file picker, with type, size and count limits. Pair it with a form `name`
+ * and, for files sent right away, `setFileState` to show the progress of each file. Avoid it for a single image that
+ * becomes an avatar (use uai-avatar upload). Wrap the app in UaiThemeProvider.
+ *
+ * @part dropzone - The drop zone: the label that wraps the native file input, with the icon and the texts.
+ * @part input - The native `input type="file"`, which holds the focus and opens the file picker.
+ * @part message - The field error message (the `error` prop, a rejected file or a missing required file).
+ * @part list - The list of selected files.
+ * @part item - One file of the list. Carries the `item--<state>` class.
+ * @part counter - The count of files, shown with `multiple` and more than one file.
+ */
+export class UaiUpload {
+    constructor() {
+        this.files = [];
+        this.statuses = [];
+        this.hover = false;
+        this.internalAccepts = [];
+        this.validationError = '';
+        this.announcement = '';
+        this.invalid = false;
+        this.disabledByForm = false;
+        this.dragDepth = 0;
+        this.pendingFocus = null;
+        this.previews = new Map();
+        this.id = `uai-upload-${++uploadIds}`;
+        /**
+         * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair
+         * with the *Text props to change one text; avoid other values, which fall back to 'pt_BR' with a console warning.
+         */
+        this.language = 'pt_BR';
+        /**
+         * Accepted extensions as an array or a JSON string ('[".pdf", ".png"]'). Takes precedence over accept. Use it to
+         * keep the bds-upload contract; pair with subtitle; avoid MIME types here (use accept).
+         */
+        this.dataAccept = [];
+        /**
+         * Value of the data-test attribute of the native file input. Use in automated tests; avoid styling by it.
+         */
+        this.dtInputFiles = null;
+        /**
+         * Value of the data-test attribute of the drop zone label. Use in automated tests; avoid styling by it.
+         */
+        this.dtLabelAddFile = null;
+        /**
+         * Prefix of the data-test attribute of each remove button, followed by "-<index>". Use in automated tests; avoid
+         * styling by it.
+         */
+        this.dtButtonDelete = null;
+        /**
+         * If true (default), shows the list of selected files under the drop zone. Use false when the app shows the
+         * files elsewhere; pair with uaiUploadChange; avoid hiding it without another way to remove a file.
+         */
+        this.showListPreview = true;
+        /**
+         * If true, the drop zone, the picker and the remove buttons are disabled, and the files are not submitted. A
+         * disabled fieldset has the same effect. Use while the field does not apply; avoid it during an upload in progress.
+         */
+        this.disabled = false;
+        /**
+         * If true, a form with no file selected is not submitted and the field shows requiredErrorText. Use for
+         * mandatory attachments; pair with titleName stating it; avoid it without a form.
+         */
+        this.required = false;
+        this.onDragEnter = (event) => {
+            event.preventDefault();
+            this.dragDepth++;
+            if (!this.effectiveDisabled)
+                this.hover = true;
+        };
+        this.onDragOver = (event) => {
+            event.preventDefault();
+            if (event.dataTransfer)
+                event.dataTransfer.dropEffect = this.effectiveDisabled ? 'none' : 'copy';
+        };
+        this.onDragLeave = (event) => {
+            event.preventDefault();
+            this.dragDepth = Math.max(0, this.dragDepth - 1);
+            if (this.dragDepth === 0)
+                this.hover = false;
+        };
+        this.onDrop = (event) => {
+            var _a;
+            event.preventDefault();
+            this.dragDepth = 0;
+            this.hover = false;
+            this.addFiles((_a = event.dataTransfer) === null || _a === void 0 ? void 0 : _a.files);
+        };
+        this.onInputChange = (event) => {
+            const input = event.target;
+            this.addFiles(input.files);
+            // Clearing the native value lets the user pick the same file again after removing it.
+            input.value = '';
+        };
+        this.onInputKeyDown = (event) => {
+            var _a;
+            // Space opens the picker natively; Enter does it here, so both keys work in every browser.
+            if (event.key !== 'Enter' || event.isComposing || this.effectiveDisabled)
+                return;
+            event.preventDefault();
+            (_a = this.inputElement) === null || _a === void 0 ? void 0 : _a.click();
+        };
+        this.onRemove = async (index) => {
+            if (this.effectiveDisabled)
+                return;
+            this.pendingFocus = index;
+            await this.deleteFile(index);
+        };
+    }
+    /**
+     * Removes the file at index, emitting uaiUploadDelete and uaiUploadChange. Use for a remove action outside the
+     * list; pair with uaiUploadDelete to cancel its upload.
+     */
+    async deleteFile(index) {
+        const removed = this.files.filter((_file, i) => i == index);
+        this.uaiUploadDelete.emit({ value: removed });
+        this.removeFiles(removed, (_item, i) => i != index);
+    }
+    /**
+     * Removes every file, emitting uaiUploadDelete with all of them and uaiUploadChange with an empty list. Use to
+     * clear the field after a successful submit.
+     */
+    async deleteAllFiles() {
+        const removed = this.files;
+        this.uaiUploadDelete.emit({ value: removed });
+        this.removeFiles(removed, () => false);
+    }
+    /**
+     * Sets the state of the file at index: 'idle', 'uploading', 'processing', 'error' or 'done'. progress (0 to 100)
+     * shows a progress bar; message is the reason shown with 'error'. Use it when the app uploads each file on select;
+     * pair with uaiUploadChange; avoid it for form submission without upload.
+     */
+    async setFileState(index, state, progress, message) {
+        var _a;
+        const file = this.files[index];
+        if (!file)
+            return;
+        let next = state;
+        if (!STATES.includes(state)) {
+            warnLegacyValue(TAG, 'state', state, 'idle');
+            next = 'idle';
+        }
+        const value = typeof progress === 'number' && !Number.isNaN(progress) ? Math.min(100, Math.max(0, progress)) : undefined;
+        const previous = (_a = this.statuses[index]) === null || _a === void 0 ? void 0 : _a.state;
+        const statuses = [...this.statuses];
+        statuses[index] = { state: next, progress: value, message };
+        this.statuses = statuses;
+        if (next === previous)
+            return;
+        if (next === 'error')
+            this.announce(`${this.text('failed')}: ${file.name}. ${message || ''}`.trim());
+        if (next === 'done')
+            this.announce(`${this.text('done')}: ${file.name}.`);
+    }
+    dataAcceptChanged() {
+        if (!this.dataAccept) {
+            this.internalAccepts = [];
+        }
+        else if (typeof this.dataAccept === 'string') {
+            try {
+                const parsed = JSON.parse(this.dataAccept);
+                this.internalAccepts = Array.isArray(parsed) ? parsed : [];
+            }
+            catch (_a) {
+                this.internalAccepts = [];
+            }
+        }
+        else {
+            this.internalAccepts = this.dataAccept;
+        }
+    }
+    errorChanged(value) {
+        if (value)
+            this.announce(value);
+    }
+    onInvalid() {
+        this.invalid = true;
+    }
+    componentWillLoad() {
+        var _a;
+        this.dataAcceptChanged();
+        if (!LANGUAGES.includes(this.language))
+            warnLegacyValue(TAG, 'language', this.language, 'pt_BR');
+        if (typeof ((_a = this.internals) === null || _a === void 0 ? void 0 : _a.setFormValue) === 'function') {
+            this.formControl = new UaiFormControl({
+                internals: this.internals,
+                defaultValue: () => null,
+                onReset: () => {
+                    this.files.forEach((file) => this.revokePreview(file));
+                    this.files = [];
+                    this.statuses = [];
+                    this.validationError = '';
+                    this.invalid = false;
+                    this.uaiUploadChange.emit({ value: this.files });
+                },
+                onDisabledChange: (disabled) => (this.disabledByForm = disabled),
+            });
+        }
+    }
+    componentDidRender() {
+        this.syncForm();
+        this.restoreFocus();
+    }
+    disconnectedCallback() {
+        this.previews.forEach((url) => URL.revokeObjectURL(url));
+        this.previews.clear();
+    }
+    formResetCallback() {
+        var _a;
+        (_a = this.formControl) === null || _a === void 0 ? void 0 : _a.reset();
+    }
+    formDisabledCallback(disabled) {
+        var _a;
+        (_a = this.formControl) === null || _a === void 0 ? void 0 : _a.setDisabled(disabled);
+    }
+    get effectiveDisabled() {
+        return this.disabled || this.disabledByForm;
+    }
+    get resolvedLanguage() {
+        return LANGUAGES.includes(this.language) ? this.language : 'pt_BR';
+    }
+    text(key, values = {}) {
+        const overrides = {
+            dropOrClick: this.dropOrClickText,
+            dropHere: this.dropHereText,
+            uploaded: this.uploadedText,
+            formatError: this.formatErrorText,
+            sizeError: this.sizeErrorText,
+            maxFilesError: this.maxFilesErrorText,
+            requiredError: this.requiredErrorText,
+            remove: this.removeLabel,
+            added: this.addedText,
+            removed: this.removedText,
+            uploading: this.uploadingText,
+            processing: this.processingText,
+            done: this.doneText,
+            failed: this.failedText,
+        };
+        return format(overrides[key] || UAI_UPLOAD_TEXTS[this.resolvedLanguage][key], values);
+    }
+    formatSize(bytes) {
+        const units = ['B', 'KB', 'MB', 'GB'];
+        let size = bytes || 0;
+        let unit = 0;
+        while (size >= 1024 && unit < units.length - 1) {
+            size /= 1024;
+            unit++;
+        }
+        const number = new Intl.NumberFormat(LOCALES[this.resolvedLanguage], { maximumFractionDigits: 1 }).format(size);
+        return `${number} ${units[unit]}`;
+    }
+    announce(message) {
+        // A repeated message gets a trailing space, so it is a new text and screen readers announce it again.
+        this.announcement = this.announcement === message ? `${message} ` : message;
+    }
+    removeFiles(removed, keep) {
+        removed.forEach((file) => this.revokePreview(file));
+        this.files = this.files.filter(keep);
+        this.statuses = this.statuses.filter(keep);
+        this.validationError = '';
+        if (removed.length)
+            this.announce(this.text('removed', { names: removed.map((file) => file.name).join(', ') }));
+        this.uaiUploadChange.emit({ value: this.files });
+    }
+    acceptRules() {
+        const rules = this.internalAccepts.length ? this.internalAccepts : (this.accept || '').split(',');
+        return rules.map((rule) => String(rule).trim().toLowerCase()).filter(Boolean);
+    }
+    accepts(file) {
+        const rules = this.acceptRules();
+        if (!rules.length)
+            return true;
+        const name = file.name.toLowerCase();
+        const type = (file.type || '').toLowerCase();
+        return rules.some((rule) => {
+            if (rule.startsWith('.'))
+                return name.endsWith(rule);
+            if (rule.endsWith('/*'))
+                return type.startsWith(rule.slice(0, -1));
+            if (rule.includes('/'))
+                return type === rule;
+            return name.endsWith(`.${rule}`);
+        });
+    }
+    /** Validates the incoming files, adds the accepted ones and reports the rejected ones. */
+    addFiles(list) {
+        if (this.effectiveDisabled)
+            return;
+        const incoming = Array.from(list || []).filter(Boolean);
+        if (!incoming.length)
+            return;
+        const candidates = this.multiple ? incoming : incoming.slice(0, 1);
+        const errors = [];
+        const accepted = [];
+        const room = this.multiple && this.maxFiles > 0 ? Math.max(0, this.maxFiles - this.files.length) : Number.POSITIVE_INFINITY;
+        for (const file of candidates) {
+            if (!this.accepts(file)) {
+                errors.push(this.text('formatError', { name: file.name }));
+            }
+            else if (this.maxFileSize > 0 && file.size > this.maxFileSize) {
+                errors.push(this.text('sizeError', { name: file.name, max: this.formatSize(this.maxFileSize) }));
+            }
+            else if (accepted.length >= room) {
+                const limit = this.text('maxFilesError', { max: this.maxFiles });
+                if (!errors.includes(limit))
+                    errors.push(limit);
+            }
+            else {
+                accepted.push(file);
+            }
+        }
+        this.validationError = errors.join(' ');
+        const messages = [];
+        if (accepted.length) {
+            if (!this.multiple)
+                this.files.forEach((file) => this.revokePreview(file));
+            this.files = this.multiple ? [...this.files, ...accepted] : accepted;
+            const added = accepted.map(() => ({ state: 'idle' }));
+            this.statuses = this.multiple ? [...this.statuses, ...added] : added;
+            this.invalid = false;
+            messages.push(this.text('added', { names: accepted.map((file) => file.name).join(', ') }));
+        }
+        if (errors.length)
+            messages.push(this.validationError);
+        this.announce(messages.join(' '));
+        if (accepted.length)
+            this.uaiUploadChange.emit({ value: this.files });
+    }
+    syncForm() {
+        if (!this.formControl)
+            return;
+        if (this.name && this.files.length && !this.effectiveDisabled && typeof FormData !== 'undefined') {
+            const data = new FormData();
+            this.files.forEach((file) => data.append(this.name, file, file.name));
+            this.formControl.setValue(data);
+        }
+        else {
+            this.formControl.setValue(null);
+        }
+        const missing = this.required && !this.effectiveDisabled && this.files.length === 0;
+        this.formControl.setValidity({ valueMissing: missing }, missing ? this.text('requiredError') : '', this.inputElement);
+    }
+    revokePreview(file) {
+        const url = this.previews.get(file);
+        if (url)
+            URL.revokeObjectURL(url);
+        this.previews.delete(file);
+    }
+    preview(file) {
+        if (!/^image\//.test(file.type || '') || typeof (URL === null || URL === void 0 ? void 0 : URL.createObjectURL) !== 'function')
+            return null;
+        if (!this.previews.has(file))
+            this.previews.set(file, URL.createObjectURL(file));
+        return this.previews.get(file);
+    }
+    iconFor(file) {
+        const type = file.type || '';
+        if (type.startsWith('image/'))
+            return 'file-image';
+        if (type.startsWith('video/'))
+            return 'file-video';
+        if (type.startsWith('audio/'))
+            return 'audio';
+        const match = ICONS.find(([pattern]) => pattern.test(file.name.toLowerCase()));
+        return match ? match[1] : 'attach';
+    }
+    describe(file, status) {
+        const extension = file.name.includes('.') ? file.name.split('.').pop().toUpperCase() : '';
+        const parts = [extension, this.formatSize(file.size)].filter(Boolean);
+        if (status.state === 'uploading' || status.state === 'processing') {
+            const label = this.text(status.state);
+            parts.push(typeof status.progress === 'number' ? `${label} ${Math.round(status.progress)}%` : label);
+        }
+        if (status.state === 'done')
+            parts.push(this.text('done'));
+        return parts.join(' · ');
+    }
+    /** After a removal from the list, focus moves to the remove button now at that position, or to the input. */
+    restoreFocus() {
+        var _a, _b, _c;
+        if (this.pendingFocus === null)
+            return;
+        const index = this.pendingFocus;
+        this.pendingFocus = null;
+        const buttons = (_a = this.el.shadowRoot) === null || _a === void 0 ? void 0 : _a.querySelectorAll('.item__remove');
+        const next = (buttons === null || buttons === void 0 ? void 0 : buttons.length) ? buttons[Math.min(index, buttons.length - 1)] : null;
+        const target = (_b = next === null || next === void 0 ? void 0 : next.shadowRoot) === null || _b === void 0 ? void 0 : _b.querySelector('button');
+        (_c = (target || this.inputElement)) === null || _c === void 0 ? void 0 : _c.focus();
+    }
+    renderItem(file, index) {
+        const status = this.statuses[index] || { state: 'idle' };
+        const preview = this.preview(file);
+        const busy = status.state === 'uploading' || status.state === 'processing';
+        return (h("li", { class: { item: true, [`item--${status.state}`]: true }, part: "item" }, h("span", { class: "item__media", "aria-hidden": "true" }, preview ? (h("img", { class: "item__thumbnail", src: preview, alt: "" })) : (h("uai-icon", { name: this.iconFor(file), size: "small" }))), h("span", { class: "item__body" }, h("uai-typo", { class: "item__name", variant: "body-sm", bold: "semibold", tag: "span", noWrap: true, title: file.name }, file.name), h("uai-typo", { class: "item__description", variant: "caption", tag: "span" }, this.describe(file, status)), status.state === 'error' && (h("span", { class: "item__error" }, h("uai-icon", { name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { variant: "caption", tag: "span" }, status.message || this.text('failed')))), busy && typeof status.progress === 'number' && (h("uai-progress-bar", { class: "item__progress", percent: status.progress, "aria-label": `${this.text(status.state)} ${file.name}` }))), status.state === 'done' && (h("uai-icon", { class: "item__status", name: "checkball", size: "small", color: "feedback-success" })), h("uai-icon-button", { class: "item__remove", icon: "trash", variant: "ghost", color: "content", size: "short", disabled: this.effectiveDisabled, "aria-label": this.text('remove', { name: file.name }), "data-test": this.dtButtonDelete ? `${this.dtButtonDelete}-${index}` : null, onUaiClick: () => this.onRemove(index) })));
+    }
+    render() {
+        const disabled = this.effectiveDisabled;
+        const message = this.error || this.validationError || (this.invalid ? this.text('requiredError') : '');
+        const titleId = `${this.id}-title`;
+        const instructionId = `${this.id}-instruction`;
+        const subtitleId = `${this.id}-subtitle`;
+        const messageId = `${this.id}-message`;
+        const inputId = `${this.id}-input`;
+        const accept = this.internalAccepts.length > 0 ? this.internalAccepts.toString() : this.accept;
+        const describedBy = [this.subtitle ? subtitleId : '', message ? messageId : ''].filter(Boolean).join(' ');
+        return (h(Host, { key: '98b8b83e5211b4b033da97b761d9dbec95ec69da', class: {
+                'uai-upload--disabled': disabled,
+                'uai-upload--error': !!message,
+                'uai-upload--dragging': this.hover,
+            }, onDragEnter: this.onDragEnter, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, h("div", { key: '8c70f0ed4f0b9c0c3eb8de95ca959a61f77ef0fa', class: "upload" }, h("label", { key: 'aebde47df76bb49f5a6e61526e643c4488aae383', class: "dropzone", part: "dropzone", htmlFor: inputId, "data-test": this.dtLabelAddFile }, h("uai-icon", { key: '1ab81c8ebb8ad7015d39f394eb53d2c05f9797a9', class: "dropzone__icon", name: "upload", size: "medium" }), h("span", { key: 'e705d8d1dd4e431cc97a561ec2c72d420638509a', class: "dropzone__text" }, this.titleName && (h("uai-typo", { key: '43032aa9ac07ba3f9090cf4868670de13cd713a3', id: titleId, class: "dropzone__title", variant: "body-base", bold: "semibold", tag: "span" }, this.titleName)), this.subtitle && (h("uai-typo", { key: '56e88093da2fde8ce111a536317b3f8fa36f8420', id: subtitleId, class: "dropzone__subtitle", variant: "body-sm", tag: "span" }, this.subtitle)), h("uai-typo", { key: 'dc34ddd847dac4eee4b3befe73408689af1d2618', id: instructionId, class: "dropzone__instruction", variant: "body-sm", tag: "span" }, this.hover ? this.text('dropHere') : this.text('dropOrClick'))), h("input", { key: '43a699767fe36014ebc91caf604db96fb9ef3ba1', ref: (input) => (this.inputElement = input), id: inputId, class: "dropzone__input", part: "input", type: "file", multiple: this.multiple, accept: accept, disabled: disabled, required: this.required, "aria-labelledby": [this.titleName ? titleId : '', instructionId].filter(Boolean).join(' '), "aria-describedby": describedBy || null, "aria-invalid": message ? 'true' : null, "data-test": this.dtInputFiles, onChange: this.onInputChange, onKeyDown: this.onInputKeyDown })), message && (h("span", { key: 'a0670c76027283479eb64da84893a4d443adf98b', id: messageId, class: "message", part: "message" }, h("uai-icon", { key: '4cc0c7ab6dbac13b1cb9b65b029e0827dbe19574', name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { key: '493c1158082a52b7a6c9fc77554a4704aa2e5cf0', variant: "caption", tag: "span" }, message))), this.showListPreview && this.files.length > 0 && (h("ul", { key: '9a6f911dcc042d72c8ca7e637c5bf63fb6146bf5', class: "list", part: "list" }, this.files.map((file, index) => this.renderItem(file, index)))), this.showListPreview && this.multiple && this.files.length > 1 && (h("uai-typo", { key: '1b31dbefb3f73a6c30eb97ced5c88f261a04ec6a', class: "counter", part: "counter", variant: "caption", italic: true, tag: "span" }, `${this.files.length} ${this.text('uploaded')}`)), h("span", { key: '619132791eb083efe07090ec9f519ba66f1eb01f', class: "live", role: "status", "aria-live": "polite" }, this.announcement))));
+    }
+    static get is() { return "uai-upload"; }
+    static get encapsulation() { return "shadow"; }
+    static get formAssociated() { return true; }
+    static get originalStyleUrls() {
+        return {
+            "$": ["uai-upload.scss"]
+        };
+    }
+    static get styleUrls() {
+        return {
+            "$": ["uai-upload.css"]
+        };
+    }
+    static get properties() {
+        return {
+            "language": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "UaiUploadLanguage",
+                    "resolved": "\"en_US\" | \"es_ES\" | \"pt_BR\"",
+                    "references": {
+                        "UaiUploadLanguage": {
+                            "location": "local",
+                            "path": "/home/runner/work/blip-ds/blip-ds/src/components/uai-upload/uai-upload.tsx",
+                            "id": "src/components/uai-upload/uai-upload.tsx::UaiUploadLanguage"
+                        }
+                    }
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair\nwith the *Text props to change one text; avoid other values, which fall back to 'pt_BR' with a console warning."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "language",
+                "defaultValue": "'pt_BR'"
+            },
+            "titleName": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "Title of the drop zone, part of the accessible name of the file input. Use a short noun phrase (\"Comprovantes\");\npair with subtitle for the rules; avoid repeating the instruction text."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "title-name"
+            },
+            "subtitle": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "Supporting text under the title, announced as the description of the file input. Use it for the accepted types\nand limits (\"PDF ou PNG, at\u00E9 5 MB\"); pair with accept and maxFileSize; avoid error messages here (use error)."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "subtitle"
+            },
+            "error": {
+                "type": "string",
+                "mutable": true,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "Error message of the field, shown with an icon under the drop zone and set as the input's aria-invalid state.\nUse it for server or business validation; pair with a reason the user can act on; avoid color-only feedback."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "error"
+            },
+            "multiple": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "If true, the user can select several files, added to the list. Without it, a new file replaces the current one.\nUse for attachments; pair with maxFiles; avoid it when the backend takes a single file."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "multiple"
+            },
+            "accept": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "Accepted types, as in the native accept attribute (\".pdf,image/*\"). Filters the picker and rejects other dropped\nfiles. Use it for MIME types or extensions; pair with subtitle to tell the rule; avoid it with dataAccept."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "accept"
+            },
+            "dataAccept": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string[] | string",
+                    "resolved": "string | string[]",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "Accepted extensions as an array or a JSON string ('[\".pdf\", \".png\"]'). Takes precedence over accept. Use it to\nkeep the bds-upload contract; pair with subtitle; avoid MIME types here (use accept)."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "data-accept",
+                "defaultValue": "[]"
+            },
+            "dtInputFiles": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Value of the data-test attribute of the native file input. Use in automated tests; avoid styling by it."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "dt-input-files",
+                "defaultValue": "null"
+            },
+            "dtLabelAddFile": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Value of the data-test attribute of the drop zone label. Use in automated tests; avoid styling by it."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "dt-label-add-file",
+                "defaultValue": "null"
+            },
+            "dtButtonDelete": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Prefix of the data-test attribute of each remove button, followed by \"-<index>\". Use in automated tests; avoid\nstyling by it."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "dt-button-delete",
+                "defaultValue": "null"
+            },
+            "showListPreview": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "If true (default), shows the list of selected files under the drop zone. Use false when the app shows the\nfiles elsewhere; pair with uaiUploadChange; avoid hiding it without another way to remove a file."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "show-list-preview",
+                "defaultValue": "true"
+            },
+            "name": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Name used in the submitted form data: each file is appended under this name. Without a name, the files are not\nsubmitted. Use the field name the backend expects; pair with a native form; avoid it when uploading on select."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "name"
+            },
+            "disabled": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "If true, the drop zone, the picker and the remove buttons are disabled, and the files are not submitted. A\ndisabled fieldset has the same effect. Use while the field does not apply; avoid it during an upload in progress."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "disabled",
+                "defaultValue": "false"
+            },
+            "required": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "If true, a form with no file selected is not submitted and the field shows requiredErrorText. Use for\nmandatory attachments; pair with titleName stating it; avoid it without a form."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "required",
+                "defaultValue": "false"
+            },
+            "maxFileSize": {
+                "type": "number",
+                "mutable": false,
+                "complexType": {
+                    "original": "number",
+                    "resolved": "number",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Maximum size of each file, in bytes. Larger files are rejected with sizeErrorText. Use the backend limit; pair\nwith subtitle to tell the limit; avoid limits the backend does not enforce."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "max-file-size"
+            },
+            "maxFiles": {
+                "type": "number",
+                "mutable": false,
+                "complexType": {
+                    "original": "number",
+                    "resolved": "number",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Maximum number of files with multiple. Files beyond the limit are rejected with maxFilesErrorText. Use the\nbackend limit; pair with subtitle; avoid it without multiple (a single file is always the limit)."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "max-files"
+            },
+            "dropOrClickText": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Instruction inside the drop zone. Overrides the language default. Use to adapt the instruction to the context."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "drop-or-click-text"
+            },
+            "dropHereText": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Instruction shown while files are dragged over the drop zone. Overrides the language default."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "drop-here-text"
+            },
+            "uploadedText": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Label after the file count (\"3 Arquivos enviados\"). Overrides the language default."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "uploaded-text"
+            },
+            "formatErrorText": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Message for a file of a type that is not accepted. Use {name} for the file name. Overrides the default."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "format-error-text"
+            },
+            "sizeErrorText": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Message for a file larger than maxFileSize. Use {name} and {max}. Overrides the language default."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "size-error-text"
+            },
+            "maxFilesErrorText": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Message for files beyond maxFiles. Use {max}. Overrides the language default."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "max-files-error-text"
+            },
+            "requiredErrorText": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Message when required and no file is selected on submit. Overrides the language default."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "required-error-text"
+            },
+            "removeLabel": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Accessible name of each remove button. Use {name} for the file name; avoid a label without it."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "remove-label"
+            },
+            "addedText": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Screen reader announcement when files are added. Use {names}. Overrides the language default."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "added-text"
+            },
+            "removedText": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Screen reader announcement when files are removed. Use {names}. Overrides the language default."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "removed-text"
+            },
+            "uploadingText": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Label of the uploading state of a file. Overrides the language default."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "uploading-text"
+            },
+            "processingText": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Label of the processing state of a file. Overrides the language default."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "processing-text"
+            },
+            "doneText": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Label of the done state of a file. Overrides the language default."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "done-text"
+            },
+            "failedText": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Label of the error state of a file, shown when setFileState has no message. Overrides the language default."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "failed-text"
+            }
+        };
+    }
+    static get states() {
+        return {
+            "files": {},
+            "statuses": {},
+            "hover": {},
+            "internalAccepts": {},
+            "validationError": {},
+            "announcement": {},
+            "invalid": {},
+            "disabledByForm": {}
+        };
+    }
+    static get events() {
+        return [{
+                "method": "uaiUploadChange",
+                "name": "uaiUploadChange",
+                "bubbles": true,
+                "cancelable": true,
+                "composed": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Emitted when the list of files changes: files added, removed or cleared by a form reset. detail: { value: File[] }\nwith the whole list. Same payload as bdsUploadChange. Use it to keep the files in the app state."
+                },
+                "complexType": {
+                    "original": "UaiUploadEventDetail",
+                    "resolved": "UaiUploadEventDetail",
+                    "references": {
+                        "UaiUploadEventDetail": {
+                            "location": "local",
+                            "path": "/home/runner/work/blip-ds/blip-ds/src/components/uai-upload/uai-upload.tsx",
+                            "id": "src/components/uai-upload/uai-upload.tsx::UaiUploadEventDetail"
+                        }
+                    }
+                }
+            }, {
+                "method": "uaiUploadDelete",
+                "name": "uaiUploadDelete",
+                "bubbles": true,
+                "cancelable": true,
+                "composed": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Emitted when files are removed, before uaiUploadChange. detail: { value: File[] } with the removed files. Same\npayload as bdsUploadDelete. Use it to cancel an upload in progress."
+                },
+                "complexType": {
+                    "original": "UaiUploadEventDetail",
+                    "resolved": "UaiUploadEventDetail",
+                    "references": {
+                        "UaiUploadEventDetail": {
+                            "location": "local",
+                            "path": "/home/runner/work/blip-ds/blip-ds/src/components/uai-upload/uai-upload.tsx",
+                            "id": "src/components/uai-upload/uai-upload.tsx::UaiUploadEventDetail"
+                        }
+                    }
+                }
+            }];
+    }
+    static get methods() {
+        return {
+            "deleteFile": {
+                "complexType": {
+                    "signature": "(index: number) => Promise<void>",
+                    "parameters": [{
+                            "name": "index",
+                            "type": "number",
+                            "docs": ""
+                        }],
+                    "references": {
+                        "Promise": {
+                            "location": "global",
+                            "id": "global::Promise"
+                        }
+                    },
+                    "return": "Promise<void>"
+                },
+                "docs": {
+                    "text": "Removes the file at index, emitting uaiUploadDelete and uaiUploadChange. Use for a remove action outside the\nlist; pair with uaiUploadDelete to cancel its upload.",
+                    "tags": []
+                }
+            },
+            "deleteAllFiles": {
+                "complexType": {
+                    "signature": "() => Promise<void>",
+                    "parameters": [],
+                    "references": {
+                        "Promise": {
+                            "location": "global",
+                            "id": "global::Promise"
+                        }
+                    },
+                    "return": "Promise<void>"
+                },
+                "docs": {
+                    "text": "Removes every file, emitting uaiUploadDelete with all of them and uaiUploadChange with an empty list. Use to\nclear the field after a successful submit.",
+                    "tags": []
+                }
+            },
+            "setFileState": {
+                "complexType": {
+                    "signature": "(index: number, state: UaiUploadFileState, progress?: number, message?: string) => Promise<void>",
+                    "parameters": [{
+                            "name": "index",
+                            "type": "number",
+                            "docs": ""
+                        }, {
+                            "name": "state",
+                            "type": "\"error\" | \"idle\" | \"uploading\" | \"processing\" | \"done\"",
+                            "docs": ""
+                        }, {
+                            "name": "progress",
+                            "type": "number",
+                            "docs": ""
+                        }, {
+                            "name": "message",
+                            "type": "string",
+                            "docs": ""
+                        }],
+                    "references": {
+                        "Promise": {
+                            "location": "global",
+                            "id": "global::Promise"
+                        },
+                        "UaiUploadFileState": {
+                            "location": "local",
+                            "path": "/home/runner/work/blip-ds/blip-ds/src/components/uai-upload/uai-upload.tsx",
+                            "id": "src/components/uai-upload/uai-upload.tsx::UaiUploadFileState"
+                        }
+                    },
+                    "return": "Promise<void>"
+                },
+                "docs": {
+                    "text": "Sets the state of the file at index: 'idle', 'uploading', 'processing', 'error' or 'done'. progress (0 to 100)\nshows a progress bar; message is the reason shown with 'error'. Use it when the app uploads each file on select;\npair with uaiUploadChange; avoid it for form submission without upload.",
+                    "tags": []
+                }
+            }
+        };
+    }
+    static get elementRef() { return "el"; }
+    static get watchers() {
+        return [{
+                "propName": "dataAccept",
+                "methodName": "dataAcceptChanged"
+            }, {
+                "propName": "error",
+                "methodName": "errorChanged"
+            }];
+    }
+    static get listeners() {
+        return [{
+                "name": "invalid",
+                "method": "onInvalid",
+                "target": undefined,
+                "capture": false,
+                "passive": false
+            }];
+    }
+    static get attachInternalsMemberName() { return "internals"; }
+}

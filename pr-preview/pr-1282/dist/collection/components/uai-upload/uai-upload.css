@@ -1,0 +1,217 @@
+/*
+  Font family is Nunito Sans. Its fallback is Helvetica
+*/
+/*
+  Font sizes have been converted to rem considering a base size of 16px.
+*/
+/** Customs */
+/** Animations */
+/** Aligns */
+/** Scoll Bar */
+/** Hover & Pressed */
+/*
+*  Z-Index
+*  
+*  The z-index CSS property sets the z-order of a positioned element and its descendants or flex items. 
+*  Overlapping elements with a larger z-index cover those with a smaller one.
+*  
+*  REF: https://developer.mozilla.org/en-US/docs/Web/CSS/z-index
+*  REF: https://www.smashingmagazine.com/2019/04/z-index-component-based-web-application/  
+*/
+/**
+* Define media query values
+*/
+/**
+ * @prop --uai-upload-width: Width of the field. Defaults to the full width of the container.
+ */
+:host {
+  --upload-border: var(--uai-border-input, #adb4b8);
+  --upload-border-style: dashed;
+  --upload-background: var(--uai-surface-paper, #ffffff);
+  display: block;
+  width: var(--uai-upload-width, 100%);
+}
+
+:host(.uai-upload--error) {
+  --upload-border: var(--uai-feedback-error, #b91c1c);
+}
+
+:host(.uai-upload--dragging) {
+  --upload-border: var(--uai-border-ring, #242729);
+  --upload-border-style: solid;
+  --upload-background: var(--uai-overlay-selected, rgba(0, 0, 0, 0.06));
+}
+
+:host(.uai-upload--disabled) {
+  --upload-border: var(--uai-border-default, #e4e6e7);
+  opacity: var(--uai-opacity-disabled, 0.5);
+}
+
+.upload {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--uai-spacing-xs, 0.5rem);
+}
+
+.dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--uai-spacing-xs, 0.5rem);
+  box-sizing: border-box;
+  padding: var(--uai-spacing-lg, 1.5rem) var(--uai-spacing-md, 1rem);
+  border: var(--uai-border-width-default, 1px) var(--upload-border-style) var(--upload-border);
+  border-radius: var(--uai-radius-lg, 0.75rem);
+  background: var(--upload-background);
+  color: var(--uai-content-secondary, #5f676d);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .dropzone {
+    transition: none;
+  }
+}
+.dropzone:has(.dropzone__input:focus-visible) {
+  outline: var(--uai-border-width-thick, 2px) solid var(--uai-border-ring, #242729);
+  outline-offset: var(--uai-spacing-3xs, 0.125rem);
+}
+
+:host(:not(.uai-upload--disabled):not(.uai-upload--dragging):not(.uai-upload--error)) .dropzone:hover {
+  --upload-border: var(--uai-content-secondary, #5f676d);
+  --upload-background: var(--uai-overlay-hover, rgba(0, 0, 0, 0.08));
+}
+
+:host(.uai-upload--disabled) .dropzone {
+  cursor: not-allowed;
+}
+
+.dropzone__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uai-spacing-2xs, 0.25rem);
+}
+
+.dropzone__subtitle,
+.dropzone__instruction {
+  --uai-typo-color: var(--uai-content-secondary, #5f676d);
+}
+
+.dropzone__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.message,
+.item__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--uai-spacing-2xs, 0.25rem);
+  color: var(--uai-feedback-error, #b91c1c);
+  --uai-typo-color: currentColor;
+}
+
+.message {
+  padding: 0 var(--uai-spacing-xs, 0.5rem);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uai-spacing-xs, 0.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--uai-spacing-sm, 0.75rem);
+  box-sizing: border-box;
+  padding: var(--uai-spacing-xs, 0.5rem) var(--uai-spacing-sm, 0.75rem);
+  border: var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);
+  border-radius: var(--uai-radius-lg, 0.75rem);
+  background: var(--uai-surface-paper, #ffffff);
+  transition: border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}
+
+.item--error {
+  border-color: var(--uai-feedback-error, #b91c1c);
+}
+
+.item__media {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--uai-sizing-2xl, 2.5rem);
+  height: var(--uai-sizing-2xl, 2.5rem);
+  overflow: hidden;
+  border-radius: var(--uai-radius-md, 0.5rem);
+  background: var(--uai-surface-muted, #f2f3f3);
+  color: var(--uai-content-secondary, #5f676d);
+}
+
+.item__thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--uai-spacing-3xs, 0.125rem);
+  min-width: 0;
+}
+
+.item__description {
+  --uai-typo-color: var(--uai-content-secondary, #5f676d);
+}
+
+.item__progress {
+  padding-top: var(--uai-spacing-2xs, 0.25rem);
+}
+
+.item__status {
+  flex: 0 0 auto;
+}
+
+.counter {
+  --uai-typo-color: var(--uai-content-secondary, #5f676d);
+  padding: 0 var(--uai-spacing-xs, 0.5rem);
+}
+
+.live {
+  position: absolute;
+  width: var(--uai-sizing-2xs, 0.5rem);
+  height: var(--uai-sizing-2xs, 0.5rem);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .dropzone:has(.dropzone__input:focus-visible) {
+    outline-color: Highlight;
+  }
+}

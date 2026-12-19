@@ -1,0 +1,1 @@
+import{C as o,d as p}from"./p-BtvHDHcp.js";const s=o,t=p;export{s as BdsChipTag,t as defineCustomElement}

@@ -1,0 +1,1 @@
+import{P as s,d as o}from"./p-DRupswWw.js";const p=s,r=o;export{p as BdsPaper,r as defineCustomElement}

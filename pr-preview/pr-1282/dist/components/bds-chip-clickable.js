@@ -1,0 +1,1 @@
+import{C as o,d as s}from"./p-CMYfoamR.js";const a=o,m=s;export{a as BdsChipClickable,m as defineCustomElement}

@@ -1,0 +1,1 @@
+import{B as s,d as o}from"./p-D0DaPIsb.js";const a=s,p=o;export{a as BdsButton,p as defineCustomElement}
