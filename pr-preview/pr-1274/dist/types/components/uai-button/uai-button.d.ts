@@ -48,7 +48,9 @@ export declare class UaiButton {
     disabled?: boolean;
     /**
      * Color of the button. Can be one of:
-     * 'primary', 'content', 'negative', 'positive'.
+     * 'primary' (default), 'content', 'negative', 'positive'.
+     * When it is not set, a legacy variant defines the color; any color set as attribute or property wins over it.
+     * @default 'primary'
      */
     color?: UaiButtonColor;
     /**
@@ -185,9 +187,6 @@ export declare class UaiButton {
      * Sets the variant of the button.
      */
     setVariant(variant: UaiButtonVariant): Promise<void>;
-    /** Whether the consumer chose a color; a legacy variant only sets the color when it did not. */
-    private colorIsExplicit;
-    protected colorChanged(): void;
     protected warnDeprecated(): void;
     componentWillLoad(): void;
     componentDidLoad(): void;

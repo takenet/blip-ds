@@ -1,6 +1,6 @@
 import { Host, h } from "@stencil/core";
 import { isUaiIcon } from "../../globals/uai-icons";
-import { warnDeprecated, warnLegacyValue, warnOnce } from "../../utils/deprecation";
+import { warnDeprecated, warnDeprecatedValue, warnLegacyValue, warnOnce } from "../../utils/deprecation";
 import { linkRel } from "../../utils/link-rel";
 const VARIANTS = ['solid', 'outline', 'text'];
 const COLORS = ['primary', 'content', 'negative', 'positive'];
@@ -72,11 +72,6 @@ export class UaiButton {
          * If true, the button is disabled.
          */
         this.disabled = false;
-        /**
-         * Color of the button. Can be one of:
-         * 'primary', 'content', 'negative', 'positive'.
-         */
-        this.color = 'primary';
         /**
          * Size of the button. Can be one of:
          * 'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`).
@@ -164,8 +159,6 @@ export class UaiButton {
          * Data test is the prop to specifically test the component action object.
          */
         this.dataTest = null;
-        /** Whether the consumer chose a color; a legacy variant only sets the color when it did not. */
-        this.colorIsExplicit = false;
         this.updateHasLabel = () => {
             this.hasLabel = Array.from(this.el.childNodes).some((node) => node.nodeType === Node.ELEMENT_NODE ? true : node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== '');
         };
@@ -223,9 +216,6 @@ export class UaiButton {
     async setVariant(variant) {
         this.variant = variant;
     }
-    colorChanged() {
-        this.colorIsExplicit = true;
-    }
     warnDeprecated() {
         if (this.groupIcon !== undefined) {
             warnDeprecated('uai-button', 'groupIcon', 'Put the left icon and the label together in the default slot.');
@@ -241,7 +231,6 @@ export class UaiButton {
         }
     }
     componentWillLoad() {
-        this.colorIsExplicit = this.el.hasAttribute('color') || (this.color != null && this.color !== 'primary');
         this.warnDeprecated();
         this.updateHasLabel();
     }
@@ -275,17 +264,14 @@ export class UaiButton {
     }
     /** Current variant and color; a legacy bds-button variant maps to its pair, and an explicit color wins. */
     resolveVariantAndColor() {
-        var _a;
-        const color = supported('color', this.color, COLORS, 'primary');
+        var _a, _b, _c;
         const raw = String((_a = this.variant) !== null && _a !== void 0 ? _a : 'solid');
-        if (VARIANTS.includes(raw))
-            return { variant: raw, color };
-        const legacy = LEGACY_VARIANTS[raw];
+        const legacy = VARIANTS.includes(raw) ? undefined : LEGACY_VARIANTS[raw];
+        const color = supported('color', (_c = (_b = this.color) !== null && _b !== void 0 ? _b : legacy === null || legacy === void 0 ? void 0 : legacy.color) !== null && _c !== void 0 ? _c : 'primary', COLORS, 'primary');
         if (!legacy)
             return { variant: supported('variant', raw, VARIANTS, 'solid'), color };
-        const mappedColor = this.colorIsExplicit ? color : legacy.color || color;
-        warnLegacyValue('uai-button', 'variant', raw, `variant="${legacy.variant}" color="${mappedColor}"`);
-        return { variant: legacy.variant, color: mappedColor };
+        warnDeprecatedValue('uai-button', 'variant', raw, `variant="${legacy.variant}" color="${color}"`);
+        return { variant: legacy.variant, color };
     }
     /** Current size; a legacy bds-button size maps to its equivalent. */
     resolveSize() {
@@ -294,7 +280,7 @@ export class UaiButton {
         const legacy = LEGACY_SIZES[raw];
         if (!legacy)
             return supported('size', raw, SIZES, 'medium');
-        warnLegacyValue('uai-button', 'size', raw, legacy);
+        warnDeprecatedValue('uai-button', 'size', raw, `size="${legacy}"`);
         return legacy;
     }
     // The native button lives in the shadow root, outside the light-DOM form, so a temporary native button
@@ -502,14 +488,16 @@ export class UaiButton {
                 "required": false,
                 "optional": true,
                 "docs": {
-                    "tags": [],
-                    "text": "Color of the button. Can be one of:\n'primary', 'content', 'negative', 'positive'."
+                    "tags": [{
+                            "name": "default",
+                            "text": "'primary'"
+                        }],
+                    "text": "Color of the button. Can be one of:\n'primary' (default), 'content', 'negative', 'positive'.\nWhen it is not set, a legacy variant defines the color; any color set as attribute or property wins over it."
                 },
                 "getter": false,
                 "setter": false,
                 "reflect": false,
-                "attribute": "color",
-                "defaultValue": "'primary'"
+                "attribute": "color"
             },
             "size": {
                 "type": "string",
@@ -1193,9 +1181,6 @@ export class UaiButton {
     static get elementRef() { return "el"; }
     static get watchers() {
         return [{
-                "propName": "color",
-                "methodName": "colorChanged"
-            }, {
                 "propName": "groupIcon",
                 "methodName": "warnDeprecated"
             }, {

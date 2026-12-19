@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.7s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.9s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -328959,10 +328959,10 @@ O `bds-*` equivalente é a linha de base do contrato.
 1. **Mesmos nomes.** Props, valores, slots e métodos têm o mesmo nome e o mesmo significado. Toda diferença entra no manifesto de migração; diferença sem registro é defeito.
 2. **Eventos.** `bdsChange` vira `uaiChange`; um evento sem prefixo perde o nome do componente e ganha `uai` (`chipClickableClose` vira `uaiClose`). O payload é o mesmo.
 3. **Props legadas não saem.** Uma prop sem lugar no componente UAI continua aceita, marcada como deprecated, mantém o comportamento quando possível e avisa uma única vez por página no console, indicando a substituta.
-4. **Vocabulário atual.** Só os valores atuais são aceitos. Um valor legado ou desconhecido cai no padrão e avisa no console; o manifesto registra o mapeamento (`primary` → `solid`).
+4. **Vocabulário atual.** Os valores atuais são o vocabulário do componente. Um valor legado com equivalente atual continua aceito: renderiza o equivalente e avisa no console que está deprecated, dizendo o que usar (`warnDeprecatedValue`). Um valor desconhecido cai no padrão e avisa (`warnLegacyValue`). O manifesto registra o mapeamento (`primary` → `solid`).
 5. **Extensões só acrescentam.** Uma prop, valor, slot, método ou evento novo nunca muda o significado de um nome herdado.
 
-Use o helper `warnDeprecated` (task 2.4) para os avisos de prop e valor legado. Os avisos aparecem só em desenvolvimento e uma vez por tag.
+Use os helpers de `src/utils/deprecation.ts` (`warnDeprecated` para prop, `warnDeprecatedValue` e `warnLegacyValue` para valor). Os avisos aparecem só em desenvolvimento e uma vez por página.
 
 ## Tokens
 

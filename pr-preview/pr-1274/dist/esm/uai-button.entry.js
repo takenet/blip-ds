@@ -68,11 +68,6 @@ const UaiButton = class {
          */
         this.disabled = false;
         /**
-         * Color of the button. Can be one of:
-         * 'primary', 'content', 'negative', 'positive'.
-         */
-        this.color = 'primary';
-        /**
          * Size of the button. Can be one of:
          * 'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`).
          * The legacy bds-button values are deprecated and still accepted with a warning: 'tall' renders 'large' and 'standard' renders 'medium'.
@@ -159,8 +154,6 @@ const UaiButton = class {
          * Data test is the prop to specifically test the component action object.
          */
         this.dataTest = null;
-        /** Whether the consumer chose a color; a legacy variant only sets the color when it did not. */
-        this.colorIsExplicit = false;
         this.updateHasLabel = () => {
             this.hasLabel = Array.from(this.el.childNodes).some((node) => node.nodeType === Node.ELEMENT_NODE ? true : node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== '');
         };
@@ -218,13 +211,9 @@ const UaiButton = class {
     async setVariant(variant) {
         this.variant = variant;
     }
-    colorChanged() {
-        this.colorIsExplicit = true;
-    }
     warnDeprecated() {
     }
     componentWillLoad() {
-        this.colorIsExplicit = this.el.hasAttribute('color') || (this.color != null && this.color !== 'primary');
         this.warnDeprecated();
         this.updateHasLabel();
     }
@@ -258,16 +247,13 @@ const UaiButton = class {
     }
     /** Current variant and color; a legacy bds-button variant maps to its pair, and an explicit color wins. */
     resolveVariantAndColor() {
-        var _a;
-        const color = supported('color', this.color, COLORS, 'primary');
+        var _a, _b, _c;
         const raw = String((_a = this.variant) !== null && _a !== void 0 ? _a : 'solid');
-        if (VARIANTS.includes(raw))
-            return { variant: raw, color };
-        const legacy = LEGACY_VARIANTS[raw];
+        const legacy = VARIANTS.includes(raw) ? undefined : LEGACY_VARIANTS[raw];
+        const color = supported('color', (_c = (_b = this.color) !== null && _b !== void 0 ? _b : legacy === null || legacy === void 0 ? void 0 : legacy.color) !== null && _c !== void 0 ? _c : 'primary', COLORS, 'primary');
         if (!legacy)
             return { variant: supported('variant', raw, VARIANTS, 'solid'), color };
-        const mappedColor = this.colorIsExplicit ? color : legacy.color || color;
-        return { variant: legacy.variant, color: mappedColor };
+        return { variant: legacy.variant, color };
     }
     /** Current size; a legacy bds-button size maps to its equivalent. */
     resolveSize() {
@@ -346,9 +332,6 @@ const UaiButton = class {
     }
     get el() { return getElement(this); }
     static get watchers() { return {
-        "color": [{
-                "colorChanged": 0
-            }],
         "groupIcon": [{
                 "warnDeprecated": 0
             }],

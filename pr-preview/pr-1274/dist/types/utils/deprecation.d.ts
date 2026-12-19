@@ -14,4 +14,10 @@ export declare const warnDeprecated: (tag: string, prop: string, hint?: string) 
  * Só emite em desenvolvimento.
  */
 export declare const warnLegacyValue: (tag: string, prop: string, value: unknown, fallback: string) => void;
+/**
+ * Avisa uma única vez por página que um valor legado com equivalente atual está deprecated.
+ * `replacement` diz o que usar no lugar, por exemplo `variant="solid" color="negative"`.
+ * Só emite em desenvolvimento.
+ */
+export declare const warnDeprecatedValue: (tag: string, prop: string, value: unknown, replacement: string) => void;
 export declare const resetDeprecationWarnings: () => void;
