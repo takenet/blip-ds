@@ -92,14 +92,14 @@ export declare class UaiUpload {
      */
     dtButtonDelete?: string;
     /**
-     * If true (default), shows the list of selected files under the drop zone. Use false when the app shows the
+     * If true (default), shows the list of selected files above the drop zone. Use false when the app shows the
      * files elsewhere; pair with uaiUploadChange; avoid hiding it without another way to remove a file.
      */
     showListPreview?: boolean;
     /**
-     * Layout of the file list: 'list' (default) shows one file per line; 'row' shows cards side by side in a row that
-     * scrolls sideways, with faded edges while there is more to scroll. Use 'row' for images and chat attachments;
-     * pair with showListPreview; avoid 'row' when the full file names matter (they are cut with an ellipsis).
+     * Layout of the file list above the drop zone: 'row' (default) shows every file as a card, side by side in a row
+     * that scrolls sideways, with faded edges while there is more to scroll; 'list' shows one file per line. Use 'list'
+     * when the full file names matter (cards cut them with an ellipsis); pair with showListPreview.
      */
     listLayout?: UaiUploadListLayout;
     /**

@@ -2526,7 +2526,7 @@
         {
           "id": "uai-components-upload--playground",
           "name": "Playground",
-          "snippet": "const Playground = () => <UaiUpload\n    titleName=\"Comprovantes\"\n    subtitle=\"PDF ou imagem, até 5 MB cada\"\n    language=\"pt_BR\"\n    multiple\n    accept=\".pdf,image/*\"\n    maxFileSize={5 * MB}\n    maxFiles={3}\n    showListPreview\n    listLayout=\"list\"\n    disabled={false}\n    required={false}\n    error=\"\" />;",
+          "snippet": "const Playground = () => <UaiUpload\n    titleName=\"Comprovantes\"\n    subtitle=\"PDF ou imagem, até 5 MB cada\"\n    language=\"pt_BR\"\n    multiple\n    accept=\".pdf,image/*\"\n    maxFileSize={5 * MB}\n    maxFiles={3}\n    showListPreview\n    listLayout=\"row\"\n    disabled={false}\n    required={false}\n    error=\"\" />;",
           "warning": "Incomplete snippet: `MB` could not be resolved statically."
         },
         {
@@ -2548,7 +2548,7 @@
         {
           "id": "uai-components-upload--row-layout",
           "name": "Row Layout",
-          "snippet": "const RowLayout = () => {\n  const ref = useRef(null);\n  useEffect(() => {\n    const element = ref.current;\n    element?.componentOnReady?.().then(async () => {\n      const images = await Promise.all([\n        sampleImage('escritorio.png', 210),\n        sampleImage('mesa.png', 150),\n        sampleImage('reuniao.png', 20),\n      ]);\n      const data = new DataTransfer();\n      images.forEach((file) => data.items.add(file));\n      [\n        { name: 'briefing.pdf', size: 1.4 * MB, type: 'application/pdf' },\n        { name: 'clientes.csv', size: 0.02 * MB, type: 'text/csv' },\n      ].forEach(({ name, size, type }) => data.items.add(new File([new Uint8Array(size)], name, { type })));\n      element.dispatchEvent(\n        new DragEvent('drop', { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),\n      );\n      await element.setFileState(3, 'uploading', 64);\n    });\n  }, []);\n  return (\n    <UaiUpload\n      ref={ref}\n      multiple\n      listLayout=\"row\"\n      accept=\".pdf,.csv,image/*\"\n      titleName=\"Anexos\"\n      subtitle=\"Imagens, PDF ou CSV\"\n    />\n  );\n};",
+          "snippet": "const RowLayout = () => {\n  const ref = useRef(null);\n  useEffect(() => {\n    const element = ref.current;\n    element?.componentOnReady?.().then(async () => {\n      const images = await Promise.all([\n        sampleImage(element, 'escritorio.png', '--uai-feedback-info', '--uai-accent-ai-start'),\n        sampleImage(element, 'mesa.png', '--uai-feedback-success', '--uai-feedback-info'),\n        sampleImage(element, 'reuniao.png', '--uai-feedback-warning', '--uai-feedback-error'),\n      ]);\n      const data = new DataTransfer();\n      images.forEach((file) => data.items.add(file));\n      [\n        { name: 'briefing.pdf', size: 1.4 * MB, type: 'application/pdf' },\n        { name: 'clientes.csv', size: 0.02 * MB, type: 'text/csv' },\n      ].forEach(({ name, size, type }) => data.items.add(new File([new Uint8Array(size)], name, { type })));\n      element.dispatchEvent(\n        new DragEvent('drop', { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),\n      );\n      await element.setFileState(3, 'uploading', 64);\n    });\n  }, []);\n  return <UaiUpload ref={ref} multiple accept=\".pdf,.csv,image/*\" titleName=\"Anexos\" subtitle=\"Imagens, PDF ou CSV\" />;\n};",
           "description": "Linha de anexos: cartões lado a lado com miniatura, rolagem lateral e bordas esmaecidas enquanto há mais cartões."
         },
         {
@@ -4740,6 +4740,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 2655
+    "durationMs": 2672
   }
 }

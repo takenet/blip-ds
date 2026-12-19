@@ -166489,7 +166489,7 @@ export const UaiUpload = createComponent({
     maxFileSize={5 * MB}
     maxFiles={3}
     showListPreview
-    listLayout=&quot;list&quot;
+    listLayout=&quot;row&quot;
     disabled={false}
     required={false}
     error=&quot;&quot; /&gt;;</code></pre>
@@ -166601,9 +166601,9 @@ export const UaiUpload = createComponent({
     const element = ref.current;
     element?.componentOnReady?.().then(async () =&gt; {
       const images = await Promise.all([
-        sampleImage(&#39;escritorio.png&#39;, 210),
-        sampleImage(&#39;mesa.png&#39;, 150),
-        sampleImage(&#39;reuniao.png&#39;, 20),
+        sampleImage(element, &#39;escritorio.png&#39;, &#39;--uai-feedback-info&#39;, &#39;--uai-accent-ai-start&#39;),
+        sampleImage(element, &#39;mesa.png&#39;, &#39;--uai-feedback-success&#39;, &#39;--uai-feedback-info&#39;),
+        sampleImage(element, &#39;reuniao.png&#39;, &#39;--uai-feedback-warning&#39;, &#39;--uai-feedback-error&#39;),
       ]);
       const data = new DataTransfer();
       images.forEach((file) =&gt; data.items.add(file));
@@ -166617,16 +166617,7 @@ export const UaiUpload = createComponent({
       await element.setFileState(3, &#39;uploading&#39;, 64);
     });
   }, []);
-  return (
-    &lt;UaiUpload
-      ref={ref}
-      multiple
-      listLayout=&quot;row&quot;
-      accept=&quot;.pdf,.csv,image/*&quot;
-      titleName=&quot;Anexos&quot;
-      subtitle=&quot;Imagens, PDF ou CSV&quot;
-    /&gt;
-  );
+  return &lt;UaiUpload ref={ref} multiple accept=&quot;.pdf,.csv,image/*&quot; titleName=&quot;Anexos&quot; subtitle=&quot;Imagens, PDF ou CSV&quot; /&gt;;
 };</code></pre>
               
             </div>
@@ -332524,7 +332515,7 @@ export const UaiUpload = createComponent({
     maxFileSize={5 * MB}
     maxFiles={3}
     showListPreview
-    listLayout=&quot;list&quot;
+    listLayout=&quot;row&quot;
     disabled={false}
     required={false}
     error=&quot;&quot; /&gt;;</code></pre>
@@ -332636,9 +332627,9 @@ export const UaiUpload = createComponent({
     const element = ref.current;
     element?.componentOnReady?.().then(async () =&gt; {
       const images = await Promise.all([
-        sampleImage(&#39;escritorio.png&#39;, 210),
-        sampleImage(&#39;mesa.png&#39;, 150),
-        sampleImage(&#39;reuniao.png&#39;, 20),
+        sampleImage(element, &#39;escritorio.png&#39;, &#39;--uai-feedback-info&#39;, &#39;--uai-accent-ai-start&#39;),
+        sampleImage(element, &#39;mesa.png&#39;, &#39;--uai-feedback-success&#39;, &#39;--uai-feedback-info&#39;),
+        sampleImage(element, &#39;reuniao.png&#39;, &#39;--uai-feedback-warning&#39;, &#39;--uai-feedback-error&#39;),
       ]);
       const data = new DataTransfer();
       images.forEach((file) =&gt; data.items.add(file));
@@ -332652,16 +332643,7 @@ export const UaiUpload = createComponent({
       await element.setFileState(3, &#39;uploading&#39;, 64);
     });
   }, []);
-  return (
-    &lt;UaiUpload
-      ref={ref}
-      multiple
-      listLayout=&quot;row&quot;
-      accept=&quot;.pdf,.csv,image/*&quot;
-      titleName=&quot;Anexos&quot;
-      subtitle=&quot;Imagens, PDF ou CSV&quot;
-    /&gt;
-  );
+  return &lt;UaiUpload ref={ref} multiple accept=&quot;.pdf,.csv,image/*&quot; titleName=&quot;Anexos&quot; subtitle=&quot;Imagens, PDF ou CSV&quot; /&gt;;
 };</code></pre>
               
             </div>

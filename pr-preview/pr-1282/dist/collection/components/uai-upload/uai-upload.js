@@ -118,16 +118,16 @@ export class UaiUpload {
          */
         this.dtButtonDelete = null;
         /**
-         * If true (default), shows the list of selected files under the drop zone. Use false when the app shows the
+         * If true (default), shows the list of selected files above the drop zone. Use false when the app shows the
          * files elsewhere; pair with uaiUploadChange; avoid hiding it without another way to remove a file.
          */
         this.showListPreview = true;
         /**
-         * Layout of the file list: 'list' (default) shows one file per line; 'row' shows cards side by side in a row that
-         * scrolls sideways, with faded edges while there is more to scroll. Use 'row' for images and chat attachments;
-         * pair with showListPreview; avoid 'row' when the full file names matter (they are cut with an ellipsis).
+         * Layout of the file list above the drop zone: 'row' (default) shows every file as a card, side by side in a row
+         * that scrolls sideways, with faded edges while there is more to scroll; 'list' shows one file per line. Use 'list'
+         * when the full file names matter (cards cut them with an ellipsis); pair with showListPreview.
          */
-        this.listLayout = 'list';
+        this.listLayout = 'row';
         /**
          * If true, the drop zone, the picker and the remove buttons are disabled, and the files are not submitted. A
          * disabled fieldset has the same effect. Use while the field does not apply; avoid it during an upload in progress.
@@ -520,11 +520,11 @@ export class UaiUpload {
         const inputId = `${this.id}-input`;
         const accept = this.internalAccepts.length > 0 ? this.internalAccepts.toString() : this.accept;
         const describedBy = [this.subtitle ? subtitleId : '', message ? messageId : ''].filter(Boolean).join(' ');
-        return (h(Host, { key: '23a1f353f9e42decb57b44ea6562c331f70d3598', class: {
+        return (h(Host, { key: '62cf74ee9d09777c6f26ce107c6d5375bd3d8952', class: {
                 'uai-upload--disabled': disabled,
                 'uai-upload--error': !!message,
                 'uai-upload--dragging': this.hover,
-            }, onDragEnter: this.onDragEnter, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, h("div", { key: '67269351a7234b36b61c519d6e11bd659fdc9ec3', class: "upload" }, h("label", { key: '59fd6ca7968b29a2912ff0cafd63004636f48737', class: "dropzone", part: "dropzone", htmlFor: inputId, "data-test": this.dtLabelAddFile }, h("uai-icon", { key: 'be14b179107c62bbeea9111eb5d4da60e59e736e', class: "dropzone__icon", name: "upload", size: "medium" }), h("span", { key: 'bc74d0e5bd8f423f881bf95d24f67171deed90e4', class: "dropzone__text" }, this.titleName && (h("uai-typo", { key: '97c198587eaa6938ae6f4a654e436bd98e7b3b97', id: titleId, class: "dropzone__title", variant: "body-base", bold: "semibold", tag: "span" }, this.titleName)), this.subtitle && (h("uai-typo", { key: '0518f386714c49a7ea12dfd7c653a46fce9b0597', id: subtitleId, class: "dropzone__subtitle", variant: "body-sm", tag: "span" }, this.subtitle)), h("uai-typo", { key: 'c37cdb008a3f1f12229018a24ee07bd7d2a4dd68', id: instructionId, class: "dropzone__instruction", variant: "body-sm", tag: "span" }, this.hover ? this.text('dropHere') : this.text('dropOrClick'))), h("input", { key: '93f8c04ee2beb4d3297c02f0cf99b0c7f580fe66', ref: (input) => (this.inputElement = input), id: inputId, class: "dropzone__input", part: "input", type: "file", multiple: this.multiple, accept: accept, disabled: disabled, required: this.required, "aria-labelledby": [this.titleName ? titleId : '', instructionId].filter(Boolean).join(' '), "aria-describedby": describedBy || null, "aria-invalid": message ? 'true' : null, "data-test": this.dtInputFiles, onChange: this.onInputChange, onKeyDown: this.onInputKeyDown })), message && (h("span", { key: '450d45d2792a06408be685fd7a0bc7772d2459ea', id: messageId, class: "message", part: "message" }, h("uai-icon", { key: '1f27f4d8d52c4cb55408596f5e6961bc22df9dac', name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { key: '35dfd3ca382c8807788d4d2c982b747ccd41064d', variant: "caption", tag: "span" }, message))), this.showListPreview && this.files.length > 0 && (h("ul", { key: '2431b9a0caf746e4a97ed9cb236e838a4d8c8d12', class: "list", part: "list", ref: (list) => (this.listElement = list), onScroll: this.updateFade }, this.files.map((file, index) => this.renderItem(file, index)))), this.showListPreview && this.multiple && this.files.length > 1 && (h("uai-typo", { key: 'c6fbb279ef49a795ec4c05f23852821a5dc23855', class: "counter", part: "counter", variant: "caption", tag: "span" }, `${this.files.length} ${this.text('uploaded')}`)), h("span", { key: '094f78e062f6f3b42acf46ab86e711c7a6b2c372', class: "live", role: "status", "aria-live": "polite" }, this.announcement))));
+            }, onDragEnter: this.onDragEnter, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, h("div", { key: 'c18b178bc0dbae666769c9a4b35713eb1bdbb82a', class: "upload" }, this.showListPreview && this.files.length > 0 && (h("ul", { key: '1b494d1a1bc4c8fc474734edf953309309b950ae', class: "list", part: "list", ref: (list) => (this.listElement = list), onScroll: this.updateFade }, this.files.map((file, index) => this.renderItem(file, index)))), this.showListPreview && this.multiple && this.files.length > 1 && (h("uai-typo", { key: '77cf95df8a787d30d3a126475b2f4e4f567a30ed', class: "counter", part: "counter", variant: "caption", tag: "span" }, `${this.files.length} ${this.text('uploaded')}`)), h("label", { key: '285fcfb2b10517cf702152f41dc1b0e809daa0e9', class: "dropzone", part: "dropzone", htmlFor: inputId, "data-test": this.dtLabelAddFile }, h("uai-icon", { key: '43f5f46e33fe8614fc02cbc4185fc57247844c32', class: "dropzone__icon", name: "upload", size: "medium" }), h("span", { key: '21f934cdabb9eea12b2a229e09bc82e05637f1c1', class: "dropzone__text" }, this.titleName && (h("uai-typo", { key: '51085dd6fb8410dbced7e8b34b033b7093817f43', id: titleId, class: "dropzone__title", variant: "body-base", bold: "semibold", tag: "span" }, this.titleName)), this.subtitle && (h("uai-typo", { key: '7d8c9a4f84dec07366630288555592dd6149d3f5', id: subtitleId, class: "dropzone__subtitle", variant: "body-sm", tag: "span" }, this.subtitle)), h("uai-typo", { key: 'bd175eaeaddb96de6f0224f2f62f16437cedf1da', id: instructionId, class: "dropzone__instruction", variant: "body-sm", tag: "span" }, this.hover ? this.text('dropHere') : this.text('dropOrClick'))), h("input", { key: 'e7bcf3f629599796109aa7eda020d780839748e3', ref: (input) => (this.inputElement = input), id: inputId, class: "dropzone__input", part: "input", type: "file", multiple: this.multiple, accept: accept, disabled: disabled, required: this.required, "aria-labelledby": [this.titleName ? titleId : '', instructionId].filter(Boolean).join(' '), "aria-describedby": describedBy || null, "aria-invalid": message ? 'true' : null, "data-test": this.dtInputFiles, onChange: this.onInputChange, onKeyDown: this.onInputKeyDown })), message && (h("span", { key: '1c6055c626d2494965e88e115c23e7070c73ab8b', id: messageId, class: "message", part: "message" }, h("uai-icon", { key: 'd0298b4363b463cd356897fd276580c3a6f5ae61', name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { key: 'd35754ce0a9a7a9574c07bfd26f712c4f76a60ef', variant: "caption", tag: "span" }, message))), h("span", { key: '0c21bcad91362b8fc05376db7816f8c39cf709d4', class: "live", role: "status", "aria-live": "polite" }, this.announcement))));
     }
     static get is() { return "uai-upload"; }
     static get encapsulation() { return "shadow"; }
@@ -754,7 +754,7 @@ export class UaiUpload {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "If true (default), shows the list of selected files under the drop zone. Use false when the app shows the\nfiles elsewhere; pair with uaiUploadChange; avoid hiding it without another way to remove a file."
+                    "text": "If true (default), shows the list of selected files above the drop zone. Use false when the app shows the\nfiles elsewhere; pair with uaiUploadChange; avoid hiding it without another way to remove a file."
                 },
                 "getter": false,
                 "setter": false,
@@ -780,13 +780,13 @@ export class UaiUpload {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Layout of the file list: 'list' (default) shows one file per line; 'row' shows cards side by side in a row that\nscrolls sideways, with faded edges while there is more to scroll. Use 'row' for images and chat attachments;\npair with showListPreview; avoid 'row' when the full file names matter (they are cut with an ellipsis)."
+                    "text": "Layout of the file list above the drop zone: 'row' (default) shows every file as a card, side by side in a row\nthat scrolls sideways, with faded edges while there is more to scroll; 'list' shows one file per line. Use 'list'\nwhen the full file names matter (cards cut them with an ellipsis); pair with showListPreview."
                 },
                 "getter": false,
                 "setter": false,
                 "reflect": true,
                 "attribute": "list-layout",
-                "defaultValue": "'list'"
+                "defaultValue": "'row'"
             },
             "name": {
                 "type": "string",
