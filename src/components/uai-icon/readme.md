@@ -77,6 +77,7 @@ without the FontFace API.
  - [uai-table-th](../uai-table-th)
  - [uai-textarea](../uai-textarea)
  - [uai-toast](../uai-toast)
+ - [uai-upload](../uai-upload)
 
 ### Graph
 ```mermaid
@@ -116,6 +117,7 @@ graph TD;
   uai-table-th --> uai-icon
   uai-textarea --> uai-icon
   uai-toast --> uai-icon
+  uai-upload --> uai-icon
   style uai-icon fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
