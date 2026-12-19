@@ -223,7 +223,32 @@ describe('uai-input-time', () => {
 
       expect(option(page, 'Horas', '09').getAttribute('aria-selected')).toBe('true');
       expect(option(page, 'Minutos', '30').getAttribute('aria-selected')).toBe('true');
-      expect(native(page).getAttribute('aria-activedescendant')).toBe(option(page, 'Horas', '09').id);
+    });
+
+    it('exposes the highlighted option only after the arrows, and Enter then picks it', async () => {
+      const page = await render(`<uai-input-time></uai-input-time>`);
+
+      await key(page, 'ArrowDown', { altKey: true });
+      expect(native(page).hasAttribute('aria-activedescendant')).toBe(false);
+      expect(panel(page).querySelector('.option--active')).toBeNull();
+
+      await key(page, 'ArrowDown');
+      expect(native(page).getAttribute('aria-activedescendant')).toBe(option(page, 'Horas', '00').id);
+      expect(option(page, 'Horas', '00')).toHaveClass('option--active');
+
+      await key(page, 'Enter');
+      expect(page.root.value).toBe('00:00');
+      expect(native(page).getAttribute('aria-activedescendant')).toBe(option(page, 'Minutos', '00').id);
+    });
+
+    it('moves from the selected option on the first arrow when the field has a time', async () => {
+      const page = await render(`<uai-input-time value="09:30"></uai-input-time>`);
+      await openByClick(page);
+
+      expect(native(page).hasAttribute('aria-activedescendant')).toBe(false);
+
+      await key(page, 'ArrowDown');
+      expect(native(page).getAttribute('aria-activedescendant')).toBe(option(page, 'Horas', '10').id);
     });
 
     it('moves with the arrows, switches columns and picks with Enter', async () => {
@@ -281,7 +306,7 @@ describe('uai-input-time', () => {
       await type(page, '1437');
       await key(page, 'ArrowDown');
       await key(page, 'Enter');
-      expect(page.root.value).toBe('15:00');
+      expect(page.root.value).toBe('15:35');
       expect(page.root).toHaveClass('uai-input-time--open');
 
       await type(page, '1612');
