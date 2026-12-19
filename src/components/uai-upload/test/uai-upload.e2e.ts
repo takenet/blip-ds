@@ -340,7 +340,7 @@ describe('uai-upload e2e', () => {
     });
   });
 
-  describe('row layout', () => {
+  describe('attachments row', () => {
     const fade = (page: E2EPage) =>
       page.$eval('uai-upload', (el) => el.shadowRoot.querySelector('.list').getAttribute('data-fade'));
     const scrollTo = async (page: E2EPage, position: 'start' | 'middle' | 'end') => {
@@ -359,19 +359,47 @@ describe('uai-upload e2e', () => {
     };
     const files = ['a.pdf', 'b.pdf', 'c.pdf', 'd.pdf', 'e.pdf', 'f.pdf'].map((name) => ({ name }));
 
-    it('lays the cards in a row and fades only the edges that still hide cards', async () => {
-      const page = await setup(`<uai-upload multiple list-layout="row" style="width: 400px"></uai-upload>`);
-      await drop(page, files);
+    it('is the default: horizontal attachments in a row above the drop zone, as wide as their content', async () => {
+      const page = await setup(`<uai-upload multiple></uai-upload>`);
+      await drop(page, [
+        { name: 'foto.png', type: 'image/png' },
+        { name: 'contrato-de-prestacao-de-servicos-assinado-pelas-duas-partes.pdf', type: 'application/pdf' },
+      ]);
 
       const layout = await page.$eval('uai-upload', (el) => {
-        const items = [...el.shadowRoot.querySelectorAll('.item')].map((item) => item.getBoundingClientRect());
+        const root = el.shadowRoot;
+        const list = root.querySelector('.list');
+        const zone = root.querySelector('.dropzone').getBoundingClientRect();
+        const items = [...root.querySelectorAll('.item')].map((item) => item.getBoundingClientRect());
+        const media = root.querySelector('.item__media').getBoundingClientRect();
         return {
+          attribute: el.getAttribute('list-layout'),
+          listAbove: list.getBoundingClientRect().bottom <= zone.top,
           sameRow: items.every((rect) => rect.top === items[0].top),
-          overflow: getComputedStyle(el.shadowRoot.querySelector('.list')).overflowX,
+          overflow: getComputedStyle(list).overflowX,
+          snap: getComputedStyle(list).scrollSnapType,
+          widths: items.map((rect) => rect.width),
+          media: [media.width, media.height],
         };
       });
-      expect(layout).toEqual({ sameRow: true, overflow: 'auto' });
+      expect(layout).toEqual(
+        expect.objectContaining({
+          attribute: 'list',
+          listAbove: true,
+          sameRow: true,
+          overflow: 'auto',
+          snap: 'x mandatory',
+          media: [40, 40],
+        }),
+      );
+      // A short name gets the 160px minimum; a long one stops at width/panel (288px) with an ellipsis.
+      expect(layout.widths[0]).toBe(160);
+      expect(layout.widths[1]).toBe(288);
+    });
 
+    it('fades only the edges that still hide attachments', async () => {
+      const page = await setup(`<uai-upload multiple style="width: 400px"></uai-upload>`);
+      await drop(page, files);
       expect(await fade(page)).toBe('right');
       await scrollTo(page, 'middle');
       expect(await fade(page)).toBe('left right');
@@ -379,46 +407,37 @@ describe('uai-upload e2e', () => {
       expect(await fade(page)).toBe('left');
     });
 
-    it('is the default and shows every file as a card above the drop zone', async () => {
-      const page = await setup(`<uai-upload multiple></uai-upload>`);
-      await drop(page, [
-        { name: 'foto.png', type: 'image/png' },
-        { name: 'contrato.pdf', type: 'application/pdf' },
-      ]);
+    it('shows 120px cards with a square thumbnail and the remove action over it with list-layout="image"', async () => {
+      const page = await setup(`<uai-upload multiple list-layout="image" style="width: 400px"></uai-upload>`);
+      await drop(page, files);
 
-      const layout = await page.$eval('uai-upload', (el) => {
+      const card = await page.$eval('uai-upload', (el) => {
         const root = el.shadowRoot;
-        const list = root.querySelector('.list').getBoundingClientRect();
-        const zone = root.querySelector('.dropzone').getBoundingClientRect();
-        const items = [...root.querySelectorAll('.item')].map((item) => item.getBoundingClientRect().top);
+        const item = root.querySelector('.item').getBoundingClientRect();
+        const media = root.querySelector('.item__media').getBoundingClientRect();
+        const remove = root.querySelector('.item__remove').getBoundingClientRect();
         return {
-          attribute: el.getAttribute('list-layout'),
-          listAbove: list.bottom <= zone.top,
-          sameRow: items.every((top) => top === items[0]),
+          width: item.width,
+          square: media.width === media.height,
+          removeOverMedia: remove.top >= media.top && remove.bottom <= media.bottom && remove.right <= media.right,
         };
       });
-      expect(layout).toEqual({ attribute: 'row', listAbove: true, sameRow: true });
+      expect(card).toEqual({ width: 120, square: true, removeOverMedia: true });
+      expect(await fade(page)).toBe('right');
     });
 
     it('mirrors the faded edges in RTL', async () => {
-      const page = await setup(`<uai-upload dir="rtl" multiple list-layout="row" style="width: 400px"></uai-upload>`);
+      const page = await setup(`<uai-upload dir="rtl" multiple style="width: 400px"></uai-upload>`);
       await drop(page, files);
       expect(await fade(page)).toBe('left');
       await scrollTo(page, 'end');
       expect(await fade(page)).toBe('right');
     });
 
-    it('does not fade when the cards fit or with the default list layout', async () => {
-      const page = await setup(
-        `<uai-upload multiple></uai-upload><uai-upload id="list" multiple list-layout="list"></uai-upload>`,
-      );
+    it('does not fade when the attachments fit', async () => {
+      const page = await setup(`<uai-upload multiple></uai-upload>`);
       await drop(page, [{ name: 'a.pdf' }]);
       expect(await fade(page)).toBeNull();
-
-      await drop(page, files, '#list');
-      expect(
-        await page.$eval('#list', (el) => el.shadowRoot.querySelector('.list').getAttribute('data-fade')),
-      ).toBeNull();
     });
   });
 

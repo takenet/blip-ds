@@ -39,7 +39,10 @@ Um formulário de comprovantes: o botão de envio acompanha a lista por `onUaiUp
 
 ### Linha de anexos
 
-Os arquivos ficam acima da área de soltar, como anexos de um campo de mensagem. Por padrão (`list-layout="row"`), cada arquivo vira um cartão, com a miniatura da imagem ou o ícone do tipo em cima. Quando os cartões não cabem, a linha rola para o lado, encaixa em cada cartão e esmaece a borda que ainda esconde cartões. Use `list-layout="list"` (um arquivo por linha, também acima da área) quando o nome completo do arquivo importa, porque no cartão ele é cortado com reticências. A largura do cartão muda com `--uai-upload-card-width`.
+Os arquivos ficam acima da área de soltar, como anexos de um campo de mensagem, lado a lado numa linha. Quando não cabem, a linha rola para o lado, encaixa em cada anexo e esmaece a borda que ainda esconde anexos, como o `AttachmentGroup` do shadcn/ui.
+
+- `list-layout="list"` (padrão): anexo compacto, como o `Attachment` horizontal do shadcn: miniatura ou ícone de `sizing/2xl` ao lado do nome e do tamanho, largura do conteúdo entre 160px e `width/panel` (o nome longo é cortado com reticências). O máximo muda com `--uai-upload-item-width`.
+- `list-layout="image"`: cartão de 120px com a miniatura quadrada em cima e o remover sobre o canto da imagem, como o `Attachment` vertical. Use quando os arquivos são quase todos imagens. A largura muda com `--uai-upload-card-width`.
 
 <Canvas of={UaiUploadStories.RowLayout} sourceState="shown" />
 
@@ -113,40 +116,40 @@ Borda e fundo da área de soltar e a borda do arquivo mudam com `duration-fast` 
 - Cada botão de remover é um `uai-icon-button` com o nome do arquivo no `aria-label` ("Remover relatorio.pdf"). Ícone e miniatura são decorativos (`aria-hidden`).
 - A barra de progresso é um `progressbar` com o estado e o nome do arquivo como nome acessível.
 - A lista vem antes da área de soltar também na ordem do Tab: os botões de remover e depois o seletor.
-- Na linha de anexos, Tab percorre os botões de remover e rola até o cartão, que para fora da borda esmaecida (`scroll-padding-inline`). O esmaecimento é só visual e acompanha a direção do texto (RTL).
+- Na linha de anexos, Tab percorre os botões de remover e rola até o anexo, que para fora da borda esmaecida (`scroll-padding-inline`). O esmaecimento é só visual e acompanha a direção do texto (RTL).
 
 ## Tokens
 
-| Parte              | Tokens                                                                                                                                    |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Área de soltar     | `border-width-default`, `border-input` (tracejada), `radius-lg`, `surface-paper`, `spacing-lg`, `spacing-md`, `spacing-xs`, `spacing-2xs` |
-| Hover e arrastando | `content-secondary`, `overlay-hover`; `border-ring`, `overlay-selected`                                                                   |
-| Foco               | `border-ring`, `border-width-thick`, `spacing-3xs` (mixin `uai-focus-ring`)                                                               |
-| Erro               | `feedback-error`                                                                                                                          |
-| Desabilitado       | `border-default`, `opacity-disabled`                                                                                                      |
-| Arquivo            | `border-default`, `radius-lg`, `surface-paper`, `spacing-sm`, `spacing-xs`, `spacing-3xs`                                                 |
-| Mídia              | `sizing-2xl`, `radius-md`, `surface-muted`, `content-secondary`                                                                           |
-| Linha de anexos    | `sizing-4xl` (largura do cartão: três vezes), `spacing-xl` (esmaecimento e parada da rolagem), `spacing-xs`, `spacing-2xs`                |
-| Estados do arquivo | `feedback-error`, `feedback-success`; barra do `uai-progress-bar`                                                                         |
-| Texto              | `uai-typo` `body-base` semibold (título), `body-sm` (apoio, instrução e nome), `caption` (metadados, erro e contador)                     |
-| Movimento          | `duration-fast`, `easing-standard`; sem transição com movimento reduzido                                                                  |
+| Parte              | Tokens                                                                                                                                                                                                                                                                                                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Área de soltar     | `border-width-default`, `border-input` (tracejada), `radius-lg`, `surface-paper`, `spacing-lg`, `spacing-md`, `spacing-xs`, `spacing-2xs`                                                                                                                                                                                     |
+| Hover e arrastando | `content-secondary`, `overlay-hover`; `border-ring`, `overlay-selected`                                                                                                                                                                                                                                                       |
+| Foco               | `border-ring`, `border-width-thick`, `spacing-3xs` (mixin `uai-focus-ring`)                                                                                                                                                                                                                                                   |
+| Erro               | `feedback-error`                                                                                                                                                                                                                                                                                                              |
+| Desabilitado       | `border-default`, `opacity-disabled`                                                                                                                                                                                                                                                                                          |
+| Arquivo            | `border-default`, `radius-lg`, `surface-paper`, `spacing-sm`, `spacing-xs`, `spacing-3xs`                                                                                                                                                                                                                                     |
+| Mídia              | `sizing-2xl`, `radius-md`, `surface-muted`, `content-secondary`                                                                                                                                                                                                                                                               |
+| Linha de anexos    | `spacing-sm` (entre anexos), `spacing-xl` (esmaecimento e parada da rolagem), `spacing-2xs`; anexo: `sizing-4xl` (mínimo de 160px), `width-panel` (máximo), `radius-lg`, `spacing-xs`; cartão `image`: `sizing-3xl` (120px), `radius-md`, `surface-paper` atrás do remover; miniatura em envio ou erro com `opacity-disabled` |
+| Estados do arquivo | `feedback-error`, `feedback-success`; barra do `uai-progress-bar`                                                                                                                                                                                                                                                             |
+| Texto              | `uai-typo` `body-base` semibold (título), `body-sm` (apoio, instrução e nome), `caption` (metadados, erro e contador)                                                                                                                                                                                                         |
+| Movimento          | `duration-fast`, `easing-standard`; sem transição com movimento reduzido                                                                                                                                                                                                                                                      |
 
 ## Migração do `bds-upload`
 
 A API é a do `BdsUpload`, com estas diferenças:
 
-| `BdsUpload`                                                                                             | `UaiUpload`                                                                                                              |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `onBdsUploadChange`, `onBdsUploadDelete`                                                                | `onUaiUploadChange`, `onUaiUploadDelete`, mesmo `detail` (`{ value }`)                                                   |
-| `dataAccept` só validava arquivos soltos; `accept` só filtrava o seletor                                | `dataAccept` e `accept` (extensões, MIME, `image/*`) validam seleção e soltura                                           |
-| Arquivo recusado entrava na lista, emitia `bdsUploadChange` e depois era removido com `bdsUploadDelete` | Arquivo recusado não entra na lista e não emite evento                                                                   |
-| Erro de formato escrito em `error` e apagado depois de alguns segundos                                  | A mensagem de validação fica até a próxima seleção válida ou remoção; `error` continua sendo só a mensagem do consumidor |
-| Erro em `bds-banner`                                                                                    | Ícone e texto abaixo da área, ligados ao input por `aria-describedby`                                                    |
-| Sem foco visível na área                                                                                | Anel de foco com teclado; Enter e Espaço abrem o seletor                                                                 |
-| `data-test` dos botões sempre `<dtButtonDelete>-<index>` (inclusive `null-0`)                           | Só quando `dtButtonDelete` está definido                                                                                 |
-| Fora do `<form>` nativo                                                                                 | `name`, `disabled`, `required`, reset e `fieldset` desabilitado                                                          |
-| Lista abaixo da área, um arquivo por linha                                                              | Arquivos acima da área, em cartões numa linha com rolagem lateral; `list-layout="list"` volta a um por linha             |
-| —                                                                                                       | `maxFileSize`, `maxFiles`, `setFileState`, textos por prop (`*Text`, `removeLabel`), `--uai-upload-width`                |
+| `BdsUpload`                                                                                             | `UaiUpload`                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `onBdsUploadChange`, `onBdsUploadDelete`                                                                | `onUaiUploadChange`, `onUaiUploadDelete`, mesmo `detail` (`{ value }`)                                                      |
+| `dataAccept` só validava arquivos soltos; `accept` só filtrava o seletor                                | `dataAccept` e `accept` (extensões, MIME, `image/*`) validam seleção e soltura                                              |
+| Arquivo recusado entrava na lista, emitia `bdsUploadChange` e depois era removido com `bdsUploadDelete` | Arquivo recusado não entra na lista e não emite evento                                                                      |
+| Erro de formato escrito em `error` e apagado depois de alguns segundos                                  | A mensagem de validação fica até a próxima seleção válida ou remoção; `error` continua sendo só a mensagem do consumidor    |
+| Erro em `bds-banner`                                                                                    | Ícone e texto abaixo da área, ligados ao input por `aria-describedby`                                                       |
+| Sem foco visível na área                                                                                | Anel de foco com teclado; Enter e Espaço abrem o seletor                                                                    |
+| `data-test` dos botões sempre `<dtButtonDelete>-<index>` (inclusive `null-0`)                           | Só quando `dtButtonDelete` está definido                                                                                    |
+| Fora do `<form>` nativo                                                                                 | `name`, `disabled`, `required`, reset e `fieldset` desabilitado                                                             |
+| Lista abaixo da área, um arquivo por linha                                                              | Arquivos acima da área, lado a lado numa linha com rolagem lateral; `list-layout="image"` para cartões com miniatura grande |
+| —                                                                                                       | `maxFileSize`, `maxFiles`, `setFileState`, textos por prop (`*Text`, `removeLabel`), `--uai-upload-width`                   |
 
 Props, valores padrão e métodos herdados (`language`, `titleName`, `subtitle`, `error`, `multiple`, `accept`, `dataAccept`, `dtInputFiles`, `dtLabelAddFile`, `dtButtonDelete`, `showListPreview`, `deleteFile`, `deleteAllFiles`) são os mesmos.
 

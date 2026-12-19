@@ -46,7 +46,7 @@ Playground.args = {
   maxFileSize: 5 * MB,
   maxFiles: 3,
   showListPreview: true,
-  listLayout: 'row',
+  listLayout: 'list',
   disabled: false,
   required: false,
   error: '',
@@ -62,8 +62,8 @@ Playground.argTypes = {
   showListPreview: { control: 'boolean', description: 'Mostra a lista de arquivos.' },
   listLayout: {
     control: 'inline-radio',
-    options: ['list', 'row'],
-    description: 'Linha de cartões com rolagem lateral (padrão) ou um arquivo por linha.',
+    options: ['list', 'image'],
+    description: 'Anexo compacto (padrão) ou cartão com miniatura grande; os dois em linha com rolagem lateral.',
   },
   disabled: { control: 'boolean', description: 'Desabilita o campo.' },
   required: { control: 'boolean', description: 'Bloqueia o envio do formulário sem arquivo.' },
@@ -247,32 +247,48 @@ const sampleImage = (element, name, from, to) =>
     canvas.toBlob((blob) => resolve(new File([blob], name, { type: 'image/png' })), 'image/png');
   });
 
-const rowSource = `<UaiUpload multiple accept=".pdf,.csv,image/*" titleName="Anexos" />`;
+const rowSource = `<UaiUpload multiple accept=".pdf,.csv,image/*" titleName="Anexos" />
 
-/** Linha de anexos: cartões lado a lado com miniatura, rolagem lateral e bordas esmaecidas enquanto há mais cartões. */
+<UaiUpload multiple listLayout="image" accept="image/*" titleName="Fotos" />`;
+
+/** Linha de anexos: list (padrão) e image, os dois acima da área, com rolagem lateral e bordas esmaecidas. */
 export const RowLayout = () => {
   const ref = useRef(null);
+  const imageRef = useRef(null);
   useEffect(() => {
-    const element = ref.current;
-    element?.componentOnReady?.().then(async () => {
-      const images = await Promise.all([
-        sampleImage(element, 'escritorio.png', '--uai-feedback-info', '--uai-accent-ai-start'),
-        sampleImage(element, 'mesa.png', '--uai-feedback-success', '--uai-feedback-info'),
-        sampleImage(element, 'reuniao.png', '--uai-feedback-warning', '--uai-feedback-error'),
-      ]);
-      const data = new DataTransfer();
-      images.forEach((file) => data.items.add(file));
-      [
-        { name: 'briefing.pdf', size: 1.4 * MB, type: 'application/pdf' },
-        { name: 'clientes.csv', size: 0.02 * MB, type: 'text/csv' },
-      ].forEach(({ name, size, type }) => data.items.add(new File([new Uint8Array(size)], name, { type })));
-      element.dispatchEvent(
-        new DragEvent('drop', { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),
-      );
-      await element.setFileState(3, 'uploading', 64);
-    });
+    [ref.current, imageRef.current].forEach((element) =>
+      element?.componentOnReady?.().then(async () => {
+        const images = await Promise.all([
+          sampleImage(element, 'escritorio.png', '--uai-feedback-info', '--uai-accent-ai-start'),
+          sampleImage(element, 'mesa.png', '--uai-feedback-success', '--uai-feedback-info'),
+          sampleImage(element, 'reuniao.png', '--uai-feedback-warning', '--uai-feedback-error'),
+        ]);
+        const data = new DataTransfer();
+        images.forEach((file) => data.items.add(file));
+        [
+          { name: 'briefing.pdf', size: 1.4 * MB, type: 'application/pdf' },
+          { name: 'clientes.csv', size: 0.02 * MB, type: 'text/csv' },
+        ].forEach(({ name, size, type }) => data.items.add(new File([new Uint8Array(size)], name, { type })));
+        element.dispatchEvent(
+          new DragEvent('drop', { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),
+        );
+        await element.setFileState(3, 'uploading', 64);
+      }),
+    );
   }, []);
-  return <UaiUpload ref={ref} multiple accept=".pdf,.csv,image/*" titleName="Anexos" subtitle="Imagens, PDF ou CSV" />;
+  return (
+    <div style={column}>
+      <UaiUpload ref={ref} multiple accept=".pdf,.csv,image/*" titleName="Anexos" subtitle="list (padrão)" />
+      <UaiUpload
+        ref={imageRef}
+        multiple
+        listLayout="image"
+        accept=".pdf,.csv,image/*"
+        titleName="Fotos"
+        subtitle="image"
+      />
+    </div>
+  );
 };
 RowLayout.parameters = {
   docs: { source: { code: rowSource, language: 'jsx' } },

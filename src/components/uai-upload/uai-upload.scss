@@ -2,7 +2,8 @@
 
 /**
  * @prop --uai-upload-width: Width of the field. Defaults to the full width of the container.
- * @prop --uai-upload-card-width: Width of each file card with list-layout="row". Defaults to three times sizing/4xl.
+ * @prop --uai-upload-item-width: Maximum width of each attachment with list-layout="list". Defaults to width/panel.
+ * @prop --uai-upload-card-width: Width of each card with list-layout="image". Defaults to two and a half times sizing/3xl.
  */
 :host {
   --upload-border: var(--uai-border-input, #{$uai-border-input});
@@ -102,20 +103,62 @@
 }
 
 .list {
+  --upload-fade: var(--uai-spacing-xl, #{$uai-spacing-xl});
   display: flex;
-  flex-direction: column;
-  gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
+  gap: var(--uai-spacing-sm, #{$uai-spacing-sm});
   margin: 0;
-  padding: 0;
+  padding: var(--uai-spacing-2xs, #{$uai-spacing-2xs}) 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
   list-style: none;
+  scroll-snap-type: x mandatory;
+  // An attachment reached by Tab stops clear of the faded edge.
+  scroll-padding-inline: var(--uai-spacing-xl, #{$uai-spacing-xl});
+  scrollbar-width: thin;
 }
 
+// The edges that still hide attachments fade out (data-fade, set from the scroll position), the same cue as a
+// cut-off attachment.
+.list[data-fade='left'] {
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--upload-fade));
+  mask-image: linear-gradient(to right, transparent, black var(--upload-fade));
+}
+
+.list[data-fade='right'] {
+  -webkit-mask-image: linear-gradient(to left, transparent, black var(--upload-fade));
+  mask-image: linear-gradient(to left, transparent, black var(--upload-fade));
+}
+
+.list[data-fade='left right'] {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--upload-fade),
+    black calc(100% - var(--upload-fade)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--upload-fade),
+    black calc(100% - var(--upload-fade)),
+    transparent
+  );
+}
+
+// Horizontal attachment, as the shadcn Attachment: as wide as its content, from 160px up to the item width.
 .item {
+  position: relative;
   display: flex;
+  flex: none;
   align-items: center;
-  gap: var(--uai-spacing-sm, #{$uai-spacing-sm});
+  width: fit-content;
+  min-width: calc(var(--uai-sizing-4xl, #{$uai-sizing-4xl}) * 2.5);
+  max-width: var(--uai-upload-item-width, var(--uai-width-panel, #{$uai-width-panel}));
+  scroll-snap-align: start;
+  gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
   box-sizing: border-box;
-  padding: var(--uai-spacing-xs, #{$uai-spacing-xs}) var(--uai-spacing-sm, #{$uai-spacing-sm});
+  padding: var(--uai-spacing-xs, #{$uai-spacing-xs});
   border: var(--uai-border-width-default, #{$uai-border-width-default}) solid
     var(--uai-border-default, #{$uai-border-default});
   border-radius: var(--uai-radius-lg, #{$uai-radius-lg});
@@ -146,6 +189,15 @@
   object-fit: cover;
 }
 
+// While the file is sent or after it fails, its thumbnail is dimmed, as in the shadcn Attachment.
+.item--uploading,
+.item--processing,
+.item--error {
+  .item__thumbnail {
+    opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
+  }
+}
+
 .item__body {
   display: flex;
   flex: 1 1 auto;
@@ -171,80 +223,39 @@
   padding: 0 var(--uai-spacing-xs, #{$uai-spacing-xs});
 }
 
-// Row layout: cards side by side in a row that scrolls sideways and snaps to each card. The edges that still hide
-// cards fade out (data-fade, set from the scroll position), the same cue as a cut-off card.
-:host([list-layout='row']) {
-  --upload-fade: var(--uai-spacing-xl, #{$uai-spacing-xl});
-
-  .list {
-    flex-direction: row;
-    padding-bottom: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: x proximity;
-    // A card reached by Tab stops clear of the faded edge.
-    scroll-padding-inline: var(--uai-spacing-xl, #{$uai-spacing-xl});
-    scrollbar-width: thin;
-  }
-
-  .list[data-fade='left'] {
-    -webkit-mask-image: linear-gradient(to right, transparent, black var(--upload-fade));
-    mask-image: linear-gradient(to right, transparent, black var(--upload-fade));
-  }
-
-  .list[data-fade='right'] {
-    -webkit-mask-image: linear-gradient(to left, transparent, black var(--upload-fade));
-    mask-image: linear-gradient(to left, transparent, black var(--upload-fade));
-  }
-
-  .list[data-fade='left right'] {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      black var(--upload-fade),
-      black calc(100% - var(--upload-fade)),
-      transparent
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black var(--upload-fade),
-      black calc(100% - var(--upload-fade)),
-      transparent
-    );
-  }
-
+// Image layout: the vertical shadcn Attachment. A 120px card with a square thumbnail (or the type icon) on top and
+// the remove action over its top corner.
+:host([list-layout='image']) {
   .item {
-    display: grid;
-    flex: none;
-    grid-template-areas:
-      'media media media'
-      'body status remove';
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    row-gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
-    width: var(--uai-upload-card-width, calc(var(--uai-sizing-4xl, #{$uai-sizing-4xl}) * 3));
-    padding: var(--uai-spacing-xs, #{$uai-spacing-xs});
-    scroll-snap-align: start;
+    flex-direction: column;
+    align-items: stretch;
+    width: var(--uai-upload-card-width, calc(var(--uai-sizing-3xl, #{$uai-sizing-3xl}) * 2.5));
+    min-width: 0;
+    max-width: none;
   }
 
   .item__media {
-    grid-area: media;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1;
   }
 
   .item__body {
-    grid-area: body;
-    padding-inline-end: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
+    padding: 0 var(--uai-spacing-2xs, #{$uai-spacing-2xs});
   }
 
+  // The description already says "Concluído"; the card has no room for the icon beside the name.
   .item__status {
-    grid-area: status;
+    display: none;
   }
 
+  // Over the thumbnail, the action sits on the paper surface so it stays visible on any image.
   .item__remove {
-    grid-area: remove;
+    position: absolute;
+    top: var(--uai-spacing-sm, #{$uai-spacing-sm});
+    right: var(--uai-spacing-sm, #{$uai-spacing-sm});
+    border-radius: var(--uai-radius-md, #{$uai-radius-md});
+    background: var(--uai-surface-paper, #{$uai-surface-paper});
   }
 }
 

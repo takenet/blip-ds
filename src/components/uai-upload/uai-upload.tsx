@@ -17,7 +17,7 @@ import { UaiFormControl } from '../../utils/uai-form-control';
 
 export type UaiUploadLanguage = 'pt_BR' | 'en_US' | 'es_ES';
 export type UaiUploadFileState = 'idle' | 'uploading' | 'processing' | 'error' | 'done';
-export type UaiUploadListLayout = 'list' | 'row';
+export type UaiUploadListLayout = 'list' | 'image';
 
 /** Detail of uaiUploadChange and uaiUploadDelete: the same `{ value }` payload as bds-upload. */
 export interface UaiUploadEventDetail {
@@ -225,11 +225,12 @@ export class UaiUpload {
   @Prop({ mutable: true }) showListPreview?: boolean = true;
 
   /**
-   * Layout of the file list above the drop zone: 'row' (default) shows every file as a card, side by side in a row
-   * that scrolls sideways, with faded edges while there is more to scroll; 'list' shows one file per line. Use 'list'
-   * when the full file names matter (cards cut them with an ellipsis); pair with showListPreview.
+   * Look of the attachments above the drop zone, side by side in a row that scrolls sideways, with faded edges while
+   * there is more to scroll: 'list' (default) shows a small thumbnail or icon beside the name; 'image' shows a card
+   * with a large thumbnail on top. Use 'image' when the files are mostly images; pair with showListPreview; avoid
+   * 'image' for documents, where the large area would only hold an icon.
    */
-  @Prop({ reflect: true }) listLayout?: UaiUploadListLayout = 'row';
+  @Prop({ reflect: true }) listLayout?: UaiUploadListLayout = 'list';
 
   /**
    * Name used in the submitted form data: each file is appended under this name. Without a name, the files are not
@@ -662,16 +663,12 @@ export class UaiUpload {
   }
 
   /**
-   * In the row layout, fades the physical edges (left, right) that still hide cards. Set as an attribute, outside the
+   * Fades the physical edges (left, right) of the list that still hide attachments. Set as an attribute, outside the
    * render, so scrolling does not re-render the list. In RTL, scrollLeft runs from -max to 0.
    */
   private updateFade = (): void => {
     const list = this.listElement;
     if (!list) return;
-    if (this.listLayout !== 'row') {
-      list.removeAttribute('data-fade');
-      return;
-    }
     const max = list.scrollWidth - list.clientWidth;
     const rtl = getComputedStyle(list).direction === 'rtl';
     const min = rtl ? -max : 0;
@@ -693,7 +690,7 @@ export class UaiUpload {
           {preview ? (
             <img class="item__thumbnail" src={preview} alt="" />
           ) : (
-            <uai-icon name={this.iconFor(file)} size={this.listLayout === 'row' ? 'medium' : 'small'} />
+            <uai-icon name={this.iconFor(file)} size={this.listLayout === 'image' ? 'medium' : 'small'} />
           )}
         </span>
         <span class="item__body">
@@ -727,7 +724,7 @@ export class UaiUpload {
           icon="trash"
           variant="ghost"
           color="content"
-          size="short"
+          size="compact"
           disabled={this.effectiveDisabled}
           aria-label={this.text('remove', { name: file.name })}
           data-test={this.dtButtonDelete ? `${this.dtButtonDelete}-${index}` : null}
