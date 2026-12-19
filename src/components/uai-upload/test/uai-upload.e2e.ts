@@ -150,8 +150,11 @@ describe('uai-upload e2e', () => {
   describe('limits', () => {
     it('rejects types, sizes and counts with a message tied to the input', async () => {
       const page = await setup(
-        `<uai-upload multiple accept=".pdf" max-file-size="1024" max-files="2" subtitle="PDF até 1 KB"></uai-upload>`,
+        `<uai-upload multiple accept=".pdf" max-file-size="1024" max-files="2"></uai-upload>`,
       );
+      // The Stencil e2e page decodes non-ASCII text in the initial HTML as Latin-1, so set the text as a property.
+      await page.$eval('uai-upload', (el: HTMLUaiUploadElement) => (el.subtitle = 'PDF até 1 KB'));
+      await page.waitForChanges();
       await drop(page, [{ name: 'a.pdf' }, { name: 'b.exe' }, { name: 'c.pdf', size: 4096 }]);
       expect(await fileNames(page)).toEqual(['a.pdf']);
       expect(await shadowText(page, '.message')).toBe(

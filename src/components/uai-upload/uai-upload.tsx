@@ -54,7 +54,7 @@ const UAI_UPLOAD_TEXTS: Record<UaiUploadLanguage, Record<TextKey, string>> = {
   pt_BR: {
     dropOrClick: 'Arraste e solte seus arquivos aqui ou clique para fazer upload do arquivo',
     dropHere: 'Solte aqui para anexar o arquivo',
-    uploaded: 'Arquivos enviados',
+    uploaded: 'arquivos',
     formatError: 'O arquivo {name} não está em um formato aceito.',
     sizeError: 'O arquivo {name} passa do tamanho máximo de {max}.',
     maxFilesError: 'Você pode anexar até {max} arquivos.',
@@ -70,7 +70,7 @@ const UAI_UPLOAD_TEXTS: Record<UaiUploadLanguage, Record<TextKey, string>> = {
   en_US: {
     dropOrClick: 'Drag and drop your files here or click to upload file',
     dropHere: 'Drop here to attach file',
-    uploaded: 'Files uploaded',
+    uploaded: 'files',
     formatError: 'The file {name} is not in an accepted format.',
     sizeError: 'The file {name} is larger than the maximum size of {max}.',
     maxFilesError: 'You can attach up to {max} files.',
@@ -86,7 +86,7 @@ const UAI_UPLOAD_TEXTS: Record<UaiUploadLanguage, Record<TextKey, string>> = {
   es_ES: {
     dropOrClick: 'Arrastre y suelte sus archivos aquí o haga clic para cargar el archivo',
     dropHere: 'Soltar aquí para adjuntar archivo',
-    uploaded: 'Archivos subidos',
+    uploaded: 'archivos',
     formatError: 'El archivo {name} no está en un formato aceptado.',
     sizeError: 'El archivo {name} supera el tamaño máximo de {max}.',
     maxFilesError: 'Puede adjuntar hasta {max} archivos.',
@@ -219,7 +219,7 @@ export class UaiUpload {
    * If true (default), shows the list of selected files under the drop zone. Use false when the app shows the
    * files elsewhere; pair with uaiUploadChange; avoid hiding it without another way to remove a file.
    */
-  @Prop() showListPreview?: boolean = true;
+  @Prop({ mutable: true }) showListPreview?: boolean = true;
 
   /**
    * Name used in the submitted form data: each file is appended under this name. Without a name, the files are not
@@ -257,7 +257,7 @@ export class UaiUpload {
   /** Instruction shown while files are dragged over the drop zone. Overrides the language default. */
   @Prop() dropHereText?: string;
 
-  /** Label after the file count ("3 Arquivos enviados"). Overrides the language default. */
+  /** Label after the file count ("3 arquivos"). It does not claim the files were sent, since each one has its own state. Overrides the language default. */
   @Prop() uploadedText?: string;
 
   /** Message for a file of a type that is not accepted. Use {name} for the file name. Overrides the default. */
@@ -352,6 +352,15 @@ export class UaiUpload {
     if (next === 'done') this.announce(`${this.text('done')}: ${file.name}.`);
   }
 
+  // A form-associated element reads boolean attributes the HTML way, so show-list-preview="false" would arrive as
+  // true. bds-upload was not form-associated and read "false" as false; keep that contract.
+  @Watch('showListPreview')
+  protected showListPreviewChanged(): void {
+    if (this.showListPreview === true && this.el.getAttribute('show-list-preview') === 'false') {
+      this.showListPreview = false;
+    }
+  }
+
   @Watch('dataAccept')
   protected dataAcceptChanged(): void {
     if (!this.dataAccept) {
@@ -379,6 +388,7 @@ export class UaiUpload {
   }
 
   componentWillLoad(): void {
+    this.showListPreviewChanged();
     this.dataAcceptChanged();
     if (!LANGUAGES.includes(this.language)) warnLegacyValue(TAG, 'language', this.language, 'pt_BR');
     if (typeof this.internals?.setFormValue === 'function') {
@@ -760,7 +770,7 @@ export class UaiUpload {
             </ul>
           )}
           {this.showListPreview && this.multiple && this.files.length > 1 && (
-            <uai-typo class="counter" part="counter" variant="caption" italic tag="span">
+            <uai-typo class="counter" part="counter" variant="caption" tag="span">
               {`${this.files.length} ${this.text('uploaded')}`}
             </uai-typo>
           )}

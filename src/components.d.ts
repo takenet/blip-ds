@@ -9540,7 +9540,7 @@ export namespace Components {
          */
         "titleName": string;
         /**
-          * Label after the file count ("3 Arquivos enviados"). Overrides the language default.
+          * Label after the file count ("3 arquivos"). It does not claim the files were sent, since each one has its own state. Overrides the language default.
          */
         "uploadedText"?: string;
         /**
@@ -22960,7 +22960,7 @@ declare namespace LocalJSX {
          */
         "titleName"?: string;
         /**
-          * Label after the file count ("3 Arquivos enviados"). Overrides the language default.
+          * Label after the file count ("3 arquivos"). It does not claim the files were sent, since each one has its own state. Overrides the language default.
          */
         "uploadedText"?: string;
         /**

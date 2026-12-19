@@ -129,7 +129,7 @@ describe('uai-upload', () => {
       await add(page, [file('a.pdf')]);
       expect(shadow(page).querySelector('.counter')).toBeNull();
       await add(page, [file('b.pdf')]);
-      expect(shadow(page).querySelector('.counter').textContent).toBe('2 Arquivos enviados');
+      expect(shadow(page).querySelector('.counter').textContent).toBe('2 arquivos');
     });
 
     it('hides the list and the counter with showListPreview false', async () => {
@@ -308,7 +308,7 @@ describe('uai-upload', () => {
       expect(shadow(page).querySelector('.dropzone__instruction').textContent).toBe(
         'Arrastre y suelte sus archivos aquí o haga clic para cargar el archivo',
       );
-      expect(shadow(page).querySelector('.counter').textContent).toBe('2 Archivos subidos');
+      expect(shadow(page).querySelector('.counter').textContent).toBe('2 archivos');
       expect(shadow(page).querySelector('.item__remove').getAttribute('aria-label')).toBe('Eliminar a.pdf');
     });
 
