@@ -10,6 +10,8 @@ export const warnOnce = (tag: string, key: string, message: string): void => {
   const id = `${tag}:${key}`;
   if (warnings.has(id)) return;
   warnings.add(id);
+  // This helper is the single place where UAI components write warnings.
+  // eslint-disable-next-line no-console
   console.warn(`[${tag}] ${message}`);
 };
 
