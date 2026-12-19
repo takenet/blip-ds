@@ -1,0 +1,1 @@
+import{I as o,d as r}from"./p-CXIXrAgz.js";const s=o,p=r;export{s as BdsIcon,p as defineCustomElement}
