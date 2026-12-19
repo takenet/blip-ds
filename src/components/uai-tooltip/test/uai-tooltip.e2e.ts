@@ -54,6 +54,23 @@ describe('uai-tooltip e2e', () => {
     expect(await buttons(page)).toEqual([{ name: 'Novo', description: 'Dica' }]);
   });
 
+  it('keeps only the trigger described when the focus moves to another element in the slot', async () => {
+    const page = await newE2EPage({
+      html: `<button id="before">antes</button>
+        <uai-tooltip tooltip-text="Dica"><div><button>Primeiro</button><button>Segundo</button></div></uai-tooltip>`,
+    });
+    await page.focus('#before');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await page.waitForChanges();
+    expect(await page.evaluate(() => document.activeElement?.textContent)).toBe('Segundo');
+    expect(await buttons(page)).toEqual([
+      { name: 'antes', description: '' },
+      { name: 'Primeiro', description: 'Dica' },
+      { name: 'Segundo', description: '' },
+    ]);
+  });
+
   it('describes the inner button of a component in the slot once it gets the focus', async () => {
     const page = await newE2EPage({
       html: `<button id="before">antes</button>

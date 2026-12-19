@@ -40,7 +40,7 @@ São doze posições, as mesmas do `bds-tooltip`: `top|bottom` com `left|center|
 
 ## Acessibilidade
 
-O texto fica em um elemento com `role="tooltip"` e descreve o elemento focável envolvido: o componente mantém uma cópia oculta do texto no light DOM e acrescenta o id dela ao `aria-describedby` desse elemento, sem apagar as descrições que ele já tinha (um id não atravessa o shadow root). Quando o foco cai dentro de outro componente envolvido, como o botão interno de um `uai-button`, a descrição chega por `ariaDescribedByElements`. Com `disabled`, a descrição sai do elemento. Ele também aparece ao focar o conteúdo envolvido por teclado e fecha com `Escape`. Não use o tooltip como único nome de um controle: informe `aria-label` no próprio elemento.
+O texto fica em um elemento com `role="tooltip"` e descreve o gatilho envolvido (o próprio elemento ou o primeiro focável dentro dele, sem entrar no light DOM de outro componente): o componente mantém uma cópia oculta do texto no light DOM e acrescenta o id dela ao `aria-describedby` do gatilho, sem apagar as descrições que ele já tinha (um id não atravessa o shadow root). Quando o gatilho é um componente, como um `uai-button`, a descrição chega por `ariaDescribedByElements` ao elemento que recebe o foco dentro dele. Outros elementos que recebem o foco no slot, como um segundo botão ou os itens de um dropdown, não são descritos. Com `disabled`, a descrição sai do elemento. Ele também aparece ao focar o conteúdo envolvido por teclado e fecha com `Escape`. Não use o tooltip como único nome de um controle: informe `aria-label` no próprio elemento.
 
 ## Migração do bds-tooltip
 

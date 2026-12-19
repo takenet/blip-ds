@@ -58,6 +58,16 @@ describe('uai-tooltip', () => {
     expect(link.getAttribute('aria-describedby')).toBe(`help ${description.id}`);
   });
 
+  it('does not take the focusables in the light DOM of a nested component as the trigger', async () => {
+    const page = await newSpecPage({
+      components: [UaiTooltip],
+      html: '<uai-tooltip tooltip-text="Dica"><div><x-menu><button>Item</button></x-menu><button>Depois</button></div></uai-tooltip>',
+    });
+    page.root
+      .querySelectorAll('button')
+      .forEach((button) => expect(button.hasAttribute('aria-describedby')).toBe(false));
+  });
+
   it('converts <br> into line breaks and follows text changes', async () => {
     const page = await newSpecPage({
       components: [UaiTooltip],

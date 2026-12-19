@@ -43,6 +43,21 @@ type DescribedElement = HTMLElement & { ariaDescribedByElements?: HTMLElement[] 
 
 const tokens = (value: string | null): string[] => (value || '').split(/\s+/).filter(Boolean);
 
+const isCustomElement = (element: Element): boolean => element.tagName.includes('-');
+
+/**
+ * The trigger inside a slotted element: the element itself or its first descendant that is focusable or a component.
+ * It does not look into the light DOM of a component (the items of a dropdown panel are not the trigger).
+ */
+const findTrigger = (element: HTMLElement): HTMLElement | null => {
+  if (element.matches(FOCUSABLE) || isCustomElement(element)) return element;
+  for (const child of Array.from(element.children) as HTMLElement[]) {
+    const trigger = findTrigger(child);
+    if (trigger) return trigger;
+  }
+  return null;
+};
+
 /**
  * Short supplementary text shown on hover or keyboard focus of the wrapped element.
  * Use for brief hints; pair with UaiThemeProvider; avoid essential information or interactive content.
@@ -50,10 +65,11 @@ const tokens = (value: string | null): string[] => (value || '').split(/\s+/).fi
  * The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
  * wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
  *
- * The focusable element in the slot is described by the tooltip text: the component keeps a hidden copy of the text in
- * its light DOM and adds its id to that element's `aria-describedby` (an id does not cross a shadow root). When the
- * focus lands inside a component in the slot (the inner button of a uai-button), that element gets it through
- * `ariaDescribedByElements`.
+ * The trigger in the slot (each slotted element or its first focusable descendant, without looking into the light DOM of
+ * another component) is described by the tooltip text: the component keeps a hidden copy of the text in its light DOM
+ * and adds its id to the trigger's `aria-describedby` (an id does not cross a shadow root). When the trigger is a
+ * component (a uai-button), the element that gets the focus inside its shadow root gets the description through
+ * `ariaDescribedByElements`. Other elements that get the focus in the slot are not described.
  *
  * @slot - The element that triggers the tooltip.
  * @part tip - The floating tooltip container.
@@ -265,13 +281,24 @@ export class UaiTooltip {
     return this.description;
   }
 
-  /** The focusable elements in the slot, in the light DOM: each slotted element itself or its first focusable descendant. */
+  /**
+   * The triggers in the slot, in the light DOM: for each slotted element, itself or its first descendant that is
+   * focusable or a component (see findTrigger).
+   */
   private triggers(): HTMLElement[] {
     return (Array.from(this.el.children) as HTMLElement[]).flatMap((child) => {
       if (child === this.description || child.hasAttribute('slot')) return [];
-      const target = child.matches(FOCUSABLE) ? child : child.querySelector<HTMLElement>(FOCUSABLE);
+      const target = findTrigger(child);
       return target ? [target] : [];
     });
+  }
+
+  /** Whether an element is inside the shadow root of a trigger (also through nested shadow roots). */
+  private insideTrigger(element: Node, triggers: HTMLElement[]): boolean {
+    for (let host = (element.getRootNode() as ShadowRoot).host; host; host = (host.getRootNode() as ShadowRoot).host) {
+      if (triggers.includes(host as HTMLElement)) return true;
+    }
+    return false;
   }
 
   /** Points the focusable elements in the slot to the description; takes it away from them while disabled. */
@@ -280,12 +307,16 @@ export class UaiTooltip {
       this.undescribe();
       return;
     }
-    const id = this.ensureDescription().id;
-    const current = new Set(this.triggers());
+    const description = this.ensureDescription();
+    const triggers = this.triggers();
+    const focusable = new Set(triggers.filter((element) => element.matches(FOCUSABLE)));
     this.described.forEach((element) => {
-      if (!current.has(element)) this.removeToken(element, id);
+      if (!focusable.has(element)) this.removeToken(element, description.id);
     });
-    current.forEach((element) => this.describe(element));
+    this.reflected.forEach((element) => {
+      if (!this.insideTrigger(element, triggers)) this.unreflect(element, description);
+    });
+    focusable.forEach((element) => this.describe(element));
   }
 
   /**
@@ -318,21 +349,27 @@ export class UaiTooltip {
     if (!this.description) return;
     const description = this.description;
     this.described.forEach((element) => this.removeToken(element, description.id));
-    this.reflected.forEach((element) => {
-      const elements = (element.ariaDescribedByElements ?? []).filter((candidate) => candidate !== description);
-      element.ariaDescribedByElements = elements.length ? elements : null;
-    });
-    this.reflected.clear();
+    this.reflected.forEach((element) => this.unreflect(element, description));
+  }
+
+  private unreflect(element: DescribedElement, description: HTMLElement): void {
+    const elements = (element.ariaDescribedByElements ?? []).filter((candidate) => candidate !== description);
+    element.ariaDescribedByElements = elements.length ? elements : null;
+    this.reflected.delete(element);
   }
 
   private onSlotChange = (): void => this.describeTriggers();
 
-  /** The element that got the focus, also inside a shadow root under the slot, is described while it has it. */
+  /**
+   * The element that got the focus inside the shadow root of a trigger (the inner button of a uai-button) is described
+   * from then on, until the trigger leaves the slot or the tooltip is disabled. Any other element that gets the focus in
+   * the slot (a second button, an item of a dropdown panel) is left as it is.
+   */
   private onFocusIn = (event: FocusEvent): void => {
     this.setVisibility(true);
     if (this.disabled) return;
     const focused = event.composedPath?.()[0] as HTMLElement | undefined;
-    if (focused?.nodeType === 1 && focused !== event.currentTarget) this.describe(focused);
+    if (focused?.nodeType === 1 && this.insideTrigger(focused, this.triggers())) this.describe(focused);
   };
 
   private setVisibility(value: boolean): void {
