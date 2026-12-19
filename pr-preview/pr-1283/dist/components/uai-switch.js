@@ -1,0 +1,1 @@
+import{U as o,d as r}from"./p-DfrnHaLE.js";const s=o,a=r;export{s as UaiSwitch,a as defineCustomElement}

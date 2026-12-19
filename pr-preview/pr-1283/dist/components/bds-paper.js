@@ -1,0 +1,1 @@
+import{P as o,d as r}from"./p-DS3rE9v6.js";const s=o,p=r;export{s as BdsPaper,p as defineCustomElement}

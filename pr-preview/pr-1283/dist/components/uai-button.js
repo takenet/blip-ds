@@ -1,0 +1,1 @@
+import{U as o,d as s}from"./p-D34H89Xm.js";const m=o,p=s;export{m as UaiButton,p as defineCustomElement}

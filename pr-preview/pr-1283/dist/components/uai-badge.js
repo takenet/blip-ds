@@ -1,0 +1,1 @@
+import{U as s,d as o}from"./p-FXY2nsXF.js";const p=s,r=o;export{p as UaiBadge,r as defineCustomElement}
