@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.7s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.1s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -329220,7 +329220,7 @@ Substitua tamanhos fixos (`fs-*`) por papéis semânticos da escala UAI. `lineHe
 
 ### 3.5 Tabelas (`bds-table*` e `bds-data-table` → `uai-table`)
 
-- **`bds-table*`** → troca direta por **`uai-table`**, **`uai-table-header`**, **`uai-table-th`**, **`uai-table-body`**, **`uai-table-row`**, **`uai-table-cell`**.
+- **`bds-table*`** → **`uai-table`**, **`uai-table-header`**, **`uai-table-th`**, **`uai-table-body`**, **`uai-table-row`**, **`uai-table-cell`**. Não é troca direta de tag: `collapse`, `denseTable`, `scrollable`, `arrow` e outras props mudaram. Veja a tabela de `bds-table*` em [Diferenças por componente](#diferenças-por-componente).
 - **`bds-data-table`** (orientado a JSON `column`/`options`) → migre para composição controlada em **`uai-table`**:
   - Ordenação: `sortable`, `sortDirection` e evento `uaiTableSort` no `uai-table-th`.
   - Avatares, chips e ações: componha `&lt;uai-avatar&gt;`, `&lt;uai-chip-tag&gt;` e `&lt;uai-icon-button&gt;` diretamente dentro do `uai-table-cell`.
@@ -329326,13 +329326,13 @@ Os pares marcados como **com diferenças** na tabela acima não são troca diret
 
 | Contrato `bds-*` | No `uai-*` | O que fazer |
 | --- | --- | --- |
-| Prop `bdsLoading` | Ainda não aceito no `uai-*` | Use `loading` |
+| Prop `bdsLoading` | Substituída por `loading` | Use `loading` |
 
 #### `bds-button-group` → `uai-button-group`
 
 | Contrato `bds-*` | No `uai-*` | O que fazer |
 | --- | --- | --- |
-| Evento `buttonSelected` com o `id` (texto) | Mudou: `uaiButtonSelected` com `{ id, index, active }` | Ouça `uaiButtonSelected` e leia `detail.id` |
+| Evento `buttonSelected` com o `id` (texto) | Mudou: `uaiButtonSelected` com `{ id, index, active, selected }` (`selected` traz os índices selecionados) | Ouça `uaiButtonSelected` e leia `detail.id` |
 
 #### `bds-card` → `uai-card`
 
