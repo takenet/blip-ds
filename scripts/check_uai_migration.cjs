@@ -4,17 +4,16 @@ const path = require('node:path');
 const DOCS_FILE = path.join('storybook-server', 'stencil-docs.json');
 const MANIFEST_FILE = path.join('tests', 'contracts', 'uai-migration-manifest.json');
 
-/** Tags renomeadas: o par não segue a regra `bds-<nome>` → `uai-<nome>`. */
+/** Renamed tags: the pair does not follow the `bds-<name>` → `uai-<name>` rule. */
 const RENAMED = {
   'bds-button-icon': 'uai-icon-button',
   'bds-input-phone-number': 'uai-input-phone',
 };
 
-const STATUSES = new Set(['quebra', 'restaurar', 'equivalente']);
-const KINDS = ['prop', 'evento', 'metodo', 'slot', 'payload'];
-const KIND_LABEL = { prop: 'prop', evento: 'evento', metodo: 'método', slot: 'slot', payload: 'payload' };
+const STATUSES = new Set(['breaking', 'restore', 'equivalent']);
+const KINDS = ['prop', 'event', 'method', 'slot', 'payload'];
 
-const slotLabel = (name) => (name ? name : '(padrão)');
+const slotLabel = (name) => (name ? name : '(default)');
 
 function normalizeType(type) {
   return String(type || '')
@@ -28,7 +27,7 @@ function eventType(event) {
   return resolved !== undefined && resolved !== null ? resolved : event.detail;
 }
 
-/** Nome esperado do evento UAI para um evento legado com prefixo `bds`. */
+/** Expected UAI event name for a legacy event with the `bds` prefix. */
 function expectedEvent(name) {
   return /^bds[A-Z]/.test(name) ? `uai${name.slice(3)}` : null;
 }
@@ -37,7 +36,7 @@ function diffKey(kind, name) {
   return `${kind}:${name}`;
 }
 
-/** Lista os pares bds → uai comparados automaticamente (mesmo nome ou renomeados). */
+/** Lists the bds → uai pairs compared automatically (same name or renamed). */
 function findPairs(tags) {
   const pairs = [];
   for (const tag of [...tags].sort()) {
@@ -48,8 +47,12 @@ function findPairs(tags) {
   return pairs;
 }
 
-/** Compara o contrato público de um par e devolve as diferenças detectadas. */
-function comparePair(bds, uai, correspondents = {}) {
+/**
+ * Compares the public contract of a pair and returns the detected differences.
+ * Covers names of props, events, methods and slots, and the event `detail` type.
+ * Prop values and types are not compared.
+ */
+function comparePair(bds, uai, counterparts = {}) {
   const diffs = [];
   const errors = [];
   const renamed = [];
@@ -57,53 +60,56 @@ function comparePair(bds, uai, correspondents = {}) {
 
   const uaiProps = new Set(uai.props.map((prop) => prop.name));
   for (const prop of bds.props) {
-    if (!uaiProps.has(prop.name)) add('prop', prop.name, `prop \`${prop.name}\` não existe no \`${uai.tag}\``);
+    if (!uaiProps.has(prop.name)) add('prop', prop.name, `prop \`${prop.name}\` does not exist in \`${uai.tag}\``);
   }
 
   const uaiEvents = new Map(uai.events.map((event) => [event.event, event]));
   const legacyEvents = new Set(bds.events.map((event) => event.event));
-  for (const name of Object.keys(correspondents)) {
+  for (const name of Object.keys(counterparts)) {
     if (!legacyEvents.has(name))
       errors.push(
-        `${bds.tag}: correspondente declarado para o evento "${name}", que não existe mais no ${bds.tag} (entrada obsoleta)`,
+        `${bds.tag}: counterpart declared for event "${name}", which no longer exists in ${bds.tag} (obsolete entry)`,
       );
   }
   for (const event of bds.events) {
     const name = event.event;
-    const declared = correspondents[name];
+    const declared = counterparts[name];
     const target = declared || expectedEvent(name);
     if (declared && !uaiEvents.has(declared)) {
-      errors.push(
-        `${bds.tag}: evento "${name}" declarado como "${declared}", mas o ${uai.tag} não emite "${declared}"`,
-      );
+      errors.push(`${bds.tag}: event "${name}" declared as "${declared}", but ${uai.tag} does not emit "${declared}"`);
       continue;
     }
     if (!target) {
-      add('evento', name, `evento \`${name}\` (sem prefixo \`bds\`) sem correspondente declarado no \`${uai.tag}\``);
+      add(
+        'event',
+        name,
+        `event \`${name}\` (without the \`bds\` prefix) has no declared counterpart in \`${uai.tag}\``,
+      );
       continue;
     }
     const counterpart = uaiEvents.get(target);
     if (declared) renamed.push({ from: name, to: declared });
     if (!counterpart) {
-      add('evento', name, `evento \`${name}\` sem \`${target}\` no \`${uai.tag}\``);
+      add('event', name, `event \`${name}\` has no \`${target}\` in \`${uai.tag}\``);
       continue;
     }
     const before = eventType(event);
     const after = eventType(counterpart);
     if (normalizeType(before) !== normalizeType(after)) {
-      add('payload', name, `\`${name}\` → \`${target}\`: \`detail\` era \`${before}\`, agora é \`${after}\``);
+      add('payload', name, `\`${name}\` → \`${target}\`: \`detail\` was \`${before}\`, now is \`${after}\``);
     }
   }
 
   const uaiMethods = new Set(uai.methods.map((method) => method.name));
   for (const method of bds.methods) {
     if (!uaiMethods.has(method.name))
-      add('metodo', method.name, `método \`${method.name}()\` não existe no \`${uai.tag}\``);
+      add('method', method.name, `method \`${method.name}()\` does not exist in \`${uai.tag}\``);
   }
 
   const uaiSlots = new Set(uai.slots.map((slot) => slot.name));
   for (const slot of bds.slots) {
-    if (!uaiSlots.has(slot.name)) add('slot', slot.name, `slot ${slotLabel(slot.name)} não existe no \`${uai.tag}\``);
+    if (!uaiSlots.has(slot.name))
+      add('slot', slot.name, `slot ${slotLabel(slot.name)} does not exist in \`${uai.tag}\``);
   }
 
   return { diffs, errors, renamed };
@@ -111,80 +117,80 @@ function comparePair(bds, uai, correspondents = {}) {
 
 function validateManifestShape(manifest) {
   const errors = [];
-  for (const [tag, entry] of Object.entries(manifest.pares || {})) {
-    if (!entry.uai) errors.push(`manifesto: ${tag} sem o campo "uai"`);
-    if (entry.consolidado && !entry.motivo) errors.push(`manifesto: ${tag} consolidado sem "motivo"`);
-    for (const diff of entry.diferencas || []) {
-      const id = `${tag} ${diff.tipo}:${diff.nome}`;
-      if (!KINDS.includes(diff.tipo)) errors.push(`manifesto: ${id} com tipo inválido (use ${KINDS.join(', ')})`);
+  for (const [tag, entry] of Object.entries(manifest.pairs || {})) {
+    if (!entry.uai) errors.push(`manifest: ${tag} without the "uai" field`);
+    if (entry.consolidated && !entry.reason) errors.push(`manifest: ${tag} consolidated without "reason"`);
+    for (const diff of entry.differences || []) {
+      const id = `${tag} ${diff.kind}:${diff.name}`;
+      if (!KINDS.includes(diff.kind)) errors.push(`manifest: ${id} with invalid kind (use ${KINDS.join(', ')})`);
       if (!STATUSES.has(diff.status))
-        errors.push(`manifesto: ${id} com status inválido "${diff.status}" (use ${[...STATUSES].join(', ')})`);
-      if (!diff.motivo || !String(diff.motivo).trim()) errors.push(`manifesto: ${id} sem "motivo"`);
+        errors.push(`manifest: ${id} with invalid status "${diff.status}" (use ${[...STATUSES].join(', ')})`);
+      if (!diff.reason || !String(diff.reason).trim()) errors.push(`manifest: ${id} without "reason"`);
     }
   }
   return errors;
 }
 
 /**
- * Compara o JSON de docs do Stencil com o manifesto.
- * Devolve os pares (com a situação e as diferenças) e os erros.
+ * Compares the Stencil docs JSON with the manifest.
+ * Returns the pairs (with their situation and differences) and the errors.
  */
 function check(docs, manifest) {
   const components = new Map((docs.components || []).map((component) => [component.tag, component]));
   const tags = new Set(components.keys());
-  const entries = manifest.pares || {};
+  const entries = manifest.pairs || {};
   const errors = validateManifestShape(manifest);
   const result = [];
 
   for (const [tag, entry] of Object.entries(entries)) {
-    if (!entry.consolidado) continue;
-    if (!tags.has(tag)) errors.push(`${tag}: declarado como consolidado, mas a tag não existe mais (entrada obsoleta)`);
-    if (!tags.has(entry.uai)) errors.push(`${tag}: consolidado em "${entry.uai}", que não existe`);
-    result.push({ bds: tag, uai: entry.uai, situacao: 'consolidado', motivo: entry.motivo, renamed: [], diffs: [] });
+    if (!entry.consolidated) continue;
+    if (!tags.has(tag)) errors.push(`${tag}: declared as consolidated, but the tag no longer exists (obsolete entry)`);
+    if (!tags.has(entry.uai)) errors.push(`${tag}: consolidated into "${entry.uai}", which does not exist`);
+    result.push({ bds: tag, uai: entry.uai, situation: 'consolidated', reason: entry.reason, renamed: [], diffs: [] });
   }
 
-  const pairs = findPairs(tags).filter((pair) => !(entries[pair.bds] && entries[pair.bds].consolidado));
+  const pairs = findPairs(tags).filter((pair) => !(entries[pair.bds] && entries[pair.bds].consolidated));
   const seen = new Set();
   for (const pair of pairs) {
     seen.add(pair.bds);
     const entry = entries[pair.bds];
-    if (!entry) errors.push(`${pair.bds}: par com ${pair.uai} sem entrada no manifesto`);
+    if (!entry) errors.push(`${pair.bds}: pair with ${pair.uai} has no manifest entry`);
     else if (entry.uai !== pair.uai)
-      errors.push(`${pair.bds}: manifesto aponta "${entry.uai}", mas o par é "${pair.uai}"`);
+      errors.push(`${pair.bds}: manifest points to "${entry.uai}", but the pair is "${pair.uai}"`);
 
-    const compared = comparePair(components.get(pair.bds), components.get(pair.uai), (entry && entry.eventos) || {});
+    const compared = comparePair(components.get(pair.bds), components.get(pair.uai), (entry && entry.events) || {});
     errors.push(...compared.errors);
-    const declared = new Map(((entry && entry.diferencas) || []).map((diff) => [diffKey(diff.tipo, diff.nome), diff]));
+    const declared = new Map(((entry && entry.differences) || []).map((diff) => [diffKey(diff.kind, diff.name), diff]));
     const diffs = [];
     for (const diff of compared.diffs) {
       const key = diffKey(diff.kind, diff.name);
       const declaration = declared.get(key);
       if (!declaration) {
         errors.push(
-          `${pair.bds} → ${pair.uai}: diferença não declarada (${diff.kind} "${slotLabel(diff.name)}"): ${diff.detail}. Declare no manifesto com status e motivo, ou restaure o contrato.`,
+          `${pair.bds} → ${pair.uai}: undeclared difference (${diff.kind} "${slotLabel(diff.name)}"): ${diff.detail}. Declare it in the manifest with status and reason, or restore the contract.`,
         );
       }
       declared.delete(key);
-      diffs.push({ ...diff, status: declaration && declaration.status, motivo: declaration && declaration.motivo });
+      diffs.push({ ...diff, status: declaration && declaration.status, reason: declaration && declaration.reason });
     }
     for (const stale of declared.values()) {
       errors.push(
-        `${pair.bds} → ${pair.uai}: entrada obsoleta (${stale.tipo} "${slotLabel(stale.nome)}"): a diferença não existe mais. Remova do manifesto.`,
+        `${pair.bds} → ${pair.uai}: obsolete entry (${stale.kind} "${slotLabel(stale.name)}"): the difference no longer exists. Remove it from the manifest.`,
       );
     }
-    const real = compared.renamed.length || diffs.some((diff) => diff.status !== 'equivalente');
+    const real = compared.renamed.length || diffs.some((diff) => diff.status !== 'equivalent');
     result.push({
       bds: pair.bds,
       uai: pair.uai,
-      situacao: real ? 'com diferenças' : '1:1',
+      situation: real ? 'with differences' : '1:1',
       renamed: compared.renamed,
       diffs,
     });
   }
 
   for (const [tag, entry] of Object.entries(entries)) {
-    if (entry.consolidado || seen.has(tag)) continue;
-    errors.push(`${tag}: entrada obsoleta, o par com "${entry.uai}" não existe no JSON de docs`);
+    if (entry.consolidated || seen.has(tag)) continue;
+    errors.push(`${tag}: obsolete entry, the pair with "${entry.uai}" does not exist in the docs JSON`);
   }
 
   result.sort((a, b) => a.bds.localeCompare(b.bds));
@@ -192,20 +198,20 @@ function check(docs, manifest) {
 }
 
 function renderMarkdown(pairs) {
-  const lines = ['| Legado (`bds-*`) | UAI (`uai-*`) | Situação |', '| --- | --- | --- |'];
-  for (const pair of pairs) lines.push(`| \`${pair.bds}\` | \`${pair.uai}\` | ${pair.situacao} |`);
-  for (const pair of pairs.filter((item) => item.situacao !== '1:1' || item.diffs.length)) {
-    lines.push('', `### \`${pair.bds}\` → \`${pair.uai}\` (${pair.situacao})`, '');
-    if (pair.situacao === 'consolidado') {
-      lines.push(`- ${pair.motivo}`);
+  const lines = ['| Legacy (`bds-*`) | UAI (`uai-*`) | Situation |', '| --- | --- | --- |'];
+  for (const pair of pairs) lines.push(`| \`${pair.bds}\` | \`${pair.uai}\` | ${pair.situation} |`);
+  for (const pair of pairs.filter((item) => item.situation !== '1:1' || item.diffs.length)) {
+    lines.push('', `### \`${pair.bds}\` → \`${pair.uai}\` (${pair.situation})`, '');
+    if (pair.situation === 'consolidated') {
+      lines.push(`- ${pair.reason}`);
       continue;
     }
     for (const item of pair.renamed) {
-      lines.push(`- **evento** \`${item.from}\` → \`${item.to}\` — renomeado: troque o listener`);
+      lines.push(`- **event** \`${item.from}\` → \`${item.to}\` — renamed: update the listener`);
     }
     for (const diff of pair.diffs) {
       lines.push(
-        `- **${KIND_LABEL[diff.kind]}** ${diff.detail} — ${diff.status || 'não declarado'}${diff.motivo ? `: ${diff.motivo}` : ''}`,
+        `- **${diff.kind}** ${diff.detail} — ${diff.status || 'undeclared'}${diff.reason ? `: ${diff.reason}` : ''}`,
       );
     }
   }
@@ -213,13 +219,13 @@ function renderMarkdown(pairs) {
 }
 
 function readJson(file, hint) {
-  if (!fs.existsSync(file)) throw new Error(`${file} não encontrado. ${hint}`);
+  if (!fs.existsSync(file)) throw new Error(`${file} not found. ${hint}`);
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
 function run(root = process.cwd()) {
-  const docs = readJson(path.join(root, DOCS_FILE), 'Rode "npm run build" antes: o JSON é gerado pelo build.');
-  const manifest = readJson(path.join(root, MANIFEST_FILE), 'O manifesto de migração é versionado no repositório.');
+  const docs = readJson(path.join(root, DOCS_FILE), 'Run "npm run build" first: the JSON is generated by the build.');
+  const manifest = readJson(path.join(root, MANIFEST_FILE), 'The migration manifest is versioned in the repository.');
   return check(docs, manifest);
 }
 
@@ -240,11 +246,11 @@ if (require.main === module) {
   }
   if (!process.argv.includes('--markdown')) {
     const counts = outcome.pairs.reduce(
-      (acc, pair) => ({ ...acc, [pair.situacao]: (acc[pair.situacao] || 0) + 1 }),
+      (acc, pair) => ({ ...acc, [pair.situation]: (acc[pair.situation] || 0) + 1 }),
       {},
     );
     console.log(
-      `UAI migration check passed: ${outcome.pairs.length} pares (${Object.entries(counts)
+      `UAI migration check passed: ${outcome.pairs.length} pairs (${Object.entries(counts)
         .map(([key, value]) => `${value} ${key}`)
         .join(', ')}).`,
     );

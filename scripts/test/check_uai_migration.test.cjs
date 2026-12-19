@@ -55,7 +55,7 @@ test('detects removed props, events, methods, slots and payload changes', () => 
   const { diffs } = comparePair(legacyButton, uaiButton);
   assert.deepEqual(
     diffs.map((diff) => `${diff.kind}:${diff.name}`),
-    ['prop:bdsLoading', 'payload:bdsClick', 'metodo:setFocus', 'slot:'],
+    ['prop:bdsLoading', 'payload:bdsClick', 'method:setFocus', 'slot:'],
   );
 });
 
@@ -74,33 +74,33 @@ test('requires a declared counterpart for events without the bds prefix', () => 
   const uai = component('uai-tab-item', { events: [['uaiDisabled', '{ item: number }']] });
   assert.deepEqual(
     comparePair(legacy, uai).diffs.map((diff) => diff.kind),
-    ['evento'],
+    ['event'],
   );
   const declared = comparePair(legacy, uai, { tabDisabled: 'uaiDisabled' });
   assert.deepEqual(declared.diffs, []);
   assert.deepEqual(declared.renamed, [{ from: 'tabDisabled', to: 'uaiDisabled' }]);
-  assert.match(comparePair(legacy, uai, { tabDisabled: 'uaiGone' }).errors[0], /não emite "uaiGone"/);
+  assert.match(comparePair(legacy, uai, { tabDisabled: 'uaiGone' }).errors[0], /does not emit "uaiGone"/);
 });
 
 test('fails on undeclared differences and on pairs missing from the manifest', () => {
-  const { errors } = check(docs([legacyButton, uaiButton]), { pares: {} });
-  assert.match(errors.join('\n'), /bds-button: par com uai-button sem entrada no manifesto/);
-  assert.match(errors.join('\n'), /diferença não declarada \(prop "bdsLoading"\)/);
-  assert.match(errors.join('\n'), /diferença não declarada \(slot "\(padrão\)"\)/);
+  const { errors } = check(docs([legacyButton, uaiButton]), { pairs: {} });
+  assert.match(errors.join('\n'), /bds-button: pair with uai-button has no manifest entry/);
+  assert.match(errors.join('\n'), /undeclared difference \(prop "bdsLoading"\)/);
+  assert.match(errors.join('\n'), /undeclared difference \(slot "\(default\)"\)/);
 });
 
 const fullManifest = {
-  pares: {
+  pairs: {
     'bds-button': {
       uai: 'uai-button',
-      diferencas: [
-        { tipo: 'prop', nome: 'bdsLoading', status: 'restaurar', motivo: 'Volta como deprecated.' },
-        { tipo: 'payload', nome: 'bdsClick', status: 'equivalente', motivo: 'Evento de clique nativo.' },
-        { tipo: 'metodo', nome: 'setFocus', status: 'quebra', motivo: 'Use focus().' },
-        { tipo: 'slot', nome: '', status: 'quebra', motivo: 'Use a prop label.' },
+      differences: [
+        { kind: 'prop', name: 'bdsLoading', status: 'restore', reason: 'Volta como deprecated.' },
+        { kind: 'payload', name: 'bdsClick', status: 'equivalent', reason: 'Evento de clique nativo.' },
+        { kind: 'method', name: 'setFocus', status: 'breaking', reason: 'Use focus().' },
+        { kind: 'slot', name: '', status: 'breaking', reason: 'Use a prop label.' },
       ],
     },
-    'bds-alert': { uai: 'uai-dialog', consolidado: true, motivo: 'Consolidado no uai-dialog.' },
+    'bds-alert': { uai: 'uai-dialog', consolidated: true, reason: 'Consolidado no uai-dialog.' },
   },
 };
 
@@ -108,10 +108,10 @@ test('passes when every difference is declared and reports consolidated pairs', 
   const result = check(docs([legacyButton, uaiButton, component('bds-alert'), component('uai-dialog')]), fullManifest);
   assert.deepEqual(result.errors, []);
   assert.deepEqual(
-    result.pairs.map((pair) => [pair.bds, pair.situacao]),
+    result.pairs.map((pair) => [pair.bds, pair.situation]),
     [
-      ['bds-alert', 'consolidado'],
-      ['bds-button', 'com diferenças'],
+      ['bds-alert', 'consolidated'],
+      ['bds-button', 'with differences'],
     ],
   );
 });
@@ -123,47 +123,47 @@ test('fails on obsolete entries', () => {
     methods: ['setFocus'],
     slots: [''],
   });
-  const manifest = { pares: { ...fullManifest.pares, 'bds-chip': { uai: 'uai-chip', diferencas: [] } } };
+  const manifest = { pairs: { ...fullManifest.pairs, 'bds-chip': { uai: 'uai-chip', differences: [] } } };
   const { errors } = check(docs([legacyButton, fixed, component('bds-alert'), component('uai-dialog')]), manifest);
-  assert.equal(errors.filter((error) => /entrada obsoleta/.test(error)).length, 4);
-  assert.match(errors.join('\n'), /bds-chip: entrada obsoleta/);
+  assert.equal(errors.filter((error) => /obsolete entry/.test(error)).length, 4);
+  assert.match(errors.join('\n'), /bds-chip: obsolete entry/);
 });
 
-test('rejects invalid status and missing motivo', () => {
+test('rejects invalid status and missing reason', () => {
   const manifest = {
-    pares: {
-      'bds-button': { uai: 'uai-button', diferencas: [{ tipo: 'prop', nome: 'bdsLoading', status: 'talvez' }] },
+    pairs: {
+      'bds-button': { uai: 'uai-button', differences: [{ kind: 'prop', name: 'bdsLoading', status: 'talvez' }] },
     },
   };
   const { errors } = check(docs([legacyButton, uaiButton]), manifest);
-  assert.match(errors.join('\n'), /status inválido "talvez"/);
-  assert.match(errors.join('\n'), /sem "motivo"/);
+  assert.match(errors.join('\n'), /invalid status "talvez"/);
+  assert.match(errors.join('\n'), /without "reason"/);
 });
 
 test('treats a pair with only equivalent payloads as 1:1', () => {
   const legacy = component('bds-checkbox', { events: [['bdsChange', 'any']] });
   const uai = component('uai-checkbox', { events: [['uaiChange', '{ checked: boolean }']] });
   const manifest = {
-    pares: {
+    pairs: {
       'bds-checkbox': {
         uai: 'uai-checkbox',
-        diferencas: [{ tipo: 'payload', nome: 'bdsChange', status: 'equivalente', motivo: 'Mesmo formato.' }],
+        differences: [{ kind: 'payload', name: 'bdsChange', status: 'equivalent', reason: 'Mesmo formato.' }],
       },
     },
   };
   const result = check(docs([legacy, uai]), manifest);
   assert.deepEqual(result.errors, []);
-  assert.equal(result.pairs[0].situacao, '1:1');
+  assert.equal(result.pairs[0].situation, '1:1');
 });
 
 test('renders markdown with the situation and the differences of each pair', () => {
   const result = check(docs([legacyButton, uaiButton, component('bds-alert'), component('uai-dialog')]), fullManifest);
   const markdown = renderMarkdown(result.pairs);
-  assert.match(markdown, /\| `bds-button` \| `uai-button` \| com diferenças \|/);
-  assert.match(markdown, /\| `bds-alert` \| `uai-dialog` \| consolidado \|/);
-  assert.match(markdown, /### `bds-button` → `uai-button` \(com diferenças\)/);
+  assert.match(markdown, /\| `bds-button` \| `uai-button` \| with differences \|/);
+  assert.match(markdown, /\| `bds-alert` \| `uai-dialog` \| consolidated \|/);
+  assert.match(markdown, /### `bds-button` → `uai-button` \(with differences\)/);
   assert.match(
     markdown,
-    /\*\*prop\*\* prop `bdsLoading` não existe no `uai-button` — restaurar: Volta como deprecated\./,
+    /\*\*prop\*\* prop `bdsLoading` does not exist in `uai-button` — restore: Volta como deprecated\./,
   );
 });
