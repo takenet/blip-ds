@@ -1,0 +1,5 @@
+import{r as registerInstance,h,H as Host}from"./index-DUwG7Zwx.js";var uaiCardTitleCss=function(){return":host{display:block;width:100%;min-width:0;color:var(--uai-content-primary, #242729)}.card-title__text{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"};var UaiCardTitle=/** @class */function(){function t(t){registerInstance(this,t);
+/**
+         * Text rendered as the card title.
+         * Use a concise label; pair with `UaiCardHeader`; avoid duplicating the default slot content.
+         */this.text=""}t.prototype.render=function(){return h(Host,{key:"b466f0993483561c992cdf47a1a66a2ee0c180ad"},h("uai-typo",{key:"a2d8765c1265b165840e73e6851e861ba333ee6f",class:"card-title__text",variant:"title",tag:"h4",bold:"medium",margin:false},this.text?this.text:h("slot",null)))};return t}();UaiCardTitle.style=uaiCardTitleCss();export{UaiCardTitle as uai_card_title};

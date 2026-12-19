@@ -1,0 +1,1 @@
+import{r as s,h as e,H as t}from"./p-DUwG7Zwx.js";const a=class{constructor(e){s(this,e),this.disabled=!1,this.icon=null}render(){return e(t,{key:"a57b6820be660ce52a4a45a1c8cf0551c1c8d70d",hidden:!0},e("slot",{key:"6b45f41726285bb5d162b4c4188fbefa68520e1a"}))}};a.style=":host{display:none}";export{a as uai_select_option}
