@@ -22,13 +22,50 @@ describe('uai-tooltip', () => {
       html: '<uai-tooltip tooltip-text="Dica"><button>Hover me</button></uai-tooltip>',
     });
     const tip = page.root.shadowRoot.querySelector('.tooltip__tip');
-    const trigger = page.root.shadowRoot.querySelector('.tooltip__trigger');
+    const button = page.root.querySelector('button');
+    const description = page.root.querySelector('span.uai-tooltip__description');
     expect(tip.getAttribute('role')).toBe('tooltip');
-    expect(trigger.getAttribute('aria-describedby')).toBe(tip.id);
+    // The focusable element in the slot is described by a copy of the text in its own tree: an id does not cross the
+    // shadow root.
+    expect(button.getAttribute('aria-describedby')).toBe(description.id);
+    expect(description.textContent).toBe('Dica');
+    expect(description.hidden).toBe(true);
     const typo = tip.querySelector('uai-typo');
     expect(typo.getAttribute('variant')).toBe('caption');
     expect(typo.textContent).toBe('Dica');
     expect(page.root.shadowRoot.querySelector('bds-typo')).toBeNull();
+  });
+
+  it('keeps the descriptions the trigger had, follows the text and drops the description while disabled', async () => {
+    const page = await newSpecPage({
+      components: [UaiTooltip],
+      html: '<uai-tooltip tooltip-text="Dica"><div><a href="#x" aria-describedby="help">x</a></div><span>texto</span></uai-tooltip>',
+    });
+    const link = page.root.querySelector('a');
+    const description = page.root.querySelector('span.uai-tooltip__description');
+    expect(link.getAttribute('aria-describedby')).toBe(`help ${description.id}`);
+    expect(page.root.querySelector('span:not([hidden])').hasAttribute('aria-describedby')).toBe(false);
+
+    page.root.setAttribute('tooltip-text', 'Outra');
+    await page.waitForChanges();
+    expect(description.textContent).toBe('Outra');
+
+    page.root.setAttribute('disabled', '');
+    await page.waitForChanges();
+    expect(link.getAttribute('aria-describedby')).toBe('help');
+    page.root.removeAttribute('disabled');
+    await page.waitForChanges();
+    expect(link.getAttribute('aria-describedby')).toBe(`help ${description.id}`);
+  });
+
+  it('does not take the focusables in the light DOM of a nested component as the trigger', async () => {
+    const page = await newSpecPage({
+      components: [UaiTooltip],
+      html: '<uai-tooltip tooltip-text="Dica"><div><x-menu><button>Item</button></x-menu><button>Depois</button></div></uai-tooltip>',
+    });
+    page.root
+      .querySelectorAll('button')
+      .forEach((button) => expect(button.hasAttribute('aria-describedby')).toBe(false));
   });
 
   it('converts <br> into line breaks and follows text changes', async () => {
