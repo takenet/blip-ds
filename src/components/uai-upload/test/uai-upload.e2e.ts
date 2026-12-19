@@ -77,17 +77,19 @@ const activeElement = (page: E2EPage) =>
 
 describe('uai-upload e2e', () => {
   describe('keyboard', () => {
-    it('focuses the native file input with Tab and opens the picker with Enter and Space', async () => {
-      const page = await setup(`<uai-upload title-name="Comprovantes"></uai-upload>`);
-      await page.keyboard.press('Tab');
-      expect(await activeElement(page)).toEqual(expect.objectContaining({ host: 'uai-upload', inner: 'input' }));
+    // One page per key: right after cancel() Chrome may still treat the first picker as open and ignore the next key.
+    it.each(['Enter', 'Space'] as const)(
+      'focuses the native file input with Tab and opens the picker with %s',
+      async (key) => {
+        const page = await setup(`<uai-upload title-name="Comprovantes"></uai-upload>`);
+        await page.keyboard.press('Tab');
+        expect(await activeElement(page)).toEqual(expect.objectContaining({ host: 'uai-upload', inner: 'input' }));
 
-      for (const key of ['Enter', 'Space'] as const) {
-        const [chooser] = await Promise.all([page.waitForFileChooser({ timeout: 3000 }), page.keyboard.press(key)]);
+        const [chooser] = await Promise.all([page.waitForFileChooser({ timeout: 5000 }), page.keyboard.press(key)]);
         expect(chooser.isMultiple()).toBe(false);
         await chooser.cancel();
-      }
-    });
+      },
+    );
 
     it('shows the focus ring on the drop zone only for keyboard focus', async () => {
       const page = await setup(`<uai-upload title-name="Comprovantes"></uai-upload>`);
@@ -149,9 +151,7 @@ describe('uai-upload e2e', () => {
 
   describe('limits', () => {
     it('rejects types, sizes and counts with a message tied to the input', async () => {
-      const page = await setup(
-        `<uai-upload multiple accept=".pdf" max-file-size="1024" max-files="2"></uai-upload>`,
-      );
+      const page = await setup(`<uai-upload multiple accept=".pdf" max-file-size="1024" max-files="2"></uai-upload>`);
       // The Stencil e2e page decodes non-ASCII text in the initial HTML as Latin-1, so set the text as a property.
       await page.$eval('uai-upload', (el: HTMLUaiUploadElement) => (el.subtitle = 'PDF até 1 KB'));
       await page.waitForChanges();
