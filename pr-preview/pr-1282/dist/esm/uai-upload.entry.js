@@ -10,7 +10,7 @@ const UAI_UPLOAD_TEXTS = {
     pt_BR: {
         dropOrClick: 'Arraste e solte seus arquivos aqui ou clique para fazer upload do arquivo',
         dropHere: 'Solte aqui para anexar o arquivo',
-        uploaded: 'Arquivos enviados',
+        uploaded: 'arquivos',
         formatError: 'O arquivo {name} não está em um formato aceito.',
         sizeError: 'O arquivo {name} passa do tamanho máximo de {max}.',
         maxFilesError: 'Você pode anexar até {max} arquivos.',
@@ -26,7 +26,7 @@ const UAI_UPLOAD_TEXTS = {
     en_US: {
         dropOrClick: 'Drag and drop your files here or click to upload file',
         dropHere: 'Drop here to attach file',
-        uploaded: 'Files uploaded',
+        uploaded: 'files',
         formatError: 'The file {name} is not in an accepted format.',
         sizeError: 'The file {name} is larger than the maximum size of {max}.',
         maxFilesError: 'You can attach up to {max} files.',
@@ -42,7 +42,7 @@ const UAI_UPLOAD_TEXTS = {
     es_ES: {
         dropOrClick: 'Arrastre y suelte sus archivos aquí o haga clic para cargar el archivo',
         dropHere: 'Soltar aquí para adjuntar archivo',
-        uploaded: 'Archivos subidos',
+        uploaded: 'archivos',
         formatError: 'El archivo {name} no está en un formato aceptado.',
         sizeError: 'El archivo {name} supera el tamaño máximo de {max}.',
         maxFilesError: 'Puede adjuntar hasta {max} archivos.',
@@ -219,6 +219,13 @@ const UaiUpload = class {
         if (next === 'done')
             this.announce(`${this.text('done')}: ${file.name}.`);
     }
+    // A form-associated element reads boolean attributes the HTML way, so show-list-preview="false" would arrive as
+    // true. bds-upload was not form-associated and read "false" as false; keep that contract.
+    showListPreviewChanged() {
+        if (this.showListPreview === true && this.el.getAttribute('show-list-preview') === 'false') {
+            this.showListPreview = false;
+        }
+    }
     dataAcceptChanged() {
         if (!this.dataAccept) {
             this.internalAccepts = [];
@@ -245,6 +252,7 @@ const UaiUpload = class {
     }
     componentWillLoad() {
         var _a;
+        this.showListPreviewChanged();
         this.dataAcceptChanged();
         if (typeof ((_a = this.internals) === null || _a === void 0 ? void 0 : _a.setFormValue) === 'function') {
             this.formControl = new UaiFormControl({
@@ -468,15 +476,18 @@ const UaiUpload = class {
         const inputId = `${this.id}-input`;
         const accept = this.internalAccepts.length > 0 ? this.internalAccepts.toString() : this.accept;
         const describedBy = [this.subtitle ? subtitleId : '', message ? messageId : ''].filter(Boolean).join(' ');
-        return (h(Host, { key: '98b8b83e5211b4b033da97b761d9dbec95ec69da', class: {
+        return (h(Host, { key: '78047505f7d01655db13aadc4058d9fc8af85a18', class: {
                 'uai-upload--disabled': disabled,
                 'uai-upload--error': !!message,
                 'uai-upload--dragging': this.hover,
-            }, onDragEnter: this.onDragEnter, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, h("div", { key: '8c70f0ed4f0b9c0c3eb8de95ca959a61f77ef0fa', class: "upload" }, h("label", { key: 'aebde47df76bb49f5a6e61526e643c4488aae383', class: "dropzone", part: "dropzone", htmlFor: inputId, "data-test": this.dtLabelAddFile }, h("uai-icon", { key: '1ab81c8ebb8ad7015d39f394eb53d2c05f9797a9', class: "dropzone__icon", name: "upload", size: "medium" }), h("span", { key: 'e705d8d1dd4e431cc97a561ec2c72d420638509a', class: "dropzone__text" }, this.titleName && (h("uai-typo", { key: '43032aa9ac07ba3f9090cf4868670de13cd713a3', id: titleId, class: "dropzone__title", variant: "body-base", bold: "semibold", tag: "span" }, this.titleName)), this.subtitle && (h("uai-typo", { key: '56e88093da2fde8ce111a536317b3f8fa36f8420', id: subtitleId, class: "dropzone__subtitle", variant: "body-sm", tag: "span" }, this.subtitle)), h("uai-typo", { key: 'dc34ddd847dac4eee4b3befe73408689af1d2618', id: instructionId, class: "dropzone__instruction", variant: "body-sm", tag: "span" }, this.hover ? this.text('dropHere') : this.text('dropOrClick'))), h("input", { key: '43a699767fe36014ebc91caf604db96fb9ef3ba1', ref: (input) => (this.inputElement = input), id: inputId, class: "dropzone__input", part: "input", type: "file", multiple: this.multiple, accept: accept, disabled: disabled, required: this.required, "aria-labelledby": [this.titleName ? titleId : '', instructionId].filter(Boolean).join(' '), "aria-describedby": describedBy || null, "aria-invalid": message ? 'true' : null, "data-test": this.dtInputFiles, onChange: this.onInputChange, onKeyDown: this.onInputKeyDown })), message && (h("span", { key: 'a0670c76027283479eb64da84893a4d443adf98b', id: messageId, class: "message", part: "message" }, h("uai-icon", { key: '4cc0c7ab6dbac13b1cb9b65b029e0827dbe19574', name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { key: '493c1158082a52b7a6c9fc77554a4704aa2e5cf0', variant: "caption", tag: "span" }, message))), this.showListPreview && this.files.length > 0 && (h("ul", { key: '9a6f911dcc042d72c8ca7e637c5bf63fb6146bf5', class: "list", part: "list" }, this.files.map((file, index) => this.renderItem(file, index)))), this.showListPreview && this.multiple && this.files.length > 1 && (h("uai-typo", { key: '1b31dbefb3f73a6c30eb97ced5c88f261a04ec6a', class: "counter", part: "counter", variant: "caption", italic: true, tag: "span" }, `${this.files.length} ${this.text('uploaded')}`)), h("span", { key: '619132791eb083efe07090ec9f519ba66f1eb01f', class: "live", role: "status", "aria-live": "polite" }, this.announcement))));
+            }, onDragEnter: this.onDragEnter, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, h("div", { key: '31013bc0eff100e3722e7b2ac89875507fbe0025', class: "upload" }, h("label", { key: '1b68d4664ad0c0f534a3c7bede83315994e1dc66', class: "dropzone", part: "dropzone", htmlFor: inputId, "data-test": this.dtLabelAddFile }, h("uai-icon", { key: '2d6c83f754d84c5ad4347e517a0ca344a5c57386', class: "dropzone__icon", name: "upload", size: "medium" }), h("span", { key: '422f53a59fa65fefb86d38ecf93aa2a80953769c', class: "dropzone__text" }, this.titleName && (h("uai-typo", { key: '4a8c7257c89d283a7930807df88823199a7edf6b', id: titleId, class: "dropzone__title", variant: "body-base", bold: "semibold", tag: "span" }, this.titleName)), this.subtitle && (h("uai-typo", { key: '9a78d4b121be5bd504f0b6a23743a77b6f45c116', id: subtitleId, class: "dropzone__subtitle", variant: "body-sm", tag: "span" }, this.subtitle)), h("uai-typo", { key: '19721960ed0b71c9f77e2768b669eb0473b1c2ac', id: instructionId, class: "dropzone__instruction", variant: "body-sm", tag: "span" }, this.hover ? this.text('dropHere') : this.text('dropOrClick'))), h("input", { key: 'e4e8ba5e46a15751c4e885ff34527917d614687a', ref: (input) => (this.inputElement = input), id: inputId, class: "dropzone__input", part: "input", type: "file", multiple: this.multiple, accept: accept, disabled: disabled, required: this.required, "aria-labelledby": [this.titleName ? titleId : '', instructionId].filter(Boolean).join(' '), "aria-describedby": describedBy || null, "aria-invalid": message ? 'true' : null, "data-test": this.dtInputFiles, onChange: this.onInputChange, onKeyDown: this.onInputKeyDown })), message && (h("span", { key: 'aa1901addc8783fd0c063120bf546f157085467a', id: messageId, class: "message", part: "message" }, h("uai-icon", { key: 'be5d282654af89d4d8fefb8f9a5bdef01ae9574f', name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { key: 'c3c7689a04ae2384d3b4fd31d8e3cd5c4d464419', variant: "caption", tag: "span" }, message))), this.showListPreview && this.files.length > 0 && (h("ul", { key: 'dc62834f4c4ff9d6d81936a87f2e175eb59e9871', class: "list", part: "list" }, this.files.map((file, index) => this.renderItem(file, index)))), this.showListPreview && this.multiple && this.files.length > 1 && (h("uai-typo", { key: '13da19ceb57329ef271eee35828977afa01c7b4a', class: "counter", part: "counter", variant: "caption", tag: "span" }, `${this.files.length} ${this.text('uploaded')}`)), h("span", { key: 'acd8ae314f68811d31f985f6fe76fddb1f577833', class: "live", role: "status", "aria-live": "polite" }, this.announcement))));
     }
     static get formAssociated() { return true; }
     get el() { return getElement(this); }
     static get watchers() { return {
+        "showListPreview": [{
+                "showListPreviewChanged": 0
+            }],
         "dataAccept": [{
                 "dataAcceptChanged": 0
             }],

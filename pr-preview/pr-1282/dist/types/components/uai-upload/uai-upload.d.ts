@@ -122,7 +122,7 @@ export declare class UaiUpload {
     dropOrClickText?: string;
     /** Instruction shown while files are dragged over the drop zone. Overrides the language default. */
     dropHereText?: string;
-    /** Label after the file count ("3 Arquivos enviados"). Overrides the language default. */
+    /** Label after the file count ("3 arquivos"). It does not claim the files were sent, since each one has its own state. Overrides the language default. */
     uploadedText?: string;
     /** Message for a file of a type that is not accepted. Use {name} for the file name. Overrides the default. */
     formatErrorText?: string;
@@ -172,6 +172,7 @@ export declare class UaiUpload {
      * pair with uaiUploadChange; avoid it for form submission without upload.
      */
     setFileState(index: number, state: UaiUploadFileState, progress?: number, message?: string): Promise<void>;
+    protected showListPreviewChanged(): void;
     protected dataAcceptChanged(): void;
     protected errorChanged(value: string): void;
     protected onInvalid(): void;
