@@ -80,6 +80,17 @@ describe('uai-breadcrumb', () => {
     },
   );
 
+  it('warns without serializing invalid items that hold circular references', async () => {
+    const label: Record<string, unknown> = { type: 'span' };
+    label._owner = label;
+    const page = await render({ items: [{ label }] as unknown as UaiBreadcrumbItem[] });
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('[uai-breadcrumb] Expected items'));
+    expect(root(page).querySelector('nav')).toBeNull();
+    page.root.items = [{ label: 'Home' }];
+    await page.waitForChanges();
+    expect(root(page).querySelector('nav')).not.toBeNull();
+  });
+
   it('does not interpret a real ellipsis label as a control', async () => {
     const page = await render({ items: [{ label: '...' }, { label: 'Current' }] });
     expect(root(page).querySelector('.breadcrumb__toggle')).toBeNull();

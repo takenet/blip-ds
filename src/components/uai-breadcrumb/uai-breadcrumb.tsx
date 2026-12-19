@@ -151,7 +151,7 @@ export class UaiBreadcrumb {
       }
     }
     if (!Array.isArray(parsed) || !parsed.every(isItem)) {
-      warnOnce('uai-breadcrumb', `items:${JSON.stringify(parsed)}`, 'Expected items to be an array of { label: string; href?: string }.');
+      warnOnce('uai-breadcrumb', `items:${typeof value === 'string' ? value : 'object'}`, 'Expected items to be an array of { label: string; href?: string }.');
       this.parsedItems = [];
       return;
     }
