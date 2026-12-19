@@ -9478,8 +9478,8 @@ export namespace Components {
          */
         "language"?: UaiUploadLanguage;
         /**
-          * Layout of the file list above the drop zone: 'row' (default) shows every file as a card, side by side in a row that scrolls sideways, with faded edges while there is more to scroll; 'list' shows one file per line. Use 'list' when the full file names matter (cards cut them with an ellipsis); pair with showListPreview.
-          * @default 'row'
+          * Look of the attachments above the drop zone, side by side in a row that scrolls sideways, with faded edges while there is more to scroll: 'list' (default) shows a small thumbnail or icon beside the name; 'image' shows a card with a large thumbnail on top. Use 'image' when the files are mostly images; pair with showListPreview; avoid 'image' for documents, where the large area would only hold an icon.
+          * @default 'list'
          */
         "listLayout"?: UaiUploadListLayout;
         /**
@@ -22879,8 +22879,8 @@ declare namespace LocalJSX {
          */
         "language"?: UaiUploadLanguage;
         /**
-          * Layout of the file list above the drop zone: 'row' (default) shows every file as a card, side by side in a row that scrolls sideways, with faded edges while there is more to scroll; 'list' shows one file per line. Use 'list' when the full file names matter (cards cut them with an ellipsis); pair with showListPreview.
-          * @default 'row'
+          * Look of the attachments above the drop zone, side by side in a row that scrolls sideways, with faded edges while there is more to scroll: 'list' (default) shows a small thumbnail or icon beside the name; 'image' shows a card with a large thumbnail on top. Use 'image' when the files are mostly images; pair with showListPreview; avoid 'image' for documents, where the large area would only hold an icon.
+          * @default 'list'
          */
         "listLayout"?: UaiUploadListLayout;
         /**

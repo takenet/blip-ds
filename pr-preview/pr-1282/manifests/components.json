@@ -2526,7 +2526,7 @@
         {
           "id": "uai-components-upload--playground",
           "name": "Playground",
-          "snippet": "const Playground = () => <UaiUpload\n    titleName=\"Comprovantes\"\n    subtitle=\"PDF ou imagem, até 5 MB cada\"\n    language=\"pt_BR\"\n    multiple\n    accept=\".pdf,image/*\"\n    maxFileSize={5 * MB}\n    maxFiles={3}\n    showListPreview\n    listLayout=\"row\"\n    disabled={false}\n    required={false}\n    error=\"\" />;",
+          "snippet": "const Playground = () => <UaiUpload\n    titleName=\"Comprovantes\"\n    subtitle=\"PDF ou imagem, até 5 MB cada\"\n    language=\"pt_BR\"\n    multiple\n    accept=\".pdf,image/*\"\n    maxFileSize={5 * MB}\n    maxFiles={3}\n    showListPreview\n    listLayout=\"list\"\n    disabled={false}\n    required={false}\n    error=\"\" />;",
           "warning": "Incomplete snippet: `MB` could not be resolved statically."
         },
         {
@@ -2548,8 +2548,8 @@
         {
           "id": "uai-components-upload--row-layout",
           "name": "Row Layout",
-          "snippet": "const RowLayout = () => {\n  const ref = useRef(null);\n  useEffect(() => {\n    const element = ref.current;\n    element?.componentOnReady?.().then(async () => {\n      const images = await Promise.all([\n        sampleImage(element, 'escritorio.png', '--uai-feedback-info', '--uai-accent-ai-start'),\n        sampleImage(element, 'mesa.png', '--uai-feedback-success', '--uai-feedback-info'),\n        sampleImage(element, 'reuniao.png', '--uai-feedback-warning', '--uai-feedback-error'),\n      ]);\n      const data = new DataTransfer();\n      images.forEach((file) => data.items.add(file));\n      [\n        { name: 'briefing.pdf', size: 1.4 * MB, type: 'application/pdf' },\n        { name: 'clientes.csv', size: 0.02 * MB, type: 'text/csv' },\n      ].forEach(({ name, size, type }) => data.items.add(new File([new Uint8Array(size)], name, { type })));\n      element.dispatchEvent(\n        new DragEvent('drop', { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),\n      );\n      await element.setFileState(3, 'uploading', 64);\n    });\n  }, []);\n  return <UaiUpload ref={ref} multiple accept=\".pdf,.csv,image/*\" titleName=\"Anexos\" subtitle=\"Imagens, PDF ou CSV\" />;\n};",
-          "description": "Linha de anexos: cartões lado a lado com miniatura, rolagem lateral e bordas esmaecidas enquanto há mais cartões."
+          "snippet": "const RowLayout = () => {\n  const ref = useRef(null);\n  const imageRef = useRef(null);\n  useEffect(() => {\n    [ref.current, imageRef.current].forEach((element) =>\n      element?.componentOnReady?.().then(async () => {\n        const images = await Promise.all([\n          sampleImage(element, 'escritorio.png', '--uai-feedback-info', '--uai-accent-ai-start'),\n          sampleImage(element, 'mesa.png', '--uai-feedback-success', '--uai-feedback-info'),\n          sampleImage(element, 'reuniao.png', '--uai-feedback-warning', '--uai-feedback-error'),\n        ]);\n        const data = new DataTransfer();\n        images.forEach((file) => data.items.add(file));\n        [\n          { name: 'briefing.pdf', size: 1.4 * MB, type: 'application/pdf' },\n          { name: 'clientes.csv', size: 0.02 * MB, type: 'text/csv' },\n        ].forEach(({ name, size, type }) => data.items.add(new File([new Uint8Array(size)], name, { type })));\n        element.dispatchEvent(\n          new DragEvent('drop', { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),\n        );\n        await element.setFileState(3, 'uploading', 64);\n      }),\n    );\n  }, []);\n  return (\n    <div style={column}>\n      <UaiUpload ref={ref} multiple accept=\".pdf,.csv,image/*\" titleName=\"Anexos\" subtitle=\"list (padrão)\" />\n      <UaiUpload\n        ref={imageRef}\n        multiple\n        listLayout=\"image\"\n        accept=\".pdf,.csv,image/*\"\n        titleName=\"Fotos\"\n        subtitle=\"image\"\n      />\n    </div>\n  );\n};",
+          "description": "Linha de anexos: list (padrão) e image, os dois acima da área, com rolagem lateral e bordas esmaecidas."
         },
         {
           "id": "uai-components-upload--languages",
@@ -4740,6 +4740,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 2672
+    "durationMs": 1701
   }
 }

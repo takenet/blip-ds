@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.7s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.7s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -166489,7 +166489,7 @@ export const UaiUpload = createComponent({
     maxFileSize={5 * MB}
     maxFiles={3}
     showListPreview
-    listLayout=&quot;row&quot;
+    listLayout=&quot;list&quot;
     disabled={false}
     required={false}
     error=&quot;&quot; /&gt;;</code></pre>
@@ -166594,30 +166594,44 @@ export const UaiUpload = createComponent({
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Linha de anexos: cartões lado a lado com miniatura, rolagem lateral e bordas esmaecidas enquanto há mais cartões.</div>
+              <div class="hint">Linha de anexos: list (padrão) e image, os dois acima da área, com rolagem lateral e bordas esmaecidas.</div>
               <pre><code>const RowLayout = () =&gt; {
   const ref = useRef(null);
+  const imageRef = useRef(null);
   useEffect(() =&gt; {
-    const element = ref.current;
-    element?.componentOnReady?.().then(async () =&gt; {
-      const images = await Promise.all([
-        sampleImage(element, &#39;escritorio.png&#39;, &#39;--uai-feedback-info&#39;, &#39;--uai-accent-ai-start&#39;),
-        sampleImage(element, &#39;mesa.png&#39;, &#39;--uai-feedback-success&#39;, &#39;--uai-feedback-info&#39;),
-        sampleImage(element, &#39;reuniao.png&#39;, &#39;--uai-feedback-warning&#39;, &#39;--uai-feedback-error&#39;),
-      ]);
-      const data = new DataTransfer();
-      images.forEach((file) =&gt; data.items.add(file));
-      [
-        { name: &#39;briefing.pdf&#39;, size: 1.4 * MB, type: &#39;application/pdf&#39; },
-        { name: &#39;clientes.csv&#39;, size: 0.02 * MB, type: &#39;text/csv&#39; },
-      ].forEach(({ name, size, type }) =&gt; data.items.add(new File([new Uint8Array(size)], name, { type })));
-      element.dispatchEvent(
-        new DragEvent(&#39;drop&#39;, { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),
-      );
-      await element.setFileState(3, &#39;uploading&#39;, 64);
-    });
+    [ref.current, imageRef.current].forEach((element) =&gt;
+      element?.componentOnReady?.().then(async () =&gt; {
+        const images = await Promise.all([
+          sampleImage(element, &#39;escritorio.png&#39;, &#39;--uai-feedback-info&#39;, &#39;--uai-accent-ai-start&#39;),
+          sampleImage(element, &#39;mesa.png&#39;, &#39;--uai-feedback-success&#39;, &#39;--uai-feedback-info&#39;),
+          sampleImage(element, &#39;reuniao.png&#39;, &#39;--uai-feedback-warning&#39;, &#39;--uai-feedback-error&#39;),
+        ]);
+        const data = new DataTransfer();
+        images.forEach((file) =&gt; data.items.add(file));
+        [
+          { name: &#39;briefing.pdf&#39;, size: 1.4 * MB, type: &#39;application/pdf&#39; },
+          { name: &#39;clientes.csv&#39;, size: 0.02 * MB, type: &#39;text/csv&#39; },
+        ].forEach(({ name, size, type }) =&gt; data.items.add(new File([new Uint8Array(size)], name, { type })));
+        element.dispatchEvent(
+          new DragEvent(&#39;drop&#39;, { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),
+        );
+        await element.setFileState(3, &#39;uploading&#39;, 64);
+      }),
+    );
   }, []);
-  return &lt;UaiUpload ref={ref} multiple accept=&quot;.pdf,.csv,image/*&quot; titleName=&quot;Anexos&quot; subtitle=&quot;Imagens, PDF ou CSV&quot; /&gt;;
+  return (
+    &lt;div style={column}&gt;
+      &lt;UaiUpload ref={ref} multiple accept=&quot;.pdf,.csv,image/*&quot; titleName=&quot;Anexos&quot; subtitle=&quot;list (padrão)&quot; /&gt;
+      &lt;UaiUpload
+        ref={imageRef}
+        multiple
+        listLayout=&quot;image&quot;
+        accept=&quot;.pdf,.csv,image/*&quot;
+        titleName=&quot;Fotos&quot;
+        subtitle=&quot;image&quot;
+      /&gt;
+    &lt;/div&gt;
+  );
 };</code></pre>
               
             </div>
@@ -332515,7 +332529,7 @@ export const UaiUpload = createComponent({
     maxFileSize={5 * MB}
     maxFiles={3}
     showListPreview
-    listLayout=&quot;row&quot;
+    listLayout=&quot;list&quot;
     disabled={false}
     required={false}
     error=&quot;&quot; /&gt;;</code></pre>
@@ -332620,30 +332634,44 @@ export const UaiUpload = createComponent({
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Linha de anexos: cartões lado a lado com miniatura, rolagem lateral e bordas esmaecidas enquanto há mais cartões.</div>
+              <div class="hint">Linha de anexos: list (padrão) e image, os dois acima da área, com rolagem lateral e bordas esmaecidas.</div>
               <pre><code>const RowLayout = () =&gt; {
   const ref = useRef(null);
+  const imageRef = useRef(null);
   useEffect(() =&gt; {
-    const element = ref.current;
-    element?.componentOnReady?.().then(async () =&gt; {
-      const images = await Promise.all([
-        sampleImage(element, &#39;escritorio.png&#39;, &#39;--uai-feedback-info&#39;, &#39;--uai-accent-ai-start&#39;),
-        sampleImage(element, &#39;mesa.png&#39;, &#39;--uai-feedback-success&#39;, &#39;--uai-feedback-info&#39;),
-        sampleImage(element, &#39;reuniao.png&#39;, &#39;--uai-feedback-warning&#39;, &#39;--uai-feedback-error&#39;),
-      ]);
-      const data = new DataTransfer();
-      images.forEach((file) =&gt; data.items.add(file));
-      [
-        { name: &#39;briefing.pdf&#39;, size: 1.4 * MB, type: &#39;application/pdf&#39; },
-        { name: &#39;clientes.csv&#39;, size: 0.02 * MB, type: &#39;text/csv&#39; },
-      ].forEach(({ name, size, type }) =&gt; data.items.add(new File([new Uint8Array(size)], name, { type })));
-      element.dispatchEvent(
-        new DragEvent(&#39;drop&#39;, { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),
-      );
-      await element.setFileState(3, &#39;uploading&#39;, 64);
-    });
+    [ref.current, imageRef.current].forEach((element) =&gt;
+      element?.componentOnReady?.().then(async () =&gt; {
+        const images = await Promise.all([
+          sampleImage(element, &#39;escritorio.png&#39;, &#39;--uai-feedback-info&#39;, &#39;--uai-accent-ai-start&#39;),
+          sampleImage(element, &#39;mesa.png&#39;, &#39;--uai-feedback-success&#39;, &#39;--uai-feedback-info&#39;),
+          sampleImage(element, &#39;reuniao.png&#39;, &#39;--uai-feedback-warning&#39;, &#39;--uai-feedback-error&#39;),
+        ]);
+        const data = new DataTransfer();
+        images.forEach((file) =&gt; data.items.add(file));
+        [
+          { name: &#39;briefing.pdf&#39;, size: 1.4 * MB, type: &#39;application/pdf&#39; },
+          { name: &#39;clientes.csv&#39;, size: 0.02 * MB, type: &#39;text/csv&#39; },
+        ].forEach(({ name, size, type }) =&gt; data.items.add(new File([new Uint8Array(size)], name, { type })));
+        element.dispatchEvent(
+          new DragEvent(&#39;drop&#39;, { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),
+        );
+        await element.setFileState(3, &#39;uploading&#39;, 64);
+      }),
+    );
   }, []);
-  return &lt;UaiUpload ref={ref} multiple accept=&quot;.pdf,.csv,image/*&quot; titleName=&quot;Anexos&quot; subtitle=&quot;Imagens, PDF ou CSV&quot; /&gt;;
+  return (
+    &lt;div style={column}&gt;
+      &lt;UaiUpload ref={ref} multiple accept=&quot;.pdf,.csv,image/*&quot; titleName=&quot;Anexos&quot; subtitle=&quot;list (padrão)&quot; /&gt;
+      &lt;UaiUpload
+        ref={imageRef}
+        multiple
+        listLayout=&quot;image&quot;
+        accept=&quot;.pdf,.csv,image/*&quot;
+        titleName=&quot;Fotos&quot;
+        subtitle=&quot;image&quot;
+      /&gt;
+    &lt;/div&gt;
+  );
 };</code></pre>
               
             </div>

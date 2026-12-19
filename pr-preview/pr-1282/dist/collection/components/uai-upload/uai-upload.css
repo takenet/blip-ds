@@ -23,7 +23,8 @@
 */
 /**
  * @prop --uai-upload-width: Width of the field. Defaults to the full width of the container.
- * @prop --uai-upload-card-width: Width of each file card with list-layout="row". Defaults to three times sizing/4xl.
+ * @prop --uai-upload-item-width: Maximum width of each attachment with list-layout="list". Defaults to width/panel.
+ * @prop --uai-upload-card-width: Width of each card with list-layout="image". Defaults to two and a half times sizing/3xl.
  */
 :host {
   --upload-border: var(--uai-border-input, #adb4b8);
@@ -125,20 +126,46 @@
 }
 
 .list {
+  --upload-fade: var(--uai-spacing-xl, 2rem);
   display: flex;
-  flex-direction: column;
-  gap: var(--uai-spacing-xs, 0.5rem);
+  gap: var(--uai-spacing-sm, 0.75rem);
   margin: 0;
-  padding: 0;
+  padding: var(--uai-spacing-2xs, 0.25rem) 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
   list-style: none;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--uai-spacing-xl, 2rem);
+  scrollbar-width: thin;
+}
+
+.list[data-fade=left] {
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--upload-fade));
+  mask-image: linear-gradient(to right, transparent, black var(--upload-fade));
+}
+
+.list[data-fade=right] {
+  -webkit-mask-image: linear-gradient(to left, transparent, black var(--upload-fade));
+  mask-image: linear-gradient(to left, transparent, black var(--upload-fade));
+}
+
+.list[data-fade="left right"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--upload-fade), black calc(100% - var(--upload-fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, black var(--upload-fade), black calc(100% - var(--upload-fade)), transparent);
 }
 
 .item {
+  position: relative;
   display: flex;
+  flex: none;
   align-items: center;
-  gap: var(--uai-spacing-sm, 0.75rem);
+  width: fit-content;
+  min-width: calc(var(--uai-sizing-4xl, 4rem) * 2.5);
+  max-width: var(--uai-upload-item-width, var(--uai-width-panel, 18rem));
+  scroll-snap-align: start;
+  gap: var(--uai-spacing-xs, 0.5rem);
   box-sizing: border-box;
-  padding: var(--uai-spacing-xs, 0.5rem) var(--uai-spacing-sm, 0.75rem);
+  padding: var(--uai-spacing-xs, 0.5rem);
   border: var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);
   border-radius: var(--uai-radius-lg, 0.75rem);
   background: var(--uai-surface-paper, #ffffff);
@@ -173,6 +200,12 @@
   object-fit: cover;
 }
 
+.item--uploading .item__thumbnail,
+.item--processing .item__thumbnail,
+.item--error .item__thumbnail {
+  opacity: var(--uai-opacity-disabled, 0.5);
+}
+
 .item__body {
   display: flex;
   flex: 1 1 auto;
@@ -198,55 +231,30 @@
   padding: 0 var(--uai-spacing-xs, 0.5rem);
 }
 
-:host([list-layout=row]) {
-  --upload-fade: var(--uai-spacing-xl, 2rem);
+:host([list-layout=image]) .item {
+  flex-direction: column;
+  align-items: stretch;
+  width: var(--uai-upload-card-width, calc(var(--uai-sizing-3xl, 3rem) * 2.5));
+  min-width: 0;
+  max-width: none;
 }
-:host([list-layout=row]) .list {
-  flex-direction: row;
-  padding-bottom: var(--uai-spacing-2xs, 0.25rem);
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: var(--uai-spacing-xl, 2rem);
-  scrollbar-width: thin;
-}
-:host([list-layout=row]) .list[data-fade=left] {
-  -webkit-mask-image: linear-gradient(to right, transparent, black var(--upload-fade));
-  mask-image: linear-gradient(to right, transparent, black var(--upload-fade));
-}
-:host([list-layout=row]) .list[data-fade=right] {
-  -webkit-mask-image: linear-gradient(to left, transparent, black var(--upload-fade));
-  mask-image: linear-gradient(to left, transparent, black var(--upload-fade));
-}
-:host([list-layout=row]) .list[data-fade="left right"] {
-  -webkit-mask-image: linear-gradient(to right, transparent, black var(--upload-fade), black calc(100% - var(--upload-fade)), transparent);
-  mask-image: linear-gradient(to right, transparent, black var(--upload-fade), black calc(100% - var(--upload-fade)), transparent);
-}
-:host([list-layout=row]) .item {
-  display: grid;
-  flex: none;
-  grid-template-areas: "media media media" "body status remove";
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  row-gap: var(--uai-spacing-xs, 0.5rem);
-  width: var(--uai-upload-card-width, calc(var(--uai-sizing-4xl, 4rem) * 3));
-  padding: var(--uai-spacing-xs, 0.5rem);
-  scroll-snap-align: start;
-}
-:host([list-layout=row]) .item__media {
-  grid-area: media;
+:host([list-layout=image]) .item__media {
   width: 100%;
   height: auto;
-  aspect-ratio: 4/3;
+  aspect-ratio: 1;
 }
-:host([list-layout=row]) .item__body {
-  grid-area: body;
-  padding-inline-end: var(--uai-spacing-2xs, 0.25rem);
+:host([list-layout=image]) .item__body {
+  padding: 0 var(--uai-spacing-2xs, 0.25rem);
 }
-:host([list-layout=row]) .item__status {
-  grid-area: status;
+:host([list-layout=image]) .item__status {
+  display: none;
 }
-:host([list-layout=row]) .item__remove {
-  grid-area: remove;
+:host([list-layout=image]) .item__remove {
+  position: absolute;
+  top: var(--uai-spacing-sm, 0.75rem);
+  right: var(--uai-spacing-sm, 0.75rem);
+  border-radius: var(--uai-radius-md, 0.5rem);
+  background: var(--uai-surface-paper, #ffffff);
 }
 
 .live {

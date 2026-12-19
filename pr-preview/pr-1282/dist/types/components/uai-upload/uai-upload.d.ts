@@ -1,7 +1,7 @@
 import { EventEmitter } from '../../stencil-public-runtime';
 export type UaiUploadLanguage = 'pt_BR' | 'en_US' | 'es_ES';
 export type UaiUploadFileState = 'idle' | 'uploading' | 'processing' | 'error' | 'done';
-export type UaiUploadListLayout = 'list' | 'row';
+export type UaiUploadListLayout = 'list' | 'image';
 /** Detail of uaiUploadChange and uaiUploadDelete: the same `{ value }` payload as bds-upload. */
 export interface UaiUploadEventDetail {
     value: File[];
@@ -97,9 +97,10 @@ export declare class UaiUpload {
      */
     showListPreview?: boolean;
     /**
-     * Layout of the file list above the drop zone: 'row' (default) shows every file as a card, side by side in a row
-     * that scrolls sideways, with faded edges while there is more to scroll; 'list' shows one file per line. Use 'list'
-     * when the full file names matter (cards cut them with an ellipsis); pair with showListPreview.
+     * Look of the attachments above the drop zone, side by side in a row that scrolls sideways, with faded edges while
+     * there is more to scroll: 'list' (default) shows a small thumbnail or icon beside the name; 'image' shows a card
+     * with a large thumbnail on top. Use 'image' when the files are mostly images; pair with showListPreview; avoid
+     * 'image' for documents, where the large area would only hold an icon.
      */
     listLayout?: UaiUploadListLayout;
     /**
@@ -216,7 +217,7 @@ export declare class UaiUpload {
     /** After a removal from the list, focus moves to the remove button now at that position, or to the input. */
     private restoreFocus;
     /**
-     * In the row layout, fades the physical edges (left, right) that still hide cards. Set as an attribute, outside the
+     * Fades the physical edges (left, right) of the list that still hide attachments. Set as an attribute, outside the
      * render, so scrolling does not re-render the list. In RTL, scrollLeft runs from -max to 0.
      */
     private updateFade;
