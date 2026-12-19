@@ -46,6 +46,7 @@ Playground.args = {
   maxFileSize: 5 * MB,
   maxFiles: 3,
   showListPreview: true,
+  listLayout: 'list',
   disabled: false,
   required: false,
   error: '',
@@ -59,6 +60,11 @@ Playground.argTypes = {
   maxFileSize: { control: 'number', description: 'Tamanho máximo de cada arquivo, em bytes.' },
   maxFiles: { control: 'number', description: 'Quantidade máxima de arquivos, com `multiple`.' },
   showListPreview: { control: 'boolean', description: 'Mostra a lista de arquivos.' },
+  listLayout: {
+    control: 'inline-radio',
+    options: ['list', 'row'],
+    description: 'Lista vertical ou linha de cartões com rolagem lateral.',
+  },
   disabled: { control: 'boolean', description: 'Desabilita o campo.' },
   required: { control: 'boolean', description: 'Bloqueia o envio do formulário sem arquivo.' },
   error: { control: 'text', description: 'Mensagem de erro do campo.' },
@@ -222,6 +228,61 @@ export const ImmediateUpload = () => {
 };
 ImmediateUpload.parameters = {
   docs: { source: { code: immediateSource, language: 'jsx' } },
+};
+
+// Sample images drawn on a canvas, so the cards show real thumbnails. Used only to fill the example.
+const sampleImage = (name, hue) =>
+  new Promise((resolve) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 320;
+    canvas.height = 240;
+    const context = canvas.getContext('2d');
+    const gradient = context.createLinearGradient(0, 0, 320, 240);
+    gradient.addColorStop(0, `hsl(${hue} 70% 60%)`);
+    gradient.addColorStop(1, `hsl(${hue + 40} 70% 35%)`);
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, 320, 240);
+    canvas.toBlob((blob) => resolve(new File([blob], name, { type: 'image/png' })), 'image/png');
+  });
+
+const rowSource = `<UaiUpload multiple listLayout="row" accept=".pdf,image/*" titleName="Anexos" />`;
+
+/** Linha de anexos: cartões lado a lado com miniatura, rolagem lateral e bordas esmaecidas enquanto há mais cartões. */
+export const RowLayout = () => {
+  const ref = useRef(null);
+  useEffect(() => {
+    const element = ref.current;
+    element?.componentOnReady?.().then(async () => {
+      const images = await Promise.all([
+        sampleImage('escritorio.png', 210),
+        sampleImage('mesa.png', 150),
+        sampleImage('reuniao.png', 20),
+      ]);
+      const data = new DataTransfer();
+      images.forEach((file) => data.items.add(file));
+      [
+        { name: 'briefing.pdf', size: 1.4 * MB, type: 'application/pdf' },
+        { name: 'clientes.csv', size: 0.02 * MB, type: 'text/csv' },
+      ].forEach(({ name, size, type }) => data.items.add(new File([new Uint8Array(size)], name, { type })));
+      element.dispatchEvent(
+        new DragEvent('drop', { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),
+      );
+      await element.setFileState(3, 'uploading', 64);
+    });
+  }, []);
+  return (
+    <UaiUpload
+      ref={ref}
+      multiple
+      listLayout="row"
+      accept=".pdf,.csv,image/*"
+      titleName="Anexos"
+      subtitle="Imagens, PDF ou CSV"
+    />
+  );
+};
+RowLayout.parameters = {
+  docs: { source: { code: rowSource, language: 'jsx' } },
 };
 
 export const Languages = () => (

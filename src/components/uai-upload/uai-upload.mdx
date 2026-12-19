@@ -37,6 +37,12 @@ Um formulário de comprovantes: o botão de envio acompanha a lista por `onUaiUp
 
 <Canvas of={UaiUploadStories.ImmediateUpload} sourceState="shown" />
 
+### Linha de anexos
+
+Com `list-layout="row"`, os arquivos viram cartões lado a lado, com a miniatura em cima. Quando os cartões não cabem, a linha rola para o lado, encaixa em cada cartão e esmaece a borda que ainda esconde cartões. Use em anexos de chat e em envios de imagens; mantenha `list` (padrão) quando o nome completo do arquivo importa, porque no cartão ele é cortado com reticências. A largura do cartão muda com `--uai-upload-card-width`.
+
+<Canvas of={UaiUploadStories.RowLayout} sourceState="shown" />
+
 ## Estados
 
 | Estado | Sinal além da cor |
@@ -106,6 +112,7 @@ Borda e fundo da área de soltar e a borda do arquivo mudam com `duration-fast` 
 - Uma região `role="status"` (`aria-live="polite"`) anuncia os arquivos adicionados, removidos e recusados, e o resultado de cada envio.
 - Cada botão de remover é um `uai-icon-button` com o nome do arquivo no `aria-label` ("Remover relatorio.pdf"). Ícone e miniatura são decorativos (`aria-hidden`).
 - A barra de progresso é um `progressbar` com o estado e o nome do arquivo como nome acessível.
+- Na linha de anexos, Tab percorre os botões de remover e rola até o cartão, que para fora da borda esmaecida (`scroll-padding-inline`). O esmaecimento é só visual e acompanha a direção do texto (RTL).
 
 ## Tokens
 
@@ -118,6 +125,7 @@ Borda e fundo da área de soltar e a borda do arquivo mudam com `duration-fast` 
 | Desabilitado | `border-default`, `opacity-disabled` |
 | Arquivo | `border-default`, `radius-lg`, `surface-paper`, `spacing-sm`, `spacing-xs`, `spacing-3xs` |
 | Mídia | `sizing-2xl`, `radius-md`, `surface-muted`, `content-secondary` |
+| Linha de anexos | `sizing-4xl` (largura do cartão: três vezes), `spacing-xl` (esmaecimento e parada da rolagem), `spacing-xs`, `spacing-2xs` |
 | Estados do arquivo | `feedback-error`, `feedback-success`; barra do `uai-progress-bar` |
 | Texto | `uai-typo` `body-base` semibold (título), `body-sm` (apoio, instrução e nome), `caption` (metadados, erro e contador) |
 | Movimento | `duration-fast`, `easing-standard`; sem transição com movimento reduzido |

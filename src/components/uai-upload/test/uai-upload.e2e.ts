@@ -340,6 +340,67 @@ describe('uai-upload e2e', () => {
     });
   });
 
+  describe('row layout', () => {
+    const fade = (page: E2EPage) =>
+      page.$eval('uai-upload', (el) => el.shadowRoot.querySelector('.list').getAttribute('data-fade'));
+    const scrollTo = async (page: E2EPage, position: 'start' | 'middle' | 'end') => {
+      await page.$eval(
+        'uai-upload',
+        (el, where: string) => {
+          const list = el.shadowRoot.querySelector('.list');
+          const max = list.scrollWidth - list.clientWidth;
+          const sign = getComputedStyle(list).direction === 'rtl' ? -1 : 1;
+          list.scrollLeft = sign * (where === 'start' ? 0 : where === 'end' ? max : max / 2);
+          list.dispatchEvent(new Event('scroll'));
+        },
+        position,
+      );
+      await page.waitForChanges();
+    };
+    const files = ['a.pdf', 'b.pdf', 'c.pdf', 'd.pdf', 'e.pdf', 'f.pdf'].map((name) => ({ name }));
+
+    it('lays the cards in a row and fades only the edges that still hide cards', async () => {
+      const page = await setup(`<uai-upload multiple list-layout="row" style="width: 400px"></uai-upload>`);
+      await drop(page, files);
+
+      const layout = await page.$eval('uai-upload', (el) => {
+        const items = [...el.shadowRoot.querySelectorAll('.item')].map((item) => item.getBoundingClientRect());
+        return {
+          sameRow: items.every((rect) => rect.top === items[0].top),
+          overflow: getComputedStyle(el.shadowRoot.querySelector('.list')).overflowX,
+        };
+      });
+      expect(layout).toEqual({ sameRow: true, overflow: 'auto' });
+
+      expect(await fade(page)).toBe('right');
+      await scrollTo(page, 'middle');
+      expect(await fade(page)).toBe('left right');
+      await scrollTo(page, 'end');
+      expect(await fade(page)).toBe('left');
+    });
+
+    it('mirrors the faded edges in RTL', async () => {
+      const page = await setup(`<uai-upload dir="rtl" multiple list-layout="row" style="width: 400px"></uai-upload>`);
+      await drop(page, files);
+      expect(await fade(page)).toBe('left');
+      await scrollTo(page, 'end');
+      expect(await fade(page)).toBe('right');
+    });
+
+    it('does not fade when the cards fit or with the default list layout', async () => {
+      const page = await setup(
+        `<uai-upload multiple list-layout="row"></uai-upload><uai-upload id="list" multiple></uai-upload>`,
+      );
+      await drop(page, [{ name: 'a.pdf' }]);
+      expect(await fade(page)).toBeNull();
+
+      await drop(page, files, '#list');
+      expect(
+        await page.$eval('#list', (el) => el.shadowRoot.querySelector('.list').getAttribute('data-fade')),
+      ).toBeNull();
+    });
+  });
+
   describe('motion', () => {
     it('transitions the drop zone with duration/fast and removes the transition with reduced motion', async () => {
       const page = await setup(`<uai-upload></uai-upload>`);

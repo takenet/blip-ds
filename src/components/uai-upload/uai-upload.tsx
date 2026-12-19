@@ -17,6 +17,7 @@ import { UaiFormControl } from '../../utils/uai-form-control';
 
 export type UaiUploadLanguage = 'pt_BR' | 'en_US' | 'es_ES';
 export type UaiUploadFileState = 'idle' | 'uploading' | 'processing' | 'error' | 'done';
+export type UaiUploadListLayout = 'list' | 'row';
 
 /** Detail of uaiUploadChange and uaiUploadDelete: the same `{ value }` payload as bds-upload. */
 export interface UaiUploadEventDetail {
@@ -155,6 +156,8 @@ export class UaiUpload {
   private dragDepth = 0;
   private pendingFocus: number | null = null;
   private previews = new Map<File, string>();
+  private listElement?: HTMLUListElement;
+  private resizeObserver?: ResizeObserver;
   private readonly id = `uai-upload-${++uploadIds}`;
 
   /**
@@ -220,6 +223,13 @@ export class UaiUpload {
    * files elsewhere; pair with uaiUploadChange; avoid hiding it without another way to remove a file.
    */
   @Prop({ mutable: true }) showListPreview?: boolean = true;
+
+  /**
+   * Layout of the file list: 'list' (default) shows one file per line; 'row' shows cards side by side in a row that
+   * scrolls sideways, with faded edges while there is more to scroll. Use 'row' for images and chat attachments;
+   * pair with showListPreview; avoid 'row' when the full file names matter (they are cut with an ellipsis).
+   */
+  @Prop({ reflect: true }) listLayout?: UaiUploadListLayout = 'list';
 
   /**
    * Name used in the submitted form data: each file is appended under this name. Without a name, the files are not
@@ -411,9 +421,18 @@ export class UaiUpload {
   componentDidRender(): void {
     this.syncForm();
     this.restoreFocus();
+    this.updateFade();
+  }
+
+  componentDidLoad(): void {
+    if (typeof ResizeObserver === 'undefined') return;
+    this.resizeObserver = new ResizeObserver(() => this.updateFade());
+    this.resizeObserver.observe(this.el);
   }
 
   disconnectedCallback(): void {
+    this.resizeObserver?.disconnect();
+    this.resizeObserver = undefined;
     this.previews.forEach((url) => URL.revokeObjectURL(url));
     this.previews.clear();
   }
@@ -642,6 +661,27 @@ export class UaiUpload {
     (target || this.inputElement)?.focus();
   }
 
+  /**
+   * In the row layout, fades the physical edges (left, right) that still hide cards. Set as an attribute, outside the
+   * render, so scrolling does not re-render the list. In RTL, scrollLeft runs from -max to 0.
+   */
+  private updateFade = (): void => {
+    const list = this.listElement;
+    if (!list) return;
+    if (this.listLayout !== 'row') {
+      list.removeAttribute('data-fade');
+      return;
+    }
+    const max = list.scrollWidth - list.clientWidth;
+    const rtl = getComputedStyle(list).direction === 'rtl';
+    const min = rtl ? -max : 0;
+    const edges = [list.scrollLeft - min > 1 ? 'left' : '', (rtl ? 0 : max) - list.scrollLeft > 1 ? 'right' : '']
+      .filter(Boolean)
+      .join(' ');
+    if (edges) list.setAttribute('data-fade', edges);
+    else list.removeAttribute('data-fade');
+  };
+
   private renderItem(file: File, index: number) {
     const status = this.statuses[index] || { state: 'idle' };
     const preview = this.preview(file);
@@ -653,7 +693,7 @@ export class UaiUpload {
           {preview ? (
             <img class="item__thumbnail" src={preview} alt="" />
           ) : (
-            <uai-icon name={this.iconFor(file)} size="small" />
+            <uai-icon name={this.iconFor(file)} size={this.listLayout === 'row' ? 'medium' : 'small'} />
           )}
         </span>
         <span class="item__body">
@@ -765,7 +805,7 @@ export class UaiUpload {
             </span>
           )}
           {this.showListPreview && this.files.length > 0 && (
-            <ul class="list" part="list">
+            <ul class="list" part="list" ref={(list) => (this.listElement = list)} onScroll={this.updateFade}>
               {this.files.map((file, index) => this.renderItem(file, index))}
             </ul>
           )}

@@ -143,7 +143,7 @@ import { UaiTheme } from "./components/uai-theme-provider/uai-theme-provider";
 import { UaiToastCloseReason, UaiToastOptions, UaiToastPosition, UaiToastVariant } from "./utils/uai-toast";
 import { UaiTooltipPositionType } from "./components/uai-tooltip/uai-tooltip";
 import { UaiTypoBold, UaiTypoLetterSpacing, UaiTypoLineHeight, UaiTypoTag, UaiTypoVariant } from "./components/uai-typo/uai-typo";
-import { UaiUploadEventDetail, UaiUploadFileState, UaiUploadLanguage } from "./components/uai-upload/uai-upload";
+import { UaiUploadEventDetail, UaiUploadFileState, UaiUploadLanguage, UaiUploadListLayout } from "./components/uai-upload/uai-upload";
 export { collapses } from "./components/accordion/accordion-group";
 export { AlertHeaderVariannt } from "./components/alert/alert-header/alert-header";
 export { AutocompleteChangeEventDetail, AutocompleteMultiSelectedChangeEventDetail, AutocompleteOption, AutocompleteOptionsPositionType, AutocompleteSelectedChangeEventDetail } from "./components/autocomplete/autocomplete-select-interface";
@@ -282,7 +282,7 @@ export { UaiTheme } from "./components/uai-theme-provider/uai-theme-provider";
 export { UaiToastCloseReason, UaiToastOptions, UaiToastPosition, UaiToastVariant } from "./utils/uai-toast";
 export { UaiTooltipPositionType } from "./components/uai-tooltip/uai-tooltip";
 export { UaiTypoBold, UaiTypoLetterSpacing, UaiTypoLineHeight, UaiTypoTag, UaiTypoVariant } from "./components/uai-typo/uai-typo";
-export { UaiUploadEventDetail, UaiUploadFileState, UaiUploadLanguage } from "./components/uai-upload/uai-upload";
+export { UaiUploadEventDetail, UaiUploadFileState, UaiUploadLanguage, UaiUploadListLayout } from "./components/uai-upload/uai-upload";
 export namespace Components {
     /**
      * @deprecated Use uai-accordion with UaiThemeProvider for tokenized styling.
@@ -9477,6 +9477,11 @@ export namespace Components {
           * @default 'pt_BR'
          */
         "language"?: UaiUploadLanguage;
+        /**
+          * Layout of the file list: 'list' (default) shows one file per line; 'row' shows cards side by side in a row that scrolls sideways, with faded edges while there is more to scroll. Use 'row' for images and chat attachments; pair with showListPreview; avoid 'row' when the full file names matter (they are cut with an ellipsis).
+          * @default 'list'
+         */
+        "listLayout"?: UaiUploadListLayout;
         /**
           * Maximum size of each file, in bytes. Larger files are rejected with sizeErrorText. Use the backend limit; pair with subtitle to tell the limit; avoid limits the backend does not enforce.
          */
@@ -22894,6 +22899,11 @@ declare namespace LocalJSX {
          */
         "language"?: UaiUploadLanguage;
         /**
+          * Layout of the file list: 'list' (default) shows one file per line; 'row' shows cards side by side in a row that scrolls sideways, with faded edges while there is more to scroll. Use 'row' for images and chat attachments; pair with showListPreview; avoid 'row' when the full file names matter (they are cut with an ellipsis).
+          * @default 'list'
+         */
+        "listLayout"?: UaiUploadListLayout;
+        /**
           * Maximum size of each file, in bytes. Larger files are rejected with sizeErrorText. Use the backend limit; pair with subtitle to tell the limit; avoid limits the backend does not enforce.
          */
         "maxFileSize"?: number;
@@ -24881,6 +24891,7 @@ declare namespace LocalJSX {
         "dtLabelAddFile": string;
         "dtButtonDelete": string;
         "showListPreview": boolean;
+        "listLayout": UaiUploadListLayout;
         "name": string;
         "disabled": boolean;
         "required": boolean;
