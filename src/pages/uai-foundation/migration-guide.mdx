@@ -56,7 +56,7 @@ Escolha sempre pelo **papel semântico**, não pelo valor em hex (os valores mud
 
 ### 3.1 `bds-button` → `uai-button` e `bds-button-icon` → `uai-icon-button`
 
-O `uai-button` separa **hierarquia visual** (`variant`: `solid`, `outline`, `text`) de **intenção de cor** (`color`: `primary`, `content`, `positive`, `negative`). Variantes legadas (`primary`, `secondary`, `tertiary`, `ghost`, `delete`, `dashed`, `secondary--white`) **não são aceitas**.
+O `uai-button` separa **hierarquia visual** (`variant`: `solid`, `outline`, `text`) de **intenção de cor** (`color`: `primary`, `content`, `positive`, `negative`). Variantes legadas (`primary`, `secondary`, `tertiary`, `ghost`, `delete`, `dashed`, `secondary--white`) e tamanhos legados (`tall`, `standard`) **continuam aceitos, deprecados**: o botão renderiza o equivalente desta tabela e avisa no console. Sem `color`, a variante legada define a cor; com `color`, ela vence. Migre para os valores atuais.
 
 | `bds-button` (v1) | `uai-button` (v2) | Quando escolher |
 | --- | --- | --- |

@@ -1,4 +1,4 @@
-import { warnDeprecated, warnLegacyValue, warnOnce, resetDeprecationWarnings } from '../deprecation';
+import { warnDeprecated, warnDeprecatedValue, warnLegacyValue, warnOnce, resetDeprecationWarnings } from '../deprecation';
 
 describe('deprecation warnings', () => {
   let warn: jest.SpyInstance;
@@ -43,5 +43,14 @@ describe('deprecation warnings', () => {
     warnLegacyValue('uai-button', 'variant', 'primary', 'solid');
     expect(warn).toHaveBeenCalledTimes(1);
     expect(warn).toHaveBeenCalledWith('[uai-button] Unsupported variant "primary". Using "solid".');
+  });
+
+  it('warns once for a legacy value with an equivalent and names the replacement', () => {
+    warnDeprecatedValue('uai-button', 'variant', 'delete', 'variant="solid" color="negative"');
+    warnDeprecatedValue('uai-button', 'variant', 'delete', 'variant="solid" color="negative"');
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn).toHaveBeenCalledWith(
+      '[uai-button] variant "delete" is deprecated. Use variant="solid" color="negative".',
+    );
   });
 });
