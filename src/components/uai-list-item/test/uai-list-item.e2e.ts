@@ -36,6 +36,47 @@ describe('uai-list-item e2e', () => {
     expect(checked).toHaveReceivedEventTimes(2);
   });
 
+  it('runs the click handler of a clickable row from the keyboard, as with the mouse', async () => {
+    const page = await newE2EPage({
+      html: `<uai-list-item id="row" clickable value="01" text="Abrir conversa" actions-buttons='["copy"]'></uai-list-item>`,
+    });
+    await page.evaluate(() => {
+      (window as any).clicks = 0;
+      document.getElementById('row').addEventListener('click', () => (window as any).clicks++);
+    });
+    const actions = await page.spyOnEvent('uaiClickActionButton');
+    await page.keyboard.press('Tab');
+    const focused = await page.evaluate(() => {
+      const active = document.activeElement?.shadowRoot?.activeElement as HTMLElement;
+      return { host: document.activeElement?.id, role: active?.getAttribute('role') };
+    });
+    expect(focused).toEqual({ host: 'row', role: 'button' });
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Space');
+    await page.waitForChanges();
+    expect(await page.evaluate(() => (window as any).clicks)).toBe(2);
+    expect(actions).toHaveReceivedEventTimes(0);
+    // The action button is a sibling of the row button, reachable with Tab and not nested in it.
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await page.waitForChanges();
+    expect(actions).toHaveReceivedEventTimes(1);
+    // The mouse runs the same handler.
+    await page.click('#row');
+    await page.waitForChanges();
+    expect(await page.evaluate(() => (window as any).clicks)).toBe(4);
+  });
+
+  it('draws the focus ring on the button layer of a clickable row', async () => {
+    const page = await newE2EPage({ html: '<uai-list-item clickable text="Abrir"></uai-list-item>' });
+    await page.keyboard.press('Tab');
+    const ring = await page.$eval('uai-list-item >>> .list-item__hit', (element: HTMLElement) => {
+      const style = getComputedStyle(element);
+      return { style: style.outlineStyle, width: style.outlineWidth };
+    });
+    expect(ring).toEqual({ style: 'solid', width: '2px' });
+  });
+
   it('shows hover with overlay/hover only on clickable rows', async () => {
     const page = await newE2EPage({
       html: `<uai-list-item id="plain" text="Texto"></uai-list-item>
