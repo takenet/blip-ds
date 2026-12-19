@@ -69,6 +69,9 @@ export class UaiInputTime {
   @State() activeColumn: Column = 'hour';
   @State() activeHour = 0;
   @State() activeMinute = 0;
+  // True after the arrows move through the open panel, until the person types again: only then the highlighted option
+  // is shown, exposed through aria-activedescendant and picked by Enter instead of the typed time.
+  @State() navigated = false;
 
   private nativeInput?: HTMLInputElement;
   private control?: HTMLElement;
@@ -431,17 +434,23 @@ export class UaiInputTime {
     this.value = time;
   }
 
+  private nearestMinute(minute: number): number {
+    return this.minutes.reduce((best, candidate) =>
+      Math.abs(candidate - minute) < Math.abs(best - minute) ? candidate : best,
+    );
+  }
+
   // The panel starts on the hour and minute of the value, or on the first ones it can offer.
   private openPanel() {
     if (this.isDisabled || this.readonly || this.isOpen) return;
     const [hour, minute] = isTime(this.value) ? this.value.split(':').map(Number) : [null, null];
     this.activeHour = hour ?? HOURS.find((candidate) => !this.hourDisabled(candidate)) ?? 0;
-    const minutes = this.minutes;
     this.activeMinute =
       minute === null
-        ? (minutes.find((candidate) => !this.minuteDisabled(candidate)) ?? 0)
-        : minutes.reduce((best, candidate) => (Math.abs(candidate - minute) < Math.abs(best - minute) ? candidate : best));
+        ? (this.minutes.find((candidate) => !this.minuteDisabled(candidate)) ?? 0)
+        : this.nearestMinute(minute);
     this.activeColumn = 'hour';
+    this.navigated = false;
     this.isOpen = true;
   }
 
@@ -478,7 +487,16 @@ export class UaiInputTime {
     this.nativeInput?.focus();
   }
 
+  // Enter without moving through the panel keeps what was typed: a complete time stays, an incomplete one shows the
+  // error. The highlighted option never replaces typed digits.
+  private confirmTyped() {
+    this.closePanel();
+    this.showValidation(true);
+  }
+
   private moveActive(step: 1 | -1) {
+    // The first arrow on a field with no time only reveals the option the panel starts on, so it can be picked too.
+    if (!this.navigated && !isTime(this.value)) return;
     if (this.activeColumn === 'hour') {
       for (let hour = this.activeHour + step; hour >= 0 && hour < 24; hour += step) {
         if (!this.hourDisabled(hour)) return void (this.activeHour = hour);
@@ -510,13 +528,15 @@ export class UaiInputTime {
     input.setSelectionRange?.(caret, caret);
 
     this.display = display;
+    this.navigated = false;
     this.typing = true;
     this.value = digitsToTime(digits);
     this.typing = false;
-    // While the panel is open, it follows the hour being typed.
+    // While the panel is open, it follows the hour being typed, and the nearest minute once the time is complete.
     if (this.isOpen && digits.length >= 2 && !this.hourDisabled(Number(digits.slice(0, 2)))) {
       this.activeHour = Number(digits.slice(0, 2));
     }
+    if (this.isOpen && digits.length === 4) this.activeMinute = this.nearestMinute(Number(digits.slice(2)));
     this.uaiInput.emit(event);
   };
 
@@ -541,12 +561,17 @@ export class UaiInputTime {
         ArrowUp: () => this.moveActive(-1),
         ArrowRight: () => (this.activeColumn = 'minute'),
         ArrowLeft: () => (this.activeColumn = 'hour'),
-        Enter: () =>
-          this.activeColumn === 'hour' ? this.pickHour(this.activeHour) : this.pickMinute(this.activeMinute),
+        Enter: () => {
+          if (!this.navigated) return this.confirmTyped();
+          if (this.activeColumn === 'hour') this.pickHour(this.activeHour);
+          else this.pickMinute(this.activeMinute);
+        },
       };
       if (keys[event.key]) {
         event.preventDefault();
+        const revealing = event.key.startsWith('Arrow') && !this.navigated;
         keys[event.key]();
+        if (revealing) this.navigated = true;
       } else if (event.key === 'Tab') {
         this.closePanel();
       }
@@ -599,7 +624,7 @@ export class UaiInputTime {
               class={{
                 option: true,
                 'option--current': item === active,
-                'option--active': item === active && this.activeColumn === column,
+                'option--active': this.navigated && item === active && this.activeColumn === column,
                 'option--disabled': disabled,
               }}
               onClick={() => (column === 'hour' ? this.pickHour(item) : this.pickMinute(item))}
@@ -679,7 +704,9 @@ export class UaiInputTime {
                 aria-haspopup="listbox"
                 aria-expanded={this.isOpen ? 'true' : 'false'}
                 aria-controls={panelId}
-                aria-activedescendant={this.isOpen ? this.optionId(this.activeColumn, activeValue) : null}
+                aria-activedescendant={
+                  this.isOpen && this.navigated ? this.optionId(this.activeColumn, activeValue) : null
+                }
                 aria-invalid={invalid ? 'true' : null}
                 aria-describedby={message ? `${this.inputId}-message` : null}
                 data-test={this.dataTest}
