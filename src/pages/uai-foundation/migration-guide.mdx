@@ -114,7 +114,7 @@ Substitua tamanhos fixos (`fs-*`) por papéis semânticos da escala UAI. `lineHe
 
 ### 3.5 Tabelas (`bds-table*` e `bds-data-table` → `uai-table`)
 
-- **`bds-table*`** → troca direta por **`uai-table`**, **`uai-table-header`**, **`uai-table-th`**, **`uai-table-body`**, **`uai-table-row`**, **`uai-table-cell`**.
+- **`bds-table*`** → **`uai-table`**, **`uai-table-header`**, **`uai-table-th`**, **`uai-table-body`**, **`uai-table-row`**, **`uai-table-cell`**. Não é troca direta de tag: `collapse`, `denseTable`, `scrollable`, `arrow` e outras props mudaram. Veja a tabela de `bds-table*` em [Diferenças por componente](#diferenças-por-componente).
 - **`bds-data-table`** (orientado a JSON `column`/`options`) → migre para composição controlada em **`uai-table`**:
   - Ordenação: `sortable`, `sortDirection` e evento `uaiTableSort` no `uai-table-th`.
   - Avatares, chips e ações: componha `<uai-avatar>`, `<uai-chip-tag>` e `<uai-icon-button>` diretamente dentro do `uai-table-cell`.
@@ -220,13 +220,13 @@ Os pares marcados como **com diferenças** na tabela acima não são troca diret
 
 | Contrato `bds-*` | No `uai-*` | O que fazer |
 | --- | --- | --- |
-| Prop `bdsLoading` | Ainda não aceito no `uai-*` | Use `loading` |
+| Prop `bdsLoading` | Substituída por `loading` | Use `loading` |
 
 #### `bds-button-group` → `uai-button-group`
 
 | Contrato `bds-*` | No `uai-*` | O que fazer |
 | --- | --- | --- |
-| Evento `buttonSelected` com o `id` (texto) | Mudou: `uaiButtonSelected` com `{ id, index, active }` | Ouça `uaiButtonSelected` e leia `detail.id` |
+| Evento `buttonSelected` com o `id` (texto) | Mudou: `uaiButtonSelected` com `{ id, index, active, selected }` (`selected` traz os índices selecionados) | Ouça `uaiButtonSelected` e leia `detail.id` |
 
 #### `bds-card` → `uai-card`
 
