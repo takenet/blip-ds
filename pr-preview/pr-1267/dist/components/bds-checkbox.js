@@ -1,0 +1,1 @@
+import{C as o,d as s}from"./p-D8YKDWAt.js";const t=o,p=s;export{t as BdsCheckbox,p as defineCustomElement}

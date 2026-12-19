@@ -1,0 +1,1 @@
+import{U as o,d as s}from"./p-DMvvaLHm.js";const a=o,m=s;export{a as UaiListItem,m as defineCustomElement}

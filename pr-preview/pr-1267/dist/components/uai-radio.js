@@ -1,0 +1,1 @@
+import{U as s,d as o}from"./p-Bb8Dsavk.js";const a=s,p=o;export{a as UaiRadio,p as defineCustomElement}
