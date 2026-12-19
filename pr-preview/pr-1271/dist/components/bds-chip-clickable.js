@@ -1,0 +1,1 @@
+import{C as o,d as s}from"./p-Cq-ANzS3.js";const p=o,r=s;export{p as BdsChipClickable,r as defineCustomElement}

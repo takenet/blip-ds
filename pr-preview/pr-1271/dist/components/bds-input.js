@@ -1,0 +1,1 @@
+import{I as s,d as o}from"./p-BIA_lsga.js";const a=s,p=o;export{a as BdsInput,p as defineCustomElement}

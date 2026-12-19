@@ -1,0 +1,1 @@
+import{U as s,d as o}from"./p-CiZsSLC7.js";const p=s,r=o;export{p as UaiTooltip,r as defineCustomElement}
