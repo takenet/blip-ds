@@ -281,7 +281,7 @@ export class UaiIconButton {
           onClick={this.handleClick}
         >
           {this.loading ? (
-            <span class="icon-button__spinner" aria-hidden="true"></span>
+            <uai-spinner class="icon-button__spinner" shape="ring" color="current" size="extra-small" decorative />
           ) : (
             <uai-icon
               class="icon-button__icon"

@@ -69,6 +69,7 @@ Type: `Promise<void>`
 
 ### Depends on
 
+- [uai-spinner](../uai-spinner)
 - [uai-icon](../uai-icon)
 - [uai-typo](../uai-typo)
 - [uai-tooltip](../uai-tooltip)
@@ -76,6 +77,7 @@ Type: `Promise<void>`
 ### Graph
 ```mermaid
 graph TD;
+  uai-nav-tree-item --> uai-spinner
   uai-nav-tree-item --> uai-icon
   uai-nav-tree-item --> uai-typo
   uai-nav-tree-item --> uai-tooltip

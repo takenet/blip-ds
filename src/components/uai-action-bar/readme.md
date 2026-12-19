@@ -74,14 +74,17 @@ Type: `Promise<void>`
 
 - [uai-button](../uai-button)
 - [uai-icon](../uai-icon)
+- [uai-spinner](../uai-spinner)
 
 ### Graph
 ```mermaid
 graph TD;
   uai-action-bar --> uai-button
   uai-action-bar --> uai-icon
+  uai-action-bar --> uai-spinner
   uai-button --> uai-icon
   uai-button --> bds-icon
+  uai-button --> uai-spinner
   uai-button --> uai-typo
   style uai-action-bar fill:#f9f,stroke:#333,stroke-width:4px
 ```

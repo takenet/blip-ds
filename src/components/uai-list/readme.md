@@ -60,6 +60,7 @@ graph TD;
   uai-tooltip --> uai-typo
   uai-button --> uai-icon
   uai-button --> bds-icon
+  uai-button --> uai-spinner
   uai-button --> uai-typo
   uai-avatar --> uai-icon
   style uai-list fill:#f9f,stroke:#333,stroke-width:4px

@@ -186,6 +186,7 @@ import { UaiSelect as UaiSelectElement, defineCustomElement as defineUaiSelect }
 import { UaiSkeleton as UaiSkeletonElement, defineCustomElement as defineUaiSkeleton } from "blip-ds/dist/components/uai-skeleton.js";
 import { UaiSlider as UaiSliderElement, defineCustomElement as defineUaiSlider } from "blip-ds/dist/components/uai-slider.js";
 import { UaiSparkline as UaiSparklineElement, defineCustomElement as defineUaiSparkline } from "blip-ds/dist/components/uai-sparkline.js";
+import { UaiSpinner as UaiSpinnerElement, defineCustomElement as defineUaiSpinner } from "blip-ds/dist/components/uai-spinner.js";
 import { UaiStep as UaiStepElement, defineCustomElement as defineUaiStep } from "blip-ds/dist/components/uai-step.js";
 import { UaiStepper as UaiStepperElement, defineCustomElement as defineUaiStepper } from "blip-ds/dist/components/uai-stepper.js";
 import { UaiSwitch as UaiSwitchElement, defineCustomElement as defineUaiSwitch } from "blip-ds/dist/components/uai-switch.js";
@@ -2766,6 +2767,18 @@ export const UaiSparkline: StencilReactComponent<UaiSparklineElement, UaiSparkli
     react: React,
     events: {} as UaiSparklineEvents,
     defineCustomElement: defineUaiSparkline,
+    transformTag
+});
+
+export type UaiSpinnerEvents = NonNullable<unknown>;
+
+export const UaiSpinner: StencilReactComponent<UaiSpinnerElement, UaiSpinnerEvents, Components.UaiSpinner> = /*@__PURE__*/ createComponent<UaiSpinnerElement, UaiSpinnerEvents, Components.UaiSpinner>({
+    tagName: 'uai-spinner',
+    elementClass: UaiSpinnerElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UaiSpinnerEvents,
+    defineCustomElement: defineUaiSpinner,
     transformTag
 });
 
