@@ -70,6 +70,29 @@ describe('uai-icon', () => {
     expect(page.root.getAttribute('aria-hidden')).toBeNull();
   });
 
+  it('writes the name on the host when aria-label comes as a property, as the React wrapper sends it', async () => {
+    const page = await render(`<uai-icon name="warning"></uai-icon>`);
+    page.root.ariaLabel = 'Atenção';
+    await page.waitForChanges();
+
+    expect(page.root.getAttribute('role')).toBe('img');
+    expect(page.root.getAttribute('aria-label')).toBe('Atenção');
+    expect(page.root.getAttribute('aria-hidden')).toBeNull();
+
+    page.root.ariaLabel = null;
+    await page.waitForChanges();
+    expect(page.root.getAttribute('role')).toBeNull();
+    expect(page.root.getAttribute('aria-label')).toBeNull();
+    expect(page.root.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('stays decorative with a blank aria-label', async () => {
+    const page = await render(`<uai-icon name="warning" aria-label="  "></uai-icon>`);
+
+    expect(page.root.getAttribute('role')).toBeNull();
+    expect(page.root.getAttribute('aria-hidden')).toBe('true');
+  });
+
   it('forwards data-test to the glyph', async () => {
     const page = await render(`<uai-icon name="info" data-test="info-icon"></uai-icon>`);
 

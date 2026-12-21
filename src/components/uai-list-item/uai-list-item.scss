@@ -61,13 +61,16 @@
     &:active::before {
       background-color: var(--uai-overlay-pressed, #{$uai-overlay-pressed});
     }
+  }
 
+  // SOLFAC-117 (a): visible focus ring (border/ring, border-width/thick), drawn inside the row so a list with
+  // overflow hidden does not clip it. Control rows take focus themselves; clickable rows through the hit layer.
+  &--focusable,
+  .list-item__hit {
     &:focus {
       outline: none;
     }
 
-    // SOLFAC-117 (a): visible focus ring (border/ring, border-width/thick), drawn inside the row so a list with
-    // overflow hidden does not clip it.
     &:focus-visible {
       outline: var(--uai-border-width-thick, #{$uai-border-width-thick}) solid var(--uai-border-ring, #{$uai-border-ring});
       outline-offset: calc(-1 * var(--uai-spacing-3xs, #{$uai-spacing-3xs}));
@@ -76,6 +79,20 @@
 
   > * {
     position: relative;
+  }
+
+  // The hit layer covers the whole row to carry focus, role and keyboard. It lets the mouse through, so hover reaches
+  // the chip tooltips, the title of cut text and the content slots; a click falls on the row and bubbles to the host.
+  > .list-item__hit {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  > .action-area {
+    z-index: 2;
   }
 }
 

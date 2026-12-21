@@ -67,6 +67,7 @@ const tipText = (label: string, shortcut?: string): string =>
  * @part toolbar - The toolbar.
  * @part editor - The editable content area.
  * @part input-container - The bordered box with the toolbar and the content.
+ * @part input__message - The helper, error or success message below the field.
  */
 @Component({
   tag: 'uai-rich-text',
@@ -374,6 +375,16 @@ export class UaiRichText {
   }
 
   componentDidRender(): void {
+    this.syncEditorAttributes();
+    this.syncPressedButtons();
+  }
+
+  // Moving the element in the DOM disconnects and reconnects it: the editor destroyed on disconnect is built again with
+  // the value it had.
+  connectedCallback(): void {
+    if (this.editor || !this.formControl || !this.editorEl) return;
+    this.createEditor(this.value || '');
+    this.syncForm();
     this.syncEditorAttributes();
     this.syncPressedButtons();
   }

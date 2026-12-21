@@ -1,6 +1,5 @@
 import {
   AttachInternals,
-  Build,
   Component,
   Element,
   Event,
@@ -165,7 +164,7 @@ export class UaiRadioGroup {
       });
     }
 
-    if (Build.isDev && !this.ariaLabel && !this.ariaLabelledBy) {
+    if (!this.ariaLabel && !this.ariaLabelledBy) {
       warnOnce('uai-radio-group', 'accessible-name', 'Radio groups require aria-label or aria-labelledby.');
     }
   }

@@ -1,6 +1,5 @@
 import {
   AttachInternals,
-  Build,
   Component,
   Element,
   Event,
@@ -111,7 +110,7 @@ export class UaiSwitch {
         },
       });
     }
-    if (Build.isDev && !this.label && !this.ariaLabel) {
+    if (!this.label && !this.ariaLabel) {
       warnOnce('uai-switch', 'accessible-name', 'Switch requires a label or aria-label describing the setting.');
     }
   }
@@ -152,7 +151,7 @@ export class UaiSwitch {
 
   render() {
     const size = ['short', 'standard', 'tall'].includes(this.size) ? this.size : 'standard';
-    if (Build.isDev && size !== this.size) {
+    if (size !== this.size) {
       warnOnce(
         'uai-switch',
         'size',

@@ -6,6 +6,7 @@ import { UaiTypo } from '../../uai-typo/uai-typo';
 
 const render = (html: string) => newSpecPage({ components: [UaiListItem], html });
 const row = (page) => page.root.shadowRoot.querySelector('.list-item') as HTMLElement;
+const hitLayer = (page) => page.root.shadowRoot.querySelector('.list-item__hit') as HTMLElement;
 
 describe('uai-list-item', () => {
   describe('API kept from bds-list-item', () => {
@@ -184,11 +185,42 @@ describe('uai-list-item', () => {
       expect(row(page).getAttribute('aria-labelledby')).toBe('list-item-text');
     });
 
-    it('a: exposes a clickable default row as a focusable button', async () => {
+    it('a: exposes a clickable default row as a focusable button layer over the row', async () => {
+      const page = await render('<uai-list-item clickable text="Abrir" secondary-text="Detalhe"></uai-list-item>');
+      expect(hitLayer(page).getAttribute('role')).toBe('button');
+      expect(hitLayer(page).getAttribute('tabindex')).toBe('0');
+      expect(hitLayer(page).getAttribute('aria-labelledby')).toBe('list-item-text');
+      expect(hitLayer(page).getAttribute('aria-describedby')).toBe('list-item-secondary-text');
+      expect(hitLayer(page).hasAttribute('aria-checked')).toBe(false);
+      expect(row(page).hasAttribute('role')).toBe(false);
+      expect(row(page).hasAttribute('tabindex')).toBe(false);
+    });
+
+    it('a: keeps the action buttons and the action-area slot outside the row button', async () => {
+      const page = await render(
+        `<uai-list-item clickable text="Abrir" actions-buttons='["copy"]'><button slot="action-area">Mais</button></uai-list-item>`,
+      );
+      const button = page.root.shadowRoot.querySelector('[role="button"]') as HTMLElement;
+      expect(button.querySelector('uai-button, slot')).toBeNull();
+      expect(page.root.shadowRoot.querySelector('.action-area uai-button')).not.toBeNull();
+    });
+
+    it.each(['Enter', ' '])('a: fires a click on a clickable default row with the "%s" key', async (key) => {
       const page = await render('<uai-list-item clickable text="Abrir"></uai-list-item>');
-      expect(row(page).getAttribute('role')).toBe('button');
-      expect(row(page).getAttribute('tabindex')).toBe('0');
-      expect(row(page).hasAttribute('aria-checked')).toBe(false);
+      const click = jest.fn();
+      page.root.addEventListener('click', click);
+      hitLayer(page).dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, composed: true }));
+      await page.waitForChanges();
+      expect(click).toHaveBeenCalledTimes(1);
+    });
+
+    it('a: does not fire a click again while the key repeats', async () => {
+      const page = await render('<uai-list-item clickable text="Abrir"></uai-list-item>');
+      const click = jest.fn();
+      page.root.addEventListener('click', click);
+      hitLayer(page).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', repeat: true, bubbles: true, composed: true }));
+      await page.waitForChanges();
+      expect(click).not.toHaveBeenCalled();
     });
 
     it('a: keeps a non-clickable default row out of the tab order', async () => {

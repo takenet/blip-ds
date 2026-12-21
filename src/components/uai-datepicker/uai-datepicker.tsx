@@ -1,6 +1,5 @@
 import {
   AttachInternals,
-  Build,
   Component,
   Element,
   Event,
@@ -298,7 +297,7 @@ export class UaiDatepicker {
       });
       this.syncFormValue();
     }
-    if (Build.isDev && !this.trigger && this.label === '' && !this.ariaLabel) {
+    if (!this.trigger && this.label === '' && !this.ariaLabel) {
       warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
     }
     this.resolveTrigger();
@@ -496,7 +495,7 @@ export class UaiDatepicker {
       }
       if (this.loaded) this.syncOverlay();
     }
-    if (Build.isDev && this.loaded && this.trigger && !found) {
+    if (this.loaded && this.trigger && !found) {
       warnOnce(TAG, 'trigger-missing', `No element with id "${this.trigger}" to open the panel.`);
     }
     return found;

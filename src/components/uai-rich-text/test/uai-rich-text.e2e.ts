@@ -180,12 +180,10 @@ describe('uai-rich-text e2e', () => {
       const page = await create('<uai-rich-text label="Texto" bold link></uai-rich-text>');
       const visible = (index: number) =>
         page.evaluate(
-          (i) =>
-            document
-              .querySelector('uai-rich-text')
-              .shadowRoot.querySelectorAll('.rich-text__toolbar uai-tooltip')
-              [i].shadowRoot.querySelector('.tooltip__tip')
-              .classList.contains('tooltip__tip--visible'),
+          (i) => {
+            const tooltips = document.querySelector('uai-rich-text').shadowRoot.querySelectorAll('.rich-text__toolbar uai-tooltip');
+            return tooltips[i].shadowRoot.querySelector('.tooltip__tip').classList.contains('tooltip__tip--visible');
+          },
           index,
         );
       await page.evaluate(() =>

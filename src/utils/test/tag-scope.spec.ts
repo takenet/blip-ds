@@ -2,6 +2,8 @@
 const load = (): typeof import('../tag-scope') => {
   let module: typeof import('../tag-scope');
   jest.isolateModules(() => {
+    // jest.isolateModules needs a synchronous load, which only require gives.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     module = require('../tag-scope');
   });
   return module;

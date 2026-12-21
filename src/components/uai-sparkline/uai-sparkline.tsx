@@ -206,7 +206,6 @@ export class UaiSparkline implements ComponentInterface {
 
     let linePath = '';
     let areaPath = '';
-    let isConstant = true;
 
     const closeArea = (path: string): string => `${path} L ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT} L 0 ${VIEWBOX_HEIGHT} Z`;
 
@@ -218,9 +217,7 @@ export class UaiSparkline implements ComponentInterface {
       const min = Math.min(...values);
       const max = Math.max(...values);
       const range = max - min;
-      isConstant = range === 0;
-
-      if (isConstant) {
+      if (range === 0) {
         const centerY = VIEWBOX_HEIGHT / 2;
         linePath = `M 0 ${roundCoord(centerY)} L ${VIEWBOX_WIDTH} ${roundCoord(centerY)}`;
         areaPath = closeArea(linePath);
