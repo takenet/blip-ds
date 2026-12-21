@@ -76,6 +76,38 @@ export class UaiSpinner {
          * Value of the data-test attribute of the status element. Use in automated tests; avoid styling by it.
          */
         this.dataTest = null;
+        this.announce = false;
+    }
+    cancelAnnouncement() {
+        if (this.frame !== undefined)
+            cancelAnimationFrame(this.frame);
+        this.frame = undefined;
+        this.announce = false;
+    }
+    onDecorativeChange() {
+        this.cancelAnnouncement();
+    }
+    disconnectedCallback() {
+        this.cancelAnnouncement();
+    }
+    connectedCallback() {
+        var _a;
+        if ((_a = this.el.shadowRoot) === null || _a === void 0 ? void 0 : _a.querySelector('[role="status"]'))
+            this.scheduleAnnouncement();
+    }
+    componentDidRender() {
+        this.scheduleAnnouncement();
+    }
+    scheduleAnnouncement() {
+        if (this.decorative || this.announce || this.frame !== undefined || typeof requestAnimationFrame === 'undefined')
+            return;
+        // Let the empty status reach the accessibility tree before changing its contents.
+        this.frame = requestAnimationFrame(() => {
+            this.frame = requestAnimationFrame(() => {
+                this.frame = undefined;
+                this.announce = true;
+            });
+        });
     }
     componentWillLoad() {
         if (this.variant && this.variant !== 'primary')
@@ -98,11 +130,11 @@ export class UaiSpinner {
         const size = pick('size', this.size, SIZES, 'standard');
         const color = pick('color', this.color, COLORS, 'main');
         const shape = pick('shape', this.shape, SHAPES, 'lines');
-        return (h(Host, { key: 'b2d6da8a618d76c4f1887be01ac9df1511b8f1b6', class: {
+        return (h(Host, { key: 'f946f5ac843ccefaa2f8297e130afa9086d02b5d', class: {
                 [`uai-spinner--${size}`]: true,
                 [`uai-spinner--color-${color}`]: true,
                 [`uai-spinner--${shape}`]: true,
-            }, "aria-hidden": this.decorative ? 'true' : null }, h("span", { key: '4dca041861affd8efddf81634dbb787c89d1ec93', class: "spinner", part: "spinner", role: this.decorative ? null : 'status', "data-test": this.dataTest }, this.renderDrawing(shape), !this.decorative && h("span", { key: '10b451853c293b47522c285f6d3fc73ddc4bf122', class: "spinner__label" }, this.labelText))));
+            }, "aria-hidden": this.decorative ? 'true' : null }, h("span", { key: 'c11e69863621137073448fdcaf184d7142489634', class: "spinner", part: "spinner", role: this.decorative ? null : 'status', "data-test": this.dataTest }, this.renderDrawing(shape), !this.decorative && h("span", { key: '4f777c02a81976f8adc63572e7937919892316eb', class: "spinner__label" }, this.announce ? this.labelText : ''))));
     }
     static get is() { return "uai-spinner"; }
     static get encapsulation() { return "shadow"; }
@@ -312,5 +344,16 @@ export class UaiSpinner {
             }
         };
     }
+    static get states() {
+        return {
+            "announce": {}
+        };
+    }
     static get elementRef() { return "el"; }
+    static get watchers() {
+        return [{
+                "propName": "decorative",
+                "methodName": "onDecorativeChange"
+            }];
+    }
 }

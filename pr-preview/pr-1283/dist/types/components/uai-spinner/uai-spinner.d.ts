@@ -57,6 +57,14 @@ export declare class UaiSpinner implements ComponentInterface {
      * Value of the data-test attribute of the status element. Use in automated tests; avoid styling by it.
      */
     dataTest?: string;
+    private announce;
+    private frame?;
+    private cancelAnnouncement;
+    protected onDecorativeChange(): void;
+    disconnectedCallback(): void;
+    connectedCallback(): void;
+    componentDidRender(): void;
+    private scheduleAnnouncement;
     componentWillLoad(): void;
     private get labelText();
     private renderDrawing;

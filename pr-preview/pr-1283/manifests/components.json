@@ -3186,6 +3186,29 @@
       ],
       "import": "import { BdsProgressBar } from 'blip-ds';"
     },
+    "bds-components-deprecated-loading-spinner": {
+      "id": "bds-components-deprecated-loading-spinner",
+      "name": "[deprecated]LoadingSpinner",
+      "path": "./src/components/loading-spinner/loading-spinner.stories.jsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n  3 | import { BdsLoadingSpinner } from '../../../blip-ds-react/dist/components';\n  4 |\n> 5 | export default {\n    | ^\n  6 |   title: 'BDS Components/[deprecated] Loading Spinner',\n  7 |   parameters: {\n  8 |     docs: {\n\n./src/components/loading-spinner/loading-spinner.stories.jsx:\nimport React from 'react';\nimport DocumentationTemplate from './loading-spinner.mdx';\nimport { BdsLoadingSpinner } from '../../../blip-ds-react/dist/components';\n\nexport default {\n  title: 'BDS Components/[deprecated] Loading Spinner',\n  parameters: {\n    docs: {\n      page: DocumentationTemplate,\n    },\n  },\n};\n\nexport const Properties = (args) => {\n  const el = document.getElementsByClassName('sb-story');\n  if (el.length !== 0) {\n    el[0].style.width = '200px';\n    el[0].style.textAlign = 'center';\n  }\n  return (\n    <bds-loading-spinner size={args.size} color={args.color}></bds-loading-spinner>\n  )\n}\n\nProperties.args = {\n  color: 'main',\n  size: 'standard',\n};\n\nProperties.argTypes = {\n  color: {\n    table: {\n      defaultValue: { summary: 'vazio' },\n    },\n    options: ['light', 'main'],\n    control: 'select',\n  },\n  size: {\n    table: {\n      defaultValue: { summary: 'vazio' },\n    },\n   \n    options: [\"extra-small\", \"small\", \"standard\"],\n    control: 'select',\n  },\n}\n    \nexport const FrameworkReact = () => (\n    <BdsLoadingSpinner size=\"standard\" color=\"main\"></BdsLoadingSpinner>\n);\n\n\n"
+      },
+      "stories": [
+        {
+          "id": "bds-components-deprecated-loading-spinner--properties",
+          "name": "Properties",
+          "snippet": "const Properties = () => {\n    const el = document.getElementsByClassName('sb-story');\n    if (el.length !== 0) {\n      el[0].style.width = '200px';\n      el[0].style.textAlign = 'center';\n    }\n    return <bds-loading-spinner size=\"standard\" color=\"main\" />;\n};"
+        },
+        {
+          "id": "bds-components-deprecated-loading-spinner--framework-react",
+          "name": "Framework React",
+          "snippet": "const FrameworkReact = () => (\n    <BdsLoadingSpinner size=\"standard\" color=\"main\"></BdsLoadingSpinner>\n);"
+        }
+      ],
+      "import": "import { BdsLoadingSpinner } from 'blip-ds';"
+    },
     "bds-components-deprecated-modal": {
       "id": "bds-components-deprecated-modal",
       "name": "[deprecated]Modal",
@@ -3762,29 +3785,6 @@
         }
       ],
       "import": "import { BdsList, BdsListItem } from 'blip-ds';"
-    },
-    "bds-components-deprecated-loading-spinner": {
-      "id": "bds-components-deprecated-loading-spinner",
-      "name": "[deprecated]Loadingspinner",
-      "path": "./src/components/loading-spinner/loading-spinner.stories.jsx",
-      "jsDocTags": {},
-      "error": {
-        "name": "No component found",
-        "message": "We could not detect the component from your story file. Specify meta.component.\n  3 | import { BdsLoadingSpinner } from '../../../blip-ds-react/dist/components';\n  4 |\n> 5 | export default {\n    | ^\n  6 |   title: 'BDS Components/[deprecated] Loading spinner',\n  7 |   parameters: {\n  8 |     docs: {\n\n./src/components/loading-spinner/loading-spinner.stories.jsx:\nimport React from 'react';\nimport DocumentationTemplate from './loading-spinner.mdx';\nimport { BdsLoadingSpinner } from '../../../blip-ds-react/dist/components';\n\nexport default {\n  title: 'BDS Components/[deprecated] Loading spinner',\n  parameters: {\n    docs: {\n      page: DocumentationTemplate,\n    },\n  },\n};\n\nexport const Properties = (args) => {\n  const el = document.getElementsByClassName('sb-story');\n  if (el.length !== 0) {\n    el[0].style.width = '200px';\n    el[0].style.textAlign = 'center';\n  }\n  return (\n    <bds-loading-spinner size={args.size} color={args.color}></bds-loading-spinner>\n  )\n}\n\nProperties.args = {\n  color: 'main',\n  size: 'standard',\n};\n\nProperties.argTypes = {\n  color: {\n    table: {\n      defaultValue: { summary: 'vazio' },\n    },\n    options: ['light', 'main'],\n    control: 'select',\n  },\n  size: {\n    table: {\n      defaultValue: { summary: 'vazio' },\n    },\n   \n    options: [\"extra-small\", \"small\", \"standard\"],\n    control: 'select',\n  },\n}\n    \nexport const FrameworkReact = () => (\n    <BdsLoadingSpinner size=\"standard\" color=\"main\"></BdsLoadingSpinner>\n);\n\n\n"
-      },
-      "stories": [
-        {
-          "id": "bds-components-deprecated-loading-spinner--properties",
-          "name": "Properties",
-          "snippet": "const Properties = () => {\n    const el = document.getElementsByClassName('sb-story');\n    if (el.length !== 0) {\n      el[0].style.width = '200px';\n      el[0].style.textAlign = 'center';\n    }\n    return <bds-loading-spinner size=\"standard\" color=\"main\" />;\n};"
-        },
-        {
-          "id": "bds-components-deprecated-loading-spinner--framework-react",
-          "name": "Framework React",
-          "snippet": "const FrameworkReact = () => (\n    <BdsLoadingSpinner size=\"standard\" color=\"main\"></BdsLoadingSpinner>\n);"
-        }
-      ],
-      "import": "import { BdsLoadingSpinner } from 'blip-ds';"
     },
     "bds-components-deprecated-pagination": {
       "id": "bds-components-deprecated-pagination",
@@ -4740,6 +4740,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 1529
+    "durationMs": 2738
   }
 }
