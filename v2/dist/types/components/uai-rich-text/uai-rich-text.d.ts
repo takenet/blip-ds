@@ -107,7 +107,11 @@ export declare class UaiRichText {
     private editor?;
     private editorEl?;
     private formControl?;
-    private readonly id;
+    /**
+     * Not `id`: that is the native element property, and in the custom elements build the component class is the
+     * element, so assigning it in the constructor writes an `id` attribute and `document.createElement` throws.
+     */
+    private readonly fieldId;
     private readonly buttons;
     private valueOnFocus;
     /** Value restored by a form reset: the content the field started with, after the editor normalized it. */

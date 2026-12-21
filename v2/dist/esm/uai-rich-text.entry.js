@@ -30871,7 +30871,11 @@ const UaiRichText = class {
         this.validationText = '';
         /** Menu (dropdown) of the toolbar that is open, so its tooltip stays hidden while the panel is shown. */
         this.openMenu = null;
-        this.id = `uai-rich-text-${nextId++}`;
+        /**
+         * Not `id`: that is the native element property, and in the custom elements build the component class is the
+         * element, so assigning it in the constructor writes an `id` attribute and `document.createElement` throws.
+         */
+        this.fieldId = `uai-rich-text-${nextId++}`;
         this.buttons = new Map();
         this.valueOnFocus = '';
         /** Value restored by a form reset: the content the field started with, after the editor normalized it. */
@@ -31052,7 +31056,7 @@ const UaiRichText = class {
                 attributes: {
                     role: 'textbox',
                     'aria-multiline': 'true',
-                    id: `${this.id}-editor`,
+                    id: `${this.fieldId}-editor`,
                     class: 'rich-text__content',
                 },
             },
@@ -31143,13 +31147,13 @@ const UaiRichText = class {
             return;
         const set = (name, value) => value === null ? content.removeAttribute(name) : content.setAttribute(name, value);
         const invalid = this.danger || this.validationDanger;
-        set('aria-labelledby', this.label ? `${this.id}-label` : null);
+        set('aria-labelledby', this.label ? `${this.fieldId}-label` : null);
         set('aria-label', this.label ? null : this.ariaLabel);
         set('aria-invalid', invalid ? 'true' : null);
         set('aria-required', this.required ? 'true' : null);
         set('aria-readonly', this.readonly ? 'true' : null);
         set('aria-disabled', this.disabled || this.disabledByForm ? 'true' : null);
-        set('aria-describedby', this.message() ? `${this.id}-message` : null);
+        set('aria-describedby', this.message() ? `${this.fieldId}-message` : null);
         set('data-test', this.dataTest);
     }
     syncPressedButtons() {
@@ -31379,7 +31383,7 @@ const UaiRichText = class {
                     return this.renderButton(buttons.get(tool), disabled);
             }
         })).filter((group) => group.length);
-        return (h$1("div", { class: "rich-text__toolbar", part: "toolbar", role: "toolbar", "aria-label": "Formata\u00E7\u00E3o", "aria-controls": `${this.id}-editor` }, groups.map((group, index) => [
+        return (h$1("div", { class: "rich-text__toolbar", part: "toolbar", role: "toolbar", "aria-label": "Formata\u00E7\u00E3o", "aria-controls": `${this.fieldId}-editor` }, groups.map((group, index) => [
             index > 0 && h$1("span", { class: "rich-text__divider", "aria-hidden": "true" }),
             group,
         ])));
@@ -31390,12 +31394,12 @@ const UaiRichText = class {
         const success = this.success && !invalid;
         const message = this.message();
         const enabled = this.features();
-        return (h$1(Host, { key: '3f519895fe20432c039838b2ac02f53552e67a2d', "aria-disabled": disabled ? 'true' : null, class: {
+        return (h$1(Host, { key: '4640b56c70649f628337fd330af2e061fb99233f', "aria-disabled": disabled ? 'true' : null, class: {
                 'uai-rich-text--danger': invalid,
                 'uai-rich-text--success': success,
                 'uai-rich-text--disabled': disabled,
                 'uai-rich-text--readonly': this.readonly && !disabled,
-            } }, h$1("div", { key: '0df9d0ccead7d89383f45dfb1e10d4efd8ea7041', class: "rich-text" }, this.label && (h$1("span", { key: '0519f5d98f5a26a42524990352fd380ce4abb9a7', id: `${this.id}-label`, class: "rich-text__label" }, h$1("uai-typo", { key: '018c7800966f7fb9316abc8bb3aac3c4b42c6802', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h$1("div", { key: 'c0e14a4ec642f094c5131c0a2693073a53c83d02', class: "rich-text__control", part: "input-container" }, !this.readonly && enabled.size > 0 && this.renderToolbar(enabled, disabled), h$1("div", { key: 'd7c35a685a249ff9598708864a11053986440185', class: "rich-text__editor", part: "editor", ref: (element) => (this.editorEl = element), style: Object.assign(Object.assign({}, (this.minHeight !== undefined ? { minHeight: `${this.minHeight}px` } : {})), (this.maxHeight !== undefined ? { maxHeight: `${this.maxHeight}px` } : {})) })), message && (h$1("div", { key: '34a13d25c6a70499eb19187333c1260ec6bea7fa', id: `${this.id}-message`, class: "rich-text__message", part: "input__message" }, h$1("uai-typo", { key: '6a6021373f4979972dca72f33e55d4079b8d41a0', variant: "caption", tag: "span", margin: false }, message))))));
+            } }, h$1("div", { key: '2cd65ffbe181019b1d536ac389a500aef5f89ed2', class: "rich-text" }, this.label && (h$1("span", { key: 'fa36f755897252aa4fbf02f03a86bf34529f379e', id: `${this.fieldId}-label`, class: "rich-text__label" }, h$1("uai-typo", { key: 'ad57ad94b50c7f1ec8f6f8b476acbf0e2ffed0fa', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h$1("div", { key: 'befbcfd321faa12842d68ed6abc9c5e441707d1e', class: "rich-text__control", part: "input-container" }, !this.readonly && enabled.size > 0 && this.renderToolbar(enabled, disabled), h$1("div", { key: '6887015ff1b5758bcc362fa3f484ecaadfbc97f1', class: "rich-text__editor", part: "editor", ref: (element) => (this.editorEl = element), style: Object.assign(Object.assign({}, (this.minHeight !== undefined ? { minHeight: `${this.minHeight}px` } : {})), (this.maxHeight !== undefined ? { maxHeight: `${this.maxHeight}px` } : {})) })), message && (h$1("div", { key: '91229b917ec36ed2f661c950b7a91f79d0a84bb3', id: `${this.fieldId}-message`, class: "rich-text__message", part: "input__message" }, h$1("uai-typo", { key: '8ab0dd07cb9d255f89dde8e4a8fc24be3c7ed3e8', variant: "caption", tag: "span", margin: false }, message))))));
     }
     static get delegatesFocus() { return true; }
     static get formAssociated() { return true; }
