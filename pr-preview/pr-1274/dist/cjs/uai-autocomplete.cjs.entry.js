@@ -1,9 +1,9 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
-var deprecation = require('./deprecation-X6KQkHvs.js');
+var deprecation = require('./deprecation-sR0KZkQo.js');
 var uaiFormControl = require('./uai-form-control-B_Rr3WRq.js');
-var uaiOverlay = require('./uai-overlay-7jqHd5u2.js');
+var uaiOverlay = require('./uai-overlay-BrJPYq2J.js');
 
 const TERMS = {
     pt_BR: {
@@ -260,6 +260,11 @@ const UaiAutocomplete = class {
             });
             this.syncFormValue();
         }
+        if (this.searchOnlyTitle !== undefined)
+            deprecation.warnDeprecated(TAG, 'searchOnlyTitle', 'The search always uses the label.');
+        if (!this.label && !this.ariaLabel) {
+            deprecation.warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
+        }
     }
     componentDidLoad() {
         if (this.control && this.list) {
@@ -333,11 +338,13 @@ const UaiAutocomplete = class {
     get isMultiple() {
         if (SELECTION_TYPES.includes(this.selectionType))
             return this.selectionType === 'multiple';
+        deprecation.warnLegacyValue(TAG, 'selectionType', this.selectionType, 'single');
         return false;
     }
     get languageValue() {
         if (LANGUAGES.includes(this.language))
             return this.language;
+        deprecation.warnLegacyValue(TAG, 'language', this.language, 'pt_BR');
         return 'pt_BR';
     }
     get terms() {
@@ -346,10 +353,12 @@ const UaiAutocomplete = class {
     get sizeValue() {
         if (SIZES.includes(this.size))
             return this.size;
+        deprecation.warnLegacyValue(TAG, 'size', this.size, 'medium');
         return 'medium';
     }
     get side() {
         if (!POSITIONS.includes(this.optionsPosition)) {
+            deprecation.warnLegacyValue(TAG, 'optionsPosition', this.optionsPosition, 'auto');
             return undefined;
         }
         return this.optionsPosition === 'auto' ? undefined : this.optionsPosition;
@@ -557,13 +566,13 @@ const UaiAutocomplete = class {
         // A multiple choice searches from an empty field; a single one shows the choice until the person types.
         const shown = (_a = this.term) !== null && _a !== void 0 ? _a : (this.isMultiple && this.isFocused ? '' : this.summary);
         const showClear = this.hasChoice && !disabled && (!this.clearIconOnFocus || this.isFocused);
-        return (index.h(index.Host, { key: 'd2d348c1d79f4dafe4563ec8694ef811006641d2', "aria-disabled": disabled ? 'true' : null, class: {
+        return (index.h(index.Host, { key: '0b2285387afc51f8034f58c21b4bd9406876db63', "aria-disabled": disabled ? 'true' : null, class: {
                 [`uai-autocomplete--size-${this.sizeValue}`]: true,
                 'uai-autocomplete--danger': invalid,
                 'uai-autocomplete--success': success,
                 'uai-autocomplete--disabled': disabled,
                 'uai-autocomplete--open': this.isOpen,
-            } }, index.h("div", { key: 'c556625058ad707b691a44c9878173ecf59ea739', class: "input" }, this.label && (index.h("label", { key: 'd2335a7837c6b72c2403e65df3603294b42e62b8', class: "input__label", for: this.inputId }, index.h("uai-typo", { key: 'cd6f50c9f582885562146a8e215f80d73d6d5827', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), index.h("div", { key: 'dd7cef89cb4208743e558c4efebda3e89e68aefa', class: "input__control", part: "input-container", ref: (control) => (this.control = control), onClick: this.onControlClick }, this.icon && index.h("uai-icon", { key: '8d81adc185b41b87892ab6d6d04f36fabbb56bf9', class: "input__icon", name: this.icon, size: "medium" }), index.h("input", { key: '036b0c6f41db3671e7caae91e54ca1f2a6dbdb8b', id: this.inputId, ref: (input) => (this.nativeInput = input), class: "input__native", part: "input", type: "text", role: "combobox", autocomplete: "off", "aria-autocomplete": "list", "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": listId, "aria-activedescendant": this.isOpen && this.activeIndex >= 0 ? this.optionId(this.activeIndex) : null, "aria-label": this.label ? null : this.ariaLabel, "aria-invalid": invalid ? 'true' : null, "aria-required": this.required ? 'true' : null, "aria-describedby": message ? `${this.inputId}-message` : null, value: shown, placeholder: this.placeholder, disabled: disabled, "data-test": this.dataTest, onInput: this.onInput, onKeyDown: this.onKeyDown, onFocus: this.onFocus, onBlur: this.onBlur }), invalid && index.h("uai-icon", { key: '02f8a125c7ac7640c45d4a297502607771ef845a', class: "input__feedback", name: "error", theme: "outline", size: "medium" }), success && index.h("uai-icon", { key: '50b283ac5fbd011a58137561abea4567dd25179f', class: "input__feedback", name: "checkball", theme: "solid", size: "medium" }), showClear && (index.h("button", { key: '07851a319e080a2898d879bd0651ba75a3e3019c', type: "button", class: "clear", part: "clear-button", "aria-label": this.terms.clear, onPointerDown: (event) => event.preventDefault(), onClick: this.onClear }, index.h("uai-icon", { key: '2303369f5fb5018c00ee92c2fbd961a3b38f2a61', name: "close", size: "small" }))), index.h("uai-icon", { key: 'f692df1f99655f7123cb00f99608fbdd8e140a7d', class: "arrow", name: "arrow-down", size: "medium", "aria-hidden": "true" })), message && (index.h("div", { key: '1d44f29fc39e13674f7c8a649dab0964a4d1b291', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, index.h("uai-typo", { key: 'e73dfb2efc9d562e7b318e35ea3f9f7ff28bbf27', variant: "caption", tag: "span", margin: false }, message)))), index.h("ul", { key: '2608ba9a3c95544122a18d0f72fc22a0fecb46bd', id: listId, ref: (list) => (this.list = list), class: "list", part: "list", role: "listbox", "aria-label": this.label || this.ariaLabel || null, "aria-multiselectable": this.isMultiple ? 'true' : null, onPointerDown: (event) => event.preventDefault() }, this.renderRows())));
+            } }, index.h("div", { key: 'd87d5e6c815091ab4780f23cae56ebbf0be57cbb', class: "input" }, this.label && (index.h("label", { key: 'c29b5e58d3f36076a8322e7624789a34591f6fe1', class: "input__label", for: this.inputId }, index.h("uai-typo", { key: '10c6199e1cf47b10a9495179e370e995f03c9327', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), index.h("div", { key: 'a832f1e2243c19eda78881ce6dd8f1273a066da9', class: "input__control", part: "input-container", ref: (control) => (this.control = control), onClick: this.onControlClick }, this.icon && index.h("uai-icon", { key: 'e914a4f11d63ae3da7eeeee39b7a3711559d5d15', class: "input__icon", name: this.icon, size: "medium" }), index.h("input", { key: '1fdf40b94808e645bd2d129dbcbf1781408a1863', id: this.inputId, ref: (input) => (this.nativeInput = input), class: "input__native", part: "input", type: "text", role: "combobox", autocomplete: "off", "aria-autocomplete": "list", "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": listId, "aria-activedescendant": this.isOpen && this.activeIndex >= 0 ? this.optionId(this.activeIndex) : null, "aria-label": this.label ? null : this.ariaLabel, "aria-invalid": invalid ? 'true' : null, "aria-required": this.required ? 'true' : null, "aria-describedby": message ? `${this.inputId}-message` : null, value: shown, placeholder: this.placeholder, disabled: disabled, "data-test": this.dataTest, onInput: this.onInput, onKeyDown: this.onKeyDown, onFocus: this.onFocus, onBlur: this.onBlur }), invalid && index.h("uai-icon", { key: 'b40e3414a48f3fded3411645bbd1b08f822a2c89', class: "input__feedback", name: "error", theme: "outline", size: "medium" }), success && index.h("uai-icon", { key: 'c571cbf281755fe08490992a84f15c8c2d001785', class: "input__feedback", name: "checkball", theme: "solid", size: "medium" }), showClear && (index.h("button", { key: '0aea158f5acb374ec14b9224e7ac8c4923cc9983', type: "button", class: "clear", part: "clear-button", "aria-label": this.terms.clear, onPointerDown: (event) => event.preventDefault(), onClick: this.onClear }, index.h("uai-icon", { key: '7b7bf6a0363a63ad8c6745efb9c182090f3601f9', name: "close", size: "small" }))), index.h("uai-icon", { key: '33ea1189568f6856dab98197e74fbe1434938cba', class: "arrow", name: "arrow-down", size: "medium", "aria-hidden": "true" })), message && (index.h("div", { key: '9bb4a14a5869b9119b6ee54bc3bea59c195781d6', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, index.h("uai-typo", { key: '5f345824bc7c9fd52529fcce77ca2841387ea359', variant: "caption", tag: "span", margin: false }, message)))), index.h("ul", { key: '933cc0e15f72a48502b3bfe76797db357d640019', id: listId, ref: (list) => (this.list = list), class: "list", part: "list", role: "listbox", "aria-label": this.label || this.ariaLabel || null, "aria-multiselectable": this.isMultiple ? 'true' : null, onPointerDown: (event) => event.preventDefault() }, this.renderRows())));
     }
     static get delegatesFocus() { return true; }
     static get formAssociated() { return true; }

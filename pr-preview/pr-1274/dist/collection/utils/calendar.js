@@ -85,19 +85,12 @@ export const getYears = (year, startYear, endYear) => {
     return years;
 };
 export const getMonths = (year, startDate, endDate, monthList) => {
-    let months = [];
-    if (year == startDate.year && year == endDate.year) {
-        months = monthList.slice(startDate.month, endDate.month + 1);
-        return months;
-    }
-    if (year == startDate.year) {
-        months = monthList.slice(startDate.month);
-        return months;
-    }
-    if (year == endDate.year) {
-        months = monthList.slice(0, endDate.month + 1);
-        return months;
-    }
+    if (year == startDate.year && year == endDate.year)
+        return monthList.slice(startDate.month, endDate.month + 1);
+    if (year == startDate.year)
+        return monthList.slice(startDate.month);
+    if (year == endDate.year)
+        return monthList.slice(0, endDate.month + 1);
     return monthList;
 };
 export const getDaysInMonth = (year = THIS_YEAR, month = THIS_MONTH) => {

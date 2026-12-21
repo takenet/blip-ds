@@ -1,4 +1,4 @@
-import { Build, Host, h, } from "@stencil/core";
+import { Host, h, } from "@stencil/core";
 import { warnDeprecated, warnLegacyValue, warnOnce } from "../../utils/deprecation";
 import { emailValidation } from "../../utils/validations";
 import { UaiFormControl } from "../../utils/uai-form-control";
@@ -293,7 +293,7 @@ export class UaiInputChips {
             if (value !== undefined && value !== null)
                 warnDeprecated(TAG, prop, 'The field grows with the chips.');
         }
-        if (Build.isDev && !this.label && !this.ariaLabel) {
+        if (!this.label && !this.ariaLabel) {
             warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
         }
         this.reachedLimit = this.isAtLimit();
@@ -434,15 +434,15 @@ export class UaiInputChips {
         const describedBy = [message && `${this.inputId}-message`, this.counterLength && `${this.inputId}-counter`]
             .filter(Boolean)
             .join(' ');
-        return (h(Host, { key: '300dfdcb67b0df02d893517c458fd0d2ac871626', "aria-disabled": disabled ? 'true' : null, class: {
+        return (h(Host, { key: '858fd2d5637058be6e7bf028f41e3fea9a2935e9', "aria-disabled": disabled ? 'true' : null, class: {
                 [`uai-input-chips--size-${this.sizeValue}`]: true,
                 'uai-input-chips--danger': invalid,
                 'uai-input-chips--success': success,
                 'uai-input-chips--disabled': disabled,
                 'uai-input-chips--readonly': this.readonly && !disabled,
-            } }, h("div", { key: '108b956ee6d7dff0664a6c87f1c771b5f2cbd4ed', class: "input" }, this.label && (h("label", { key: '6ccf01ca59887f4b39be55c8b729a6401e3b71f9', class: "input__label", for: this.inputId }, h("uai-typo", { key: '754a0e7b511971c9fa99bf5d733dad2fdd87e015', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: 'c23dba51bb67663c631c10c605b5ba1c7ebc4068', class: "input__control", part: "input-container", onClick: this.onControlClick }, this.icon && h("uai-icon", { key: 'e722e5fec0dd9b95c8b1e6a4ca8f30a5a0f9ee58', class: "input__icon", name: this.icon, size: "medium" }), h("div", { key: '612b0f33c3e09aed634eaa45e8921e168cb5995e', class: "input__field" }, h("ul", { key: '7a2459d6a85e96df441f0fa31e4e6ac98eb5ddd4', class: "chips", part: "chips", role: "list", "aria-label": this.label || this.ariaLabel || null }, this.internalChips.map((chip, index) => this.renderChip(chip, index, removable))), showInput && (h("input", { key: '9f29abaaba108075e77644265877f9253f934d14', id: this.inputId, ref: (input) => (this.nativeInput = input), class: "input__native", part: "input", type: "text", value: this.value || '', placeholder: this.placeholder, maxLength: this.maxlength, readOnly: this.readonly, disabled: disabled, "aria-label": this.label ? null : this.ariaLabel, "aria-invalid": invalid ? 'true' : null, "aria-describedby": describedBy || null, "data-test": this.dataTest, onInput: this.onInput, onKeyDown: this.onKeyDown, onFocus: this.onFocus, onBlur: this.onBlur }))), this.counterLength && (h("uai-typo", { key: 'bf1d1b4ff2f92e2912540e1c0da1254235717102', id: `${this.inputId}-counter`, class: "input__counter", variant: "caption", tag: "span", margin: false }, this.maxChipsLength
+            } }, h("div", { key: 'bff19a684bcd9871f73edc5b52f3f0b965f7319e', class: "input" }, this.label && (h("label", { key: '7b5156004619b26c2debc04fdd0307be3068ff4d', class: "input__label", for: this.inputId }, h("uai-typo", { key: 'd0a60790555c8cf35220ec49b9c968fce1e00270', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: 'd695076a94e9e844c4b3a63818dbfeab05b6622b', class: "input__control", part: "input-container", onClick: this.onControlClick }, this.icon && h("uai-icon", { key: '0350c39865a3780b926c8a356e8675ad8e59aaa8', class: "input__icon", name: this.icon, size: "medium" }), h("div", { key: '3dc10238f85d5685a7b75da50fd85a039f75492d', class: "input__field" }, h("ul", { key: '3807d09363ba3649c17c4a6317564bc93f8db29f', class: "chips", part: "chips", role: "list", "aria-label": this.label || this.ariaLabel || null }, this.internalChips.map((chip, index) => this.renderChip(chip, index, removable))), showInput && (h("input", { key: '2b41625d8c7bdac2b1e5b8861e85516e11a6364f', id: this.inputId, ref: (input) => (this.nativeInput = input), class: "input__native", part: "input", type: "text", value: this.value || '', placeholder: this.placeholder, maxLength: this.maxlength, readOnly: this.readonly, disabled: disabled, "aria-label": this.label ? null : this.ariaLabel, "aria-invalid": invalid ? 'true' : null, "aria-describedby": describedBy || null, "data-test": this.dataTest, onInput: this.onInput, onKeyDown: this.onKeyDown, onFocus: this.onFocus, onBlur: this.onBlur }))), this.counterLength && (h("uai-typo", { key: '436e1aab8a0eec3349adb9bd6ec0ea452b072146', id: `${this.inputId}-counter`, class: "input__counter", variant: "caption", tag: "span", margin: false }, this.maxChipsLength
             ? `${this.internalChips.length}/${this.maxChipsLength}`
-            : `${this.internalChips.length}`)), invalid && h("uai-icon", { key: '0eeaf8cca2329453796f7ace18ec5e50434acac0', class: "input__feedback", name: "error", theme: "outline", size: "medium" }), success && h("uai-icon", { key: 'ddf2c5cf14f1faf08a4eebb7b0d81dee41d7a1b5', class: "input__feedback", name: "checkball", theme: "solid", size: "medium" }), h("slot", { key: '4e8e9a6d249baeff09e509c3bc5b50650b009472', name: "input-right" })), message && (h("div", { key: '5a83b4a0cb83c50bbc33a8a0ea93f3c8c759a77a', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, h("uai-typo", { key: '21af6f05f16265c4c11296c3a4194f5daa3445cf', variant: "caption", tag: "span", margin: false }, message))))));
+            : `${this.internalChips.length}`)), invalid && h("uai-icon", { key: 'da17b629ae6aba278a813a397c97759b550ff861', class: "input__feedback", name: "error", theme: "outline", size: "medium" }), success && h("uai-icon", { key: '301f3405d4d024ce072c3463fb5f3a602ca3e8e0', class: "input__feedback", name: "checkball", theme: "solid", size: "medium" }), h("slot", { key: 'c28f2491894ca6012f9670885e5e65d6bc4ef56a', name: "input-right" })), message && (h("div", { key: 'fb28d0bc7641ad6c97969cb9c20762d6d557bae4', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, h("uai-typo", { key: '8dda19650aa9afcde953f248f441c2bf57b7e171', variant: "caption", tag: "span", margin: false }, message))))));
     }
     static get is() { return "uai-input-chips"; }
     static get encapsulation() { return "shadow"; }

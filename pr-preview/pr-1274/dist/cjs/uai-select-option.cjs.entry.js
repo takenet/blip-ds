@@ -13,7 +13,7 @@ const UaiSelectOption = class {
         this.icon = null;
     }
     render() {
-        return (index.h(index.Host, { key: '522c6e53a7c5b126b1fe38ea9f1e6c69c50e6acf', hidden: true }, index.h("slot", { key: 'ebad2c297afdfae6630e06dfb1826844a0a68614' })));
+        return (index.h(index.Host, { key: '6c9af9be3652a07d22b21b321e65e89533fdf9f2', hidden: true }, index.h("slot", { key: '16d25ee2f85b5145190afdaf2b1040e8042bb4c3' })));
     }
 };
 UaiSelectOption.style = uaiSelectOptionCss();

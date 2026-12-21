@@ -17,7 +17,7 @@ export class UaiListItemContent {
         this.alignItems = 'flex-start';
     }
     render() {
-        return (h(Host, { key: '9663ac7ae1e43333af1b0024d4deab37ed74eaac', class: { list_item_content: true } }, h("uai-grid", { key: '75bc75d1fc787b307beea3ca9a4dd3fe78be3c3c', direction: this.direction, flexWrap: this.flexWrap, justifyContent: this.justifyContent, alignItems: this.alignItems, gap: this.gap }, h("slot", { key: '30147af451bb12593e2f1e4c47e6edf0fe404857' }))));
+        return (h(Host, { key: 'f88354a16d3818e89023db60f3cdff9c3791d800', class: { list_item_content: true } }, h("uai-grid", { key: '15aad88f0cb6f8a2e5b5e94a89b4d0b6a798671c', direction: this.direction, flexWrap: this.flexWrap, justifyContent: this.justifyContent, alignItems: this.alignItems, gap: this.gap }, h("slot", { key: '4c3e2241fcb46e69c5a7881b225eee975861938f' }))));
     }
     static get is() { return "uai-list-item-content"; }
     static get encapsulation() { return "scoped"; }

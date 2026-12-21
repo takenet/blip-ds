@@ -1,6 +1,7 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
+var deprecation = require('./deprecation-sR0KZkQo.js');
 
 const uaiCardHeaderCss = () => `:host{display:-ms-flexbox;display:flex;width:100%;min-width:0}`;
 
@@ -32,6 +33,7 @@ const UaiCardHeader = class {
         const candidate = (_a = this.align) !== null && _a !== void 0 ? _a : 'space-between';
         if (ALIGNS.includes(candidate))
             return candidate;
+        deprecation.warnLegacyValue('uai-card-header', 'align', candidate, 'space-between');
         return 'space-between';
     }
     render() {

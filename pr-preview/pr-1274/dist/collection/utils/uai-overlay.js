@@ -81,8 +81,7 @@ export class UaiOverlay {
             this.frame = requestAnimationFrame(() => this.update());
         };
         this.options = options;
-        if (this.popover)
-            options.panel.setAttribute('popover', 'manual');
+        this.arm();
     }
     get isOpen() {
         return this.opened;
@@ -91,6 +90,8 @@ export class UaiOverlay {
         if (this.opened)
             return;
         const { panel, trigger } = this.options;
+        // A destroyed overlay opens again: the host was moved in the DOM (disconnected and reconnected) and kept its panel.
+        this.arm();
         this.opened = true;
         panel.classList.add(OPEN_CLASS);
         if (this.popover)
@@ -176,8 +177,18 @@ export class UaiOverlay {
     contains(path) {
         return path.includes(this.options.panel) || path.includes(this.options.trigger);
     }
+    /**
+     * Closes the panel and releases it (call from disconnectedCallback). The instance stays usable: moving the host in
+     * the DOM disconnects and reconnects it with the same panel and trigger, and the next open() sets the panel up again.
+     */
     destroy() {
         this.close();
         this.options.panel.removeAttribute('popover');
+    }
+    // Makes the panel a manual popover, so it opens in the top layer.
+    arm() {
+        if (this.popover && this.options.panel.getAttribute('popover') !== 'manual') {
+            this.options.panel.setAttribute('popover', 'manual');
+        }
     }
 }

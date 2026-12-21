@@ -1,6 +1,7 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
+var deprecation = require('./deprecation-sR0KZkQo.js');
 
 const uaiTabItemCss = () => `:host{display:none}:host(.is-open){display:block;height:100%}:host([hidden]){display:none}.uai-tab-item__content{height:100%}`;
 
@@ -73,10 +74,12 @@ const UaiTabItem = class {
     }
     warnStyles() {
         for (const prop of ['headerStyle', 'contentStyle']) {
+            if (this[prop])
+                deprecation.warnDeprecated('uai-tab-item', prop, 'Prefer token-based composition around UaiTabGroup. The style remains functional.');
         }
     }
     render() {
-        return (index.h(index.Host, { key: 'acbf3c8ed27bc5e5ad2fd51c841d1f31d5d209f8', class: { 'is-open': this.open && !this.disable }, hidden: !this.open || this.disable }, index.h("div", { key: '86c77c98d8e9d170571c91808917c1fb2e730289', class: "uai-tab-item__content", "data-test": this.dataTest }, index.h("slot", { key: 'abfeebe0f0de6b8fcd04a2a32ba776751209507c' }))));
+        return (index.h(index.Host, { key: '2ae755e308d7125608fe4f0689ab0f6d07b06e1e', class: { 'is-open': this.open && !this.disable }, hidden: !this.open || this.disable }, index.h("div", { key: '096862c632ed5fccb3de73d79c1ff0e4f3fee6b9', class: "uai-tab-item__content", "data-test": this.dataTest }, index.h("slot", { key: 'd931b86855d9c74861b2ce3edc3a71e4ad180b0c' }))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

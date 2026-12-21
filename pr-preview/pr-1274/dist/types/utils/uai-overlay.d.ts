@@ -78,6 +78,11 @@ export declare class UaiOverlay {
     }): void;
     /** True when the event path goes through this overlay's panel or trigger. */
     contains(path: EventTarget[]): boolean;
+    /**
+     * Closes the panel and releases it (call from disconnectedCallback). The instance stays usable: moving the host in
+     * the DOM disconnects and reconnects it with the same panel and trigger, and the next open() sets the panel up again.
+     */
     destroy(): void;
+    private arm;
     private readonly schedule;
 }

@@ -23,6 +23,7 @@ const tipText = (label, shortcut) => shortcut ? `${label} (${isMac() ? '⌘' : '
  * @part toolbar - The toolbar.
  * @part editor - The editable content area.
  * @part input-container - The bordered box with the toolbar and the content.
+ * @part input__message - The helper, error or success message below the field.
  */
 export class UaiRichText {
     constructor() {
@@ -298,6 +299,16 @@ export class UaiRichText {
         this.revision += 1;
     }
     componentDidRender() {
+        this.syncEditorAttributes();
+        this.syncPressedButtons();
+    }
+    // Moving the element in the DOM disconnects and reconnects it: the editor destroyed on disconnect is built again with
+    // the value it had.
+    connectedCallback() {
+        if (this.editor || !this.formControl || !this.editorEl)
+            return;
+        this.createEditor(this.value || '');
+        this.syncForm();
         this.syncEditorAttributes();
         this.syncPressedButtons();
     }
@@ -608,12 +619,12 @@ export class UaiRichText {
         const success = this.success && !invalid;
         const message = this.message();
         const enabled = this.features();
-        return (h(Host, { key: '172c6c475811d54b10b2bcb99780e6d515f83d31', "aria-disabled": disabled ? 'true' : null, class: {
+        return (h(Host, { key: '3f519895fe20432c039838b2ac02f53552e67a2d', "aria-disabled": disabled ? 'true' : null, class: {
                 'uai-rich-text--danger': invalid,
                 'uai-rich-text--success': success,
                 'uai-rich-text--disabled': disabled,
                 'uai-rich-text--readonly': this.readonly && !disabled,
-            } }, h("div", { key: 'bf8c1e57b416c18e1dcb04fda7bb57ebd2066896', class: "rich-text" }, this.label && (h("span", { key: 'e136f02b78a7bd71838e8faa3b92fad20546a0e3', id: `${this.id}-label`, class: "rich-text__label" }, h("uai-typo", { key: 'd84dfc77df5083a132a3a3989bcd9d73b85594ee', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: '7baf50375d8570fe19a9f138ceb9de6203dd9639', class: "rich-text__control", part: "input-container" }, !this.readonly && enabled.size > 0 && this.renderToolbar(enabled, disabled), h("div", { key: '7f2e4e8ec70e00e1f1ec2c4eefc54a5205ed54e7', class: "rich-text__editor", part: "editor", ref: (element) => (this.editorEl = element), style: Object.assign(Object.assign({}, (this.minHeight !== undefined ? { minHeight: `${this.minHeight}px` } : {})), (this.maxHeight !== undefined ? { maxHeight: `${this.maxHeight}px` } : {})) })), message && (h("div", { key: 'b5bdffbc8a7ec202a50b195d35f50af7113af917', id: `${this.id}-message`, class: "rich-text__message", part: "input__message" }, h("uai-typo", { key: '09857cbe9f7f5b287497174af5c504442fdea01d', variant: "caption", tag: "span", margin: false }, message))))));
+            } }, h("div", { key: '0df9d0ccead7d89383f45dfb1e10d4efd8ea7041', class: "rich-text" }, this.label && (h("span", { key: '0519f5d98f5a26a42524990352fd380ce4abb9a7', id: `${this.id}-label`, class: "rich-text__label" }, h("uai-typo", { key: '018c7800966f7fb9316abc8bb3aac3c4b42c6802', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: 'c0e14a4ec642f094c5131c0a2693073a53c83d02', class: "rich-text__control", part: "input-container" }, !this.readonly && enabled.size > 0 && this.renderToolbar(enabled, disabled), h("div", { key: 'd7c35a685a249ff9598708864a11053986440185', class: "rich-text__editor", part: "editor", ref: (element) => (this.editorEl = element), style: Object.assign(Object.assign({}, (this.minHeight !== undefined ? { minHeight: `${this.minHeight}px` } : {})), (this.maxHeight !== undefined ? { maxHeight: `${this.maxHeight}px` } : {})) })), message && (h("div", { key: '34a13d25c6a70499eb19187333c1260ec6bea7fa', id: `${this.id}-message`, class: "rich-text__message", part: "input__message" }, h("uai-typo", { key: '6a6021373f4979972dca72f33e55d4079b8d41a0', variant: "caption", tag: "span", margin: false }, message))))));
     }
     static get is() { return "uai-rich-text"; }
     static get encapsulation() { return "shadow"; }

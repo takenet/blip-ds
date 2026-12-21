@@ -42,15 +42,15 @@ const UaiPaper = class {
         this.hasBorder = this.border !== true;
     }
     componentWillLoad() {
-        this.border === true ? (this.hasBorder = false) : (this.hasBorder = true);
+        this.hasBorder = this.border !== true;
     }
     render() {
-        return (index.h(index.Host, { key: 'f1ce674db7961d813af06cb7668ae9610fdbdb5e', class: {
+        return (index.h(index.Host, { key: 'bb2997b25a91dca363699c4df33b98657b841844', class: {
                 [`paper__elevation--${this.elevation}`]: this.hasBorder,
                 border: this.border,
                 [`bg-${this.bgColor}`]: true,
                 [`border-${this.borderColor}`]: true,
-            }, style: { height: `${this.height}`, width: `${this.width}` } }, index.h("div", { key: '5fabf32648401853719d1c8263597a6e1d414ba3', class: "paper__display", "data-test": this.dataTest }, index.h("slot", { key: 'da2afd11e9429a1c8e09648892111f649d9560b8' }))));
+            }, style: { height: `${this.height}`, width: `${this.width}` } }, index.h("div", { key: '93ad64727c59cfb3e6ac7b65fc37831a6fd6459b', class: "paper__display", "data-test": this.dataTest }, index.h("slot", { key: '27b9f52d943329a01555f15ff2e05359ef22974d' }))));
     }
     static get watchers() { return {
         "border": [{

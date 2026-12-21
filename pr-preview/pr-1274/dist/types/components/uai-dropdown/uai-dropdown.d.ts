@@ -10,6 +10,9 @@ export type UaiDropdownActiveMode = 'click' | 'hover';
  * @slot header - Optional fixed header, such as a title and a search field. Hidden while empty.
  * @slot - Panel body. It scrolls when the content is taller than the room available.
  * @slot footer - Optional fixed footer with the actions. Hidden while empty.
+ * @slot dropdown-activator - Deprecated alias of `activator`, kept from bds-dropdown. When the slotted element is a
+ * wrapper (such as a div), its first child is the activator, as in bds-dropdown. Use `activator`.
+ * @slot dropdown-content - Deprecated alias of the default slot, kept from bds-dropdown. Use the default slot.
  * @part panel - The floating panel.
  * @part header - The header area.
  * @part body - The scrollable body.
@@ -68,9 +71,11 @@ export declare class UaiDropdown {
     private placement;
     private hasSlotted;
     private accessibleName;
+    private warnLegacySlots;
     private activator;
     private syncOverlay;
     private syncActivatorAria;
+    private onActivatorSlotChange;
     private onOverlayClose;
     private focusActivator;
     private onFocusout;

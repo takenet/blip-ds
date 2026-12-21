@@ -172,7 +172,6 @@ export class UaiSparkline {
         const accessibleLabel = customLabel || (values.length === 0 ? texts.empty : texts[variant]);
         let linePath = '';
         let areaPath = '';
-        let isConstant = true;
         const closeArea = (path) => `${path} L ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT} L 0 ${VIEWBOX_HEIGHT} Z`;
         if (values.length === 1) {
             const centerY = VIEWBOX_HEIGHT / 2;
@@ -183,8 +182,7 @@ export class UaiSparkline {
             const min = Math.min(...values);
             const max = Math.max(...values);
             const range = max - min;
-            isConstant = range === 0;
-            if (isConstant) {
+            if (range === 0) {
                 const centerY = VIEWBOX_HEIGHT / 2;
                 linePath = `M 0 ${roundCoord(centerY)} L ${VIEWBOX_WIDTH} ${roundCoord(centerY)}`;
                 areaPath = closeArea(linePath);
@@ -200,10 +198,10 @@ export class UaiSparkline {
             }
         }
         const renderArea = Boolean(this.showArea && areaPath);
-        return (h(Host, { key: 'bb11744e51adfe6f683445c0826807de962942f0' }, h("div", { key: '5acce9887bca62e71c451ad86d665265736debdd', class: {
+        return (h(Host, { key: '570594743eaa74b5c7c5b72d4a0ad5adba6bd614' }, h("div", { key: '50b4f0ec474bec144ec7b82d41ff1713df969bce', class: {
                 sparkline: true,
                 [`sparkline--${variant}`]: true,
-            }, role: "img", "aria-label": accessibleLabel, part: "chart", "data-test": this.dataTest }, h("svg", { key: `sparkline-${this.revision}`, class: "sparkline__svg", viewBox: `0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`, preserveAspectRatio: "none", "aria-hidden": "true" }, renderArea && (h("defs", { key: '9a17b38bffa28bf43e0e93050f3823f6b18c5e4a' }, h("linearGradient", { key: '0e2116851184be77b942b02f4a88eb7d93442e26', id: this.gradientId, x1: "0", y1: "0", x2: "0", y2: "1" }, h("stop", { key: 'bcc62de8120ec4cadf200db23824c75286a12c04', offset: "0%", "stop-color": "currentColor", "stop-opacity": "1" }), h("stop", { key: 'ca27b6863a9c76697fd8e8e10ac4ca4d59435915', offset: "100%", "stop-color": "currentColor", "stop-opacity": "0" })))), renderArea && h("path", { key: 'dcd2fa5c186d5cc6d35ec8984cde0eb77c2272ef', class: "sparkline__area", d: areaPath, fill: `url(#${this.gradientId})` }), linePath && (h("path", { key: '0f851bd80457f3d97f054e00954f720ef64d57c1', class: "sparkline__line", d: linePath, fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" }))))));
+            }, role: "img", "aria-label": accessibleLabel, part: "chart", "data-test": this.dataTest }, h("svg", { key: `sparkline-${this.revision}`, class: "sparkline__svg", viewBox: `0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`, preserveAspectRatio: "none", "aria-hidden": "true" }, renderArea && (h("defs", { key: 'b04dbe44cc23b802dd9ea40dd93ade72e8c0b07a' }, h("linearGradient", { key: '54971f9ba8da666dcea4fc76004f5399b0b0a21d', id: this.gradientId, x1: "0", y1: "0", x2: "0", y2: "1" }, h("stop", { key: 'e1547bde2879860c6cd311203847bd12f32f7535', offset: "0%", "stop-color": "currentColor", "stop-opacity": "1" }), h("stop", { key: '8bc076095ba744181bc1d1899e20a0ecefbb6f5d', offset: "100%", "stop-color": "currentColor", "stop-opacity": "0" })))), renderArea && h("path", { key: '07d75c7322d2e0319759f7d2124a2263aa0a482c', class: "sparkline__area", d: areaPath, fill: `url(#${this.gradientId})` }), linePath && (h("path", { key: '57f32cd5337fc933b149ed985d501f9e81f4d45c', class: "sparkline__line", d: linePath, fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" }))))));
     }
     static get is() { return "uai-sparkline"; }
     static get encapsulation() { return "shadow"; }

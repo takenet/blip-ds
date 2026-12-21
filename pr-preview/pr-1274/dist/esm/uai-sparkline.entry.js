@@ -1,7 +1,9 @@
 import { r as registerInstance, h, H as Host } from './index-DUwG7Zwx.js';
+import { w as warnLegacyValue } from './deprecation-DMB5IRbp.js';
 
 const uaiSparklineCss = () => `:host{display:block;width:100%}.sparkline{-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;height:var(--uai-sizing-4xl, 4rem);color:var(--uai-content-disabled, #848e94)}.sparkline--positive{color:var(--uai-feedback-success, #047857)}.sparkline--negative{color:var(--uai-feedback-error, #b91c1c)}.sparkline__svg{-webkit-animation:uai-chart-reveal var(--uai-duration-loop, 800ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) backwards;animation:uai-chart-reveal var(--uai-duration-loop, 800ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) backwards}@media (prefers-reduced-motion: reduce){.sparkline__svg{-webkit-animation:none;animation:none}}.sparkline__svg{display:block;width:100%;height:100%;overflow:visible}.sparkline__area{opacity:var(--uai-opacity-focus-ring, 0.3);fill-opacity:var(--uai-opacity-disabled, 0.5)}.sparkline__line{fill:none;stroke:currentColor}@-webkit-keyframes uai-chart-reveal{from{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0)}to{-webkit-clip-path:inset(0);clip-path:inset(0)}}@keyframes uai-chart-reveal{from{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0)}to{-webkit-clip-path:inset(0);clip-path:inset(0)}}`;
 
+const TAG = 'uai-sparkline';
 const VARIANTS = ['neutral', 'positive', 'negative'];
 const LANGUAGES = ['pt_BR', 'en_US', 'es_ES'];
 const VIEWBOX_WIDTH = 310;
@@ -144,6 +146,7 @@ const UaiSparkline = class {
         const match = VARIANTS.find((candidate) => candidate === raw);
         if (match)
             return match;
+        warnLegacyValue(TAG, 'variant', this.variant, 'neutral');
         return 'neutral';
     }
     resolveLanguage() {
@@ -152,6 +155,7 @@ const UaiSparkline = class {
         const match = LANGUAGES.find((candidate) => candidate === this.language);
         if (match)
             return match;
+        warnLegacyValue(TAG, 'language', this.language, 'pt_BR');
         return 'pt_BR';
     }
     render() {
@@ -163,7 +167,6 @@ const UaiSparkline = class {
         const accessibleLabel = customLabel || (values.length === 0 ? texts.empty : texts[variant]);
         let linePath = '';
         let areaPath = '';
-        let isConstant = true;
         const closeArea = (path) => `${path} L ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT} L 0 ${VIEWBOX_HEIGHT} Z`;
         if (values.length === 1) {
             const centerY = VIEWBOX_HEIGHT / 2;
@@ -174,8 +177,7 @@ const UaiSparkline = class {
             const min = Math.min(...values);
             const max = Math.max(...values);
             const range = max - min;
-            isConstant = range === 0;
-            if (isConstant) {
+            if (range === 0) {
                 const centerY = VIEWBOX_HEIGHT / 2;
                 linePath = `M 0 ${roundCoord(centerY)} L ${VIEWBOX_WIDTH} ${roundCoord(centerY)}`;
                 areaPath = closeArea(linePath);
@@ -191,10 +193,10 @@ const UaiSparkline = class {
             }
         }
         const renderArea = Boolean(this.showArea && areaPath);
-        return (h(Host, { key: 'bb11744e51adfe6f683445c0826807de962942f0' }, h("div", { key: '5acce9887bca62e71c451ad86d665265736debdd', class: {
+        return (h(Host, { key: '570594743eaa74b5c7c5b72d4a0ad5adba6bd614' }, h("div", { key: '50b4f0ec474bec144ec7b82d41ff1713df969bce', class: {
                 sparkline: true,
                 [`sparkline--${variant}`]: true,
-            }, role: "img", "aria-label": accessibleLabel, part: "chart", "data-test": this.dataTest }, h("svg", { key: `sparkline-${this.revision}`, class: "sparkline__svg", viewBox: `0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`, preserveAspectRatio: "none", "aria-hidden": "true" }, renderArea && (h("defs", { key: '9a17b38bffa28bf43e0e93050f3823f6b18c5e4a' }, h("linearGradient", { key: '0e2116851184be77b942b02f4a88eb7d93442e26', id: this.gradientId, x1: "0", y1: "0", x2: "0", y2: "1" }, h("stop", { key: 'bcc62de8120ec4cadf200db23824c75286a12c04', offset: "0%", "stop-color": "currentColor", "stop-opacity": "1" }), h("stop", { key: 'ca27b6863a9c76697fd8e8e10ac4ca4d59435915', offset: "100%", "stop-color": "currentColor", "stop-opacity": "0" })))), renderArea && h("path", { key: 'dcd2fa5c186d5cc6d35ec8984cde0eb77c2272ef', class: "sparkline__area", d: areaPath, fill: `url(#${this.gradientId})` }), linePath && (h("path", { key: '0f851bd80457f3d97f054e00954f720ef64d57c1', class: "sparkline__line", d: linePath, fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" }))))));
+            }, role: "img", "aria-label": accessibleLabel, part: "chart", "data-test": this.dataTest }, h("svg", { key: `sparkline-${this.revision}`, class: "sparkline__svg", viewBox: `0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`, preserveAspectRatio: "none", "aria-hidden": "true" }, renderArea && (h("defs", { key: 'b04dbe44cc23b802dd9ea40dd93ade72e8c0b07a' }, h("linearGradient", { key: '54971f9ba8da666dcea4fc76004f5399b0b0a21d', id: this.gradientId, x1: "0", y1: "0", x2: "0", y2: "1" }, h("stop", { key: 'e1547bde2879860c6cd311203847bd12f32f7535', offset: "0%", "stop-color": "currentColor", "stop-opacity": "1" }), h("stop", { key: '8bc076095ba744181bc1d1899e20a0ecefbb6f5d', offset: "100%", "stop-color": "currentColor", "stop-opacity": "0" })))), renderArea && h("path", { key: '07d75c7322d2e0319759f7d2124a2263aa0a482c', class: "sparkline__area", d: areaPath, fill: `url(#${this.gradientId})` }), linePath && (h("path", { key: '57f32cd5337fc933b149ed985d501f9e81f4d45c', class: "sparkline__line", d: linePath, fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" }))))));
     }
     static get watchers() { return {
         "data": [{
