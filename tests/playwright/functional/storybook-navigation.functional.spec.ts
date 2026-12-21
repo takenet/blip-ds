@@ -41,7 +41,7 @@ test('follows the proposed information architecture and keeps deprecated BDS sec
   ]);
   await expect(sidebar.locator('[data-parent-id="foundations"][data-item-id="foundations-theme-provider"]')).toBeVisible();
   await expect(sidebar.locator('[data-parent-id="getting-started"]').first()).toHaveText('Instalação');
-  await expect(sidebar.locator('[data-parent-id="templates"]')).toHaveText(['MFE']);
+  await expect(sidebar.locator('[data-parent-id="templates"]')).toHaveText(['(MFE) Dashboard Analytics']);
 
   for (const label of ['[deprecated] BDS Tokens', '[deprecated] BDS Components', '[deprecated] BDS Snippets', '[deprecated] BDS Templates']) {
     await expect(sections.filter({ hasText: label })).toHaveAttribute('aria-expanded', 'false');
@@ -76,6 +76,8 @@ test('follows the proposed information architecture and keeps deprecated BDS sec
     'uai-components-filter-bar--playground': 'Patterns & Snippets/Filter Bar',
     'uai-foundation-tokens--visão-geral': 'Foundations/Tokens',
     'getting-started-releases--releases': 'Releases/Visão geral',
+    'templates-mfe-página-analítica-uai--visão-geral': 'Templates/(MFE) Dashboard Analytics',
+    'templates-mfe-página-analítica-uai--analytics-page-mfe': 'Templates/(MFE) Dashboard Analytics',
     'templates-portal-sidebar-content--visão-geral': 'BDS Templates/Portal/[deprecated] Sidebar + Content',
     'templates-portal-sidebar-content--sidebar-content': 'BDS Templates/Portal/[deprecated] Sidebar + Content',
   };

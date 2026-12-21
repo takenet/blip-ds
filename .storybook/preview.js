@@ -66,7 +66,7 @@ export const parameters = {
           '*',
         ],
         'Patterns & Snippets', ['Borda de controle', 'Cards e Analytics', 'Filter Bar', '*'],
-        'Templates', ['MFE', '*'],
+        'Templates',
         'Releases', ['Visão geral', 'v2.0.0-rc.63', 'v2.0.0-rc.20', '*'],
         '[deprecated] BDS Tokens',
         'BDS Components', [
