@@ -34,8 +34,11 @@ jobs:
 
       - name: Lint
         run: |
-          npm run eslint
+          npm run eslint:check
           npm run lint:uai-tokens
+          npm run lint:uai-elements
+          npm run docs:check-uai
+          npm run test:contracts
           npm run code-connect:test
 
       # Tests currently using https://github.com/stenciljs/core/issues/6157 workaround
@@ -47,3 +50,6 @@ jobs:
         run: |
           npm run build
           npm run build:react
+      - name: Check UAI migration manifest
+        run: |
+          npm run test:migration

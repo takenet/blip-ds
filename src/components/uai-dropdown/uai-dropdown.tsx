@@ -1,4 +1,4 @@
-import { Build, Component, Element, Event, EventEmitter, Host, Method, Prop, State, Watch, h } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, Method, Prop, State, Watch, h } from '@stencil/core';
 import { warnDeprecated, warnLegacyValue, warnOnce } from '../../utils/deprecation';
 import { UaiOverlay, UaiOverlayAlign, UaiOverlayCloseReason, UaiOverlaySide } from '../../utils/uai-overlay';
 import { isTag } from '../../utils/tag-name';
@@ -33,6 +33,9 @@ const PLACEMENTS: Record<string, Placement> = {
  * @slot header - Optional fixed header, such as a title and a search field. Hidden while empty.
  * @slot - Panel body. It scrolls when the content is taller than the room available.
  * @slot footer - Optional fixed footer with the actions. Hidden while empty.
+ * @slot dropdown-activator - Deprecated alias of `activator`, kept from bds-dropdown. When the slotted element is a
+ * wrapper (such as a div), its first child is the activator, as in bds-dropdown. Use `activator`.
+ * @slot dropdown-content - Deprecated alias of the default slot, kept from bds-dropdown. Use the default slot.
  * @part panel - The floating panel.
  * @part header - The header area.
  * @part body - The scrollable body.
@@ -119,6 +122,7 @@ export class UaiDropdown {
     if (this.activeMode === 'hover') {
       warnDeprecated('uai-dropdown', 'activeMode', 'The panel opens on click; hover is not supported.');
     }
+    this.warnLegacySlots();
     this.hasHeader = this.hasSlotted('header');
     this.hasFooter = this.hasSlotted('footer');
   }
@@ -141,7 +145,7 @@ export class UaiDropdown {
   componentDidRender(): void {
     this.syncOverlay();
     this.syncActivatorAria();
-    if (Build.isDev && !this.accessibleName()) {
+    if (!this.accessibleName()) {
       warnOnce(
         'uai-dropdown',
         'accessible-name',
@@ -191,9 +195,25 @@ export class UaiDropdown {
     return text || undefined;
   }
 
+  private warnLegacySlots = (): void => {
+    if (this.hasSlotted('dropdown-activator')) {
+      warnDeprecated('uai-dropdown', 'slot="dropdown-activator"', 'Use slot="activator".');
+    }
+    if (this.hasSlotted('dropdown-content')) {
+      warnDeprecated('uai-dropdown', 'slot="dropdown-content"', 'Put the panel content in the default slot.');
+    }
+  };
+
+  // The legacy `dropdown-activator` slot of bds-dropdown takes a wrapper whose first child is the activator; an element
+  // that takes the focus itself (a button, a uai-button) is used as is.
   private activator(): HTMLElement | undefined {
-    return Array.from(this.el.children).find((child) => child.getAttribute('slot') === 'activator') as
-      HTMLElement | undefined;
+    const children = Array.from(this.el.children) as HTMLElement[];
+    const current = children.find((child) => child.getAttribute('slot') === 'activator');
+    if (current) return current;
+    const legacy = children.find((child) => child.getAttribute('slot') === 'dropdown-activator');
+    if (!legacy) return undefined;
+    const wrapper = /^(DIV|SPAN)$/.test(legacy.tagName) && !legacy.hasAttribute('tabindex');
+    return wrapper && legacy.firstElementChild ? (legacy.firstElementChild as HTMLElement) : legacy;
   }
 
   // Opens and closes the floating panel to match `open`. Closing from the outside (Escape, a click elsewhere, the
@@ -217,6 +237,12 @@ export class UaiDropdown {
     activator.setAttribute('aria-haspopup', 'dialog');
     activator.setAttribute('aria-expanded', this.open ? 'true' : 'false');
   }
+
+  // An activator slotted after the first render announces the popup right away, not only after the next render.
+  private onActivatorSlotChange = (): void => {
+    this.warnLegacySlots();
+    this.syncActivatorAria();
+  };
 
   private onOverlayClose = (reason: UaiOverlayCloseReason): void => {
     if (this.open) this.open = false;
@@ -253,7 +279,8 @@ export class UaiDropdown {
     return (
       <Host onFocusout={this.onFocusout}>
         <div class="dropdown__activator" ref={(el) => (this.activatorEl = el)} onClick={() => this.toggle()}>
-          <slot name="activator"></slot>
+          <slot name="activator" onSlotchange={this.onActivatorSlotChange}></slot>
+          <slot name="dropdown-activator" onSlotchange={this.onActivatorSlotChange}></slot>
         </div>
         <div
           class="dropdown__panel"
@@ -270,6 +297,7 @@ export class UaiDropdown {
           </div>
           <div class="dropdown__body" part="body">
             <slot></slot>
+            <slot name="dropdown-content" onSlotchange={this.warnLegacySlots}></slot>
           </div>
           <div class={{ dropdown__footer: true, 'dropdown__footer--empty': !this.hasFooter }} part="footer">
             <slot name="footer" onSlotchange={this.onSlotChange('footer')}></slot>

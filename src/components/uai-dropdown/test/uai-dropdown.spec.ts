@@ -261,4 +261,74 @@ describe('uai-dropdown', () => {
       expect(warn.mock.calls.some((call) => String(call[0]).includes('uai-dropdown'))).toBe(true);
     });
   });
+
+  describe('legacy bds-dropdown slots', () => {
+    const LEGACY = `
+      <uai-dropdown label="Filtros">
+        <div slot="dropdown-activator"><button id="activator">Abrir</button></div>
+        <div slot="dropdown-content"><p id="content">Corpo</p></div>
+      </uai-dropdown>`;
+
+    it('projects dropdown-activator next to activator and dropdown-content in the body', async () => {
+      const page = await create(LEGACY);
+      const root = page.root.shadowRoot;
+
+      expect(root.querySelector('.dropdown__activator slot[name="dropdown-activator"]')).toBeTruthy();
+      expect(root.querySelector('.dropdown__body slot[name="dropdown-content"]')).toBeTruthy();
+      expect(root.querySelector('.dropdown__activator slot[name="activator"]')).toBeTruthy();
+      expect(root.querySelector('.dropdown__body slot:not([name])')).toBeTruthy();
+    });
+
+    it('warns once for each legacy slot in use', async () => {
+      const warn = jest.spyOn(deprecation, 'warnDeprecated');
+      await create(LEGACY);
+
+      expect(warn).toHaveBeenCalledWith('uai-dropdown', 'slot="dropdown-activator"', 'Use slot="activator".');
+      expect(warn).toHaveBeenCalledWith(
+        'uai-dropdown',
+        'slot="dropdown-content"',
+        'Put the panel content in the default slot.',
+      );
+    });
+
+    it('does not warn with the current slots', async () => {
+      const warn = jest.spyOn(deprecation, 'warnDeprecated');
+      await create();
+
+      expect(warn).not.toHaveBeenCalled();
+    });
+
+    it('announces the popup on the first child of the legacy wrapper', async () => {
+      const page = await create(LEGACY);
+      const activator = page.body.querySelector('#activator');
+
+      expect(activator.getAttribute('aria-haspopup')).toBe('dialog');
+      expect(activator.getAttribute('aria-expanded')).toBe('false');
+      await page.root.setOpen();
+      await page.waitForChanges();
+      expect(activator.getAttribute('aria-expanded')).toBe('true');
+    });
+
+    it('uses a focusable element in the legacy slot as the activator itself', async () => {
+      const page = await create(
+        `<uai-dropdown label="Filtros"><button slot="dropdown-activator" id="activator">Abrir</button></uai-dropdown>`,
+      );
+
+      expect(page.body.querySelector('#activator').getAttribute('aria-haspopup')).toBe('dialog');
+    });
+
+    it.each(['activator', 'dropdown-activator'])(
+      'announces the popup on an activator added to the %s slot after load',
+      async (name) => {
+        const page = await create(`<uai-dropdown label="Filtros" open><p>Corpo</p></uai-dropdown>`);
+        const activator = page.doc.createElement('button');
+        activator.setAttribute('slot', name);
+        page.root.appendChild(activator);
+        page.root.shadowRoot.querySelector(`slot[name="${name}"]`).dispatchEvent(new Event('slotchange'));
+
+        expect(activator.getAttribute('aria-haspopup')).toBe('dialog');
+        expect(activator.getAttribute('aria-expanded')).toBe('true');
+      },
+    );
+  });
 });

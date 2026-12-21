@@ -22,7 +22,7 @@ Pare no primeiro erro e corrija antes de seguir.
 
 ```bash
 # 1. Estáticos (segundos)
-npm run lint:uai-tokens && npm run docs:check-uai && node --test code-connect/templates.test.mjs
+npm run lint:uai-tokens && npm run docs:check-uai && npm run test:contracts && npm run code-connect:test
 
 # 2. Unitário do componente (~1 min)
 npm run test:unit -- -- src/components/uai-<nome>/test/uai-<nome>.spec.tsx

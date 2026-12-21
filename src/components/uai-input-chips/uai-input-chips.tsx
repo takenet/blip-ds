@@ -1,6 +1,5 @@
 import {
   AttachInternals,
-  Build,
   Component,
   Element,
   Event,
@@ -404,7 +403,7 @@ export class UaiInputChips {
       const value = (this as unknown as Record<string, unknown>)[prop];
       if (value !== undefined && value !== null) warnDeprecated(TAG, prop, 'The field grows with the chips.');
     }
-    if (Build.isDev && !this.label && !this.ariaLabel) {
+    if (!this.label && !this.ariaLabel) {
       warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
     }
     this.reachedLimit = this.isAtLimit();

@@ -72,4 +72,30 @@ describe('uai-icon e2e', () => {
 
     expect([style.width, style.height, style.fontSize]).toEqual(['40px', '40px', '40px']);
   });
+
+  it('has the accessible name set by property, and is hidden from assistive technology without one', async () => {
+    const page = await newE2EPage({
+      html: `<uai-icon id="named" name="warning"></uai-icon><uai-icon id="decorative" name="check"></uai-icon>`,
+    });
+    const named = await page.find('#named');
+    named.setProperty('ariaLabel', 'Atenção');
+    await page.waitForChanges();
+
+    const cdp = await page.createCDPSession();
+    const { nodes } = (await cdp.send('Accessibility.getFullAXTree')) as {
+      nodes: { role?: { value: string }; name?: { value: string }; ignored?: boolean }[];
+    };
+    await cdp.detach();
+    const images = nodes.filter((node) => !node.ignored && node.role?.value === 'image');
+    expect(images.map((node) => node.name?.value)).toEqual(['Atenção']);
+
+    await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+    const violations = await page.evaluate(async () => {
+      const result = await (window as any).axe.run(document, {
+        runOnly: { type: 'rule', values: ['role-img-alt', 'aria-allowed-attr', 'aria-hidden-focus'] },
+      });
+      return result.violations.map((violation) => violation.id);
+    });
+    expect(violations).toEqual([]);
+  });
 });

@@ -1,6 +1,5 @@
 import {
   AttachInternals,
-  Build,
   Component,
   Element,
   Event,
@@ -189,7 +188,7 @@ export class UaiRadio {
       });
     }
 
-    if (Build.isDev && !this.label && !this.ariaLabel && !this.el.textContent?.trim()) {
+    if (!this.label && !this.ariaLabel && !this.el.textContent?.trim()) {
       warnOnce('uai-radio', 'accessible-name', 'Radio without visible label content requires an aria-label.');
     }
   }

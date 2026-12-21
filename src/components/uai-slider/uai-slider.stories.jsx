@@ -99,10 +99,7 @@ export const Usage = () => {
       headerLabel="Temperatura"
       valueText={`${value}%`}
       showTooltip
-      onUaiChange={(event) => {
-        const next = typeof event.detail === 'number' ? event.detail : Number(event.detail?.name ?? value);
-        setValue(next);
-      }}
+      onUaiChange={(event) => setValue(Number(event.detail.name))}
     />
   );
 };
@@ -122,7 +119,7 @@ Usage.parameters = {
     headerLabel="Temperatura"
     valueText={\`\${value}%\`}
     showTooltip
-    onUaiChange={(event) => setValue(typeof event.detail === 'number' ? event.detail : Number(event.detail?.name ?? value))}
+    onUaiChange={(event) => setValue(Number(event.detail.name))}
   />
 </UaiThemeProvider>`,
     },

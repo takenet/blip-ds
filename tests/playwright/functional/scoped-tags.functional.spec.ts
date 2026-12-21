@@ -205,4 +205,83 @@ test.describe('Scoped tags', () => {
     }, prefix);
     expect(state).toEqual({ upgraded: true, shadow: true, open: true });
   });
+
+  // SOLFAC-292: a page may replace Promise with a polyfill without allSettled (an older Portal). The tooltip closes its
+  // layer without it: shown, then hidden, the layer leaves the top layer once the fade ends.
+  test('a scoped tooltip closes its layer on a page whose Promise has no allSettled', async ({ page }) => {
+    await serve(page, PORTAL_PAGE);
+    await page.waitForFunction(() => (window as any).portalReady);
+    const prefix = await startScopedApp(page);
+    const open = await page.evaluate(async (prefix) => {
+      (Promise as unknown as { allSettled?: unknown }).allSettled = undefined;
+      (await import('/dist/components/uai-tooltip.js' as string)).defineCustomElement();
+      const tooltip = document.createElement(`${prefix}-uai-tooltip`) as HTMLElement & {
+        componentOnReady?: () => Promise<unknown>;
+        visible: () => Promise<void>;
+        invisible: () => Promise<void>;
+      };
+      tooltip.setAttribute('tooltip-text', 'Dica');
+      tooltip.textContent = 'Gatilho';
+      document.getElementById('app').append(tooltip);
+      await tooltip.componentOnReady?.();
+      const layer = () => tooltip.shadowRoot!.querySelector('.tooltip__layer')!;
+      await tooltip.visible();
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      const shown = layer().matches(':popover-open');
+      await tooltip.invisible();
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      return { shown, afterHide: layer().matches(':popover-open') };
+    }, prefix);
+    expect(open).toEqual({ shown: true, afterHide: false });
+  });
+
+  // SOLFAC-292: the fade-out cancelled midway (the transition's cancel, not its end) still closes the layer, and the
+  // Escape listener does not stay behind.
+  test('a scoped tooltip closes its layer when its fade-out is cancelled', async ({ page }) => {
+    await serve(page, PORTAL_PAGE);
+    await page.waitForFunction(() => (window as any).portalReady);
+    const prefix = await startScopedApp(page);
+    await page.evaluate(async (prefix) => {
+      (Promise as unknown as { allSettled?: unknown }).allSettled = undefined;
+      (await import('/dist/components/uai-tooltip.js' as string)).defineCustomElement();
+      const tooltip = document.createElement(`${prefix}-uai-tooltip`) as HTMLElement & {
+        componentOnReady?: () => Promise<unknown>;
+        visible: () => Promise<void>;
+        invisible: () => Promise<void>;
+      };
+      tooltip.id = 'cancelled';
+      tooltip.setAttribute('tooltip-text', 'Dica');
+      tooltip.textContent = 'Gatilho';
+      document.getElementById('app').append(tooltip);
+      await tooltip.componentOnReady?.();
+      await tooltip.visible();
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      await tooltip.invisible();
+      // The fade-out has started: cancel it instead of letting it end.
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const tip = tooltip.shadowRoot!.querySelector('.tooltip__tip') as HTMLElement;
+      (window as any).cancelled = tip.getAnimations().length;
+      tip.getAnimations().forEach((animation) => animation.cancel());
+    }, prefix);
+    expect(await page.evaluate(() => (window as any).cancelled)).toBeGreaterThan(0);
+    const layerOpen = () =>
+      page.evaluate(
+        () =>
+          !!document
+            .getElementById('cancelled')!
+            .shadowRoot!.querySelector('.tooltip__layer')!
+            .matches(':popover-open'),
+      );
+    await expect.poll(layerOpen).toBe(false);
+    // The tooltip's Escape listener left with the layer: pressing Escape reaches the page untouched.
+    const reached = await page.evaluate(() => {
+      let seen = false;
+      const listener = (event: KeyboardEvent) => (seen = !event.defaultPrevented);
+      window.addEventListener('keydown', listener);
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      window.removeEventListener('keydown', listener);
+      return seen;
+    });
+    expect(reached).toBe(true);
+  });
 });

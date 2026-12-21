@@ -161,7 +161,7 @@ export class UaiUpload {
   private previews = new Map<File, string>();
   private listElement?: HTMLUListElement;
   private resizeObserver?: ResizeObserver;
-  private readonly id = `uai-upload-${++uploadIds}`;
+  private readonly fieldId = `uai-upload-${++uploadIds}`;
 
   /**
    * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair
@@ -762,13 +762,13 @@ export class UaiUpload {
   render() {
     const disabled = this.effectiveDisabled;
     const message = this.error || this.validationError || (this.invalid ? this.text('requiredError') : '');
-    const titleId = `${this.id}-title`;
-    const instructionId = `${this.id}-instruction`;
-    const subtitleId = `${this.id}-subtitle`;
-    const selectionId = `${this.id}-selection`;
+    const titleId = `${this.fieldId}-title`;
+    const instructionId = `${this.fieldId}-instruction`;
+    const subtitleId = `${this.fieldId}-subtitle`;
+    const selectionId = `${this.fieldId}-selection`;
     const selection = this.files.length > 1 ? `${this.files.length} ${this.text('uploaded')}` : this.files[0]?.name;
-    const messageId = `${this.id}-message`;
-    const inputId = `${this.id}-input`;
+    const messageId = `${this.fieldId}-message`;
+    const inputId = `${this.fieldId}-input`;
     const accept = this.internalAccepts.length > 0 ? this.internalAccepts.toString() : this.accept;
     const describedBy = [this.subtitle ? subtitleId : '', selection ? selectionId : '', message ? messageId : '']
       .filter(Boolean)

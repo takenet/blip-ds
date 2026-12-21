@@ -298,4 +298,46 @@ describe('uai-dropdown e2e', () => {
       expect(duration).toBe('0s');
     });
   });
+
+  describe('legacy bds-dropdown slots', () => {
+    const LEGACY = `
+      <uai-theme-provider theme="light">
+        <div style="padding: 120px 200px">
+          <uai-dropdown id="dd" label="Filtros">
+            <div slot="dropdown-activator"><button id="activator">Abrir</button></div>
+            <div slot="dropdown-content"><button id="item-1">Item 1</button></div>
+          </uai-dropdown>
+        </div>
+      </uai-theme-provider>`;
+
+    it('shows the legacy activator and opens the panel with the legacy content', async () => {
+      const page = await create(LEGACY);
+      const box = await activatorRect(page);
+      expect(box.right - box.left).toBeGreaterThan(0);
+      expect(box.bottom - box.top).toBeGreaterThan(0);
+
+      await open(page);
+
+      expect(await isOpen(page)).toBe(true);
+      const item = await page.evaluate(() => {
+        const rect = document.getElementById('item-1').getBoundingClientRect();
+        return { width: rect.width, height: rect.height };
+      });
+      expect(item.width).toBeGreaterThan(0);
+      expect(item.height).toBeGreaterThan(0);
+      expect(await page.evaluate(() => document.getElementById('activator').getAttribute('aria-expanded'))).toBe(
+        'true',
+      );
+    });
+
+    it('returns the focus to the legacy activator on Escape', async () => {
+      const page = await create(LEGACY);
+      await open(page);
+      await page.keyboard.press('Escape');
+      await page.waitForChanges();
+
+      expect(await isOpen(page)).toBe(false);
+      expect(await page.evaluate(() => document.activeElement?.id)).toBe('activator');
+    });
+  });
 });

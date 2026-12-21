@@ -1,6 +1,5 @@
 import {
   AttachInternals,
-  Build,
   Component,
   Element,
   Event,
@@ -488,7 +487,7 @@ export class UaiInputPhone {
 
   private warnLegacyUsage() {
     if (this.options !== undefined && this.options !== null) warnDeprecated(TAG, 'options');
-    if (Build.isDev && this.label === '' && !this.ariaLabel) {
+    if (this.label === '' && !this.ariaLabel) {
       warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
     }
   }

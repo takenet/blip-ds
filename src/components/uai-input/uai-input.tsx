@@ -1,6 +1,5 @@
 import {
   AttachInternals,
-  Build,
   Component,
   Element,
   Event,
@@ -486,7 +485,7 @@ export class UaiInput {
     }
     const legacy = LEGACY_TYPES[this.type as UaiInputLegacyType];
     if (legacy) warnDeprecated(TAG, `type=${this.type}`, `Use ${legacy.replacement}.`);
-    if (Build.isDev && !this.label && !this.ariaLabel) {
+    if (!this.label && !this.ariaLabel) {
       warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
     }
   }
