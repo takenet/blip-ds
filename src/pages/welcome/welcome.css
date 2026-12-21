@@ -36,40 +36,34 @@
   transform-box: view-box;
   transform-origin: 1510px 960px;
   will-change: transform, opacity;
-  animation: welcomeBgPulse 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  opacity: 0;
+  animation: welcomeBgPulseEnter 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .welcome__pulse-shape--1 {
-  animation-delay: 0s;
+  animation-delay: 0.05s;
 }
 
 .welcome__pulse-shape--2 {
-  animation-delay: 0.35s;
+  animation-delay: 0.18s;
 }
 
 .welcome__pulse-shape--3 {
-  animation-delay: 0.7s;
+  animation-delay: 0.32s;
 }
 
 .welcome__pulse-shape--4 {
-  animation-delay: 1.05s;
+  animation-delay: 0.46s;
 }
 
-@keyframes welcomeBgPulse {
+@keyframes welcomeBgPulseEnter {
   0% {
-    transform: scale(0.84);
+    transform: scale(0.72);
     opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  65% {
-    transform: scale(1.03);
-    opacity: 0.9;
   }
   100% {
-    transform: scale(1.08);
-    opacity: 0;
+    transform: scale(1);
+    opacity: 1;
   }
 }
 
@@ -193,7 +187,8 @@
   right: -12px;
   border-radius: 22px;
   background: rgba(251, 250, 249, 0.45);
-  animation: welcomePillPulseInner 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  opacity: 0;
+  animation: welcomePillEnterInner 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
 }
 
 .welcome__brand-pill-ring--outer {
@@ -202,44 +197,37 @@
   right: -24px;
   border-radius: 20px;
   background: rgba(251, 250, 249, 0.28);
-  animation: welcomePillPulseOuter 3.2s cubic-bezier(0.22, 1, 0.36, 1) 0.28s infinite;
+  opacity: 0;
+  animation: welcomePillEnterOuter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
 }
 
-@keyframes welcomePillPulseInner {
+@keyframes welcomePillEnterInner {
   0% {
     transform: scaleX(0.76);
     opacity: 0;
   }
-  28% {
+  65% {
+    transform: scaleX(1.04);
+    opacity: 1;
+  }
+  100% {
     transform: scaleX(1);
     opacity: 1;
   }
-  70% {
-    transform: scaleX(1.03);
-    opacity: 0.85;
-  }
-  100% {
-    transform: scaleX(1.08);
-    opacity: 0;
-  }
 }
 
-@keyframes welcomePillPulseOuter {
+@keyframes welcomePillEnterOuter {
   0% {
     transform: scaleX(0.68);
     opacity: 0;
   }
-  30% {
-    transform: scaleX(1);
-    opacity: 0.9;
-  }
-  72% {
-    transform: scaleX(1.04);
-    opacity: 0.7;
+  65% {
+    transform: scaleX(1.05);
+    opacity: 1;
   }
   100% {
-    transform: scaleX(1.1);
-    opacity: 0;
+    transform: scaleX(1);
+    opacity: 1;
   }
 }
 
