@@ -32,6 +32,7 @@
     "docs:check-uai": "node scripts/check_uai_jsdoc.cjs",
     "test:contracts": "node --test tests/contracts/*.test.mjs",
     "lint:uai-tokens": "node scripts/check_uai_tokens.cjs",
+    "lint:uai-elements": "node scripts/check_uai_element_fields.cjs",
     "test:migration": "node scripts/check_uai_migration.cjs",
     "code-connect:test": "node --test code-connect/templates.test.mjs",
     "code-connect:parse": "npx --yes --package @figma/code-connect@2.1.1 figma connect parse --config figma.config.json",

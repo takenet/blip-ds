@@ -251,20 +251,7 @@
     },
     "bds-dropdown": {
       "uai": "uai-dropdown",
-      "differences": [
-        {
-          "kind": "slot",
-          "name": "dropdown-activator",
-          "status": "restore",
-          "reason": "Slot legado removido; deve voltar como alias do gatilho."
-        },
-        {
-          "kind": "slot",
-          "name": "dropdown-content",
-          "status": "restore",
-          "reason": "Slot legado removido; deve voltar como alias do conteúdo."
-        }
-      ]
+      "differences": []
     },
     "bds-grid": {
       "uai": "uai-grid",

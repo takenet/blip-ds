@@ -36,6 +36,7 @@ jobs:
         run: |
           npm run eslint:check
           npm run lint:uai-tokens
+          npm run lint:uai-elements
           npm run docs:check-uai
           npm run test:contracts
           npm run code-connect:test
