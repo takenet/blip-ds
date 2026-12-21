@@ -1,1 +1,0 @@
-import{U as o,d as s}from"./p-Dyizeyto.js";const t=o,p=s;export{t as UaiBreadcrumb,p as defineCustomElement}
