@@ -16,12 +16,12 @@ const REPOSITORY_CARDS = [
   },
   {
     label: 'Components',
-    href: 'https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=0-1&p=f&t=ealZyoR92AcIgzve-11',
+    href: 'https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=0-1',
     icon: 'figma',
   },
   {
     label: 'Tokens',
-    href: 'https://www.figma.com/design/xNgjSCmKfbgd3ed5mIPdHo/UAI-Design-Tokens?node-id=0-1&p=f&t=HxHWzXDPBBQ61dHe-11',
+    href: 'https://www.figma.com/design/xNgjSCmKfbgd3ed5mIPdHo/UAI-Design-Tokens?node-id=0-1',
     icon: 'figma',
   },
 ];
@@ -249,7 +249,7 @@ export const Welcome = () => {
                   rel="noopener noreferrer"
                 >
                   <div className="welcome__package-header">
-                    <h3 className="welcome__package-name">{name}</h3>
+                    <h2 className="welcome__package-name">{name}</h2>
                     {version && <span className="welcome__package-version">{formatVersionLabel(version)}</span>}
                   </div>
                   <span className="welcome__package-link">Ver no NPM</span>
