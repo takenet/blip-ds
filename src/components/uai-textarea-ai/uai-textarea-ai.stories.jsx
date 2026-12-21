@@ -4,7 +4,7 @@ import DocumentationTemplate from './uai-textarea-ai.mdx';
 
 export default {
   id: 'uai-components-textareaai',
-  title: 'Components/Text Editors/TextareaAI',
+  title: 'Components/Text Editors/Text Chat',
   component: UaiTextareaAi,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

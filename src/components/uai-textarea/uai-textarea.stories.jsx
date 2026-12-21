@@ -4,7 +4,7 @@ import DocumentationTemplate from './uai-textarea.mdx';
 
 export default {
   id: 'uai-components-textarea',
-  title: 'Components/Text Editors/Textarea',
+  title: 'Components/Text Editors/Text Area',
   component: UaiTextarea,
   tags: ['autodocs'],
   parameters: {

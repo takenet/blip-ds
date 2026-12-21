@@ -66,6 +66,9 @@ test('follows the proposed information architecture and keeps deprecated BDS sec
 
   const preservedRoutes = {
     'uai-components-button--playground': 'Components/Actions/Button',
+    'uai-components-textarea--visão-geral': 'Components/Text Editors/Text Area',
+    'uai-components-textareaai--visão-geral': 'Components/Text Editors/Text Chat',
+    'uai-components-navbar--visão-geral': 'Components/Navigation/Nav Bar',
     'bds-components-carousel--properties': 'BDS Components/Carousel',
     'bds-components-illustration--properties': 'BDS Components/Illustration',
     'bds-components-image--properties': 'BDS Components/Image',

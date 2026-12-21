@@ -4,7 +4,7 @@ import { BdsAvatar, BdsButtonIcon, UaiNavbar, UaiNavbarContent } from '../../../
 
 export default {
   id: 'uai-components-navbar',
-  title: 'Components/Navigation/Navbar',
+  title: 'Components/Navigation/Nav Bar',
   component: UaiNavbar,
   subcomponents: { UaiNavbarContent },
   parameters: {
@@ -52,7 +52,7 @@ Playground.argTypes = {
   },
   backgroundColor: {
     table: { defaultValue: { summary: 'surface-paper' } },
-    description: 'Token de superfície UAI usado no fundo do Navbar.',
+    description: 'Token de superfície UAI usado no fundo da barra de navegação.',
     control: 'select',
     options: ['surface-background', 'surface-contrast', 'surface-inverse', 'surface-muted', 'surface-paper'],
   },
