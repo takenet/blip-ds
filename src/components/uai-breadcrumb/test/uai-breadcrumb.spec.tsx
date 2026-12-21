@@ -3,6 +3,7 @@ import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { UaiBreadcrumb, UaiBreadcrumbItem } from '../uai-breadcrumb';
 import { UaiButton } from '../../uai-button/uai-button';
 import { UaiInput } from '../../uai-input/uai-input';
+import { resetDeprecationWarnings } from '../../../utils/deprecation';
 
 const items: UaiBreadcrumbItem[] = [
   { label: 'Home', href: '/home' },
@@ -32,6 +33,7 @@ describe('uai-breadcrumb', () => {
   let warning: jest.SpyInstance;
 
   beforeEach(() => {
+    resetDeprecationWarnings();
     warning = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
   });
   afterEach(() => warning.mockRestore());
@@ -73,13 +75,21 @@ describe('uai-breadcrumb', () => {
     'warns for invalid items: %s',
     async (value) => {
       const page = await render({ items: value });
-      expect(warning).toHaveBeenCalledWith(
-        expect.stringContaining('[uai-breadcrumb]'),
-        ...(value === '{' ? [expect.any(Error)] : []),
-      );
+      expect(warning).toHaveBeenCalledWith(expect.stringContaining('[uai-breadcrumb]'));
       expect(root(page).querySelector('nav')).toBeNull();
     },
   );
+
+  it('warns without serializing invalid items that hold circular references', async () => {
+    const label: Record<string, unknown> = { type: 'span' };
+    label._owner = label;
+    const page = await render({ items: [{ label }] as unknown as UaiBreadcrumbItem[] });
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('[uai-breadcrumb] Expected items'));
+    expect(root(page).querySelector('nav')).toBeNull();
+    page.root.items = [{ label: 'Home' }];
+    await page.waitForChanges();
+    expect(root(page).querySelector('nav')).not.toBeNull();
+  });
 
   it('does not interpret a real ellipsis label as a control', async () => {
     const page = await render({ items: [{ label: '...' }, { label: 'Current' }] });

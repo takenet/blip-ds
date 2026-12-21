@@ -77,4 +77,34 @@ describe('uai-select', () => {
     page.rootInstance.openList();
     expect(page.rootInstance.isOpen).toBe(false);
   });
+
+  it('accepts options as a JSON string, as in HTML and the legacy bds-select', async () => {
+    const page = await newSpecPage({
+      components: [UaiSelect],
+      html: `<uai-select label="Número" value="2" options='[{"value":"1","label":"Um"},{"value":"2","label":"Dois"}]'></uai-select>`,
+    });
+    expect(page.root.shadowRoot.querySelector('.select__value').textContent).toBe('Dois');
+    page.rootInstance.openList();
+    await page.waitForChanges();
+    expect(page.rootInstance.isOpen).toBe(true);
+    const labels = Array.from(page.root.shadowRoot.querySelectorAll('[role="option"]')).map((option) =>
+      option.textContent.trim(),
+    );
+    expect(labels).toEqual(['Um', 'Dois']);
+
+    page.root.setAttribute('options', '[{"value":"3","label":"Três"}]');
+    await page.waitForChanges();
+    expect(page.rootInstance.items).toEqual([{ value: '3', label: 'Três' }]);
+  });
+
+  it('warns and falls back to the slotted options when the options JSON is invalid', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const page = await newSpecPage({
+      components: [UaiSelect],
+      html: `<uai-select label="Número" options='[{"value":"1",'><uai-select-option value="x">Xis</uai-select-option></uai-select>`,
+    });
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('[uai-select] options must be an array or a JSON array'));
+    expect(page.rootInstance.items).toEqual([{ value: 'x', label: 'Xis', icon: undefined, disabled: false }]);
+    warn.mockRestore();
+  });
 });

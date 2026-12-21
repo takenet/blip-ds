@@ -121,7 +121,7 @@ export class UaiToast {
   @Method()
   async show(options: UaiToastOptions = {}): Promise<void> {
     for (const key of OPTION_KEYS) {
-      if (options[key] !== undefined) (this.el as any)[key] = options[key];
+      if (options[key] !== undefined) (this.el as unknown as Record<string, unknown>)[key] = options[key];
     }
     let removeOnClose = options.removeOnClose;
     const container = this.container();

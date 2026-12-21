@@ -60,6 +60,7 @@ Um horário de abertura controlado por estado, limitado por `min` e `max`, com v
 | O painel começa na hora e no minuto do `value`, marcados como selecionados | `test/uai-input-time.spec.tsx` |
 | A hora preenche o campo na hora e passa para os minutos; o minuto completa o `value`, emite `uaiChange` e fecha | `test/uai-input-time.spec.tsx` |
 | Setas para cima e para baixo andam na coluna ativa, para a esquerda e para a direita trocam de coluna, Enter escolhe, Esc e clique fora fecham | `test/uai-input-time.spec.tsx` |
+| Com o painel aberto, Enter confirma o horário digitado e fecha (horário incompleto mostra o erro); a opção destacada só aparece, é anunciada e vale depois de andar pelo painel com as setas, até a pessoa digitar de novo; com o horário completo digitado, o painel acompanha a hora e o minuto mais próximo do `minuteStep` | `test/uai-input-time.spec.tsx` / `test/uai-input-time.e2e.ts` |
 | Horas e minutos fora de `min` e `max` aparecem desabilitados | `test/uai-input-time.spec.tsx` |
 | `minuteStep` define o intervalo dos minutos (padrão 5) | `test/uai-input-time.spec.tsx` |
 | Em `readonly` o painel não abre e o botão não aparece; em `disabled` nada abre | `test/uai-input-time.spec.tsx` |
@@ -97,7 +98,7 @@ Hover e foco do campo e hover do botão de relógio usam `duration/fast` e `easi
 
 - O rótulo é um `<label>` associado ao input nativo. Sem `label`, o texto padrão do idioma garante o nome; `aria-label` substitui o nome acessível quando o contexto pede um texto mais específico.
 - O input usa `inputmode="numeric"`, que abre o teclado numérico em dispositivos móveis.
-- O campo é um `combobox`: `aria-expanded` diz se o painel está aberto e `aria-activedescendant` aponta a hora ou o minuto ativo, enquanto o foco continua no campo.
+- O campo é um `combobox`: `aria-expanded` diz se o painel está aberto e `aria-activedescendant` aponta a hora ou o minuto ativo só depois de a pessoa andar pelo painel com as setas (a primeira seta num campo vazio revela a opção inicial), enquanto o foco continua no campo.
 - O painel é um grupo com o nome do idioma ("Escolher horário"), com duas `listbox` ("Horas" e "Minutos"); a hora e o minuto escolhidos têm `aria-selected`, e os fora da faixa, `aria-disabled`.
 - O botão de relógio é um `<button>` nativo com nome do idioma ("Escolher horário", "Choose time", "Elegir hora") e `aria-expanded`.
 - Mensagens são ligadas ao campo por `aria-describedby`; o erro define `aria-invalid` e mostra ícone e texto além da cor.
