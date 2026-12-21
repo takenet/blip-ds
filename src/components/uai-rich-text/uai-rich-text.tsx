@@ -67,6 +67,7 @@ const tipText = (label: string, shortcut?: string): string =>
  * @part toolbar - The toolbar.
  * @part editor - The editable content area.
  * @part input-container - The bordered box with the toolbar and the content.
+ * @part input__message - The helper, error or success message below the field.
  */
 @Component({
   tag: 'uai-rich-text',
@@ -206,7 +207,11 @@ export class UaiRichText {
   private editor?: Editor;
   private editorEl?: HTMLDivElement;
   private formControl?: UaiFormControl;
-  private readonly id = `uai-rich-text-${nextId++}`;
+  /**
+   * Not `id`: that is the native element property, and in the custom elements build the component class is the
+   * element, so assigning it in the constructor writes an `id` attribute and `document.createElement` throws.
+   */
+  private readonly fieldId = `uai-rich-text-${nextId++}`;
   private readonly buttons = new Map<string, UaiPressableButton>();
   private valueOnFocus = '';
   /** Value restored by a form reset: the content the field started with, after the editor normalized it. */
@@ -354,7 +359,7 @@ export class UaiRichText {
         attributes: {
           role: 'textbox',
           'aria-multiline': 'true',
-          id: `${this.id}-editor`,
+          id: `${this.fieldId}-editor`,
           class: 'rich-text__content',
         },
       },
@@ -374,6 +379,16 @@ export class UaiRichText {
   }
 
   componentDidRender(): void {
+    this.syncEditorAttributes();
+    this.syncPressedButtons();
+  }
+
+  // Moving the element in the DOM disconnects and reconnects it: the editor destroyed on disconnect is built again with
+  // the value it had.
+  connectedCallback(): void {
+    if (this.editor || !this.formControl || !this.editorEl) return;
+    this.createEditor(this.value || '');
+    this.syncForm();
     this.syncEditorAttributes();
     this.syncPressedButtons();
   }
@@ -437,13 +452,13 @@ export class UaiRichText {
     const set = (name: string, value: string | null) =>
       value === null ? content.removeAttribute(name) : content.setAttribute(name, value);
     const invalid = this.danger || this.validationDanger;
-    set('aria-labelledby', this.label ? `${this.id}-label` : null);
+    set('aria-labelledby', this.label ? `${this.fieldId}-label` : null);
     set('aria-label', this.label ? null : this.ariaLabel);
     set('aria-invalid', invalid ? 'true' : null);
     set('aria-required', this.required ? 'true' : null);
     set('aria-readonly', this.readonly ? 'true' : null);
     set('aria-disabled', this.disabled || this.disabledByForm ? 'true' : null);
-    set('aria-describedby', this.message() ? `${this.id}-message` : null);
+    set('aria-describedby', this.message() ? `${this.fieldId}-message` : null);
     set('data-test', this.dataTest);
   }
 
@@ -882,7 +897,7 @@ export class UaiRichText {
         part="toolbar"
         role="toolbar"
         aria-label="Formatação"
-        aria-controls={`${this.id}-editor`}
+        aria-controls={`${this.fieldId}-editor`}
       >
         {groups.map((group, index) => [
           index > 0 && <span class="rich-text__divider" aria-hidden="true"></span>,
@@ -913,7 +928,7 @@ export class UaiRichText {
       >
         <div class="rich-text">
           {this.label && (
-            <span id={`${this.id}-label`} class="rich-text__label">
+            <span id={`${this.fieldId}-label`} class="rich-text__label">
               <uai-typo variant="caption" bold="semibold" tag="span" margin={false}>
                 {this.label}
               </uai-typo>
@@ -932,7 +947,7 @@ export class UaiRichText {
             ></div>
           </div>
           {message && (
-            <div id={`${this.id}-message`} class="rich-text__message" part="input__message">
+            <div id={`${this.fieldId}-message`} class="rich-text__message" part="input__message">
               <uai-typo variant="caption" tag="span" margin={false}>
                 {message}
               </uai-typo>

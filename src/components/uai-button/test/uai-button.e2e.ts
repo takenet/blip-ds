@@ -80,7 +80,7 @@ describe('uai-button e2e', () => {
       expect(click).toHaveReceivedEventTimes(1);
     });
 
-    it.each(['disabled', 'loading'])('does not emit uaiClick while %s', async (attr) => {
+    it.each(['disabled', 'loading', 'bds-loading'])('does not emit uaiClick while %s', async (attr) => {
       const page = await newE2EPage({ html: withTheme(`<uai-button ${attr}>Save</uai-button>`) });
       const button = await page.find('uai-button');
       const click = await button.spyOnEvent('uaiClick');
@@ -298,5 +298,29 @@ describe('uai-button e2e', () => {
         expect(buttonHover).not.toBe(rest.button);
       },
     );
+  });
+
+  describe('legacy bds-button values', () => {
+    it('renders variant="delete" with the same look as solid negative', async () => {
+      const page = await newE2EPage({
+        html: withTheme(
+          `<uai-button id="legacy" variant="delete">Delete</uai-button><uai-button id="current" variant="solid" color="negative">Delete</uai-button>`,
+        ),
+      });
+      const keys = ['background-color', 'color', 'border-top-color'];
+
+      expect(await buttonStyle(page, '#legacy', keys)).toEqual(await buttonStyle(page, '#current', keys));
+      expect((await buttonStyle(page, '#legacy', ['background-color']))['background-color']).toBe('rgb(207, 0, 34)');
+    });
+
+    it('renders size="tall" as high as size="large"', async () => {
+      const page = await newE2EPage({
+        html: withTheme(
+          `<uai-button id="legacy" size="tall">Save</uai-button><uai-button id="current" size="large">Save</uai-button>`,
+        ),
+      });
+
+      expect(await buttonStyle(page, '#legacy', ['height'])).toEqual(await buttonStyle(page, '#current', ['height']));
+    });
   });
 });

@@ -100,19 +100,9 @@ export const getMonths = (
   endDate: DaysList,
   monthList?: MonthsList[],
 ): MonthsList[] => {
-  let months = [];
-  if (year == startDate.year && year == endDate.year) {
-    months = monthList.slice(startDate.month, endDate.month + 1);
-    return months;
-  }
-  if (year == startDate.year) {
-    months = monthList.slice(startDate.month);
-    return months;
-  }
-  if (year == endDate.year) {
-    months = monthList.slice(0, endDate.month + 1);
-    return months;
-  }
+  if (year == startDate.year && year == endDate.year) return monthList.slice(startDate.month, endDate.month + 1);
+  if (year == startDate.year) return monthList.slice(startDate.month);
+  if (year == endDate.year) return monthList.slice(0, endDate.month + 1);
   return monthList;
 };
 

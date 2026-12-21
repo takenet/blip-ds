@@ -67,6 +67,26 @@ export default [
     },
   },
   
+  // UAI components and shared utils. Type checking already reports undefined names in TypeScript, so no-undef only
+  // adds noise there. Formatting is not enforced here yet: Prettier is applied to src in its own change.
+  {
+    files: ['src/components/uai-*/**/*.{ts,tsx}', 'src/utils/**/*.{ts,tsx}'],
+    rules: {
+      'no-undef': 'off',
+      'prettier/prettier': 'off',
+      // `h` is the JSX factory of Stencil: used by the compiled JSX, not by name.
+      '@typescript-eslint/no-unused-vars': ['error', { varsIgnorePattern: '^h$' }],
+    },
+  },
+
+  // Tests read internals and mock browser APIs, where `any` is the honest type.
+  {
+    files: ['src/**/test/**/*.{ts,tsx}', 'src/**/*.spec.{ts,tsx}', 'src/**/*.e2e.ts'],
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'off',
+    },
+  },
+
   // Storybook specific configuration
   {
     files: ['**/*.stories.@(js|jsx|ts|tsx|mdx)'],
@@ -91,7 +111,12 @@ export default [
       '**/*.jsx',
       'blip-ds-react/**',
       'storybook-server/stencil-docs.d.ts',
-      'src/**',
+      // Legacy bds-* sources stay out of the lint; UAI components and shared utils are linted.
+      'src/*',
+      '!src/components/',
+      'src/components/*',
+      '!src/components/uai-*/',
+      '!src/utils/',
       "storybook-static",
       "jest.setup.ts",
       "jest.svg-transform.js",

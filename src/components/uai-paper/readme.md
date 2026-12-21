@@ -5,6 +5,12 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Surface that groups content on the page, with an optional elevation, border and background. Use as the base of
+panels and sections; pair with uai-card when the content has a heading, actions or a footer; avoid nesting papers
+to build hierarchy.
+
 ## Properties
 
 | Property      | Attribute      | Description                                                                        | Type                                                                                                                                | Default       |
@@ -20,9 +26,9 @@
 
 ## Slots
 
-| Slot | Description      |
-| ---- | ---------------- |
-|      | The default slot |
+| Slot | Description             |
+| ---- | ----------------------- |
+|      | Content of the surface. |
 
 
 ----------------------------------------------

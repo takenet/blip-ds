@@ -193,6 +193,7 @@ import { UaiToastContainer as UaiToastContainerElement, defineCustomElement as d
 import { UaiToast as UaiToastElement, defineCustomElement as defineUaiToast } from "blip-ds/dist/components/uai-toast.js";
 import { UaiTooltip as UaiTooltipElement, defineCustomElement as defineUaiTooltip } from "blip-ds/dist/components/uai-tooltip.js";
 import { UaiTypo as UaiTypoElement, defineCustomElement as defineUaiTypo } from "blip-ds/dist/components/uai-typo.js";
+import { UaiUpload as UaiUploadElement, defineCustomElement as defineUaiUpload } from "blip-ds/dist/components/uai-upload.js";
 export const BdsAccordion = createComponent({
     tagName: 'bds-accordion',
     elementClass: BdsAccordionElement,
@@ -1987,6 +1988,17 @@ export const UaiTypo = createComponent({
     react: React,
     events: {},
     defineCustomElement: defineUaiTypo,
+    transformTag
+});
+export const UaiUpload = createComponent({
+    tagName: 'uai-upload',
+    elementClass: UaiUploadElement,
+    react: React,
+    events: {
+        onUaiUploadChange: 'uaiUploadChange',
+        onUaiUploadDelete: 'uaiUploadDelete'
+    },
+    defineCustomElement: defineUaiUpload,
     transformTag
 });
 //# sourceMappingURL=components.js.map

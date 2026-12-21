@@ -1,5 +1,4 @@
 import { newSpecPage } from '@stencil/core/testing';
-import { Build } from '@stencil/core';
 import { UaiBadge } from '../uai-badge';
 import { resetDeprecationWarnings } from '../../../utils/deprecation';
 
@@ -128,20 +127,14 @@ describe('uai-badge', () => {
   });
 
   it('falls back observably to neutral for legacy system and unsupported colors or shapes', async () => {
-    const previous = Build.isDev;
-    Build.isDev = true;
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
-    try {
-      const legacy = await render('color="system"');
-      expect(legacy.root.shadowRoot.querySelector('.badge--neutral')).not.toBeNull();
-      expect(warn).toHaveBeenCalledWith('[uai-badge] Unsupported color "system". Using "neutral".');
+    const legacy = await render('color="system"');
+    expect(legacy.root.shadowRoot.querySelector('.badge--neutral')).not.toBeNull();
+    expect(warn).toHaveBeenCalledWith('[uai-badge] Unsupported color "system". Using "neutral".');
 
-      const page = await render('shape="unsupported" color="unsupported"');
-      expect(page.root.shadowRoot.querySelector('.badge--circle.badge--neutral')).not.toBeNull();
-      expect(warn).toHaveBeenCalledWith('[uai-badge] Unsupported shape "unsupported". Using "circle".');
-      expect(warn).toHaveBeenCalledWith('[uai-badge] Unsupported color "unsupported". Using "neutral".');
-    } finally {
-      Build.isDev = previous;
-    }
+    const page = await render('shape="unsupported" color="unsupported"');
+    expect(page.root.shadowRoot.querySelector('.badge--circle.badge--neutral')).not.toBeNull();
+    expect(warn).toHaveBeenCalledWith('[uai-badge] Unsupported shape "unsupported". Using "circle".');
+    expect(warn).toHaveBeenCalledWith('[uai-badge] Unsupported color "unsupported". Using "neutral".');
   });
 });

@@ -27,7 +27,8 @@ const parseList = (value: string | string[], current: string[]): string[] => {
  * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
  *
  * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
- * role; Enter and Space do the same as a click.
+ * role; Enter and Space do the same as a click, so a click handler on the row also runs from the keyboard. On a
+ * clickable row the button is a layer over the row, so the action buttons and the action-area slot stay outside it.
  *
  * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
  * the DOM for screen readers and in the title attribute for a native tooltip.
@@ -47,7 +48,8 @@ const parseList = (value: string | string[], current: string[]): string[] => {
 export class UaiListItem {
   private hasActionAreaSlot: boolean;
   private hasContentAreaSlot: boolean;
-  private itemElement?: HTMLDivElement;
+  /** Element that takes focus and the role: the row itself on control rows, the hit layer on clickable rows. */
+  private focusElement?: HTMLDivElement;
 
   @Element() hostElement: HTMLElement;
 
@@ -94,7 +96,7 @@ export class UaiListItem {
    */
   @Prop({ mutable: true }) actionsButtons: string | string[] = [];
 
-  /** Shows the hover and pressed states and makes the row focusable. Use when the row does something on click; pair with a click handler. Controls are always clickable. */
+  /** Shows the hover and pressed states and makes the row a button: focusable, and Enter and Space fire a click on it. Use when the row does something on click; pair with a click handler. Controls are always clickable. */
   @Prop() clickable?: boolean = false;
 
   /** Highlights the row as the current one: selected overlay, solid icon and bold text. Use for the current item; pair with navigation. Avoid it to mean checked. */
@@ -171,12 +173,13 @@ export class UaiListItem {
     if (!fromActionButton) this.toggle();
   };
 
-  // SOLFAC-117 (a): Enter and Space act like a click on focusable rows.
+  // SOLFAC-117 (a): Enter and Space fire a real click on focusable rows, so the click handlers of the consumer run
+  // from the keyboard too, and the row reacts exactly as it does to the mouse.
   private onKeyDown = (event: KeyboardEvent): void => {
-    if (event.composedPath()[0] !== this.itemElement) return;
+    if (event.composedPath()[0] !== this.focusElement) return;
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
-    if (!event.repeat) this.toggle();
+    if (!event.repeat) this.focusElement.click();
   };
 
   private clickActionButtons = (icon: string, event: MouseEvent): void => {
@@ -238,8 +241,21 @@ export class UaiListItem {
     return this.clickable ? 'button' : null;
   }
 
+  private focusAttributes(interactive: boolean) {
+    return {
+      role: this.role(),
+      'aria-checked': this.isControl ? String(!!this.checked) : null,
+      'aria-labelledby': this.text ? 'list-item-text' : null,
+      'aria-describedby': this.secondaryText ? 'list-item-secondary-text' : null,
+      tabindex: interactive ? '0' : null,
+    };
+  }
+
   render() {
     const interactive = this.clickable || this.isControl;
+    // A clickable row without a control is a button with action buttons beside it: the button is a layer over the
+    // row, not the row, so the action buttons are not nested in it (axe: nested-interactive).
+    const hitLayer = interactive && !this.isControl;
     const hasLeftInput = this.typeList == 'checkbox' || this.typeList == 'radio';
     const hasAvatar = this.avatarName || this.avatarThumbnail;
     const size = ['tall', 'standard', 'short'].includes(this.size) ? this.size : 'standard';
@@ -251,24 +267,31 @@ export class UaiListItem {
     return (
       <Host>
         <div
-          ref={(element) => (this.itemElement = element)}
+          ref={(element) => {
+            if (!hitLayer) this.focusElement = element;
+          }}
           part="item"
           class={{
             'list-item': true,
             'list-item--clickable': interactive,
+            'list-item--focusable': interactive && !hitLayer,
             'list-item--active': this.active,
             'list-item--border-radius': this.borderRadius,
             [`list-item--${size}`]: true,
           }}
-          role={this.role()}
-          aria-checked={this.isControl ? String(!!this.checked) : null}
-          aria-labelledby={this.text ? 'list-item-text' : null}
-          aria-describedby={this.secondaryText ? 'list-item-secondary-text' : null}
-          tabindex={interactive ? '0' : null}
+          {...(hitLayer ? {} : this.focusAttributes(interactive))}
           data-test={this.dataTest}
           onClick={this.onClick}
-          onKeyDown={interactive ? this.onKeyDown : null}
+          onKeyDown={interactive && !hitLayer ? this.onKeyDown : null}
         >
+          {hitLayer && (
+            <div
+              ref={(element) => (this.focusElement = element)}
+              class="list-item__hit"
+              {...this.focusAttributes(true)}
+              onKeyDown={this.onKeyDown}
+            ></div>
+          )}
           {hasLeftInput && this.renderControl()}
           {hasAvatar ? (
             <uai-avatar

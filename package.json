@@ -30,7 +30,10 @@
     "assets:check": "node scripts/check_asset_bundle.cjs",
     "assets:strip": "node scripts/check_asset_bundle.cjs --strip-copied",
     "docs:check-uai": "node scripts/check_uai_jsdoc.cjs",
+    "test:contracts": "node --test tests/contracts/*.test.mjs",
     "lint:uai-tokens": "node scripts/check_uai_tokens.cjs",
+    "lint:uai-elements": "node scripts/check_uai_element_fields.cjs",
+    "test:migration": "node scripts/check_uai_migration.cjs",
     "code-connect:test": "node --test code-connect/templates.test.mjs",
     "code-connect:parse": "npx --yes --package @figma/code-connect@2.1.1 figma connect parse --config figma.config.json",
     "code-connect:publish": "npm run code-connect:test && npx --yes --package @figma/code-connect@2.1.1 figma connect publish --config figma.config.json",
@@ -56,6 +59,7 @@
     "test:playwright:update": "npx playwright test --update-snapshots",
     "test:playwright:report": "npx playwright show-report",
     "eslint": "eslint . --ext .jsx,.ts,.tsx --fix",
+    "eslint:check": "eslint . --ext .jsx,.ts,.tsx",
     "semantic-release": "semantic-release",
     "commit": "git-cz",
     "prepare": "husky"

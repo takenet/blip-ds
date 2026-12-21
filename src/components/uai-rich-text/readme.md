@@ -97,12 +97,12 @@ Type: `Promise<void>`
 
 ## Shadow Parts
 
-| Part                | Description                                        |
-| ------------------- | -------------------------------------------------- |
-| `"editor"`          | The editable content area.                         |
-| `"input-container"` | The bordered box with the toolbar and the content. |
-| `"input__message"`  |                                                    |
-| `"toolbar"`         | The toolbar.                                       |
+| Part                | Description                                           |
+| ------------------- | ----------------------------------------------------- |
+| `"editor"`          | The editable content area.                            |
+| `"input-container"` | The bordered box with the toolbar and the content.    |
+| `"input__message"`  | The helper, error or success message below the field. |
+| `"toolbar"`         | The toolbar.                                          |
 
 
 ## Dependencies

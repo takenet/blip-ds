@@ -38,7 +38,7 @@ No React, importe os quatro e `UaiThemeProvider` de `blip-ds-react/dist/componen
 
 ## Tamanhos e ações
 
-`size` fica no `uai-accordion-header`: `standard` (padrão, 64 px) ou `short` (40 px, para telas densas como o inspetor). O body segue o tamanho do header; ele não tem prop própria. Valor desconhecido cai em `standard`, com aviso em desenvolvimento.
+`size` fica no `uai-accordion-header`: `standard` (padrão, 64 px) ou `short` (40 px, para telas densas como o inspetor). O body segue o tamanho do header; ele não tem prop própria. Valor desconhecido cai em `standard`, com aviso no console.
 
 O slot `actions` recebe até duas ações (`UaiButton` ou `UaiIconButton` com `size="short"`), depois do resumo e antes da seta, **fora** do elemento com `role="button"`. Clique, Enter e Espaço numa ação só acionam a ação: o item não alterna e nenhum evento do accordion é emitido. Ação só com ícone precisa de `aria-label` específico, por exemplo `aria-label="Copiar JSON de Trace"`. Para mais de duas ações, use um botão "mais opções" com `UaiDropdown`.
 

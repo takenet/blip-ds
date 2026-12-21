@@ -59,7 +59,7 @@ Playground.args = {
 Playground.argTypes = {
   color: {
     description:
-      'Cor semântica. A API permanece string; valores desconhecidos (incluindo o legado system) usam neutral e avisam em desenvolvimento.',
+      'Cor semântica. A API permanece string; valores desconhecidos (incluindo o legado system) usam neutral e avisam no console.',
     options: colors,
     control: 'select',
     table: { type: { summary: 'string' }, defaultValue: { summary: 'neutral' } },

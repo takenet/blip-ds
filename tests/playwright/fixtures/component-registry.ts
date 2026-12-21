@@ -391,8 +391,8 @@ export const WAVE_4: ComponentEntry[] = [
   {
     tag: 'bds-upload',
     name: 'Upload',
-    primaryStory: 'bds-components-upload--properties',
-    stories: [{ storyId: 'bds-components-upload--properties', label: 'Properties' }],
+    primaryStory: 'bds-components-deprecated-upload--properties',
+    stories: [{ storyId: 'bds-components-deprecated-upload--properties', label: 'Properties' }],
   },
   {
     tag: 'bds-carousel',
