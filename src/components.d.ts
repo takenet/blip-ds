@@ -8402,7 +8402,7 @@ export namespace Components {
          */
         "min"?: number;
         /**
-          * Form field name applied to the underlying native range input(s). Use when submitting slider values inside an HTML form. Pair with standard form controls. Avoid duplicating names across unrelated sliders in the same form.
+          * Name of the value in the submitted form data: the slider joins the parent form (form-associated). Use when submitting the slider inside an HTML form; fill and no-linear submit the current value as one entry (the step index with dataMarkers), range submits two entries under the same name, start then end (read them with formData.getAll(name)). A form reset restores the initial value and a disabled fieldset disables it. Pair with standard form controls. Avoid duplicating names across unrelated sliders in the same form.
          */
         "name"?: string;
         /**
@@ -21591,6 +21591,10 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * Visible title shown on the left side of the optional header row. Use a short noun phrase naming the controlled parameter. Pair with showHeader={true}. Avoid omitting an accessible label when showHeader is false.
           * @default ''
          */
@@ -21621,11 +21625,11 @@ declare namespace LocalJSX {
          */
         "min"?: number;
         /**
-          * Form field name applied to the underlying native range input(s). Use when submitting slider values inside an HTML form. Pair with standard form controls. Avoid duplicating names across unrelated sliders in the same form.
+          * Name of the value in the submitted form data: the slider joins the parent form (form-associated). Use when submitting the slider inside an HTML form; fill and no-linear submit the current value as one entry (the step index with dataMarkers), range submits two entries under the same name, start then end (read them with formData.getAll(name)). A form reset restores the initial value and a disabled fieldset disables it. Pair with standard form controls. Avoid duplicating names across unrelated sliders in the same form.
          */
         "name"?: string;
         /**
-          * Emitted whenever the slider value changes via pointer or keyboard interaction. Use to update controlled state; preserves StepOption payloads when dataMarkers or numeric steps match bds-slider behavior. Pair with value for controlled usage. Avoid mutating the emitted detail object in place.
+          * Emitted whenever the slider value changes via pointer, keyboard or form reset. Use to update controlled state. The detail keeps one shape per type: fill and no-linear always emit a StepOption ({ value: step index, name: value as text, tooltip? }, the dataMarkers item when dataMarkers is set), like bds-slider; range always emits a [start, end] tuple of numbers. Numbers are rounded to the precision of step. Pair with value for controlled usage. Avoid mutating the emitted detail object in place.
          */
         "onUaiChange"?: (event: UaiSliderCustomEvent<UaiSliderChangeDetail>) => void;
         /**
