@@ -92,10 +92,10 @@ export class UaiProgressBar {
         const ariaLabelledby = (this.ariaLabelledby || this.el.getAttribute('aria-labelledby') || '').trim();
         const resolvedAriaLabel = ariaLabel || this.labelledbyText || resolveLabelledbyText(this.el, ariaLabelledby);
         const resolvedLabelledby = !resolvedAriaLabel && hasText ? this.textId : '';
-        return (h(Host, { key: '3082d6efd045ad4f9e53d00f2af78f8f4cf82c89' }, h("div", { key: 'f8b271f660b4b3fa33bf0855013d05e14c1c77ba', class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(clamped), "aria-label": resolvedAriaLabel || undefined, "aria-labelledby": resolvedLabelledby || undefined, "data-test": this.dataTest }, h("div", { key: '3a90d9be730cf73678478d63c2d439530fcfd770', class: "progress__track", part: "track" }, h("div", { key: 'd193ddd8356bfc7d663c1891d4d6c10c5e89455f', class: {
+        return (h(Host, { key: 'f72f649215c844d30d6d10177dc9821dfcf29ba1' }, h("div", { key: '395be65947de39cda55e69c2af8d46ccb17141fa', class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(clamped), "aria-label": resolvedAriaLabel || undefined, "aria-labelledby": resolvedLabelledby || undefined, "data-test": this.dataTest }, h("div", { key: 'b4c1ec066a33a98e683bc4b88fda5590a37867aa', class: "progress__track", part: "track" }, h("div", { key: '542539027c37761f374d28c49f61887b67aba0e4', class: {
                 progress__fill: true,
                 'progress__fill--instant': this.isRegression,
-            }, part: "fill", style: { width: `${clamped}%` } })), hasText && (h("p", { key: '7dec8dd50b61d127a329649d7ef302ee6ad69018', id: this.textId, class: "progress__text" }, this.text)))));
+            }, part: "fill", style: { width: `${clamped}%` } })), hasText && (h("p", { key: 'ebeed27c3eab5608ecc075fc0588fb7f374139c1', id: this.textId, class: "progress__text" }, this.text)))));
     }
     static get is() { return "uai-progress-bar"; }
     static get encapsulation() { return "shadow"; }

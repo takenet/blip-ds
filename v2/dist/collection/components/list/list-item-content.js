@@ -10,9 +10,9 @@ export class ListItemContent {
         this.alignItems = 'flex-start';
     }
     render() {
-        return (h(Host, { key: 'f33f10388fcefb82f03a7439b99a656f2a919102', class: {
+        return (h(Host, { key: 'c7fda33df52e05b9c84dbd6222e58c0d54e803bf', class: {
                 list_item_content: true,
-            } }, h("bds-grid", { key: '39a564912a7e96644eba1341e9dd692528dd5a73', direction: this.direction, flexWrap: this.flexWrap, justifyContent: this.justifyContent, alignItems: this.alignItems, gap: this.gap }, h("slot", { key: '177228c3a45a8eb24a869a3dafd2e8531f8dc361' }))));
+            } }, h("bds-grid", { key: '247f7ef4ef92ed59e1daf6d281610bd9bb76eac0', direction: this.direction, flexWrap: this.flexWrap, justifyContent: this.justifyContent, alignItems: this.alignItems, gap: this.gap }, h("slot", { key: '1629f290355a56bc1a8fac0a1abe4bae167a0166' }))));
     }
     static get is() { return "bds-list-item-content"; }
     static get encapsulation() { return "scoped"; }

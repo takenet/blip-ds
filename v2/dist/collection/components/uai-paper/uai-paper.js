@@ -46,12 +46,12 @@ export class UaiPaper {
         this.hasBorder = this.border !== true;
     }
     render() {
-        return (h(Host, { key: 'bb2997b25a91dca363699c4df33b98657b841844', class: {
+        return (h(Host, { key: '17d80a33a080988b2f50efe23e31fe47ddda7442', class: {
                 [`paper__elevation--${this.elevation}`]: this.hasBorder,
                 border: this.border,
                 [`bg-${this.bgColor}`]: true,
                 [`border-${this.borderColor}`]: true,
-            }, style: { height: `${this.height}`, width: `${this.width}` } }, h("div", { key: '93ad64727c59cfb3e6ac7b65fc37831a6fd6459b', class: "paper__display", "data-test": this.dataTest }, h("slot", { key: '27b9f52d943329a01555f15ff2e05359ef22974d' }))));
+            }, style: { height: `${this.height}`, width: `${this.width}` } }, h("div", { key: 'd5a17a1c97131627d72729b94d0169d22670477f', class: "paper__display", "data-test": this.dataTest }, h("slot", { key: '1d3bb2c0e4c73106197447bb4c39a3b3007824e2' }))));
     }
     static get is() { return "uai-paper"; }
     static get encapsulation() { return "shadow"; }

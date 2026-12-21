@@ -43,7 +43,7 @@ export class UaiEmoji {
         });
     }
     render() {
-        return (h(Host, { key: '5d2a2d86f614560b31632fe49472b8054ca77428', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, h("div", { key: '6c407210bfdbc401801631c2d60875fe410ce4c7', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
+        return (h(Host, { key: 'd26bdac801519cbd86bee8b4675b7abecce8e2d7', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, h("div", { key: '6cba1cfb160229f18ec1f5f30e58720ef0483ee0', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
     }
     static get is() { return "uai-emoji"; }
     static get encapsulation() { return "shadow"; }

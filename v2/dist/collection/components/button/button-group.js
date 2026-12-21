@@ -115,7 +115,7 @@ export class ButtonGroup {
         button.setColor(this.color);
     }
     render() {
-        return (h(Host, { key: '280418d75687154b640a6f07155b3b5f5893e1ec', class: "button_group" }, h("bds-grid", { key: 'fabfcc4b9a17158e5c6f2e9ed25db673a1c39b26', direction: this.direction }, h("slot", { key: '7fe39b8c9dbdef89f7666ddf3e2fe8d2c0c85fd6' }))));
+        return (h(Host, { key: '7c211d8c859f4935581641c70a47bd1d4b58ae5c', class: "button_group" }, h("bds-grid", { key: '20d822affaa93c62a07124ac96a818d84a7ebe8b', direction: this.direction }, h("slot", { key: 'cb49d3c195fb3850b2a9617648e28415257a81a4' }))));
     }
     static get is() { return "bds-button-group"; }
     static get encapsulation() { return "shadow"; }

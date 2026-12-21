@@ -134,14 +134,14 @@ export class UaiNavTreeItem {
         return index === siblings.length - 1 ? 'last' : 'middle';
     }
     render() {
-        return (h(Host, { key: 'a6d575f2418fc0ed40ab3eece4063df75aa9fd70', "data-guide": this.guide, class: { 'icon-only': this.compact } }, h("span", { key: '9232be8d86b11faf90e672ccb2e9ae0e6b05ae6f', class: "guide-wrap", "aria-hidden": "true" }, h("span", { key: '040333e64fd079f16c9ff75ddea5fdbadaae73d4', class: "guide" })), h(NavTreeNode, { key: 'c6e60e9f146a77b3552d5e5517705b3a11e11ed0', level: "item", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen && this.navTreeChild, selected: this.selected, highlighted: this.isOpen && !this.navTreeChild, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, hasHeaderContent: Array.from(this.element.children).some((child) => child.getAttribute('slot') === 'header-content'), href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: 'ad724194094bcdf54d71a41b8879ad1d99aed598', class: {
+        return (h(Host, { key: '146b11c32a8b7ffaa3c29ece40335af8a03160ef', "data-guide": this.guide, class: { 'icon-only': this.compact } }, h("span", { key: 'bd579664191fd9f00362a12fd68708b05e03a609', class: "guide-wrap", "aria-hidden": "true" }, h("span", { key: '5575986db29f7c560477c07b6528b5fd77f8840c', class: "guide" })), h(NavTreeNode, { key: '27f8a3ffa2ce9cf372b7db9b57522bb7de68450d', level: "item", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen && this.navTreeChild, selected: this.selected, highlighted: this.isOpen && !this.navTreeChild, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, hasHeaderContent: Array.from(this.element.children).some((child) => child.getAttribute('slot') === 'header-content'), href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (h("div", { key: '340a24660feac9ad7976d0572cd8726dc42311fb', class: {
                 children: true,
                 'children--open': this.isOpen,
                 'children--settled': this.isOpen && this.settled,
             }, role: "group", inert: !this.isOpen, onTransitionEnd: (event) => {
                 if (event.target === event.currentTarget && event.propertyName === 'grid-template-rows')
                     this.settled = this.isOpen;
-            } }, h("div", { key: 'f49219922f4c41e2a958d5bd5f0be959d3e5dcf3', class: "children__inner" }, h("slot", { key: 'fa6ce864de356461c1a4b028f36a817f48a11909' })))))));
+            } }, h("div", { key: '172b3823040ace4741bf4046c163487b56115ca9', class: "children__inner" }, h("slot", { key: '06431d9d7c9d0ca7acef7bd0a7b7480ef7ab2e61' })))))));
     }
     static get is() { return "uai-nav-tree-item"; }
     static get encapsulation() { return "shadow"; }
