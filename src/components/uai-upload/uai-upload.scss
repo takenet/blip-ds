@@ -253,7 +253,7 @@
   .item__remove {
     position: absolute;
     top: var(--uai-spacing-sm, #{$uai-spacing-sm});
-    right: var(--uai-spacing-sm, #{$uai-spacing-sm});
+    inset-inline-end: var(--uai-spacing-sm, #{$uai-spacing-sm});
     border-radius: var(--uai-radius-md, #{$uai-radius-md});
     background: var(--uai-surface-paper, #{$uai-surface-paper});
   }

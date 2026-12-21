@@ -200,7 +200,7 @@ describe('uai-upload e2e', () => {
         };
       });
       expect(input.invalid).toBe('true');
-      expect(input.described).toEqual(['PDF até 1 KB', 'Você pode anexar até 2 arquivos.']);
+      expect(input.described).toEqual(['PDF até 1 KB', '2 arquivos', 'Você pode anexar até 2 arquivos.']);
       expect(await shadowText(page, '.live')).toBe('Adicionado: d.pdf. Você pode anexar até 2 arquivos.');
     });
 
@@ -308,7 +308,7 @@ describe('uai-upload e2e', () => {
     it('blocks the submission while required and empty, with the message tied to the input', async () => {
       const page = await setup(`
         <form>
-          <uai-upload name="anexos" required required-error-text="Anexe o comprovante."></uai-upload>
+          <uai-upload name="anexos" required required-error-message="Anexe o comprovante."></uai-upload>
           <button id="submit">Enviar</button>
         </form>`);
       await page.click('#submit');
@@ -450,6 +450,33 @@ describe('uai-upload e2e', () => {
       });
       expect(card).toEqual({ width: 120, square: true, removeOverMedia: true });
       expect(await fade(page)).toBe('right');
+    });
+
+    it('recreates image previews and observes resizes after reconnecting', async () => {
+      const page = await setup(`<uai-upload multiple style="width: 400px"></uai-upload>`);
+      await drop(page, [{ name: 'a.png', type: 'image/png' }, { name: 'b.pdf' }]);
+      const thumbnail = () => page.$eval('uai-upload', (el) => el.shadowRoot.querySelector('img').src);
+      const previous = await thumbnail();
+      await page.$eval('uai-upload', (el) => el.parentElement.appendChild(el));
+      await page.waitForChanges();
+      expect(await thumbnail()).not.toBe(previous);
+      expect(await fade(page)).toBeNull();
+      await page.$eval('uai-upload', (el) => (el.style.width = '240px'));
+      await page.waitForFunction(() =>
+        document.querySelector('uai-upload').shadowRoot.querySelector('.list').hasAttribute('data-fade'),
+      );
+      expect(await fade(page)).toBe('right');
+    });
+
+    it('places the remove action on the left in RTL image cards', async () => {
+      const page = await setup(`<uai-upload dir="rtl" list-layout="image"></uai-upload>`);
+      await drop(page, [{ name: 'a.pdf' }]);
+      const onLeft = await page.$eval('uai-upload', (el) => {
+        const media = el.shadowRoot.querySelector('.item__media').getBoundingClientRect();
+        const remove = el.shadowRoot.querySelector('.item__remove').getBoundingClientRect();
+        return remove.left - media.left < media.right - remove.right;
+      });
+      expect(onLeft).toBe(true);
     });
 
     it('mirrors the faded edges in RTL', async () => {

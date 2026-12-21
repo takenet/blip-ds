@@ -10,6 +10,7 @@ import {
   Prop,
   State,
   Watch,
+  forceUpdate,
   h,
 } from '@stencil/core';
 import { warnLegacyValue } from '../../utils/deprecation';
@@ -153,6 +154,8 @@ export class UaiUpload {
 
   private inputElement?: HTMLInputElement;
   private formControl?: UaiFormControl;
+  private formValueDirty = true;
+  private validityDirty = true;
   private dragDepth = 0;
   private pendingFocus: number | null = null;
   private previews = new Map<File, string>();
@@ -162,7 +165,7 @@ export class UaiUpload {
 
   /**
    * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair
-   * with the *Text props to change one text; avoid other values, which fall back to 'pt_BR' with a console warning.
+   * with the *Text and *ErrorMessage props to override defaults; avoid other values, which fall back to 'pt_BR' with a console warning.
    */
   @Prop() language?: UaiUploadLanguage = 'pt_BR';
 
@@ -245,19 +248,19 @@ export class UaiUpload {
   @Prop({ reflect: true }) disabled = false;
 
   /**
-   * If true, a form with no file selected is not submitted and the field shows requiredErrorText. Use for
+   * If true, a form with no file selected is not submitted and the field shows requiredErrorMessage. Use for
    * mandatory attachments; pair with titleName stating it; avoid it without a form.
    */
   @Prop() required = false;
 
   /**
-   * Maximum size of each file, in bytes. Larger files are rejected with sizeErrorText. Use the backend limit; pair
+   * Maximum size of each file, in bytes. Larger files are rejected with sizeErrorMessage. Use the backend limit; pair
    * with subtitle to tell the limit; avoid limits the backend does not enforce.
    */
   @Prop() maxFileSize?: number;
 
   /**
-   * Maximum number of files with multiple. Files beyond the limit are rejected with maxFilesErrorText. Use the
+   * Maximum number of files with multiple. Files beyond the limit are rejected with maxFilesErrorMessage. Use the
    * backend limit; pair with subtitle; avoid it without multiple (a single file is always the limit).
    */
   @Prop() maxFiles?: number;
@@ -272,16 +275,16 @@ export class UaiUpload {
   @Prop() uploadedText?: string;
 
   /** Message for a file of a type that is not accepted. Use {name} for the file name. Overrides the default. */
-  @Prop() formatErrorText?: string;
+  @Prop() formatErrorMessage?: string;
 
   /** Message for a file larger than maxFileSize. Use {name} and {max}. Overrides the language default. */
-  @Prop() sizeErrorText?: string;
+  @Prop() sizeErrorMessage?: string;
 
   /** Message for files beyond maxFiles. Use {max}. Overrides the language default. */
-  @Prop() maxFilesErrorText?: string;
+  @Prop() maxFilesErrorMessage?: string;
 
   /** Message when required and no file is selected on submit. Overrides the language default. */
-  @Prop() requiredErrorText?: string;
+  @Prop() requiredErrorMessage?: string;
 
   /** Accessible name of each remove button. Use {name} for the file name; avoid a label without it. */
   @Prop() removeLabel?: string;
@@ -419,14 +422,32 @@ export class UaiUpload {
     }
   }
 
+  @Watch('files')
+  @Watch('name')
+  @Watch('disabled')
+  @Watch('disabledByForm')
+  protected formValueChanged(): void {
+    this.formValueDirty = true;
+    this.validityDirty = true;
+  }
+
+  @Watch('required')
+  @Watch('language')
+  @Watch('requiredErrorMessage')
+  protected validityChanged(): void {
+    this.validityDirty = true;
+  }
+
   componentDidRender(): void {
-    this.syncForm();
+    if (this.formValueDirty || this.validityDirty) this.syncForm();
     this.restoreFocus();
     this.updateFade();
   }
 
-  componentDidLoad(): void {
-    if (typeof ResizeObserver === 'undefined') return;
+  connectedCallback(): void {
+    // Stencil does not render again on a DOM move, but the old thumbnail URLs were revoked.
+    if (this.listElement) forceUpdate(this);
+    if (this.resizeObserver || typeof ResizeObserver === 'undefined') return;
     this.resizeObserver = new ResizeObserver(() => this.updateFade());
     this.resizeObserver.observe(this.el);
   }
@@ -459,10 +480,10 @@ export class UaiUpload {
       dropOrClick: this.dropOrClickText,
       dropHere: this.dropHereText,
       uploaded: this.uploadedText,
-      formatError: this.formatErrorText,
-      sizeError: this.sizeErrorText,
-      maxFilesError: this.maxFilesErrorText,
-      requiredError: this.requiredErrorText,
+      formatError: this.formatErrorMessage,
+      sizeError: this.sizeErrorMessage,
+      maxFilesError: this.maxFilesErrorMessage,
+      requiredError: this.requiredErrorMessage,
       remove: this.removeLabel,
       added: this.addedText,
       removed: this.removedText,
@@ -560,12 +581,14 @@ export class UaiUpload {
 
   private syncForm(): void {
     if (!this.formControl) return;
-    if (this.name && this.files.length && !this.effectiveDisabled && typeof FormData !== 'undefined') {
-      const data = new FormData();
-      this.files.forEach((file) => data.append(this.name, file, file.name));
+    if (this.formValueDirty) {
+      const data =
+        this.name && this.files.length && !this.effectiveDisabled && typeof FormData !== 'undefined'
+          ? new FormData()
+          : null;
+      if (data) this.files.forEach((file) => data.append(this.name, file, file.name));
       this.formControl.setValue(data);
-    } else {
-      this.formControl.setValue(null);
+      this.formValueDirty = false;
     }
     const missing = this.required && !this.effectiveDisabled && this.files.length === 0;
     this.formControl.setValidity(
@@ -573,6 +596,7 @@ export class UaiUpload {
       missing ? this.text('requiredError') : '',
       this.inputElement,
     );
+    this.validityDirty = false;
   }
 
   private revokePreview(file: File): void {
@@ -582,7 +606,8 @@ export class UaiUpload {
   }
 
   private preview(file: File): string | null {
-    if (!/^image\//.test(file.type || '') || typeof URL?.createObjectURL !== 'function') return null;
+    if (!this.el.isConnected || !/^image\//.test(file.type || '') || typeof URL?.createObjectURL !== 'function')
+      return null;
     if (!this.previews.has(file)) this.previews.set(file, URL.createObjectURL(file));
     return this.previews.get(file);
   }
@@ -740,10 +765,14 @@ export class UaiUpload {
     const titleId = `${this.id}-title`;
     const instructionId = `${this.id}-instruction`;
     const subtitleId = `${this.id}-subtitle`;
+    const selectionId = `${this.id}-selection`;
+    const selection = this.files.length > 1 ? `${this.files.length} ${this.text('uploaded')}` : this.files[0]?.name;
     const messageId = `${this.id}-message`;
     const inputId = `${this.id}-input`;
     const accept = this.internalAccepts.length > 0 ? this.internalAccepts.toString() : this.accept;
-    const describedBy = [this.subtitle ? subtitleId : '', message ? messageId : ''].filter(Boolean).join(' ');
+    const describedBy = [this.subtitle ? subtitleId : '', selection ? selectionId : '', message ? messageId : '']
+      .filter(Boolean)
+      .join(' ');
 
     return (
       <Host
@@ -763,10 +792,16 @@ export class UaiUpload {
               {this.files.map((file, index) => this.renderItem(file, index))}
             </ul>
           )}
-          {this.showListPreview && this.multiple && this.files.length > 1 && (
-            <uai-typo class="counter" part="counter" variant="caption" tag="span">
-              {`${this.files.length} ${this.text('uploaded')}`}
+          {this.showListPreview && this.multiple && this.files.length > 1 ? (
+            <uai-typo id={selectionId} class="counter" part="counter" variant="caption" tag="span">
+              {selection}
             </uai-typo>
+          ) : (
+            selection && (
+              <span id={selectionId} hidden>
+                {selection}
+              </span>
+            )
           )}
           <label class="dropzone" part="dropzone" htmlFor={inputId} data-test={this.dtLabelAddFile}>
             <uai-icon class="dropzone__icon" name="upload" size="medium" />
@@ -791,6 +826,7 @@ export class UaiUpload {
               class="dropzone__input"
               part="input"
               type="file"
+              title=""
               multiple={this.multiple}
               accept={accept}
               disabled={disabled}

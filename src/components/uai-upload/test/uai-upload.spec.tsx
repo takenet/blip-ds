@@ -324,13 +324,16 @@ describe('uai-upload', () => {
     it('overrides each text by prop', async () => {
       const page = await render(`
         <uai-upload multiple accept=".pdf" max-files="1" drop-or-click-text="Escolha" uploaded-text="itens"
-          format-error-text="{name} inválido" max-files-error-text="Máximo {max}" remove-label="Tirar {name}"
+          format-error-message="{name} inválido" max-files-error-message="Máximo {max}" remove-label="Tirar {name}"
+          max-file-size="10" size-error-message="{name} excede {max}"
           added-text="Novo: {names}" uploading-text="Subindo"></uai-upload>`);
       expect(shadow(page).querySelector('.dropzone__instruction').textContent).toBe('Escolha');
       await add(page, [file('a.pdf'), file('b.pdf'), file('c.txt')]);
       expect(shadow(page).querySelector('.message').textContent).toBe('Máximo 1 c.txt inválido');
       expect(shadow(page).querySelector('.item__remove').getAttribute('aria-label')).toBe('Tirar a.pdf');
       expect(shadow(page).querySelector('.live').textContent).toBe('Novo: a.pdf Máximo 1 c.txt inválido');
+      await add(page, [file('d.pdf', 11)]);
+      expect(shadow(page).querySelector('.message').textContent).toBe('d.pdf excede 10 B');
       await page.root.setFileState(0, 'uploading', 10);
       await page.waitForChanges();
       expect(shadow(page).querySelector('.item__description').textContent).toContain('Subindo 10%');
@@ -358,6 +361,20 @@ describe('uai-upload', () => {
       expect(shadow(page).getElementById(instruction)).toHaveClass('dropzone__instruction');
       expect(shadow(page).getElementById(input.getAttribute('aria-describedby')).textContent).toBe('PDF');
       expect(input.getAttribute('aria-invalid')).toBeNull();
+    });
+
+    it('describes the selection even without a preview and suppresses the native empty tooltip', async () => {
+      const page = await render(`<uai-upload multiple show-list-preview="false"></uai-upload>`);
+      const input = shadow(page).querySelector('input');
+      const description = () => shadow(page).getElementById(input.getAttribute('aria-describedby')).textContent;
+      expect(input.getAttribute('title')).toBe('');
+      await add(page, [file('a.pdf')]);
+      expect(description()).toBe('a.pdf');
+      await add(page, [file('b.pdf')]);
+      expect(description()).toBe('2 arquivos');
+      await page.root.deleteAllFiles();
+      await page.waitForChanges();
+      expect(input.hasAttribute('aria-describedby')).toBe(false);
     });
 
     it('ties the error to the input with aria-describedby and aria-invalid and announces it', async () => {
@@ -409,8 +426,35 @@ describe('uai-upload', () => {
       expect(focus).toHaveBeenCalled();
     });
 
+    it('skips form updates on progress but tracks changes to name and required validation', async () => {
+      const page = await render(`<uai-upload name="files"></uai-upload>`);
+      const control = { setValue: jest.fn(), setValidity: jest.fn() };
+      page.rootInstance.formControl = control;
+      await add(page, [file('a.pdf')]);
+      await page.root.setFileState(0, 'uploading', 40);
+      await page.waitForChanges();
+      expect(control.setValue).toHaveBeenCalledTimes(1);
+      expect(control.setValidity).toHaveBeenCalledTimes(1);
+      page.root.setAttribute('name', 'photos');
+      await page.waitForChanges();
+      expect(control.setValue).toHaveBeenCalledTimes(2);
+      await page.root.deleteAllFiles();
+      await page.waitForChanges();
+      page.root.setAttribute('required', '');
+      await page.waitForChanges();
+      const input = shadow(page).querySelector('input');
+      expect(control.setValidity).toHaveBeenLastCalledWith({ valueMissing: true }, 'Selecione um arquivo.', input);
+      page.root.setAttribute('language', 'en_US');
+      await page.waitForChanges();
+      expect(control.setValidity).toHaveBeenLastCalledWith({ valueMissing: true }, 'Select a file.', input);
+      page.root.setAttribute('required-error-message', 'Attach a file.');
+      await page.waitForChanges();
+      expect(control.setValidity).toHaveBeenLastCalledWith({ valueMissing: true }, 'Attach a file.', input);
+      expect(control.setValue).toHaveBeenCalledTimes(3);
+    });
+
     it('shows the required message after an invalid event', async () => {
-      const page = await render(`<uai-upload required required-error-text="Anexe o comprovante."></uai-upload>`);
+      const page = await render(`<uai-upload required required-error-message="Anexe o comprovante."></uai-upload>`);
       page.root.dispatchEvent(new Event('invalid'));
       await page.waitForChanges();
       expect(shadow(page).querySelector('.message').textContent).toBe('Anexe o comprovante.');

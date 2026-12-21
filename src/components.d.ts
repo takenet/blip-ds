@@ -9471,9 +9471,9 @@ export namespace Components {
         /**
           * Message for a file of a type that is not accepted. Use {name} for the file name. Overrides the default.
          */
-        "formatErrorText"?: string;
+        "formatErrorMessage"?: string;
         /**
-          * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair with the *Text props to change one text; avoid other values, which fall back to 'pt_BR' with a console warning.
+          * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair with the *Text and *ErrorMessage props to override defaults; avoid other values, which fall back to 'pt_BR' with a console warning.
           * @default 'pt_BR'
          */
         "language"?: UaiUploadLanguage;
@@ -9483,17 +9483,17 @@ export namespace Components {
          */
         "listLayout"?: UaiUploadListLayout;
         /**
-          * Maximum size of each file, in bytes. Larger files are rejected with sizeErrorText. Use the backend limit; pair with subtitle to tell the limit; avoid limits the backend does not enforce.
+          * Maximum size of each file, in bytes. Larger files are rejected with sizeErrorMessage. Use the backend limit; pair with subtitle to tell the limit; avoid limits the backend does not enforce.
          */
         "maxFileSize"?: number;
         /**
-          * Maximum number of files with multiple. Files beyond the limit are rejected with maxFilesErrorText. Use the backend limit; pair with subtitle; avoid it without multiple (a single file is always the limit).
+          * Maximum number of files with multiple. Files beyond the limit are rejected with maxFilesErrorMessage. Use the backend limit; pair with subtitle; avoid it without multiple (a single file is always the limit).
          */
         "maxFiles"?: number;
         /**
           * Message for files beyond maxFiles. Use {max}. Overrides the language default.
          */
-        "maxFilesErrorText"?: string;
+        "maxFilesErrorMessage"?: string;
         /**
           * If true, the user can select several files, added to the list. Without it, a new file replaces the current one. Use for attachments; pair with maxFiles; avoid it when the backend takes a single file.
          */
@@ -9515,14 +9515,14 @@ export namespace Components {
          */
         "removedText"?: string;
         /**
-          * If true, a form with no file selected is not submitted and the field shows requiredErrorText. Use for mandatory attachments; pair with titleName stating it; avoid it without a form.
+          * If true, a form with no file selected is not submitted and the field shows requiredErrorMessage. Use for mandatory attachments; pair with titleName stating it; avoid it without a form.
           * @default false
          */
         "required": boolean;
         /**
           * Message when required and no file is selected on submit. Overrides the language default.
          */
-        "requiredErrorText"?: string;
+        "requiredErrorMessage"?: string;
         /**
           * Sets the state of the file at index: 'idle', 'uploading', 'processing', 'error' or 'done'. progress (0 to 100) shows a progress bar; message is the reason shown with 'error'. Use it when the app uploads each file on select; pair with uaiUploadChange; avoid it for form submission without upload.
          */
@@ -9535,7 +9535,7 @@ export namespace Components {
         /**
           * Message for a file larger than maxFileSize. Use {name} and {max}. Overrides the language default.
          */
-        "sizeErrorText"?: string;
+        "sizeErrorMessage"?: string;
         /**
           * Supporting text under the title, announced as the description of the file input. Use it for the accepted types and limits ("PDF ou PNG, até 5 MB"); pair with accept and maxFileSize; avoid error messages here (use error).
          */
@@ -22892,9 +22892,9 @@ declare namespace LocalJSX {
         /**
           * Message for a file of a type that is not accepted. Use {name} for the file name. Overrides the default.
          */
-        "formatErrorText"?: string;
+        "formatErrorMessage"?: string;
         /**
-          * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair with the *Text props to change one text; avoid other values, which fall back to 'pt_BR' with a console warning.
+          * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair with the *Text and *ErrorMessage props to override defaults; avoid other values, which fall back to 'pt_BR' with a console warning.
           * @default 'pt_BR'
          */
         "language"?: UaiUploadLanguage;
@@ -22904,17 +22904,17 @@ declare namespace LocalJSX {
          */
         "listLayout"?: UaiUploadListLayout;
         /**
-          * Maximum size of each file, in bytes. Larger files are rejected with sizeErrorText. Use the backend limit; pair with subtitle to tell the limit; avoid limits the backend does not enforce.
+          * Maximum size of each file, in bytes. Larger files are rejected with sizeErrorMessage. Use the backend limit; pair with subtitle to tell the limit; avoid limits the backend does not enforce.
          */
         "maxFileSize"?: number;
         /**
-          * Maximum number of files with multiple. Files beyond the limit are rejected with maxFilesErrorText. Use the backend limit; pair with subtitle; avoid it without multiple (a single file is always the limit).
+          * Maximum number of files with multiple. Files beyond the limit are rejected with maxFilesErrorMessage. Use the backend limit; pair with subtitle; avoid it without multiple (a single file is always the limit).
          */
         "maxFiles"?: number;
         /**
           * Message for files beyond maxFiles. Use {max}. Overrides the language default.
          */
-        "maxFilesErrorText"?: string;
+        "maxFilesErrorMessage"?: string;
         /**
           * If true, the user can select several files, added to the list. Without it, a new file replaces the current one. Use for attachments; pair with maxFiles; avoid it when the backend takes a single file.
          */
@@ -22944,14 +22944,14 @@ declare namespace LocalJSX {
          */
         "removedText"?: string;
         /**
-          * If true, a form with no file selected is not submitted and the field shows requiredErrorText. Use for mandatory attachments; pair with titleName stating it; avoid it without a form.
+          * If true, a form with no file selected is not submitted and the field shows requiredErrorMessage. Use for mandatory attachments; pair with titleName stating it; avoid it without a form.
           * @default false
          */
         "required"?: boolean;
         /**
           * Message when required and no file is selected on submit. Overrides the language default.
          */
-        "requiredErrorText"?: string;
+        "requiredErrorMessage"?: string;
         /**
           * If true (default), shows the list of selected files above the drop zone. Use false when the app shows the files elsewhere; pair with uaiUploadChange; avoid hiding it without another way to remove a file.
           * @default true
@@ -22960,7 +22960,7 @@ declare namespace LocalJSX {
         /**
           * Message for a file larger than maxFileSize. Use {name} and {max}. Overrides the language default.
          */
-        "sizeErrorText"?: string;
+        "sizeErrorMessage"?: string;
         /**
           * Supporting text under the title, announced as the description of the file input. Use it for the accepted types and limits ("PDF ou PNG, até 5 MB"); pair with accept and maxFileSize; avoid error messages here (use error).
          */
@@ -24900,10 +24900,10 @@ declare namespace LocalJSX {
         "dropOrClickText": string;
         "dropHereText": string;
         "uploadedText": string;
-        "formatErrorText": string;
-        "sizeErrorText": string;
-        "maxFilesErrorText": string;
-        "requiredErrorText": string;
+        "formatErrorMessage": string;
+        "sizeErrorMessage": string;
+        "maxFilesErrorMessage": string;
+        "requiredErrorMessage": string;
         "removeLabel": string;
         "addedText": string;
         "removedText": string;

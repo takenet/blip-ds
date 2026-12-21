@@ -81,7 +81,7 @@ Os arquivos ficam acima da área de soltar, como anexos de um campo de mensagem,
 
 - Cada arquivo é enviado no `FormData` com o nome de `name`. Sem `name`, os arquivos não são enviados.
 - O reset do formulário limpa a lista e emite `uaiUploadChange` com `[]`.
-- Com `required`, o formulário sem arquivo não é enviado e o campo mostra `requiredErrorText`.
+- Com `required`, o formulário sem arquivo não é enviado e o campo mostra `requiredErrorMessage`.
 - Dentro de um `fieldset` desabilitado, o campo fica desabilitado e não envia os arquivos.
 
 ### Eventos e métodos
@@ -99,7 +99,7 @@ Os arquivos ficam acima da área de soltar, como anexos de um campo de mensagem,
 
 ### Textos
 
-Os textos padrão existem em `pt_BR` (padrão), `en_US` e `es_ES`, pela prop `language`. Cada um pode ser trocado por prop: `dropOrClickText`, `dropHereText`, `uploadedText`, `formatErrorText` (`{name}`), `sizeErrorText` (`{name}`, `{max}`), `maxFilesErrorText` (`{max}`), `requiredErrorText`, `removeLabel` (`{name}`), `addedText` e `removedText` (`{names}`), `uploadingText`, `processingText`, `doneText` e `failedText`.
+Os textos padrão existem em `pt_BR` (padrão), `en_US` e `es_ES`, pela prop `language`. Cada um pode ser trocado por prop: `dropOrClickText`, `dropHereText`, `uploadedText`, `formatErrorMessage` (`{name}`), `sizeErrorMessage` (`{name}`, `{max}`), `maxFilesErrorMessage` (`{max}`), `requiredErrorMessage`, `removeLabel` (`{name}`), `addedText` e `removedText` (`{names}`), `uploadingText`, `processingText`, `doneText` e `failedText`.
 
 <Canvas of={UaiUploadStories.Languages} />
 
@@ -109,7 +109,7 @@ Borda e fundo da área de soltar e a borda do arquivo mudam com `duration-fast` 
 
 ## Acessibilidade
 
-- O elemento focável é o `input type="file"` nativo, que cobre a área de soltar. Seu nome acessível é o título mais a instrução (`aria-labelledby`); `subtitle` e a mensagem de erro são a descrição (`aria-describedby`).
+- O elemento focável é o `input type="file"` nativo, que cobre a área de soltar. Seu nome acessível é o título mais a instrução (`aria-labelledby`). A descrição (`aria-describedby`) inclui `subtitle`, o nome do arquivo ou a quantidade de arquivos e a mensagem de erro, mesmo com a lista oculta.
 - Enter e Espaço abrem o seletor. O anel de foco aparece só com o teclado (`:focus-visible`).
 - O erro do campo marca o input com `aria-invalid="true"` e aparece com ícone e texto, não só com cor.
 - Uma região `role="status"` (`aria-live="polite"`) anuncia os arquivos adicionados, removidos e recusados, e o resultado de cada envio.
@@ -155,4 +155,4 @@ Props, valores padrão e métodos herdados (`language`, `titleName`, `subtitle`,
 
 ## Design
 
-Ainda não há component set do upload no Figma UAI Core. A composição segue os tokens UAI e os componentes `uai-icon`, `uai-typo`, `uai-icon-button` e `uai-progress-bar`.
+[UaiUpload no Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5648-1234). A composição segue os tokens UAI e os componentes `uai-icon`, `uai-typo`, `uai-icon-button` e `uai-progress-bar`.
