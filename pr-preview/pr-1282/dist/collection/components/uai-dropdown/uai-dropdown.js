@@ -1,4 +1,4 @@
-import { Build, Host, h } from "@stencil/core";
+import { Host, h } from "@stencil/core";
 import { warnDeprecated, warnLegacyValue, warnOnce } from "../../utils/deprecation";
 import { UaiOverlay } from "../../utils/uai-overlay";
 import { isTag } from "../../utils/tag-name";
@@ -22,6 +22,9 @@ const PLACEMENTS = {
  * @slot header - Optional fixed header, such as a title and a search field. Hidden while empty.
  * @slot - Panel body. It scrolls when the content is taller than the room available.
  * @slot footer - Optional fixed footer with the actions. Hidden while empty.
+ * @slot dropdown-activator - Deprecated alias of `activator`, kept from bds-dropdown. When the slotted element is a
+ * wrapper (such as a div), its first child is the activator, as in bds-dropdown. Use `activator`.
+ * @slot dropdown-content - Deprecated alias of the default slot, kept from bds-dropdown. Use the default slot.
  * @part panel - The floating panel.
  * @part header - The header area.
  * @part body - The scrollable body.
@@ -49,6 +52,19 @@ export class UaiDropdown {
         /** Whether something is slotted into `header` and `footer`. The wrappers stay hidden while empty. */
         this.hasHeader = false;
         this.hasFooter = false;
+        this.warnLegacySlots = () => {
+            if (this.hasSlotted('dropdown-activator')) {
+                warnDeprecated('uai-dropdown', 'slot="dropdown-activator"', 'Use slot="activator".');
+            }
+            if (this.hasSlotted('dropdown-content')) {
+                warnDeprecated('uai-dropdown', 'slot="dropdown-content"', 'Put the panel content in the default slot.');
+            }
+        };
+        // An activator slotted after the first render announces the popup right away, not only after the next render.
+        this.onActivatorSlotChange = () => {
+            this.warnLegacySlots();
+            this.syncActivatorAria();
+        };
         this.onOverlayClose = (reason) => {
             if (this.open)
                 this.open = false;
@@ -93,6 +109,7 @@ export class UaiDropdown {
         if (this.activeMode === 'hover') {
             warnDeprecated('uai-dropdown', 'activeMode', 'The panel opens on click; hover is not supported.');
         }
+        this.warnLegacySlots();
         this.hasHeader = this.hasSlotted('header');
         this.hasFooter = this.hasSlotted('footer');
     }
@@ -113,7 +130,7 @@ export class UaiDropdown {
     componentDidRender() {
         this.syncOverlay();
         this.syncActivatorAria();
-        if (Build.isDev && !this.accessibleName()) {
+        if (!this.accessibleName()) {
             warnOnce('uai-dropdown', 'accessible-name', 'The panel has no accessible name. Set label or slot a heading into the header.');
         }
     }
@@ -150,8 +167,18 @@ export class UaiDropdown {
         const text = (_a = heading === null || heading === void 0 ? void 0 : heading.textContent) === null || _a === void 0 ? void 0 : _a.trim();
         return text || undefined;
     }
+    // The legacy `dropdown-activator` slot of bds-dropdown takes a wrapper whose first child is the activator; an element
+    // that takes the focus itself (a button, a uai-button) is used as is.
     activator() {
-        return Array.from(this.el.children).find((child) => child.getAttribute('slot') === 'activator');
+        const children = Array.from(this.el.children);
+        const current = children.find((child) => child.getAttribute('slot') === 'activator');
+        if (current)
+            return current;
+        const legacy = children.find((child) => child.getAttribute('slot') === 'dropdown-activator');
+        if (!legacy)
+            return undefined;
+        const wrapper = /^(DIV|SPAN)$/.test(legacy.tagName) && !legacy.hasAttribute('tabindex');
+        return wrapper && legacy.firstElementChild ? legacy.firstElementChild : legacy;
     }
     // Opens and closes the floating panel to match `open`. Closing from the outside (Escape, a click elsewhere, the
     // activator leaving the screen) comes back through onOverlayClose.
@@ -193,7 +220,7 @@ export class UaiDropdown {
     render() {
         const width = Number(this.width);
         const panelWidth = this.width != null && Number.isFinite(width) && width > 0 ? width : undefined;
-        return (h(Host, { key: '5401bfd0675800631da924c47bd1f9ebbd469f16', onFocusout: this.onFocusout }, h("div", { key: 'c6ef3bf51c0e2b21576f0984c051bc4edcfffbb2', class: "dropdown__activator", ref: (el) => (this.activatorEl = el), onClick: () => this.toggle() }, h("slot", { key: 'c96515ce9c1af78e2aca9d340b915f5726435b88', name: "activator" })), h("div", { key: 'f810876fbf20e0763dd91945f3cdbff0babf9ebb', class: "dropdown__panel", part: "panel", role: "dialog", tabindex: "-1", "aria-label": this.accessibleName(), "data-test": this.dataTest, style: panelWidth ? { '--dropdown-width': `${panelWidth}rem` } : undefined, ref: (el) => (this.panelEl = el) }, h("div", { key: '1ca6ac3abbc97518b8455aa9f5bb51625e952be9', class: { dropdown__header: true, 'dropdown__header--empty': !this.hasHeader }, part: "header" }, h("slot", { key: 'c98f93897075069cfedc9e0c9b0e9d4962c5593d', name: "header", onSlotchange: this.onSlotChange('header') })), h("div", { key: '10914b2f0b22cfcea4272f80c4327c80eb2d96a0', class: "dropdown__body", part: "body" }, h("slot", { key: '584a76beb3091eb3b3b5de64ee9f6afe63e3b0ae' })), h("div", { key: '1b1598d9354f27bdf10163fe55f23e6a2681e118', class: { dropdown__footer: true, 'dropdown__footer--empty': !this.hasFooter }, part: "footer" }, h("slot", { key: 'e304aa15f66d76b9ddc4192d4156970325c41374', name: "footer", onSlotchange: this.onSlotChange('footer') })))));
+        return (h(Host, { key: '7338ea4cbe7450e5e4cf36cbda5c0b136b77f195', onFocusout: this.onFocusout }, h("div", { key: '1d0f05a28ac0d59f8f7ae4e949a472fd585e9e78', class: "dropdown__activator", ref: (el) => (this.activatorEl = el), onClick: () => this.toggle() }, h("slot", { key: '0e48739bd21719cd840d49d0bd5407d708cb5e9f', name: "activator", onSlotchange: this.onActivatorSlotChange }), h("slot", { key: '038c6717d952cff9daa8031e752e1b20ddde6d71', name: "dropdown-activator", onSlotchange: this.onActivatorSlotChange })), h("div", { key: '2bc556d726da786b6e0013fa581655c82f0456e9', class: "dropdown__panel", part: "panel", role: "dialog", tabindex: "-1", "aria-label": this.accessibleName(), "data-test": this.dataTest, style: panelWidth ? { '--dropdown-width': `${panelWidth}rem` } : undefined, ref: (el) => (this.panelEl = el) }, h("div", { key: 'ea8dab092ef6314eba1612bc9098e9af0fb5a094', class: { dropdown__header: true, 'dropdown__header--empty': !this.hasHeader }, part: "header" }, h("slot", { key: '6f7974e77bb38d1e07fac3c19d9861ff4bc38fd1', name: "header", onSlotchange: this.onSlotChange('header') })), h("div", { key: '60e5488fe2328a109b1e5905abca6c4dda3d5c35', class: "dropdown__body", part: "body" }, h("slot", { key: '219326866058607d544096aaba10861971590f89' }), h("slot", { key: 'b1ef369a5c7f8673ccba2435eee8028ef75b443f', name: "dropdown-content", onSlotchange: this.warnLegacySlots })), h("div", { key: 'd3367b46e57d27aa504fa84d3932abbb7e27d3d8', class: { dropdown__footer: true, 'dropdown__footer--empty': !this.hasFooter }, part: "footer" }, h("slot", { key: '80169e9b5ad47b552211b87a2c40a9b64435ccbc', name: "footer", onSlotchange: this.onSlotChange('footer') })))));
     }
     static get is() { return "uai-dropdown"; }
     static get encapsulation() { return "shadow"; }

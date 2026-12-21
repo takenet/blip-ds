@@ -95,7 +95,7 @@ export class UaiUpload {
         this.dragDepth = 0;
         this.pendingFocus = null;
         this.previews = new Map();
-        this.id = `uai-upload-${++uploadIds}`;
+        this.fieldId = `uai-upload-${++uploadIds}`;
         /**
          * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair
          * with the *Text and *ErrorMessage props to override defaults; avoid other values, which fall back to 'pt_BR' with a console warning.
@@ -526,22 +526,22 @@ export class UaiUpload {
         var _a;
         const disabled = this.effectiveDisabled;
         const message = this.error || this.validationError || (this.invalid ? this.text('requiredError') : '');
-        const titleId = `${this.id}-title`;
-        const instructionId = `${this.id}-instruction`;
-        const subtitleId = `${this.id}-subtitle`;
-        const selectionId = `${this.id}-selection`;
+        const titleId = `${this.fieldId}-title`;
+        const instructionId = `${this.fieldId}-instruction`;
+        const subtitleId = `${this.fieldId}-subtitle`;
+        const selectionId = `${this.fieldId}-selection`;
         const selection = this.files.length > 1 ? `${this.files.length} ${this.text('uploaded')}` : (_a = this.files[0]) === null || _a === void 0 ? void 0 : _a.name;
-        const messageId = `${this.id}-message`;
-        const inputId = `${this.id}-input`;
+        const messageId = `${this.fieldId}-message`;
+        const inputId = `${this.fieldId}-input`;
         const accept = this.internalAccepts.length > 0 ? this.internalAccepts.toString() : this.accept;
         const describedBy = [this.subtitle ? subtitleId : '', selection ? selectionId : '', message ? messageId : '']
             .filter(Boolean)
             .join(' ');
-        return (h(Host, { key: 'c5b2e01c0da6826bc998795f48d4f4bdc22d8036', class: {
+        return (h(Host, { key: '9fc3f1d2687acbf7a2de4020932b8b540fc8d0b6', class: {
                 'uai-upload--disabled': disabled,
                 'uai-upload--error': !!message,
                 'uai-upload--dragging': this.hover,
-            }, onDragEnter: this.onDragEnter, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, h("div", { key: '6ce83e39120040bb77f616a6a8eb6bf304730f64', class: "upload" }, this.showListPreview && this.files.length > 0 && (h("ul", { key: '583f0f1d77a7077308cc97e2ffc45248f8671bbc', class: "list", part: "list", ref: (list) => (this.listElement = list), onScroll: this.updateFade }, this.files.map((file, index) => this.renderItem(file, index)))), this.showListPreview && this.multiple && this.files.length > 1 ? (h("uai-typo", { id: selectionId, class: "counter", part: "counter", variant: "caption", tag: "span" }, selection)) : (selection && (h("span", { id: selectionId, hidden: true }, selection))), h("label", { key: '2c1f5b1fcf6fb0d2e8a0af535ead1b7359f30e8f', class: "dropzone", part: "dropzone", htmlFor: inputId, "data-test": this.dtLabelAddFile }, h("uai-icon", { key: '5294314b16dc05171c8c8f10927f712af32fe12d', class: "dropzone__icon", name: "upload", size: "medium" }), h("span", { key: 'a7bddab3142a5f0b021b84bfb80cd55fb4b16437', class: "dropzone__text" }, this.titleName && (h("uai-typo", { key: '3c7b6247ca16de7fd300bb7d02350bb020b38043', id: titleId, class: "dropzone__title", variant: "body-base", bold: "semibold", tag: "span" }, this.titleName)), this.subtitle && (h("uai-typo", { key: '872391ebd6ec95ca0c55885f5e7b1e4fb4b3a1e4', id: subtitleId, class: "dropzone__subtitle", variant: "body-sm", tag: "span" }, this.subtitle)), h("uai-typo", { key: 'a3e40044339694252f9a2ffb5436bfb1f7d2b8a3', id: instructionId, class: "dropzone__instruction", variant: "body-sm", tag: "span" }, this.hover ? this.text('dropHere') : this.text('dropOrClick'))), h("input", { key: 'd7656cf3c75d01c6c627b3e9bb2cb9a0ceae4122', ref: (input) => (this.inputElement = input), id: inputId, class: "dropzone__input", part: "input", type: "file", title: "", multiple: this.multiple, accept: accept, disabled: disabled, required: this.required, "aria-labelledby": [this.titleName ? titleId : '', instructionId].filter(Boolean).join(' '), "aria-describedby": describedBy || null, "aria-invalid": message ? 'true' : null, "data-test": this.dtInputFiles, onChange: this.onInputChange, onKeyDown: this.onInputKeyDown })), message && (h("span", { key: '4dff4e23e9ba166220ecbbf6c72d428dcfc9de31', id: messageId, class: "message", part: "message" }, h("uai-icon", { key: 'd5a7d1b266e364b3b68f047af8233e4799881783', name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { key: 'f75f19944442754c26b04a295060aa7d1f7a7fa7', variant: "caption", tag: "span" }, message))), h("span", { key: 'fdc38e6a64175505b05dc40368351135383d7821', class: "live", role: "status", "aria-live": "polite" }, this.announcement))));
+            }, onDragEnter: this.onDragEnter, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, h("div", { key: 'a4acbc3d702af22307514acd06649759e7c7d393', class: "upload" }, this.showListPreview && this.files.length > 0 && (h("ul", { key: 'ee4960f4aac910ae437a9025a9e64ca92c520301', class: "list", part: "list", ref: (list) => (this.listElement = list), onScroll: this.updateFade }, this.files.map((file, index) => this.renderItem(file, index)))), this.showListPreview && this.multiple && this.files.length > 1 ? (h("uai-typo", { id: selectionId, class: "counter", part: "counter", variant: "caption", tag: "span" }, selection)) : (selection && (h("span", { id: selectionId, hidden: true }, selection))), h("label", { key: 'fcee3e193fabf3afcf33dbbb53dbe8b88105bbae', class: "dropzone", part: "dropzone", htmlFor: inputId, "data-test": this.dtLabelAddFile }, h("uai-icon", { key: '7c524b443f90a3be20e90ac6db4555ad36e6cf22', class: "dropzone__icon", name: "upload", size: "medium" }), h("span", { key: '1267998fb0960f0f1c3d97e50e37e5a1bd833c07', class: "dropzone__text" }, this.titleName && (h("uai-typo", { key: '8579fcf9ca4e28568dda1286c073b04736977685', id: titleId, class: "dropzone__title", variant: "body-base", bold: "semibold", tag: "span" }, this.titleName)), this.subtitle && (h("uai-typo", { key: 'b4f62c32bbb5e56e57c9b2c864b164203f5639d9', id: subtitleId, class: "dropzone__subtitle", variant: "body-sm", tag: "span" }, this.subtitle)), h("uai-typo", { key: '1a692d777571499b1370940228daf3a5d240f6b3', id: instructionId, class: "dropzone__instruction", variant: "body-sm", tag: "span" }, this.hover ? this.text('dropHere') : this.text('dropOrClick'))), h("input", { key: 'a46587440aca542f26ca696acb65d4a3e40567a9', ref: (input) => (this.inputElement = input), id: inputId, class: "dropzone__input", part: "input", type: "file", title: "", multiple: this.multiple, accept: accept, disabled: disabled, required: this.required, "aria-labelledby": [this.titleName ? titleId : '', instructionId].filter(Boolean).join(' '), "aria-describedby": describedBy || null, "aria-invalid": message ? 'true' : null, "data-test": this.dtInputFiles, onChange: this.onInputChange, onKeyDown: this.onInputKeyDown })), message && (h("span", { key: '321edc323891fb78d7e5db7d687ed2b227f4a372', id: messageId, class: "message", part: "message" }, h("uai-icon", { key: 'd7d51dcbf9f3a00948c5c14ccf16d79be5e21a0f', name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { key: 'b4d57540368e681f22259b06bb9b1fa895c35c73', variant: "caption", tag: "span" }, message))), h("span", { key: '406219d5a98e8a5a2bcb44c8c66ddc52d17ab7b7', class: "live", role: "status", "aria-live": "polite" }, this.announcement))));
     }
     static get is() { return "uai-upload"; }
     static get encapsulation() { return "shadow"; }

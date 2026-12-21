@@ -1,6 +1,6 @@
 import { r as registerInstance, h, H as Host } from './index-DUwG7Zwx.js';
 import { l as loadAssetSvg } from './asset-loader-DRDJ0KLa.js';
-import { w as warnOnce } from './deprecation-B4L0JRQZ.js';
+import { b as warnOnce } from './deprecation-DMB5IRbp.js';
 import { a as getLogoName } from './utils-BYdmXDey.js';
 import './asset-config-v1hBuOFp.js';
 
@@ -42,7 +42,7 @@ const UaiLogo = class {
         });
     }
     render() {
-        return (h(Host, { key: '4fabb864ef2a7d326b789f349dbb625a11ed6dee', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, h("div", { key: '32052ea348f515d7ed497d018ee3a32c02df26b4', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
+        return (h(Host, { key: '6bccedddae8bf7569a671a944d72608aed06ca84', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, h("div", { key: 'b61771621c3dedc81a43548c5b6fd9934f273625', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
     }
     static get watchers() { return {
         "name": [{

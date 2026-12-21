@@ -1,6 +1,7 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
+var deprecation = require('./deprecation-sR0KZkQo.js');
 
 const uaiCardFooterCss = () => `:host{display:-ms-flexbox;display:flex;width:100%;min-width:0}`;
 
@@ -32,11 +33,12 @@ const UaiCardFooter = class {
         const candidate = (_a = this.align) !== null && _a !== void 0 ? _a : 'flex-end';
         if (ALIGNS.includes(candidate))
             return candidate;
+        deprecation.warnLegacyValue('uai-card-footer', 'align', candidate, 'flex-end');
         return 'flex-end';
     }
     render() {
         const align = this.resolveAlign();
-        return (index.h(index.Host, { key: 'a7f524e7caefadf970627f20e677f4988a5ccca2' }, index.h("uai-grid", { key: '76305cfded42a134d748f583a13b7c6ae34ad489', xxs: "12", direction: "row", gap: "2", justifyContent: align, alignItems: "center" }, index.h("slot", { key: '61c7345eebe4f5bb5830e1214f9a476f0b39deaf' }))));
+        return (index.h(index.Host, { key: '28752d50889534f529dfb38b5b25f7eb802a2681' }, index.h("uai-grid", { key: 'ca1928e679be58329081f22c974ee9c787d1dd50', xxs: "12", direction: "row", gap: "2", justifyContent: align, alignItems: "center" }, index.h("slot", { key: '36e9433f3040ae32594abc7aa33d6ae7c5158573' }))));
     }
     get el() { return index.getElement(this); }
 };

@@ -131,6 +131,8 @@ export declare class UaiSelectChips {
     protected validationConfigChanged(): void;
     componentWillLoad(): void;
     componentDidLoad(): void;
+    connectedCallback(): void;
+    private observe;
     componentDidRender(): void;
     disconnectedCallback(): void;
     formDisabledCallback(disabled: boolean): void;

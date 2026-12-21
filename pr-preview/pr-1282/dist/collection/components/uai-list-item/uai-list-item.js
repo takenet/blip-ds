@@ -20,7 +20,8 @@ const parseList = (value, current) => {
  * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
  *
  * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
- * role; Enter and Space do the same as a click.
+ * role; Enter and Space do the same as a click, so a click handler on the row also runs from the keyboard. On a
+ * clickable row the button is a layer over the row, so the action buttons and the action-area slot stay outside it.
  *
  * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
  * the DOM for screen readers and in the title attribute for a native tooltip.
@@ -64,7 +65,7 @@ export class UaiListItem {
          * pair with uaiClickActionButtom. Avoid them with controls: they are not shown.
          */
         this.actionsButtons = [];
-        /** Shows the hover and pressed states and makes the row focusable. Use when the row does something on click; pair with a click handler. Controls are always clickable. */
+        /** Shows the hover and pressed states and makes the row a button: focusable, and Enter and Space fire a click on it. Use when the row does something on click; pair with a click handler. Controls are always clickable. */
         this.clickable = false;
         /** Highlights the row as the current one: selected overlay, solid icon and bold text. Use for the current item; pair with navigation. Avoid it to mean checked. */
         this.active = false;
@@ -88,15 +89,16 @@ export class UaiListItem {
             if (!fromActionButton)
                 this.toggle();
         };
-        // SOLFAC-117 (a): Enter and Space act like a click on focusable rows.
+        // SOLFAC-117 (a): Enter and Space fire a real click on focusable rows, so the click handlers of the consumer run
+        // from the keyboard too, and the row reacts exactly as it does to the mouse.
         this.onKeyDown = (event) => {
-            if (event.composedPath()[0] !== this.itemElement)
+            if (event.composedPath()[0] !== this.focusElement)
                 return;
             if (event.key !== 'Enter' && event.key !== ' ')
                 return;
             event.preventDefault();
             if (!event.repeat)
-                this.toggle();
+                this.focusElement.click();
         };
         this.clickActionButtons = (icon, event) => {
             const detail = { value: this.value, icon, elementButton: event.composedPath()[0] };
@@ -158,8 +160,20 @@ export class UaiListItem {
             return this.typeList;
         return this.clickable ? 'button' : null;
     }
+    focusAttributes(interactive) {
+        return {
+            role: this.role(),
+            'aria-checked': this.isControl ? String(!!this.checked) : null,
+            'aria-labelledby': this.text ? 'list-item-text' : null,
+            'aria-describedby': this.secondaryText ? 'list-item-secondary-text' : null,
+            tabindex: interactive ? '0' : null,
+        };
+    }
     render() {
         const interactive = this.clickable || this.isControl;
+        // A clickable row without a control is a button with action buttons beside it: the button is a layer over the
+        // row, not the row, so the action buttons are not nested in it (axe: nested-interactive).
+        const hitLayer = interactive && !this.isControl;
         const hasLeftInput = this.typeList == 'checkbox' || this.typeList == 'radio';
         const hasAvatar = this.avatarName || this.avatarThumbnail;
         const size = ['tall', 'standard', 'short'].includes(this.size) ? this.size : 'standard';
@@ -168,13 +182,17 @@ export class UaiListItem {
         // SOLFAC-126: short rows use the compact title (body/base medium); tall and standard keep body/lg.
         const compact = size === 'short';
         const titleWeight = this.active ? 'bold' : compact ? 'medium' : 'regular';
-        return (h(Host, { key: '94809680cd1aa250d274581eb0520539e2c80923' }, h("div", { key: 'f35afbff68799b202a889db82fe063ef1defea60', ref: (element) => (this.itemElement = element), part: "item", class: {
+        return (h(Host, { key: 'b9e975b56bbbadaa5aa737a721ed23697ef700b9' }, h("div", Object.assign({ key: '8fabfb453fb8cd5628c3a1f4d11ffe5ed558d42a', ref: (element) => {
+                if (!hitLayer)
+                    this.focusElement = element;
+            }, part: "item", class: {
                 'list-item': true,
                 'list-item--clickable': interactive,
+                'list-item--focusable': interactive && !hitLayer,
                 'list-item--active': this.active,
                 'list-item--border-radius': this.borderRadius,
                 [`list-item--${size}`]: true,
-            }, role: this.role(), "aria-checked": this.isControl ? String(!!this.checked) : null, "aria-labelledby": this.text ? 'list-item-text' : null, "aria-describedby": this.secondaryText ? 'list-item-secondary-text' : null, tabindex: interactive ? '0' : null, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: interactive ? this.onKeyDown : null }, hasLeftInput && this.renderControl(), hasAvatar ? (h("uai-avatar", { class: "avatar-item", name: this.avatarName, thumbnail: this.avatarThumbnail, size: "extra-small" })) : (this.icon && (h("uai-icon", { class: "icon-item", size: "medium", name: this.icon, theme: this.active ? 'solid' : 'outline' }))), h("div", { key: '794dda7bb856c72971a247a7950c7506e2cc0013', class: { 'content-slot': true, 'content-slot--empty': !this.hasDefaultSlot } }, h("slot", { key: 'c012972da2f2bd3ede08d4fb8c03a3e7b35977c0', onSlotchange: this.updateDefaultSlot })), (this.text || this.secondaryText) && (h("div", { key: 'f056070180d1af0f6abba8f96eabbf561894e213', class: { 'content-item': true, 'grow-up': textGrows } }, this.text && (h("uai-typo", { key: 'e6c5d23c44e892e987a420bac93acacfa7e23ec1', id: "list-item-text", class: "title-item", part: "text", variant: compact ? 'body-base' : 'body-lg', tag: "span", margin: false, bold: titleWeight, noWrap: true, title: this.text }, this.text)), this.secondaryText && (h("uai-typo", { key: '39dd12291af2fe5ab08132515e44462dd939d716', id: "list-item-secondary-text", class: "subtitle-item", part: "secondary-text", variant: "caption", tag: "span", margin: false, noWrap: true, title: this.secondaryText }, this.secondaryText)))), h("div", { key: 'b94e1a5d583bcd0e24957b5c255c332124490386', class: "content-area grow-up" }, this.internalChips.length > 0 && h("div", { key: '1457c479870aaa10f9cb433a620203c4ef312bb3', class: "internal-chips" }, this.renderChips()), h("slot", { key: '501a86a76ceb85b54f481d154dc08cfa2321f340', name: "content-area" })), (!this.typeList || this.typeList == 'default') && (h("div", { key: '111b742372f72e32aa49f6e0816d03b11970c755', class: "action-area" }, this.internalActionsButtons.length > 0 && (h("div", { key: 'f2294d76b6aa0b1abf354d11a2d9e56be0f01d81', class: "internal-actions-buttons" }, this.renderActionsButtons())), h("slot", { key: 'fd9133427b55c54fe89bf89a4e1ba6c53b8afbb4', name: "action-area" }))), this.typeList == 'switch' && this.renderControl())));
+            } }, (hitLayer ? {} : this.focusAttributes(interactive)), { "data-test": this.dataTest, onClick: this.onClick, onKeyDown: interactive && !hitLayer ? this.onKeyDown : null }), hitLayer && (h("div", Object.assign({ key: 'efac0510f86a69df8a64dd865292642ac444385d', ref: (element) => (this.focusElement = element), class: "list-item__hit" }, this.focusAttributes(true), { onKeyDown: this.onKeyDown }))), hasLeftInput && this.renderControl(), hasAvatar ? (h("uai-avatar", { class: "avatar-item", name: this.avatarName, thumbnail: this.avatarThumbnail, size: "extra-small" })) : (this.icon && (h("uai-icon", { class: "icon-item", size: "medium", name: this.icon, theme: this.active ? 'solid' : 'outline' }))), h("div", { key: '3baca55905d430ecc76918a8755d92eeec2857af', class: { 'content-slot': true, 'content-slot--empty': !this.hasDefaultSlot } }, h("slot", { key: 'c860e4112a963a2c869cab66ce37dc834f650be6', onSlotchange: this.updateDefaultSlot })), (this.text || this.secondaryText) && (h("div", { key: 'aa0c1e2b741e20eb2f0f8d41d9312ae351592f30', class: { 'content-item': true, 'grow-up': textGrows } }, this.text && (h("uai-typo", { key: 'ed2c8bb1c0d3fcaf808dee69b46dc97a278b6afe', id: "list-item-text", class: "title-item", part: "text", variant: compact ? 'body-base' : 'body-lg', tag: "span", margin: false, bold: titleWeight, noWrap: true, title: this.text }, this.text)), this.secondaryText && (h("uai-typo", { key: 'b37c52db7032e2344ea304b4eac1da64dcd884b9', id: "list-item-secondary-text", class: "subtitle-item", part: "secondary-text", variant: "caption", tag: "span", margin: false, noWrap: true, title: this.secondaryText }, this.secondaryText)))), h("div", { key: '0192497657d4b52c304fb78a7a1c7b856af8729b', class: "content-area grow-up" }, this.internalChips.length > 0 && h("div", { key: '5ef53058fa49784e16aa610b0c4955e764050295', class: "internal-chips" }, this.renderChips()), h("slot", { key: '5c6872df60547c0a3a6dfdee9408b16413c77de6', name: "content-area" })), (!this.typeList || this.typeList == 'default') && (h("div", { key: '79b7d5ef90d8755dca165dab21308414dfddd6dc', class: "action-area" }, this.internalActionsButtons.length > 0 && (h("div", { key: 'c8d064b5540c41fbf04285dc85c3a72a4ef8f6e8', class: "internal-actions-buttons" }, this.renderActionsButtons())), h("slot", { key: '2ce8c8738bfe40b66253d134db2bf9e663fc6d23', name: "action-area" }))), this.typeList == 'switch' && this.renderControl())));
     }
     static get is() { return "uai-list-item"; }
     static get encapsulation() { return "shadow"; }
@@ -409,7 +427,7 @@ export class UaiListItem {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Shows the hover and pressed states and makes the row focusable. Use when the row does something on click; pair with a click handler. Controls are always clickable."
+                    "text": "Shows the hover and pressed states and makes the row a button: focusable, and Enter and Space fire a click on it. Use when the row does something on click; pair with a click handler. Controls are always clickable."
                 },
                 "getter": false,
                 "setter": false,

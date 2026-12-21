@@ -18,10 +18,10 @@ export class Tab {
     }
     render() {
         const bold = this.isActive ? 'bold' : 'regular';
-        return (h(Host, { key: '693b1c8bfcce18672cd01fbe6f6c54c7eeed4bd1', class: {
+        return (h(Host, { key: '03da0e853c08f1358c65b15448fe8078e405f45a', class: {
                 'bds-tab': true,
                 ['bds-tab--selected']: this.isActive,
-            }, onClick: this.onClick.bind(this) }, h("div", { key: 'c6761e35c625f280eb64283eafd58000252dec8b', class: "bds-tab__text" }, h("bds-typo", { key: '3841aebc3dc3241eeb673129454e71391f66039e', variant: "fs-16", bold: bold }, this.label))));
+            }, onClick: this.onClick.bind(this) }, h("div", { key: 'a9aac775e6ebd0cc7bb6b8bb20010c1158bf7a11', class: "bds-tab__text" }, h("bds-typo", { key: '5dfe21d18234203fff44fbe5d8c7e78b18737aa4', variant: "fs-16", bold: bold }, this.label))));
     }
     static get is() { return "bds-tab"; }
     static get originalStyleUrls() {

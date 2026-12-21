@@ -4690,6 +4690,10 @@ export namespace Components {
          */
         "arrow"?: boolean;
         /**
+          * @deprecated Use loading instead. Legacy alias of loading kept from bds-button. Use only while migrating; pair with nothing; avoid in new code: true also shows the spinner and blocks uaiClick.
+         */
+        "bdsLoading"?: boolean;
+        /**
           * @deprecated The spinner follows the button variant and color. This prop has no effect.
          */
         "bdsLoadingColor"?: colorsVariants;
@@ -4703,7 +4707,7 @@ export namespace Components {
          */
         "block"?: boolean;
         /**
-          * Color of the button. Can be one of: 'primary', 'content', 'negative', 'positive'.
+          * Color of the button. Can be one of: 'primary' (default), 'content', 'negative', 'positive'. When it is not set, a legacy variant defines the color; any color set as attribute or property wins over it.
           * @default 'primary'
          */
         "color"?: UaiButtonColor;
@@ -4795,7 +4799,7 @@ export namespace Components {
          */
         "setVariant": (variant: UaiButtonVariant) => Promise<void>;
         /**
-          * Size of the button. Can be one of: 'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`).
+          * Size of the button. Can be one of: 'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`). The legacy bds-button values are deprecated and still accepted with a warning: 'tall' renders 'large' and 'standard' renders 'medium'.
           * @default 'medium'
          */
         "size"?: UaiButtonSize;
@@ -4815,7 +4819,7 @@ export namespace Components {
          */
         "typeIcon": UaiButtonIconType;
         /**
-          * Visual style of the button. Can be one of: 'solid', 'outline', 'text'.
+          * Visual style of the button. Can be one of: 'solid', 'outline', 'text'. The legacy bds-button values are deprecated and still accepted with a warning, mapped to their current pair: 'primary' (solid primary), 'secondary' and 'secondary--white' (outline content), 'tertiary' and 'ghost' (text content), 'delete' (solid negative), 'dashed' (outline content) and 'facebook' (outline). An explicit color wins over the mapped one.
           * @default 'solid'
          */
         "variant"?: UaiButtonVariant;
@@ -5710,7 +5714,7 @@ export namespace Components {
      */
     interface UaiIcon {
         /**
-          * Accessible name. Set it when the icon conveys meaning on its own. Without it, the icon is decorative and hidden from assistive technology.
+          * Accessible name, written on the host (`role="img"`) also when set as a property. Use it when the icon conveys meaning on its own; pair with an icon that is not next to the same text. Avoid it on decorative icons: without it (or blank), the icon gets `aria-hidden="true"`.
           * @default null
          */
         "ariaLabel": string;
@@ -7065,7 +7069,8 @@ export namespace Components {
      * One row of a uai-list: text with optional avatar or icon, chips, action buttons and a checkbox, radio or
      * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
      * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
-     * role; Enter and Space do the same as a click.
+     * role; Enter and Space do the same as a click, so a click handler on the row also runs from the keyboard. On a
+     * clickable row the button is a layer over the row, so the action buttons and the action-area slot stay outside it.
      * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
      * the DOM for screen readers and in the title attribute for a native tooltip.
      */
@@ -7106,7 +7111,7 @@ export namespace Components {
          */
         "chips": string | string[];
         /**
-          * Shows the hover and pressed states and makes the row focusable. Use when the row does something on click; pair with a click handler. Controls are always clickable.
+          * Shows the hover and pressed states and makes the row a button: focusable, and Enter and Space fire a click on it. Use when the row does something on click; pair with a click handler. Controls are always clickable.
           * @default false
          */
         "clickable"?: boolean;
@@ -7630,6 +7635,11 @@ export namespace Components {
          */
         "total"?: number;
     }
+    /**
+     * Surface that groups content on the page, with an optional elevation, border and background. Use as the base of
+     * panels and sections; pair with uai-card when the content has a heading, actions or a footer; avoid nesting papers
+     * to build hierarchy.
+     */
     interface UaiPaper {
         /**
           * Prop for set the background color.
@@ -8096,10 +8106,10 @@ export namespace Components {
          */
         "open": () => Promise<void>;
         /**
-          * Options as an array of { value, label, icon?, disabled? }. Use for dynamic lists; takes precedence over uai-select-option children; avoid JSON strings.
+          * Options as an array of { value, label, icon?, disabled? } or, in HTML, a JSON array (options='[{"value": "1", "label": "Um"}]'). Use for dynamic lists; takes precedence over uai-select-option children. Pair with value. Avoid invalid JSON: it warns in the console and falls back to the children.
           * @default null
          */
-        "options"?: UaiSelectOptionData[];
+        "options"?: UaiSelectOptionData[] | string;
         /**
           * Text shown while no option is chosen. Use a short prompt such as "Selecione"; avoid repeating the label.
           * @default ''
@@ -8407,7 +8417,7 @@ export namespace Components {
          */
         "min"?: number;
         /**
-          * Form field name applied to the underlying native range input(s). Use when submitting slider values inside an HTML form. Pair with standard form controls. Avoid duplicating names across unrelated sliders in the same form.
+          * Name of the value in the submitted form data: the slider joins the parent form (form-associated). Use when submitting the slider inside an HTML form; fill and no-linear submit the current value as one entry (the step index with dataMarkers), range submits two entries under the same name, start then end (read them with formData.getAll(name)). A form reset restores the initial value and a disabled fieldset disables it. Pair with standard form controls. Avoid duplicating names across unrelated sliders in the same form.
          */
         "name"?: string;
         /**
@@ -9309,6 +9319,11 @@ export namespace Components {
      * Use for brief hints; pair with UaiThemeProvider; avoid essential information or interactive content.
      * The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
      * wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
+     * The trigger in the slot (each slotted element or its first focusable descendant, skipping the light DOM of shadow
+     * hosts) is described by the tooltip text: the component keeps a hidden copy of the text in its light DOM
+     * and adds its id to the trigger's `aria-describedby` (an id does not cross a shadow root). When the trigger is a
+     * component (a uai-button), the element that gets the focus inside its shadow root gets the description through
+     * `ariaDescribedByElements`. Other elements that get the focus in the slot are not described.
      */
     interface UaiTooltip {
         /**
@@ -12350,7 +12365,8 @@ declare global {
      * One row of a uai-list: text with optional avatar or icon, chips, action buttons and a checkbox, radio or
      * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
      * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
-     * role; Enter and Space do the same as a click.
+     * role; Enter and Space do the same as a click, so a click handler on the row also runs from the keyboard. On a
+     * clickable row the button is a layer over the row, so the action buttons and the action-area slot stay outside it.
      * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
      * the DOM for screen readers and in the title attribute for a native tooltip.
      */
@@ -12566,6 +12582,11 @@ declare global {
         prototype: HTMLUaiPaginationElement;
         new (): HTMLUaiPaginationElement;
     };
+    /**
+     * Surface that groups content on the page, with an optional elevation, border and background. Use as the base of
+     * panels and sections; pair with uai-card when the content has a heading, actions or a footer; avoid nesting papers
+     * to build hierarchy.
+     */
     interface HTMLUaiPaperElement extends Components.UaiPaper, HTMLStencilElement {
     }
     var HTMLUaiPaperElement: {
@@ -13067,6 +13088,11 @@ declare global {
      * Use for brief hints; pair with UaiThemeProvider; avoid essential information or interactive content.
      * The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
      * wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
+     * The trigger in the slot (each slotted element or its first focusable descendant, skipping the light DOM of shadow
+     * hosts) is described by the tooltip text: the component keeps a hidden copy of the text in its light DOM
+     * and adds its id to the trigger's `aria-describedby` (an id does not cross a shadow root). When the trigger is a
+     * component (a uai-button), the element that gets the focus inside its shadow root gets the description through
+     * `ariaDescribedByElements`. Other elements that get the focus in the slot are not described.
      */
     interface HTMLUaiTooltipElement extends Components.UaiTooltip, HTMLStencilElement {
     }
@@ -17981,6 +18007,10 @@ declare namespace LocalJSX {
          */
         "arrow"?: boolean;
         /**
+          * @deprecated Use loading instead. Legacy alias of loading kept from bds-button. Use only while migrating; pair with nothing; avoid in new code: true also shows the spinner and blocks uaiClick.
+         */
+        "bdsLoading"?: boolean;
+        /**
           * @deprecated The spinner follows the button variant and color. This prop has no effect.
          */
         "bdsLoadingColor"?: colorsVariants;
@@ -17994,7 +18024,7 @@ declare namespace LocalJSX {
          */
         "block"?: boolean;
         /**
-          * Color of the button. Can be one of: 'primary', 'content', 'negative', 'positive'.
+          * Color of the button. Can be one of: 'primary' (default), 'content', 'negative', 'positive'. When it is not set, a legacy variant defines the color; any color set as attribute or property wins over it.
           * @default 'primary'
          */
         "color"?: UaiButtonColor;
@@ -18062,7 +18092,7 @@ declare namespace LocalJSX {
          */
         "rel"?: string;
         /**
-          * Size of the button. Can be one of: 'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`).
+          * Size of the button. Can be one of: 'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`). The legacy bds-button values are deprecated and still accepted with a warning: 'tall' renders 'large' and 'standard' renders 'medium'.
           * @default 'medium'
          */
         "size"?: UaiButtonSize;
@@ -18082,7 +18112,7 @@ declare namespace LocalJSX {
          */
         "typeIcon"?: UaiButtonIconType;
         /**
-          * Visual style of the button. Can be one of: 'solid', 'outline', 'text'.
+          * Visual style of the button. Can be one of: 'solid', 'outline', 'text'. The legacy bds-button values are deprecated and still accepted with a warning, mapped to their current pair: 'primary' (solid primary), 'secondary' and 'secondary--white' (outline content), 'tertiary' and 'ghost' (text content), 'delete' (solid negative), 'dashed' (outline content) and 'facebook' (outline). An explicit color wins over the mapped one.
           * @default 'solid'
          */
         "variant"?: UaiButtonVariant;
@@ -18997,7 +19027,7 @@ declare namespace LocalJSX {
      */
     interface UaiIcon {
         /**
-          * Accessible name. Set it when the icon conveys meaning on its own. Without it, the icon is decorative and hidden from assistive technology.
+          * Accessible name, written on the host (`role="img"`) also when set as a property. Use it when the icon conveys meaning on its own; pair with an icon that is not next to the same text. Avoid it on decorative icons: without it (or blank), the icon gets `aria-hidden="true"`.
           * @default null
          */
         "ariaLabel"?: string;
@@ -20412,7 +20442,8 @@ declare namespace LocalJSX {
      * One row of a uai-list: text with optional avatar or icon, chips, action buttons and a checkbox, radio or
      * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
      * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
-     * role; Enter and Space do the same as a click.
+     * role; Enter and Space do the same as a click, so a click handler on the row also runs from the keyboard. On a
+     * clickable row the button is a layer over the row, so the action buttons and the action-area slot stay outside it.
      * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
      * the DOM for screen readers and in the title attribute for a native tooltip.
      */
@@ -20453,7 +20484,7 @@ declare namespace LocalJSX {
          */
         "chips"?: string | string[];
         /**
-          * Shows the hover and pressed states and makes the row focusable. Use when the row does something on click; pair with a click handler. Controls are always clickable.
+          * Shows the hover and pressed states and makes the row a button: focusable, and Enter and Space fire a click on it. Use when the row does something on click; pair with a click handler. Controls are always clickable.
           * @default false
          */
         "clickable"?: boolean;
@@ -20993,6 +21024,11 @@ declare namespace LocalJSX {
          */
         "total"?: number;
     }
+    /**
+     * Surface that groups content on the page, with an optional elevation, border and background. Use as the base of
+     * panels and sections; pair with uai-card when the content has a heading, actions or a footer; avoid nesting papers
+     * to build hierarchy.
+     */
     interface UaiPaper {
         /**
           * Prop for set the background color.
@@ -21475,10 +21511,10 @@ declare namespace LocalJSX {
          */
         "onUaiFocus"?: (event: UaiSelectCustomEvent<void>) => void;
         /**
-          * Options as an array of { value, label, icon?, disabled? }. Use for dynamic lists; takes precedence over uai-select-option children; avoid JSON strings.
+          * Options as an array of { value, label, icon?, disabled? } or, in HTML, a JSON array (options='[{"value": "1", "label": "Um"}]'). Use for dynamic lists; takes precedence over uai-select-option children. Pair with value. Avoid invalid JSON: it warns in the console and falls back to the children.
           * @default null
          */
-        "options"?: UaiSelectOptionData[];
+        "options"?: UaiSelectOptionData[] | string;
         /**
           * Text shown while no option is chosen. Use a short prompt such as "Selecione"; avoid repeating the label.
           * @default ''
@@ -21764,6 +21800,10 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * Visible title shown on the left side of the optional header row. Use a short noun phrase naming the controlled parameter. Pair with showHeader={true}. Avoid omitting an accessible label when showHeader is false.
           * @default ''
          */
@@ -21794,11 +21834,11 @@ declare namespace LocalJSX {
          */
         "min"?: number;
         /**
-          * Form field name applied to the underlying native range input(s). Use when submitting slider values inside an HTML form. Pair with standard form controls. Avoid duplicating names across unrelated sliders in the same form.
+          * Name of the value in the submitted form data: the slider joins the parent form (form-associated). Use when submitting the slider inside an HTML form; fill and no-linear submit the current value as one entry (the step index with dataMarkers), range submits two entries under the same name, start then end (read them with formData.getAll(name)). A form reset restores the initial value and a disabled fieldset disables it. Pair with standard form controls. Avoid duplicating names across unrelated sliders in the same form.
          */
         "name"?: string;
         /**
-          * Emitted whenever the slider value changes via pointer or keyboard interaction. Use to update controlled state; preserves StepOption payloads when dataMarkers or numeric steps match bds-slider behavior. Pair with value for controlled usage. Avoid mutating the emitted detail object in place.
+          * Emitted whenever the slider value changes via pointer, keyboard or form reset. Use to update controlled state. The detail keeps one shape per type: fill and no-linear always emit a StepOption ({ value: step index, name: value as text, tooltip? }, the dataMarkers item when dataMarkers is set), like bds-slider; range always emits a [start, end] tuple of numbers. Numbers are rounded to the precision of step. Pair with value for controlled usage. Avoid mutating the emitted detail object in place.
          */
         "onUaiChange"?: (event: UaiSliderCustomEvent<UaiSliderChangeDetail>) => void;
         /**
@@ -22722,6 +22762,11 @@ declare namespace LocalJSX {
      * Use for brief hints; pair with UaiThemeProvider; avoid essential information or interactive content.
      * The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
      * wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
+     * The trigger in the slot (each slotted element or its first focusable descendant, skipping the light DOM of shadow
+     * hosts) is described by the tooltip text: the component keeps a hidden copy of the text in its light DOM
+     * and adds its id to the trigger's `aria-describedby` (an id does not cross a shadow root). When the trigger is a
+     * component (a uai-button), the element that gets the focus inside its shadow root gets the description through
+     * `ariaDescribedByElements`. Other elements that get the focus in the slot are not described.
      */
     interface UaiTooltip {
         /**
@@ -23947,6 +23992,7 @@ declare namespace LocalJSX {
         "iconTheme": UaiButtonIconTheme;
         "typeIcon": UaiButtonIconType;
         "loading": boolean;
+        "bdsLoading": boolean;
         "bdsLoadingVariant": LoadingSpinnerVariant;
         "bdsLoadingColor": colorsVariants;
         "ariaLabel": string;
@@ -24591,6 +24637,7 @@ declare namespace LocalJSX {
     interface UaiSelectAttributes {
         "name": string;
         "value": string;
+        "options": UaiSelectOptionData[] | string;
         "label": string;
         "placeholder": string;
         "icon": string;
@@ -25691,7 +25738,8 @@ declare module "@stencil/core" {
              * One row of a uai-list: text with optional avatar or icon, chips, action buttons and a checkbox, radio or
              * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
              * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
-             * role; Enter and Space do the same as a click.
+             * role; Enter and Space do the same as a click, so a click handler on the row also runs from the keyboard. On a
+             * clickable row the button is a layer over the row, so the action buttons and the action-area slot stay outside it.
              * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
              * the DOM for screen readers and in the title attribute for a native tooltip.
              */
@@ -25765,6 +25813,11 @@ declare module "@stencil/core" {
              * UaiThemeProvider.
              */
             "uai-pagination": LocalJSX.IntrinsicElements["uai-pagination"] & JSXBase.HTMLAttributes<HTMLUaiPaginationElement>;
+            /**
+             * Surface that groups content on the page, with an optional elevation, border and background. Use as the base of
+             * panels and sections; pair with uai-card when the content has a heading, actions or a footer; avoid nesting papers
+             * to build hierarchy.
+             */
             "uai-paper": LocalJSX.IntrinsicElements["uai-paper"] & JSXBase.HTMLAttributes<HTMLUaiPaperElement>;
             /**
              * Horizontal progress indicator with safe bounds and accessible `progressbar` semantics.
@@ -25927,6 +25980,11 @@ declare module "@stencil/core" {
              * Use for brief hints; pair with UaiThemeProvider; avoid essential information or interactive content.
              * The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
              * wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
+             * The trigger in the slot (each slotted element or its first focusable descendant, skipping the light DOM of shadow
+             * hosts) is described by the tooltip text: the component keeps a hidden copy of the text in its light DOM
+             * and adds its id to the trigger's `aria-describedby` (an id does not cross a shadow root). When the trigger is a
+             * component (a uai-button), the element that gets the focus inside its shadow root gets the description through
+             * `ariaDescribedByElements`. Other elements that get the focus in the slot are not described.
              */
             "uai-tooltip": LocalJSX.IntrinsicElements["uai-tooltip"] & JSXBase.HTMLAttributes<HTMLUaiTooltipElement>;
             /**

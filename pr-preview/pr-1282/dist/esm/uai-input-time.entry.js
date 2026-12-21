@@ -1,6 +1,7 @@
 import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
+import { b as warnOnce, w as warnLegacyValue } from './deprecation-DMB5IRbp.js';
 import { U as UaiFormControl } from './uai-form-control-BkRP7pRQ.js';
-import { U as UaiOverlay } from './uai-overlay-bjQqTWyB.js';
+import { U as UaiOverlay } from './uai-overlay-BxJGFA6I.js';
 
 const TIME = /^([01]\d|2[0-3]):([0-5]\d)$/;
 const LOCALES = {
@@ -70,6 +71,7 @@ function pad(value) {
 
 const uaiInputTimeCss = () => `:host{--input-height:var(--uai-control-height-medium, 2.5rem);--input-background:var(--uai-surface-paper, #ffffff);--input-border:var(--uai-border-input, #adb4b8);--input-content:var(--uai-content-primary, #242729);--input-label:var(--uai-content-primary, #242729);--input-message:var(--uai-content-secondary, #5f676d);--input-feedback:var(--input-content);--input-halo:color-mix(     in srgb,     var(--uai-border-ring, #242729) calc(var(--uai-opacity-focus-ring, 0.3) * 100%),     transparent   );display:block;width:var(--uai-input-time-width, 100%)}:host(.uai-input-time--size-short){--input-height:var(--uai-control-height-short, 2rem)}:host(.uai-input-time--danger){--input-border:var(--uai-feedback-error, #b91c1c);--input-label:var(--uai-feedback-error, #b91c1c);--input-message:var(--uai-feedback-error, #b91c1c);--input-feedback:var(--uai-feedback-error, #b91c1c)}:host(.uai-input-time--success){--input-border:var(--uai-feedback-success, #047857);--input-message:var(--uai-feedback-success, #047857);--input-feedback:var(--uai-feedback-success, #047857)}:host(.uai-input-time--disabled){--input-background:var(--uai-surface-muted, #f2f3f3);--input-border:var(--uai-border-default, #e4e6e7);--input-content:var(--uai-content-disabled, #848e94);--input-label:var(--uai-content-disabled, #848e94);--input-message:var(--uai-content-disabled, #848e94);--input-feedback:var(--uai-content-disabled, #848e94)}.input{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:var(--uai-spacing-2xs, 0.25rem)}.input__label,.input__message{--uai-typo-color:currentColor}.input__label{padding:0 var(--uai-spacing-xs, 0.5rem);color:var(--input-label)}.input__message{padding:0 var(--uai-spacing-xs, 0.5rem);color:var(--input-message)}.input__control{display:-ms-flexbox;display:flex;-webkit-box-sizing:border-box;box-sizing:border-box;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem);height:var(--input-height);position:relative;padding:0 var(--uai-spacing-xs, 0.5rem);border:var(--uai-border-width-default, 1px) solid var(--input-border);border-radius:var(--uai-radius-lg, 0.75rem);background-color:var(--input-background);color:var(--input-content);cursor:text;-webkit-transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.input__control{-webkit-transition:none;transition:none}}.input__control:focus-within{--input-border:var(--uai-border-ring, #242729);-webkit-box-shadow:0 0 0 var(--uai-border-width-thick, 2px) var(--input-halo);box-shadow:0 0 0 var(--uai-border-width-thick, 2px) var(--input-halo)}@media (forced-colors: active){.input__control:focus-within{-webkit-box-shadow:none;box-shadow:none;outline:var(--uai-border-width-thick, 2px) solid CanvasText}}:host(:not(.uai-input-time--disabled):not(.uai-input-time--readonly):not(.uai-input-time--danger):not(.uai-input-time--success)) .input__control:hover:not(:focus-within){--input-border:var(--uai-content-secondary, #5f676d)}:host(.uai-input-time--disabled) .input__control{cursor:not-allowed}.input__icon{-ms-flex:none;flex:none;color:var(--input-content)}.input__feedback{-ms-flex:none;flex:none;color:var(--input-feedback)}.input__field{display:-ms-flexbox;display:flex;-ms-flex:1 1 auto;flex:1 1 auto;-ms-flex-align:center;align-items:center;min-width:0;height:100%}.input__native{-ms-flex:1 1 auto;flex:1 1 auto;-webkit-box-sizing:border-box;box-sizing:border-box;min-width:0;height:100%;margin:0;padding:0;border:0;outline:none;background:transparent;color:inherit;font-family:var(--uai-font-family-sans, Figtree), sans-serif;font-size:var(--uai-body-base-font-size, 0.875rem);font-weight:var(--uai-font-weight-regular, 400);line-height:var(--uai-body-base-line-height, 1.375rem);text-overflow:ellipsis;-webkit-appearance:none;-moz-appearance:none;appearance:none}.input__native::-webkit-input-placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.input__native::-moz-placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.input__native:-ms-input-placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.input__native::-ms-input-placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.input__native::placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.input__native:disabled{cursor:not-allowed;opacity:1;-webkit-text-fill-color:currentColor}.input__native:disabled::-webkit-input-placeholder{color:var(--uai-content-disabled, #848e94)}.input__native:disabled::-moz-placeholder{color:var(--uai-content-disabled, #848e94)}.input__native:disabled:-ms-input-placeholder{color:var(--uai-content-disabled, #848e94)}.input__native:disabled::-ms-input-placeholder{color:var(--uai-content-disabled, #848e94)}.input__native:disabled::placeholder{color:var(--uai-content-disabled, #848e94)}.clock{display:-ms-inline-flexbox;display:inline-flex;-ms-flex:none;flex:none;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;margin:0;padding:var(--uai-spacing-2xs, 0.25rem);border:0;border-radius:var(--uai-radius-md, 0.5rem);background:transparent;color:var(--input-content);cursor:pointer;-webkit-transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.clock{-webkit-transition:none;transition:none}}.clock:focus-visible{outline:var(--uai-border-width-thick, 2px) solid var(--uai-border-ring, #242729);outline-offset:var(--uai-spacing-3xs, 0.125rem)}.clock:hover:not(:disabled){background:var(--uai-overlay-hover, rgba(0, 0, 0, 0.08))}.clock:disabled{cursor:not-allowed}@media (forced-colors: active){.clock{border:var(--uai-border-width-default, 1px) solid ButtonText}}:host(.uai-input-time--open) .input__control{--input-border:var(--uai-border-ring, #242729);-webkit-box-shadow:0 0 0 var(--uai-border-width-thick, 2px) var(--input-halo);box-shadow:0 0 0 var(--uai-border-width-thick, 2px) var(--input-halo)}@-webkit-keyframes uai-calendar-from-next{from{opacity:0;-webkit-transform:translateX(var(--uai-spacing-lg, 1.5rem));transform:translateX(var(--uai-spacing-lg, 1.5rem))}}@keyframes uai-calendar-from-next{from{opacity:0;-webkit-transform:translateX(var(--uai-spacing-lg, 1.5rem));transform:translateX(var(--uai-spacing-lg, 1.5rem))}}@-webkit-keyframes uai-calendar-from-previous{from{opacity:0;-webkit-transform:translateX(calc(-1 * var(--uai-spacing-lg, 1.5rem)));transform:translateX(calc(-1 * var(--uai-spacing-lg, 1.5rem)))}}@keyframes uai-calendar-from-previous{from{opacity:0;-webkit-transform:translateX(calc(-1 * var(--uai-spacing-lg, 1.5rem)));transform:translateX(calc(-1 * var(--uai-spacing-lg, 1.5rem)))}}@-webkit-keyframes uai-calendar-view{from{opacity:0;-webkit-transform:scale(0.96);transform:scale(0.96)}}@keyframes uai-calendar-view{from{opacity:0;-webkit-transform:scale(0.96);transform:scale(0.96)}}@-webkit-keyframes uai-calendar-pick{from{-webkit-transform:scale(0.8);transform:scale(0.8)}}@keyframes uai-calendar-pick{from{-webkit-transform:scale(0.8);transform:scale(0.8)}}.panel{--uai-overlay-gap:var(--uai-spacing-2xs, 0.25rem);--uai-overlay-margin:var(--uai-spacing-xs, 0.5rem);position:fixed;inset:auto;-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0;border:0;overflow:auto;background:transparent;color:inherit;opacity:0;-webkit-transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), display var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, overlay var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete;transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), display var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, overlay var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete}.panel:not(.uai-overlay--open){display:none}.panel.uai-overlay--open{opacity:1}@starting-style{.panel.uai-overlay--open{opacity:0}}@media (prefers-reduced-motion: reduce){.panel{-webkit-transition:none;transition:none}}.panel{display:-ms-flexbox;display:flex;gap:var(--uai-spacing-2xs, 0.25rem);max-height:calc(6 * var(--uai-control-height-medium, 2.5rem));padding:var(--uai-spacing-xs, 0.5rem);border:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);border-radius:var(--uai-radius-lg, 0.75rem);background:var(--uai-surface-paper, #ffffff);-webkit-box-shadow:var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16));box-shadow:var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16));color:var(--uai-content-primary, #242729);overflow-x:hidden;-webkit-transform:scale(0.8);transform:scale(0.8);-webkit-transform-origin:top left;transform-origin:top left;-webkit-transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), display var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, overlay var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, -webkit-transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), display var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, overlay var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, -webkit-transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), display var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, overlay var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete;transition:opacity var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), display var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, overlay var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) allow-discrete, -webkit-transform var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}.panel[data-align=end]{-webkit-transform-origin:top right;transform-origin:top right}.panel[data-side=top]{-webkit-transform-origin:bottom left;transform-origin:bottom left}.panel[data-side=top][data-align=end]{-webkit-transform-origin:bottom right;transform-origin:bottom right}.panel.uai-overlay--open{-webkit-transform:none;transform:none}@starting-style{.panel.uai-overlay--open{-webkit-transform:scale(0.8);transform:scale(0.8)}}@media (prefers-reduced-motion: reduce){.panel{-webkit-transform:none;transform:none;-webkit-transition:none;transition:none}}@media (forced-colors: active){.panel{border-color:CanvasText}}.column{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:var(--uai-spacing-2xs, 0.25rem);margin:0;padding:0;overflow-y:auto;list-style:none;scrollbar-width:thin}.column+.column{padding-left:var(--uai-spacing-2xs, 0.25rem);border-left:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7)}.option{--uai-typo-color:currentColor;display:-ms-flexbox;display:flex;-ms-flex:none;flex:none;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;min-width:var(--uai-control-height-medium, 2.5rem);padding:var(--uai-spacing-2xs, 0.25rem) var(--uai-spacing-xs, 0.5rem);border-radius:var(--uai-radius-md, 0.5rem);cursor:pointer;-webkit-transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.option{-webkit-transition:none;transition:none}}.option:hover:not(.option--disabled){background:var(--uai-overlay-hover, rgba(0, 0, 0, 0.08))}.option[aria-selected=true]{background:var(--uai-overlay-selected, rgba(0, 0, 0, 0.06));-webkit-animation:uai-calendar-pick var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));animation:uai-calendar-pick var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.option[aria-selected=true]{-webkit-animation:none;animation:none}}.option--active{-webkit-box-shadow:inset 0 0 0 var(--uai-border-width-thick, 2px) var(--uai-border-ring, #242729);box-shadow:inset 0 0 0 var(--uai-border-width-thick, 2px) var(--uai-border-ring, #242729)}.option--disabled{color:var(--uai-content-disabled, #848e94);cursor:not-allowed}@media (forced-colors: active){.option--active{outline:var(--uai-border-width-thick, 2px) solid Highlight}}`;
 
+const TAG = 'uai-input-time';
 const SIZES = ['short', 'medium'];
 const LANGUAGES = ['pt_BR', 'en_US', 'es_ES'];
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
@@ -95,6 +97,9 @@ const UaiInputTime = class {
         this.activeColumn = 'hour';
         this.activeHour = 0;
         this.activeMinute = 0;
+        // True after the arrows move through the open panel, until the person types again: only then the highlighted option
+        // is shown, exposed through aria-activedescendant and picked by Enter instead of the typed time.
+        this.navigated = false;
         this.defaultValue = '';
         this.typing = false;
         this.inputId = `uai-input-time-${++instances}`;
@@ -187,13 +192,16 @@ const UaiInputTime = class {
             }
             (_b = input.setSelectionRange) === null || _b === void 0 ? void 0 : _b.call(input, caret, caret);
             this.display = display;
+            this.navigated = false;
             this.typing = true;
             this.value = digitsToTime(digits);
             this.typing = false;
-            // While the panel is open, it follows the hour being typed.
+            // While the panel is open, it follows the hour being typed, and the nearest minute once the time is complete.
             if (this.isOpen && digits.length >= 2 && !this.hourDisabled(Number(digits.slice(0, 2)))) {
                 this.activeHour = Number(digits.slice(0, 2));
             }
+            if (this.isOpen && digits.length === 4)
+                this.activeMinute = this.nearestMinute(Number(digits.slice(2)));
             this.uaiInput.emit(event);
         };
         this.onFocus = () => {
@@ -217,11 +225,21 @@ const UaiInputTime = class {
                     ArrowUp: () => this.moveActive(-1),
                     ArrowRight: () => (this.activeColumn = 'minute'),
                     ArrowLeft: () => (this.activeColumn = 'hour'),
-                    Enter: () => this.activeColumn === 'hour' ? this.pickHour(this.activeHour) : this.pickMinute(this.activeMinute),
+                    Enter: () => {
+                        if (!this.navigated)
+                            return this.confirmTyped();
+                        if (this.activeColumn === 'hour')
+                            this.pickHour(this.activeHour);
+                        else
+                            this.pickMinute(this.activeMinute);
+                    },
                 };
                 if (keys[event.key]) {
                     event.preventDefault();
+                    const revealing = event.key.startsWith('Arrow') && !this.navigated;
                     keys[event.key]();
+                    if (revealing)
+                        this.navigated = true;
                 }
                 else if (event.key === 'Tab') {
                     this.closePanel();
@@ -336,6 +354,9 @@ const UaiInputTime = class {
                 },
             });
         }
+        if (this.label === '' && !this.ariaLabel) {
+            warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
+        }
     }
     componentDidLoad() {
         if (this.control && this.panel) {
@@ -381,16 +402,20 @@ const UaiInputTime = class {
     get languageValue() {
         if (LANGUAGES.includes(this.language))
             return this.language;
+        warnLegacyValue(TAG, 'language', this.language, 'pt_BR');
         return 'pt_BR';
     }
     get sizeValue() {
         if (SIZES.includes(this.size))
             return this.size;
+        warnLegacyValue(TAG, 'size', this.size, 'medium');
         return 'medium';
     }
     get minutes() {
         const step = Math.round(Number(this.minuteStep));
         const valid = step >= 1 && step <= 30 ? step : 5;
+        if (valid !== step)
+            warnLegacyValue(TAG, 'minuteStep', String(this.minuteStep), '5');
         return Array.from({ length: Math.ceil(60 / valid) }, (_, index) => index * valid);
     }
     get isDisabled() {
@@ -436,6 +461,9 @@ const UaiInputTime = class {
         this.display = time;
         this.value = time;
     }
+    nearestMinute(minute) {
+        return this.minutes.reduce((best, candidate) => Math.abs(candidate - minute) < Math.abs(best - minute) ? candidate : best);
+    }
     // The panel starts on the hour and minute of the value, or on the first ones it can offer.
     openPanel() {
         var _a, _b;
@@ -443,12 +471,12 @@ const UaiInputTime = class {
             return;
         const [hour, minute] = isTime(this.value) ? this.value.split(':').map(Number) : [null, null];
         this.activeHour = (_a = hour !== null && hour !== void 0 ? hour : HOURS.find((candidate) => !this.hourDisabled(candidate))) !== null && _a !== void 0 ? _a : 0;
-        const minutes = this.minutes;
         this.activeMinute =
             minute === null
-                ? ((_b = minutes.find((candidate) => !this.minuteDisabled(candidate))) !== null && _b !== void 0 ? _b : 0)
-                : minutes.reduce((best, candidate) => (Math.abs(candidate - minute) < Math.abs(best - minute) ? candidate : best));
+                ? ((_b = this.minutes.find((candidate) => !this.minuteDisabled(candidate))) !== null && _b !== void 0 ? _b : 0)
+                : this.nearestMinute(minute);
         this.activeColumn = 'hour';
+        this.navigated = false;
         this.isOpen = true;
     }
     closePanel(reason = 'api') {
@@ -481,7 +509,16 @@ const UaiInputTime = class {
         this.closePanel();
         (_a = this.nativeInput) === null || _a === void 0 ? void 0 : _a.focus();
     }
+    // Enter without moving through the panel keeps what was typed: a complete time stays, an incomplete one shows the
+    // error. The highlighted option never replaces typed digits.
+    confirmTyped() {
+        this.closePanel();
+        this.showValidation(true);
+    }
     moveActive(step) {
+        // The first arrow on a field with no time only reveals the option the panel starts on, so it can be picked too.
+        if (!this.navigated && !isTime(this.value))
+            return;
         if (this.activeColumn === 'hour') {
             for (let hour = this.activeHour + step; hour >= 0 && hour < 24; hour += step) {
                 if (!this.hourDisabled(hour))
@@ -507,7 +544,7 @@ const UaiInputTime = class {
             return (h("li", { id: this.optionId(column, item), role: "option", part: "picker-option", "aria-selected": chosen === item ? 'true' : 'false', "aria-disabled": disabled ? 'true' : null, class: {
                     option: true,
                     'option--current': item === active,
-                    'option--active': item === active && this.activeColumn === column,
+                    'option--active': this.navigated && item === active && this.activeColumn === column,
                     'option--disabled': disabled,
                 }, onClick: () => (column === 'hour' ? this.pickHour(item) : this.pickMinute(item)) }, h("uai-typo", { variant: "body-base", tag: "span", margin: false }, pad(item))));
         })));
@@ -530,14 +567,14 @@ const UaiInputTime = class {
         const label = (_a = this.label) !== null && _a !== void 0 ? _a : locale.label;
         const panelId = `${this.inputId}-picker`;
         const activeValue = this.activeColumn === 'hour' ? this.activeHour : this.activeMinute;
-        return (h(Host, { key: '12ed4ca27dd5cdfcc1cb1bb8d1eb16c59d5e8466', "aria-disabled": disabled ? 'true' : null, class: {
+        return (h(Host, { key: 'd8388af44619908aa1176c9a09f7a582d21e9fca', "aria-disabled": disabled ? 'true' : null, class: {
                 [`uai-input-time--size-${this.sizeValue}`]: true,
                 'uai-input-time--danger': invalid,
                 'uai-input-time--success': success,
                 'uai-input-time--disabled': disabled,
                 'uai-input-time--readonly': this.readonly && !disabled,
                 'uai-input-time--open': this.isOpen,
-            } }, h("div", { key: '288f4e1eb5d2b2f502e2a8eb89641a2c75056ad7', class: "input" }, label && (h("label", { key: '4cf96b26c1784eafcd69cc5b4d89036fb3260e34', class: "input__label", for: this.inputId }, h("uai-typo", { key: '27ebcd6589d5022a21673ab70eefe16258a7c98b', variant: "caption", bold: "semibold", tag: "span", margin: false }, label))), h("div", { key: 'aae15c792e40839757094dd6bb555e942ad11658', class: "input__control", part: "input-container", ref: (control) => (this.control = control), onClick: this.onControlClick }, this.icon && h("uai-icon", { key: 'ea52c7858396bba165e4c7acdcfe39ab5c2d5c16', class: "input__icon", name: this.icon, size: "medium" }), h("div", { key: 'b55baa84c4c3981d42df15d91ca39a58fe9b377e', class: "input__field" }, h("input", { key: '0db09089e98ae0a359893ca03bf7bfcbeab56b28', id: this.inputId, ref: (input) => (this.nativeInput = input), class: "input__native", part: "input", type: "text", role: "combobox", inputMode: "numeric", autocomplete: "off", maxLength: 5, value: this.display, placeholder: (_b = this.placeholder) !== null && _b !== void 0 ? _b : 'hh:mm', required: this.required, readOnly: this.readonly, disabled: disabled, "aria-label": this.ariaLabel || null, "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": panelId, "aria-activedescendant": this.isOpen ? this.optionId(this.activeColumn, activeValue) : null, "aria-invalid": invalid ? 'true' : null, "aria-describedby": message ? `${this.inputId}-message` : null, "data-test": this.dataTest, onInput: this.onInput, onClick: this.onInputClick, onFocus: this.onFocus, onBlur: this.onBlur, onKeyDown: this.onKeyDown })), invalid && h("uai-icon", { key: '48b4e1264371f32e5ee8ca688824b61867ba14d5', class: "input__feedback", name: "error", theme: "outline", size: "medium" }), success && h("uai-icon", { key: '92869307ee19781805a31439cd6b957ece97fa4f', class: "input__feedback", name: "checkball", theme: "solid", size: "medium" }), !this.readonly && (h("button", { key: '4d7069a6aa620cd20ebc7da69d9a291e4ffb5912', type: "button", class: "clock", part: "picker-button", "aria-label": locale.picker, "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": panelId, disabled: disabled, onClick: this.onButtonClick }, h("uai-icon", { key: '7d0ff996883f01244799b2540c19e4b2796f4766', name: "clock", size: "medium" }))), h("slot", { key: '84e4339f6ba4cf1073754d16c7496fab463c4164', name: "input-right" })), message && (h("div", { key: '222d260cea1da370d771bdda00b64fc442b51fbb', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, h("uai-typo", { key: '0e8c4d8f21795dac795a592502b9cdc08cfcac1a', variant: "caption", tag: "span", margin: false }, message)))), h("div", { key: '9aae4bd800d4e5bcb22e1e773da61eef2c780d48', id: panelId, ref: (panel) => (this.panel = panel), class: "panel", part: "picker", role: "group", "aria-label": locale.picker, onPointerDown: (event) => event.preventDefault() }, this.isOpen && this.renderColumn('hour', locale.hours, HOURS), this.isOpen && this.renderColumn('minute', locale.minutes, this.minutes))));
+            } }, h("div", { key: '526eac6dc92fbbe67ead87d439b1c5bf1113a508', class: "input" }, label && (h("label", { key: '62e3011cc3d1491c0ea5d93b53301fe4b0267d39', class: "input__label", for: this.inputId }, h("uai-typo", { key: 'dd4558dbaa564d85b5f4e5bb7f280cff56d972ee', variant: "caption", bold: "semibold", tag: "span", margin: false }, label))), h("div", { key: '1038262e9d8922b4abc1f6627bc6145283c660f9', class: "input__control", part: "input-container", ref: (control) => (this.control = control), onClick: this.onControlClick }, this.icon && h("uai-icon", { key: '2bd9a8122a20dd1286dcf0059a0d341935a89577', class: "input__icon", name: this.icon, size: "medium" }), h("div", { key: '8fbdba3efab984805cde059237ce9d01c1bdb77c', class: "input__field" }, h("input", { key: '3e162b46076e17ed2a12955b78ce110a8b1df953', id: this.inputId, ref: (input) => (this.nativeInput = input), class: "input__native", part: "input", type: "text", role: "combobox", inputMode: "numeric", autocomplete: "off", maxLength: 5, value: this.display, placeholder: (_b = this.placeholder) !== null && _b !== void 0 ? _b : 'hh:mm', required: this.required, readOnly: this.readonly, disabled: disabled, "aria-label": this.ariaLabel || null, "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": panelId, "aria-activedescendant": this.isOpen && this.navigated ? this.optionId(this.activeColumn, activeValue) : null, "aria-invalid": invalid ? 'true' : null, "aria-describedby": message ? `${this.inputId}-message` : null, "data-test": this.dataTest, onInput: this.onInput, onClick: this.onInputClick, onFocus: this.onFocus, onBlur: this.onBlur, onKeyDown: this.onKeyDown })), invalid && h("uai-icon", { key: 'b7ab94d2a854dde3617970ed59fbfe0c4f3ae0db', class: "input__feedback", name: "error", theme: "outline", size: "medium" }), success && h("uai-icon", { key: 'df6a17b40cb24102ddaaf47f17a8123b0b45e892', class: "input__feedback", name: "checkball", theme: "solid", size: "medium" }), !this.readonly && (h("button", { key: 'db43335b82e36a88c5d9034beea227b66d0571f2', type: "button", class: "clock", part: "picker-button", "aria-label": locale.picker, "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": panelId, disabled: disabled, onClick: this.onButtonClick }, h("uai-icon", { key: 'df03bd4100904856df293e675169d26bd5374edd', name: "clock", size: "medium" }))), h("slot", { key: '7eec2f83e1096206f1c5610346654aae58a00639', name: "input-right" })), message && (h("div", { key: 'c09e98e9ccabfd0d496ac10c32505d65e79f9c01', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, h("uai-typo", { key: 'd89f77935a5aa26500f9edb94c7b046877d33f13', variant: "caption", tag: "span", margin: false }, message)))), h("div", { key: '1ad37fabc28eea4080ba8535a978966bd6e42fbb', id: panelId, ref: (panel) => (this.panel = panel), class: "panel", part: "picker", role: "group", "aria-label": locale.picker, onPointerDown: (event) => event.preventDefault() }, this.isOpen && this.renderColumn('hour', locale.hours, HOURS), this.isOpen && this.renderColumn('minute', locale.minutes, this.minutes))));
     }
     static get delegatesFocus() { return true; }
     static get formAssociated() { return true; }

@@ -130,7 +130,7 @@ const UaiNavTree = class {
         const open = this.isOpen && this.navTreeChild;
         // Without a uai-nav-tree-group (the legacy use), the root node is the tree itself.
         const standalone = !this.itemsGroup;
-        return (index.h(index.Host, { key: 'd3b6c4d9bde2324fa53504e8c87f05f07a2c2829', role: standalone ? 'tree' : undefined, "aria-label": standalone ? this.text : undefined, class: { 'icon-only': this.compact } }, index.h(uaiNavTreeKeyboard.NavTreeNode, { key: 'b43315135ecfcee80233ebb972cf403af1a9db78', level: "tree", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen, selected: this.selected, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, hasHeaderContent: Array.from(this.element.children).some((child) => child.getAttribute('slot') === 'header-content'), href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => uaiNavTreeKeyboard.syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (index.h("div", { key: '5d07751ec5dfb3f29ce1a07cd4af37bb3a0084d5', class: {
+        return (index.h(index.Host, { key: '7ebec9ccc827187598de761988ff8dfcbebb439a', role: standalone ? 'tree' : undefined, "aria-label": standalone ? this.text : undefined, class: { 'icon-only': this.compact } }, index.h(uaiNavTreeKeyboard.NavTreeNode, { key: '077355689edca3c29cac07f8f2ef962188cbb007', level: "tree", text: this.text, secondaryText: this.secondaryText, icon: this.icon, isOpen: this.isOpen, selected: this.selected, loading: this.loading, disable: this.disable, hasChildren: this.navTreeChild, hasSubpanel: this.hasSubpanel, iconOnly: this.compact, hasHeaderContent: Array.from(this.element.children).some((child) => child.getAttribute('slot') === 'header-content'), href: this.href, target: this.target, dataTest: this.dataTest, onActivate: this.handler, onKeyDown: this.handleKeyDown, onFocus: () => uaiNavTreeKeyboard.syncTabStops(this.element, this.element), headerRef: (element) => (this.headerEl = element) }, this.navTreeChild && (index.h("div", { key: '836f50d9899b65f50ae1cc28ea3a4e45b2400096', class: {
                 children: true,
                 'children--open': open,
                 'children--settled': open && this.settled,
@@ -138,7 +138,7 @@ const UaiNavTree = class {
             }, role: "group", inert: !open, onTransitionEnd: (event) => {
                 if (event.target === event.currentTarget && event.propertyName === 'grid-template-rows')
                     this.settled = open;
-            } }, index.h("div", { key: 'b356eda0c91aadbef112a72d85f23e95fb604d1a', class: "children__inner" }, index.h("slot", { key: '42c81414440ee16af8ac6dab0660e665dc180393' })))))));
+            } }, index.h("div", { key: 'e3382aac14baec0ea252410dc497e5813ea9747a', class: "children__inner" }, index.h("slot", { key: 'ed53fc61c2736d1c43687d322e82e922204caed7' })))))));
     }
     get element() { return index.getElement(this); }
     static get watchers() { return {

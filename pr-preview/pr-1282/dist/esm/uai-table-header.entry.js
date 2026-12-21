@@ -7,7 +7,7 @@ const UaiTableHeader = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h(Host, { key: 'e6b9fa49d8d0df3566706438d3c0d553999e06a8', role: "rowgroup" }, h("slot", { key: '2b756d4928a4f2f4714076bf43885f23fa7ebb9a' })));
+        return (h(Host, { key: 'ab67ccfdfdf6a8df346f24d8e3dcf53038cfcc4f', role: "rowgroup" }, h("slot", { key: '3f66025c688a4ded6e2a8332ec21343e12a9d29f' })));
     }
 };
 UaiTableHeader.style = uaiTableHeaderCss();

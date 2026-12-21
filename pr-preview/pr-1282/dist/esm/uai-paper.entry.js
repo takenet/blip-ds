@@ -40,15 +40,15 @@ const UaiPaper = class {
         this.hasBorder = this.border !== true;
     }
     componentWillLoad() {
-        this.border === true ? (this.hasBorder = false) : (this.hasBorder = true);
+        this.hasBorder = this.border !== true;
     }
     render() {
-        return (h(Host, { key: '3964e15a8257fe0837c4a6b494e3e37f264bc2bf', class: {
+        return (h(Host, { key: '17d80a33a080988b2f50efe23e31fe47ddda7442', class: {
                 [`paper__elevation--${this.elevation}`]: this.hasBorder,
                 border: this.border,
                 [`bg-${this.bgColor}`]: true,
                 [`border-${this.borderColor}`]: true,
-            }, style: { height: `${this.height}`, width: `${this.width}` } }, h("div", { key: '25ed68f08a93fe8d6f036c6e8825d45987ec93d5', class: "paper__display", "data-test": this.dataTest }, h("slot", { key: '8e29088ffaf4721e4f6237a9d52db64d0a08140d' }))));
+            }, style: { height: `${this.height}`, width: `${this.width}` } }, h("div", { key: 'd5a17a1c97131627d72729b94d0169d22670477f', class: "paper__display", "data-test": this.dataTest }, h("slot", { key: '1d3bb2c0e4c73106197447bb4c39a3b3007824e2' }))));
     }
     static get watchers() { return {
         "border": [{

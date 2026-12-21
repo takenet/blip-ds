@@ -115,10 +115,10 @@ export class Tabs {
             : (options.left = this.tabsHeaderChildElement.scrollLeft - this.tabsHeaderChildElement.clientWidth);
     }
     render() {
-        return (h(Host, { key: '326ccd9929591afb4aa187646911c543534f019c', class: {
+        return (h(Host, { key: 'af8935f6e798c625d07eafbfa1645efe7c668a24', class: {
                 'bds-tabs': true,
                 [`bds-tabs--${this.align}`]: true,
-            } }, h("div", { key: '4bdff2b135a8aba913c6548bd9d7fe3558d6e373', class: "bds-tabs__header-button-container" }, h("bds-button-icon", { key: 'ed183dac0df95c5b13ae209b4cbb6229d72941d0', class: "bds-tabs__header-button", icon: "arrow-left", size: "short", id: "bds-tabs-button-left", onClick: () => this.handleScrollButtonClick("left" /* ScrollDirection.LEFT */), variant: "secondary" })), h("div", { key: 'd0c1a2a766facf88e21fe76585fc411156340ae4', class: "bds-tabs__header" }, h("slot", { key: 'fabcf29b49f0a1acc85490cfbab11f4369466353' })), h("div", { key: 'cdd6a290aa962ba49ae970f209e1414d7b0eab21', class: "bds-tabs__header-button-container" }, h("bds-button-icon", { key: '42f7e9ca9d0459086cf0595882b9312c0a6d110e', class: "bds-tabs__header-button", icon: "arrow-right", size: "short", id: "bds-tabs-button-right", onClick: () => this.handleScrollButtonClick("right" /* ScrollDirection.RIGHT */), variant: "secondary" }))));
+            } }, h("div", { key: '1ab3eeb6a6c03dc0c3931d0822e1aec7dbf15c04', class: "bds-tabs__header-button-container" }, h("bds-button-icon", { key: '70d443521bbcc5a797974b16679f4e5b6bb322e4', class: "bds-tabs__header-button", icon: "arrow-left", size: "short", id: "bds-tabs-button-left", onClick: () => this.handleScrollButtonClick("left" /* ScrollDirection.LEFT */), variant: "secondary" })), h("div", { key: '939b84b0b80dc1e9762057079beabd8afa42125c', class: "bds-tabs__header" }, h("slot", { key: 'fb10d7fbdf818aa4ca234df2da540faa364a8cad' })), h("div", { key: '48895e4f8941a40c16145d0b15397bc7d4ad71b1', class: "bds-tabs__header-button-container" }, h("bds-button-icon", { key: '26470501bffc8f34cc72ebdafa4454dc74c47635', class: "bds-tabs__header-button", icon: "arrow-right", size: "short", id: "bds-tabs-button-right", onClick: () => this.handleScrollButtonClick("right" /* ScrollDirection.RIGHT */), variant: "secondary" }))));
     }
     static get is() { return "bds-tabs"; }
     static get originalStyleUrls() {

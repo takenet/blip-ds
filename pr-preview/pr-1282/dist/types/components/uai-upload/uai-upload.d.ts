@@ -44,7 +44,7 @@ export declare class UaiUpload {
     private previews;
     private listElement?;
     private resizeObserver?;
-    private readonly id;
+    private readonly fieldId;
     /**
      * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair
      * with the *Text and *ErrorMessage props to override defaults; avoid other values, which fall back to 'pt_BR' with a console warning.

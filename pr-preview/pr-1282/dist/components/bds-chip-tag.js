@@ -1,1 +1,1 @@
-import{C as o,d as s}from"./p-DPDPYl7j.js";const p=o,r=s;export{p as BdsChipTag,r as defineCustomElement}
+import{C as s,d as o}from"./p-DqgTsIKl.js";const p=s,r=o;export{p as BdsChipTag,r as defineCustomElement}

@@ -2,7 +2,7 @@
 
 var index = require('./index-JW9Yq-qX.js');
 var assetLoader = require('./asset-loader-CE84QEin.js');
-var deprecation = require('./deprecation-DQqFZBv-.js');
+var deprecation = require('./deprecation-sR0KZkQo.js');
 var utils = require('./utils-Glf6a2vm.js');
 require('./asset-config-rkvDGo98.js');
 
@@ -44,7 +44,7 @@ const UaiLogo = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: '4fabb864ef2a7d326b789f349dbb625a11ed6dee', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, index.h("div", { key: '32052ea348f515d7ed497d018ee3a32c02df26b4', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
+        return (index.h(index.Host, { key: '6bccedddae8bf7569a671a944d72608aed06ca84', role: this.ariaLabel ? 'img' : undefined, "aria-label": this.ariaLabel, "aria-hidden": this.ariaLabel ? undefined : 'true' }, index.h("div", { key: 'b61771621c3dedc81a43548c5b6fd9934f273625', class: "asset", part: "asset", innerHTML: this.svgContent, "data-test": this.dataTest })));
     }
     static get watchers() { return {
         "name": [{

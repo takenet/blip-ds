@@ -2,4 +2,4 @@ import{r as registerInstance,h,H as Host}from"./index-DUwG7Zwx.js";var uaiCardSu
 /**
          * Text rendered as the card subtitle.
          * Use for secondary context such as timestamps or scope; pair with `UaiCardTitle`; avoid duplicating the default slot.
-         */this.text=""}t.prototype.render=function(){return h(Host,{key:"37b84ad6b903920f92e7b8634d8d7aa096bf7695"},h("uai-typo",{key:"1edff557cdf8f4e59ed7cbf568f9eea3a269388d",variant:"body-base",tag:"p",bold:"regular",margin:false},this.text?this.text:h("slot",null)))};return t}();UaiCardSubtitle.style=uaiCardSubtitleCss();export{UaiCardSubtitle as uai_card_subtitle};
+         */this.text=""}t.prototype.render=function(){return h(Host,{key:"a24dcb8ac7f9299f3226c283a03a431998d677b9"},h("uai-typo",{key:"9bba3f0453ad7692a288b9903000e4bf52f9fae4",variant:"body-base",tag:"p",bold:"regular",margin:false},this.text?this.text:h("slot",null)))};return t}();UaiCardSubtitle.style=uaiCardSubtitleCss();export{UaiCardSubtitle as uai_card_subtitle};

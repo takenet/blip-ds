@@ -14,6 +14,10 @@ import { UaiSliderChangeDetail, UaiSliderLanguage, UaiSliderStepOption, UaiSlide
  * @part labels - Optional row of step labels rendered below the rail.
  */
 export declare class UaiSlider {
+    internals: ElementInternals;
+    private disabledByForm;
+    private formControl?;
+    private initialValue?;
     private stepArray;
     private internalOptions?;
     private singleValue;
@@ -113,8 +117,10 @@ export declare class UaiSlider {
      */
     showTooltip?: boolean;
     /**
-     * Form field name applied to the underlying native range input(s).
-     * Use when submitting slider values inside an HTML form.
+     * Name of the value in the submitted form data: the slider joins the parent form (form-associated).
+     * Use when submitting the slider inside an HTML form; fill and no-linear submit the current value as one entry
+     * (the step index with dataMarkers), range submits two entries under the same name, start then end
+     * (read them with formData.getAll(name)). A form reset restores the initial value and a disabled fieldset disables it.
      * Pair with standard form controls.
      * Avoid duplicating names across unrelated sliders in the same form.
      */
@@ -141,15 +147,27 @@ export declare class UaiSlider {
      */
     dataTest?: string;
     /**
-     * Emitted whenever the slider value changes via pointer or keyboard interaction.
-     * Use to update controlled state; preserves StepOption payloads when dataMarkers or numeric steps match bds-slider behavior.
+     * Emitted whenever the slider value changes via pointer, keyboard or form reset.
+     * Use to update controlled state. The detail keeps one shape per type: fill and no-linear always emit a StepOption
+     * ({ value: step index, name: value as text, tooltip? }, the dataMarkers item when dataMarkers is set), like bds-slider;
+     * range always emits a [start, end] tuple of numbers. Numbers are rounded to the precision of step.
      * Pair with value for controlled usage.
      * Avoid mutating the emitted detail object in place.
      */
     uaiChange: EventEmitter<UaiSliderChangeDetail>;
     protected handleScaleChange(): void;
     protected handleValueChange(): void;
+    protected handleNameChange(): void;
     componentWillLoad(): void;
+    formResetCallback(): void;
+    formDisabledCallback(disabled: boolean): void;
+    formStateRestoreCallback(state: string | null): void;
+    private get isDisabled();
+    private restoreInitialValue;
+    private formValue;
+    private syncFormValue;
+    /** Rounds to the precision of step (and min), so 0.1 + 0.2 reads 0.3. */
+    private round;
     private getEffectiveMin;
     private getEffectiveMax;
     private getEffectiveStep;
@@ -159,6 +177,7 @@ export declare class UaiSlider {
     private toPercent;
     private getStepPercent;
     private resolveStepOption;
+    private toStepOption;
     private getTooltipLabel;
     private getHeaderDisplayValue;
     private handleSingleInput;

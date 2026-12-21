@@ -1,4 +1,5 @@
 import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
+import { w as warnLegacyValue, a as warnDeprecated, b as warnOnce } from './deprecation-DMB5IRbp.js';
 import { e as escapeHtml } from './escape-html-C0cO-JTe.js';
 import { U as UaiFormControl } from './uai-form-control-BkRP7pRQ.js';
 
@@ -178,6 +179,7 @@ const UaiTextarea = class {
     get sizeValue() {
         if (SIZES.includes(this.size))
             return this.size;
+        warnLegacyValue(TAG, 'size', this.size, 'medium');
         return 'medium';
     }
     get rowsValue() {
@@ -343,6 +345,11 @@ const UaiTextarea = class {
             ['numberErrorMessage', this.numberErrorMessage, 'Textareas do not validate numeric values.'],
         ];
         for (const [prop, value, hint] of legacyProps) {
+            if (value !== undefined && value !== null)
+                warnDeprecated(TAG, prop, hint);
+        }
+        if (!this.label && !this.ariaLabel) {
+            warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
         }
     }
     validateResizeConfiguration() {
@@ -374,6 +381,8 @@ const UaiTextarea = class {
             return new RegExp(`^(?:${this.pattern})$`).test(this.nativeTextarea.value);
         }
         catch (error) {
+            // The lib (es2017) has no Error cause; the message carries the original error.
+            // eslint-disable-next-line preserve-caught-error
             throw new Error(`[${TAG}] Invalid pattern "${this.pattern}": ${String(error)}`);
         }
     }
@@ -464,7 +473,7 @@ const UaiTextarea = class {
         const describedBy = [message && `${this.textareaId}-message`, this.counterLength && `${this.textareaId}-counter`]
             .filter(Boolean)
             .join(' ');
-        return (h(Host, { key: 'ae7cf2b1378e4bfd9c2b2fccddf63980c7b7d820', "aria-disabled": disabled ? 'true' : null, class: {
+        return (h(Host, { key: 'b195e544a44cc352be3626ae181d22a0b23a24d9', "aria-disabled": disabled ? 'true' : null, class: {
                 'uai-textarea--danger': invalid,
                 'uai-textarea--success': success,
                 'uai-textarea--disabled': disabled,
@@ -472,7 +481,7 @@ const UaiTextarea = class {
                 'uai-textarea--auto-resize': this.autoResize,
                 'uai-textarea--resizable': this.resizable,
                 [`uai-textarea--size-${this.sizeValue}`]: true,
-            } }, h("div", { key: '9b19b6de962c973c07e612c09dedd694c4930f9c', class: "textarea" }, this.label && (h("label", { key: '179fb7c134b3ff376463ad2b49df4077d958340d', class: "textarea__label", for: this.textareaId }, h("uai-typo", { key: '93d01f0e382c161e512b1e21d20e40948f60f264', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: 'f6e5218aca51bc7df3c663c51cc94d9e8ad6511b', class: "textarea__control", part: "input-container", onClick: this.onControlClick }, this.icon && h("uai-icon", { key: '2fafb28cc58982d885beaaaa632286e872f7ad98', class: "textarea__icon", name: this.icon, size: "medium" }), h("slot", { key: 'ae91948f1b8e97a645e5fdef5b72de2ea3f0b5ce', name: "input-left" }), h("div", { key: 'e5e416af05bd19e24aca14c24a7f63c9adbc29a9', class: "textarea__field" }, h("slot", { key: '39f3d40301255cb809a5159dfb8fcbd93fa85905', name: "inside-input-left" }), h("textarea", { key: 'c5cf55f92e4970ff45cf02c63ca41a752605e9c9', id: this.textareaId, ref: (textarea) => (this.nativeTextarea = textarea), class: "textarea__native", part: "input", rows: this.rowsValue, cols: this.cols || undefined, minLength: this.minlength, maxLength: this.maxlength, style: Object.assign(Object.assign({}, (this.minHeight !== undefined ? { minHeight: `${this.minHeight}px` } : {})), (this.maxHeight !== undefined ? { maxHeight: `${this.maxHeight}px` } : {})), placeholder: this.placeholder, autocapitalize: this.autoCapitalize, autocomplete: this.autoComplete, required: this.required, readOnly: this.readonly, disabled: disabled, "aria-label": this.label ? null : this.ariaLabel, "aria-invalid": invalid ? 'true' : null, "aria-describedby": describedBy || null, "data-test": this.dataTest, onInput: this.onInput, onBlur: this.onBlur, onFocus: this.onFocus, onKeyDown: this.onKeyDown })), this.counterLength && (h("uai-typo", { key: '79e7aa44fcb287702f99eea4baa636b61e0439ba', id: `${this.textareaId}-counter`, class: { textarea__counter: true, [`textarea__counter--${counterState}`]: !!counterState }, variant: "caption", tag: "span", margin: false }, this.maxlength ? `${length}/${this.maxlength}` : `${length}`)), invalid && h("uai-icon", { key: '87410b0566b3977f203dce514d8aa711f5859a66', class: "textarea__feedback", name: "error", theme: "outline", size: "medium" }), success && (h("uai-icon", { key: 'c63040ca5879a18f2710a0a658a2eefef28eb687', class: "textarea__feedback", name: "checkball", theme: "solid", size: "medium" })), h("slot", { key: '9a60e10ba8a6fb4ec5f56bea029ed7816f74389d', name: "input-right" })), message && (h("div", { key: '5bf42988eccb73c80d4429a5499e69fb53f82ad9', id: `${this.textareaId}-message`, class: "textarea__message", part: "input__message" }, h("uai-typo", { key: '469c2ff1c93634c73c21087625ea3bbbd20e8a3f', variant: "caption", tag: "span", margin: false }, message))))));
+            } }, h("div", { key: 'c797e76b9004ef75515746b7692615829419d48d', class: "textarea" }, this.label && (h("label", { key: '3c314056d4be1954e737b25e2fbaf767d00942cf', class: "textarea__label", for: this.textareaId }, h("uai-typo", { key: '942458ea9e614e2319dd872e0f16476cff73b367', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: '172e8fefd94e570dfbda796f69d9e40fdf2edcc8', class: "textarea__control", part: "input-container", onClick: this.onControlClick }, this.icon && h("uai-icon", { key: '0abd96772f9cd4c5ad4aff9458ecbcca09c3e9d5', class: "textarea__icon", name: this.icon, size: "medium" }), h("slot", { key: '71051374572e26e6525617b1244c156b7a544b02', name: "input-left" }), h("div", { key: '4edae242b592a11b119ecdfa229f6dd58273d761', class: "textarea__field" }, h("slot", { key: 'f17e6eb68323531b9bc55c6036b38fc664a12e22', name: "inside-input-left" }), h("textarea", { key: 'a953612a8329e5da5a5b454d5c156aebd09a9577', id: this.textareaId, ref: (textarea) => (this.nativeTextarea = textarea), class: "textarea__native", part: "input", rows: this.rowsValue, cols: this.cols || undefined, minLength: this.minlength, maxLength: this.maxlength, style: Object.assign(Object.assign({}, (this.minHeight !== undefined ? { minHeight: `${this.minHeight}px` } : {})), (this.maxHeight !== undefined ? { maxHeight: `${this.maxHeight}px` } : {})), placeholder: this.placeholder, autocapitalize: this.autoCapitalize, autocomplete: this.autoComplete, required: this.required, readOnly: this.readonly, disabled: disabled, "aria-label": this.label ? null : this.ariaLabel, "aria-invalid": invalid ? 'true' : null, "aria-describedby": describedBy || null, "data-test": this.dataTest, onInput: this.onInput, onBlur: this.onBlur, onFocus: this.onFocus, onKeyDown: this.onKeyDown })), this.counterLength && (h("uai-typo", { key: '96d554d03c7f539ac08bf2a355873ed0f83720b6', id: `${this.textareaId}-counter`, class: { textarea__counter: true, [`textarea__counter--${counterState}`]: !!counterState }, variant: "caption", tag: "span", margin: false }, this.maxlength ? `${length}/${this.maxlength}` : `${length}`)), invalid && h("uai-icon", { key: 'b9dbf6f0befec0fc7b8282bd2ea6819a3e39102a', class: "textarea__feedback", name: "error", theme: "outline", size: "medium" }), success && (h("uai-icon", { key: 'c2c2a4f59cbf725ffd25b4033979d3cf50861ce9', class: "textarea__feedback", name: "checkball", theme: "solid", size: "medium" })), h("slot", { key: '5f208521b62886db07f84bff4f9e42ce75fb2f2d', name: "input-right" })), message && (h("div", { key: '42072453ad1099703fd0fac1b96ea1bff68ebb2a', id: `${this.textareaId}-message`, class: "textarea__message", part: "input__message" }, h("uai-typo", { key: 'd16bee99357f9f415bc419b8db1ba615da3da4d1', variant: "caption", tag: "span", margin: false }, message))))));
     }
     static get delegatesFocus() { return true; }
     static get formAssociated() { return true; }

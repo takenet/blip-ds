@@ -1,6 +1,7 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
+var deprecation = require('./deprecation-sR0KZkQo.js');
 var uaiA11y = require('./uai-a11y-CpHtpgvc.js');
 
 const uaiProgressBarCss = () => `:host{display:block;width:100%}.progress{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:var(--uai-spacing-xs, 0.5rem);width:100%}.progress__track{-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;height:var(--uai-sizing-2xs, 0.5rem);border-radius:var(--uai-radius-2xl, 1.5rem);background-color:var(--uai-surface-background, #f2f3f3);overflow:hidden}.progress__fill{height:100%;border-radius:var(--uai-radius-2xl, 1.5rem);background-color:var(--uai-accent-ai-start, #0099ff);-webkit-transition:width var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:width var(--uai-duration-moderate, 200ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.progress__fill{-webkit-transition:none;transition:none}}.progress__fill{-webkit-animation:uai-chart-grow var(--uai-duration-loop, 800ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) backwards;animation:uai-chart-grow var(--uai-duration-loop, 800ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)) backwards}@media (prefers-reduced-motion: reduce){.progress__fill{-webkit-animation:none;animation:none}}.progress__fill--instant{-webkit-transition:none;transition:none}.progress__text{margin:0;font-family:var(--uai-font-family-sans, Figtree);font-size:var(--uai-body-base-font-size, 0.875rem);line-height:var(--uai-body-base-line-height, 1.375rem);font-weight:var(--uai-font-weight-regular, 400);letter-spacing:var(--uai-letter-spacing-normal, 0px);color:var(--uai-content-primary, #242729)}@-webkit-keyframes uai-chart-grow{from{width:0}}@keyframes uai-chart-grow{from{width:0}}`;
@@ -51,6 +52,12 @@ const UaiProgressBar = class {
         this.dataTest = null;
     }
     componentWillLoad() {
+        if (this.size !== undefined) {
+            deprecation.warnDeprecated('uai-progress-bar', 'size', 'UAI Progress Bar uses a single track height (sizing/2xs).');
+        }
+        if (this.color !== undefined) {
+            deprecation.warnDeprecated('uai-progress-bar', 'color', 'UAI Progress Bar uses a single fill token (accent/ai-start); use text or uai-badge for status.');
+        }
     }
     syncLabelledby() {
         var _a;
@@ -82,10 +89,10 @@ const UaiProgressBar = class {
         const ariaLabelledby = (this.ariaLabelledby || this.el.getAttribute('aria-labelledby') || '').trim();
         const resolvedAriaLabel = ariaLabel || this.labelledbyText || uaiA11y.resolveLabelledbyText(this.el, ariaLabelledby);
         const resolvedLabelledby = !resolvedAriaLabel && hasText ? this.textId : '';
-        return (index.h(index.Host, { key: 'cd005ba601a6761d5899d6828cca38dd87ffcf13' }, index.h("div", { key: '2183b4def7fed91b9ddecf6072d99cd5759c8603', class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(clamped), "aria-label": resolvedAriaLabel || undefined, "aria-labelledby": resolvedLabelledby || undefined, "data-test": this.dataTest }, index.h("div", { key: 'b22d29657ce715c121ec79de6e086b402eb094dd', class: "progress__track", part: "track" }, index.h("div", { key: 'b834e42b4f4776ba9198266a39b83a4a0e001f46', class: {
+        return (index.h(index.Host, { key: 'f72f649215c844d30d6d10177dc9821dfcf29ba1' }, index.h("div", { key: '395be65947de39cda55e69c2af8d46ccb17141fa', class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(clamped), "aria-label": resolvedAriaLabel || undefined, "aria-labelledby": resolvedLabelledby || undefined, "data-test": this.dataTest }, index.h("div", { key: 'b4c1ec066a33a98e683bc4b88fda5590a37867aa', class: "progress__track", part: "track" }, index.h("div", { key: '542539027c37761f374d28c49f61887b67aba0e4', class: {
                 progress__fill: true,
                 'progress__fill--instant': this.isRegression,
-            }, part: "fill", style: { width: `${clamped}%` } })), hasText && (index.h("p", { key: 'c719d066c2743736cea95a4f863a5f90f7b8998e', id: this.textId, class: "progress__text" }, this.text)))));
+            }, part: "fill", style: { width: `${clamped}%` } })), hasText && (index.h("p", { key: 'ebeed27c3eab5608ecc075fc0588fb7f374139c1', id: this.textId, class: "progress__text" }, this.text)))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

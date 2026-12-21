@@ -50,11 +50,11 @@ const UaiAccordionBody = class {
         this.hasDivisor = value !== false;
     }
     render() {
-        return (h(Host, { key: 'f2dd4aff6c747eba8c218011b1f2334e33cdcd86', role: "region", class: {
+        return (h(Host, { key: 'a250fdea152c4b5e83dd174bf2c7ac2648462b7a', role: "region", class: {
                 'uai-accordion-body--open': this.expanded,
                 'uai-accordion-body--divisor': this.hasDivisor,
                 'uai-accordion-body--short': this.size === 'short',
-            } }, h("div", { key: '3a2c7dcd49e674f896500c69d5ab94cd19ecc919', class: "body", part: "body" }, h("div", { key: 'b763c8f08be7efcb68cf84a16f386226146dc173', class: "body__clip" }, h("div", { key: '40ec4b06d83e14d5541b12151919d0125bb530f9', class: "body__content", part: "content", "data-test": this.dataTest }, h("slot", { key: '0244c51e60838c4960d4432f0a8a27f595c41633' }))))));
+            } }, h("div", { key: '31115bf7fda5d812e3a4e423cb246db7f3c4b5fb', class: "body", part: "body" }, h("div", { key: '8e2d0b18aea0b74d30c0f6ab8fe16cc9f46383d5', class: "body__clip" }, h("div", { key: '232249420500b5b4df4e03f85c58e61a408e8c5e', class: "body__content", part: "content", "data-test": this.dataTest }, h("slot", { key: '64a19a7f41f28c6e6a567adc3411bd85f5a4e3ec' }))))));
     }
     get el() { return getElement(this); }
 };

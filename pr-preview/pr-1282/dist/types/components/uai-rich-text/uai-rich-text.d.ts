@@ -10,6 +10,7 @@ export type UaiRichTextHeading = 'paragraph' | 'h1' | 'h2' | 'h3';
  * @part toolbar - The toolbar.
  * @part editor - The editable content area.
  * @part input-container - The bordered box with the toolbar and the content.
+ * @part input__message - The helper, error or success message below the field.
  */
 export declare class UaiRichText {
     el: HTMLElement;
@@ -106,7 +107,11 @@ export declare class UaiRichText {
     private editor?;
     private editorEl?;
     private formControl?;
-    private readonly id;
+    /**
+     * Not `id`: that is the native element property, and in the custom elements build the component class is the
+     * element, so assigning it in the constructor writes an `id` attribute and `document.createElement` throws.
+     */
+    private readonly fieldId;
     private readonly buttons;
     private valueOnFocus;
     /** Value restored by a form reset: the content the field started with, after the editor normalized it. */
@@ -130,6 +135,7 @@ export declare class UaiRichText {
     /** Builds the editor with only the extensions of the features that are on. */
     private createEditor;
     componentDidRender(): void;
+    connectedCallback(): void;
     disconnectedCallback(): void;
     formResetCallback(): void;
     formDisabledCallback(disabled: boolean): void;
