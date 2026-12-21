@@ -1,0 +1,1 @@
+const e=new Set,$=($,s,t)=>{const n=`${$}:${s}`;e.has(n)||(e.add(n),console.warn(`[${$}] ${t}`))},s=(e,s,t,n)=>{$(e,`value:${s}:${String(t)}`,`${s} "${String(t)}" is deprecated. Use ${n}.`)};export{s as a,$ as w}

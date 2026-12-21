@@ -1,6 +1,6 @@
 import { t as transformTag, r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
 import { i as isUaiIcon } from './uai-icons-CpfEyjiZ.js';
-import { w as warnOnce } from './deprecation-B4L0JRQZ.js';
+import { w as warnOnce } from './deprecation-CNbw0VM5.js';
 import { i as isTag } from './tag-name-rZFUllgd.js';
 
 const UAI_TAB_ITEM_PROPS = [

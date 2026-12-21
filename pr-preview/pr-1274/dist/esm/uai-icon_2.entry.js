@@ -1,6 +1,6 @@
 import { r as registerInstance, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
 import { i as isUaiIcon } from './uai-icons-CpfEyjiZ.js';
-import { w as warnOnce } from './deprecation-B4L0JRQZ.js';
+import { w as warnOnce } from './deprecation-CNbw0VM5.js';
 import { a as assets } from './asset-config-v1hBuOFp.js';
 
 /**
