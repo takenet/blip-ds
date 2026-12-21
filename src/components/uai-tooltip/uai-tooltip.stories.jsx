@@ -10,7 +10,8 @@ import {
 import DocumentationTemplate from './uai-tooltip.mdx';
 
 export default {
-  title: 'UAI Components/Tooltip',
+  id: 'uai-components-tooltip',
+  title: 'Components/Overlays/Tooltip',
   component: UaiTooltip,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

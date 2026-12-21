@@ -18,7 +18,8 @@ const SAMPLE_CATEGORIES = [
 ];
 
 export default {
-  title: 'UAI Components/Filter Bar',
+  id: 'uai-components-filter-bar',
+  title: 'Patterns & Snippets/Filter Bar',
   component: UaiFilterBar,
   parameters: {
     docs: {

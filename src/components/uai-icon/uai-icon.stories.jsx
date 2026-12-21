@@ -3,7 +3,8 @@ import { UaiIcon, UaiThemeProvider } from '../../../blip-ds-react/dist/component
 import DocumentationTemplate from './uai-icon.mdx';
 
 export default {
-  title: 'UAI Components/Icon',
+  id: 'uai-components-icon',
+  title: 'Components/Visual Elements/Icon',
   component: UaiIcon,
   tags: ['autodocs'],
   parameters: {

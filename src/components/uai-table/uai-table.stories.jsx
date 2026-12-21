@@ -19,7 +19,8 @@ import {
 import DocumentationTemplate from './uai-table.mdx';
 
 export default {
-  title: 'UAI Components/Table',
+  id: 'uai-components-table',
+  title: 'Components/Layout/Table',
   component: UaiTable,
   tags: ['autodocs'],
   parameters: {

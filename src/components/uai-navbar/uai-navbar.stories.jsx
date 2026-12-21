@@ -3,7 +3,8 @@ import DocumentationTemplate from './uai-navbar.mdx';
 import { BdsAvatar, BdsButtonIcon, UaiNavbar, UaiNavbarContent } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'UAI Components/Navbar',
+  id: 'uai-components-navbar',
+  title: 'Components/Navigation/Navbar',
   component: UaiNavbar,
   subcomponents: { UaiNavbarContent },
   parameters: {

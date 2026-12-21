@@ -3,7 +3,8 @@ import { UaiButton, UaiInput, UaiThemeProvider } from '../../../blip-ds-react/di
 import DocumentationTemplate from './uai-input.mdx';
 
 export default {
-  title: 'UAI Components/Input',
+  id: 'uai-components-input',
+  title: 'Components/Inputs/Input',
   component: UaiInput,
   tags: ['autodocs'],
   parameters: {

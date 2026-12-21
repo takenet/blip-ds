@@ -42,7 +42,46 @@ export const parameters = {
   options: {
     storySort: {
       method: 'alphabetical',
-      order: ["Welcome", "Vamos Começar", "Integrações", "UAI Foundation", ["Tokens", "Colors", "Typography", "Layout", "Motion", "Elevation", "Icons", "*"], "UAI Components", "UAI Snippets", "[deprecated] BDS Tokens", "BDS Components", ["[deprecated] Navbar", "[deprecated] Button", "[deprecated] Button Group", "[deprecated] Breadcrumb", "[deprecated] Icon", "[deprecated] Grid", "[deprecated] Paper", "[deprecated] Input", "[deprecated] Input Password", "[deprecated] Input Phone Number", "[deprecated] Input Chips", "[deprecated] Input Editable", "[deprecated] Upload", "[deprecated] Checkbox", "[deprecated] Radio Button", "[deprecated] Switch", "[deprecated] Tabs", "[deprecated] Stepper", "[deprecated] Card", "[deprecated] Progress Bar", "[deprecated] Loading Spinner", "[deprecated] Modal", "[deprecated] Dropdown", "[deprecated] RichText", "[deprecated] Toast", "[deprecated] Autocomplete", "[deprecated] Datepicker", "[deprecated] Nav Tree", "[deprecated] Nav Tree Group", "*"], "BDS Snippets", "Templates", "Getting Started", "Releases", ["v2.0.0-rc.63", "*"]]
+      order: [
+        'Welcome',
+        'Getting Started', [
+          'Instalação', 'Configuração de Estilo', 'DS no Angular', 'DS no React',
+          'DS no Vue', 'Utilizando o UAI no Figma', '*',
+        ],
+        'Guidelines', ['Guia de autoria', 'Guia de migração BDS → UAI', 'Modelo de documentação', '*'],
+        'Integrations', ['Cypress', 'Jest', 'Lokalise', 'Tags com prefixo (micro frontends)', '*'],
+        'Foundations', ['Tokens', 'Colors', 'Theme Provider', 'Typography', 'Layout', 'Motion', 'Elevation', 'Icons', '*'],
+        'Components', [
+          'Visual Elements', ['Avatar', 'AvatarGroup', 'Chip Tag', 'Emoji', 'Icon', 'Icon Box', 'Logo', 'Typo', '*'],
+          'Actions', ['ActionBar', 'Button', 'Button Group', 'Icon Button', 'Upload', '*'],
+          'Controls', ['Checkbox', 'Radio', 'Slider', 'Switch', '*'],
+          'Inputs', ['Input', 'Input Chips', 'Input Date', 'Input Editable', 'Input Password', 'Input Phone', 'Input Time', '*'],
+          'Text Editors', ['Rich Text', 'Textarea', 'TextareaAI', '*'],
+          'Selection', ['Autocomplete', 'Datepicker', 'Select', 'Select Chips', '*'],
+          'Navigation', ['Breadcrumb', 'Navbar', 'Nav Tree', 'Pagination', 'Stepper', 'Tab Group', '*'],
+          'Layout', ['Accordion', 'Card', 'Divider', 'Grid', 'List', 'Page Header', 'Paper', 'Section Title', 'Table', '*'],
+          'Data Visualization', ['Bar Chart', 'Line Chart', 'Sparkline', '*'],
+          'Overlays', ['Dialog', 'Dropdown', 'Modal', 'Tooltip', '*'],
+          'Feedback', ['Badge', 'Banner', 'Empty State', 'Progress Bar', 'Skeleton', 'Spinner', 'Toast', '*'],
+          '*',
+        ],
+        'Patterns & Snippets', ['Borda de controle', 'Cards e Analytics', 'Filter Bar', '*'],
+        'Templates', ['MFE', '*'],
+        'Releases', ['Visão geral', 'v2.0.0-rc.63', 'v2.0.0-rc.20', '*'],
+        '[deprecated] BDS Tokens',
+        'BDS Components', [
+          '[deprecated] Navbar', '[deprecated] Button', '[deprecated] Button Group', '[deprecated] Breadcrumb',
+          '[deprecated] Icon', '[deprecated] Grid', '[deprecated] Paper', '[deprecated] Input',
+          '[deprecated] Input Password', '[deprecated] Input Phone Number', '[deprecated] Input Chips',
+          '[deprecated] Input Editable', '[deprecated] Upload', '[deprecated] Checkbox', '[deprecated] Radio Button',
+          '[deprecated] Switch', '[deprecated] Tabs', '[deprecated] Stepper', '[deprecated] Card',
+          '[deprecated] Progress Bar', '[deprecated] Loading Spinner', '[deprecated] Modal', '[deprecated] Dropdown',
+          '[deprecated] RichText', '[deprecated] Toast', '[deprecated] Autocomplete', '[deprecated] Datepicker',
+          '[deprecated] Nav Tree', '[deprecated] Nav Tree Group', '*',
+        ],
+        'BDS Snippets',
+        'BDS Templates',
+      ],
     }
   },
   controls: {

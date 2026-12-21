@@ -10,7 +10,8 @@ import { showToast } from '../../../blip-ds-react/dist/toast';
 import DocumentationTemplate from './uai-toast.mdx';
 
 export default {
-  title: 'UAI Components/Toast',
+  id: 'uai-components-toast',
+  title: 'Components/Feedback/Toast',
   component: UaiToast,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

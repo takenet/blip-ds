@@ -3,7 +3,8 @@ import { UaiButton, UaiTextarea, UaiThemeProvider } from '../../../blip-ds-react
 import DocumentationTemplate from './uai-textarea.mdx';
 
 export default {
-  title: 'UAI Components/Textarea',
+  id: 'uai-components-textarea',
+  title: 'Components/Text Editors/Textarea',
   component: UaiTextarea,
   tags: ['autodocs'],
   parameters: {

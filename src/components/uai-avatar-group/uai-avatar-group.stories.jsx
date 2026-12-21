@@ -15,7 +15,8 @@ const sampleUsers = [
 ];
 
 export default {
-  title: 'UAI Components/AvatarGroup',
+  id: 'uai-components-avatargroup',
+  title: 'Components/Visual Elements/AvatarGroup',
   component: UaiAvatarGroup,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

@@ -3,7 +3,8 @@ import { UaiButton, UaiInputDate, UaiThemeProvider } from '../../../blip-ds-reac
 import DocumentationTemplate from './uai-input-date.mdx';
 
 export default {
-  title: 'UAI Components/Input Date',
+  id: 'uai-components-input-date',
+  title: 'Components/Inputs/Input Date',
   component: UaiInputDate,
   tags: ['autodocs'],
   parameters: {

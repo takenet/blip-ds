@@ -11,7 +11,8 @@ const SAMPLE_OPTIONS = [
 ];
 
 export default {
-  title: 'UAI Components/Select Chips',
+  id: 'uai-components-select-chips',
+  title: 'Components/Selection/Select Chips',
   component: UaiSelectChips,
   tags: ['autodocs'],
   parameters: {

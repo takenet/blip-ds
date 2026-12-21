@@ -7,7 +7,8 @@ const COLORS = ['primary', 'content', 'positive', 'negative'];
 const SIZES = ['compact', 'short', 'medium', 'large'];
 
 export default {
-  title: 'UAI Components/Icon Button',
+  id: 'uai-components-icon-button',
+  title: 'Components/Actions/Icon Button',
   component: UaiIconButton,
   tags: ['autodocs'],
   parameters: {

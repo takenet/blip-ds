@@ -11,7 +11,8 @@ const ROI_DATA = [
 ];
 
 export default {
-  title: 'UAI Components/Bar Chart',
+  id: 'uai-components-bar-chart',
+  title: 'Components/Data Visualization/Bar Chart',
   component: UaiBarChart,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

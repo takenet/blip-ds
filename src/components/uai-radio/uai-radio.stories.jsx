@@ -3,7 +3,8 @@ import { UaiRadio, UaiRadioGroup, UaiThemeProvider } from '../../../blip-ds-reac
 import DocumentationTemplate from './uai-radio.mdx';
 
 export default {
-  title: 'UAI Components/Radio',
+  id: 'uai-components-radio',
+  title: 'Components/Controls/Radio',
   component: UaiRadio,
   tags: ['autodocs'],
   parameters: {

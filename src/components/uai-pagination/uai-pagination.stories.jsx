@@ -3,7 +3,8 @@ import { UaiPagination, UaiThemeProvider } from '../../../blip-ds-react/dist/com
 import DocumentationTemplate from './uai-pagination.mdx';
 
 export default {
-  title: 'UAI Components/Pagination',
+  id: 'uai-components-pagination',
+  title: 'Components/Navigation/Pagination',
   component: UaiPagination,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

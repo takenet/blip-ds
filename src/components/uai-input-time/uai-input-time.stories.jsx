@@ -3,7 +3,8 @@ import { UaiButton, UaiInputDate, UaiInputTime, UaiThemeProvider } from '../../.
 import DocumentationTemplate from './uai-input-time.mdx';
 
 export default {
-  title: 'UAI Components/Input Time',
+  id: 'uai-components-input-time',
+  title: 'Components/Inputs/Input Time',
   component: UaiInputTime,
   tags: ['autodocs'],
   parameters: {

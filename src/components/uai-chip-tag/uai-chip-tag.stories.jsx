@@ -5,7 +5,8 @@ import DocumentationTemplate from './uai-chip-tag.mdx';
 const COLORS = ['system', 'info', 'success', 'warning', 'danger', 'disabled'];
 
 export default {
-  title: 'UAI Components/Chip Tag',
+  id: 'uai-components-chip-tag',
+  title: 'Components/Visual Elements/Chip Tag',
   component: UaiChipTag,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

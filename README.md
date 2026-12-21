@@ -90,7 +90,7 @@ export function Example() {
 
 A micro frontend running inside a host app that already registered `blip-ds` (such as Blip Portal) can register its own version under a tag prefix (`ds-<hash>-uai-button`), avoiding version collisions. Import components from `blip-ds-react/dist/scoped` (or call `scopeTags()` from `blip-ds/dist/components` before defining any component). UAI icons register the icon font of their own `blip-tokens` release, so new icons work in the micro frontend without updating the host app.
 
-See **Integrações / Tags com prefixo (micro frontends)** in the [Storybook](https://takenet.github.io/blip-ds/v2/?path=/docs/welcome--welcome) for setup details and pitfalls.
+See **Integrations / Tags com prefixo (micro frontends)** in the [Storybook](https://takenet.github.io/blip-ds/v2/?path=/docs/welcome--welcome) for setup details and pitfalls.
 
 ## Resources
 
@@ -98,6 +98,8 @@ See **Integrações / Tags com prefixo (micro frontends)** in the [Storybook](ht
 - **[UAI Core — Components (Figma)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=0-1)** — Component specs, variants, and usage guidelines
 - **[UAI Design Tokens (Figma)](https://www.figma.com/design/xNgjSCmKfbgd3ed5mIPdHo/UAI-Design-Tokens?node-id=0-1)** — Color, spacing, typography, radius, and elevation tokens
 - **[Design Portal](https://design.blip.ai/)** — Brand and design guidelines
+
+In Storybook, start with **Getting Started**, then explore **Foundations** and the categorized **Components**. Components, snippets, and templates stay in their respective BDS sections until they are migrated to UAI, even if they are not individually deprecated. **Releases** follows **Templates**, just before the collapsed BDS sections. Existing story links continue to work after navigation changes.
 
 ## Development
 

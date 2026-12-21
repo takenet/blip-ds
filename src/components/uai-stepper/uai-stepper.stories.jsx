@@ -10,7 +10,8 @@ import {
 import DocumentationTemplate from './uai-stepper.mdx';
 
 export default {
-  title: 'UAI Components/Stepper',
+  id: 'uai-components-stepper',
+  title: 'Components/Navigation/Stepper',
   component: UaiStepper,
   subcomponents: { UaiStep },
   tags: ['autodocs'],

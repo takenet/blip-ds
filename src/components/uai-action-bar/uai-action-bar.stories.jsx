@@ -3,7 +3,8 @@ import { UaiActionBar, UaiCheckbox, UaiThemeProvider } from '../../../blip-ds-re
 import DocumentationTemplate from './uai-action-bar.mdx';
 
 export default {
-  title: 'UAI Components/ActionBar',
+  id: 'uai-components-actionbar',
+  title: 'Components/Actions/ActionBar',
   component: UaiActionBar,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

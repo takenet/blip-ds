@@ -3,7 +3,8 @@ import { UaiAutocomplete, UaiButton, UaiThemeProvider } from '../../../blip-ds-r
 import DocumentationTemplate from './uai-autocomplete.mdx';
 
 export default {
-  title: 'UAI Components/Autocomplete',
+  id: 'uai-components-autocomplete',
+  title: 'Components/Selection/Autocomplete',
   component: UaiAutocomplete,
   tags: ['autodocs'],
   parameters: {

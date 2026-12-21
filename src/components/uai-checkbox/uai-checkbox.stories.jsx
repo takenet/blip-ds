@@ -3,7 +3,8 @@ import { UaiCheckbox, UaiThemeProvider } from '../../../blip-ds-react/dist/compo
 import DocumentationTemplate from './uai-checkbox.mdx';
 
 export default {
-  title: 'UAI Components/Checkbox',
+  id: 'uai-components-checkbox',
+  title: 'Components/Controls/Checkbox',
   component: UaiCheckbox,
   tags: ['autodocs'],
   parameters: {

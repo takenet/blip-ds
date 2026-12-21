@@ -3,7 +3,8 @@ import { UaiButton, UaiChipTag, UaiSpinner, UaiThemeProvider, UaiTypo } from '..
 import DocumentationTemplate from './uai-spinner.mdx';
 
 export default {
-  title: 'UAI Components/Spinner',
+  id: 'uai-components-spinner',
+  title: 'Components/Feedback/Spinner',
   component: UaiSpinner,
   tags: ['autodocs'],
   parameters: {

@@ -3,7 +3,8 @@ import { UaiSlider, UaiThemeProvider } from '../../../blip-ds-react/dist/compone
 import DocumentationTemplate from './uai-slider.mdx';
 
 export default {
-  title: 'UAI Components/Slider',
+  id: 'uai-components-slider',
+  title: 'Components/Controls/Slider',
   component: UaiSlider,
   tags: ['autodocs'],
   parameters: {

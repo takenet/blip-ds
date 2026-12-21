@@ -3,7 +3,8 @@ import { UaiButton, UaiSectionTitle, UaiThemeProvider } from '../../../blip-ds-r
 import DocumentationTemplate from './uai-section-title.mdx';
 
 export default {
-  title: 'UAI Components/Section Title',
+  id: 'uai-components-section-title',
+  title: 'Components/Layout/Section Title',
   component: UaiSectionTitle,
   tags: ['autodocs'],
   parameters: {

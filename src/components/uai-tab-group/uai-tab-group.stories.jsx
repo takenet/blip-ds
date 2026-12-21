@@ -3,7 +3,8 @@ import { UaiTabGroup, UaiTabItem, UaiThemeProvider, UaiTypo } from '../../../bli
 import DocumentationTemplate from './uai-tab-group.mdx';
 
 export default {
-  title: 'UAI Components/Tab Group',
+  id: 'uai-components-tab-group',
+  title: 'Components/Navigation/Tab Group',
   component: UaiTabGroup,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

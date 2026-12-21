@@ -16,7 +16,8 @@ const DATA = [
 ];
 
 export default {
-  title: 'UAI Components/Line Chart',
+  id: 'uai-components-line-chart',
+  title: 'Components/Data Visualization/Line Chart',
   component: UaiLineChart,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

@@ -3,7 +3,8 @@ import { UaiButton, UaiThemeProvider, UaiUpload } from '../../../blip-ds-react/d
 import DocumentationTemplate from './uai-upload.mdx';
 
 export default {
-  title: 'UAI Components/Upload',
+  id: 'uai-components-upload',
+  title: 'Components/Actions/Upload',
   component: UaiUpload,
   tags: ['autodocs'],
   parameters: {

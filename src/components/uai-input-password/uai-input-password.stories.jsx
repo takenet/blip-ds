@@ -3,7 +3,8 @@ import { UaiButton, UaiInputPassword, UaiThemeProvider } from '../../../blip-ds-
 import DocumentationTemplate from './uai-input-password.mdx';
 
 export default {
-  title: 'UAI Components/Input Password',
+  id: 'uai-components-input-password',
+  title: 'Components/Inputs/Input Password',
   component: UaiInputPassword,
   tags: ['autodocs'],
   parameters: {

@@ -3,7 +3,8 @@ import { UaiSelect, UaiSelectOption, UaiThemeProvider } from '../../../blip-ds-r
 import DocumentationTemplate from './uai-select.mdx';
 
 export default {
-  title: 'UAI Components/Select',
+  id: 'uai-components-select',
+  title: 'Components/Selection/Select',
   component: UaiSelect,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },
