@@ -31,6 +31,7 @@ export declare class UaiSelect {
     isOpen: boolean;
     activeIndex: number;
     slottedOptions: UaiSelectOptionData[];
+    parsedOptions: UaiSelectOptionData[];
     validationDanger: boolean;
     disabledByForm: boolean;
     private button?;
@@ -44,8 +45,12 @@ export declare class UaiSelect {
     name?: string;
     /** Chosen value. Use it to preselect or control the field; pair with the uaiChange event; avoid values missing from the options. */
     value?: UaiSelectValue | null;
-    /** Options as an array of { value, label, icon?, disabled? }. Use for dynamic lists; takes precedence over uai-select-option children; avoid JSON strings. */
-    options?: UaiSelectOptionData[];
+    /**
+     * Options as an array of { value, label, icon?, disabled? } or, in HTML, a JSON array
+     * (options='[{"value": "1", "label": "Um"}]'). Use for dynamic lists; takes precedence over uai-select-option
+     * children. Pair with value. Avoid invalid JSON: it warns in the console and falls back to the children.
+     */
+    options?: UaiSelectOptionData[] | string;
     /** Visible label above the field. Use a short noun; pair with helperMessage; avoid it only when aria-label names the field. */
     label?: string;
     /** Text shown while no option is chosen. Use a short prompt such as "Selecione"; avoid repeating the label. */
@@ -86,16 +91,20 @@ export declare class UaiSelect {
     open(): Promise<void>;
     /** Closes the list. Use for imperative control; pair with open. */
     close(): Promise<void>;
+    optionsChanged(): void;
     valueChanged(): void;
     requiredChanged(): void;
     componentWillLoad(): void;
     componentDidLoad(): void;
+    connectedCallback(): void;
+    private observeSlotted;
     componentDidRender(): void;
     disconnectedCallback(): void;
     formResetCallback(): void;
     formDisabledCallback(disabled: boolean): void;
     formStateRestoreCallback(state: string | null): void;
     private readSlotted;
+    private parseOptions;
     private get items();
     private get sizeValue();
     private get isDisabled();

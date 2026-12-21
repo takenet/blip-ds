@@ -275,14 +275,28 @@ export class UaiSelectChips {
                     if (this.isOpen)
                         (_a = this.overlay) === null || _a === void 0 ? void 0 : _a.update();
                 });
-                this.resizeObserver.observe(this.controlEl);
-                this.resizeObserver.observe(this.listEl);
             }
         }
         if (Build.isBrowser && typeof MutationObserver !== 'undefined') {
             this.observer = new MutationObserver(() => this.readSlottedOptions());
-            this.observer.observe(this.el, { childList: true, subtree: true, characterData: true, attributes: true });
         }
+        this.observe();
+    }
+    // Moving the element in the DOM disconnects and reconnects it: the observers start again. The overlay needs nothing
+    // here, UaiOverlay sets the panel up again on the next open.
+    connectedCallback() {
+        if (!this.observer && !this.resizeObserver)
+            return;
+        this.readSlottedOptions();
+        this.observe();
+    }
+    observe() {
+        var _a, _b, _c;
+        if (this.controlEl && this.listEl) {
+            (_a = this.resizeObserver) === null || _a === void 0 ? void 0 : _a.observe(this.controlEl);
+            (_b = this.resizeObserver) === null || _b === void 0 ? void 0 : _b.observe(this.listEl);
+        }
+        (_c = this.observer) === null || _c === void 0 ? void 0 : _c.observe(this.el, { childList: true, subtree: true, characterData: true, attributes: true });
     }
     componentDidRender() {
         var _a;
@@ -552,19 +566,19 @@ export class UaiSelectChips {
         const filtered = this.filteredOptions;
         const hasCreateRow = this.canCreateCurrentValue;
         const notFoundText = this.notFoundMessage || texts.notFound;
-        return (h(Host, { key: '5437e3eb0eba040ae5b9f46ba4613301130988f2', class: {
+        return (h(Host, { key: '1f86a27b105c647e29f7622af24a27bae08f9ca1', class: {
                 [`uai-select-chips--size-${size}`]: true,
                 'uai-select-chips--open': this.isOpen,
                 'uai-select-chips--danger': hasDanger,
                 'uai-select-chips--success': hasSuccess,
                 'uai-select-chips--disabled': disabled,
-            } }, h("div", { key: '3e0355676dfde807712ac304045a8bfbd73ee428', class: "select" }, this.label && (h("label", { key: 'c2fe2a14daeb584633644f5ae36d933c3e34b57b', class: "select__label", htmlFor: this.selectId }, h("uai-typo", { key: '85d6e90d5e2a9d630d273e13776d99ccfc3b9c24', tag: "span", variant: "caption", bold: "medium", margin: false }, this.label))), h("div", { key: '966b66c8b49c381209bccf97c449254f290e1720', class: "select__control", part: "select-container", ref: (el) => (this.controlEl = el), onClick: this.handleControlClick }, this.icon && h("uai-icon", { key: 'e4c18f276d3198f26aa054b913ccf0b02f0f671c', class: "select__icon", name: this.icon, size: "small", "aria-hidden": "true" }), h("div", { key: '25c0ede2d93b4b34f37f711db82abf0ae0db0d7c', class: "select__field" }, this.internalChips.length > 0 && (h("ul", { key: '912a5cbe320baf19d6a240cbec4e828c7d9d8af8', class: "chips", part: "chips", role: "list" }, this.internalChips.map((chip, index) => (h("li", { key: `${chip}-${index}`, class: {
+            } }, h("div", { key: '3658ebed02754eedb880dd9b2bd125779c0bca75', class: "select" }, this.label && (h("label", { key: '8c77bbc058268890122a64de65ec7775b4003423', class: "select__label", htmlFor: this.selectId }, h("uai-typo", { key: '340d76dfdb9399bdff4eb4acf49c2934661f6b5e', tag: "span", variant: "caption", bold: "medium", margin: false }, this.label))), h("div", { key: 'e25c27f52336e714aa3b689f13225b85a949344c', class: "select__control", part: "select-container", ref: (el) => (this.controlEl = el), onClick: this.handleControlClick }, this.icon && h("uai-icon", { key: 'fb42aa193083518921f1ce796613e05d0aacaa98', class: "select__icon", name: this.icon, size: "small", "aria-hidden": "true" }), h("div", { key: 'f005fa31b7764e407d985a786701beabf8edfad6', class: "select__field" }, this.internalChips.length > 0 && (h("ul", { key: '680af4b27968d305943ff4d61914fdf2e56d61f2', class: "chips", part: "chips", role: "list" }, this.internalChips.map((chip, index) => (h("li", { key: `${chip}-${index}`, class: {
                 chip: true,
                 'chip--invalid': this.isChipInvalid(chip),
             }, part: "chip" }, h("span", { class: "chip__label" }, chip), !disabled && (h("button", { type: "button", class: "chip__remove", part: "chip-remove", "aria-label": texts.remove(chip), onClick: (event) => {
                 event.stopPropagation();
                 this.removeChipAt(index);
-            } }, "\u00D7"))))))), h("input", { key: '4f582fa1c8172c7beadef4e398f7236bacb9996f', id: this.selectId, ref: (el) => (this.nativeInput = el), class: "select__input", part: "input", type: "text", role: "combobox", "aria-expanded": String(this.isOpen), "aria-controls": listId, "aria-autocomplete": "list", "aria-activedescendant": this.isOpen && this.activeIndex >= 0 ? `${this.selectId}-option-${this.activeIndex}` : undefined, "aria-invalid": hasDanger ? 'true' : undefined, "aria-describedby": messageId, "aria-label": !this.label ? this.ariaLabel || this.placeholder || undefined : undefined, value: this.value || '', placeholder: this.internalChips.length === 0 ? this.placeholder : '', maxLength: this.maxlength, disabled: disabled, "data-test": this.dataTest, onInput: this.handleInput, onKeyDown: this.handleKeyDown, onFocus: this.handleFocus, onBlur: this.handleBlur })), this.renderFeedbackIcon(hasDanger, hasSuccess), h("button", { key: 'ea1c93bf80fbaaf3faa456c4fc74f926487cfba8', type: "button", class: "select__toggle", tabIndex: -1, disabled: disabled, "aria-hidden": "true", onClick: (event) => {
+            } }, "\u00D7"))))))), h("input", { key: 'b9fb5a840f67d318e2262a9e08341314f1e484eb', id: this.selectId, ref: (el) => (this.nativeInput = el), class: "select__input", part: "input", type: "text", role: "combobox", "aria-expanded": String(this.isOpen), "aria-controls": listId, "aria-autocomplete": "list", "aria-activedescendant": this.isOpen && this.activeIndex >= 0 ? `${this.selectId}-option-${this.activeIndex}` : undefined, "aria-invalid": hasDanger ? 'true' : undefined, "aria-describedby": messageId, "aria-label": !this.label ? this.ariaLabel || this.placeholder || undefined : undefined, value: this.value || '', placeholder: this.internalChips.length === 0 ? this.placeholder : '', maxLength: this.maxlength, disabled: disabled, "data-test": this.dataTest, onInput: this.handleInput, onKeyDown: this.handleKeyDown, onFocus: this.handleFocus, onBlur: this.handleBlur })), this.renderFeedbackIcon(hasDanger, hasSuccess), h("button", { key: '8176b19df42c3b7558b34793ffbe7222f99abd2e', type: "button", class: "select__toggle", tabIndex: -1, disabled: disabled, "aria-hidden": "true", onClick: (event) => {
                 var _a;
                 event.stopPropagation();
                 if (this.isOpen) {
@@ -574,14 +588,14 @@ export class UaiSelectChips {
                     (_a = this.nativeInput) === null || _a === void 0 ? void 0 : _a.focus();
                     this.open();
                 }
-            } }, h("uai-icon", { key: '9861a11b5e9b94c4d48bd08d1b9dc5202c1de279', class: "select__arrow", name: "arrow-down", size: "small", "aria-hidden": "true" }))), h("ul", { key: '9384c06bfaa053d2ecd94b1d55618dadc6e3dc4e', id: listId, ref: (el) => (this.listEl = el), class: "list", part: "select-list", role: "listbox", "aria-multiselectable": "true", hidden: !this.isOpen }, filtered.map((option, index) => (h("li", { key: String(option.value), id: `${this.selectId}-option-${index}`, class: {
+            } }, h("uai-icon", { key: '94d93e76a98f23cb71a193cfc5782517b4278391', class: "select__arrow", name: "arrow-down", size: "small", "aria-hidden": "true" }))), h("ul", { key: 'b69dfc60b2026e8fa76fc1289b4010cd077ab1c6', id: listId, ref: (el) => (this.listEl = el), class: "list", part: "select-list", role: "listbox", "aria-multiselectable": "true", hidden: !this.isOpen }, filtered.map((option, index) => (h("li", { key: String(option.value), id: `${this.selectId}-option-${index}`, class: {
                 option: true,
                 'option--active': index === this.activeIndex,
                 'option--disabled': Boolean(option.disabled),
             }, part: "select-option", role: "option", "aria-selected": index === this.activeIndex ? 'true' : 'false', "aria-disabled": option.disabled ? 'true' : undefined, onMouseDown: (event) => {
                 event.preventDefault();
                 this.selectOption(option);
-            } }, option.icon && (h("uai-icon", { class: "option__icon", name: option.icon, size: "small", "aria-hidden": "true" })), h("span", { class: "option__label" }, h("uai-typo", { tag: "span", variant: "body-base", margin: false }, option.label))))), hasCreateRow && (h("li", { key: '5555e38c0165909f8da2305353d96d3e7b0d06d4', id: `${this.selectId}-option-${filtered.length}`, class: {
+            } }, option.icon && (h("uai-icon", { class: "option__icon", name: option.icon, size: "small", "aria-hidden": "true" })), h("span", { class: "option__label" }, h("uai-typo", { tag: "span", variant: "body-base", margin: false }, option.label))))), hasCreateRow && (h("li", { key: '65c3d4b4b691b3ef410436bc4c622091135c21c7', id: `${this.selectId}-option-${filtered.length}`, class: {
                 option: true,
                 'option--create': true,
                 'option--active': this.activeIndex === filtered.length,
@@ -592,7 +606,7 @@ export class UaiSelectChips {
                 this.value = '';
                 this.activeIndex = -1;
                 (_a = this.nativeInput) === null || _a === void 0 ? void 0 : _a.focus();
-            } }, h("uai-icon", { key: '53366914a313119adf14bbc30ac10172c32e7d49', class: "option__icon", name: "add", size: "small", "aria-hidden": "true" }), h("span", { key: 'f48ca324a39b010f167d4d47368b7e5b0ed30e4c', class: "option__label" }, h("uai-typo", { key: '3ebea0f0ef919d180e2096390fd66af944e4b096', tag: "span", variant: "body-base", margin: false }, `${this.newPrefix || ''}${(this.value || '').trim()}`)))), filtered.length === 0 && !hasCreateRow && (h("li", { key: '39877dd69f6b51c746dcbb500faa27ab83426d9c', class: "option option--empty", role: "presentation" }, h("uai-typo", { key: '897b1bd9212af0229344dc4a91734d4758737967', tag: "span", variant: "caption", margin: false }, notFoundText)))), message && (h("div", { key: '8be52fa0d13a6fca08b692b77201497f52fa1340', class: "select__message", id: messageId, part: "select-message", role: hasDanger ? 'alert' : undefined }, h("uai-typo", { key: '982be6ba5da0ace6e6a3b68602bd9ccf9968112d', tag: "span", variant: "caption", margin: false }, message))), h("div", { key: 'dcc2afc957c9e7f84b73ed0ccf6803cbeca67ea9', hidden: true }, h("slot", { key: '1e1cd826502797f9845981fa3e0113fd8c279f26' })))));
+            } }, h("uai-icon", { key: 'bd4fa833f2b6c2143fdbb7a86da8bd512ea15d68', class: "option__icon", name: "add", size: "small", "aria-hidden": "true" }), h("span", { key: 'cd719dd99016249223062de86d545b22903026bc', class: "option__label" }, h("uai-typo", { key: '0ebea3ea0753b9d842d2b8bf686602b41963af6d', tag: "span", variant: "body-base", margin: false }, `${this.newPrefix || ''}${(this.value || '').trim()}`)))), filtered.length === 0 && !hasCreateRow && (h("li", { key: '1518d8b7a4992fee2fadbd10cde32a4b4ff1533c', class: "option option--empty", role: "presentation" }, h("uai-typo", { key: '22c25a11dfe55a8f80615dfcf94b9caa76854ac9', tag: "span", variant: "caption", margin: false }, notFoundText)))), message && (h("div", { key: 'cf112157cc7fc72e899309805e75571bef9ea70b', class: "select__message", id: messageId, part: "select-message", role: hasDanger ? 'alert' : undefined }, h("uai-typo", { key: '776495d4fc2d56ce6476266b0f1f73c8f0dfcca5', tag: "span", variant: "caption", margin: false }, message))), h("div", { key: 'bca3ebcbd56f14847e42be204562e6cfab56ec79', hidden: true }, h("slot", { key: 'a354aa72306cdc148f0ceb20ce23b82b33ff01a6' })))));
     }
     static get is() { return "uai-select-chips"; }
     static get encapsulation() { return "shadow"; }

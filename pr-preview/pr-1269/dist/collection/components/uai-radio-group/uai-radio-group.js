@@ -1,4 +1,4 @@
-import { Build, Host, h, } from "@stencil/core";
+import { Host, h, } from "@stencil/core";
 import { UaiFormControl } from "../../utils/uai-form-control";
 import { warnOnce } from "../../utils/deprecation";
 import { isTag } from "../../utils/tag-name";
@@ -112,7 +112,7 @@ export class UaiRadioGroup {
                 },
             });
         }
-        if (Build.isDev && !this.ariaLabel && !this.ariaLabelledBy) {
+        if (!this.ariaLabel && !this.ariaLabelledBy) {
             warnOnce('uai-radio-group', 'accessible-name', 'Radio groups require aria-label or aria-labelledby.');
         }
     }
@@ -210,7 +210,7 @@ export class UaiRadioGroup {
     }
     render() {
         const disabled = this.effectiveDisabled;
-        return (h(Host, { key: '55525ae36361b316b0a4a71502eca66728122d9e', role: "radiogroup", tabIndex: -1, part: "group", "aria-label": this.ariaLabel || null, "aria-labelledby": this.ariaLabelledBy || null, "aria-disabled": disabled ? 'true' : null, "aria-required": this.required ? 'true' : null, "aria-invalid": this.invalid ? 'true' : null, onKeyDown: this.onKeyDown }, h("slot", { key: 'f10ecbcab07562a22f04b344a8f45a9e6f8c0a1f', onSlotchange: this.onSlotChange }), h("input", { key: '1588f0fe107997454b35fe7bc7f111e4a67390c4', class: "validation-proxy", type: "checkbox", required: this.required && !disabled, checked: this.value !== undefined && this.value !== null, "aria-hidden": "true", tabIndex: -1, ref: (input) => (this.validationProxy = input) })));
+        return (h(Host, { key: '93991f96326a314b4426391ea60dc7c23def36a5', role: "radiogroup", tabIndex: -1, part: "group", "aria-label": this.ariaLabel || null, "aria-labelledby": this.ariaLabelledBy || null, "aria-disabled": disabled ? 'true' : null, "aria-required": this.required ? 'true' : null, "aria-invalid": this.invalid ? 'true' : null, onKeyDown: this.onKeyDown }, h("slot", { key: '1ed472ded68c0cdab9e6f67917cc4bf3d19554cf', onSlotchange: this.onSlotChange }), h("input", { key: '96aa67c5500cf67777311245ab531341f0255b5d', class: "validation-proxy", type: "checkbox", required: this.required && !disabled, checked: this.value !== undefined && this.value !== null, "aria-hidden": "true", tabIndex: -1, ref: (input) => (this.validationProxy = input) })));
     }
     static get is() { return "uai-radio-group"; }
     static get encapsulation() { return "shadow"; }

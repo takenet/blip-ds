@@ -9,7 +9,7 @@ const TableHeader = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '217867f81c2631434a887d1daf1061575e273f76' }, index.h("slot", { key: '7c638ee2859c050420035685a569d53b135f4877' })));
+        return (index.h(index.Host, { key: 'ffc67190e530e3fe98824051785a2e30b41821fe' }, index.h("slot", { key: '841498bb2da79722228f31b3211f323da484254e' })));
     }
 };
 TableHeader.style = tableHeaderCss();

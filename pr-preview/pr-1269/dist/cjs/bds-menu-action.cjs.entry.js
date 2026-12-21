@@ -106,20 +106,20 @@ const BdsMenuAction = class {
         const zIndexSubmenu = {
             zIndex: `${this.zIndex}`,
         };
-        return (index.h("div", { key: 'a0bd2a6d251260ec7a6fdf3ed9cd323dd66b65d3', class: {
+        return (index.h("div", { key: '7a4fe2186a7a8d688a19a8e0b23de7a811feb378', class: {
                 menuaction: true,
                 [`position-${this.positionSubMenu}`]: true,
-            }, onMouseOver: openSubmenu, onMouseOut: closeSubmenu }, index.h("button", { key: 'ea4a7db299563505a193e6c321e04552900c9f3b', class: {
+            }, onMouseOver: openSubmenu, onMouseOut: closeSubmenu }, index.h("button", { key: '41a91856d148bd9c889f8afdaf9ae0a483f33436', class: {
                 menuaction__button: true,
                 [`menuaction__button__activeicleft`]: actLeft,
                 [`menuaction__button__activeicright`]: actRight,
                 [`menuaction__button__activeicleftright`]: actLeftright,
                 [`menuaction__button__lipstick`]: this.lipstick,
                 [`menuaction__button__disabled`]: this.disabled,
-            } }, this.iconLeft && index.h("bds-icon", { key: '20d31a9a9bf1795a20d06f0820ccf68c1bc12d65', class: "icon-item", name: this.iconLeft, theme: "outline", size: "small" }), index.h("div", { key: '1553ddd48fa3aab5aac0490f3e677ee38a15b0a7', class: "content-item" }, this.buttonText && (index.h("bds-typo", { key: 'b4dabf06a9dceb4ccf9dac5fa7f6bfd966b6cd8f', class: "title-item", variant: "fs-16", tag: "span" }, this.buttonText)), this.subtitle && (index.h("bds-typo", { key: '113d9f45a31b2479c5df793fcf038de62eb92d61', class: "subtitle-item", variant: "fs-10", tag: "span" }, this.subtitle)), this.description && (index.h("bds-typo", { key: 'f1d9e053f26398e22acd3829273ad1ade7f56961', class: "description-item", variant: "fs-10", tag: "span" }, this.description))), this.subMenu && (index.h("bds-icon", { key: 'b11fe1ccc4d330b155a1f25941e0796649f5855f', class: { arrow: true }, name: `arrow-${this.positionSubMenu}`, theme: "outline", size: "small" }))), this.subMenu && (index.h("div", { key: 'a055e29771c552dd4c97fa5e02f6311e194a36a3', class: {
+            } }, this.iconLeft && index.h("bds-icon", { key: 'f6a15d9c104a2da19ce9327a912b2a8341ae7725', class: "icon-item", name: this.iconLeft, theme: "outline", size: "small" }), index.h("div", { key: 'e9a8f914c43d1f2f22ff731e7f907a669d1bb1dd', class: "content-item" }, this.buttonText && (index.h("bds-typo", { key: '71db46b1de56b3b125a250248bb9de1c816a6981', class: "title-item", variant: "fs-16", tag: "span" }, this.buttonText)), this.subtitle && (index.h("bds-typo", { key: '8aa5ce032615d612d3f5fe3d13273c4817dbde54', class: "subtitle-item", variant: "fs-10", tag: "span" }, this.subtitle)), this.description && (index.h("bds-typo", { key: 'a08b994424f00fb79dcbce2b84926de8f7c69af6', class: "description-item", variant: "fs-10", tag: "span" }, this.description))), this.subMenu && (index.h("bds-icon", { key: '5ca6502b1060126cb8f54538a8bc27dafad41956', class: { arrow: true }, name: `arrow-${this.positionSubMenu}`, theme: "outline", size: "small" }))), this.subMenu && (index.h("div", { key: '5b1c11b8da52700f780ffe1ef5ec81cc7df72e33', class: {
                 menuaction__submenu: true,
                 menuaction__submenu__open: this.delaySubMenu,
-            }, style: zIndexSubmenu }, index.h("slot", { key: 'e9b8b340bbd8360310139b3b8f42c90eb0466fe4' })))));
+            }, style: zIndexSubmenu }, index.h("slot", { key: '39d00f9c031b218910a988058314329aa3e20254' })))));
     }
     get element() { return index.getElement(this); }
     static get watchers() { return {

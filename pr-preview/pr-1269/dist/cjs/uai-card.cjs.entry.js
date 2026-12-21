@@ -1,6 +1,7 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
+var deprecation = require('./deprecation-eG43KjSD.js');
 
 const uaiCardCss = () => `:host{display:-ms-flexbox;display:flex;-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;min-width:0}.card{position:relative;display:-ms-flexbox;display:flex;-ms-flex:1 1 auto;flex:1 1 auto;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:stretch;align-items:stretch;-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;min-width:0;overflow:hidden;border:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);border-radius:var(--uai-radius-xl, 1rem);background-color:var(--uai-surface-paper, #ffffff);color:var(--uai-content-primary, #242729);font-family:var(--uai-font-family-sans, Figtree);text-align:start}:host([clickable]){outline:none;cursor:var(--uai-card-interactive-cursor, pointer)}:host([clickable]) .card{-webkit-transition:-webkit-transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:-webkit-transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){:host([clickable]) .card{-webkit-transition:none;transition:none}}:host([clickable]:hover) .card{-webkit-transform:var(--uai-card-hover-transform, translateY(calc(-1 * var(--uai-spacing-2xs, 0.25rem))));transform:var(--uai-card-hover-transform, translateY(calc(-1 * var(--uai-spacing-2xs, 0.25rem))));-webkit-box-shadow:var(--uai-card-hover-shadow, var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16)));box-shadow:var(--uai-card-hover-shadow, var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16)))}:host([clickable]:active) .card{-webkit-transform:none;transform:none;-webkit-box-shadow:none;box-shadow:none}:host([clickable]:focus-visible) .card{outline:var(--uai-border-width-thick, 2px) solid var(--uai-border-ring, #242729);outline-offset:var(--uai-spacing-3xs, 0.125rem)}@media (prefers-reduced-motion: reduce){:host([clickable]:hover) .card{-webkit-transform:none;transform:none}}.card__media{position:relative;width:100%;overflow:hidden;-ms-flex-negative:0;flex-shrink:0}.card__image{display:block;width:100%;max-height:calc(var(--uai-sizing-4xl, 4rem) * 2.5);-o-object-fit:cover;object-fit:cover}.card__header{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:justify;justify-content:space-between;gap:var(--uai-spacing-md, 1rem);-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;padding-top:var(--uai-spacing-lg, 1.5rem);padding-right:var(--uai-spacing-lg, 1.5rem);padding-bottom:var(--uai-spacing-xs, 0.5rem);padding-left:var(--uai-spacing-lg, 1.5rem);-ms-flex-negative:0;flex-shrink:0}.card__header--with-actions{gap:var(--uai-spacing-xs, 0.5rem);padding-top:var(--uai-spacing-md, 1rem);padding-right:var(--uai-spacing-md, 1rem)}.card--size-md .card__header{gap:var(--uai-spacing-lg, 1.5rem);padding-top:var(--uai-spacing-lg, 1.5rem);padding-right:var(--uai-spacing-lg, 1.5rem);padding-bottom:var(--uai-spacing-md, 1rem);padding-left:var(--uai-spacing-lg, 1.5rem)}.card--size-md .card__header--with-actions{padding-right:var(--uai-spacing-md, 1rem)}.card__icon{display:-ms-inline-flexbox;display:inline-flex;-ms-flex-align:center;align-items:center;-ms-flex-negative:0;flex-shrink:0}.card__header-main{display:-ms-flexbox;display:flex;-ms-flex:1 1 0%;flex:1 1 0%;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:start;align-items:flex-start;-ms-flex-pack:center;justify-content:center;gap:var(--uai-spacing-2xs, 0.25rem);min-width:0}.card__heading{margin:0;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--uai-content-primary, #242729);font-family:var(--uai-font-family-sans, Figtree);font-size:var(--uai-title-font-size, 1rem);font-weight:var(--uai-font-weight-medium, 500);line-height:var(--uai-title-line-height, 1.5rem);letter-spacing:var(--uai-letter-spacing-normal, 0px)}.card__description{margin:0;width:100%;color:var(--uai-content-secondary, #5f676d);font-family:var(--uai-font-family-sans, Figtree);font-size:var(--uai-body-base-font-size, 0.875rem);font-weight:var(--uai-font-weight-regular, 400);line-height:var(--uai-body-base-line-height, 1.375rem);letter-spacing:var(--uai-letter-spacing-normal, 0px)}.card__actions{display:-ms-inline-flexbox;display:inline-flex;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem);-ms-flex-negative:0;flex-shrink:0}.card__body{display:-ms-flexbox;display:flex;-ms-flex:1 1 auto;flex:1 1 auto;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:stretch;align-items:stretch;gap:var(--uai-spacing-xs, 0.5rem);-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;min-width:0;padding-top:var(--uai-spacing-lg, 1.5rem);padding-right:var(--uai-spacing-lg, 1.5rem);padding-bottom:var(--uai-spacing-lg, 1.5rem);padding-left:var(--uai-spacing-lg, 1.5rem)}.card--has-header .card__body{padding-top:var(--uai-spacing-xs, 0.5rem)}.card--size-md.card--has-header .card__body{padding-top:var(--uai-spacing-md, 1rem)}.card--has-footer .card__body{padding-bottom:var(--uai-spacing-xs, 0.5rem)}.card--size-md.card--has-footer .card__body{padding-bottom:var(--uai-spacing-md, 1rem)}.card__footer{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:justify;justify-content:space-between;gap:var(--uai-spacing-xs, 0.5rem);-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;padding-top:var(--uai-spacing-xs, 0.5rem);padding-right:var(--uai-spacing-lg, 1.5rem);padding-bottom:var(--uai-spacing-lg, 1.5rem);padding-left:var(--uai-spacing-lg, 1.5rem);color:var(--uai-content-secondary, #5f676d);font-family:var(--uai-font-family-sans, Figtree);font-size:var(--uai-body-base-font-size, 0.875rem);font-weight:var(--uai-font-weight-regular, 400);line-height:var(--uai-body-base-line-height, 1.375rem);-ms-flex-negative:0;flex-shrink:0}.card--size-md .card__footer{padding-top:var(--uai-spacing-md, 1rem)}.card__region--empty,.card [hidden]{display:none}`;
 
@@ -103,6 +104,18 @@ const UaiCard = class {
         this.syncSlotFlags();
     }
     warnLegacyProps() {
+        if (this.selectable !== undefined) {
+            deprecation.warnDeprecated('uai-card', 'selectable', 'Use a uai-checkbox or uai-radio inside the card instead.');
+        }
+        if (this.selected !== undefined) {
+            deprecation.warnDeprecated('uai-card', 'selected', 'Use a uai-checkbox or uai-radio inside the card instead.');
+        }
+        if (this.bgColor !== undefined) {
+            deprecation.warnDeprecated('uai-card', 'bgColor', 'Surface color is fixed to --uai-surface-paper.');
+        }
+        if (this.borderColor !== undefined) {
+            deprecation.warnDeprecated('uai-card', 'borderColor', 'Border color is fixed to --uai-border-default.');
+        }
     }
     routeLegacySubcomponents() {
         var _a;
@@ -131,6 +144,7 @@ const UaiCard = class {
         const candidate = (_a = this.size) !== null && _a !== void 0 ? _a : 'sm';
         if (SIZES.includes(candidate))
             return candidate;
+        deprecation.warnLegacyValue('uai-card', 'size', candidate, 'sm');
         return 'sm';
     }
     resolveHeadingTag() {
@@ -138,6 +152,7 @@ const UaiCard = class {
         const candidate = String((_a = this.headingTag) !== null && _a !== void 0 ? _a : 'h3');
         if (HEADING_TAGS.includes(candidate))
             return candidate;
+        deprecation.warnLegacyValue('uai-card', 'headingTag', candidate, 'h3');
         return 'h3';
     }
     render() {

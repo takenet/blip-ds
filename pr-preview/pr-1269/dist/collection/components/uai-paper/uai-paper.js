@@ -1,4 +1,11 @@
 import { Host, h } from "@stencil/core";
+/**
+ * Surface that groups content on the page, with an optional elevation, border and background. Use as the base of
+ * panels and sections; pair with uai-card when the content has a heading, actions or a footer; avoid nesting papers
+ * to build hierarchy.
+ *
+ * @slot - Content of the surface.
+ */
 export class UaiPaper {
     constructor() {
         this.hasBorder = true;
@@ -36,15 +43,15 @@ export class UaiPaper {
         this.hasBorder = this.border !== true;
     }
     componentWillLoad() {
-        this.border === true ? (this.hasBorder = false) : (this.hasBorder = true);
+        this.hasBorder = this.border !== true;
     }
     render() {
-        return (h(Host, { key: 'f1ce674db7961d813af06cb7668ae9610fdbdb5e', class: {
+        return (h(Host, { key: 'bb2997b25a91dca363699c4df33b98657b841844', class: {
                 [`paper__elevation--${this.elevation}`]: this.hasBorder,
                 border: this.border,
                 [`bg-${this.bgColor}`]: true,
                 [`border-${this.borderColor}`]: true,
-            }, style: { height: `${this.height}`, width: `${this.width}` } }, h("div", { key: '5fabf32648401853719d1c8263597a6e1d414ba3', class: "paper__display", "data-test": this.dataTest }, h("slot", { key: 'da2afd11e9429a1c8e09648892111f649d9560b8' }))));
+            }, style: { height: `${this.height}`, width: `${this.width}` } }, h("div", { key: '93ad64727c59cfb3e6ac7b65fc37831a6fd6459b', class: "paper__display", "data-test": this.dataTest }, h("slot", { key: '27b9f52d943329a01555f15ff2e05359ef22974d' }))));
     }
     static get is() { return "uai-paper"; }
     static get encapsulation() { return "shadow"; }

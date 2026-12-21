@@ -6,7 +6,8 @@ export type UaiListItemSize = 'tall' | 'standard' | 'short';
  * switch. Use inside uai-list; pair with typeList for selection; avoid nesting other interactive rows.
  *
  * Interactive rows (clickable or with a control) are focusable and expose the checkbox, radio, switch or button
- * role; Enter and Space do the same as a click.
+ * role; Enter and Space do the same as a click, so a click handler on the row also runs from the keyboard. On a
+ * clickable row the button is a layer over the row, so the action buttons and the action-area slot stay outside it.
  *
  * Text and secondaryText stay on one line and end with an ellipsis when they do not fit; the full text stays in
  * the DOM for screen readers and in the title attribute for a native tooltip.
@@ -21,7 +22,8 @@ export type UaiListItemSize = 'tall' | 'standard' | 'short';
 export declare class UaiListItem {
     private hasActionAreaSlot;
     private hasContentAreaSlot;
-    private itemElement?;
+    /** Element that takes focus and the role: the row itself on control rows, the hit layer on clickable rows. */
+    private focusElement?;
     hostElement: HTMLElement;
     internalChips: string[];
     internalActionsButtons: string[];
@@ -53,7 +55,7 @@ export declare class UaiListItem {
      * pair with uaiClickActionButtom. Avoid them with controls: they are not shown.
      */
     actionsButtons: string | string[];
-    /** Shows the hover and pressed states and makes the row focusable. Use when the row does something on click; pair with a click handler. Controls are always clickable. */
+    /** Shows the hover and pressed states and makes the row a button: focusable, and Enter and Space fire a click on it. Use when the row does something on click; pair with a click handler. Controls are always clickable. */
     clickable?: boolean;
     /** Highlights the row as the current one: selected overlay, solid icon and bold text. Use for the current item; pair with navigation. Avoid it to mean checked. */
     active?: boolean;
@@ -83,5 +85,6 @@ export declare class UaiListItem {
     private renderActionsButtons;
     private renderControl;
     private role;
+    private focusAttributes;
     render(): any;
 }

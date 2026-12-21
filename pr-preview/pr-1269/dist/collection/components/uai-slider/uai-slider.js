@@ -1,8 +1,17 @@
 import { Host, h } from "@stencil/core";
+import { UaiFormControl } from "../../utils/uai-form-control";
 const SLIDER_LABELS = {
     pt_BR: { defaultLabel: 'Slider', min: 'mínimo', max: 'máximo' },
     en_US: { defaultLabel: 'Slider', min: 'minimum', max: 'maximum' },
     es_ES: { defaultLabel: 'Control deslizante', min: 'mínimo', max: 'máximo' },
+};
+// Number of decimal places of a number, including exponent notation (1e-7).
+const decimalsOf = (value) => {
+    if (!Number.isFinite(value))
+        return 0;
+    const [mantissa, exponent] = String(value).toLowerCase().split('e');
+    const decimals = (mantissa.split('.')[1] || '').length - Number(exponent || 0);
+    return Math.min(20, Math.max(0, decimals));
 };
 /**
  * Horizontal slider control for selecting a single value or a numeric range.
@@ -19,6 +28,7 @@ const SLIDER_LABELS = {
  */
 export class UaiSlider {
     constructor() {
+        this.disabledByForm = false;
         this.stepArray = [];
         this.singleValue = 0;
         this.rangeValues = [20, 80];
@@ -117,17 +127,17 @@ export class UaiSlider {
          */
         this.dataTest = null;
         this.handleSingleInput = (event) => {
-            if (this.disabled)
+            if (this.isDisabled)
                 return;
             const target = event.target;
             const next = this.clamp(Number(target.value));
             this.singleValue = next;
             this.value = next;
-            const option = this.resolveStepOption(next);
-            this.uaiChange.emit(option !== null && option !== void 0 ? option : next);
+            this.syncFormValue();
+            this.uaiChange.emit(this.toStepOption(next));
         };
         this.handleRangeInput = (thumb) => (event) => {
-            if (this.disabled)
+            if (this.isDisabled)
                 return;
             const target = event.target;
             const raw = this.clamp(Number(target.value));
@@ -141,10 +151,11 @@ export class UaiSlider {
             this.activeThumb = thumb;
             this.rangeValues = [nextStart, nextEnd];
             this.value = [nextStart, nextEnd];
+            this.syncFormValue();
             this.uaiChange.emit([nextStart, nextEnd]);
         };
         this.handlePointerDown = (thumb) => () => {
-            if (!this.disabled) {
+            if (!this.isDisabled) {
                 this.activeThumb = thumb;
                 this.isFocused = true;
             }
@@ -157,7 +168,7 @@ export class UaiSlider {
             this.isFocused = false;
         };
         this.handleMouseEnter = () => {
-            if (!this.disabled) {
+            if (!this.isDisabled) {
                 this.isHovered = true;
             }
         };
@@ -172,9 +183,73 @@ export class UaiSlider {
     handleValueChange() {
         this.syncValueFromProp();
     }
+    handleNameChange() {
+        this.syncFormValue();
+    }
     componentWillLoad() {
+        var _a;
+        this.initialValue = Array.isArray(this.value) ? [this.value[0], this.value[1]] : this.value;
+        if (typeof ((_a = this.internals) === null || _a === void 0 ? void 0 : _a.setFormValue) === 'function') {
+            this.formControl = new UaiFormControl({
+                internals: this.internals,
+                defaultValue: () => null,
+                onReset: () => this.restoreInitialValue(),
+                onDisabledChange: (disabled) => {
+                    this.disabledByForm = disabled;
+                },
+            });
+        }
         this.syncSteps();
         this.syncValueFromProp();
+    }
+    formResetCallback() {
+        var _a;
+        (_a = this.formControl) === null || _a === void 0 ? void 0 : _a.reset();
+    }
+    formDisabledCallback(disabled) {
+        var _a;
+        (_a = this.formControl) === null || _a === void 0 ? void 0 : _a.setDisabled(disabled);
+    }
+    formStateRestoreCallback(state) {
+        var _a;
+        if (!state)
+            return;
+        const values = state.split(',').map(Number);
+        if (values.some((value) => Number.isNaN(value)))
+            return;
+        this.value = this.type === 'range' ? [values[0], (_a = values[1]) !== null && _a !== void 0 ? _a : values[0]] : values[0];
+    }
+    get isDisabled() {
+        return Boolean(this.disabled || this.disabledByForm);
+    }
+    restoreInitialValue() {
+        const initial = this.initialValue;
+        this.value = Array.isArray(initial) ? [initial[0], initial[1]] : initial;
+        this.syncValueFromProp();
+        this.uaiChange.emit(this.type === 'range' ? [...this.rangeValues] : this.toStepOption(this.singleValue));
+    }
+    formValue() {
+        if (this.type !== 'range')
+            return `${this.singleValue}`;
+        if (!this.name)
+            return null;
+        const data = new FormData();
+        data.append(this.name, `${this.rangeValues[0]}`);
+        data.append(this.name, `${this.rangeValues[1]}`);
+        return data;
+    }
+    syncFormValue() {
+        if (!this.formControl)
+            return;
+        const state = this.type === 'range' ? this.rangeValues.join(',') : `${this.singleValue}`;
+        this.formControl.setValue(this.formValue(), state);
+    }
+    /** Rounds to the precision of step (and min), so 0.1 + 0.2 reads 0.3. */
+    round(val) {
+        if (this.internalOptions)
+            return Math.round(val);
+        const precision = Math.max(decimalsOf(this.getEffectiveStep()), decimalsOf(this.getEffectiveMin()));
+        return Number(val.toFixed(precision));
     }
     getEffectiveMin() {
         if (this.internalOptions)
@@ -198,7 +273,7 @@ export class UaiSlider {
         const max = this.getEffectiveMax();
         if (Number.isNaN(val))
             return min;
-        return Math.min(max, Math.max(min, val));
+        return Math.min(max, Math.max(min, this.round(val)));
     }
     syncSteps() {
         this.internalOptions = undefined;
@@ -230,7 +305,7 @@ export class UaiSlider {
         const total = Number.isInteger(count) ? count + 1 : Math.floor(count) + 1;
         const items = [];
         for (let i = 0; i < total; i++) {
-            const numericVal = min + i * step;
+            const numericVal = this.round(min + i * step);
             items.push({ value: i, name: `${numericVal}` });
         }
         this.stepArray = items;
@@ -256,6 +331,7 @@ export class UaiSlider {
             const parsed = raw !== undefined && raw !== null && `${raw}`.trim() !== '' ? Number(raw) : Number.NaN;
             this.singleValue = !Number.isNaN(parsed) ? this.clamp(parsed) : min;
         }
+        this.syncFormValue();
     }
     toPercent(val) {
         const min = this.getEffectiveMin();
@@ -273,6 +349,13 @@ export class UaiSlider {
             return this.stepArray[val];
         }
         return this.stepArray.find((item) => Number(item.name) === val);
+    }
+    // The fill and no-linear payload: always a StepOption, also for values between the generated steps.
+    toStepOption(val) {
+        const option = this.resolveStepOption(val);
+        if (option)
+            return option;
+        return { value: Math.round((val - this.getEffectiveMin()) / this.getEffectiveStep()), name: `${val}` };
     }
     getTooltipLabel(val) {
         const option = this.resolveStepOption(val);
@@ -304,18 +387,18 @@ export class UaiSlider {
         const startPercent = isRange ? this.toPercent(this.rangeValues[0]) : 0;
         const endPercent = isRange ? this.toPercent(this.rangeValues[1]) : this.toPercent(this.singleValue);
         const rangeWidth = Math.max(0, endPercent - startPercent);
-        const tooltipVisible = Boolean(this.showTooltip && !this.disabled && (this.isHovered || this.isFocused));
+        const tooltipVisible = Boolean(this.showTooltip && !this.isDisabled && (this.isHovered || this.isFocused));
         const visibleSteps = this.stepArray.length <= 12
             ? this.stepArray
             : this.stepArray.filter((_, idx) => idx === 0 || idx === this.stepArray.length - 1);
-        return (h(Host, { key: '19e60e44f7dd0c1823886f64bcd69fb5154bd6a1', "aria-disabled": this.disabled ? 'true' : null }, h("div", { key: '11f36c736d8ee6cd204c884cb0eb9334b4c2009f', part: "root", class: {
+        return (h(Host, { key: '10f35847a0dcae6b8d82a44e0834554b397b26fe', "aria-disabled": this.isDisabled ? 'true' : null }, h("div", { key: 'b62e925c1d5027126d7810f893195c1912f8a737', part: "root", class: {
                 slider: true,
-                'slider--disabled': Boolean(this.disabled),
+                'slider--disabled': Boolean(this.isDisabled),
                 'slider--range': isRange,
                 'slider--no-linear': isNoLinear,
-                'slider--hovered': this.isHovered && !this.disabled,
-                'slider--focused': this.isFocused && !this.disabled,
-            } }, this.showHeader && (h("div", { key: 'c0b216579656ab20bb507fcd8077779230960839', part: "header", class: "slider__header" }, h("span", { key: '4753bf34efe277eb86860fec8db08def9974bf86', class: "slider__header-label" }, this.headerLabel), h("span", { key: 'a9fa883e71c271b054d6c00827a125102b237606', class: "slider__header-value" }, this.getHeaderDisplayValue()))), h("div", { key: 'afa34386f5937265a182da2386259fa28172aaa1', part: "control", class: "slider__control", onMouseEnter: this.handleMouseEnter, onMouseLeave: this.handleMouseLeave }, h("div", { key: '7d5c40dc83bcf78a54adcfee2a7c9f90e81c454a', part: "track", class: "slider__track" }, !isNoLinear && (h("div", { key: '4862a59f7c1ff2b715ce708dc1095fe675787d8a', part: "range", class: "slider__range", style: { left: `${startPercent}%`, width: `${rangeWidth}%` } }))), isRange ? ([
+                'slider--hovered': this.isHovered && !this.isDisabled,
+                'slider--focused': this.isFocused && !this.isDisabled,
+            } }, this.showHeader && (h("div", { key: 'ba4f1ceb707c2c24fa2fc84649ef47e5f7ad00b5', part: "header", class: "slider__header" }, h("span", { key: '6017ddbe571babea1c01dc6a55d6fef621df3e99', class: "slider__header-label" }, this.headerLabel), h("span", { key: '0dd61735565ba4b7a68f39c9649fad8d082f06b9', class: "slider__header-value" }, this.getHeaderDisplayValue()))), h("div", { key: 'd495197c3bf617f189416f657bfbc0f288dc8b98', part: "control", class: "slider__control", onMouseEnter: this.handleMouseEnter, onMouseLeave: this.handleMouseLeave }, h("div", { key: 'ca7e1e057a9536e451bf472427e5018fb5d61df2', part: "track", class: "slider__track" }, !isNoLinear && (h("div", { key: '19ac1ac4d0f5406c32bcbba4cf73d62f858f257c', part: "range", class: "slider__range", style: { left: `${startPercent}%`, width: `${rangeWidth}%` } }))), isRange ? ([
             h("div", { key: "thumb-start", part: "thumb", class: {
                     slider__thumb: true,
                     'slider__thumb--active': this.activeThumb === 'start',
@@ -328,15 +411,15 @@ export class UaiSlider {
                     slider__input: true,
                     'slider__input--start': true,
                     'slider__input--top': startOnTop,
-                }, name: this.name ? `${this.name}-start` : undefined, min: `${min}`, max: `${max}`, step: `${step}`, value: `${this.rangeValues[0]}`, disabled: this.disabled, "aria-label": `${accessibleName} ${labels.min}`, "aria-valuetext": this.getTooltipLabel(this.rangeValues[0]), "data-test": this.dataTest ? `${this.dataTest}-start` : undefined, onInput: this.handleRangeInput('start'), onPointerDown: this.handlePointerDown('start'), onFocus: this.handleFocus('start'), onBlur: this.handleBlur }),
-            h("input", { key: "input-end", type: "range", class: "slider__input slider__input--end", name: this.name ? `${this.name}-end` : undefined, min: `${min}`, max: `${max}`, step: `${step}`, value: `${this.rangeValues[1]}`, disabled: this.disabled, "aria-label": `${accessibleName} ${labels.max}`, "aria-valuetext": this.getTooltipLabel(this.rangeValues[1]), "data-test": this.dataTest ? `${this.dataTest}-end` : undefined, onInput: this.handleRangeInput('end'), onPointerDown: this.handlePointerDown('end'), onFocus: this.handleFocus('end'), onBlur: this.handleBlur }),
+                }, min: `${min}`, max: `${max}`, step: `${step}`, value: `${this.rangeValues[0]}`, disabled: this.isDisabled, "aria-label": `${accessibleName} ${labels.min}`, "aria-valuetext": this.getTooltipLabel(this.rangeValues[0]), "data-test": this.dataTest ? `${this.dataTest}-start` : undefined, onInput: this.handleRangeInput('start'), onPointerDown: this.handlePointerDown('start'), onFocus: this.handleFocus('start'), onBlur: this.handleBlur }),
+            h("input", { key: "input-end", type: "range", class: "slider__input slider__input--end", min: `${min}`, max: `${max}`, step: `${step}`, value: `${this.rangeValues[1]}`, disabled: this.isDisabled, "aria-label": `${accessibleName} ${labels.max}`, "aria-valuetext": this.getTooltipLabel(this.rangeValues[1]), "data-test": this.dataTest ? `${this.dataTest}-end` : undefined, onInput: this.handleRangeInput('end'), onPointerDown: this.handlePointerDown('end'), onFocus: this.handleFocus('end'), onBlur: this.handleBlur }),
         ]) : ([
             h("div", { key: "thumb-single", part: "thumb", class: "slider__thumb slider__thumb--active", style: { left: `${endPercent}%` } }, tooltipVisible && (h("span", { part: "tooltip", class: "slider__tooltip" }, this.getTooltipLabel(this.singleValue)))),
-            h("input", { key: "input-single", type: "range", class: "slider__input", name: this.name, min: `${min}`, max: `${max}`, step: `${step}`, value: `${this.singleValue}`, disabled: this.disabled, "aria-label": accessibleName, "aria-valuetext": this.getTooltipLabel(this.singleValue), "data-test": this.dataTest, onInput: this.handleSingleInput, onPointerDown: this.handlePointerDown('end'), onFocus: this.handleFocus('end'), onBlur: this.handleBlur }),
-        ])), this.markers && visibleSteps.length > 0 && (h("div", { key: '926aba0e6334c2099cb35a5396d93ada39e2b479', part: "markers", class: "slider__markers", "aria-hidden": "true" }, visibleSteps.map((item) => {
+            h("input", { key: "input-single", type: "range", class: "slider__input", min: `${min}`, max: `${max}`, step: `${step}`, value: `${this.singleValue}`, disabled: this.isDisabled, "aria-label": accessibleName, "aria-valuetext": this.getTooltipLabel(this.singleValue), "data-test": this.dataTest, onInput: this.handleSingleInput, onPointerDown: this.handlePointerDown('end'), onFocus: this.handleFocus('end'), onBlur: this.handleBlur }),
+        ])), this.markers && visibleSteps.length > 0 && (h("div", { key: 'be3559136c26c3558aea12792e8ecb0083d85008', part: "markers", class: "slider__markers", "aria-hidden": "true" }, visibleSteps.map((item) => {
             const stepIndex = this.stepArray.indexOf(item);
             return (h("span", { key: stepIndex, class: "slider__tick", style: { left: `${this.getStepPercent(item, stepIndex)}%` } }));
-        }))), this.label && visibleSteps.length > 0 && (h("div", { key: 'c93bc1af1c32021f544beb579293ec2db86003e4', part: "labels", class: "slider__labels", "aria-hidden": "true" }, visibleSteps.map((item) => {
+        }))), this.label && visibleSteps.length > 0 && (h("div", { key: '22d9d5e2ae757cb9398102179f9134219b9e2baa', part: "labels", class: "slider__labels", "aria-hidden": "true" }, visibleSteps.map((item) => {
             const stepIndex = this.stepArray.indexOf(item);
             const percent = this.getStepPercent(item, stepIndex);
             return (h("span", { key: stepIndex, class: {
@@ -348,6 +431,7 @@ export class UaiSlider {
     }
     static get is() { return "uai-slider"; }
     static get encapsulation() { return "shadow"; }
+    static get formAssociated() { return true; }
     static get originalStyleUrls() {
         return {
             "$": ["uai-slider.scss"]
@@ -650,11 +734,11 @@ export class UaiSlider {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Form field name applied to the underlying native range input(s).\nUse when submitting slider values inside an HTML form.\nPair with standard form controls.\nAvoid duplicating names across unrelated sliders in the same form."
+                    "text": "Name of the value in the submitted form data: the slider joins the parent form (form-associated).\nUse when submitting the slider inside an HTML form; fill and no-linear submit the current value as one entry\n(the step index with dataMarkers), range submits two entries under the same name, start then end\n(read them with formData.getAll(name)). A form reset restores the initial value and a disabled fieldset disables it.\nPair with standard form controls.\nAvoid duplicating names across unrelated sliders in the same form."
                 },
                 "getter": false,
                 "setter": false,
-                "reflect": false,
+                "reflect": true,
                 "attribute": "name"
             },
             "ariaLabel": {
@@ -728,6 +812,7 @@ export class UaiSlider {
     }
     static get states() {
         return {
+            "disabledByForm": {},
             "stepArray": {},
             "internalOptions": {},
             "singleValue": {},
@@ -746,7 +831,7 @@ export class UaiSlider {
                 "composed": true,
                 "docs": {
                     "tags": [],
-                    "text": "Emitted whenever the slider value changes via pointer or keyboard interaction.\nUse to update controlled state; preserves StepOption payloads when dataMarkers or numeric steps match bds-slider behavior.\nPair with value for controlled usage.\nAvoid mutating the emitted detail object in place."
+                    "text": "Emitted whenever the slider value changes via pointer, keyboard or form reset.\nUse to update controlled state. The detail keeps one shape per type: fill and no-linear always emit a StepOption\n({ value: step index, name: value as text, tooltip? }, the dataMarkers item when dataMarkers is set), like bds-slider;\nrange always emits a [start, end] tuple of numbers. Numbers are rounded to the precision of step.\nPair with value for controlled usage.\nAvoid mutating the emitted detail object in place."
                 },
                 "complexType": {
                     "original": "UaiSliderChangeDetail",
@@ -781,6 +866,10 @@ export class UaiSlider {
             }, {
                 "propName": "type",
                 "methodName": "handleValueChange"
+            }, {
+                "propName": "name",
+                "methodName": "handleNameChange"
             }];
     }
+    static get attachInternalsMemberName() { return "internals"; }
 }

@@ -4,7 +4,7 @@ import { h, Host } from "@stencil/core";
  */
 export class Grid {
     render() {
-        return (h(Host, { key: 'f8f20a08314dbad0186847ce89e8359c5f474fe0', class: {
+        return (h(Host, { key: 'd942f86e1de7b1e8e7c2c58c1ee44785bfb17925', class: {
                 host: true,
                 [`direction--${this.direction}`]: true,
                 [`justify_content--${this.justifyContent}`]: true,
@@ -28,7 +28,7 @@ export class Grid {
                 [`padding--${this.padding}`]: true,
                 [`margin--${this.margin}`]: true,
                 [this.bgColor || '']: true,
-            }, style: { height: this.height } }, h("slot", { key: '81adab0cfc8cbfdec0769acb1cf1a616dbb4eaff' })));
+            }, style: { height: this.height } }, h("slot", { key: '2e30f399b3cee8ce4b6ded243cd12b15cc3aee5e' })));
     }
     static get is() { return "bds-grid"; }
     static get encapsulation() { return "shadow"; }

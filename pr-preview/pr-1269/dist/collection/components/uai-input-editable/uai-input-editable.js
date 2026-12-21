@@ -1,4 +1,4 @@
-import { Build, Host, h, } from "@stencil/core";
+import { Host, h, } from "@stencil/core";
 import { warnDeprecated, warnLegacyValue, warnOnce } from "../../utils/deprecation";
 import { UaiFormControl } from "../../utils/uai-form-control";
 const TAG = 'uai-input-editable';
@@ -222,7 +222,7 @@ export class UaiInputEditable {
         if (this.expand !== undefined && this.expand !== null) {
             warnDeprecated(TAG, 'expand', 'The field takes the width of its container.');
         }
-        if (Build.isDev && !this.label && !this.ariaLabel) {
+        if (!this.label && !this.ariaLabel) {
             warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
         }
     }
@@ -348,13 +348,13 @@ export class UaiInputEditable {
                     ? this.successMessage
                     : this.helperMessage;
         const describedBy = message ? `${this.inputId}-message` : null;
-        return (h(Host, { key: 'a60ef39f89b184db82adda1d42f5bd26baf83cde', "aria-disabled": disabled ? 'true' : null, class: {
+        return (h(Host, { key: '9e53cb5a08e74b60ab726154403fa3bc0aa0561c', "aria-disabled": disabled ? 'true' : null, class: {
                 [`uai-input-editable--size-${this.sizeValue}`]: true,
                 'uai-input-editable--editing': editing,
                 'uai-input-editable--danger': invalid,
                 'uai-input-editable--success': success,
                 'uai-input-editable--disabled': disabled,
-            } }, h("div", { key: '2f5c456461b9536400266fb62bc46d3409416477', class: "input" }, this.label && (h("label", Object.assign({ key: '67a647b94f93f55d2a9f8097be7e2385861b5974', class: "input__label" }, (editing ? { for: this.inputId } : {})), h("uai-typo", { key: '0d276f22cb03f723eaab65ccb9d67b8f7e403aad', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: 'e39b88082708633e3771a760fcc7b9e149cbd177', class: "input__control", part: "input-container" }, editing ? this.renderEdit(invalid, describedBy) : this.renderView(disabled)), message && (h("div", { key: '5cbf257620af82eba092a233975d3a745abfc329', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, h("uai-typo", { key: 'fa9bc0349463c5e94c6c50a85f904c33c9555ff9', variant: "caption", tag: "span", margin: false }, message))))));
+            } }, h("div", { key: 'f885c94aabe5de329235e1d7b16c535759dc10ab', class: "input" }, this.label && (h("label", Object.assign({ key: 'a0546aee491f4db0fb3efcc6710e726482444197', class: "input__label" }, (editing ? { for: this.inputId } : {})), h("uai-typo", { key: '0f0ba04cd72c859ff30d9183c8febe920b7c7793', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: '4d5d23c7c32e8059f325ad8f991524433c15b500', class: "input__control", part: "input-container" }, editing ? this.renderEdit(invalid, describedBy) : this.renderView(disabled)), message && (h("div", { key: 'a0db93938023482f164cf97d5d395986a057026b', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, h("uai-typo", { key: 'e7307c3007def7a28f6849db5c03062267c38a18', variant: "caption", tag: "span", margin: false }, message))))));
     }
     static get is() { return "uai-input-editable"; }
     static get encapsulation() { return "shadow"; }

@@ -1,4 +1,4 @@
-import { Build, Host, h, } from "@stencil/core";
+import { Host, h, } from "@stencil/core";
 import { UaiFormControl } from "../../utils/uai-form-control";
 import { warnOnce } from "../../utils/deprecation";
 let switchIds = 0;
@@ -69,7 +69,7 @@ export class UaiSwitch {
                 },
             });
         }
-        if (Build.isDev && !this.label && !this.ariaLabel) {
+        if (!this.label && !this.ariaLabel) {
             warnOnce('uai-switch', 'accessible-name', 'Switch requires a label or aria-label describing the setting.');
         }
     }
@@ -96,10 +96,10 @@ export class UaiSwitch {
     }
     render() {
         const size = ['short', 'standard', 'tall'].includes(this.size) ? this.size : 'standard';
-        if (Build.isDev && size !== this.size) {
+        if (size !== this.size) {
             warnOnce('uai-switch', 'size', `Unknown size "${this.size}". Use short, standard or tall; falling back to standard.`);
         }
-        return (h(Host, { key: '15be7a47ea10420ea0650a595d107f068f85a098', "aria-disabled": this.effectiveDisabled ? 'true' : null }, h("label", { key: 'efae1ca5cd4bc881a0a21425bb541d69d8783758', class: "switch__label", part: "label" }, h("span", { key: 'f6d3dea0fe1fa8454785f5fcf55231dac1843f2f', class: `switch switch--${size}` }, h("input", { key: '6b1cb0a0b3f48202521bd4ce2e09f461ecbe331c', ref: (input) => (this.nativeInput = input), id: this.refer || this.generatedId, class: "switch__input", part: "control", type: "checkbox", name: this.name, value: this.value, role: "switch", checked: this.checked, disabled: this.effectiveDisabled, "aria-checked": String(this.checked), "aria-label": this.ariaLabel, "data-test": this.dataTest, onChange: this.onChange, onKeyDown: this.onKeyDown }), h("span", { key: '0fde3c2b99c85705a566845e15b04547a40d279b', class: "switch__track", part: "track", "aria-hidden": "true" }, h("span", { key: '30cdcdb13cb417c2404c88e2f2a103e1a6752055', class: "switch__handle", part: "handle" }))), this.label && h("span", { key: '2e8d91b145674f2004ea96eb8501b0a487b42361', class: "switch__text" }, this.label))));
+        return (h(Host, { key: '591d7023f345afe201464cf520515ec688c52f25', "aria-disabled": this.effectiveDisabled ? 'true' : null }, h("label", { key: '9cb0b5e3830579c8f6e3b3009789b4819c07b6c9', class: "switch__label", part: "label" }, h("span", { key: 'cb2578578f8ede07a0dad7ed01793af0a0d055fb', class: `switch switch--${size}` }, h("input", { key: '851a2c06238c8d4f200ef01ca7c242e6b1a10657', ref: (input) => (this.nativeInput = input), id: this.refer || this.generatedId, class: "switch__input", part: "control", type: "checkbox", name: this.name, value: this.value, role: "switch", checked: this.checked, disabled: this.effectiveDisabled, "aria-checked": String(this.checked), "aria-label": this.ariaLabel, "data-test": this.dataTest, onChange: this.onChange, onKeyDown: this.onKeyDown }), h("span", { key: 'bccaead00927621ad43af4be51ac7e29b4d37131', class: "switch__track", part: "track", "aria-hidden": "true" }, h("span", { key: '54d213bd505ee1cc8605fda00123a3ec28f4019b', class: "switch__handle", part: "handle" }))), this.label && h("span", { key: '9a38435525e9c37c1865795d602dc73585b9c8de', class: "switch__text" }, this.label))));
     }
     static get is() { return "uai-switch"; }
     static get encapsulation() { return "shadow"; }

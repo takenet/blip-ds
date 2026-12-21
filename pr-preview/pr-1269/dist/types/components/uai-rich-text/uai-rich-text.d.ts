@@ -10,6 +10,7 @@ export type UaiRichTextHeading = 'paragraph' | 'h1' | 'h2' | 'h3';
  * @part toolbar - The toolbar.
  * @part editor - The editable content area.
  * @part input-container - The bordered box with the toolbar and the content.
+ * @part input__message - The helper, error or success message below the field.
  */
 export declare class UaiRichText {
     el: HTMLElement;
@@ -134,6 +135,7 @@ export declare class UaiRichText {
     /** Builds the editor with only the extensions of the features that are on. */
     private createEditor;
     componentDidRender(): void;
+    connectedCallback(): void;
     disconnectedCallback(): void;
     formResetCallback(): void;
     formDisabledCallback(disabled: boolean): void;

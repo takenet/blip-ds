@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
-var deprecation = require('./deprecation-DQqFZBv-.js');
+var deprecation = require('./deprecation-eG43KjSD.js');
 var uaiFormControl = require('./uai-form-control-B_Rr3WRq.js');
 
 //#region \0rolldown/runtime.js
@@ -31081,6 +31081,16 @@ const UaiRichText = class {
         this.syncEditorAttributes();
         this.syncPressedButtons();
     }
+    // Moving the element in the DOM disconnects and reconnects it: the editor destroyed on disconnect is built again with
+    // the value it had.
+    connectedCallback() {
+        if (this.editor || !this.formControl || !this.editorEl)
+            return;
+        this.createEditor(this.value || '');
+        this.syncForm();
+        this.syncEditorAttributes();
+        this.syncPressedButtons();
+    }
     disconnectedCallback() {
         var _a;
         (_a = this.editor) === null || _a === void 0 ? void 0 : _a.destroy();
@@ -31386,12 +31396,12 @@ const UaiRichText = class {
         const success = this.success && !invalid;
         const message = this.message();
         const enabled = this.features();
-        return (index.h(index.Host, { key: '16839307f440d38bae1c9396ea7c5eda6cc43fdb', "aria-disabled": disabled ? 'true' : null, class: {
+        return (index.h(index.Host, { key: '4640b56c70649f628337fd330af2e061fb99233f', "aria-disabled": disabled ? 'true' : null, class: {
                 'uai-rich-text--danger': invalid,
                 'uai-rich-text--success': success,
                 'uai-rich-text--disabled': disabled,
                 'uai-rich-text--readonly': this.readonly && !disabled,
-            } }, index.h("div", { key: '715f9daa24218c1a5f6204414c71f4e8f46716b6', class: "rich-text" }, this.label && (index.h("span", { key: '6492454695db4da64319f2fa29898f0461b51160', id: `${this.fieldId}-label`, class: "rich-text__label" }, index.h("uai-typo", { key: '43f41ab898095ef712ec47f87d12a99b54c89ad6', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), index.h("div", { key: '5a4cca1bd1e5106a918fb773e46a340117553d6f', class: "rich-text__control", part: "input-container" }, !this.readonly && enabled.size > 0 && this.renderToolbar(enabled, disabled), index.h("div", { key: '6d3ebc3720f8681c79e51423ed032cfcfd3e10cf', class: "rich-text__editor", part: "editor", ref: (element) => (this.editorEl = element), style: Object.assign(Object.assign({}, (this.minHeight !== undefined ? { minHeight: `${this.minHeight}px` } : {})), (this.maxHeight !== undefined ? { maxHeight: `${this.maxHeight}px` } : {})) })), message && (index.h("div", { key: '4b8afc732a95d412823de264cff58c1b87ee3ba2', id: `${this.fieldId}-message`, class: "rich-text__message", part: "input__message" }, index.h("uai-typo", { key: '7c92fbc25b4cdbcf7b04b7fccb8995208e352bb0', variant: "caption", tag: "span", margin: false }, message))))));
+            } }, index.h("div", { key: '2cd65ffbe181019b1d536ac389a500aef5f89ed2', class: "rich-text" }, this.label && (index.h("span", { key: 'fa36f755897252aa4fbf02f03a86bf34529f379e', id: `${this.fieldId}-label`, class: "rich-text__label" }, index.h("uai-typo", { key: 'ad57ad94b50c7f1ec8f6f8b476acbf0e2ffed0fa', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), index.h("div", { key: 'befbcfd321faa12842d68ed6abc9c5e441707d1e', class: "rich-text__control", part: "input-container" }, !this.readonly && enabled.size > 0 && this.renderToolbar(enabled, disabled), index.h("div", { key: '6887015ff1b5758bcc362fa3f484ecaadfbc97f1', class: "rich-text__editor", part: "editor", ref: (element) => (this.editorEl = element), style: Object.assign(Object.assign({}, (this.minHeight !== undefined ? { minHeight: `${this.minHeight}px` } : {})), (this.maxHeight !== undefined ? { maxHeight: `${this.maxHeight}px` } : {})) })), message && (index.h("div", { key: '91229b917ec36ed2f661c950b7a91f79d0a84bb3', id: `${this.fieldId}-message`, class: "rich-text__message", part: "input__message" }, index.h("uai-typo", { key: '8ab0dd07cb9d255f89dde8e4a8fc24be3c7ed3e8', variant: "caption", tag: "span", margin: false }, message))))));
     }
     static get delegatesFocus() { return true; }
     static get formAssociated() { return true; }

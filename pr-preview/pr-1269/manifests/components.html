@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.1s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.6s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -132758,7 +132758,13 @@ Campo para escolher uma opção de uma lista. Mostra o rótulo da opção escolh
 
 ## Opções
 
-Passe `options` como array de `{ value, label, icon?, disabled? }`, ou escreva `uai-select-option` como filhos. Se houver os dois, vale `options`. Strings JSON não são mais aceitas.
+Passe `options` como array de `{ value, label, icon?, disabled? }`, ou escreva `uai-select-option` como filhos. Se houver os dois, vale `options`. Em HTML, `options` também aceita um array em JSON, como no `bds-select`, no `uai-select-chips` e no `uai-autocomplete`:
+
+```html
+&lt;uai-select label=&quot;Número&quot; options=&#39;[{&quot;value&quot;:&quot;1&quot;,&quot;label&quot;:&quot;Um&quot;},{&quot;value&quot;:&quot;2&quot;,&quot;label&quot;:&quot;Dois&quot;}]&#39;&gt;&lt;/uai-select&gt;
+```
+
+Um JSON inválido avisa no console (`[uai-select] options must be an array or a JSON array…`) e o campo usa os filhos `uai-select-option`, se houver.
 
 &lt;Canvas of={SelectStories.DeclarativeOptions} /&gt;
 
@@ -132784,7 +132790,7 @@ Passe `options` como array de `{ value, label, icon?, disabled? }`, ou escreva `
 
 | `bds-select` | `uai-select` |
 | --- | --- |
-| `options` (string JSON ou array) | `options` só como array, ou `uai-select-option` filhos |
+| `options` (string JSON ou array) | `options` (string JSON ou array), ou `uai-select-option` filhos |
 | `bdsChange` | `uaiChange` com `{ value, label }` |
 | `bdsCancel`, `bdsFocus`, `bdsBlur` | `uaiCancel`, `uaiFocus`, `uaiBlur` |
 | `optionsPosition` | automático: abre para o lado com espaço |
@@ -139233,10 +139239,7 @@ export const UaiTypo = createComponent({
       headerLabel=&quot;Temperatura&quot;
       valueText={`${value}%`}
       showTooltip
-      onUaiChange={(event) =&gt; {
-        const next = typeof event.detail === &#39;number&#39; ? event.detail : Number(event.detail?.name ?? value);
-        setValue(next);
-      }}
+      onUaiChange={(event) =&gt; setValue(Number(event.detail.name))}
     /&gt;
   );
 };</code></pre>
@@ -296105,7 +296108,13 @@ Campo para escolher uma opção de uma lista. Mostra o rótulo da opção escolh
 
 ## Opções
 
-Passe `options` como array de `{ value, label, icon?, disabled? }`, ou escreva `uai-select-option` como filhos. Se houver os dois, vale `options`. Strings JSON não são mais aceitas.
+Passe `options` como array de `{ value, label, icon?, disabled? }`, ou escreva `uai-select-option` como filhos. Se houver os dois, vale `options`. Em HTML, `options` também aceita um array em JSON, como no `bds-select`, no `uai-select-chips` e no `uai-autocomplete`:
+
+```html
+&lt;uai-select label=&quot;Número&quot; options=&#39;[{&quot;value&quot;:&quot;1&quot;,&quot;label&quot;:&quot;Um&quot;},{&quot;value&quot;:&quot;2&quot;,&quot;label&quot;:&quot;Dois&quot;}]&#39;&gt;&lt;/uai-select&gt;
+```
+
+Um JSON inválido avisa no console (`[uai-select] options must be an array or a JSON array…`) e o campo usa os filhos `uai-select-option`, se houver.
 
 &lt;Canvas of={SelectStories.DeclarativeOptions} /&gt;
 
@@ -296131,7 +296140,7 @@ Passe `options` como array de `{ value, label, icon?, disabled? }`, ou escreva `
 
 | `bds-select` | `uai-select` |
 | --- | --- |
-| `options` (string JSON ou array) | `options` só como array, ou `uai-select-option` filhos |
+| `options` (string JSON ou array) | `options` (string JSON ou array), ou `uai-select-option` filhos |
 | `bdsChange` | `uaiChange` com `{ value, label }` |
 | `bdsCancel`, `bdsFocus`, `bdsBlur` | `uaiCancel`, `uaiFocus`, `uaiBlur` |
 | `optionsPosition` | automático: abre para o lado com espaço |
@@ -302580,10 +302589,7 @@ export const UaiTypo = createComponent({
       headerLabel=&quot;Temperatura&quot;
       valueText={`${value}%`}
       showTooltip
-      onUaiChange={(event) =&gt; {
-        const next = typeof event.detail === &#39;number&#39; ? event.detail : Number(event.detail?.name ?? value);
-        setValue(next);
-      }}
+      onUaiChange={(event) =&gt; setValue(Number(event.detail.name))}
     /&gt;
   );
 };</code></pre>
@@ -328956,13 +328962,15 @@ Regras para criar ou alterar um componente `uai-*` no blip-ds. Elas valem para q
 
 O `bds-*` equivalente é a linha de base do contrato.
 
-1. **Mesmos nomes.** Props, valores, slots e métodos têm o mesmo nome e o mesmo significado. Toda diferença entra no manifesto de migração; diferença sem registro é defeito.
+1. **Mesmos nomes.** Props, valores, slots e métodos têm o mesmo nome e o mesmo significado. Toda diferença entra no manifesto de migração (`tests/contracts/uai-migration-manifest.json`), com `status` (`breaking`, `restore` ou `equivalent`) e `reason`; diferença sem registro é defeito. `npm run test:migration` compara o contrato gerado pelo build (`storybook-server/stencil-docs.json`) com o manifesto e roda no CI.
+   - **O que a verificação cobre:** nomes de props, métodos, slots e eventos (com a troca de prefixo `bds` → `uai`) e o tipo do `detail` de cada evento.
+   - **O que ela ainda não cobre:** valores e tipos de props. Uma prop que mantém o nome mas muda os valores aceitos ou o tipo passa no `test:migration`; confira essas mudanças na revisão. A comparação de tipos de props está prevista em um próximo passo.
 2. **Eventos.** `bdsChange` vira `uaiChange`; um evento sem prefixo perde o nome do componente e ganha `uai` (`chipClickableClose` vira `uaiClose`). O payload é o mesmo.
 3. **Props legadas não saem.** Uma prop sem lugar no componente UAI continua aceita, marcada como deprecated, mantém o comportamento quando possível e avisa uma única vez por página no console, indicando a substituta.
-4. **Vocabulário atual.** Só os valores atuais são aceitos. Um valor legado ou desconhecido cai no padrão e avisa no console; o manifesto registra o mapeamento (`primary` → `solid`).
+4. **Vocabulário atual.** Só os valores atuais são aceitos. Um valor legado ou desconhecido cai no padrão e avisa no console. O mapeamento (`primary` → `solid`) fica no aviso e na documentação do componente: o manifesto ainda não registra valores de props.
 5. **Extensões só acrescentam.** Uma prop, valor, slot, método ou evento novo nunca muda o significado de um nome herdado.
 
-Use o helper `warnDeprecated` (task 2.4) para os avisos de prop e valor legado. Os avisos aparecem só em desenvolvimento e uma vez por tag.
+Use os helpers `warnDeprecated` e `warnLegacyValue` (`src/utils/deprecation.ts`) para os avisos de prop e valor legado. Os avisos aparecem uma vez por página, também no build de produção: é ele que quem consome o pacote recebe.
 
 ## Tokens
 
@@ -329027,7 +329035,7 @@ Implemente com a base interna `UaiFormControl` (`src/utils/uai-form-control.ts`)
 
 Dropdown, listbox, popover, tooltip e toast abrem acima de qualquer conteúdo, inclusive do `bds-modal`, e fecham com Esc e, quando aplicável, com clique fora. Ao fechar, o foco volta ao gatilho. `uai-datepicker`, `uai-select` e `uai-dropdown` expõem `open()` e `close()`.
 
-Implemente com a primitiva interna `UaiOverlay` (`src/utils/uai-overlay.ts`) e o mixin `uai-overlay-panel` no painel. Ela abre na top layer (Popover API, com `position: fixed` nos navegadores sem suporte), posiciona a `spacing/2xs` do gatilho e a `spacing/xs` da viewport, inverte para cima quando falta espaço, acompanha rolagem e redimensionamento e fecha com Esc, clique fora ou quando o gatilho sai da área visível. A navegação por setas dentro do painel fica em cada componente.
+Implemente com a primitiva interna `UaiOverlay` (`src/utils/uai-overlay.ts`) e o mixin `uai-overlay-panel` no painel. Ela abre na top layer (Popover API, com `position: fixed` nos navegadores sem suporte), posiciona a `spacing/2xs` do gatilho e a `spacing/xs` da viewport, inverte para cima quando falta espaço, acompanha rolagem e redimensionamento e fecha com Esc, clique fora ou quando o gatilho sai da área visível. A navegação por setas dentro do painel fica em cada componente. Chame `destroy()` no `disconnectedCallback`: mover o componente no DOM (lista reordenada, `uai-grid sortable`, portal) desconecta e reconecta o elemento, e o próximo `open()` prepara o painel de novo. O que mais o componente desliga ao desconectar (observers, editores) volta no `connectedCallback`.
 
 ## Foco, estados e acessibilidade
 
