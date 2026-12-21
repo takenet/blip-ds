@@ -87,7 +87,7 @@ Implemente com a base interna `UaiFormControl` (`src/utils/uai-form-control.ts`)
 
 Dropdown, listbox, popover, tooltip e toast abrem acima de qualquer conteúdo, inclusive do `bds-modal`, e fecham com Esc e, quando aplicável, com clique fora. Ao fechar, o foco volta ao gatilho. `uai-datepicker`, `uai-select` e `uai-dropdown` expõem `open()` e `close()`.
 
-Implemente com a primitiva interna `UaiOverlay` (`src/utils/uai-overlay.ts`) e o mixin `uai-overlay-panel` no painel. Ela abre na top layer (Popover API, com `position: fixed` nos navegadores sem suporte), posiciona a `spacing/2xs` do gatilho e a `spacing/xs` da viewport, inverte para cima quando falta espaço, acompanha rolagem e redimensionamento e fecha com Esc, clique fora ou quando o gatilho sai da área visível. A navegação por setas dentro do painel fica em cada componente.
+Implemente com a primitiva interna `UaiOverlay` (`src/utils/uai-overlay.ts`) e o mixin `uai-overlay-panel` no painel. Ela abre na top layer (Popover API, com `position: fixed` nos navegadores sem suporte), posiciona a `spacing/2xs` do gatilho e a `spacing/xs` da viewport, inverte para cima quando falta espaço, acompanha rolagem e redimensionamento e fecha com Esc, clique fora ou quando o gatilho sai da área visível. A navegação por setas dentro do painel fica em cada componente. Chame `destroy()` no `disconnectedCallback`: mover o componente no DOM (lista reordenada, `uai-grid sortable`, portal) desconecta e reconecta o elemento, e o próximo `open()` prepara o painel de novo. O que mais o componente desliga ao desconectar (observers, editores) volta no `connectedCallback`.
 
 ## Foco, estados e acessibilidade
 

@@ -216,14 +216,26 @@ export class UaiSelect {
     }
     if (typeof MutationObserver !== 'undefined') {
       this.observer = new MutationObserver(() => this.readSlotted());
-      this.observer.observe(this.el, {
-        childList: true,
-        subtree: true,
-        characterData: true,
-        attributes: true,
-        attributeFilter: ['value', 'disabled', 'icon'],
-      });
+      this.observeSlotted();
     }
+  }
+
+  // Moving the element in the DOM disconnects and reconnects it: the option children are watched again. The overlay
+  // needs nothing here, UaiOverlay sets the panel up again on the next open.
+  connectedCallback() {
+    if (!this.observer) return;
+    this.readSlotted();
+    this.observeSlotted();
+  }
+
+  private observeSlotted() {
+    this.observer?.observe(this.el, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['value', 'disabled', 'icon'],
+    });
   }
 
   componentDidRender() {

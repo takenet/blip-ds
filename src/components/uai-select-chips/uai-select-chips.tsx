@@ -306,14 +306,28 @@ export class UaiSelectChips {
         this.resizeObserver = new ResizeObserver(() => {
           if (this.isOpen) this.overlay?.update();
         });
-        this.resizeObserver.observe(this.controlEl);
-        this.resizeObserver.observe(this.listEl);
       }
     }
     if (Build.isBrowser && typeof MutationObserver !== 'undefined') {
       this.observer = new MutationObserver(() => this.readSlottedOptions());
-      this.observer.observe(this.el, { childList: true, subtree: true, characterData: true, attributes: true });
     }
+    this.observe();
+  }
+
+  // Moving the element in the DOM disconnects and reconnects it: the observers start again. The overlay needs nothing
+  // here, UaiOverlay sets the panel up again on the next open.
+  connectedCallback(): void {
+    if (!this.observer && !this.resizeObserver) return;
+    this.readSlottedOptions();
+    this.observe();
+  }
+
+  private observe(): void {
+    if (this.controlEl && this.listEl) {
+      this.resizeObserver?.observe(this.controlEl);
+      this.resizeObserver?.observe(this.listEl);
+    }
+    this.observer?.observe(this.el, { childList: true, subtree: true, characterData: true, attributes: true });
   }
 
   componentDidRender(): void {
