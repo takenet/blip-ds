@@ -30,7 +30,7 @@ const BdsIllustration = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: 'b5e48f38c6c4ee1b17853a3cca1ed090ae57ea18', role: "img", class: {
+        return (index.h(index.Host, { key: 'f2abc25a85c304550e9c72af0ae90d45e4a11221', role: "img", class: {
                 'bds-illustration': true,
             } }, this.IllustrationContent ? (index.h("img", { draggable: false, src: this.IllustrationContent, onError: () => { this.IllustrationContent = undefined; }, alt: this.alt, "data-test": this.dataTest })) : (index.h("div", { class: "default", "data-test": this.dataTest }))));
     }

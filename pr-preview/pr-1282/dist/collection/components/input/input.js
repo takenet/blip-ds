@@ -442,7 +442,7 @@ export class Input {
     render() {
         const isPressed = this.isPressed && !this.disabled;
         const Element = this.isTextarea ? 'textarea' : 'input';
-        return (h(Host, { key: '70280a4e84f3194d9e555210f32dcdae60659d8a', "aria-disabled": this.disabled ? 'true' : null }, h("div", { key: 'df82372c69c88222cfd0b0ae619cc8741666a251', class: {
+        return (h(Host, { key: '705cc4b62f09f91fba117cf576b4d35e4532f4bc', "aria-disabled": this.disabled ? 'true' : null }, h("div", { key: '474aa202d845c1957ebdd30ec2076c89b7073e73', class: {
                 input: true,
                 'input--state-primary': !this.danger && !this.validationDanger,
                 'input--state-danger': this.danger || this.validationDanger,
@@ -451,11 +451,11 @@ export class Input {
                 'input--label': !!this.label,
                 'input--pressed': isPressed,
                 'input--textarea': this.isTextarea,
-            }, onClick: this.onClickWrapper, onKeyDown: this.keyPressWrapper, part: "input-container" }, this.renderIcon(), h("slot", { key: 'c6e0592cdc88792d36109c9addb3daf86ed26543', name: "input-left" }), h("div", { key: 'a2a5b12637db13b9c336e2f3dd8b2af7ebedbd84', class: "input__container" }, this.renderLabel(), h("div", { key: '017d6804057cbaf91ecddeaa582706d82e539049', class: {
+            }, onClick: this.onClickWrapper, onKeyDown: this.keyPressWrapper, part: "input-container" }, this.renderIcon(), h("slot", { key: 'feb8df6dde6a7e12e1845a8913fb159606011103', name: "input-left" }), h("div", { key: 'abbeb8eb71e1cdfce8c7ea1e5971ae3c5bf4fc70', class: "input__container" }, this.renderLabel(), h("div", { key: 'b9c07a06efe4d360dd476f93e4569078882d87ff', class: {
                 input__container__wrapper: !this.chips,
                 input__container__wrapper__chips: this.chips,
                 'input__container__wrapper--textarea': this.isTextarea
-            } }, h("slot", { key: 'edb82d0adb1621b587889bda2eb3c926590738d4', name: "inside-input-left" }), h(Element, { key: 'd0e530fb7a19e4ee6ab074f0982b3fb8ac869266', class: {
+            } }, h("slot", { key: 'ce9adadb9a29cb97fa1d8ed3d01adbe6d9715891', name: "inside-input-left" }), h(Element, { key: '0c6d145ada85bda3862f0e608182afcd19acf021', class: {
                 input__container__text: true,
                 input__container__text__chips: this.chips,
                 'input__container__text--textarea': this.isTextarea
@@ -463,7 +463,7 @@ export class Input {
                 minHeight: `${this.minHeight || 60}px`,
                 maxHeight: `${this.maxHeight || 200}px`,
                 resize: this.resizable ? (this.autoResize ? 'none' : 'vertical') : 'none'
-            } : {} }))), this.counterLength && (h("bds-counter-text", Object.assign({ key: '554496318cef7051ca4ee96838785c24357ef4db', length: this.value.length, max: this.maxlength, active: isPressed }, this.counterLengthRule))), this.success && h("bds-icon", { key: '0d6d26bc890f25898236edfc86b00c64a443b7b1', class: "icon-success", name: "check", theme: "outline", size: "small" }), h("slot", { key: 'b45290ba4f1e68b54c447487a15e18328ece33e7', name: "input-right" })), this.renderMessage()));
+            } : {} }))), this.counterLength && (h("bds-counter-text", Object.assign({ key: '48dc3feb580ce89a2385d5e020ede0ab6e25caed', length: this.value.length, max: this.maxlength, active: isPressed }, this.counterLengthRule))), this.success && h("bds-icon", { key: '460bc172b29c165438172dbfb17055bc064c4ffd', class: "icon-success", name: "check", theme: "outline", size: "small" }), h("slot", { key: '4ad437dc48c43948d60d84858ad814ad4754cb39', name: "input-right" })), this.renderMessage()));
     }
     static get is() { return "bds-input"; }
     static get encapsulation() { return "shadow"; }

@@ -25,10 +25,10 @@ const CardColor = class {
         };
     }
     render() {
-        return (h("bds-paper", { key: '4abb7cb1b6cc19994aeb55430238e64354d01478', class: "card", width: "240px", height: "140px", onClick: () => this.handleCopyVariable(this.variable) }, h("bds-grid", { key: '2912ad4a9e36d60c1c346ad38c5e139b6c58c19b', direction: "column", height: "100%" }, h("bds-grid", { key: '1d2c75c9415162c5a9fe3e176b49a197afba4501', height: "70%", xxs: "12", class: {
+        return (h("bds-paper", { key: '79fae6ff319cce1893fc900dfe395350d01c8ce0', class: "card", width: "240px", height: "140px", onClick: () => this.handleCopyVariable(this.variable) }, h("bds-grid", { key: '86ba6ef0848ed5a6eb891fde1b585c0269fe485f', direction: "column", height: "100%" }, h("bds-grid", { key: '137d20308088dc1040adab55ce6731608f127a5f', height: "70%", xxs: "12", class: {
                 'card-color--color': true,
                 [`card-color--${this.variable}`]: true,
-            } }), h("bds-grid", { key: 'f6d66841981606084f108d89c152c22c54f8ee94', "justify-content": "center", "align-items": "center", height: "30%" }, !this.showMessage ? (h("bds-typo", { class: "card-text", variant: "fs-14", bold: "bold" }, "$", this.variable)) : (h("bds-typo", { class: "card-text-copie", variant: "fs-14", bold: "bold" }, "Cor copiada!"))))));
+            } }), h("bds-grid", { key: '5334ac30993123f6d4d165bc737b9b81df406b24', "justify-content": "center", "align-items": "center", height: "30%" }, !this.showMessage ? (h("bds-typo", { class: "card-text", variant: "fs-14", bold: "bold" }, "$", this.variable)) : (h("bds-typo", { class: "card-text-copie", variant: "fs-14", bold: "bold" }, "Cor copiada!"))))));
     }
 };
 CardColor.style = cardColorCss();

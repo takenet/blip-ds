@@ -3,7 +3,7 @@
 var index = require('./index-JW9Yq-qX.js');
 var uaiFormControl = require('./uai-form-control-B_Rr3WRq.js');
 
-const uaiUploadCss = () => `:host{--upload-border:var(--uai-border-input, #adb4b8);--upload-border-style:dashed;--upload-background:var(--uai-surface-paper, #ffffff);display:block;width:var(--uai-upload-width, 100%)}:host(.uai-upload--error){--upload-border:var(--uai-feedback-error, #b91c1c)}:host(.uai-upload--dragging){--upload-border:var(--uai-border-ring, #242729);--upload-border-style:solid;--upload-background:var(--uai-overlay-selected, rgba(0, 0, 0, 0.06))}:host(.uai-upload--disabled){--upload-border:var(--uai-border-default, #e4e6e7);opacity:var(--uai-opacity-disabled, 0.5)}.upload{position:relative;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:var(--uai-spacing-xs, 0.5rem)}.dropzone{position:relative;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem);-webkit-box-sizing:border-box;box-sizing:border-box;padding:var(--uai-spacing-lg, 1.5rem) var(--uai-spacing-md, 1rem);border:var(--uai-border-width-default, 1px) var(--upload-border-style) var(--upload-border);border-radius:var(--uai-radius-lg, 0.75rem);background:var(--upload-background);color:var(--uai-content-secondary, #5f676d);text-align:center;cursor:pointer;-webkit-transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.dropzone{-webkit-transition:none;transition:none}}.dropzone:has(.dropzone__input:focus-visible){outline:var(--uai-border-width-thick, 2px) solid var(--uai-border-ring, #242729);outline-offset:var(--uai-spacing-3xs, 0.125rem)}:host(:not(.uai-upload--disabled):not(.uai-upload--dragging):not(.uai-upload--error)) .dropzone:hover{--upload-border:var(--uai-content-secondary, #5f676d);--upload-background:var(--uai-overlay-hover, rgba(0, 0, 0, 0.08))}:host(.uai-upload--disabled) .dropzone{cursor:not-allowed}.dropzone__text{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:var(--uai-spacing-2xs, 0.25rem)}.dropzone__subtitle,.dropzone__instruction{--uai-typo-color:var(--uai-content-secondary, #5f676d)}.dropzone__input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}.message,.item__error{display:-ms-flexbox;display:flex;-ms-flex-align:start;align-items:flex-start;gap:var(--uai-spacing-2xs, 0.25rem);color:var(--uai-feedback-error, #b91c1c);--uai-typo-color:currentColor}.message{padding:0 var(--uai-spacing-xs, 0.5rem)}.list{--upload-fade:var(--uai-spacing-xl, 2rem);display:-ms-flexbox;display:flex;gap:var(--uai-spacing-sm, 0.75rem);margin:0;padding:var(--uai-spacing-2xs, 0.25rem) 0;overflow-x:auto;overscroll-behavior-inline:contain;list-style:none;-webkit-scroll-snap-type:x mandatory;-ms-scroll-snap-type:x mandatory;scroll-snap-type:x mandatory;scroll-padding-inline:var(--uai-spacing-xl, 2rem);scrollbar-width:thin}.list[data-fade=left]{-webkit-mask-image:-webkit-gradient(linear, left top, right top, from(transparent), to(black));-webkit-mask-image:linear-gradient(to right, transparent, black var(--upload-fade));mask-image:-webkit-gradient(linear, left top, right top, from(transparent), to(black));mask-image:linear-gradient(to right, transparent, black var(--upload-fade))}.list[data-fade=right]{-webkit-mask-image:-webkit-gradient(linear, right top, left top, from(transparent), to(black));-webkit-mask-image:linear-gradient(to left, transparent, black var(--upload-fade));mask-image:-webkit-gradient(linear, right top, left top, from(transparent), to(black));mask-image:linear-gradient(to left, transparent, black var(--upload-fade))}.list[data-fade="left right"]{-webkit-mask-image:-webkit-gradient(linear, left top, right top, from(transparent), color-stop(black), color-stop(black), to(transparent));-webkit-mask-image:linear-gradient(to right, transparent, black var(--upload-fade), black calc(100% - var(--upload-fade)), transparent);mask-image:-webkit-gradient(linear, left top, right top, from(transparent), color-stop(black), color-stop(black), to(transparent));mask-image:linear-gradient(to right, transparent, black var(--upload-fade), black calc(100% - var(--upload-fade)), transparent)}.item{position:relative;display:-ms-flexbox;display:flex;-ms-flex:none;flex:none;-ms-flex-align:center;align-items:center;width:-webkit-fit-content;width:-moz-fit-content;width:fit-content;min-width:calc(var(--uai-sizing-4xl, 4rem) * 2.5);max-width:var(--uai-upload-item-width, var(--uai-width-panel, 18rem));scroll-snap-align:start;gap:var(--uai-spacing-xs, 0.5rem);-webkit-box-sizing:border-box;box-sizing:border-box;padding:var(--uai-spacing-xs, 0.5rem);border:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);border-radius:var(--uai-radius-lg, 0.75rem);background:var(--uai-surface-paper, #ffffff);-webkit-transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.item{-webkit-transition:none;transition:none}}.item--error{border-color:var(--uai-feedback-error, #b91c1c)}.item__media{display:-ms-flexbox;display:flex;-ms-flex:0 0 auto;flex:0 0 auto;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;width:var(--uai-sizing-2xl, 2.5rem);height:var(--uai-sizing-2xl, 2.5rem);overflow:hidden;border-radius:var(--uai-radius-md, 0.5rem);background:var(--uai-surface-muted, #f2f3f3);color:var(--uai-content-secondary, #5f676d)}.item__thumbnail{width:100%;height:100%;-o-object-fit:cover;object-fit:cover}.item--uploading .item__thumbnail,.item--processing .item__thumbnail,.item--error .item__thumbnail{opacity:var(--uai-opacity-disabled, 0.5)}.item__body{display:-ms-flexbox;display:flex;-ms-flex:1 1 auto;flex:1 1 auto;-ms-flex-direction:column;flex-direction:column;gap:var(--uai-spacing-3xs, 0.125rem);min-width:0}.item__description{--uai-typo-color:var(--uai-content-secondary, #5f676d)}.item__progress{padding-top:var(--uai-spacing-2xs, 0.25rem)}.item__status{-ms-flex:0 0 auto;flex:0 0 auto}.counter{--uai-typo-color:var(--uai-content-secondary, #5f676d);padding:0 var(--uai-spacing-xs, 0.5rem)}:host([list-layout=image]) .item{-ms-flex-direction:column;flex-direction:column;-ms-flex-align:stretch;align-items:stretch;width:var(--uai-upload-card-width, calc(var(--uai-sizing-3xl, 3rem) * 2.5));min-width:0;max-width:none}:host([list-layout=image]) .item__media{width:100%;height:auto;aspect-ratio:1}:host([list-layout=image]) .item__body{padding:0 var(--uai-spacing-2xs, 0.25rem)}:host([list-layout=image]) .item__status{display:none}:host([list-layout=image]) .item__remove{position:absolute;top:var(--uai-spacing-sm, 0.75rem);right:var(--uai-spacing-sm, 0.75rem);border-radius:var(--uai-radius-md, 0.5rem);background:var(--uai-surface-paper, #ffffff)}.live{position:absolute;width:var(--uai-sizing-2xs, 0.5rem);height:var(--uai-sizing-2xs, 0.5rem);margin:0;padding:0;overflow:hidden;-webkit-clip-path:inset(50%);clip-path:inset(50%);white-space:nowrap;border:0;pointer-events:none}@media (forced-colors: active){.dropzone:has(.dropzone__input:focus-visible){outline-color:Highlight}}`;
+const uaiUploadCss = () => `:host{--upload-border:var(--uai-border-input, #adb4b8);--upload-border-style:dashed;--upload-background:var(--uai-surface-paper, #ffffff);display:block;width:var(--uai-upload-width, 100%)}:host(.uai-upload--error){--upload-border:var(--uai-feedback-error, #b91c1c)}:host(.uai-upload--dragging){--upload-border:var(--uai-border-ring, #242729);--upload-border-style:solid;--upload-background:var(--uai-overlay-selected, rgba(0, 0, 0, 0.06))}:host(.uai-upload--disabled){--upload-border:var(--uai-border-default, #e4e6e7);opacity:var(--uai-opacity-disabled, 0.5)}.upload{position:relative;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:var(--uai-spacing-xs, 0.5rem)}.dropzone{position:relative;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem);-webkit-box-sizing:border-box;box-sizing:border-box;padding:var(--uai-spacing-lg, 1.5rem) var(--uai-spacing-md, 1rem);border:var(--uai-border-width-default, 1px) var(--upload-border-style) var(--upload-border);border-radius:var(--uai-radius-lg, 0.75rem);background:var(--upload-background);color:var(--uai-content-secondary, #5f676d);text-align:center;cursor:pointer;-webkit-transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.dropzone{-webkit-transition:none;transition:none}}.dropzone:has(.dropzone__input:focus-visible){outline:var(--uai-border-width-thick, 2px) solid var(--uai-border-ring, #242729);outline-offset:var(--uai-spacing-3xs, 0.125rem)}:host(:not(.uai-upload--disabled):not(.uai-upload--dragging):not(.uai-upload--error)) .dropzone:hover{--upload-border:var(--uai-content-secondary, #5f676d);--upload-background:var(--uai-overlay-hover, rgba(0, 0, 0, 0.08))}:host(.uai-upload--disabled) .dropzone{cursor:not-allowed}.dropzone__text{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:var(--uai-spacing-2xs, 0.25rem)}.dropzone__subtitle,.dropzone__instruction{--uai-typo-color:var(--uai-content-secondary, #5f676d)}.dropzone__input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}.message,.item__error{display:-ms-flexbox;display:flex;-ms-flex-align:start;align-items:flex-start;gap:var(--uai-spacing-2xs, 0.25rem);color:var(--uai-feedback-error, #b91c1c);--uai-typo-color:currentColor}.message{padding:0 var(--uai-spacing-xs, 0.5rem)}.list{--upload-fade:var(--uai-spacing-xl, 2rem);display:-ms-flexbox;display:flex;gap:var(--uai-spacing-sm, 0.75rem);margin:0;padding:var(--uai-spacing-2xs, 0.25rem) 0;overflow-x:auto;overscroll-behavior-inline:contain;list-style:none;-webkit-scroll-snap-type:x mandatory;-ms-scroll-snap-type:x mandatory;scroll-snap-type:x mandatory;scroll-padding-inline:var(--uai-spacing-xl, 2rem);scrollbar-width:thin}.list[data-fade=left]{-webkit-mask-image:-webkit-gradient(linear, left top, right top, from(transparent), to(black));-webkit-mask-image:linear-gradient(to right, transparent, black var(--upload-fade));mask-image:-webkit-gradient(linear, left top, right top, from(transparent), to(black));mask-image:linear-gradient(to right, transparent, black var(--upload-fade))}.list[data-fade=right]{-webkit-mask-image:-webkit-gradient(linear, right top, left top, from(transparent), to(black));-webkit-mask-image:linear-gradient(to left, transparent, black var(--upload-fade));mask-image:-webkit-gradient(linear, right top, left top, from(transparent), to(black));mask-image:linear-gradient(to left, transparent, black var(--upload-fade))}.list[data-fade="left right"]{-webkit-mask-image:-webkit-gradient(linear, left top, right top, from(transparent), color-stop(black), color-stop(black), to(transparent));-webkit-mask-image:linear-gradient(to right, transparent, black var(--upload-fade), black calc(100% - var(--upload-fade)), transparent);mask-image:-webkit-gradient(linear, left top, right top, from(transparent), color-stop(black), color-stop(black), to(transparent));mask-image:linear-gradient(to right, transparent, black var(--upload-fade), black calc(100% - var(--upload-fade)), transparent)}.item{position:relative;display:-ms-flexbox;display:flex;-ms-flex:none;flex:none;-ms-flex-align:center;align-items:center;width:-webkit-fit-content;width:-moz-fit-content;width:fit-content;min-width:calc(var(--uai-sizing-4xl, 4rem) * 2.5);max-width:var(--uai-upload-item-width, var(--uai-width-panel, 18rem));scroll-snap-align:start;gap:var(--uai-spacing-xs, 0.5rem);-webkit-box-sizing:border-box;box-sizing:border-box;padding:var(--uai-spacing-xs, 0.5rem);border:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7);border-radius:var(--uai-radius-lg, 0.75rem);background:var(--uai-surface-paper, #ffffff);-webkit-transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.item{-webkit-transition:none;transition:none}}.item--error{border-color:var(--uai-feedback-error, #b91c1c)}.item__media{display:-ms-flexbox;display:flex;-ms-flex:0 0 auto;flex:0 0 auto;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;width:var(--uai-sizing-2xl, 2.5rem);height:var(--uai-sizing-2xl, 2.5rem);overflow:hidden;border-radius:var(--uai-radius-md, 0.5rem);background:var(--uai-surface-muted, #f2f3f3);color:var(--uai-content-secondary, #5f676d)}.item__thumbnail{width:100%;height:100%;-o-object-fit:cover;object-fit:cover}.item--uploading .item__thumbnail,.item--processing .item__thumbnail,.item--error .item__thumbnail{opacity:var(--uai-opacity-disabled, 0.5)}.item__body{display:-ms-flexbox;display:flex;-ms-flex:1 1 auto;flex:1 1 auto;-ms-flex-direction:column;flex-direction:column;gap:var(--uai-spacing-3xs, 0.125rem);min-width:0}.item__description{--uai-typo-color:var(--uai-content-secondary, #5f676d)}.item__progress{padding-top:var(--uai-spacing-2xs, 0.25rem)}.item__status{-ms-flex:0 0 auto;flex:0 0 auto}.counter{--uai-typo-color:var(--uai-content-secondary, #5f676d);padding:0 var(--uai-spacing-xs, 0.5rem)}:host([list-layout=image]) .item{-ms-flex-direction:column;flex-direction:column;-ms-flex-align:stretch;align-items:stretch;width:var(--uai-upload-card-width, calc(var(--uai-sizing-3xl, 3rem) * 2.5));min-width:0;max-width:none}:host([list-layout=image]) .item__media{width:100%;height:auto;aspect-ratio:1}:host([list-layout=image]) .item__body{padding:0 var(--uai-spacing-2xs, 0.25rem)}:host([list-layout=image]) .item__status{display:none}:host([list-layout=image]) .item__remove{position:absolute;top:var(--uai-spacing-sm, 0.75rem);inset-inline-end:var(--uai-spacing-sm, 0.75rem);border-radius:var(--uai-radius-md, 0.5rem);background:var(--uai-surface-paper, #ffffff)}.live{position:absolute;width:var(--uai-sizing-2xs, 0.5rem);height:var(--uai-sizing-2xs, 0.5rem);margin:0;padding:0;overflow:hidden;-webkit-clip-path:inset(50%);clip-path:inset(50%);white-space:nowrap;border:0;pointer-events:none}@media (forced-colors: active){.dropzone:has(.dropzone__input:focus-visible){outline-color:Highlight}}`;
 
 const LANGUAGES = ['pt_BR', 'en_US', 'es_ES'];
 const STATES = ['idle', 'uploading', 'processing', 'error', 'done'];
@@ -90,13 +90,15 @@ const UaiUpload = class {
         this.announcement = '';
         this.invalid = false;
         this.disabledByForm = false;
+        this.formValueDirty = true;
+        this.validityDirty = true;
         this.dragDepth = 0;
         this.pendingFocus = null;
         this.previews = new Map();
         this.id = `uai-upload-${++uploadIds}`;
         /**
          * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair
-         * with the *Text props to change one text; avoid other values, which fall back to 'pt_BR' with a console warning.
+         * with the *Text and *ErrorMessage props to override defaults; avoid other values, which fall back to 'pt_BR' with a console warning.
          */
         this.language = 'pt_BR';
         /**
@@ -135,7 +137,7 @@ const UaiUpload = class {
          */
         this.disabled = false;
         /**
-         * If true, a form with no file selected is not submitted and the field shows requiredErrorText. Use for
+         * If true, a form with no file selected is not submitted and the field shows requiredErrorMessage. Use for
          * mandatory attachments; pair with titleName stating it; avoid it without a form.
          */
         this.required = false;
@@ -298,13 +300,24 @@ const UaiUpload = class {
             });
         }
     }
+    formValueChanged() {
+        this.formValueDirty = true;
+        this.validityDirty = true;
+    }
+    validityChanged() {
+        this.validityDirty = true;
+    }
     componentDidRender() {
-        this.syncForm();
+        if (this.formValueDirty || this.validityDirty)
+            this.syncForm();
         this.restoreFocus();
         this.updateFade();
     }
-    componentDidLoad() {
-        if (typeof ResizeObserver === 'undefined')
+    connectedCallback() {
+        // Stencil does not render again on a DOM move, but the old thumbnail URLs were revoked.
+        if (this.listElement)
+            index.forceUpdate(this);
+        if (this.resizeObserver || typeof ResizeObserver === 'undefined')
             return;
         this.resizeObserver = new ResizeObserver(() => this.updateFade());
         this.resizeObserver.observe(this.el);
@@ -335,10 +348,10 @@ const UaiUpload = class {
             dropOrClick: this.dropOrClickText,
             dropHere: this.dropHereText,
             uploaded: this.uploadedText,
-            formatError: this.formatErrorText,
-            sizeError: this.sizeErrorText,
-            maxFilesError: this.maxFilesErrorText,
-            requiredError: this.requiredErrorText,
+            formatError: this.formatErrorMessage,
+            sizeError: this.sizeErrorMessage,
+            maxFilesError: this.maxFilesErrorMessage,
+            requiredError: this.requiredErrorMessage,
             remove: this.removeLabel,
             added: this.addedText,
             removed: this.removedText,
@@ -440,16 +453,18 @@ const UaiUpload = class {
     syncForm() {
         if (!this.formControl)
             return;
-        if (this.name && this.files.length && !this.effectiveDisabled && typeof FormData !== 'undefined') {
-            const data = new FormData();
-            this.files.forEach((file) => data.append(this.name, file, file.name));
+        if (this.formValueDirty) {
+            const data = this.name && this.files.length && !this.effectiveDisabled && typeof FormData !== 'undefined'
+                ? new FormData()
+                : null;
+            if (data)
+                this.files.forEach((file) => data.append(this.name, file, file.name));
             this.formControl.setValue(data);
-        }
-        else {
-            this.formControl.setValue(null);
+            this.formValueDirty = false;
         }
         const missing = this.required && !this.effectiveDisabled && this.files.length === 0;
         this.formControl.setValidity({ valueMissing: missing }, missing ? this.text('requiredError') : '', this.inputElement);
+        this.validityDirty = false;
     }
     revokePreview(file) {
         const url = this.previews.get(file);
@@ -458,7 +473,7 @@ const UaiUpload = class {
         this.previews.delete(file);
     }
     preview(file) {
-        if (!/^image\//.test(file.type || '') || typeof (URL === null || URL === void 0 ? void 0 : URL.createObjectURL) !== 'function')
+        if (!this.el.isConnected || !/^image\//.test(file.type || '') || typeof (URL === null || URL === void 0 ? void 0 : URL.createObjectURL) !== 'function')
             return null;
         if (!this.previews.has(file))
             this.previews.set(file, URL.createObjectURL(file));
@@ -505,20 +520,25 @@ const UaiUpload = class {
         return (index.h("li", { class: { item: true, [`item--${status.state}`]: true }, part: "item" }, index.h("span", { class: "item__media", "aria-hidden": "true" }, preview ? (index.h("img", { class: "item__thumbnail", src: preview, alt: "" })) : (index.h("uai-icon", { name: this.iconFor(file), size: this.listLayout === 'image' ? 'medium' : 'small' }))), index.h("span", { class: "item__body" }, index.h("uai-typo", { class: "item__name", variant: "body-sm", bold: "semibold", tag: "span", noWrap: true, title: file.name }, file.name), index.h("uai-typo", { class: "item__description", variant: "caption", tag: "span" }, this.describe(file, status)), status.state === 'error' && (index.h("span", { class: "item__error" }, index.h("uai-icon", { name: "error", size: "x-small", color: "feedback-error" }), index.h("uai-typo", { variant: "caption", tag: "span" }, status.message || this.text('failed')))), busy && typeof status.progress === 'number' && (index.h("uai-progress-bar", { class: "item__progress", percent: status.progress, "aria-label": `${this.text(status.state)} ${file.name}` }))), status.state === 'done' && (index.h("uai-icon", { class: "item__status", name: "checkball", size: "small", color: "feedback-success" })), index.h("uai-icon-button", { class: "item__remove", icon: "trash", variant: "ghost", color: "content", size: "compact", disabled: this.effectiveDisabled, "aria-label": this.text('remove', { name: file.name }), "data-test": this.dtButtonDelete ? `${this.dtButtonDelete}-${index$1}` : null, onUaiClick: () => this.onRemove(index$1) })));
     }
     render() {
+        var _a;
         const disabled = this.effectiveDisabled;
         const message = this.error || this.validationError || (this.invalid ? this.text('requiredError') : '');
         const titleId = `${this.id}-title`;
         const instructionId = `${this.id}-instruction`;
         const subtitleId = `${this.id}-subtitle`;
+        const selectionId = `${this.id}-selection`;
+        const selection = this.files.length > 1 ? `${this.files.length} ${this.text('uploaded')}` : (_a = this.files[0]) === null || _a === void 0 ? void 0 : _a.name;
         const messageId = `${this.id}-message`;
         const inputId = `${this.id}-input`;
         const accept = this.internalAccepts.length > 0 ? this.internalAccepts.toString() : this.accept;
-        const describedBy = [this.subtitle ? subtitleId : '', message ? messageId : ''].filter(Boolean).join(' ');
-        return (index.h(index.Host, { key: '0c72701eb31958a7cd64b429dd97a916be0590b7', class: {
+        const describedBy = [this.subtitle ? subtitleId : '', selection ? selectionId : '', message ? messageId : '']
+            .filter(Boolean)
+            .join(' ');
+        return (index.h(index.Host, { key: 'c5b2e01c0da6826bc998795f48d4f4bdc22d8036', class: {
                 'uai-upload--disabled': disabled,
                 'uai-upload--error': !!message,
                 'uai-upload--dragging': this.hover,
-            }, onDragEnter: this.onDragEnter, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, index.h("div", { key: '0f25f72ec837df1e9627703a4aa326b568a4a638', class: "upload" }, this.showListPreview && this.files.length > 0 && (index.h("ul", { key: 'cf1fb6d6d54f832ea1dc4d7ea4e1ca5fc5ae5947', class: "list", part: "list", ref: (list) => (this.listElement = list), onScroll: this.updateFade }, this.files.map((file, index) => this.renderItem(file, index)))), this.showListPreview && this.multiple && this.files.length > 1 && (index.h("uai-typo", { key: '44b9b0a6575dfb61aac77ca4f3aeb42ad1bd43a1', class: "counter", part: "counter", variant: "caption", tag: "span" }, `${this.files.length} ${this.text('uploaded')}`)), index.h("label", { key: '141c73954568dcbf82e845cbeb79e7c0aa03602d', class: "dropzone", part: "dropzone", htmlFor: inputId, "data-test": this.dtLabelAddFile }, index.h("uai-icon", { key: 'ed85b50f7f0f665bcfe3a0b679497fb8b751a6b8', class: "dropzone__icon", name: "upload", size: "medium" }), index.h("span", { key: 'cb233340c3410eb3ead2f4db50a4a59108f029e7', class: "dropzone__text" }, this.titleName && (index.h("uai-typo", { key: '1589beec51e61e540b8975870d1c729670e25e21', id: titleId, class: "dropzone__title", variant: "body-base", bold: "semibold", tag: "span" }, this.titleName)), this.subtitle && (index.h("uai-typo", { key: 'ac83591365433afdd551e6f5aef999761c3503b3', id: subtitleId, class: "dropzone__subtitle", variant: "body-sm", tag: "span" }, this.subtitle)), index.h("uai-typo", { key: 'b2cf912df4c1135c1799f28933a8e53ca88a2dff', id: instructionId, class: "dropzone__instruction", variant: "body-sm", tag: "span" }, this.hover ? this.text('dropHere') : this.text('dropOrClick'))), index.h("input", { key: 'cdeb768dc4287439b4e38377eae9c4f6b5004c76', ref: (input) => (this.inputElement = input), id: inputId, class: "dropzone__input", part: "input", type: "file", multiple: this.multiple, accept: accept, disabled: disabled, required: this.required, "aria-labelledby": [this.titleName ? titleId : '', instructionId].filter(Boolean).join(' '), "aria-describedby": describedBy || null, "aria-invalid": message ? 'true' : null, "data-test": this.dtInputFiles, onChange: this.onInputChange, onKeyDown: this.onInputKeyDown })), message && (index.h("span", { key: '0c0e70c86c8eefcf9898093b39b0ddb530d13730', id: messageId, class: "message", part: "message" }, index.h("uai-icon", { key: '2d2758120e1d11fc342befb830e71fa34aa66db4', name: "error", size: "x-small", color: "feedback-error" }), index.h("uai-typo", { key: '29fd0a03b0fea732a50a4d5c2833072c9cf3d346', variant: "caption", tag: "span" }, message))), index.h("span", { key: 'd717f339a9893f7e281a10156b307ca728fa2d02', class: "live", role: "status", "aria-live": "polite" }, this.announcement))));
+            }, onDragEnter: this.onDragEnter, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, index.h("div", { key: '6ce83e39120040bb77f616a6a8eb6bf304730f64', class: "upload" }, this.showListPreview && this.files.length > 0 && (index.h("ul", { key: '583f0f1d77a7077308cc97e2ffc45248f8671bbc', class: "list", part: "list", ref: (list) => (this.listElement = list), onScroll: this.updateFade }, this.files.map((file, index) => this.renderItem(file, index)))), this.showListPreview && this.multiple && this.files.length > 1 ? (index.h("uai-typo", { id: selectionId, class: "counter", part: "counter", variant: "caption", tag: "span" }, selection)) : (selection && (index.h("span", { id: selectionId, hidden: true }, selection))), index.h("label", { key: '2c1f5b1fcf6fb0d2e8a0af535ead1b7359f30e8f', class: "dropzone", part: "dropzone", htmlFor: inputId, "data-test": this.dtLabelAddFile }, index.h("uai-icon", { key: '5294314b16dc05171c8c8f10927f712af32fe12d', class: "dropzone__icon", name: "upload", size: "medium" }), index.h("span", { key: 'a7bddab3142a5f0b021b84bfb80cd55fb4b16437', class: "dropzone__text" }, this.titleName && (index.h("uai-typo", { key: '3c7b6247ca16de7fd300bb7d02350bb020b38043', id: titleId, class: "dropzone__title", variant: "body-base", bold: "semibold", tag: "span" }, this.titleName)), this.subtitle && (index.h("uai-typo", { key: '872391ebd6ec95ca0c55885f5e7b1e4fb4b3a1e4', id: subtitleId, class: "dropzone__subtitle", variant: "body-sm", tag: "span" }, this.subtitle)), index.h("uai-typo", { key: 'a3e40044339694252f9a2ffb5436bfb1f7d2b8a3', id: instructionId, class: "dropzone__instruction", variant: "body-sm", tag: "span" }, this.hover ? this.text('dropHere') : this.text('dropOrClick'))), index.h("input", { key: 'd7656cf3c75d01c6c627b3e9bb2cb9a0ceae4122', ref: (input) => (this.inputElement = input), id: inputId, class: "dropzone__input", part: "input", type: "file", title: "", multiple: this.multiple, accept: accept, disabled: disabled, required: this.required, "aria-labelledby": [this.titleName ? titleId : '', instructionId].filter(Boolean).join(' '), "aria-describedby": describedBy || null, "aria-invalid": message ? 'true' : null, "data-test": this.dtInputFiles, onChange: this.onInputChange, onKeyDown: this.onInputKeyDown })), message && (index.h("span", { key: '4dff4e23e9ba166220ecbbf6c72d428dcfc9de31', id: messageId, class: "message", part: "message" }, index.h("uai-icon", { key: 'd5a7d1b266e364b3b68f047af8233e4799881783', name: "error", size: "x-small", color: "feedback-error" }), index.h("uai-typo", { key: 'f75f19944442754c26b04a295060aa7d1f7a7fa7', variant: "caption", tag: "span" }, message))), index.h("span", { key: 'fdc38e6a64175505b05dc40368351135383d7821', class: "live", role: "status", "aria-live": "polite" }, this.announcement))));
     }
     static get formAssociated() { return true; }
     get el() { return index.getElement(this); }
@@ -531,6 +551,27 @@ const UaiUpload = class {
             }],
         "error": [{
                 "errorChanged": 0
+            }],
+        "files": [{
+                "formValueChanged": 0
+            }],
+        "name": [{
+                "formValueChanged": 0
+            }],
+        "disabled": [{
+                "formValueChanged": 0
+            }],
+        "disabledByForm": [{
+                "formValueChanged": 0
+            }],
+        "required": [{
+                "validityChanged": 0
+            }],
+        "language": [{
+                "validityChanged": 0
+            }],
+        "requiredErrorMessage": [{
+                "validityChanged": 0
             }]
     }; }
 };

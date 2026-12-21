@@ -1,1 +1,1 @@
-import{I as o,d as s}from"./p-D-LIOk_-.js";const p=o,r=s;export{p as BdsIcon,r as defineCustomElement}
+import{I as o,d as s}from"./p-CuLLtMLv.js";const t=o,p=s;export{t as BdsIcon,p as defineCustomElement}

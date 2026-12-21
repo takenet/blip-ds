@@ -1,0 +1,7 @@
+System.register(["./p-DuRf6Kv_.system.js"],(function(e){"use strict";var t,a;return{setters:[function(e){t=e.r;a=e.h}],execute:function(){var n=function(){return".menuseparation{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;padding:0 16px}.menuseparation__small{margin:8px 0}.menuseparation__default{margin:12px 0}.menuseparation__large{margin:16px 0}.menuseparation .dividor-item{height:1px;width:100%;background-color:#d4d4d4}.menuseparation .title-item{margin-right:8px;margin-top:-4px;color:#6e7b91}"};var i=e("bds_menu_separation",/** @class */function(){function e(e){t(this,e);
+/**
+                     * Value. Used to insert a title to the divider.
+                     */this.value=null;
+/**
+                     * Size. Used to set the size of the divider.
+                     */this.size=null}e.prototype.render=function(){var e;return a("div",{key:"e53001cbd14c50a93d30329da05a8dde304fce29",class:(e={menuseparation:true},e["menuseparation__".concat(this.size)]=true,e)},this.value&&a("bds-typo",{key:"e1694d475e959729ad4069f5371460e4d7d5a1ca",class:"title-item",variant:"fs-10",tag:"span"},this.value),a("div",{key:"0498db5b72c4e5f865df2f8ae10071366ae4bbe4",class:"dividor-item"}))};return e}());i.style=n()}}}));

@@ -45,11 +45,11 @@ const AccordionBody = class {
         }
     }
     render() {
-        return (index.h("div", { key: '4fc18285d7e257e5245bc6274e57052214ff4361', class: {
+        return (index.h("div", { key: '5ca65ce429c614baf253b863b1d3486d08203050', class: {
                 accordion_body: true,
                 accordion_body_divisor: this.hasDivisor,
                 accordion_body_isOpen: this.isOpenAftAnimation,
-            }, style: { height: `${this.heightContainer}px` }, "data-test": this.dataTest }, index.h("div", { key: 'f15b8d52d882d2345f667bcf50e8e2bf0816fbce', class: "container", ref: (el) => this.refContainer(el) }, index.h("slot", { key: 'd851bbc0d53f4203c647ad2cb4ce839c55dbea65' }))));
+            }, style: { height: `${this.heightContainer}px` }, "data-test": this.dataTest }, index.h("div", { key: '9366a107bd59b79e8623ea02744e2353f452b68c', class: "container", ref: (el) => this.refContainer(el) }, index.h("slot", { key: 'f5e6858b5254999b212484017c59042fa7f673be' }))));
     }
     static get watchers() { return {
         "isOpen": [{

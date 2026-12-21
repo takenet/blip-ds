@@ -37,6 +37,8 @@ export declare class UaiUpload {
     disabledByForm: boolean;
     private inputElement?;
     private formControl?;
+    private formValueDirty;
+    private validityDirty;
     private dragDepth;
     private pendingFocus;
     private previews;
@@ -45,7 +47,7 @@ export declare class UaiUpload {
     private readonly id;
     /**
      * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair
-     * with the *Text props to change one text; avoid other values, which fall back to 'pt_BR' with a console warning.
+     * with the *Text and *ErrorMessage props to override defaults; avoid other values, which fall back to 'pt_BR' with a console warning.
      */
     language?: UaiUploadLanguage;
     /**
@@ -114,17 +116,17 @@ export declare class UaiUpload {
      */
     disabled: boolean;
     /**
-     * If true, a form with no file selected is not submitted and the field shows requiredErrorText. Use for
+     * If true, a form with no file selected is not submitted and the field shows requiredErrorMessage. Use for
      * mandatory attachments; pair with titleName stating it; avoid it without a form.
      */
     required: boolean;
     /**
-     * Maximum size of each file, in bytes. Larger files are rejected with sizeErrorText. Use the backend limit; pair
+     * Maximum size of each file, in bytes. Larger files are rejected with sizeErrorMessage. Use the backend limit; pair
      * with subtitle to tell the limit; avoid limits the backend does not enforce.
      */
     maxFileSize?: number;
     /**
-     * Maximum number of files with multiple. Files beyond the limit are rejected with maxFilesErrorText. Use the
+     * Maximum number of files with multiple. Files beyond the limit are rejected with maxFilesErrorMessage. Use the
      * backend limit; pair with subtitle; avoid it without multiple (a single file is always the limit).
      */
     maxFiles?: number;
@@ -135,13 +137,13 @@ export declare class UaiUpload {
     /** Label after the file count ("3 arquivos"). It does not claim the files were sent, since each one has its own state. Overrides the language default. */
     uploadedText?: string;
     /** Message for a file of a type that is not accepted. Use {name} for the file name. Overrides the default. */
-    formatErrorText?: string;
+    formatErrorMessage?: string;
     /** Message for a file larger than maxFileSize. Use {name} and {max}. Overrides the language default. */
-    sizeErrorText?: string;
+    sizeErrorMessage?: string;
     /** Message for files beyond maxFiles. Use {max}. Overrides the language default. */
-    maxFilesErrorText?: string;
+    maxFilesErrorMessage?: string;
     /** Message when required and no file is selected on submit. Overrides the language default. */
-    requiredErrorText?: string;
+    requiredErrorMessage?: string;
     /** Accessible name of each remove button. Use {name} for the file name; avoid a label without it. */
     removeLabel?: string;
     /** Screen reader announcement when files are added. Use {names}. Overrides the language default. */
@@ -187,8 +189,10 @@ export declare class UaiUpload {
     protected errorChanged(value: string): void;
     protected onInvalid(): void;
     componentWillLoad(): void;
+    protected formValueChanged(): void;
+    protected validityChanged(): void;
     componentDidRender(): void;
-    componentDidLoad(): void;
+    connectedCallback(): void;
     disconnectedCallback(): void;
     formResetCallback(): void;
     formDisabledCallback(disabled: boolean): void;

@@ -7,7 +7,7 @@ const CardBody = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h("bds-grid", { key: '9448a6cc637fdbd7d5d233611232482308967823' }, index.h("slot", { key: 'b4102609776885ec07314c3f2ab9d63674389d29' })));
+        return (index.h("bds-grid", { key: '3f7eeb9e9f391da15a4d3541dffb8d5eb7d639ea' }, index.h("slot", { key: 'ae0793acfdabd35688cbf63d7aa5c37f7fc13a63' })));
     }
 };
 

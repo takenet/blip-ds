@@ -17,7 +17,7 @@ const UaiListItemContent = class {
         this.alignItems = 'flex-start';
     }
     render() {
-        return (index.h(index.Host, { key: 'fab3578f085b188c7183314b50f6e9554ef51989', class: { list_item_content: true } }, index.h("uai-grid", { key: 'cf16ad4f87834e8714c611c3e78be90546510a24', direction: this.direction, flexWrap: this.flexWrap, justifyContent: this.justifyContent, alignItems: this.alignItems, gap: this.gap }, index.h("slot", { key: 'bb317177c84279f7093b90da409ddfb097caa758' }))));
+        return (index.h(index.Host, { key: '91611326e3fc255bb465425bcf18333dae132f70', class: { list_item_content: true } }, index.h("uai-grid", { key: '64a66d964d1883e08cea7235b3a4ae54108ad755', direction: this.direction, flexWrap: this.flexWrap, justifyContent: this.justifyContent, alignItems: this.alignItems, gap: this.gap }, index.h("slot", { key: '31dceb7ac1ddadfce39b02b8ba46d558259f46a2' }))));
     }
     get hostElement() { return index.getElement(this); }
 };

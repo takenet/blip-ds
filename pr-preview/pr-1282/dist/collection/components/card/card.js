@@ -83,12 +83,12 @@ export class Card {
         const styleHost = {
             width: this.width,
         };
-        return (h(Host, { key: 'e9b008929973993d6a837ad5203a91b954ddf5ba', style: styleHost }, h("bds-paper", { key: '84799e5f656563427d5ebcfa01622fa920270927', border: this.clickable ? false : true, elevation: this.elevation, class: {
+        return (h(Host, { key: '2e099ac594166f3b34fbc9ff3ada9db0205d709c', style: styleHost }, h("bds-paper", { key: '0c67d848e087a4015582cc251267aa15ab351dbe', border: this.clickable ? false : true, elevation: this.elevation, class: {
                 card: true,
                 card_hover: this.clickable,
                 card_hover_selectable: this.isHovered && this.selectable ? true : false,
                 card_hover_pressed: this.isHovered && this.selectable ? true : false
-            }, height: this.height, width: this.width, bgColor: this.bgColor, "data-test": this.dataTest, "border-color": this.borderColor ? this.borderColor : 'border-1' }, h("div", { key: '1ff5a30a9fb51b918cc34f90d1fb92db86822869', tabindex: "0", class: "focus", onKeyDown: this.handleKeyDown.bind(this) }), h("bds-grid", { key: 'aa2c22eeb24551b3449077ab3bc199971035d5c5', xxs: "12", direction: "column", gap: "2", padding: "2" }, h("slot", { key: '86b1eceb0db98c55d71818128377100b4aeff3a5' })))));
+            }, height: this.height, width: this.width, bgColor: this.bgColor, "data-test": this.dataTest, "border-color": this.borderColor ? this.borderColor : 'border-1' }, h("div", { key: 'fdf0fbf5dc3f1922deea15ed2abaded07e8dd867', tabindex: "0", class: "focus", onKeyDown: this.handleKeyDown.bind(this) }), h("bds-grid", { key: '9da232b839ddcbb38b13c8b49be2af7137dcf1be', xxs: "12", direction: "column", gap: "2", padding: "2" }, h("slot", { key: 'bb6d515b545a958a70d25a785eb396ea0f199d3f' })))));
     }
     static get is() { return "bds-card"; }
     static get encapsulation() { return "shadow"; }

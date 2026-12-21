@@ -53,7 +53,7 @@ const UaiNavTreeGroup = class {
         }
     }
     render() {
-        return (h(Host, { key: '9083d11397ef254dd446f3aa30feca861b7117dd', role: "tree", "aria-label": this.treeLabel }, h("div", { key: '26c8ad77d11c13d656a77ad845bc66f107ab5268', class: "group" }, h("slot", { key: '71c3d02b56d6b9efe13425eee0b57502239b4047' }))));
+        return (h(Host, { key: '907db39d1b9e1020c8c613b66bbac00ed581c44c', role: "tree", "aria-label": this.treeLabel }, h("div", { key: '8c4cec770607986d1fec25301716529c7db55a2d', class: "group" }, h("slot", { key: '959695a7275866abd06ea64f8f9a30c030fa95c3' }))));
     }
     get element() { return getElement(this); }
     static get watchers() { return {

@@ -4,7 +4,7 @@ import { h, Host } from "@stencil/core";
  */
 export class NavbarContent {
     render() {
-        return (h(Host, { key: 'f4715cea5c53e7050439eb25858472cbbd050cd0', class: { NavbarContent: true } }, h("slot", { key: '2c349f491baae06731d72c8ccf7b455b78756659' })));
+        return (h(Host, { key: '948c4e90385997d0303bd2e510e79da1248d2caf', class: { NavbarContent: true } }, h("slot", { key: '88196eab6dfc96e72ee695f0641abd410963d253' })));
     }
     static get is() { return "bds-navbar-content"; }
     static get encapsulation() { return "shadow"; }

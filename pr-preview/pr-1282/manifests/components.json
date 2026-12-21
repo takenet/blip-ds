@@ -2980,6 +2980,39 @@
       ],
       "import": "import { BdsInputEditable } from 'blip-ds';"
     },
+    "bds-components-deprecated-upload": {
+      "id": "bds-components-deprecated-upload",
+      "name": "[deprecated]Upload",
+      "path": "./src/components/upload/upload.stories.jsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n  3 | import { BdsUpload } from '../../../blip-ds-react/dist/components';\n  4 |\n> 5 | export default {\n    | ^\n  6 |   title: 'BDS Components/[deprecated] Upload',\n  7 |   parameters: {\n  8 |     docs: {\n\n./src/components/upload/upload.stories.jsx:\nimport React, { useEffect } from 'react';\nimport DocumentationTemplate from './upload.mdx';\nimport { BdsUpload } from '../../../blip-ds-react/dist/components';\n\nexport default {\n  title: 'BDS Components/[deprecated] Upload',\n  parameters: {\n    docs: {\n      page: DocumentationTemplate,\n    },\n  },\n};\n\nexport const Properties = (args) => {\n  return (\n    <bds-upload\n      title-name={args.titleName}\n      subtitle={args.subtitle}\n      accept={args.accept}\n      error={args.error}\n      language={args.language}\n      multiple={args.multiple}\n      show-list-preview={args.showListPreview}\n    ></bds-upload>\n  );\n};\nProperties.args = {\n  accept: '',\n  error: '',\n  language: 'pt_BR',\n  multiple: false,\n  showListPreview: true,\n  subtitle: 'Description uploades, only one file',\n  titleName: 'Title uploader',\n};\n\nexport const Methods = () => {\n  const deleteItem = async (id) => {\n    const inputUpload = document.getElementById(id);\n    await inputUpload.deleteFile(0);\n  };\n  const deleteAllItens = async (id) => {\n    const inputUpload = document.getElementById(id);\n    await inputUpload.deleteAllFiles();\n  };\n  return (\n    <bds-grid direction=\"column\" gap=\"2\">\n      <bds-grid gap=\"2\">\n        <bds-upload\n          id=\"upload\"\n          multiple\n          title-name=\"Title uploader\"\n          subtitle=\"Description uploades, e.g.: can upload multiples files\"\n        ></bds-upload>\n        <bds-button onClick={() => deleteItem('upload')}> Excluir Item </bds-button>\n        <bds-button onClick={() => deleteAllItens('upload')}> Excluir todos os Itens </bds-button>\n      </bds-grid>\n    </bds-grid>\n  );\n};\n\nexport const Events = () => {\n  useEffect(() => {\n    const upload = document.getElementById('upload');\n    upload.addEventListener('bdsUploadChange', () => {\n      console.log('Evento bdsUploadChange funcionando');\n    });\n    upload.addEventListener('bdsUploadDelete', () => {\n      console.log('Evento bdsUploadDelete funcionando');\n    });\n  });\n\n  return (\n    <bds-upload\n      id=\"upload\"\n      multiple\n      title-name=\"Title uploader\"\n      subtitle=\"Description uploades, e.g.: can upload multiples files\"\n    ></bds-upload>\n  );\n};\n\nexport const FrameworkReact = () => {\n  return (\n    <BdsUpload\n      multiple\n      error=\"There was an error attaching the file, please try again or select another file\"\n      titleName=\"Title uploader\"\n      subtitle=\"Description uploades, e.g.: only .jpg files at 10mb or less\"\n    ></BdsUpload>\n  );\n};\n"
+      },
+      "stories": [
+        {
+          "id": "bds-components-deprecated-upload--properties",
+          "name": "Properties",
+          "snippet": "const Properties = () => {\n    return (\n        <bds-upload\n            title-name=\"Title uploader\"\n            subtitle=\"Description uploades, only one file\"\n            accept=\"\"\n            error=\"\"\n            language=\"pt_BR\"\n            multiple={false}\n            show-list-preview />\n    );\n};"
+        },
+        {
+          "id": "bds-components-deprecated-upload--methods",
+          "name": "Methods",
+          "snippet": "const Methods = () => {\n  const deleteItem = async (id) => {\n    const inputUpload = document.getElementById(id);\n    await inputUpload.deleteFile(0);\n  };\n  const deleteAllItens = async (id) => {\n    const inputUpload = document.getElementById(id);\n    await inputUpload.deleteAllFiles();\n  };\n  return (\n    <bds-grid direction=\"column\" gap=\"2\">\n      <bds-grid gap=\"2\">\n        <bds-upload\n          id=\"upload\"\n          multiple\n          title-name=\"Title uploader\"\n          subtitle=\"Description uploades, e.g.: can upload multiples files\"\n        ></bds-upload>\n        <bds-button onClick={() => deleteItem('upload')}> Excluir Item </bds-button>\n        <bds-button onClick={() => deleteAllItens('upload')}> Excluir todos os Itens </bds-button>\n      </bds-grid>\n    </bds-grid>\n  );\n};"
+        },
+        {
+          "id": "bds-components-deprecated-upload--events",
+          "name": "Events",
+          "snippet": "const Events = () => {\n  useEffect(() => {\n    const upload = document.getElementById('upload');\n    upload.addEventListener('bdsUploadChange', () => {\n      console.log('Evento bdsUploadChange funcionando');\n    });\n    upload.addEventListener('bdsUploadDelete', () => {\n      console.log('Evento bdsUploadDelete funcionando');\n    });\n  });\n\n  return (\n    <bds-upload\n      id=\"upload\"\n      multiple\n      title-name=\"Title uploader\"\n      subtitle=\"Description uploades, e.g.: can upload multiples files\"\n    ></bds-upload>\n  );\n};"
+        },
+        {
+          "id": "bds-components-deprecated-upload--framework-react",
+          "name": "Framework React",
+          "snippet": "const FrameworkReact = () => {\n  return (\n    <BdsUpload\n      multiple\n      error=\"There was an error attaching the file, please try again or select another file\"\n      titleName=\"Title uploader\"\n      subtitle=\"Description uploades, e.g.: only .jpg files at 10mb or less\"\n    ></BdsUpload>\n  );\n};"
+        }
+      ],
+      "import": "import { BdsUpload } from 'blip-ds';"
+    },
     "bds-components-deprecated-checkbox": {
       "id": "bds-components-deprecated-checkbox",
       "name": "[deprecated]Checkbox",
@@ -4020,39 +4053,6 @@
       ],
       "import": "import { BdsTypo } from 'blip-ds';"
     },
-    "bds-components-deprecated-upload": {
-      "id": "bds-components-deprecated-upload",
-      "name": "[deprecated]Upload",
-      "path": "./src/components/upload/upload.stories.jsx",
-      "jsDocTags": {},
-      "error": {
-        "name": "No component found",
-        "message": "We could not detect the component from your story file. Specify meta.component.\n  3 | import { BdsUpload } from '../../../blip-ds-react/dist/components';\n  4 |\n> 5 | export default {\n    | ^\n  6 |   title: 'BDS Components/[deprecated] Upload',\n  7 |   parameters: {\n  8 |     docs: {\n\n./src/components/upload/upload.stories.jsx:\nimport React, { useEffect } from 'react';\nimport DocumentationTemplate from './upload.mdx';\nimport { BdsUpload } from '../../../blip-ds-react/dist/components';\n\nexport default {\n  title: 'BDS Components/[deprecated] Upload',\n  parameters: {\n    docs: {\n      page: DocumentationTemplate,\n    },\n  },\n};\n\nexport const Properties = (args) => {\n  return (\n    <bds-upload\n      title-name={args.titleName}\n      subtitle={args.subtitle}\n      accept={args.accept}\n      error={args.error}\n      language={args.language}\n      multiple={args.multiple}\n      show-list-preview={args.showListPreview}\n    ></bds-upload>\n  );\n};\nProperties.args = {\n  accept: '',\n  error: '',\n  language: 'pt_BR',\n  multiple: false,\n  showListPreview: true,\n  subtitle: 'Description uploades, only one file',\n  titleName: 'Title uploader',\n};\n\nexport const Methods = () => {\n  const deleteItem = async (id) => {\n    const inputUpload = document.getElementById(id);\n    await inputUpload.deleteFile(0);\n  };\n  const deleteAllItens = async (id) => {\n    const inputUpload = document.getElementById(id);\n    await inputUpload.deleteAllFiles();\n  };\n  return (\n    <bds-grid direction=\"column\" gap=\"2\">\n      <bds-grid gap=\"2\">\n        <bds-upload\n          id=\"upload\"\n          multiple\n          title-name=\"Title uploader\"\n          subtitle=\"Description uploades, e.g.: can upload multiples files\"\n        ></bds-upload>\n        <bds-button onClick={() => deleteItem('upload')}> Excluir Item </bds-button>\n        <bds-button onClick={() => deleteAllItens('upload')}> Excluir todos os Itens </bds-button>\n      </bds-grid>\n    </bds-grid>\n  );\n};\n\nexport const Events = () => {\n  useEffect(() => {\n    const upload = document.getElementById('upload');\n    upload.addEventListener('bdsUploadChange', () => {\n      console.log('Evento bdsUploadChange funcionando');\n    });\n    upload.addEventListener('bdsUploadDelete', () => {\n      console.log('Evento bdsUploadDelete funcionando');\n    });\n  });\n\n  return (\n    <bds-upload\n      id=\"upload\"\n      multiple\n      title-name=\"Title uploader\"\n      subtitle=\"Description uploades, e.g.: can upload multiples files\"\n    ></bds-upload>\n  );\n};\n\nexport const FrameworkReact = () => {\n  return (\n    <BdsUpload\n      multiple\n      error=\"There was an error attaching the file, please try again or select another file\"\n      titleName=\"Title uploader\"\n      subtitle=\"Description uploades, e.g.: only .jpg files at 10mb or less\"\n    ></BdsUpload>\n  );\n};\n"
-      },
-      "stories": [
-        {
-          "id": "bds-components-deprecated-upload--properties",
-          "name": "Properties",
-          "snippet": "const Properties = () => {\n    return (\n        <bds-upload\n            title-name=\"Title uploader\"\n            subtitle=\"Description uploades, only one file\"\n            accept=\"\"\n            error=\"\"\n            language=\"pt_BR\"\n            multiple={false}\n            show-list-preview />\n    );\n};"
-        },
-        {
-          "id": "bds-components-deprecated-upload--methods",
-          "name": "Methods",
-          "snippet": "const Methods = () => {\n  const deleteItem = async (id) => {\n    const inputUpload = document.getElementById(id);\n    await inputUpload.deleteFile(0);\n  };\n  const deleteAllItens = async (id) => {\n    const inputUpload = document.getElementById(id);\n    await inputUpload.deleteAllFiles();\n  };\n  return (\n    <bds-grid direction=\"column\" gap=\"2\">\n      <bds-grid gap=\"2\">\n        <bds-upload\n          id=\"upload\"\n          multiple\n          title-name=\"Title uploader\"\n          subtitle=\"Description uploades, e.g.: can upload multiples files\"\n        ></bds-upload>\n        <bds-button onClick={() => deleteItem('upload')}> Excluir Item </bds-button>\n        <bds-button onClick={() => deleteAllItens('upload')}> Excluir todos os Itens </bds-button>\n      </bds-grid>\n    </bds-grid>\n  );\n};"
-        },
-        {
-          "id": "bds-components-deprecated-upload--events",
-          "name": "Events",
-          "snippet": "const Events = () => {\n  useEffect(() => {\n    const upload = document.getElementById('upload');\n    upload.addEventListener('bdsUploadChange', () => {\n      console.log('Evento bdsUploadChange funcionando');\n    });\n    upload.addEventListener('bdsUploadDelete', () => {\n      console.log('Evento bdsUploadDelete funcionando');\n    });\n  });\n\n  return (\n    <bds-upload\n      id=\"upload\"\n      multiple\n      title-name=\"Title uploader\"\n      subtitle=\"Description uploades, e.g.: can upload multiples files\"\n    ></bds-upload>\n  );\n};"
-        },
-        {
-          "id": "bds-components-deprecated-upload--framework-react",
-          "name": "Framework React",
-          "snippet": "const FrameworkReact = () => {\n  return (\n    <BdsUpload\n      multiple\n      error=\"There was an error attaching the file, please try again or select another file\"\n      titleName=\"Title uploader\"\n      subtitle=\"Description uploades, e.g.: only .jpg files at 10mb or less\"\n    ></BdsUpload>\n  );\n};"
-        }
-      ],
-      "import": "import { BdsUpload } from 'blip-ds';"
-    },
     "bds-components-carousel": {
       "id": "bds-components-carousel",
       "name": "Carousel",
@@ -4740,6 +4740,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 1701
+    "durationMs": 2089
   }
 }

@@ -1,1 +1,1 @@
-import{C as o,d as s}from"./p-CMYfoamR.js";const a=o,m=s;export{a as BdsChipClickable,m as defineCustomElement}
+import{C as o,d as s}from"./p-DLiUuW5U.js";const p=o,r=s;export{p as BdsChipClickable,r as defineCustomElement}

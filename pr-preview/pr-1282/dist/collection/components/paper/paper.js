@@ -39,12 +39,12 @@ export class Paper {
         this.border === true ? (this.hasBorder = false) : (this.hasBorder = true);
     }
     render() {
-        return (h(Host, { key: '641aa0f3c76a65a38b3e7a4d959d07c635d1a2ba', class: {
+        return (h(Host, { key: '9a4a3503c0a6f2f1ca4c57ef9f992411964e6ab5', class: {
                 [`paper__elevation--${this.elevation}`]: this.hasBorder,
                 border: this.border,
                 [`bg-${this.bgColor}`]: true,
                 [`border-${this.borderColor}`]: true,
-            }, style: { height: `${this.height}`, width: `${this.width}` } }, h("div", { key: '6cc8af7e23b20862615aa90067c1e9cd89e01f3a', class: "paper__display", "data-test": this.dataTest }, h("slot", { key: 'fee085f42ed40d20d5cb7e050d5024bf1f36bb22' }))));
+            }, style: { height: `${this.height}`, width: `${this.width}` } }, h("div", { key: '645afb8b76db102e65068ab2f1760c22525562a9', class: "paper__display", "data-test": this.dataTest }, h("slot", { key: 'b9f8490c91f1731a4799057462ea5c5c41a02355' }))));
     }
     static get is() { return "bds-paper"; }
     static get encapsulation() { return "shadow"; }

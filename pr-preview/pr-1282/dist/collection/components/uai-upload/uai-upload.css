@@ -252,7 +252,7 @@
 :host([list-layout=image]) .item__remove {
   position: absolute;
   top: var(--uai-spacing-sm, 0.75rem);
-  right: var(--uai-spacing-sm, 0.75rem);
+  inset-inline-end: var(--uai-spacing-sm, 0.75rem);
   border-radius: var(--uai-radius-md, 0.5rem);
   background: var(--uai-surface-paper, #ffffff);
 }

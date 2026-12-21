@@ -1,4 +1,4 @@
-import { Host, h, } from "@stencil/core";
+import { Host, forceUpdate, h, } from "@stencil/core";
 import { warnLegacyValue } from "../../utils/deprecation";
 import { UaiFormControl } from "../../utils/uai-form-control";
 const TAG = 'uai-upload';
@@ -90,13 +90,15 @@ export class UaiUpload {
         this.announcement = '';
         this.invalid = false;
         this.disabledByForm = false;
+        this.formValueDirty = true;
+        this.validityDirty = true;
         this.dragDepth = 0;
         this.pendingFocus = null;
         this.previews = new Map();
         this.id = `uai-upload-${++uploadIds}`;
         /**
          * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair
-         * with the *Text props to change one text; avoid other values, which fall back to 'pt_BR' with a console warning.
+         * with the *Text and *ErrorMessage props to override defaults; avoid other values, which fall back to 'pt_BR' with a console warning.
          */
         this.language = 'pt_BR';
         /**
@@ -135,7 +137,7 @@ export class UaiUpload {
          */
         this.disabled = false;
         /**
-         * If true, a form with no file selected is not submitted and the field shows requiredErrorText. Use for
+         * If true, a form with no file selected is not submitted and the field shows requiredErrorMessage. Use for
          * mandatory attachments; pair with titleName stating it; avoid it without a form.
          */
         this.required = false;
@@ -301,13 +303,24 @@ export class UaiUpload {
             });
         }
     }
+    formValueChanged() {
+        this.formValueDirty = true;
+        this.validityDirty = true;
+    }
+    validityChanged() {
+        this.validityDirty = true;
+    }
     componentDidRender() {
-        this.syncForm();
+        if (this.formValueDirty || this.validityDirty)
+            this.syncForm();
         this.restoreFocus();
         this.updateFade();
     }
-    componentDidLoad() {
-        if (typeof ResizeObserver === 'undefined')
+    connectedCallback() {
+        // Stencil does not render again on a DOM move, but the old thumbnail URLs were revoked.
+        if (this.listElement)
+            forceUpdate(this);
+        if (this.resizeObserver || typeof ResizeObserver === 'undefined')
             return;
         this.resizeObserver = new ResizeObserver(() => this.updateFade());
         this.resizeObserver.observe(this.el);
@@ -338,10 +351,10 @@ export class UaiUpload {
             dropOrClick: this.dropOrClickText,
             dropHere: this.dropHereText,
             uploaded: this.uploadedText,
-            formatError: this.formatErrorText,
-            sizeError: this.sizeErrorText,
-            maxFilesError: this.maxFilesErrorText,
-            requiredError: this.requiredErrorText,
+            formatError: this.formatErrorMessage,
+            sizeError: this.sizeErrorMessage,
+            maxFilesError: this.maxFilesErrorMessage,
+            requiredError: this.requiredErrorMessage,
             remove: this.removeLabel,
             added: this.addedText,
             removed: this.removedText,
@@ -443,16 +456,18 @@ export class UaiUpload {
     syncForm() {
         if (!this.formControl)
             return;
-        if (this.name && this.files.length && !this.effectiveDisabled && typeof FormData !== 'undefined') {
-            const data = new FormData();
-            this.files.forEach((file) => data.append(this.name, file, file.name));
+        if (this.formValueDirty) {
+            const data = this.name && this.files.length && !this.effectiveDisabled && typeof FormData !== 'undefined'
+                ? new FormData()
+                : null;
+            if (data)
+                this.files.forEach((file) => data.append(this.name, file, file.name));
             this.formControl.setValue(data);
-        }
-        else {
-            this.formControl.setValue(null);
+            this.formValueDirty = false;
         }
         const missing = this.required && !this.effectiveDisabled && this.files.length === 0;
         this.formControl.setValidity({ valueMissing: missing }, missing ? this.text('requiredError') : '', this.inputElement);
+        this.validityDirty = false;
     }
     revokePreview(file) {
         const url = this.previews.get(file);
@@ -461,7 +476,7 @@ export class UaiUpload {
         this.previews.delete(file);
     }
     preview(file) {
-        if (!/^image\//.test(file.type || '') || typeof (URL === null || URL === void 0 ? void 0 : URL.createObjectURL) !== 'function')
+        if (!this.el.isConnected || !/^image\//.test(file.type || '') || typeof (URL === null || URL === void 0 ? void 0 : URL.createObjectURL) !== 'function')
             return null;
         if (!this.previews.has(file))
             this.previews.set(file, URL.createObjectURL(file));
@@ -508,20 +523,25 @@ export class UaiUpload {
         return (h("li", { class: { item: true, [`item--${status.state}`]: true }, part: "item" }, h("span", { class: "item__media", "aria-hidden": "true" }, preview ? (h("img", { class: "item__thumbnail", src: preview, alt: "" })) : (h("uai-icon", { name: this.iconFor(file), size: this.listLayout === 'image' ? 'medium' : 'small' }))), h("span", { class: "item__body" }, h("uai-typo", { class: "item__name", variant: "body-sm", bold: "semibold", tag: "span", noWrap: true, title: file.name }, file.name), h("uai-typo", { class: "item__description", variant: "caption", tag: "span" }, this.describe(file, status)), status.state === 'error' && (h("span", { class: "item__error" }, h("uai-icon", { name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { variant: "caption", tag: "span" }, status.message || this.text('failed')))), busy && typeof status.progress === 'number' && (h("uai-progress-bar", { class: "item__progress", percent: status.progress, "aria-label": `${this.text(status.state)} ${file.name}` }))), status.state === 'done' && (h("uai-icon", { class: "item__status", name: "checkball", size: "small", color: "feedback-success" })), h("uai-icon-button", { class: "item__remove", icon: "trash", variant: "ghost", color: "content", size: "compact", disabled: this.effectiveDisabled, "aria-label": this.text('remove', { name: file.name }), "data-test": this.dtButtonDelete ? `${this.dtButtonDelete}-${index}` : null, onUaiClick: () => this.onRemove(index) })));
     }
     render() {
+        var _a;
         const disabled = this.effectiveDisabled;
         const message = this.error || this.validationError || (this.invalid ? this.text('requiredError') : '');
         const titleId = `${this.id}-title`;
         const instructionId = `${this.id}-instruction`;
         const subtitleId = `${this.id}-subtitle`;
+        const selectionId = `${this.id}-selection`;
+        const selection = this.files.length > 1 ? `${this.files.length} ${this.text('uploaded')}` : (_a = this.files[0]) === null || _a === void 0 ? void 0 : _a.name;
         const messageId = `${this.id}-message`;
         const inputId = `${this.id}-input`;
         const accept = this.internalAccepts.length > 0 ? this.internalAccepts.toString() : this.accept;
-        const describedBy = [this.subtitle ? subtitleId : '', message ? messageId : ''].filter(Boolean).join(' ');
-        return (h(Host, { key: '0c72701eb31958a7cd64b429dd97a916be0590b7', class: {
+        const describedBy = [this.subtitle ? subtitleId : '', selection ? selectionId : '', message ? messageId : '']
+            .filter(Boolean)
+            .join(' ');
+        return (h(Host, { key: 'c5b2e01c0da6826bc998795f48d4f4bdc22d8036', class: {
                 'uai-upload--disabled': disabled,
                 'uai-upload--error': !!message,
                 'uai-upload--dragging': this.hover,
-            }, onDragEnter: this.onDragEnter, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, h("div", { key: '0f25f72ec837df1e9627703a4aa326b568a4a638', class: "upload" }, this.showListPreview && this.files.length > 0 && (h("ul", { key: 'cf1fb6d6d54f832ea1dc4d7ea4e1ca5fc5ae5947', class: "list", part: "list", ref: (list) => (this.listElement = list), onScroll: this.updateFade }, this.files.map((file, index) => this.renderItem(file, index)))), this.showListPreview && this.multiple && this.files.length > 1 && (h("uai-typo", { key: '44b9b0a6575dfb61aac77ca4f3aeb42ad1bd43a1', class: "counter", part: "counter", variant: "caption", tag: "span" }, `${this.files.length} ${this.text('uploaded')}`)), h("label", { key: '141c73954568dcbf82e845cbeb79e7c0aa03602d', class: "dropzone", part: "dropzone", htmlFor: inputId, "data-test": this.dtLabelAddFile }, h("uai-icon", { key: 'ed85b50f7f0f665bcfe3a0b679497fb8b751a6b8', class: "dropzone__icon", name: "upload", size: "medium" }), h("span", { key: 'cb233340c3410eb3ead2f4db50a4a59108f029e7', class: "dropzone__text" }, this.titleName && (h("uai-typo", { key: '1589beec51e61e540b8975870d1c729670e25e21', id: titleId, class: "dropzone__title", variant: "body-base", bold: "semibold", tag: "span" }, this.titleName)), this.subtitle && (h("uai-typo", { key: 'ac83591365433afdd551e6f5aef999761c3503b3', id: subtitleId, class: "dropzone__subtitle", variant: "body-sm", tag: "span" }, this.subtitle)), h("uai-typo", { key: 'b2cf912df4c1135c1799f28933a8e53ca88a2dff', id: instructionId, class: "dropzone__instruction", variant: "body-sm", tag: "span" }, this.hover ? this.text('dropHere') : this.text('dropOrClick'))), h("input", { key: 'cdeb768dc4287439b4e38377eae9c4f6b5004c76', ref: (input) => (this.inputElement = input), id: inputId, class: "dropzone__input", part: "input", type: "file", multiple: this.multiple, accept: accept, disabled: disabled, required: this.required, "aria-labelledby": [this.titleName ? titleId : '', instructionId].filter(Boolean).join(' '), "aria-describedby": describedBy || null, "aria-invalid": message ? 'true' : null, "data-test": this.dtInputFiles, onChange: this.onInputChange, onKeyDown: this.onInputKeyDown })), message && (h("span", { key: '0c0e70c86c8eefcf9898093b39b0ddb530d13730', id: messageId, class: "message", part: "message" }, h("uai-icon", { key: '2d2758120e1d11fc342befb830e71fa34aa66db4', name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { key: '29fd0a03b0fea732a50a4d5c2833072c9cf3d346', variant: "caption", tag: "span" }, message))), h("span", { key: 'd717f339a9893f7e281a10156b307ca728fa2d02', class: "live", role: "status", "aria-live": "polite" }, this.announcement))));
+            }, onDragEnter: this.onDragEnter, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, h("div", { key: '6ce83e39120040bb77f616a6a8eb6bf304730f64', class: "upload" }, this.showListPreview && this.files.length > 0 && (h("ul", { key: '583f0f1d77a7077308cc97e2ffc45248f8671bbc', class: "list", part: "list", ref: (list) => (this.listElement = list), onScroll: this.updateFade }, this.files.map((file, index) => this.renderItem(file, index)))), this.showListPreview && this.multiple && this.files.length > 1 ? (h("uai-typo", { id: selectionId, class: "counter", part: "counter", variant: "caption", tag: "span" }, selection)) : (selection && (h("span", { id: selectionId, hidden: true }, selection))), h("label", { key: '2c1f5b1fcf6fb0d2e8a0af535ead1b7359f30e8f', class: "dropzone", part: "dropzone", htmlFor: inputId, "data-test": this.dtLabelAddFile }, h("uai-icon", { key: '5294314b16dc05171c8c8f10927f712af32fe12d', class: "dropzone__icon", name: "upload", size: "medium" }), h("span", { key: 'a7bddab3142a5f0b021b84bfb80cd55fb4b16437', class: "dropzone__text" }, this.titleName && (h("uai-typo", { key: '3c7b6247ca16de7fd300bb7d02350bb020b38043', id: titleId, class: "dropzone__title", variant: "body-base", bold: "semibold", tag: "span" }, this.titleName)), this.subtitle && (h("uai-typo", { key: '872391ebd6ec95ca0c55885f5e7b1e4fb4b3a1e4', id: subtitleId, class: "dropzone__subtitle", variant: "body-sm", tag: "span" }, this.subtitle)), h("uai-typo", { key: 'a3e40044339694252f9a2ffb5436bfb1f7d2b8a3', id: instructionId, class: "dropzone__instruction", variant: "body-sm", tag: "span" }, this.hover ? this.text('dropHere') : this.text('dropOrClick'))), h("input", { key: 'd7656cf3c75d01c6c627b3e9bb2cb9a0ceae4122', ref: (input) => (this.inputElement = input), id: inputId, class: "dropzone__input", part: "input", type: "file", title: "", multiple: this.multiple, accept: accept, disabled: disabled, required: this.required, "aria-labelledby": [this.titleName ? titleId : '', instructionId].filter(Boolean).join(' '), "aria-describedby": describedBy || null, "aria-invalid": message ? 'true' : null, "data-test": this.dtInputFiles, onChange: this.onInputChange, onKeyDown: this.onInputKeyDown })), message && (h("span", { key: '4dff4e23e9ba166220ecbbf6c72d428dcfc9de31', id: messageId, class: "message", part: "message" }, h("uai-icon", { key: 'd5a7d1b266e364b3b68f047af8233e4799881783', name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { key: 'f75f19944442754c26b04a295060aa7d1f7a7fa7', variant: "caption", tag: "span" }, message))), h("span", { key: 'fdc38e6a64175505b05dc40368351135383d7821', class: "live", role: "status", "aria-live": "polite" }, this.announcement))));
     }
     static get is() { return "uai-upload"; }
     static get encapsulation() { return "shadow"; }
@@ -556,7 +576,7 @@ export class UaiUpload {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair\nwith the *Text props to change one text; avoid other values, which fall back to 'pt_BR' with a console warning."
+                    "text": "Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair\nwith the *Text and *ErrorMessage props to override defaults; avoid other values, which fall back to 'pt_BR' with a console warning."
                 },
                 "getter": false,
                 "setter": false,
@@ -836,7 +856,7 @@ export class UaiUpload {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "If true, a form with no file selected is not submitted and the field shows requiredErrorText. Use for\nmandatory attachments; pair with titleName stating it; avoid it without a form."
+                    "text": "If true, a form with no file selected is not submitted and the field shows requiredErrorMessage. Use for\nmandatory attachments; pair with titleName stating it; avoid it without a form."
                 },
                 "getter": false,
                 "setter": false,
@@ -856,7 +876,7 @@ export class UaiUpload {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Maximum size of each file, in bytes. Larger files are rejected with sizeErrorText. Use the backend limit; pair\nwith subtitle to tell the limit; avoid limits the backend does not enforce."
+                    "text": "Maximum size of each file, in bytes. Larger files are rejected with sizeErrorMessage. Use the backend limit; pair\nwith subtitle to tell the limit; avoid limits the backend does not enforce."
                 },
                 "getter": false,
                 "setter": false,
@@ -875,7 +895,7 @@ export class UaiUpload {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Maximum number of files with multiple. Files beyond the limit are rejected with maxFilesErrorText. Use the\nbackend limit; pair with subtitle; avoid it without multiple (a single file is always the limit)."
+                    "text": "Maximum number of files with multiple. Files beyond the limit are rejected with maxFilesErrorMessage. Use the\nbackend limit; pair with subtitle; avoid it without multiple (a single file is always the limit)."
                 },
                 "getter": false,
                 "setter": false,
@@ -939,7 +959,7 @@ export class UaiUpload {
                 "reflect": false,
                 "attribute": "uploaded-text"
             },
-            "formatErrorText": {
+            "formatErrorMessage": {
                 "type": "string",
                 "mutable": false,
                 "complexType": {
@@ -956,9 +976,9 @@ export class UaiUpload {
                 "getter": false,
                 "setter": false,
                 "reflect": false,
-                "attribute": "format-error-text"
+                "attribute": "format-error-message"
             },
-            "sizeErrorText": {
+            "sizeErrorMessage": {
                 "type": "string",
                 "mutable": false,
                 "complexType": {
@@ -975,9 +995,9 @@ export class UaiUpload {
                 "getter": false,
                 "setter": false,
                 "reflect": false,
-                "attribute": "size-error-text"
+                "attribute": "size-error-message"
             },
-            "maxFilesErrorText": {
+            "maxFilesErrorMessage": {
                 "type": "string",
                 "mutable": false,
                 "complexType": {
@@ -994,9 +1014,9 @@ export class UaiUpload {
                 "getter": false,
                 "setter": false,
                 "reflect": false,
-                "attribute": "max-files-error-text"
+                "attribute": "max-files-error-message"
             },
-            "requiredErrorText": {
+            "requiredErrorMessage": {
                 "type": "string",
                 "mutable": false,
                 "complexType": {
@@ -1013,7 +1033,7 @@ export class UaiUpload {
                 "getter": false,
                 "setter": false,
                 "reflect": false,
-                "attribute": "required-error-text"
+                "attribute": "required-error-message"
             },
             "removeLabel": {
                 "type": "string",
@@ -1298,6 +1318,27 @@ export class UaiUpload {
             }, {
                 "propName": "error",
                 "methodName": "errorChanged"
+            }, {
+                "propName": "files",
+                "methodName": "formValueChanged"
+            }, {
+                "propName": "name",
+                "methodName": "formValueChanged"
+            }, {
+                "propName": "disabled",
+                "methodName": "formValueChanged"
+            }, {
+                "propName": "disabledByForm",
+                "methodName": "formValueChanged"
+            }, {
+                "propName": "required",
+                "methodName": "validityChanged"
+            }, {
+                "propName": "language",
+                "methodName": "validityChanged"
+            }, {
+                "propName": "requiredErrorMessage",
+                "methodName": "validityChanged"
             }];
     }
     static get listeners() {

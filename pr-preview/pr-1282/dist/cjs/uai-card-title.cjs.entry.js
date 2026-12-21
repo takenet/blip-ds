@@ -14,7 +14,7 @@ const UaiCardTitle = class {
         this.text = '';
     }
     render() {
-        return (index.h(index.Host, { key: '392ad0e4ba643dd4d9ee0ba66ba555ea00035f79' }, index.h("uai-typo", { key: 'b4fcaaeab67f70ac5d401541127cdd2336c9c849', class: "card-title__text", variant: "title", tag: "h4", bold: "medium", margin: false }, this.text ? this.text : index.h("slot", null))));
+        return (index.h(index.Host, { key: '2925c4d83a4a83b1b897bbf0aec3fbe3def63e58' }, index.h("uai-typo", { key: 'b02e93b5f3bcea0c1f1004036f2a113ccf3d0305', class: "card-title__text", variant: "title", tag: "h4", bold: "medium", margin: false }, this.text ? this.text : index.h("slot", null))));
     }
 };
 UaiCardTitle.style = uaiCardTitleCss();

@@ -14,7 +14,7 @@ const TableBody = class {
         }
     }
     render() {
-        return (h(Host, { key: '7fb717b8568800d399c85b1d4542a43653ffad3e', class: { host: true, multiple: this.multipleRows } }, h("slot", { key: 'be6b0e714318748f6f66fd18a6a79adf0dc0708b' })));
+        return (h(Host, { key: '6893af58324b7130ddd5ac975cee67f6b0f95549', class: { host: true, multiple: this.multipleRows } }, h("slot", { key: '2fd2ff3f77fba1e3cbd76a7599a1e75af87f506f' })));
     }
     get element() { return getElement(this); }
 };

@@ -9,7 +9,7 @@ const UaiCardBody = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '37c1de425161bf75762fb5a0ec359a5339c729ba' }, index.h("uai-grid", { key: 'c2271bd074758b7442be999ea8ce8a96bd5543bc', xxs: "12", direction: "column", gap: "1" }, index.h("slot", { key: '989d7187872e012e79e8aded4191e087511df486' }))));
+        return (index.h(index.Host, { key: 'c7a2be1311186dcbaa736c5fd6b42aab01f5b0dd' }, index.h("uai-grid", { key: 'f20446839ae70c927aca8c6ac3bddc5a55aa9d0f', xxs: "12", direction: "column", gap: "1" }, index.h("slot", { key: '830bf6111e5233d5e2379678e56e2e4ac07bec04' }))));
     }
 };
 UaiCardBody.style = uaiCardBodyCss();
