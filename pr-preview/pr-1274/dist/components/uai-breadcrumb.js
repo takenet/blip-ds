@@ -1,1 +1,0 @@
-import{U as o,d as s}from"./p-CvN3aN24.js";const a=o,p=s;export{a as UaiBreadcrumb,p as defineCustomElement}

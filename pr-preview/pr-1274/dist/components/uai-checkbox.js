@@ -1,1 +1,0 @@
-import{U as o,d as s}from"./p-C6dGytga.js";const t=o,a=s;export{t as UaiCheckbox,a as defineCustomElement}
