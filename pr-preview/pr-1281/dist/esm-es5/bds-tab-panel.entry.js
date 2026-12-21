@@ -1,4 +1,0 @@
-import{r as registerInstance,h,H as Host}from"./index-DUwG7Zwx.js";var tabPanelCss=function(){return'.bds-tab-panel{display:none;font-family:"Nunito Sans", "Carbona", "Tahoma", "Helvetica", "Arial", sans-serif;font-size:1rem;font-style:normal;font-weight:normal}.bds-tab-panel--selected{display:block}'};var TabPanel=/** @class */function(){function a(a){registerInstance(this,a);
-/**
-         * State to control if a tab panel is current active
-         */this.isActive=false}a.prototype.handleTabChange=function(a){this.isActive=a.detail==this.group};a.prototype.render=function(){var a;return h(Host,{key:"e00f368491f461d0f545e85d869325ad9b592a6e",class:(a={"bds-tab-panel":true},a["bds-tab-panel--selected"]=this.isActive,a)},h("slot",{key:"456bd63d1d5eac9ef113e4fbf8dba1c5c2a7e368"}))};return a}();TabPanel.style=tabPanelCss();export{TabPanel as bds_tab_panel};

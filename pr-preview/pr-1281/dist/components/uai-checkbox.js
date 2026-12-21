@@ -1,1 +1,0 @@
-import{U as o,d as s}from"./p-DIumEE9f.js";const m=o,p=s;export{m as UaiCheckbox,p as defineCustomElement}

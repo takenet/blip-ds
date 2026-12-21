@@ -1,1 +1,0 @@
-import{I as o,d as p}from"./p-CCcpQLNa.js";const s=o,a=p;export{s as BdsIcon,a as defineCustomElement}

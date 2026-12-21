@@ -1,1 +1,0 @@
-import{U as o,d as s}from"./p-C94vR3DL.js";const p=o,r=s;export{p as UaiGrid,r as defineCustomElement}

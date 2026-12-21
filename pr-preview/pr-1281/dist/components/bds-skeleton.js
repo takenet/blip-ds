@@ -1,1 +1,0 @@
-import{S as s,d as o}from"./p-ilsmiXeX.js";const i=s,m=o;export{i as BdsSkeleton,m as defineCustomElement}
