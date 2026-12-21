@@ -30,6 +30,7 @@
     "assets:check": "node scripts/check_asset_bundle.cjs",
     "assets:strip": "node scripts/check_asset_bundle.cjs --strip-copied",
     "docs:check-uai": "node scripts/check_uai_jsdoc.cjs",
+    "test:contracts": "node --test tests/contracts/*.test.mjs",
     "lint:uai-tokens": "node scripts/check_uai_tokens.cjs",
     "test:migration": "node scripts/check_uai_migration.cjs",
     "code-connect:test": "node --test code-connect/templates.test.mjs",
@@ -57,6 +58,7 @@
     "test:playwright:update": "npx playwright test --update-snapshots",
     "test:playwright:report": "npx playwright show-report",
     "eslint": "eslint . --ext .jsx,.ts,.tsx --fix",
+    "eslint:check": "eslint . --ext .jsx,.ts,.tsx",
     "semantic-release": "semantic-release",
     "commit": "git-cz",
     "prepare": "husky"

@@ -7626,6 +7626,11 @@ export namespace Components {
          */
         "total"?: number;
     }
+    /**
+     * Surface that groups content on the page, with an optional elevation, border and background. Use as the base of
+     * panels and sections; pair with uai-card when the content has a heading, actions or a footer; avoid nesting papers
+     * to build hierarchy.
+     */
     interface UaiPaper {
         /**
           * Prop for set the background color.
@@ -12408,6 +12413,11 @@ declare global {
         prototype: HTMLUaiPaginationElement;
         new (): HTMLUaiPaginationElement;
     };
+    /**
+     * Surface that groups content on the page, with an optional elevation, border and background. Use as the base of
+     * panels and sections; pair with uai-card when the content has a heading, actions or a footer; avoid nesting papers
+     * to build hierarchy.
+     */
     interface HTMLUaiPaperElement extends Components.UaiPaper, HTMLStencilElement {
     }
     var HTMLUaiPaperElement: {
@@ -20833,6 +20843,11 @@ declare namespace LocalJSX {
          */
         "total"?: number;
     }
+    /**
+     * Surface that groups content on the page, with an optional elevation, border and background. Use as the base of
+     * panels and sections; pair with uai-card when the content has a heading, actions or a footer; avoid nesting papers
+     * to build hierarchy.
+     */
     interface UaiPaper {
         /**
           * Prop for set the background color.
@@ -25430,6 +25445,11 @@ declare module "@stencil/core" {
              * UaiThemeProvider.
              */
             "uai-pagination": LocalJSX.IntrinsicElements["uai-pagination"] & JSXBase.HTMLAttributes<HTMLUaiPaginationElement>;
+            /**
+             * Surface that groups content on the page, with an optional elevation, border and background. Use as the base of
+             * panels and sections; pair with uai-card when the content has a heading, actions or a footer; avoid nesting papers
+             * to build hierarchy.
+             */
             "uai-paper": LocalJSX.IntrinsicElements["uai-paper"] & JSXBase.HTMLAttributes<HTMLUaiPaperElement>;
             /**
              * Horizontal progress indicator with safe bounds and accessible `progressbar` semantics.

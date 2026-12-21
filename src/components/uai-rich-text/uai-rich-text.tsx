@@ -67,6 +67,7 @@ const tipText = (label: string, shortcut?: string): string =>
  * @part toolbar - The toolbar.
  * @part editor - The editable content area.
  * @part input-container - The bordered box with the toolbar and the content.
+ * @part input__message - The helper, error or success message below the field.
  */
 @Component({
   tag: 'uai-rich-text',
