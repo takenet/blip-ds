@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.6s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.7s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -139233,10 +139233,7 @@ export const UaiTypo = createComponent({
       headerLabel=&quot;Temperatura&quot;
       valueText={`${value}%`}
       showTooltip
-      onUaiChange={(event) =&gt; {
-        const next = typeof event.detail === &#39;number&#39; ? event.detail : Number(event.detail?.name ?? value);
-        setValue(next);
-      }}
+      onUaiChange={(event) =&gt; setValue(Number(event.detail.name))}
     /&gt;
   );
 };</code></pre>
@@ -302580,10 +302577,7 @@ export const UaiTypo = createComponent({
       headerLabel=&quot;Temperatura&quot;
       valueText={`${value}%`}
       showTooltip
-      onUaiChange={(event) =&gt; {
-        const next = typeof event.detail === &#39;number&#39; ? event.detail : Number(event.detail?.name ?? value);
-        setValue(next);
-      }}
+      onUaiChange={(event) =&gt; setValue(Number(event.detail.name))}
     /&gt;
   );
 };</code></pre>
