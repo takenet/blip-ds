@@ -1,1 +1,0 @@
-import{C as o,d as s}from"./p-_i4GmFE7.js";const m=o,p=s;export{m as BdsChipTag,p as defineCustomElement}
