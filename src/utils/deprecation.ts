@@ -35,10 +35,9 @@ export const warnLegacyValue = (tag: string, prop: string, value: unknown, fallb
 /**
  * Avisa uma única vez por página que um valor legado com equivalente atual está deprecated.
  * `replacement` diz o que usar no lugar, por exemplo `variant="solid" color="negative"`.
- * Só emite em desenvolvimento.
+ * Emite também no build de produção.
  */
 export const warnDeprecatedValue = (tag: string, prop: string, value: unknown, replacement: string): void => {
-  if (!Build.isDev) return;
   warnOnce(tag, `value:${prop}:${String(value)}`, `${prop} "${String(value)}" is deprecated. Use ${replacement}.`);
 };
 

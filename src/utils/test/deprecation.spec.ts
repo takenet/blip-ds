@@ -1,3 +1,4 @@
+import { Build } from '@stencil/core';
 import { warnDeprecated, warnDeprecatedValue, warnLegacyValue, warnOnce, resetDeprecationWarnings } from '../deprecation';
 
 describe('deprecation warnings', () => {
@@ -45,9 +46,15 @@ describe('deprecation warnings', () => {
     expect(warn).toHaveBeenCalledWith('[uai-button] Unsupported variant "primary". Using "solid".');
   });
 
-  it('warns once for a legacy value with an equivalent and names the replacement', () => {
-    warnDeprecatedValue('uai-button', 'variant', 'delete', 'variant="solid" color="negative"');
-    warnDeprecatedValue('uai-button', 'variant', 'delete', 'variant="solid" color="negative"');
+  it('warns once in production for a legacy value and names the replacement', () => {
+    const previous = Build.isDev;
+    try {
+      Build.isDev = false;
+      warnDeprecatedValue('uai-button', 'variant', 'delete', 'variant="solid" color="negative"');
+      warnDeprecatedValue('uai-button', 'variant', 'delete', 'variant="solid" color="negative"');
+    } finally {
+      Build.isDev = previous;
+    }
     expect(warn).toHaveBeenCalledTimes(1);
     expect(warn).toHaveBeenCalledWith(
       '[uai-button] variant "delete" is deprecated. Use variant="solid" color="negative".',

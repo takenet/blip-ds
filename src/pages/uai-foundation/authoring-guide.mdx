@@ -22,7 +22,7 @@ O `bds-*` equivalente é a linha de base do contrato.
 4. **Vocabulário atual.** Os valores atuais são o vocabulário do componente. Um valor legado com equivalente atual continua aceito: renderiza o equivalente e avisa no console que está deprecated, dizendo o que usar (`warnDeprecatedValue`). Um valor desconhecido cai no padrão e avisa (`warnLegacyValue`). O manifesto registra o mapeamento (`primary` → `solid`).
 5. **Extensões só acrescentam.** Uma prop, valor, slot, método ou evento novo nunca muda o significado de um nome herdado.
 
-Use os helpers de `src/utils/deprecation.ts` (`warnDeprecated` para prop, `warnDeprecatedValue` e `warnLegacyValue` para valor). Os avisos aparecem só em desenvolvimento e uma vez por página.
+Use os helpers `warnDeprecated` e `warnLegacyValue` (`src/utils/deprecation.ts`) para os avisos de prop e valor legado. Os avisos aparecem uma vez por página, também no build de produção: é ele que quem consome o pacote recebe.
 
 ## Tokens
 
