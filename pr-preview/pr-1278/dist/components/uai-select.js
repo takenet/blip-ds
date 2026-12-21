@@ -1,1 +1,0 @@
-import{U as o,d as s}from"./p-BCV4Iv4U.js";const p=o,r=s;export{p as UaiSelect,r as defineCustomElement}
