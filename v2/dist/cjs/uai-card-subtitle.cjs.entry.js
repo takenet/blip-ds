@@ -14,7 +14,7 @@ const UaiCardSubtitle = class {
         this.text = '';
     }
     render() {
-        return (index.h(index.Host, { key: 'dda2c98e8ff487902db2d2b114c0f9a6f0a21a82' }, index.h("uai-typo", { key: '6c57a252026089705867e6d9822e4326c84fd302', variant: "body-base", tag: "p", bold: "regular", margin: false }, this.text ? this.text : index.h("slot", null))));
+        return (index.h(index.Host, { key: '952ad26f59ebde9d46c0935cdcceecfd09178013' }, index.h("uai-typo", { key: 'fa3dd1ac9329c50bd31a5b7de0544e8918099ace', variant: "body-base", tag: "p", bold: "regular", margin: false }, this.text ? this.text : index.h("slot", null))));
     }
 };
 UaiCardSubtitle.style = uaiCardSubtitleCss();

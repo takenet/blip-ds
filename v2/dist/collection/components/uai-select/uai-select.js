@@ -1,4 +1,4 @@
-import { Build, Host, h, } from "@stencil/core";
+import { Host, h, } from "@stencil/core";
 import { warnLegacyValue, warnOnce } from "../../utils/deprecation";
 import { UaiFormControl } from "../../utils/uai-form-control";
 import { UaiOverlay } from "../../utils/uai-overlay";
@@ -28,13 +28,18 @@ export class UaiSelect {
         this.isOpen = false;
         this.activeIndex = -1;
         this.slottedOptions = [];
+        this.parsedOptions = [];
         this.validationDanger = false;
         this.disabledByForm = false;
         this.defaultValue = null;
         this.selectId = `uai-select-${++instances}`;
         /** Chosen value. Use it to preselect or control the field; pair with the uaiChange event; avoid values missing from the options. */
         this.value = null;
-        /** Options as an array of { value, label, icon?, disabled? }. Use for dynamic lists; takes precedence over uai-select-option children; avoid JSON strings. */
+        /**
+         * Options as an array of { value, label, icon?, disabled? } or, in HTML, a JSON array
+         * (options='[{"value": "1", "label": "Um"}]'). Use for dynamic lists; takes precedence over uai-select-option
+         * children. Pair with value. Avoid invalid JSON: it warns in the console and falls back to the children.
+         */
         this.options = null;
         /** Visible label above the field. Use a short noun; pair with helperMessage; avoid it only when aria-label names the field. */
         this.label = '';
@@ -122,6 +127,9 @@ export class UaiSelect {
     async close() {
         this.closeList();
     }
+    optionsChanged() {
+        this.parsedOptions = this.parseOptions();
+    }
     valueChanged() {
         this.syncFormValue();
     }
@@ -131,6 +139,7 @@ export class UaiSelect {
     componentWillLoad() {
         var _a, _b;
         this.defaultValue = (_a = this.value) !== null && _a !== void 0 ? _a : null;
+        this.parsedOptions = this.parseOptions();
         this.readSlotted();
         if (typeof ((_b = this.internals) === null || _b === void 0 ? void 0 : _b.setFormValue) === 'function') {
             this.formControl = new UaiFormControl({
@@ -153,7 +162,7 @@ export class UaiSelect {
             });
             this.syncFormValue();
         }
-        if (Build.isDev && !this.label && !this.ariaLabel) {
+        if (!this.label && !this.ariaLabel) {
             warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
         }
     }
@@ -168,14 +177,26 @@ export class UaiSelect {
         }
         if (typeof MutationObserver !== 'undefined') {
             this.observer = new MutationObserver(() => this.readSlotted());
-            this.observer.observe(this.el, {
-                childList: true,
-                subtree: true,
-                characterData: true,
-                attributes: true,
-                attributeFilter: ['value', 'disabled', 'icon'],
-            });
+            this.observeSlotted();
         }
+    }
+    // Moving the element in the DOM disconnects and reconnects it: the option children are watched again. The overlay
+    // needs nothing here, UaiOverlay sets the panel up again on the next open.
+    connectedCallback() {
+        if (!this.observer)
+            return;
+        this.readSlotted();
+        this.observeSlotted();
+    }
+    observeSlotted() {
+        var _a;
+        (_a = this.observer) === null || _a === void 0 ? void 0 : _a.observe(this.el, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ['value', 'disabled', 'icon'],
+        });
     }
     componentDidRender() {
         var _a, _b, _c, _d;
@@ -218,8 +239,26 @@ export class UaiSelect {
             });
         });
     }
+    parseOptions() {
+        let options = this.options;
+        if (typeof options === 'string') {
+            if (!options.trim())
+                return [];
+            try {
+                options = JSON.parse(options);
+            }
+            catch (_a) {
+                options = null;
+            }
+            if (!Array.isArray(options)) {
+                warnOnce(TAG, 'options', 'options must be an array or a JSON array of { value, label }.');
+                return [];
+            }
+        }
+        return Array.isArray(options) ? options : [];
+    }
     get items() {
-        return Array.isArray(this.options) && this.options.length ? this.options : this.slottedOptions;
+        return this.parsedOptions.length ? this.parsedOptions : this.slottedOptions;
     }
     get sizeValue() {
         if (SIZES.includes(this.size))
@@ -334,14 +373,14 @@ export class UaiSelect {
                     ? this.successMessage
                     : this.helperMessage;
         const selected = this.items[this.selectedIndex];
-        return (h(Host, { key: '1075d1f779d34b484ceda2031659f105a3bc4c86', "aria-disabled": disabled ? 'true' : null, class: {
+        return (h(Host, { key: 'b8a733d7f579f2b8ee58ade4a48dab24b2869860', "aria-disabled": disabled ? 'true' : null, class: {
                 [`uai-select--size-${this.sizeValue}`]: true,
                 'uai-select--danger': invalid,
                 'uai-select--success': success,
                 'uai-select--disabled': disabled,
                 'uai-select--open': this.isOpen,
                 'uai-select--filled': !!selected,
-            } }, h("div", { key: '843a4e664b567814ad9f99aa8b4e996a02221201', class: "select" }, this.label && (h("label", { key: '1a5488be2e8236aba55163f1f61cb03301d0a553', class: "select__label", for: this.selectId }, h("uai-typo", { key: '16af81ec8693da9ad394de001e4225affedc906c', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: '8b0a1270f6d52cd3fb194e437c0ba32e07e479dc', class: "select__control", part: "select-container" }, h("button", { key: 'a1d41c464a72fbf587ef70250f627b6e93371041', id: this.selectId, type: "button", ref: (button) => (this.button = button), class: "select__button", part: "select-button", role: "combobox", "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": `${this.selectId}-list`, "aria-label": this.ariaLabel || null, "aria-invalid": invalid ? 'true' : null, "aria-required": this.required ? 'true' : null, "aria-describedby": message ? `${this.selectId}-message` : null, disabled: disabled, "data-test": this.dataTest, onClick: this.onButtonClick, onKeyDown: this.onButtonKeyDown, onFocus: this.onFocus, onBlur: this.onBlur }, this.icon && h("uai-icon", { key: '6318753e949468f091b937a7afb0831fa2b0260e', class: "select__icon", name: this.icon, size: "medium" }), h("uai-typo", { key: 'cacc0faa8b6c5a35c70c9ff66bca72111931823a', class: { select__value: true, 'select__value--placeholder': !selected }, variant: "body-base", tag: "span", margin: false }, selected ? selected.label : this.placeholder), invalid && h("uai-icon", { key: 'aedaebd61d549dcf9c41fa491da205a03227d116', class: "select__feedback", name: "error", theme: "outline", size: "medium" }), success && h("uai-icon", { key: 'a843202c7b0e504e8d548070bc05bb1bfa7c432e', class: "select__feedback", name: "checkball", theme: "solid", size: "medium" }), h("uai-icon", { key: '4dc8820b544fde299a294510970bf167e0184c19', class: "select__arrow", name: "arrow-down", size: "medium" }))), message && (h("div", { key: '6445142affff93986fc372dc8381cd0e22f47741', id: `${this.selectId}-message`, class: "select__message", part: "select-message" }, h("uai-typo", { key: '07e832bf770dfc98cc0d6bb54f56b2d35bccb707', variant: "caption", tag: "span", margin: false }, message)))), h("ul", { key: '4fb4b4e5c62dc15b370a1cd0b0bda36c3d6ded43', id: `${this.selectId}-list`, ref: (list) => (this.list = list), class: "list", part: "select-list", role: "listbox", tabindex: "-1", "aria-label": this.label || this.ariaLabel || null, "aria-activedescendant": this.isOpen && this.activeIndex >= 0 ? `${this.selectId}-option-${this.activeIndex}` : null, onKeyDown: this.onListKeyDown }, this.renderOptions()), h("slot", { key: '581b005e13dd0637f6f22bbcc347e76a3f2b59e3' })));
+            } }, h("div", { key: '733631f2196327707db04699945bd0110ec1d0a2', class: "select" }, this.label && (h("label", { key: 'f08f1814d5e06eda5369f92ac3e51fb6854325f4', class: "select__label", for: this.selectId }, h("uai-typo", { key: 'fab70d46cf5058e8b263a0cecc750c647db8f124', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: 'b117f187845b5391ce125e45d18f14f56dfe82b8', class: "select__control", part: "select-container" }, h("button", { key: 'c86faa8b61d70f48d1db6e4a2283660cfa2cc02a', id: this.selectId, type: "button", ref: (button) => (this.button = button), class: "select__button", part: "select-button", role: "combobox", "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": `${this.selectId}-list`, "aria-label": this.ariaLabel || null, "aria-invalid": invalid ? 'true' : null, "aria-required": this.required ? 'true' : null, "aria-describedby": message ? `${this.selectId}-message` : null, disabled: disabled, "data-test": this.dataTest, onClick: this.onButtonClick, onKeyDown: this.onButtonKeyDown, onFocus: this.onFocus, onBlur: this.onBlur }, this.icon && h("uai-icon", { key: 'a9f01690403ab5fb0db6cafaf8f296c013edeb5b', class: "select__icon", name: this.icon, size: "medium" }), h("uai-typo", { key: '268e7246645d88e07e583bc30e3a883a19aefec0', class: { select__value: true, 'select__value--placeholder': !selected }, variant: "body-base", tag: "span", margin: false }, selected ? selected.label : this.placeholder), invalid && h("uai-icon", { key: 'af61bb5821ea136e48ccbdbf2d48ed0d34cddacc', class: "select__feedback", name: "error", theme: "outline", size: "medium" }), success && h("uai-icon", { key: '877581b68adaff652aee9183f51f3218e987978f', class: "select__feedback", name: "checkball", theme: "solid", size: "medium" }), h("uai-icon", { key: '20b5d91098ab34c573e373ccf8604160c4a4763e', class: "select__arrow", name: "arrow-down", size: "medium" }))), message && (h("div", { key: '44d3b305fd3cdce098d1c799ed5a887d7e37048e', id: `${this.selectId}-message`, class: "select__message", part: "select-message" }, h("uai-typo", { key: '1e171900181eca48df3c239cccec7fb2b6c86cad', variant: "caption", tag: "span", margin: false }, message)))), h("ul", { key: '0b29e2affaf28b5c8e4d7914bbc46427f42ce05a', id: `${this.selectId}-list`, ref: (list) => (this.list = list), class: "list", part: "select-list", role: "listbox", tabindex: "-1", "aria-label": this.label || this.ariaLabel || null, "aria-activedescendant": this.isOpen && this.activeIndex >= 0 ? `${this.selectId}-option-${this.activeIndex}` : null, onKeyDown: this.onListKeyDown }, this.renderOptions()), h("slot", { key: '5e8d7bf7a8c7fc1944803b5c4145af3d937da4df' })));
     }
     static get is() { return "uai-select"; }
     static get encapsulation() { return "shadow"; }
@@ -405,11 +444,11 @@ export class UaiSelect {
                 "defaultValue": "null"
             },
             "options": {
-                "type": "unknown",
+                "type": "string",
                 "mutable": false,
                 "complexType": {
-                    "original": "UaiSelectOptionData[]",
-                    "resolved": "UaiSelectOptionData[]",
+                    "original": "UaiSelectOptionData[] | string",
+                    "resolved": "UaiSelectOptionData[] | string",
                     "references": {
                         "UaiSelectOptionData": {
                             "location": "local",
@@ -422,10 +461,12 @@ export class UaiSelect {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Options as an array of { value, label, icon?, disabled? }. Use for dynamic lists; takes precedence over uai-select-option children; avoid JSON strings."
+                    "text": "Options as an array of { value, label, icon?, disabled? } or, in HTML, a JSON array\n(options='[{\"value\": \"1\", \"label\": \"Um\"}]'). Use for dynamic lists; takes precedence over uai-select-option\nchildren. Pair with value. Avoid invalid JSON: it warns in the console and falls back to the children."
                 },
                 "getter": false,
                 "setter": false,
+                "reflect": false,
+                "attribute": "options",
                 "defaultValue": "null"
             },
             "label": {
@@ -721,6 +762,7 @@ export class UaiSelect {
             "isOpen": {},
             "activeIndex": {},
             "slottedOptions": {},
+            "parsedOptions": {},
             "validationDanger": {},
             "disabledByForm": {}
         };
@@ -835,6 +877,9 @@ export class UaiSelect {
     static get elementRef() { return "el"; }
     static get watchers() {
         return [{
+                "propName": "options",
+                "methodName": "optionsChanged"
+            }, {
                 "propName": "value",
                 "methodName": "valueChanged"
             }, {

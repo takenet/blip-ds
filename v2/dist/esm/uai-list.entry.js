@@ -38,10 +38,12 @@ const UaiList = class {
         };
     }
     componentWillLoad() {
-        this.data && this.dataChanged();
+        if (this.data)
+            this.dataChanged();
     }
     componentWillRender() {
-        this.data && this.updateData();
+        if (this.data)
+            this.updateData();
         if (!this.data) {
             this.setItemListElement();
         }
@@ -117,7 +119,7 @@ const UaiList = class {
         }
     }
     render() {
-        return (h(Host, { key: '2a09b9431cd17c754f27cbb3cc81b6c3bd0e031f', role: this.typeList == 'radio' ? 'radiogroup' : 'list' }, h("div", { key: 'af9ea911b905ffdaa673e3db48365d9c1491cce3', class: "list" }, this.internalData ? (this.internalData.map((item, idx) => (h("uai-list-item", { key: idx, role: this.itemRole, value: item.value, text: item.text, typeList: this.typeList ? this.typeList : item.typeList, secondaryText: item.secondaryText, avatarName: item.avatarName, avatarThumbnail: item.avatarThumbnail, checked: item.checked, icon: item.icon, chips: item.chips, actionsButtons: item.actionsButtons, onUaiChecked: this.changedOptions, onUaiClickActionButtom: this.onClickActionsButtons, dataTest: item.dataTest })))) : (h("slot", null)))));
+        return (h(Host, { key: '116baefc5a86cc9ac7c24a0e39914544adb20e44', role: this.typeList == 'radio' ? 'radiogroup' : 'list' }, h("div", { key: '49c9b21203bb4efaa485af7818051d9042a12926', class: "list" }, this.internalData ? (this.internalData.map((item, idx) => (h("uai-list-item", { key: idx, role: this.itemRole, value: item.value, text: item.text, typeList: this.typeList ? this.typeList : item.typeList, secondaryText: item.secondaryText, avatarName: item.avatarName, avatarThumbnail: item.avatarThumbnail, checked: item.checked, icon: item.icon, chips: item.chips, actionsButtons: item.actionsButtons, onUaiChecked: this.changedOptions, onUaiClickActionButtom: this.onClickActionsButtons, dataTest: item.dataTest })))) : (h("slot", null)))));
     }
     get element() { return getElement(this); }
     static get watchers() { return {

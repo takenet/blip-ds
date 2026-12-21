@@ -123,7 +123,7 @@ export class UaiAccordion {
                 item.close();
     }
     render() {
-        return (h(Host, { key: 'f702fd9b2d98442eb858c4807ae9582fd8971076' }, h("slot", { key: 'f451bb80043b3f099e71a86e482d66684a4242e3', onSlotchange: this.syncParts })));
+        return (h(Host, { key: '8305cee2316fdb8171b55debab45b871ca460c19' }, h("slot", { key: 'd329e7e0e4634cc9879d220bf7693c1b8155a454', onSlotchange: this.syncParts })));
     }
     static get is() { return "uai-accordion"; }
     static get encapsulation() { return "shadow"; }

@@ -37,8 +37,8 @@ export class UaiTableTh {
         const justify = JUSTIFY.find((candidate) => candidate === this.justifyContent) || 'left';
         if (justify !== this.justifyContent)
             warnLegacyValue('uai-table-th', 'justifyContent', this.justifyContent, justify);
-        const title = (h("uai-typo", { key: 'ba9cbd74461a5b73eb034be7cd325bbf203eea05', tag: "span", variant: "body-lg", bold: "semibold", margin: false }, h("slot", { key: '8180f2afe3394428f0ae10bc02bfc16c49fcfef7' })));
-        return (h(Host, { key: 'c98dee4302d9beaf4855881cfdc27741389b7367', role: "columnheader", "aria-sort": this.sortable ? direction : undefined }, this.sortable ? (h("button", { type: "button", class: "th__button", "aria-label": this.sortLabel, onClick: this.onSort }, title, h("uai-icon", { class: {
+        const title = (h("uai-typo", { key: '4edd1fc79c8b7d985d4ee49df47346458bb79025', tag: "span", variant: "body-lg", bold: "semibold", margin: false }, h("slot", { key: '233ab4e5716f5392922c4cfa99ea4e0a905d322d' })));
+        return (h(Host, { key: '66716fab6e6fd811271ddd491b077d93f5366432', role: "columnheader", "aria-sort": this.sortable ? direction : undefined }, this.sortable ? (h("button", { type: "button", class: "th__button", "aria-label": this.sortLabel, onClick: this.onSort }, title, h("uai-icon", { class: {
                 th__icon: true,
                 'th__icon--active': direction !== 'none',
                 'th__icon--descending': direction === 'descending',

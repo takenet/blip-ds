@@ -1,7 +1,7 @@
 import { Host, h } from "@stencil/core";
 export class Warning {
     render() {
-        return (h(Host, { key: 'e80c220c6cc36f074009a54f99cd4812bcfac84f' }, h("div", { key: '4f8116cfbb87735b52ff8a5835778e402cfb43b7', class: "warning__body" }, h("bds-icon", { key: '66a2e2b3377d42aee01d5d5b44466e10710a5013', class: "warning__icon", theme: "solid", size: "small", name: "warning" }), h("bds-typo", { key: '540b364f66fdf6b0e55f080506163f6bbe79a19e', variant: "fs-14", tag: "span", class: "warning__message" }, h("slot", { key: 'b36121bf8578a523e0900383d775fe199c2f0953' })))));
+        return (h(Host, { key: '69ff815fc203d7ad680677e7dc5dbaffb833ba2c' }, h("div", { key: '228d3c4a937a21dfec8260495dfe6e4cecd44313', class: "warning__body" }, h("bds-icon", { key: 'deb5ed7f90146279c26855e1997dcb7c880251a9', class: "warning__icon", theme: "solid", size: "small", name: "warning" }), h("bds-typo", { key: '45acc4b001ddc1da7162bcd5e412318c7c900556', variant: "fs-14", tag: "span", class: "warning__message" }, h("slot", { key: '857febd7075245a1ba826a7501b6df2f51e3b0d0' })))));
     }
     static get is() { return "bds-warning"; }
     static get encapsulation() { return "shadow"; }
