@@ -1,6 +1,5 @@
 import {
   AttachInternals,
-  Build,
   Component,
   Element,
   Event,
@@ -193,7 +192,7 @@ export class UaiCheckbox {
       });
     }
 
-    if (Build.isDev && !this.label && !this.ariaLabel) {
+    if (!this.label && !this.ariaLabel) {
       warnOnce('uai-checkbox', 'accessible-name', 'Checkbox without a visible label requires an aria-label.');
     }
   }

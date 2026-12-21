@@ -58,7 +58,7 @@ Header e footer podem ser adicionados ou removidos a qualquer momento, inclusive
 
 ## Acessibilidade
 
-O painel tem `role="dialog"` e sempre precisa de um nome acessível: use `label`, ou coloque um título no header (`h1` a `h6`, `role="heading"` ou `UaiTypo` com `tag` de título), cujo texto vira o nome quando não há `label`. Sem nenhum dos dois, o componente avisa no console em desenvolvimento. O gatilho recebe `aria-haspopup="dialog"` e `aria-expanded` com o estado atual; com um `UaiButton`, os dois chegam ao botão nativo. Ao abrir, o foco vai para o painel e o Tab segue para dentro dele; Escape fecha e devolve o foco ao gatilho. O painel abre na camada superior do navegador (Popover API), então nenhum contexto de empilhamento ou `overflow` de um ancestral o corta.
+O painel tem `role="dialog"` e sempre precisa de um nome acessível: use `label`, ou coloque um título no header (`h1` a `h6`, `role="heading"` ou `UaiTypo` com `tag` de título), cujo texto vira o nome quando não há `label`. Sem nenhum dos dois, o componente avisa no console. O gatilho recebe `aria-haspopup="dialog"` e `aria-expanded` com o estado atual; com um `UaiButton`, os dois chegam ao botão nativo. Ao abrir, o foco vai para o painel e o Tab segue para dentro dele; Escape fecha e devolve o foco ao gatilho. O painel abre na camada superior do navegador (Popover API), então nenhum contexto de empilhamento ou `overflow` de um ancestral o corta.
 
 ## Migração do bds-dropdown
 

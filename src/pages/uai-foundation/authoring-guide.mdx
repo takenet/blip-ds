@@ -22,7 +22,7 @@ O `bds-*` equivalente é a linha de base do contrato.
 4. **Vocabulário atual.** Só os valores atuais são aceitos. Um valor legado ou desconhecido cai no padrão e avisa no console; o manifesto registra o mapeamento (`primary` → `solid`).
 5. **Extensões só acrescentam.** Uma prop, valor, slot, método ou evento novo nunca muda o significado de um nome herdado.
 
-Use o helper `warnDeprecated` (task 2.4) para os avisos de prop e valor legado. Os avisos aparecem só em desenvolvimento e uma vez por tag.
+Use os helpers `warnDeprecated` e `warnLegacyValue` (`src/utils/deprecation.ts`) para os avisos de prop e valor legado. Os avisos aparecem uma vez por página, também no build de produção: é ele que quem consome o pacote recebe.
 
 ## Tokens
 

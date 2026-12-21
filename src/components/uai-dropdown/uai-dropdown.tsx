@@ -1,4 +1,4 @@
-import { Build, Component, Element, Event, EventEmitter, Host, Method, Prop, State, Watch, h } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, Method, Prop, State, Watch, h } from '@stencil/core';
 import { warnDeprecated, warnLegacyValue, warnOnce } from '../../utils/deprecation';
 import { UaiOverlay, UaiOverlayAlign, UaiOverlayCloseReason, UaiOverlaySide } from '../../utils/uai-overlay';
 import { isTag } from '../../utils/tag-name';
@@ -145,7 +145,7 @@ export class UaiDropdown {
   componentDidRender(): void {
     this.syncOverlay();
     this.syncActivatorAria();
-    if (Build.isDev && !this.accessibleName()) {
+    if (!this.accessibleName()) {
       warnOnce(
         'uai-dropdown',
         'accessible-name',

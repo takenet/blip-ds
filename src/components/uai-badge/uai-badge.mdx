@@ -98,7 +98,7 @@ O contrato abaixo é coberto por `test/uai-badge.spec.ts` e `test/uai-badge.e2e.
 | Atualizações usam os valores atuais, sem modo interno obsoleto | Unitário e e2e: alternância entre status, ícone, número e vazio na mesma instância |
 | `shape` afeta status, ícone e vazio; contagem sempre é cápsula | Unitário e e2e: cinco formas e conteúdo íntegro |
 | Ícone conhecido usa UAI; nome legado usa `fallbackBdsIcon` | Unitário e e2e: fonte UAI e fallback legado explícito |
-| Cor desconhecida (incluindo `system`) cai em `neutral`; forma desconhecida cai em `circle`, com aviso em desenvolvimento | Unitário: fallback e aviso de valor desconhecido |
+| Cor desconhecida (incluindo `system`) cai em `neutral`; forma desconhecida cai em `circle`, com aviso no console | Unitário: fallback e aviso de valor desconhecido |
 | `dataTest` chega ao objeto visual interno | Unitário: atributo `data-test` |
 | Pulso respeita movimento reduzido e não remove conteúdo | E2e: `prefers-reduced-motion: reduce` |
 | Não há foco, teclado próprio, live region ou eventos de ação | Unitário e e2e: semântica passiva e navegação por Tab |
@@ -144,14 +144,14 @@ O tema vem do provider (`Light` e `Dark`). Não use cores literais, overrides de
 | --- | --- |
 | `BdsBadge` / `bds-badge` | `UaiBadge` / `uai-badge` |
 | `color`, `shape`, `icon`, `number`, `animation`, `dataTest` | Mesmos nomes e tipos; default de `color` passou para `'neutral'` |
-| `color="system"` | Mapeado para `'neutral'` com aviso em desenvolvimento |
+| `color="system"` | Mapeado para `'neutral'` com aviso no console |
 | Ícones legados | Mantidos por fallback explícito; nomes UAI conhecidos usam UAI |
 | Zero com ícone podia escolher ícone na carga inicial | Zero sempre é vazio, na carga e em updates (D-1) |
 | Updates podiam preservar o modo anterior | Render determinado pelas props atuais (D-1) |
 | Vazio não aplicava todas as formas | As cinco formas se aplicam ao vazio (D-2) |
 | Contagem em cápsula | Continua em cápsula independentemente de `shape` |
 | Sem prop de nome acessível | `ariaLabel` opcional e aditiva, default `null` (D-3) |
-| Valores desconhecidos sem aparência garantida | Fallback para `neutral` / `circle` com aviso em desenvolvimento |
+| Valores desconhecidos sem aparência garantida | Fallback para `neutral` / `circle` com aviso no console |
 | Sem eventos, métodos ou slots públicos | Continua sem esses membros |
 
 Nenhuma prop herdada é depreciada nesta documentação. Esta entrega não depreca nem altera `bds-badge`, não integra o badge às tabs e não muda nomes de props de badges nas tabs.
