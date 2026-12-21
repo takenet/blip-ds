@@ -1,13 +1,167 @@
-![Built With Stencil](https://img.shields.io/badge/-Built%20With%20Stencil-16161d.svg?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDE5LjIuMSwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCA1MTIgNTEyOyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI%2BCjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI%2BCgkuc3Qwe2ZpbGw6I0ZGRkZGRjt9Cjwvc3R5bGU%2BCjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik00MjQuNywzNzMuOWMwLDM3LjYtNTUuMSw2OC42LTkyLjcsNjguNkgxODAuNGMtMzcuOSwwLTkyLjctMzAuNy05Mi43LTY4LjZ2LTMuNmgzMzYuOVYzNzMuOXoiLz4KPHBhdGggY2xhc3M9InN0MCIgZD0iTTQyNC43LDI5Mi4xSDE4MC40Yy0zNy42LDAtOTIuNy0zMS05Mi43LTY4LjZ2LTMuNkgzMzJjMzcuNiwwLDkyLjcsMzEsOTIuNyw2OC42VjI5Mi4xeiIvPgo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNDI0LjcsMTQxLjdIODcuN3YtMy42YzAtMzcuNiw1NC44LTY4LjYsOTIuNy02OC42SDMzMmMzNy45LDAsOTIuNywzMC43LDkyLjcsNjguNlYxNDEuN3oiLz4KPC9zdmc%2BCg%3D%3D&colorA=16161d&style=flat-square)
-![npm version](https://img.shields.io/npm/v/blip-ds)
-![npm bundle size min](https://img.shields.io/bundlephobia/min/blip-ds)
-![npm bundle size mingzip](https://img.shields.io/bundlephobia/minzip/blip-ds)
+<p align="center">
+  <img src="./src/assets/images/uai-readme-cover.jpg" alt="UAI Design System — Blip" width="100%" />
+</p>
 
-# BliP Design System
+<h1 align="center">UAI Design System</h1>
 
-BliP Design System is a comprehensive component library built with Web Components using StencilJS, providing a consistent and scalable UI foundation for BliP applications. The design system includes reusable components, design tokens, and guidelines that follow BliP's design principles.
+<p align="center">
+  Blip's Design System and Web Components library — built with StencilJS, powered by <code>blip-tokens</code>, and ready for any framework.
+</p>
 
-## Asset Delivery
+<p align="center">
+  <a href="https://www.npmjs.com/package/blip-ds/v/rc"><img src="https://img.shields.io/npm/v/blip-ds/rc?label=blip-ds%20%40rc&color=0080ff" alt="blip-ds rc version" /></a>
+  <a href="https://www.npmjs.com/package/blip-ds-react/v/rc"><img src="https://img.shields.io/npm/v/blip-ds-react/rc?label=blip-ds-react%20%40rc&color=0080ff" alt="blip-ds-react rc version" /></a>
+  <a href="https://www.npmjs.com/package/blip-tokens"><img src="https://img.shields.io/npm/v/blip-tokens?label=blip-tokens&color=0080ff" alt="blip-tokens version" /></a>
+  <a href="https://github.com/takenet/blip-ds/blob/v2/LICENSE"><img src="https://img.shields.io/badge/license-ISC-blue" alt="ISC License" /></a>
+</p>
+
+<p align="center">
+  <a href="https://takenet.github.io/blip-ds/v2/?path=/docs/welcome--welcome"><strong>Storybook</strong></a> ·
+  <a href="https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=0-1"><strong>Figma — UAI Core Components</strong></a> ·
+  <a href="https://www.figma.com/design/xNgjSCmKfbgd3ed5mIPdHo/UAI-Design-Tokens?node-id=0-1"><strong>Figma — UAI Design Tokens</strong></a> ·
+  <a href="https://github.com/takenet/blip-ds/releases"><strong>Releases</strong></a>
+</p>
+
+---
+
+## Overview
+
+**UAI Design System** (`blip-ds` v2) provides accessible, themeable, framework-agnostic UI primitives (`uai-*`) built with [StencilJS](https://stenciljs.com/), alongside auto-generated React wrappers (`blip-ds-react`) and semantic design tokens (`blip-tokens`).
+
+- **Framework agnostic:** standards-compliant Web Components for React, Angular, Vue, or vanilla JS.
+- **Semantic theming:** light and dark modes driven by `blip-tokens` 2.x CSS custom properties.
+- **First-class React DX:** typed wrappers with native event handling, ref forwarding, and React 18 & 19 support.
+- **Micro-frontend safe:** scoped custom element tags (`ds-<hash>-uai-*`) to isolate versions inside host apps.
+- **Tested end-to-end:** Stencil unit/E2E suites plus Playwright functional and visual regression tests.
+
+## Packages
+
+| Package | Description | Install (v2 RC) |
+| --- | --- | --- |
+| [`blip-ds`](https://www.npmjs.com/package/blip-ds) | Core Web Components built with StencilJS | `npm install blip-ds@rc` |
+| [`blip-ds-react`](https://www.npmjs.com/package/blip-ds-react) | Auto-generated React wrappers (React 18 & 19) | `npm install blip-ds-react@rc` |
+| [`blip-tokens`](https://www.npmjs.com/package/blip-tokens) | Semantic design tokens, typography, and asset manifest | `npm install blip-tokens` |
+
+## Architecture
+
+UAI Design System is structured in three layers that stay synchronized across releases:
+
+- **Design Tokens (`blip-tokens` 2.x):** the single source of truth for Blip's visual language — semantic color tokens (light & dark themes), typography, spacing, border radius, elevation, icon fonts, and the artwork manifest. Component styles in `blip-ds` consume these tokens via SCSS variables and CSS custom properties (`--uai-*`), so visual updates propagate consistently across every component and product.
+- **Core Web Components (StencilJS — `blip-ds`):** every component (`uai-*` and legacy `bds-*`) is authored once in TypeScript + SCSS and compiled by [StencilJS](https://stenciljs.com/) into standards-compliant, lazy-loaded Web Components with full type definitions. Because they run natively in the browser, the same components work in React, Angular, Vue, or plain HTML.
+- **React Wrappers (`blip-ds-react`):** auto-generated from the Stencil compiler via `@stencil/react-output-target`, giving React 18 & 19 apps idiomatic JSX props, typed custom-event callbacks, ref forwarding, and optional scoped tags (`blip-ds-react/dist/scoped`) for micro-frontend isolation — always keeping 1:1 API parity with `blip-ds`.
+
+## Quick Start
+
+### Web Components (`blip-ds`)
+
+```bash
+npm install blip-ds@rc
+```
+
+```ts
+import { defineCustomElements } from 'blip-ds/loader';
+
+defineCustomElements(window);
+```
+
+```html
+<uai-button variant="primary">Get started</uai-button>
+```
+
+### React (`blip-ds-react`)
+
+```bash
+npm install blip-ds-react@rc
+```
+
+```tsx
+import { UaiButton } from 'blip-ds-react';
+
+export function Example() {
+  return (
+    <UaiButton variant="primary" onUaiClick={() => console.log('Clicked')}>
+      Get started
+    </UaiButton>
+  );
+}
+```
+
+### Scoped tags (micro frontends)
+
+A micro frontend running inside a host app that already registered `blip-ds` (such as Blip Portal) can register its own version under a tag prefix (`ds-<hash>-uai-button`), avoiding version collisions. Import components from `blip-ds-react/dist/scoped` (or call `scopeTags()` from `blip-ds/dist/components` before defining any component). UAI icons register the icon font of their own `blip-tokens` release, so new icons work in the micro frontend without updating the host app.
+
+See **Integrações / Tags com prefixo (micro frontends)** in the [Storybook](https://takenet.github.io/blip-ds/v2/?path=/docs/welcome--welcome) for setup details and pitfalls.
+
+## Resources
+
+- **[Storybook (v2)](https://takenet.github.io/blip-ds/v2/?path=/docs/welcome--welcome)** — Interactive component playground, API docs, and migration guides
+- **[UAI Core — Components (Figma)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=0-1)** — Component specs, variants, and usage guidelines
+- **[UAI Design Tokens (Figma)](https://www.figma.com/design/xNgjSCmKfbgd3ed5mIPdHo/UAI-Design-Tokens?node-id=0-1)** — Color, spacing, typography, radius, and elevation tokens
+- **[Design Portal](https://design.blip.ai/)** — Brand and design guidelines
+
+## Development
+
+### Prerequisites
+
+- **Node.js 24 LTS** (exact version pinned in `.nvmrc`)
+- **npm 12.2.1**
+
+Stencil's integrated test runner requires Jest 29. TypeScript 6 is used because the asset guard and Storybook source extraction depend on its compiler API, which is not compatible with TypeScript 7. The React wrappers support React 18.3.1 and React 19 consumers.
+
+### Commands
+
+```bash
+# Clone the repository
+git clone https://github.com/takenet/blip-ds.git
+cd blip-ds
+
+# Select the supported LTS and install locked dependencies
+nvm install
+nvm use
+npm install --global npm@12.2.1
+npm ci --strict-peer-deps
+
+# Start development environment (Stencil + Storybook)
+npm run dev
+
+# Start Storybook only
+npm run storybook
+
+# Build core library and React wrappers
+npm run build
+npm run build:react
+
+# Run tests
+npm run test
+npm run test -- -- <componentFolder>
+npm run test:playwright
+```
+
+### Project Structure
+
+```text
+├── src/
+│   ├── components/        # StencilJS web components (uai-* & legacy bds-*)
+│   ├── assets/            # Static assets
+│   ├── globals/           # Global styles and design token imports
+│   ├── pages/             # Storybook documentation pages
+│   ├── snippets/          # Reusable UI pattern examples
+│   ├── templates/         # Full page layout templates
+│   └── utils/             # Shared utilities and helpers
+├── blip-ds-react/         # Auto-generated React wrapper components
+├── tests/playwright/      # Functional and visual regression tests
+└── scripts/               # Asset manifest, token lint, and migration checks
+```
+
+## Versioning & Release Branches
+
+`blip-ds` follows [Semantic Versioning](https://semver.org/).
+
+- **`v2`** — Current UAI Design System (`2.x` Release Candidate, recommended for new projects)
+- **`main`** — Legacy `1.x` maintenance branch (`bds-*`)
+
+<details>
+<summary><strong>Asset Delivery & Deployment Requirements</strong></summary>
 
 Artwork is delivered from exact-version global CDN URLs, not application clusters. Images use browser-native URLs; SVG fetching is reserved for inline rendering that preserves inherited colors and icon color props.
 
@@ -27,155 +181,12 @@ Released packages use `https://cdn.blip.ai/blip-tokens/<exact-version>/<asset-pa
 - Install dependencies with `npm ci --strict-peer-deps`. CI uses the lockfile and offline asset checks, not automatic token upgrades or live-CDN verification.
 - After deploying the CDN, run `npm run assets:verify` manually outside CI to check the installed version's manifest and asset families. This checks availability, hashes, MIME types, CORS, and immutable caching. Do not enable production consumers until this succeeds.
 
-## 📦 Packages
+</details>
 
-This monorepo contains two main packages:
+## Contributing
 
-- **`blip-ds`** - Core web components built with StencilJS
-- **`blip-ds-react`** - React wrapper components for seamless React integration
+Contributions are welcome! Please see the [Contributing Guide](CONTRIBUTING.md) for our development workflow, code standards, testing requirements, and pull request process.
 
-## 🎨 Design System
+## License
 
-Components. Guides. Brands. It's all here, no riddles. [UAI is all yours](https://design.take.net/240287753/p/9953dc-take-blip-ds-elementar).
-
-![thumbnail-components](./src/assets/svg/thumbnail-github.svg)
-
-## 🚀 Features
-
-- **Framework Agnostic**: Web Components work with any framework (React, Vue, Angular) or vanilla JavaScript
-- **TypeScript Support**: Full TypeScript support with generated type definitions
-- **Storybook Documentation**: Comprehensive component documentation and examples
-- **React Integration**: Auto-generated React wrapper components for optimal React experience
-- **Accessibility**: Components built with accessibility best practices
-- **Testing**: Comprehensive unit and e2e test coverage
-
-## 📋 Installation
-
-### Core Web Components (`blip-ds`)
-
-```bash
-npm install blip-ds
-```
-
-### React Components (`blip-ds-react`)
-
-```bash
-npm install blip-ds-react
-```
-
-For detailed installation and usage instructions, visit the [Design Portal](https://design.take.net/240287753/p/216ef2-instalao/b/8176c4).
-
-### Scoped tags (micro frontends)
-
-A micro frontend that runs inside an app which already registered blip-ds (such as the Portal) can register its own version under a tag prefix (`ds-<hash>-uai-button`), so it does not depend on the version of the app around it. Import every component from `blip-ds-react/dist/scoped` (or call `scopeTags()` from `blip-ds/dist/components` before defining any component). UAI icons register the icon font of their own blip-tokens release, so a new icon works in the micro frontend without updating the app around it.
-
-See **Integrações/Tags com prefixo (micro frontends)** in the Storybook for the setup and the pitfalls.
-
-## 🛠️ Development
-
-### Prerequisites
-
-- Node.js 24 LTS (the exact version is pinned in `.nvmrc`)
-- npm 12.2.1
-
-Stencil's integrated test runner requires Jest 29. TypeScript 6 is used because the asset guard and Storybook source extraction depend on its compiler API, which is not compatible with TypeScript 7. The React wrappers support React 18.3.1 and React 19 consumers.
-
-### Getting Started
-
-```bash
-# Clone the repository
-git clone https://github.com/takenet/blip-ds.git
-cd blip-ds
-
-# Select the supported LTS and install locked dependencies
-nvm install
-nvm use
-npm install --global npm@12.2.1
-npm ci --strict-peer-deps
-
-# Start development environment (Stencil + Storybook)
-npm run dev
-
-# Build the library
-npm run build
-
-# Build React wrapper components
-npm run build:react
-
-# Run tests
-npm run test
-
-# Start Storybook for component development
-npm run storybook
-```
-
-### Project Structure
-
-```
-├── src/
-│   ├── components/        # StencilJS web components
-│   ├── assets/           # Static assets (images, SVGs)
-│   ├── globals/          # Global styles and variables
-│   ├── pages/            # Storybook documentation pages
-│   ├── snippets/         # Reusable code examples
-│   ├── templates/        # Full page layout templates
-│   └── utils/            # Utility functions
-├── blip-ds-react/        # React wrapper components
-```
-
-## 📖 Documentation
-
-- **[Storybook](https://takenet.github.io/blip-ds/v2/?path=/docs/welcome--welcome)** - Interactive component documentation
-- **[Design System](https://design.blip.ai/)** - Complete design guidelines and specifications
-- **[GitHub](https://github.com/takenet/blip-ds)** - Source code and issue tracking
-
-## 🏗️ Architecture
-
-### StencilJS Core
-
-The project uses [StencilJS](https://stenciljs.com/) as the core technology for building standards-compliant Web Components. StencilJS compiles components to highly optimized vanilla JavaScript that runs in any browser.
-
-### React Integration
-
-React wrapper components are automatically generated using `@stencil/react-output-target`, providing optimal React developer experience with proper TypeScript support and React-specific optimizations.
-
-## 🧪 Testing
-
-The project uses StencilJS's built-in testing utilities:
-
-- **Unit Tests**: Component logic and functionality
-- **E2E Tests**: Integration and user interaction scenarios
-
-Stencil e2e tests intercept design-CDN requests before navigation and serve local SVG fixtures. They test component loading without contacting the public CDN; real deployment readiness is checked separately with `npm run assets:verify` outside CI.
-
-```bash
-# Run all tests
-npm run test
-
-# Run tests for a specific component
-npm run test -- -- <componentFolder>
-```
-
-## 📦 Versioning
-
-`blip-ds` uses [Semantic Versioning](https://semver.org/).
-
-### Release Branches
-
-- **`main`** - Version 1.x (Stable)
-- **`v2`** - Current v2 development (Release Candidate)
-
-The v2 is currently in release candidate phase but it is already stable for production use. We recommend using the v2 branch for new projects.
-
-## 🤝 Contributing
-
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details on:
-
-- Development workflow
-- Code standards
-- Testing requirements
-- Pull request process
-
-## 📄 License
-
-`blip-ds` is under the [ISC license](https://opensource.org/licenses/ISC).
+`blip-ds` is licensed under the [ISC License](https://opensource.org/licenses/ISC).
