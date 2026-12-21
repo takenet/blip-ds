@@ -1,0 +1,260 @@
+.welcome__container {
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  background-size: cover;
+  min-height: 100vh;
+  width: 100vw;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding-bottom: 48px;
+  font-family: 'Figtree', sans-serif;
+}
+
+.welcome__pulse-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.welcome__pulse-svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: auto;
+  min-width: 58vw;
+}
+
+.welcome__pulse-shape {
+  transform-box: view-box;
+  transform-origin: 1510px 960px;
+  will-change: transform, opacity;
+  animation: welcomeBgPulse 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.welcome__pulse-shape--1 {
+  animation-delay: 0s;
+}
+
+.welcome__pulse-shape--2 {
+  animation-delay: 0.35s;
+}
+
+.welcome__pulse-shape--3 {
+  animation-delay: 0.7s;
+}
+
+.welcome__pulse-shape--4 {
+  animation-delay: 1.05s;
+}
+
+@keyframes welcomeBgPulse {
+  0% {
+    transform: scale(0.84);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  65% {
+    transform: scale(1.03);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+}
+
+.welcome__cards {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.welcome__card {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  opacity: 0;
+  animation: welcomeCardEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.welcome__card--top {
+  top: 20%;
+  right: 18%;
+  animation-delay: 0.25s;
+}
+
+.welcome__card--bottom {
+  top: 56%;
+  right: 25%;
+  animation-delay: 0.5s;
+}
+
+.welcome__card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #071b34;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 28px rgba(0, 31, 71, 0.22);
+}
+
+.welcome__card-bubble {
+  background: #007eff;
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 14px 20px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: 0 12px 32px rgba(0, 41, 91, 0.16);
+  white-space: nowrap;
+}
+
+@keyframes welcomeCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome__content {
+  position: relative;
+  z-index: 2;
+}
+
+.welcome__brand-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  height: 54px;
+  margin-left: 24px;
+  margin-bottom: 24px;
+}
+
+.welcome__brand-pill-core {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 26px;
+  border-radius: 22px;
+  background: #ffffff;
+  color: #00295b;
+  font-family: 'Figtree', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 41, 91, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.welcome__brand-pill-core:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(0, 41, 91, 0.18);
+}
+
+.welcome__brand-pill-ring {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.welcome__brand-pill-ring--inner {
+  z-index: 2;
+  left: -12px;
+  right: -12px;
+  border-radius: 22px;
+  background: rgba(251, 250, 249, 0.45);
+  animation: welcomePillPulseInner 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.welcome__brand-pill-ring--outer {
+  z-index: 1;
+  left: -24px;
+  right: -24px;
+  border-radius: 20px;
+  background: rgba(251, 250, 249, 0.28);
+  animation: welcomePillPulseOuter 3.2s cubic-bezier(0.22, 1, 0.36, 1) 0.28s infinite;
+}
+
+@keyframes welcomePillPulseInner {
+  0% {
+    transform: scaleX(0.76);
+    opacity: 0;
+  }
+  28% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(1.03);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scaleX(1.08);
+    opacity: 0;
+  }
+}
+
+@keyframes welcomePillPulseOuter {
+  0% {
+    transform: scaleX(0.68);
+    opacity: 0;
+  }
+  30% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+  72% {
+    transform: scaleX(1.04);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scaleX(1.1);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .welcome__cards {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome__pulse-shape,
+  .welcome__brand-pill-ring,
+  .welcome__card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
