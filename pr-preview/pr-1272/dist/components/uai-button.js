@@ -1,1 +1,0 @@
-import{U as s,d as o}from"./p-BDOyl1sz.js";const p=s,r=o;export{p as UaiButton,r as defineCustomElement}

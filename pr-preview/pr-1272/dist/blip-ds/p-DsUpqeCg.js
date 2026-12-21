@@ -1,1 +1,0 @@
-const e=new Set,$=($,t,s)=>{const n=`${$}:${t}`;e.has(n)||(e.add(n),console.warn(`[${$}] ${s}`))},t=(e,t,s)=>{$(e,`deprecated:${t}`,`"${t}" is deprecated. ${s||"It has no effect."}`)},s=(e,t,s,n)=>{$(e,`value:${t}:${String(s)}`,`Unsupported ${t} "${String(s)}". Using "${n}".`)};export{t as a,$ as b,s as w}
