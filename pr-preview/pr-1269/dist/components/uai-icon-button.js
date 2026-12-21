@@ -1,1 +1,0 @@
-import{U as s,d as o}from"./p-BQRAs1nt.js";const t=s,p=o;export{t as UaiIconButton,p as defineCustomElement}

@@ -1,1 +1,0 @@
-import{C as o,d as p}from"./p-BIH_8ZAp.js";const s=o,r=p;export{s as BdsChipTag,r as defineCustomElement}
