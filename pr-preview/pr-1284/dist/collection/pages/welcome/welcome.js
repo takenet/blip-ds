@@ -16,12 +16,12 @@ const REPOSITORY_CARDS = [
   },
   {
     label: 'Components',
-    href: 'https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=0-1&p=f&t=ealZyoR92AcIgzve-11',
+    href: 'https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=0-1',
     icon: 'figma',
   },
   {
     label: 'Tokens',
-    href: 'https://www.figma.com/design/xNgjSCmKfbgd3ed5mIPdHo/UAI-Design-Tokens?node-id=0-1&p=f&t=HxHWzXDPBBQ61dHe-11',
+    href: 'https://www.figma.com/design/xNgjSCmKfbgd3ed5mIPdHo/UAI-Design-Tokens?node-id=0-1',
     icon: 'figma',
   },
 ];
@@ -138,67 +138,76 @@ export const Welcome = () => {
     <div
       className="welcome__container"
       style={{
-        backgroundImage: `url(${bg})`,
+        backgroundImage: `url(${bg}), radial-gradient(circle at 92% 18%, #a6dbff 0%, #3799ff 38%, #0a68ef 82%, #0657d8 100%)`,
       }}
     >
-      {/* Animated Background Pulse Shapes */}
+      {/* Animated Background Pulse Shapes + Aligned AI Message Cards */}
       <div className="welcome__pulse-layer" aria-hidden="true">
-        <svg
-          className="welcome__pulse-svg"
-          viewBox="0 0 1437 1279"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMaxYMax slice"
-        >
-          <defs>
-            <linearGradient id="welcomePulseGradOuter" x1="2912.79" y1="1279" x2="-38.3354" y2="1279" gradientUnits="userSpaceOnUse">
-              <stop offset="0.6" stopColor="#0080FF" stopOpacity="0" />
-              <stop offset="0.9" stopColor="#0080FF" stopOpacity="0.4" />
-              <stop offset="1" stopColor="#0080FF" />
-            </linearGradient>
-            <linearGradient id="welcomePulseGradMiddle" x1="2506.73" y1="1279" x2="363.328" y2="1279" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#0080FF" stopOpacity="0" />
-              <stop offset="0.9" stopColor="#0080FF" stopOpacity="0.4" />
-              <stop offset="1" stopColor="#0080FF" />
-            </linearGradient>
-            <linearGradient id="welcomePulseGradInner" x1="2100.61" y1="1279" x2="769.447" y2="1279" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#0080FF" stopOpacity="0" />
-              <stop offset="0.9" stopColor="#0080FF" stopOpacity="0.4" />
-              <stop offset="1" stopColor="#0080FF" />
-            </linearGradient>
-          </defs>
-          <g className="welcome__pulse-shape welcome__pulse-shape--1">
-            <path d="M2080.17 1278.8L2083.32 1279.18C2083.32 1695.5 1856.78 1854.77 1435.11 1854.77C1403.69 1854.77 1373.32 1853.89 1344.08 1852.07C1282.74 1848.29 1226.24 1840.45 1174.69 1828.14C1059.32 1800.65 968.728 1750.95 904.193 1674.86C826.645 1583.44 786.739 1453.9 786.739 1279.06C786.739 862.629 1013.05 703.23 1435.11 703.23C1857.17 703.23 2083.32 862.629 2083.32 1278.8H2080.17Z" fill="url(#welcomePulseGradInner)" fillOpacity="0.5" />
-          </g>
-          <g className="welcome__pulse-shape welcome__pulse-shape--2">
-            <path d="M2473.82 1278.68L2478.89 1279.3C2478.89 1949.85 2114.12 2206.38 1435.16 2206.38C1384.56 2206.38 1335.67 2204.96 1288.59 2202.03C1189.82 2195.95 1098.85 2183.32 1015.84 2163.49C830.076 2119.22 684.206 2039.17 580.293 1916.61C455.428 1769.35 391.171 1560.71 391.171 1279.09C391.171 608.357 755.576 351.615 1435.16 351.615C2114.74 351.615 2478.89 608.356 2478.89 1278.68H2473.82Z" fill="url(#welcomePulseGradMiddle)" fillOpacity="0.5" />
-          </g>
-          <g className="welcome__pulse-shape welcome__pulse-shape--3">
-            <path d="M2867.47 1278.55L2874.45 1279.41C2874.45 2204.2 2372.23 2558 1437.4 2558C1367.74 2558 1300.42 2556.04 1235.6 2552C1099.62 2543.61 974.356 2526.19 860.064 2498.84C604.303 2437.78 403.462 2327.38 260.391 2158.35C88.471 1955.27 0 1667.52 0 1279.12C0 354.085 501.727 0 1437.4 0C2373.08 0 2874.45 354.084 2874.45 1278.55H2867.47Z" fill="url(#welcomePulseGradOuter)" fillOpacity="0.4" />
-          </g>
-        </svg>
-      </div>
+        <div className="welcome__pulse-stage">
+          <svg
+            className="welcome__pulse-svg"
+            viewBox="0 0 1437 1279"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="xMaxYMax meet"
+          >
+            <defs>
+              <linearGradient id="welcomePulseGradOuter" x1="2912.79" y1="1279" x2="-38.3354" y2="1279" gradientUnits="userSpaceOnUse">
+                <stop offset="0.6" stopColor="#0080FF" stopOpacity="0" />
+                <stop offset="0.9" stopColor="#0080FF" stopOpacity="0.4" />
+                <stop offset="1" stopColor="#0080FF" />
+              </linearGradient>
+              <linearGradient id="welcomePulseGradMiddle" x1="2506.73" y1="1279" x2="363.328" y2="1279" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#0080FF" stopOpacity="0" />
+                <stop offset="0.9" stopColor="#0080FF" stopOpacity="0.4" />
+                <stop offset="1" stopColor="#0080FF" />
+              </linearGradient>
+              <linearGradient id="welcomePulseGradInner" x1="2100.61" y1="1279" x2="769.447" y2="1279" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#0080FF" stopOpacity="0" />
+                <stop offset="0.9" stopColor="#0080FF" stopOpacity="0.4" />
+                <stop offset="1" stopColor="#0080FF" />
+              </linearGradient>
+            </defs>
+            <g className="welcome__pulse-shape welcome__pulse-shape--1">
+              <path d="M2080.17 1278.8L2083.32 1279.18C2083.32 1695.5 1856.78 1854.77 1435.11 1854.77C1403.69 1854.77 1373.32 1853.89 1344.08 1852.07C1282.74 1848.29 1226.24 1840.45 1174.69 1828.14C1059.32 1800.65 968.728 1750.95 904.193 1674.86C826.645 1583.44 786.739 1453.9 786.739 1279.06C786.739 862.629 1013.05 703.23 1435.11 703.23C1857.17 703.23 2083.32 862.629 2083.32 1278.8H2080.17Z" fill="url(#welcomePulseGradInner)" />
+            </g>
+            <g className="welcome__pulse-shape welcome__pulse-shape--2">
+              <path d="M2473.82 1278.68L2478.89 1279.3C2478.89 1949.85 2114.12 2206.38 1435.16 2206.38C1384.56 2206.38 1335.67 2204.96 1288.59 2202.03C1189.82 2195.95 1098.85 2183.32 1015.84 2163.49C830.076 2119.22 684.206 2039.17 580.293 1916.61C455.428 1769.35 391.171 1560.71 391.171 1279.09C391.171 608.357 755.576 351.615 1435.16 351.615C2114.74 351.615 2478.89 608.356 2478.89 1278.68H2473.82Z" fill="url(#welcomePulseGradMiddle)" />
+            </g>
+            <g className="welcome__pulse-shape welcome__pulse-shape--3">
+              <path d="M2867.47 1278.55L2874.45 1279.41C2874.45 2204.2 2372.23 2558 1437.4 2558C1367.74 2558 1300.42 2556.04 1235.6 2552C1099.62 2543.61 974.356 2526.19 860.064 2498.84C604.303 2437.78 403.462 2327.38 260.391 2158.35C88.471 1955.27 0 1667.52 0 1279.12C0 354.085 501.727 0 1437.4 0C2373.08 0 2874.45 354.084 2874.45 1278.55H2867.47Z" fill="url(#welcomePulseGradOuter)" />
+            </g>
+          </svg>
 
-      {/* Decorative AI Message Cards */}
-      <div className="welcome__cards" aria-hidden="true">
-        <div className="welcome__card welcome__card--top">
-          <div className="welcome__card-icon">
-            <AiSparkleIcon />
-          </div>
-          <div className="welcome__card-bubble">
-            Você foi dormir
-            <br />
-            Seu atendimento não!
-          </div>
-        </div>
-        <div className="welcome__card welcome__card--bottom">
-          <div className="welcome__card-icon">
-            <AiSparkleIcon />
-          </div>
-          <div className="welcome__card-bubble">
-            where conversations
-            <br />
-            drive results
+          <div className="welcome__cards">
+            <div className="welcome__card welcome__card--upper">
+              <div className="welcome__card-icon">
+                <AiSparkleIcon />
+              </div>
+              <div className="welcome__card-bubble">
+                Inteligente é ser Blip!
+              </div>
+            </div>
+            <div className="welcome__card welcome__card--top">
+              <div className="welcome__card-icon">
+                <AiSparkleIcon />
+              </div>
+              <div className="welcome__card-bubble">
+                Você foi dormir
+                <br />
+                Seu atendimento não!
+              </div>
+            </div>
+            <div className="welcome__card welcome__card--bottom">
+              <div className="welcome__card-icon">
+                <AiSparkleIcon />
+              </div>
+              <div className="welcome__card-bubble">
+                where conversations
+                <br />
+                drive results
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -232,20 +241,19 @@ export const Welcome = () => {
                 : `https://www.npmjs.com/package/${name}`;
 
               return (
-                <div key={name} className="welcome__package-card">
+                <a
+                  key={name}
+                  className="welcome__package-card"
+                  href={npmUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <div className="welcome__package-header">
-                    <h3 className="welcome__package-name">{name}</h3>
+                    <h2 className="welcome__package-name">{name}</h2>
                     {version && <span className="welcome__package-version">{formatVersionLabel(version)}</span>}
                   </div>
-                  <a
-                    className="welcome__package-link"
-                    href={npmUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Ver no NPM
-                  </a>
-                </div>
+                  <span className="welcome__package-link">Ver no NPM</span>
+                </a>
               );
             })}
           </div>
@@ -265,7 +273,7 @@ export const Welcome = () => {
                 {card.icon === 'github' ? <GitHubIcon /> : <FigmaIcon />}
               </span>
               <span className="welcome__repo-footer">
-                <span>{card.label}</span>
+                <span className="welcome__repo-label">{card.label}</span>
                 <span className="welcome__repo-arrow">
                   <ChevronRightIcon />
                 </span>
