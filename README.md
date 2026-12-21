@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./src/assets/images/uai-readme-cover.jpg" alt="UAI Design System — Blip" width="100%" />
+  <img src="./src/assets/images/uai-readme-cover.png" alt="UAI Design System — Blip" width="100%" />
 </p>
 
 <h1 align="center">UAI Design System</h1>
