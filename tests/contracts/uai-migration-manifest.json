@@ -122,12 +122,6 @@
       "uai": "uai-button",
       "differences": [
         {
-          "kind": "prop",
-          "name": "bdsLoading",
-          "status": "restore",
-          "reason": "Prop legada removida; deve voltar como deprecated apontando para `loading`."
-        },
-        {
           "kind": "payload",
           "name": "bdsClick",
           "status": "equivalent",
