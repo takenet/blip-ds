@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
-import { a as warnDeprecated } from './deprecation-Buxk_XmK.js';
+import { a as warnDeprecated } from './deprecation-DMB5IRbp.js';
 
 const uaiTabItemCss = () => `:host{display:none}:host(.is-open){display:block;height:100%}:host([hidden]){display:none}.uai-tab-item__content{height:100%}`;
 

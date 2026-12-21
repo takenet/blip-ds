@@ -1,5 +1,5 @@
 import { r as registerInstance, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
-import { w as warnLegacyValue } from './deprecation-Buxk_XmK.js';
+import { w as warnLegacyValue } from './deprecation-DMB5IRbp.js';
 
 const uaiCardFooterCss = () => `:host{display:-ms-flexbox;display:flex;width:100%;min-width:0}`;
 

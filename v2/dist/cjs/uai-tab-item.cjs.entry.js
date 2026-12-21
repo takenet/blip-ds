@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
-var deprecation = require('./deprecation-eG43KjSD.js');
+var deprecation = require('./deprecation-sR0KZkQo.js');
 
 const uaiTabItemCss = () => `:host{display:none}:host(.is-open){display:block;height:100%}:host([hidden]){display:none}.uai-tab-item__content{height:100%}`;
 

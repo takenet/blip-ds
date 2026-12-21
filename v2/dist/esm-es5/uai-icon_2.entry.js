@@ -1,4 +1,4 @@
-import{r as registerInstance,h,H as Host,g as getElement}from"./index-DUwG7Zwx.js";import{i as isUaiIcon}from"./uai-icons-CpfEyjiZ.js";import{b as warnOnce,w as warnLegacyValue,a as warnDeprecated}from"./deprecation-Buxk_XmK.js";import{a as assets}from"./asset-config-v1hBuOFp.js";
+import{r as registerInstance,h,H as Host,g as getElement}from"./index-DUwG7Zwx.js";import{i as isUaiIcon}from"./uai-icons-CpfEyjiZ.js";import{b as warnOnce,w as warnLegacyValue,a as warnDeprecated}from"./deprecation-DMB5IRbp.js";import{a as assets}from"./asset-config-v1hBuOFp.js";
 /**
  * Font family of the UAI icon font of the blip-tokens release this build of blip-ds uses, such as `uai-icon-2-5-0`.
  *

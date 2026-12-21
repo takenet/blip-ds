@@ -1,5 +1,5 @@
 import { r as registerInstance, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
-import { w as warnLegacyValue } from './deprecation-Buxk_XmK.js';
+import { w as warnLegacyValue } from './deprecation-DMB5IRbp.js';
 import { s as supportsPopover } from './uai-overlay-BxJGFA6I.js';
 import { i as isCreatedContainer, a as isModal, b as isOpenModal, t as toastContainerFor, U as UAI_TOAST_POSITIONS } from './uai-toast-tQmbL57Z.js';
 

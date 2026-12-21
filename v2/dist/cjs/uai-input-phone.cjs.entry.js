@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
-var deprecation = require('./deprecation-eG43KjSD.js');
+var deprecation = require('./deprecation-sR0KZkQo.js');
 var assetLoader = require('./asset-loader-CE84QEin.js');
 var uaiFormControl = require('./uai-form-control-B_Rr3WRq.js');
 var uaiOverlay = require('./uai-overlay-BrJPYq2J.js');

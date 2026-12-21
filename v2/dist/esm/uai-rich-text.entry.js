@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, h as h$1, H as Host, g as getElement } from './index-DUwG7Zwx.js';
-import { b as warnOnce } from './deprecation-Buxk_XmK.js';
+import { b as warnOnce } from './deprecation-DMB5IRbp.js';
 import { U as UaiFormControl } from './uai-form-control-BkRP7pRQ.js';
 
 //#region \0rolldown/runtime.js

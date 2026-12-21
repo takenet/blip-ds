@@ -1,6 +1,6 @@
 import { r as registerInstance, h, H as Host } from './index-DUwG7Zwx.js';
 import { l as loadAssetSvg } from './asset-loader-DRDJ0KLa.js';
-import { b as warnOnce } from './deprecation-Buxk_XmK.js';
+import { b as warnOnce } from './deprecation-DMB5IRbp.js';
 import { g as getEmojiName } from './utils-BYdmXDey.js';
 import './asset-config-v1hBuOFp.js';
 

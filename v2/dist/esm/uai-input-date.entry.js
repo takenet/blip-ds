@@ -1,5 +1,5 @@
 import { t as transformTag, r as registerInstance, c as createEvent, f as forceUpdate, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
-import { b as warnOnce, w as warnLegacyValue } from './deprecation-Buxk_XmK.js';
+import { b as warnOnce, w as warnLegacyValue } from './deprecation-DMB5IRbp.js';
 import { U as UaiFormControl } from './uai-form-control-BkRP7pRQ.js';
 import { U as UaiOverlay } from './uai-overlay-BxJGFA6I.js';
 import { t as todayIso, g as groupDigits, e as displayToIso, j as isIsoDate, c as clampIso, o as outOfRange, i as isoToDisplay, d as dateForKey, p as parseIso, b as toIso, Y as YEARS_PER_PAGE, k as dateLocale, a as addMonths, C as CalendarHeader, f as CalendarDays, h as CalendarList, r as regionalDateFormat } from './uai-input-date-format-Cfv_0nGe.js';

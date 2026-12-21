@@ -2,7 +2,7 @@
 
 var index = require('./index-JW9Yq-qX.js');
 var uaiIcons = require('./uai-icons-ccPWG-eM.js');
-var deprecation = require('./deprecation-eG43KjSD.js');
+var deprecation = require('./deprecation-sR0KZkQo.js');
 var assetConfig = require('./asset-config-rkvDGo98.js');
 
 /**

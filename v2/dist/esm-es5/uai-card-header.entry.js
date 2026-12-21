@@ -1,4 +1,4 @@
-import{r as registerInstance,h,H as Host,g as getElement}from"./index-DUwG7Zwx.js";import{w as warnLegacyValue}from"./deprecation-Buxk_XmK.js";var uaiCardHeaderCss=function(){return":host{display:-ms-flexbox;display:flex;width:100%;min-width:0}"};var ALIGNS=["flex-start","center","flex-end","space-between","space-around","space-evenly"];var UaiCardHeader=/** @class */function(){function e(e){registerInstance(this,e);
+import{r as registerInstance,h,H as Host,g as getElement}from"./index-DUwG7Zwx.js";import{w as warnLegacyValue}from"./deprecation-DMB5IRbp.js";var uaiCardHeaderCss=function(){return":host{display:-ms-flexbox;display:flex;width:100%;min-width:0}"};var ALIGNS=["flex-start","center","flex-end","space-between","space-around","space-evenly"];var UaiCardHeader=/** @class */function(){function e(e){registerInstance(this,e);
 /**
          * Horizontal distribution of children inside the header.
          * Use `space-between` for title + actions or `flex-start` for stacked headings; pair with `UaiCardTitle`; avoid invalid CSS alignment values.

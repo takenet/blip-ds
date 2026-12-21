@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
-import { a as warnDeprecated, w as warnLegacyValue, b as warnOnce } from './deprecation-Buxk_XmK.js';
+import { a as warnDeprecated, w as warnLegacyValue, b as warnOnce } from './deprecation-DMB5IRbp.js';
 import { g as getAssetUrl } from './asset-loader-DRDJ0KLa.js';
 import { U as UaiFormControl } from './uai-form-control-BkRP7pRQ.js';
 import { U as UaiOverlay } from './uai-overlay-BxJGFA6I.js';

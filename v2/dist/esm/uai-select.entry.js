@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, t as transformTag, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
-import { b as warnOnce, w as warnLegacyValue } from './deprecation-Buxk_XmK.js';
+import { b as warnOnce, w as warnLegacyValue } from './deprecation-DMB5IRbp.js';
 import { U as UaiFormControl } from './uai-form-control-BkRP7pRQ.js';
 import { U as UaiOverlay } from './uai-overlay-BxJGFA6I.js';
 

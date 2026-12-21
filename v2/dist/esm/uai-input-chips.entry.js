@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
-import { a as warnDeprecated, b as warnOnce, w as warnLegacyValue } from './deprecation-Buxk_XmK.js';
+import { a as warnDeprecated, b as warnOnce, w as warnLegacyValue } from './deprecation-DMB5IRbp.js';
 import { e as emailValidation } from './validations-CS_QLlaP.js';
 import { U as UaiFormControl } from './uai-form-control-BkRP7pRQ.js';
 

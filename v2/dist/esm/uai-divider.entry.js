@@ -1,5 +1,5 @@
 import { r as registerInstance, h, H as Host } from './index-DUwG7Zwx.js';
-import { w as warnLegacyValue } from './deprecation-Buxk_XmK.js';
+import { w as warnLegacyValue } from './deprecation-DMB5IRbp.js';
 
 const uaiDividerCss = () => `:host{display:block}:host(.uai-divider--horizontal){width:100%}:host(.uai-divider--vertical){display:-ms-inline-flexbox;display:inline-flex;-ms-flex-item-align:stretch;align-self:stretch;height:100%}.divider{margin:var(--uai-spacing-none, 0rem);border:var(--uai-border-width-none, 0px);border-color:var(--uai-border-default, #e4e6e7)}.divider--horizontal{width:100%;border-top-width:var(--uai-border-width-default, 1px);border-top-color:var(--uai-border-default, #e4e6e7)}.divider--horizontal.divider--solid{border-top-style:solid}.divider--horizontal.divider--dashed{border-top-style:dashed}.divider--horizontal.divider--dotted{border-top-style:dotted}.divider--vertical{height:100%;border-left-width:var(--uai-border-width-default, 1px);border-left-color:var(--uai-border-default, #e4e6e7)}.divider--vertical.divider--solid{border-left-style:solid}.divider--vertical.divider--dashed{border-left-style:dashed}.divider--vertical.divider--dotted{border-left-style:dotted}@media (forced-colors: active){.divider--horizontal{border-top-color:CanvasText}.divider--vertical{border-left-color:CanvasText}}`;
 

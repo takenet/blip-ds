@@ -27,4 +27,12 @@ export const warnDeprecated = (tag, prop, hint) => {
 export const warnLegacyValue = (tag, prop, value, fallback) => {
     warnOnce(tag, `value:${prop}:${String(value)}`, `Unsupported ${prop} "${String(value)}". Using "${fallback}".`);
 };
+/**
+ * Avisa uma única vez por página que um valor legado com equivalente atual está deprecated.
+ * `replacement` diz o que usar no lugar, por exemplo `variant="solid" color="negative"`.
+ * Emite também no build de produção.
+ */
+export const warnDeprecatedValue = (tag, prop, value, replacement) => {
+    warnOnce(tag, `value:${prop}:${String(value)}`, `${prop} "${String(value)}" is deprecated. Use ${replacement}.`);
+};
 export const resetDeprecationWarnings = () => warnings.clear();
