@@ -1,1 +1,0 @@
-import{B as o,d as s}from"./p-CTyK4_ac.js";const a=o,p=s;export{a as BdsBanner,p as defineCustomElement}

@@ -1,1 +1,0 @@
-import{I as o,d as s}from"./p-C6Vm_ZZ4.js";const m=o,p=s;export{m as BdsImage,p as defineCustomElement}

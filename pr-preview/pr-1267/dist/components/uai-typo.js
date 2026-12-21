@@ -1,1 +1,0 @@
-import{U as o,d as p}from"./p-B8poOuNj.js";const s=o,r=p;export{s as UaiTypo,r as defineCustomElement}

@@ -1,1 +1,0 @@
-import{C as o,d as r}from"./p-0frZzl83.js";const s=o,p=r;export{s as BdsCounterText,p as defineCustomElement}

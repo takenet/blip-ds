@@ -1,1 +1,0 @@
-import{B as o,d as p}from"./p-BJ5BpatU.js";const s=o,t=p;export{s as BdsButton,t as defineCustomElement}
