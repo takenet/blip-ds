@@ -23,13 +23,20 @@
   z-index: 0;
 }
 
-.welcome__pulse-svg {
+.welcome__pulse-stage {
   position: absolute;
   bottom: 0;
   right: 0;
-  height: 83.2vh;
-  width: auto;
-  max-width: none;
+  height: min(83.2vh, 52vw);
+  aspect-ratio: 1437 / 1279;
+}
+
+.welcome__pulse-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .welcome__pulse-shape {
@@ -64,7 +71,7 @@
 }
 
 .welcome__cards {
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 1;
@@ -75,20 +82,28 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
+  margin-left: -22px;
+  margin-top: -22px;
   opacity: 0;
   animation: welcomeCardEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.welcome__card--top {
-  top: 31%;
-  right: 20%;
+.welcome__card--upper {
+  left: 54.71%;
+  top: 8.56%;
   animation-delay: 0.25s;
 }
 
+.welcome__card--top {
+  left: 28.72%;
+  top: 20.11%;
+  animation-delay: 0.4s;
+}
+
 .welcome__card--bottom {
-  top: 64.6%;
-  right: 18%;
-  animation-delay: 0.45s;
+  left: 34.34%;
+  top: 60.40%;
+  animation-delay: 0.55s;
 }
 
 .welcome__card-icon {
@@ -119,7 +134,7 @@
 @keyframes welcomeCardEnter {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -266,17 +281,17 @@
   padding: 20px 22px;
   border-radius: 16px;
   background: rgba(0, 150, 255, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: none;
+  text-decoration: none;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 10px 28px rgba(0, 56, 130, 0.14);
-  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .welcome__package-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   background: rgba(0, 155, 255, 0.84);
-  border-color: rgba(255, 255, 255, 0.26);
 }
 
 .welcome__package-header {
@@ -293,6 +308,7 @@
   font-size: 22px;
   font-weight: 600;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .welcome__package-version {
@@ -315,13 +331,14 @@
   font-family: 'Figtree', sans-serif;
   font-size: 14px;
   font-weight: 500;
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
   transition: color 0.15s ease;
 }
 
-.welcome__package-link:hover {
+.welcome__package-card:hover .welcome__package-link {
   color: #ffffff;
+  text-decoration: underline;
 }
 
 .welcome__repo-cards {
@@ -348,9 +365,9 @@
 }
 
 .welcome__repo-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-1px);
   background: #ffffff;
-  box-shadow: 0 14px 34px rgba(0, 41, 91, 0.2);
+  box-shadow: 0 12px 30px rgba(0, 41, 91, 0.17);
 }
 
 .welcome__repo-icon {
@@ -369,6 +386,15 @@
   font-size: 16px;
   font-weight: 500;
   color: #242729;
+}
+
+.welcome__repo-label {
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.welcome__repo-card:hover .welcome__repo-label {
+  text-decoration: underline;
 }
 
 .welcome__repo-arrow {
