@@ -24,18 +24,19 @@ const formatText = (text) => (text ? text.replace(/<br>/gi, '\r\n') : '');
 /** What the browser focuses by itself (a tabindex makes anything focusable). */
 const FOCUSABLE = 'a[href], area[href], button, input:not([type="hidden"]), select, textarea, summary, iframe, [contenteditable=""], [contenteditable="true"], [tabindex]';
 const tokens = (value) => (value || '').split(/\s+/).filter(Boolean);
-const isCustomElement = (element) => element.tagName.includes('-');
 /**
- * The trigger inside a slotted element: the element itself or its first descendant that is focusable or a component.
- * It does not look into the light DOM of a component (the items of a dropdown panel are not the trigger).
+ * Find the first focusable control. A shadow host represents its internal control, if any;
+ * its light DOM (such as dropdown panel items) is not part of the search.
  */
 const findTrigger = (element) => {
-    if (element.matches(FOCUSABLE) || isCustomElement(element))
+    var _a;
+    if (element.matches(FOCUSABLE))
         return element;
-    for (const child of Array.from(element.children)) {
+    const root = (_a = element.shadowRoot) !== null && _a !== void 0 ? _a : element;
+    for (const child of Array.from(root.children)) {
         const trigger = findTrigger(child);
         if (trigger)
-            return trigger;
+            return element.shadowRoot ? element : trigger;
     }
     return null;
 };
@@ -250,10 +251,7 @@ const UaiTooltip = class {
             this.el.appendChild(this.description);
         return this.description;
     }
-    /**
-     * The triggers in the slot, in the light DOM: for each slotted element, itself or its first descendant that is
-     * focusable or a component (see findTrigger).
-     */
+    /** At most one trigger per element in the default slot. */
     triggers() {
         return Array.from(this.el.children).flatMap((child) => {
             if (child === this.description || child.hasAttribute('slot'))
@@ -337,11 +335,11 @@ const UaiTooltip = class {
     }
     render() {
         const position = POSITIONS.find((candidate) => candidate === this.position) || 'left-center';
-        return (index.h(index.Host, { key: '7e14c7501b30ac70985cd475919f8fe51f2f36cc' }, index.h("div", { key: 'f15d79bf2c9391fed62386fb125d70fbbc4ad366', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, index.h("div", { key: '45134c4797f444ad1bacf358d3f55126cc6ca718', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: this.onFocusIn, onFocusout: () => this.setVisibility(false), "data-test": this.dataTest }, index.h("slot", { key: '1d8484c1d42a3685f8bb50b7efd73b5ecf203cba', onSlotchange: this.onSlotChange })), index.h("div", { key: '37f167c6e59bfbacefec90dc386b48af863771bb', class: "tooltip__layer", popover: this.usesPopover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, index.h("div", { key: 'bcee9f84bb7a6f9b56bb6907b34bc16f7dd2eabe', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
+        return (index.h(index.Host, { key: 'ef35937423c110ed3cc0b5093be0ef080126de8f' }, index.h("div", { key: 'bb05b5b1b0e114cb4662faf2070d9db483a1ca28', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, index.h("div", { key: 'a94f04cf57a938a941aa5ec0124d69fafa2f1be9', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: this.onFocusIn, onFocusout: () => this.setVisibility(false), "data-test": this.dataTest }, index.h("slot", { key: '4fa6f6d440924608e0b41fbc2bdc50e2017715d5', onSlotchange: this.onSlotChange })), index.h("div", { key: 'ca56c12515df7c1a1ef774f4e14b846886b7bf5e', class: "tooltip__layer", popover: this.usesPopover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, index.h("div", { key: '2733f1d443cd1aa1f986c025e72f509ab3b30241', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
                 tooltip__tip: true,
                 [`tooltip__tip--${position}`]: true,
                 'tooltip__tip--visible': this.isVisible,
-            }, style: { maxWidth: this.maxWidthTooltip } }, index.h("uai-typo", { key: '09cac61425138eaf84ef840df9d5c339e0cc18dd', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
+            }, style: { maxWidth: this.maxWidthTooltip } }, index.h("uai-typo", { key: '9d2a1c67dfeea29ce3559bb0588bea391f229785', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {
