@@ -153,25 +153,7 @@ $icon-size: var(--uai-sizing-lg, #{$uai-sizing-lg});
 }
 
 .header__spinner {
-  box-sizing: border-box;
-  flex-shrink: 0;
-  width: $icon-size;
-  height: $icon-size;
-  border: var(--uai-border-width-thick, #{$uai-border-width-thick}) solid currentColor;
-  border-right-color: transparent;
-  border-radius: var(--uai-radius-full, #{$uai-radius-full});
-  animation: uai-nav-tree-spin var(--uai-duration-loop, #{$uai-duration-loop})
-    var(--uai-easing-linear, #{$uai-easing-linear}) infinite;
-
-  @include uai-reduced-motion {
-    animation-duration: calc(var(--uai-duration-loop, #{$uai-duration-loop}) * 4);
-  }
-}
-
-@keyframes uai-nav-tree-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  --uai-spinner-size: #{$icon-size};
 }
 
 // The children (Figma, UaiNavTreeItem): the group adds no indent; each item lays itself out.

@@ -70,11 +70,13 @@ Type: `Promise<void>`
 
 ### Depends on
 
+- [uai-spinner](../uai-spinner)
 - [uai-icon](../uai-icon)
 
 ### Graph
 ```mermaid
 graph TD;
+  uai-icon-button --> uai-spinner
   uai-icon-button --> uai-icon
   uai-textarea-ai --> uai-icon-button
   uai-upload --> uai-icon-button

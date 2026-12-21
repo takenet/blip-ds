@@ -100,6 +100,7 @@ graph TD;
   uai-input --> uai-icon
   uai-button --> uai-icon
   uai-button --> bds-icon
+  uai-button --> uai-spinner
   uai-button --> uai-typo
   style uai-filter-bar fill:#f9f,stroke:#333,stroke-width:4px
 ```

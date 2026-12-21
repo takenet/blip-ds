@@ -269,24 +269,7 @@
 }
 
 .button__spinner {
-  box-sizing: border-box;
-  width: var(--button-icon-size);
-  height: var(--button-icon-size);
-  border: var(--uai-border-width-thick, #{$uai-border-width-thick}) solid currentColor;
-  border-right-color: transparent;
-  border-radius: var(--uai-radius-full, #{$uai-radius-full});
-  animation: uai-button-spin var(--uai-duration-loop, #{$uai-duration-loop})
-    var(--uai-easing-linear, #{$uai-easing-linear}) infinite;
-
-  @include uai-reduced-motion {
-    animation: none;
-  }
-}
-
-@keyframes uai-button-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  --uai-spinner-size: var(--button-icon-size);
 }
 
 // Item of a uai-button-group (UAI Core uaiButtonGroup): the group draws the border, the rounded corners and the

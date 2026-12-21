@@ -1,0 +1,109 @@
+import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
+import * as UaiSpinnerStories from './uai-spinner.stories';
+
+<Meta isTemplate />
+
+# Spinner
+
+Indicador de carregamento para uma espera de duração desconhecida. Substitui o `bds-loading-spinner` com as mesmas props, desenhado em SVG com tokens UAI, sem baixar arquivo de imagem. Fica na linha do texto, então cabe numa frase, num botão ou numa tag. Para um progresso que se pode medir, use `uai-progress-bar`; para mostrar o formato do conteúdo que está chegando, use `uai-skeleton`.
+
+## Visão geral
+
+```jsx
+import { UaiSpinner, UaiThemeProvider } from 'blip-ds-react/dist/components';
+
+<UaiThemeProvider theme="light">
+  <UaiSpinner size="small" label="Carregando pedidos" />
+</UaiThemeProvider>;
+```
+
+Como custom element: `<uai-spinner size="small" label="Carregando pedidos"></uai-spinner>`.
+
+## Playground
+
+<Canvas of={UaiSpinnerStories.Playground} />
+
+<Controls of={UaiSpinnerStories.Playground} />
+
+## Como usar
+
+<Canvas of={UaiSpinnerStories.Usage} sourceState="shown" />
+
+- Em botões, use a prop `loading` do `uai-button` ou do `uai-icon-button`: o spinner já vem no lugar do ícone e o botão marca `aria-busy`.
+- Ao lado de um texto que já diz o que acontece ("Sincronizando contatos"), use `decorative` para o leitor de tela não repetir a informação, e `color="current"` para pegar a cor do texto.
+- Sozinho numa área que carrega, dê um `label` que diga o que está carregando ("Carregando pedidos").
+- Se a espera passa de alguns segundos, mostre também um texto visível que diga o que está acontecendo.
+
+## Tamanhos
+
+`extra-small` (`sizing/sm`, 16px), `small` (`sizing/xl`, 32px) e `standard` (`sizing/4xl`, 64px, padrão herdado do `bds-loading-spinner`). Para acompanhar o tamanho de um ícone, defina `--uai-spinner-size` com um token de `sizing`; o último exemplo usa `sizing/lg`.
+
+<Canvas of={UaiSpinnerStories.Sizes} />
+
+## Formatos
+
+`lines` (padrão) desenha oito traços que giram. `ring` desenha um arco de 3/4, o visual do `bds-loading-spinner` e dos botões; com `--uai-spinner-track`, o círculo inteiro aparece por trás do arco.
+
+<Canvas of={UaiSpinnerStories.Shapes} />
+
+## Cores
+
+| `color`         | Token                       | Use sobre                                                  |
+| --------------- | --------------------------- | ---------------------------------------------------------- |
+| `main` (padrão) | `content/primary`           | Superfícies comuns (`surface/paper`, `surface/background`) |
+| `light`         | `action/primary/foreground` | Fundo de ação primária (`action/primary/default`)          |
+| `content`       | `content/inverse`           | Superfície invertida (`surface/inverse`)                   |
+| `positive`      | `feedback/success`          | Superfícies comuns, com texto que diga o status            |
+| `negative`      | `feedback/error`            | Superfícies comuns, com texto que diga o status            |
+| `current`       | Cor do texto em volta       | Dentro de botões, tags e links                             |
+
+<Canvas of={UaiSpinnerStories.Colors} />
+
+## Em contexto
+
+<Canvas of={UaiSpinnerStories.InContext} />
+
+## Comportamento
+
+### Movimento
+
+Uma volta dura `duration/loop` com `easing/linear`. Com `prefers-reduced-motion: reduce`, o spinner gira quatro vezes mais devagar em vez de parar, porque é o único sinal de que a espera continua (`uai-spinner.e2e.ts` › reduced motion).
+
+### Valores não suportados
+
+`size`, `color`, `shape` e `language` fora da lista caem no padrão (`standard`, `main`, `lines`, `pt_BR`) com um aviso no console em desenvolvimento.
+
+## Acessibilidade
+
+- A região `status` aparece vazia e recebe o texto depois do primeiro quadro, para que leitores de tela percebam a atualização: "Carregando", "Loading" ou "Cargando" conforme `language`, ou o texto de `label`. O desenho é decorativo (`aria-hidden`).
+- Com `decorative`, nada é exposto ao leitor de tela. Use quando o pai já anuncia o carregamento, como um botão com `aria-busy` ou um texto visível.
+- Para anunciar o fim da espera ("Pedidos carregados"), use uma região viva da própria tela; o spinner só identifica o que está carregando.
+- Em alto contraste (`forced-colors: active`), o desenho usa a cor do texto do sistema.
+
+## Tokens
+
+| Parte          | Tokens                                                                                                                                  |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Tamanho        | `sizing-sm`, `sizing-xl`, `sizing-4xl`; `--uai-spinner-size`                                                                            |
+| Traço          | Traços: 2 de 24 unidades do desenho, escalando com o tamanho. Anel: `border-width-thick` (16px), uma vez e meia (32px) e o dobro (64px) |
+| Cor            | `content-primary`, `action-primary-foreground`, `content-inverse`, `feedback-success`, `feedback-error`                                 |
+| Trilho do anel | `--uai-spinner-track` (transparente por padrão)                                                                                         |
+| Movimento      | `duration-loop`, `easing-linear`                                                                                                        |
+
+## Migração do `bds-loading-spinner`
+
+| `bds-loading-spinner`                                        | `uai-spinner`                                                                                      |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `size` (`extra-small`, `small`, `standard`)                  | Igual, com o mesmo padrão `standard`                                                               |
+| `color` (`main`, `light`, `content`, `positive`, `negative`) | Iguais, com tokens UAI. `main` passa a ser neutro (`content/primary`), como as ações primárias UAI |
+| `variant`                                                    | Deprecated: não mudava o desenho no legado e segue sem efeito                                      |
+| `dataTest`                                                   | Igual, no elemento de status                                                                       |
+| Desenho por arquivo SVG baixado                              | SVG embutido, sem requisição                                                                       |
+| `display: block`                                             | `inline-flex`, na linha do texto                                                                   |
+| Sem papel nem nome acessível                                 | `role="status"` com nome; `label`, `language` e `decorative` novos                                 |
+| Sem tratamento de movimento reduzido                         | Gira mais devagar com `prefers-reduced-motion`                                                     |
+| —                                                            | `color="current"`, `shape="ring"`, `--uai-spinner-size`, `--uai-spinner-track`                     |
+
+## Design
+
+[UaiSpinner no Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5645-169). O Code Connect depende da publicação do componente.

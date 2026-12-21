@@ -88,6 +88,7 @@ import { UaiBannerAlign, UaiBannerButtonClose, UaiBannerContext, UaiBannerVarian
 import { UaiBarChartFormat, UaiBarChartItem, UaiBarChartLanguage } from "./components/uai-bar-chart/uai-bar-chart";
 import { UaiBreadcrumbEditDetail, UaiBreadcrumbItem, UaiBreadcrumbLabels, UaiBreadcrumbLanguage } from "./components/uai-breadcrumb/uai-breadcrumb";
 import { UaiButtonColor, UaiButtonDirection, UaiButtonIconTheme, UaiButtonIconType, UaiButtonJustifyContent, UaiButtonPosition, UaiButtonSize, UaiButtonType, UaiButtonVariant } from "./components/uai-button/uai-button";
+import { UaiSpinnerColor, UaiSpinnerVariant } from "./components/uai-spinner/uai-spinner";
 import { UaiButtonColor as UaiButtonColor1, UaiButtonDirection as UaiButtonDirection1, UaiButtonSize as UaiButtonSize1 } from "./components/uai-button/uai-button";
 import { UaiButtonGroupSelectedDetail } from "./components/uai-button-group/uai-button-group";
 import { UaiCardHeadingTag, UaiCardSize } from "./components/uai-card/uai-card";
@@ -132,6 +133,7 @@ import { UaiSelectChipsChange, UaiSelectChipsChipsChange, UaiSelectChipsLanguage
 import { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
 import { UaiSliderChangeDetail, UaiSliderLanguage, UaiSliderStepOption, UaiSliderType, UaiSliderValue } from "./components/uai-slider/uai-slider-interface";
 import { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
+import { UaiSpinnerColor as UaiSpinnerColor1, UaiSpinnerLanguage, UaiSpinnerShape, UaiSpinnerSize, UaiSpinnerVariant as UaiSpinnerVariant1 } from "./components/uai-spinner/uai-spinner";
 import { UaiStepOrientation, UaiStepSize } from "./components/uai-step/uai-step";
 import { UaiStepperSize } from "./components/uai-stepper/uai-stepper";
 import { UaiSwitchSize } from "./components/uai-switch/uai-switch";
@@ -227,6 +229,7 @@ export { UaiBannerAlign, UaiBannerButtonClose, UaiBannerContext, UaiBannerVarian
 export { UaiBarChartFormat, UaiBarChartItem, UaiBarChartLanguage } from "./components/uai-bar-chart/uai-bar-chart";
 export { UaiBreadcrumbEditDetail, UaiBreadcrumbItem, UaiBreadcrumbLabels, UaiBreadcrumbLanguage } from "./components/uai-breadcrumb/uai-breadcrumb";
 export { UaiButtonColor, UaiButtonDirection, UaiButtonIconTheme, UaiButtonIconType, UaiButtonJustifyContent, UaiButtonPosition, UaiButtonSize, UaiButtonType, UaiButtonVariant } from "./components/uai-button/uai-button";
+export { UaiSpinnerColor, UaiSpinnerVariant } from "./components/uai-spinner/uai-spinner";
 export { UaiButtonColor as UaiButtonColor1, UaiButtonDirection as UaiButtonDirection1, UaiButtonSize as UaiButtonSize1 } from "./components/uai-button/uai-button";
 export { UaiButtonGroupSelectedDetail } from "./components/uai-button-group/uai-button-group";
 export { UaiCardHeadingTag, UaiCardSize } from "./components/uai-card/uai-card";
@@ -271,6 +274,7 @@ export { UaiSelectChipsChange, UaiSelectChipsChipsChange, UaiSelectChipsLanguage
 export { UaiSkeletonShape } from "./components/uai-skeleton/uai-skeleton";
 export { UaiSliderChangeDetail, UaiSliderLanguage, UaiSliderStepOption, UaiSliderType, UaiSliderValue } from "./components/uai-slider/uai-slider-interface";
 export { UaiSparklineLanguage, UaiSparklineVariant } from "./components/uai-sparkline/uai-sparkline";
+export { UaiSpinnerColor as UaiSpinnerColor1, UaiSpinnerLanguage, UaiSpinnerShape, UaiSpinnerSize, UaiSpinnerVariant as UaiSpinnerVariant1 } from "./components/uai-spinner/uai-spinner";
 export { UaiStepOrientation, UaiStepSize } from "./components/uai-step/uai-step";
 export { UaiStepperSize } from "./components/uai-stepper/uai-stepper";
 export { UaiSwitchSize } from "./components/uai-switch/uai-switch";
@@ -2460,6 +2464,9 @@ export namespace Components {
          */
         "dataTest"?: string;
     }
+    /**
+     * @deprecated Use uai-spinner with UaiThemeProvider for tokenized styling.
+     */
     interface BdsLoadingSpinner {
         /**
           * Color, Entered as one of the color. Can be one of: 'default', 'white'.
@@ -4696,11 +4703,11 @@ export namespace Components {
         /**
           * @deprecated The spinner follows the button variant and color. This prop has no effect.
          */
-        "bdsLoadingColor"?: colorsVariants;
+        "bdsLoadingColor"?: UaiSpinnerColor;
         /**
           * @deprecated The spinner follows the button variant and color. This prop has no effect.
          */
-        "bdsLoadingVariant"?: LoadingSpinnerVariant;
+        "bdsLoadingVariant"?: UaiSpinnerVariant;
         /**
           * If true, the button takes the full width of its container.
           * @default false
@@ -8492,6 +8499,53 @@ export namespace Components {
         "variant"?: UaiSparklineVariant;
     }
     /**
+     * Loading indicator for a wait of unknown length. Replaces bds-loading-spinner with the same props, drawn in SVG
+     * with UAI tokens. Use it inline next to a text, inside a button or badge, or centered in an area that is loading;
+     * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) or for
+     * the layout of content that is loading (use uai-skeleton).
+     */
+    interface UaiSpinner {
+        /**
+          * Color: 'main' (content/primary, default), 'light' (action/primary/foreground, on a primary action), 'content' (content/inverse, on surface/inverse), 'positive' (feedback/success), 'negative' (feedback/error) or 'current' (the text color around it). Use 'current' inside buttons, badges and links; pair the others with the surface they name; avoid status colors without a text that says the status.
+          * @default 'main'
+         */
+        "color"?: UaiSpinnerColor1;
+        /**
+          * Value of the data-test attribute of the status element. Use in automated tests; avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * If true, the spinner is hidden from screen readers (no status role and no label). Use it when the parent already says it is loading, such as a button with aria-busy or a visible "Salvando" text; avoid it when the spinner is the only sign of the wait.
+          * @default false
+         */
+        "decorative": boolean;
+        /**
+          * Accessible name announced by screen readers. Defaults to "Carregando", "Loading" or "Cargando" by language. Use what is loading ("Carregando pedidos"); pair with language; avoid it with decorative.
+         */
+        "label"?: string;
+        /**
+          * Language of the default label: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair with label to change the text; avoid other values, which fall back to 'pt_BR'.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiSpinnerLanguage;
+        /**
+          * Drawing: 'lines' (default, eight strokes) or 'ring' (an arc, the bds-loading-spinner look). Use 'ring' inside buttons and where a component already shows rings; pair 'ring' with --uai-spinner-track to show the full circle; avoid mixing both drawings on the same screen.
+          * @default 'lines'
+         */
+        "shape"?: UaiSpinnerShape;
+        /**
+          * Size: 'extra-small' (sizing/sm), 'small' (sizing/xl) or 'standard' (sizing/4xl, default, as in bds-loading-spinner). Use 'extra-small' inline with text and in controls, 'standard' for an area that is loading; pair with --uai-spinner-size to follow the size of an icon; avoid other values, which fall back to 'standard'.
+          * @default 'standard'
+         */
+        "size"?: UaiSpinnerSize;
+        /**
+          * @deprecated Kept from bds-loading-spinner, where it never changed the drawing. Use color.
+          * @default 'primary'
+         */
+        "variant"?: UaiSpinnerVariant1;
+    }
+    /**
      * One stage of a UaiStepper, with a numbered marker, a title and an optional description.
      * Use inside uai-stepper, which sets its orientation, number and position; avoid it outside a stepper.
      */
@@ -10848,6 +10902,9 @@ declare global {
         prototype: HTMLBdsLoadingPageElement;
         new (): HTMLBdsLoadingPageElement;
     };
+    /**
+     * @deprecated Use uai-spinner with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsLoadingSpinnerElement extends Components.BdsLoadingSpinner, HTMLStencilElement {
     }
     var HTMLBdsLoadingSpinnerElement: {
@@ -12796,6 +12853,18 @@ declare global {
         prototype: HTMLUaiSparklineElement;
         new (): HTMLUaiSparklineElement;
     };
+    /**
+     * Loading indicator for a wait of unknown length. Replaces bds-loading-spinner with the same props, drawn in SVG
+     * with UAI tokens. Use it inline next to a text, inside a button or badge, or centered in an area that is loading;
+     * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) or for
+     * the layout of content that is loading (use uai-skeleton).
+     */
+    interface HTMLUaiSpinnerElement extends Components.UaiSpinner, HTMLStencilElement {
+    }
+    var HTMLUaiSpinnerElement: {
+        prototype: HTMLUaiSpinnerElement;
+        new (): HTMLUaiSpinnerElement;
+    };
     interface HTMLUaiStepElementEventMap {
         "uaiStepSelect": number;
     }
@@ -13307,6 +13376,7 @@ declare global {
         "uai-skeleton": HTMLUaiSkeletonElement;
         "uai-slider": HTMLUaiSliderElement;
         "uai-sparkline": HTMLUaiSparklineElement;
+        "uai-spinner": HTMLUaiSpinnerElement;
         "uai-step": HTMLUaiStepElement;
         "uai-stepper": HTMLUaiStepperElement;
         "uai-switch": HTMLUaiSwitchElement;
@@ -15735,6 +15805,9 @@ declare namespace LocalJSX {
          */
         "dataTest"?: string;
     }
+    /**
+     * @deprecated Use uai-spinner with UaiThemeProvider for tokenized styling.
+     */
     interface BdsLoadingSpinner {
         /**
           * Color, Entered as one of the color. Can be one of: 'default', 'white'.
@@ -18033,11 +18106,11 @@ declare namespace LocalJSX {
         /**
           * @deprecated The spinner follows the button variant and color. This prop has no effect.
          */
-        "bdsLoadingColor"?: colorsVariants;
+        "bdsLoadingColor"?: UaiSpinnerColor;
         /**
           * @deprecated The spinner follows the button variant and color. This prop has no effect.
          */
-        "bdsLoadingVariant"?: LoadingSpinnerVariant;
+        "bdsLoadingVariant"?: UaiSpinnerVariant;
         /**
           * If true, the button takes the full width of its container.
           * @default false
@@ -21933,6 +22006,53 @@ declare namespace LocalJSX {
         "variant"?: UaiSparklineVariant;
     }
     /**
+     * Loading indicator for a wait of unknown length. Replaces bds-loading-spinner with the same props, drawn in SVG
+     * with UAI tokens. Use it inline next to a text, inside a button or badge, or centered in an area that is loading;
+     * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) or for
+     * the layout of content that is loading (use uai-skeleton).
+     */
+    interface UaiSpinner {
+        /**
+          * Color: 'main' (content/primary, default), 'light' (action/primary/foreground, on a primary action), 'content' (content/inverse, on surface/inverse), 'positive' (feedback/success), 'negative' (feedback/error) or 'current' (the text color around it). Use 'current' inside buttons, badges and links; pair the others with the surface they name; avoid status colors without a text that says the status.
+          * @default 'main'
+         */
+        "color"?: UaiSpinnerColor1;
+        /**
+          * Value of the data-test attribute of the status element. Use in automated tests; avoid styling by it.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * If true, the spinner is hidden from screen readers (no status role and no label). Use it when the parent already says it is loading, such as a button with aria-busy or a visible "Salvando" text; avoid it when the spinner is the only sign of the wait.
+          * @default false
+         */
+        "decorative"?: boolean;
+        /**
+          * Accessible name announced by screen readers. Defaults to "Carregando", "Loading" or "Cargando" by language. Use what is loading ("Carregando pedidos"); pair with language; avoid it with decorative.
+         */
+        "label"?: string;
+        /**
+          * Language of the default label: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair with label to change the text; avoid other values, which fall back to 'pt_BR'.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiSpinnerLanguage;
+        /**
+          * Drawing: 'lines' (default, eight strokes) or 'ring' (an arc, the bds-loading-spinner look). Use 'ring' inside buttons and where a component already shows rings; pair 'ring' with --uai-spinner-track to show the full circle; avoid mixing both drawings on the same screen.
+          * @default 'lines'
+         */
+        "shape"?: UaiSpinnerShape;
+        /**
+          * Size: 'extra-small' (sizing/sm), 'small' (sizing/xl) or 'standard' (sizing/4xl, default, as in bds-loading-spinner). Use 'extra-small' inline with text and in controls, 'standard' for an area that is loading; pair with --uai-spinner-size to follow the size of an icon; avoid other values, which fall back to 'standard'.
+          * @default 'standard'
+         */
+        "size"?: UaiSpinnerSize;
+        /**
+          * @deprecated Kept from bds-loading-spinner, where it never changed the drawing. Use color.
+          * @default 'primary'
+         */
+        "variant"?: UaiSpinnerVariant1;
+    }
+    /**
      * One stage of a UaiStepper, with a numbered marker, a title and an optional description.
      * Use inside uai-stepper, which sets its orientation, number and position; avoid it outside a stepper.
      */
@@ -24017,8 +24137,8 @@ declare namespace LocalJSX {
         "typeIcon": UaiButtonIconType;
         "loading": boolean;
         "bdsLoading": boolean;
-        "bdsLoadingVariant": LoadingSpinnerVariant;
-        "bdsLoadingColor": colorsVariants;
+        "bdsLoadingVariant": UaiSpinnerVariant;
+        "bdsLoadingColor": UaiSpinnerColor;
         "ariaLabel": string;
         "ariaExpanded": 'true' | 'false';
         "ariaHaspopup": 'true' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog';
@@ -24745,6 +24865,16 @@ declare namespace LocalJSX {
         "language": UaiSparklineLanguage;
         "dataTest": string;
     }
+    interface UaiSpinnerAttributes {
+        "variant": UaiSpinnerVariant;
+        "size": UaiSpinnerSize;
+        "color": UaiSpinnerColor;
+        "shape": UaiSpinnerShape;
+        "label": string;
+        "language": UaiSpinnerLanguage;
+        "decorative": boolean;
+        "dataTest": string;
+    }
     interface UaiStepAttributes {
         "heading": string;
         "description": string;
@@ -25133,6 +25263,7 @@ declare namespace LocalJSX {
         "uai-skeleton": Omit<UaiSkeleton, keyof UaiSkeletonAttributes> & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes]?: UaiSkeleton[K] } & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes as `attr:${K}`]?: UaiSkeletonAttributes[K] } & { [K in keyof UaiSkeleton & keyof UaiSkeletonAttributes as `prop:${K}`]?: UaiSkeleton[K] };
         "uai-slider": Omit<UaiSlider, keyof UaiSliderAttributes> & { [K in keyof UaiSlider & keyof UaiSliderAttributes]?: UaiSlider[K] } & { [K in keyof UaiSlider & keyof UaiSliderAttributes as `attr:${K}`]?: UaiSliderAttributes[K] } & { [K in keyof UaiSlider & keyof UaiSliderAttributes as `prop:${K}`]?: UaiSlider[K] };
         "uai-sparkline": Omit<UaiSparkline, keyof UaiSparklineAttributes> & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes]?: UaiSparkline[K] } & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes as `attr:${K}`]?: UaiSparklineAttributes[K] } & { [K in keyof UaiSparkline & keyof UaiSparklineAttributes as `prop:${K}`]?: UaiSparkline[K] };
+        "uai-spinner": Omit<UaiSpinner, keyof UaiSpinnerAttributes> & { [K in keyof UaiSpinner & keyof UaiSpinnerAttributes]?: UaiSpinner[K] } & { [K in keyof UaiSpinner & keyof UaiSpinnerAttributes as `attr:${K}`]?: UaiSpinnerAttributes[K] } & { [K in keyof UaiSpinner & keyof UaiSpinnerAttributes as `prop:${K}`]?: UaiSpinner[K] };
         "uai-step": Omit<UaiStep, keyof UaiStepAttributes> & { [K in keyof UaiStep & keyof UaiStepAttributes]?: UaiStep[K] } & { [K in keyof UaiStep & keyof UaiStepAttributes as `attr:${K}`]?: UaiStepAttributes[K] } & { [K in keyof UaiStep & keyof UaiStepAttributes as `prop:${K}`]?: UaiStep[K] };
         "uai-stepper": Omit<UaiStepper, keyof UaiStepperAttributes> & { [K in keyof UaiStepper & keyof UaiStepperAttributes]?: UaiStepper[K] } & { [K in keyof UaiStepper & keyof UaiStepperAttributes as `attr:${K}`]?: UaiStepperAttributes[K] } & { [K in keyof UaiStepper & keyof UaiStepperAttributes as `prop:${K}`]?: UaiStepper[K] };
         "uai-switch": Omit<UaiSwitch, keyof UaiSwitchAttributes> & { [K in keyof UaiSwitch & keyof UaiSwitchAttributes]?: UaiSwitch[K] } & { [K in keyof UaiSwitch & keyof UaiSwitchAttributes as `attr:${K}`]?: UaiSwitchAttributes[K] } & { [K in keyof UaiSwitch & keyof UaiSwitchAttributes as `prop:${K}`]?: UaiSwitch[K] };
@@ -25332,6 +25463,9 @@ declare module "@stencil/core" {
             "bds-list-item-content": LocalJSX.IntrinsicElements["bds-list-item-content"] & JSXBase.HTMLAttributes<HTMLBdsListItemContentElement>;
             "bds-loading-bar": LocalJSX.IntrinsicElements["bds-loading-bar"] & JSXBase.HTMLAttributes<HTMLBdsLoadingBarElement>;
             "bds-loading-page": LocalJSX.IntrinsicElements["bds-loading-page"] & JSXBase.HTMLAttributes<HTMLBdsLoadingPageElement>;
+            /**
+             * @deprecated Use uai-spinner with UaiThemeProvider for tokenized styling.
+             */
             "bds-loading-spinner": LocalJSX.IntrinsicElements["bds-loading-spinner"] & JSXBase.HTMLAttributes<HTMLBdsLoadingSpinnerElement>;
             "bds-menu": LocalJSX.IntrinsicElements["bds-menu"] & JSXBase.HTMLAttributes<HTMLBdsMenuElement>;
             "bds-menu-action": LocalJSX.IntrinsicElements["bds-menu-action"] & JSXBase.HTMLAttributes<HTMLBdsMenuActionElement>;
@@ -25912,6 +26046,13 @@ declare module "@stencil/core" {
              * avoid using color alone to communicate positive or negative status.
              */
             "uai-sparkline": LocalJSX.IntrinsicElements["uai-sparkline"] & JSXBase.HTMLAttributes<HTMLUaiSparklineElement>;
+            /**
+             * Loading indicator for a wait of unknown length. Replaces bds-loading-spinner with the same props, drawn in SVG
+             * with UAI tokens. Use it inline next to a text, inside a button or badge, or centered in an area that is loading;
+             * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) or for
+             * the layout of content that is loading (use uai-skeleton).
+             */
+            "uai-spinner": LocalJSX.IntrinsicElements["uai-spinner"] & JSXBase.HTMLAttributes<HTMLUaiSpinnerElement>;
             /**
              * One stage of a UaiStepper, with a numbered marker, a title and an optional description.
              * Use inside uai-stepper, which sets its orientation, number and position; avoid it outside a stepper.

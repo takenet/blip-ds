@@ -113,7 +113,7 @@ describe('uai-button e2e', () => {
       }
     });
 
-    it('removes transitions and stops the spinner with reduced motion', async () => {
+    it('removes transitions and slows the spinner down with reduced motion', async () => {
       const page = await newE2EPage({
         html: withTheme('<uai-button id="button" loading>Save</uai-button>'),
       });
@@ -122,13 +122,15 @@ describe('uai-button e2e', () => {
       const style = await page.evaluate(() => {
         const button = document.querySelector('#button').shadowRoot.querySelector('button');
         const spinner = document.querySelector('#button').shadowRoot.querySelector('.button__spinner');
+        const drawing = spinner.shadowRoot.querySelector('svg');
         return {
           transition: getComputedStyle(button).transition,
-          animationName: getComputedStyle(spinner).animationName,
+          animationDuration: getComputedStyle(drawing).animationDuration,
+          size: getComputedStyle(drawing).width,
         };
       });
 
-      expect(style).toEqual({ transition: 'none', animationName: 'none' });
+      expect(style).toEqual({ transition: 'none', animationDuration: '3.2s', size: '24px' });
     });
   });
 
@@ -236,24 +238,27 @@ describe('uai-button e2e', () => {
     it.each([
       ['light', '#047857', '#ffffff', 'rgb(4, 120, 87)', 'rgb(255, 255, 255)'],
       ['dark', '#35de90', '#181a1b', 'rgb(53, 222, 144)', 'rgb(24, 26, 27)'],
-    ])('uses the positive action pair in %s without changing feedback-based outline/text', async (theme, bg, fg, background, foreground) => {
-      const page = await newE2EPage({
-        html: withTheme(
-          `<style>uai-button { --uai-action-positive: ${bg}; --uai-action-positive-foreground: ${fg}; --uai-feedback-success: #10b981; }</style>
+    ])(
+      'uses the positive action pair in %s without changing feedback-based outline/text',
+      async (theme, bg, fg, background, foreground) => {
+        const page = await newE2EPage({
+          html: withTheme(
+            `<style>uai-button { --uai-action-positive: ${bg}; --uai-action-positive-foreground: ${fg}; --uai-feedback-success: #10b981; }</style>
           <uai-button id="solid" color="positive">Save</uai-button>
           <uai-button id="outline" variant="outline" color="positive">Save</uai-button>
           <uai-button id="text" variant="text" color="positive">Save</uai-button>`,
-          theme,
-        ),
-      });
+            theme,
+          ),
+        });
 
-      expect(await buttonStyle(page, '#solid', ['background-color', 'color'])).toEqual({
-        'background-color': background,
-        color: foreground,
-      });
-      expect((await buttonStyle(page, '#outline', ['color']))['color']).toBe('rgb(16, 185, 129)');
-      expect((await buttonStyle(page, '#text', ['color']))['color']).toBe('rgb(16, 185, 129)');
-    });
+        expect(await buttonStyle(page, '#solid', ['background-color', 'color'])).toEqual({
+          'background-color': background,
+          color: foreground,
+        });
+        expect((await buttonStyle(page, '#outline', ['color']))['color']).toBe('rgb(16, 185, 129)');
+        expect((await buttonStyle(page, '#text', ['color']))['color']).toBe('rgb(16, 185, 129)');
+      },
+    );
 
     it('dims a disabled button', async () => {
       const page = await newE2EPage({ html: withTheme(`<uai-button disabled>Save</uai-button>`) });
@@ -264,32 +269,35 @@ describe('uai-button e2e', () => {
   });
 
   describe('control border', () => {
-    it.each(['light', 'dark'])('outline content uses the same border as uai-input at rest and on hover (%s)', async (theme) => {
-      const page = await newE2EPage({
-        html: withTheme(
-          '<uai-input label="Buscar"></uai-input><uai-button variant="outline" color="content">Filtros</uai-button>',
-          theme,
-        ),
-      });
-      // Reduced motion removes the border transition, so hover colors can be read right away.
-      await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-      const borders = () =>
-        page.evaluate(() => {
-          const input = document.querySelector('uai-input').shadowRoot.querySelector('.input__control');
-          const button = document.querySelector('uai-button').shadowRoot.querySelector('button');
-          return { input: getComputedStyle(input).borderTopColor, button: getComputedStyle(button).borderTopColor };
+    it.each(['light', 'dark'])(
+      'outline content uses the same border as uai-input at rest and on hover (%s)',
+      async (theme) => {
+        const page = await newE2EPage({
+          html: withTheme(
+            '<uai-input label="Buscar"></uai-input><uai-button variant="outline" color="content">Filtros</uai-button>',
+            theme,
+          ),
         });
+        // Reduced motion removes the border transition, so hover colors can be read right away.
+        await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+        const borders = () =>
+          page.evaluate(() => {
+            const input = document.querySelector('uai-input').shadowRoot.querySelector('.input__control');
+            const button = document.querySelector('uai-button').shadowRoot.querySelector('button');
+            return { input: getComputedStyle(input).borderTopColor, button: getComputedStyle(button).borderTopColor };
+          });
 
-      const rest = await borders();
-      expect(rest.button).toBe(rest.input);
+        const rest = await borders();
+        expect(rest.button).toBe(rest.input);
 
-      await (await page.find('uai-input >>> .input__control')).hover();
-      const inputHover = (await borders()).input;
-      await (await page.find('uai-button >>> button')).hover();
-      const buttonHover = (await borders()).button;
-      expect(buttonHover).toBe(inputHover);
-      expect(buttonHover).not.toBe(rest.button);
-    });
+        await (await page.find('uai-input >>> .input__control')).hover();
+        const inputHover = (await borders()).input;
+        await (await page.find('uai-button >>> button')).hover();
+        const buttonHover = (await borders()).button;
+        expect(buttonHover).toBe(inputHover);
+        expect(buttonHover).not.toBe(rest.button);
+      },
+    );
   });
 
   describe('legacy bds-button values', () => {

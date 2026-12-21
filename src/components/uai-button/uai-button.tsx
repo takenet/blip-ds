@@ -1,5 +1,5 @@
 import { Component, Element, Event, EventEmitter, Host, Method, Prop, State, Watch, h } from '@stencil/core';
-import { colorsVariants, LoadingSpinnerVariant } from '../loading-spinner/loading-spinner';
+import { UaiSpinnerColor, UaiSpinnerVariant } from '../uai-spinner/uai-spinner';
 import { IconSize } from '../icon/icon-interface';
 import { isUaiIcon } from '../../globals/uai-icons';
 import { warnDeprecated, warnDeprecatedValue, warnLegacyValue, warnOnce } from '../../utils/deprecation';
@@ -205,12 +205,12 @@ export class UaiButton {
   /**
    * @deprecated The spinner follows the button variant and color. This prop has no effect.
    */
-  @Prop() bdsLoadingVariant?: LoadingSpinnerVariant;
+  @Prop() bdsLoadingVariant?: UaiSpinnerVariant;
 
   /**
    * @deprecated The spinner follows the button variant and color. This prop has no effect.
    */
-  @Prop() bdsLoadingColor?: colorsVariants;
+  @Prop() bdsLoadingColor?: UaiSpinnerColor;
 
   /**
    * Accessible name of the button. Required when the button has no visible label.
@@ -450,7 +450,7 @@ export class UaiButton {
     }
 
     const left = loading ? (
-      <span class="button__spinner" aria-hidden="true"></span>
+      <uai-spinner class="button__spinner" shape="ring" color="current" size="extra-small" decorative />
     ) : leftIconName ? (
       this.renderIcon(leftIconName, size, 'left')
     ) : null;

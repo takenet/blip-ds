@@ -221,7 +221,7 @@ export class UaiActionBar {
 
               {this.saving && (
                 <span class="action-bar__saving">
-                  <span class="action-bar__spinner" aria-hidden="true"></span>
+                  <uai-spinner shape="ring" size="extra-small" decorative />
                   <span>{this.savingText}</span>
                 </span>
               )}

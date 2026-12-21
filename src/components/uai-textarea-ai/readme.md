@@ -77,6 +77,7 @@ Type: `Promise<void>`
 ```mermaid
 graph TD;
   uai-textarea-ai --> uai-icon-button
+  uai-icon-button --> uai-spinner
   uai-icon-button --> uai-icon
   style uai-textarea-ai fill:#f9f,stroke:#333,stroke-width:4px
 ```

@@ -173,6 +173,7 @@ import { UaiSelect as UaiSelectElement } from "blip-ds/dist/components/uai-selec
 import { UaiSkeleton as UaiSkeletonElement } from "blip-ds/dist/components/uai-skeleton.js";
 import { UaiSlider as UaiSliderElement } from "blip-ds/dist/components/uai-slider.js";
 import { UaiSparkline as UaiSparklineElement } from "blip-ds/dist/components/uai-sparkline.js";
+import { UaiSpinner as UaiSpinnerElement } from "blip-ds/dist/components/uai-spinner.js";
 import { UaiStep as UaiStepElement } from "blip-ds/dist/components/uai-step.js";
 import { UaiStepper as UaiStepperElement } from "blip-ds/dist/components/uai-stepper.js";
 import { UaiSwitch as UaiSwitchElement } from "blip-ds/dist/components/uai-switch.js";
@@ -1069,6 +1070,8 @@ export type UaiSliderEvents = {
 export declare const UaiSlider: StencilReactComponent<UaiSliderElement, UaiSliderEvents, Components.UaiSlider>;
 export type UaiSparklineEvents = NonNullable<unknown>;
 export declare const UaiSparkline: StencilReactComponent<UaiSparklineElement, UaiSparklineEvents, Components.UaiSparkline>;
+export type UaiSpinnerEvents = NonNullable<unknown>;
+export declare const UaiSpinner: StencilReactComponent<UaiSpinnerElement, UaiSpinnerEvents, Components.UaiSpinner>;
 export type UaiStepEvents = {
     onUaiStepSelect: EventName<UaiStepCustomEvent<number>>;
 };
