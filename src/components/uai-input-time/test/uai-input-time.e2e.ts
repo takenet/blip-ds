@@ -95,6 +95,21 @@ describe('uai-input-time e2e', () => {
     expect(await page.$eval('uai-input-time', (el) => el.shadowRoot.activeElement?.tagName)).toBe('INPUT');
   });
 
+  it('confirms the typed time with Enter while the panel is open', async () => {
+    const page = await setup(`<uai-input-time label="Retorno"></uai-input-time>`);
+    await page.click('uai-input-time >>> input');
+    await page.waitForChanges();
+    expect(await isOpen(page)).toBe(true);
+
+    await page.keyboard.type('1437');
+    await page.keyboard.press('Enter');
+    await page.waitForChanges();
+
+    expect(await page.$eval('uai-input-time', (el: any) => el.value)).toBe('14:37');
+    expect(await page.$eval('uai-input-time', (el) => el.shadowRoot.querySelector('input').value)).toBe('14:37');
+    expect(await isOpen(page)).toBe(false);
+  });
+
   it('closes on a click outside', async () => {
     const page = await setup(`<uai-input-time label="Retorno"></uai-input-time><p id="outside">Fora</p>`);
     await page.click('uai-input-time >>> input');
