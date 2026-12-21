@@ -13,7 +13,13 @@ Campo para escolher uma opção de uma lista. Mostra o rótulo da opção escolh
 
 ## Opções
 
-Passe `options` como array de `{ value, label, icon?, disabled? }`, ou escreva `uai-select-option` como filhos. Se houver os dois, vale `options`. Strings JSON não são mais aceitas.
+Passe `options` como array de `{ value, label, icon?, disabled? }`, ou escreva `uai-select-option` como filhos. Se houver os dois, vale `options`. Em HTML, `options` também aceita um array em JSON, como no `bds-select`, no `uai-select-chips` e no `uai-autocomplete`:
+
+```html
+<uai-select label="Número" options='[{"value":"1","label":"Um"},{"value":"2","label":"Dois"}]'></uai-select>
+```
+
+Um JSON inválido avisa no console (`[uai-select] options must be an array or a JSON array…`) e o campo usa os filhos `uai-select-option`, se houver.
 
 <Canvas of={SelectStories.DeclarativeOptions} />
 
@@ -39,7 +45,7 @@ Passe `options` como array de `{ value, label, icon?, disabled? }`, ou escreva `
 
 | `bds-select` | `uai-select` |
 | --- | --- |
-| `options` (string JSON ou array) | `options` só como array, ou `uai-select-option` filhos |
+| `options` (string JSON ou array) | `options` (string JSON ou array), ou `uai-select-option` filhos |
 | `bdsChange` | `uaiChange` com `{ value, label }` |
 | `bdsCancel`, `bdsFocus`, `bdsBlur` | `uaiCancel`, `uaiFocus`, `uaiBlur` |
 | `optionsPosition` | automático: abre para o lado com espaço |
