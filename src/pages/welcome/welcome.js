@@ -92,10 +92,10 @@ export const Welcome = () => {
       await Promise.all(
         PACKAGES_CONFIG.map(async ({ name, preferredTag }) => {
           try {
-            const response = await fetch(`https://registry.npmjs.org/-/package/${name}/dist-tags`);
+            const response = await fetch(`https://data.jsdelivr.com/v1/packages/npm/${name}`);
             if (!response.ok) return;
-            const tags = await response.json();
-            next[name] = resolveDistTagVersion(tags, preferredTag);
+            const payload = await response.json();
+            next[name] = resolveDistTagVersion(payload && payload.tags, preferredTag);
           } catch (_) {
             // Fallback handled below
           }
