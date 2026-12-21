@@ -544,6 +544,8 @@ export class UaiTextarea {
     try {
       return new RegExp(`^(?:${this.pattern})$`).test(this.nativeTextarea.value);
     } catch (error) {
+      // The lib (es2017) has no Error cause; the message carries the original error.
+      // eslint-disable-next-line preserve-caught-error
       throw new Error(`[${TAG}] Invalid pattern "${this.pattern}": ${String(error)}`);
     }
   }

@@ -57,7 +57,7 @@ export class UaiPaper implements ComponentInterface {
   }
 
   componentWillLoad() {
-    this.border === true ? (this.hasBorder = false) : (this.hasBorder = true);
+    this.hasBorder = this.border !== true;
   }
 
   render() {

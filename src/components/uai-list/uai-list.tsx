@@ -56,11 +56,11 @@ export class UaiList {
   @Event() uaiClickActionsButton!: EventEmitter<UaiListActionButtonDetail>;
 
   componentWillLoad() {
-    this.data && this.dataChanged();
+    if (this.data) this.dataChanged();
   }
 
   componentWillRender() {
-    this.data && this.updateData();
+    if (this.data) this.updateData();
     if (!this.data) {
       this.setItemListElement();
     }
