@@ -12,7 +12,7 @@
   <a href="https://www.npmjs.com/package/blip-ds/v/rc"><img src="https://img.shields.io/npm/v/blip-ds/rc?label=blip-ds%20%40rc&color=0080ff" alt="blip-ds rc version" /></a>
   <a href="https://www.npmjs.com/package/blip-ds-react/v/rc"><img src="https://img.shields.io/npm/v/blip-ds-react/rc?label=blip-ds-react%20%40rc&color=0080ff" alt="blip-ds-react rc version" /></a>
   <a href="https://www.npmjs.com/package/blip-tokens"><img src="https://img.shields.io/npm/v/blip-tokens?label=blip-tokens&color=0080ff" alt="blip-tokens version" /></a>
-  <a href="https://github.com/takenet/blip-ds/blob/v2/LICENSE"><img src="https://img.shields.io/badge/license-ISC-blue" alt="ISC License" /></a>
+  <a href="https://github.com/takenet/blip-ds/blob/v2/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
 </p>
 
 <p align="center">
@@ -189,4 +189,4 @@ Contributions are welcome! Please see the [Contributing Guide](CONTRIBUTING.md) 
 
 ## License
 
-`blip-ds` is licensed under the [ISC License](https://opensource.org/licenses/ISC).
+`blip-ds` is licensed under the [MIT License](./LICENSE).
