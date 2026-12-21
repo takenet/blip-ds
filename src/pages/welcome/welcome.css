@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
 
 .welcome__container {
+  background-color: #0e72f6;
   background-repeat: no-repeat;
   background-position: center center;
   background-attachment: fixed;

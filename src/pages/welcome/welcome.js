@@ -138,7 +138,7 @@ export const Welcome = () => {
     <div
       className="welcome__container"
       style={{
-        backgroundImage: `url(${bg})`,
+        backgroundImage: `url(${bg}), radial-gradient(circle at 92% 18%, #a6dbff 0%, #3799ff 38%, #0a68ef 82%, #0657d8 100%)`,
       }}
     >
       {/* Animated Background Pulse Shapes + Aligned AI Message Cards */}
