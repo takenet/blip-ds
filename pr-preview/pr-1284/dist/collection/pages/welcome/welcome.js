@@ -63,42 +63,36 @@ export const Welcome = () => {
       <div className="welcome__pulse-layer" aria-hidden="true">
         <svg
           className="welcome__pulse-svg"
-          viewBox="0 0 1599 1537"
+          viewBox="0 0 1437 1279"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMaxYMid slice"
+          preserveAspectRatio="xMaxYMax slice"
         >
           <defs>
-            <filter id="welcomePulseBlur" x="850" y="283" width="1308" height="1357" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-              <feGaussianBlur stdDeviation="80" />
-            </filter>
-            <linearGradient id="welcomePulseGrad1" x1="598.155" y1="658.307" x2="2413.48" y2="1273.91" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#0080FF" />
-              <stop offset="0.2" stopColor="#0080FF" stopOpacity="0.3" />
-              <stop offset="0.4" stopColor="#0080FF" stopOpacity="0" />
+            <linearGradient id="welcomePulseGradOuter" x1="2912.79" y1="1279" x2="-38.3354" y2="1279" gradientUnits="userSpaceOnUse">
+              <stop offset="0.6" stopColor="#0080FF" stopOpacity="0" />
+              <stop offset="0.9" stopColor="#0080FF" stopOpacity="0.4" />
+              <stop offset="1" stopColor="#0080FF" />
             </linearGradient>
-            <linearGradient id="welcomePulseGrad2" x1="305.141" y1="561.806" x2="2696.75" y2="1383.22" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#0080FF" />
-              <stop offset="0.2" stopColor="#0080FF" stopOpacity="0.3" />
-              <stop offset="0.35" stopColor="#0080FF" stopOpacity="0" />
+            <linearGradient id="welcomePulseGradMiddle" x1="2506.73" y1="1279" x2="363.328" y2="1279" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#0080FF" stopOpacity="0" />
+              <stop offset="0.9" stopColor="#0080FF" stopOpacity="0.4" />
+              <stop offset="1" stopColor="#0080FF" />
             </linearGradient>
-            <linearGradient id="welcomePulseGrad3" x1="0" y1="480.045" x2="2974.07" y2="1542.16" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#0080FF" />
-              <stop offset="0.1" stopColor="#0080FF" stopOpacity="0.3" />
-              <stop offset="0.25" stopColor="#0080FF" stopOpacity="0" />
+            <linearGradient id="welcomePulseGradInner" x1="2100.61" y1="1279" x2="769.447" y2="1279" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#0080FF" stopOpacity="0" />
+              <stop offset="0.9" stopColor="#0080FF" stopOpacity="0.4" />
+              <stop offset="1" stopColor="#0080FF" />
             </linearGradient>
           </defs>
-          <g className="welcome__pulse-shape welcome__pulse-shape--1" filter="url(#welcomePulseBlur)">
-            <path d="M1188.01 1192.79C1118.74 1093.94 1053.01 932.224 1080.82 811.227C1104.4 709.376 1177.49 641.515 1262.25 587.729C1489.94 443.292 1674.49 495.921 1816.43 723.365C1885.33 837.375 1955.49 966.47 1930.01 1105.45C1913.44 1195.92 1845.62 1271.35 1770.99 1320.58C1678.77 1381.41 1563.63 1435.12 1450.4 1411.22C1327.89 1385.37 1253.18 1290.89 1188.01 1192.79Z" fill="#00295B" fillOpacity="0.2" />
+          <g className="welcome__pulse-shape welcome__pulse-shape--1">
+            <path d="M2080.17 1278.8L2083.32 1279.18C2083.32 1695.5 1856.78 1854.77 1435.11 1854.77C1403.69 1854.77 1373.32 1853.89 1344.08 1852.07C1282.74 1848.29 1226.24 1840.45 1174.69 1828.14C1059.32 1800.65 968.728 1750.95 904.193 1674.86C826.645 1583.44 786.739 1453.9 786.739 1279.06C786.739 862.629 1013.05 703.23 1435.11 703.23C1857.17 703.23 2083.32 862.629 2083.32 1278.8H2080.17Z" fill="url(#welcomePulseGradInner)" fillOpacity="0.5" />
           </g>
           <g className="welcome__pulse-shape welcome__pulse-shape--2">
-            <path d="M995.476 1338.93C883.498 1179.12 777.248 917.7 822.253 722.079C860.407 557.411 978.612 447.682 1115.67 360.705C1483.89 127.134 1782.29 212.172 2011.76 579.842C2123.13 764.143 2236.54 972.831 2195.31 1197.53C2168.49 1343.78 2058.81 1465.75 1938.11 1545.37C1788.99 1643.73 1602.79 1730.59 1419.7 1691.99C1221.61 1650.22 1100.83 1497.49 995.476 1338.93Z" fill="url(#welcomePulseGrad1)" fillOpacity="0.6" />
+            <path d="M2473.82 1278.68L2478.89 1279.3C2478.89 1949.85 2114.12 2206.38 1435.16 2206.38C1384.56 2206.38 1335.67 2204.96 1288.59 2202.03C1189.82 2195.95 1098.85 2183.32 1015.84 2163.49C830.076 2119.22 684.206 2039.17 580.293 1916.61C455.428 1769.35 391.171 1560.71 391.171 1279.09C391.171 608.357 755.576 351.615 1435.16 351.615C2114.74 351.615 2478.89 608.356 2478.89 1278.68H2473.82Z" fill="url(#welcomePulseGradMiddle)" fillOpacity="0.5" />
           </g>
           <g className="welcome__pulse-shape welcome__pulse-shape--3">
-            <path d="M827.544 1456.62C680.17 1246.61 540.828 902.706 601.224 644.809C652.421 427.718 809.24 282.64 990.895 167.448C1478.91 -141.891 1873.16 -31.2081 2174.98 452.102C2321.44 694.385 2470.49 968.786 2414.96 1264.97C2378.83 1457.75 2233.24 1618.92 2073.26 1724.33C1875.6 1854.57 1628.96 1969.84 1386.99 1919.81C1125.21 1865.68 966.161 1665.03 827.544 1456.62Z" fill="url(#welcomePulseGrad2)" fillOpacity="0.6" />
-          </g>
-          <g className="welcome__pulse-shape welcome__pulse-shape--4">
-            <path d="M645.745 1585.82C463.01 1326.63 292.172 900.827 371.65 579.312C439.002 308.665 638.368 126.159 868.602 -19.5121C1487.12 -410.704 1981.99 -278.325 2355.52 318.669C2536.67 618.007 2720.66 957.25 2646.8 1326.32C2598.74 1566.53 2413.29 1768.89 2210.48 1902.12C1959.89 2066.71 1647.85 2213.34 1343.89 2154.35C1015.03 2090.54 817.478 1843.14 645.745 1585.82Z" fill="url(#welcomePulseGrad3)" fillOpacity="0.6" />
+            <path d="M2867.47 1278.55L2874.45 1279.41C2874.45 2204.2 2372.23 2558 1437.4 2558C1367.74 2558 1300.42 2556.04 1235.6 2552C1099.62 2543.61 974.356 2526.19 860.064 2498.84C604.303 2437.78 403.462 2327.38 260.391 2158.35C88.471 1955.27 0 1667.52 0 1279.12C0 354.085 501.727 0 1437.4 0C2373.08 0 2874.45 354.084 2874.45 1278.55H2867.47Z" fill="url(#welcomePulseGradOuter)" fillOpacity="0.4" />
           </g>
         </svg>
       </div>
