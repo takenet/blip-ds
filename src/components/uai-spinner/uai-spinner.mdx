@@ -75,7 +75,7 @@ Uma volta dura `duration/loop` com `easing/linear`. Com `prefers-reduced-motion:
 
 ## Acessibilidade
 
-- Tem papel `status` e um nome lido pelo leitor de tela: "Carregando", "Loading" ou "Cargando" conforme `language`, ou o texto de `label`. O desenho é decorativo (`aria-hidden`).
+- A região `status` aparece vazia e recebe o texto depois do primeiro quadro, para que leitores de tela percebam a atualização: "Carregando", "Loading" ou "Cargando" conforme `language`, ou o texto de `label`. O desenho é decorativo (`aria-hidden`).
 - Com `decorative`, nada é exposto ao leitor de tela. Use quando o pai já anuncia o carregamento, como um botão com `aria-busy` ou um texto visível.
 - Para anunciar o fim da espera ("Pedidos carregados"), use uma região viva da própria tela; o spinner só identifica o que está carregando.
 - Em alto contraste (`forced-colors: active`), o desenho usa a cor do texto do sistema.
@@ -106,4 +106,4 @@ Uma volta dura `duration/loop` com `easing/linear`. Com `prefers-reduced-motion:
 
 ## Design
 
-Ainda sem componente no UAI Core do Figma. O visual segue o Spinner do shadcn/ui (traços girando) e o anel dos botões UAI. A paridade com o Figma e o Code Connect ficam pendentes até o desenho no UAI Core.
+[UaiSpinner no Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5645-169). O Code Connect depende da publicação do componente.

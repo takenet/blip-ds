@@ -2,7 +2,14 @@ import { newSpecPage } from '@stencil/core/testing';
 import { resetDeprecationWarnings } from '../../../utils/deprecation';
 import { UaiSpinner } from '../uai-spinner';
 
-const render = (html: string) => newSpecPage({ components: [UaiSpinner], html });
+const nextAnnouncement = () =>
+  new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+const render = async (html: string) => {
+  const page = await newSpecPage({ components: [UaiSpinner], html });
+  await nextAnnouncement();
+  await page.waitForChanges();
+  return page;
+};
 const status = (page) => page.root.shadowRoot.querySelector('.spinner') as HTMLElement;
 
 describe('uai-spinner', () => {
@@ -14,6 +21,16 @@ describe('uai-spinner', () => {
   });
 
   afterEach(() => warn.mockRestore());
+
+  it('mounts an empty status before announcing the current label', async () => {
+    const page = await newSpecPage({ components: [UaiSpinner], html: '<uai-spinner></uai-spinner>' });
+    expect(status(page).getAttribute('role')).toBe('status');
+    expect(status(page).textContent).toBe('');
+    page.root.label = 'Carregando pedidos';
+    await nextAnnouncement();
+    await page.waitForChanges();
+    expect(status(page).textContent).toBe('Carregando pedidos');
+  });
 
   it('keeps the bds-loading-spinner defaults and announces "Carregando" as a status', async () => {
     const page = await render('<uai-spinner></uai-spinner>');

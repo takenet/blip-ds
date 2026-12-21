@@ -1,4 +1,4 @@
-import { Component, ComponentInterface, Element, Host, Prop, h } from '@stencil/core';
+import { Component, ComponentInterface, Element, Host, Prop, State, Watch, h } from '@stencil/core';
 import { warnDeprecated, warnLegacyValue } from '../../utils/deprecation';
 
 export type UaiSpinnerVariant = 'primary' | 'secondary' | 'tertiary' | 'ghost' | 'delete';
@@ -103,6 +103,44 @@ export class UaiSpinner implements ComponentInterface {
    */
   @Prop() dataTest?: string = null;
 
+  @State() private announce = false;
+  private frame?: number;
+
+  private cancelAnnouncement(): void {
+    if (this.frame !== undefined) cancelAnimationFrame(this.frame);
+    this.frame = undefined;
+    this.announce = false;
+  }
+
+  @Watch('decorative')
+  protected onDecorativeChange(): void {
+    this.cancelAnnouncement();
+  }
+
+  disconnectedCallback(): void {
+    this.cancelAnnouncement();
+  }
+
+  connectedCallback(): void {
+    if (this.el.shadowRoot?.querySelector('[role="status"]')) this.scheduleAnnouncement();
+  }
+
+  componentDidRender(): void {
+    this.scheduleAnnouncement();
+  }
+
+  private scheduleAnnouncement(): void {
+    if (this.decorative || this.announce || this.frame !== undefined || typeof requestAnimationFrame === 'undefined')
+      return;
+    // Let the empty status reach the accessibility tree before changing its contents.
+    this.frame = requestAnimationFrame(() => {
+      this.frame = requestAnimationFrame(() => {
+        this.frame = undefined;
+        this.announce = true;
+      });
+    });
+  }
+
   componentWillLoad(): void {
     if (this.variant && this.variant !== 'primary') warnDeprecated(TAG, 'variant', 'Use color.');
   }
@@ -141,7 +179,7 @@ export class UaiSpinner implements ComponentInterface {
       >
         <span class="spinner" part="spinner" role={this.decorative ? null : 'status'} data-test={this.dataTest}>
           {this.renderDrawing(shape)}
-          {!this.decorative && <span class="spinner__label">{this.labelText}</span>}
+          {!this.decorative && <span class="spinner__label">{this.announce ? this.labelText : ''}</span>}
         </span>
       </Host>
     );

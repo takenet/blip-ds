@@ -86,6 +86,9 @@ describe('uai-spinner e2e', () => {
     const page = await setup(
       '<uai-spinner label="Carregando pedidos"></uai-spinner><uai-spinner decorative></uai-spinner>',
     );
+    await page.waitForFunction(() =>
+      document.querySelector('uai-spinner').shadowRoot.textContent.includes('Carregando pedidos'),
+    );
     const snapshot = await page.accessibility.snapshot({ interestingOnly: true });
     const nodes = JSON.stringify(snapshot);
     expect(nodes).toContain('"role":"status"');
