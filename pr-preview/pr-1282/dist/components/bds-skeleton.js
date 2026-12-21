@@ -1,1 +1,0 @@
-import{S as o,d as p}from"./p-POZplNBW.js";const s=o,r=p;export{s as BdsSkeleton,r as defineCustomElement}

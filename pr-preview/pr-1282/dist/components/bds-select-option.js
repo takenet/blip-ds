@@ -1,1 +1,0 @@
-import{S as o,d as s}from"./p-nhVinlzH.js";const n=o,p=s;export{n as BdsSelectOption,p as defineCustomElement}

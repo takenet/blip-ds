@@ -1,1 +1,0 @@
-import{U as o,d as s}from"./p-eoeU4HyD.js";const e=o,p=s;export{e as UaiTooltip,p as defineCustomElement}
