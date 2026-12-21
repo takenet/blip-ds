@@ -2,6 +2,9 @@ import { Component, h, Element, State, Prop, Method, Event, EventEmitter, Watch 
 import { termTranslate, languages } from './languages';
 import { getAssetUrl } from '../../utils/asset-loader';
 
+/**
+ * @deprecated Use uai-upload with UaiThemeProvider for tokenized styling.
+ */
 @Component({
   tag: 'bds-upload',
   styleUrl: 'bds-upload.scss',

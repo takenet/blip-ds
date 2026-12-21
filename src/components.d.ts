@@ -143,6 +143,7 @@ import { UaiTheme } from "./components/uai-theme-provider/uai-theme-provider";
 import { UaiToastCloseReason, UaiToastOptions, UaiToastPosition, UaiToastVariant } from "./utils/uai-toast";
 import { UaiTooltipPositionType } from "./components/uai-tooltip/uai-tooltip";
 import { UaiTypoBold, UaiTypoLetterSpacing, UaiTypoLineHeight, UaiTypoTag, UaiTypoVariant } from "./components/uai-typo/uai-typo";
+import { UaiUploadEventDetail, UaiUploadFileState, UaiUploadLanguage, UaiUploadListLayout } from "./components/uai-upload/uai-upload";
 export { collapses } from "./components/accordion/accordion-group";
 export { AlertHeaderVariannt } from "./components/alert/alert-header/alert-header";
 export { AutocompleteChangeEventDetail, AutocompleteMultiSelectedChangeEventDetail, AutocompleteOption, AutocompleteOptionsPositionType, AutocompleteSelectedChangeEventDetail } from "./components/autocomplete/autocomplete-select-interface";
@@ -281,6 +282,7 @@ export { UaiTheme } from "./components/uai-theme-provider/uai-theme-provider";
 export { UaiToastCloseReason, UaiToastOptions, UaiToastPosition, UaiToastVariant } from "./utils/uai-toast";
 export { UaiTooltipPositionType } from "./components/uai-tooltip/uai-tooltip";
 export { UaiTypoBold, UaiTypoLetterSpacing, UaiTypoLineHeight, UaiTypoTag, UaiTypoVariant } from "./components/uai-typo/uai-typo";
+export { UaiUploadEventDetail, UaiUploadFileState, UaiUploadLanguage, UaiUploadListLayout } from "./components/uai-upload/uai-upload";
 export namespace Components {
     /**
      * @deprecated Use uai-accordion with UaiThemeProvider for tokenized styling.
@@ -3935,6 +3937,9 @@ export namespace Components {
          */
         "variant"?: FontSize;
     }
+    /**
+     * @deprecated Use uai-upload with UaiThemeProvider for tokenized styling.
+     */
     interface BdsUpload {
         /**
           * Used to accept a especific type of file.
@@ -9410,6 +9415,159 @@ export namespace Components {
          */
         "variant"?: UaiTypoVariant;
     }
+    /**
+     * File upload with a drop zone and a list of the selected files. Use it to attach one or more files to a form:
+     * drag and drop or choose with the native file picker, with type, size and count limits. Pair it with a form `name`
+     * and, for files sent right away, `setFileState` to show the progress of each file. Avoid it for a single image that
+     * becomes an avatar (use uai-avatar upload). Wrap the app in UaiThemeProvider.
+     */
+    interface UaiUpload {
+        /**
+          * Accepted types, as in the native accept attribute (".pdf,image/*"). Filters the picker and rejects other dropped files. Use it for MIME types or extensions; pair with subtitle to tell the rule; avoid it with dataAccept.
+         */
+        "accept": string;
+        /**
+          * Screen reader announcement when files are added. Use {names}. Overrides the language default.
+         */
+        "addedText"?: string;
+        /**
+          * Accepted extensions as an array or a JSON string ('[".pdf", ".png"]'). Takes precedence over accept. Use it to keep the bds-upload contract; pair with subtitle; avoid MIME types here (use accept).
+          * @default []
+         */
+        "dataAccept": string[] | string;
+        /**
+          * Removes every file, emitting uaiUploadDelete with all of them and uaiUploadChange with an empty list. Use to clear the field after a successful submit.
+         */
+        "deleteAllFiles": () => Promise<void>;
+        /**
+          * Removes the file at index, emitting uaiUploadDelete and uaiUploadChange. Use for a remove action outside the list; pair with uaiUploadDelete to cancel its upload.
+         */
+        "deleteFile": (index: number) => Promise<void>;
+        /**
+          * If true, the drop zone, the picker and the remove buttons are disabled, and the files are not submitted. A disabled fieldset has the same effect. Use while the field does not apply; avoid it during an upload in progress.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Label of the done state of a file. Overrides the language default.
+         */
+        "doneText"?: string;
+        /**
+          * Instruction shown while files are dragged over the drop zone. Overrides the language default.
+         */
+        "dropHereText"?: string;
+        /**
+          * Instruction inside the drop zone. Overrides the language default. Use to adapt the instruction to the context.
+         */
+        "dropOrClickText"?: string;
+        /**
+          * Prefix of the data-test attribute of each remove button, followed by "-<index>". Use in automated tests; avoid styling by it.
+          * @default null
+         */
+        "dtButtonDelete"?: string;
+        /**
+          * Value of the data-test attribute of the native file input. Use in automated tests; avoid styling by it.
+          * @default null
+         */
+        "dtInputFiles"?: string;
+        /**
+          * Value of the data-test attribute of the drop zone label. Use in automated tests; avoid styling by it.
+          * @default null
+         */
+        "dtLabelAddFile"?: string;
+        /**
+          * Error message of the field, shown with an icon under the drop zone and set as the input's aria-invalid state. Use it for server or business validation; pair with a reason the user can act on; avoid color-only feedback.
+         */
+        "error": string;
+        /**
+          * Label of the error state of a file, shown when setFileState has no message. Overrides the language default.
+         */
+        "failedText"?: string;
+        /**
+          * Message for a file of a type that is not accepted. Use {name} for the file name. Overrides the default.
+         */
+        "formatErrorMessage"?: string;
+        /**
+          * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair with the *Text and *ErrorMessage props to override defaults; avoid other values, which fall back to 'pt_BR' with a console warning.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiUploadLanguage;
+        /**
+          * Look of the attachments above the drop zone, side by side in a row that scrolls sideways, with faded edges while there is more to scroll: 'list' (default) shows a small thumbnail or icon beside the name; 'image' shows a card with a large thumbnail on top. Use 'image' when the files are mostly images; pair with showListPreview; avoid 'image' for documents, where the large area would only hold an icon.
+          * @default 'list'
+         */
+        "listLayout"?: UaiUploadListLayout;
+        /**
+          * Maximum size of each file, in bytes. Larger files are rejected with sizeErrorMessage. Use the backend limit; pair with subtitle to tell the limit; avoid limits the backend does not enforce.
+         */
+        "maxFileSize"?: number;
+        /**
+          * Maximum number of files with multiple. Files beyond the limit are rejected with maxFilesErrorMessage. Use the backend limit; pair with subtitle; avoid it without multiple (a single file is always the limit).
+         */
+        "maxFiles"?: number;
+        /**
+          * Message for files beyond maxFiles. Use {max}. Overrides the language default.
+         */
+        "maxFilesErrorMessage"?: string;
+        /**
+          * If true, the user can select several files, added to the list. Without it, a new file replaces the current one. Use for attachments; pair with maxFiles; avoid it when the backend takes a single file.
+         */
+        "multiple": boolean;
+        /**
+          * Name used in the submitted form data: each file is appended under this name. Without a name, the files are not submitted. Use the field name the backend expects; pair with a native form; avoid it when uploading on select.
+         */
+        "name"?: string;
+        /**
+          * Label of the processing state of a file. Overrides the language default.
+         */
+        "processingText"?: string;
+        /**
+          * Accessible name of each remove button. Use {name} for the file name; avoid a label without it.
+         */
+        "removeLabel"?: string;
+        /**
+          * Screen reader announcement when files are removed. Use {names}. Overrides the language default.
+         */
+        "removedText"?: string;
+        /**
+          * If true, a form with no file selected is not submitted and the field shows requiredErrorMessage. Use for mandatory attachments; pair with titleName stating it; avoid it without a form.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Message when required and no file is selected on submit. Overrides the language default.
+         */
+        "requiredErrorMessage"?: string;
+        /**
+          * Sets the state of the file at index: 'idle', 'uploading', 'processing', 'error' or 'done'. progress (0 to 100) shows a progress bar; message is the reason shown with 'error'. Use it when the app uploads each file on select; pair with uaiUploadChange; avoid it for form submission without upload.
+         */
+        "setFileState": (index: number, state: UaiUploadFileState, progress?: number, message?: string) => Promise<void>;
+        /**
+          * If true (default), shows the list of selected files above the drop zone. Use false when the app shows the files elsewhere; pair with uaiUploadChange; avoid hiding it without another way to remove a file.
+          * @default true
+         */
+        "showListPreview"?: boolean;
+        /**
+          * Message for a file larger than maxFileSize. Use {name} and {max}. Overrides the language default.
+         */
+        "sizeErrorMessage"?: string;
+        /**
+          * Supporting text under the title, announced as the description of the file input. Use it for the accepted types and limits ("PDF ou PNG, até 5 MB"); pair with accept and maxFileSize; avoid error messages here (use error).
+         */
+        "subtitle": string;
+        /**
+          * Title of the drop zone, part of the accessible name of the file input. Use a short noun phrase ("Comprovantes"); pair with subtitle for the rules; avoid repeating the instruction text.
+         */
+        "titleName": string;
+        /**
+          * Label after the file count ("3 arquivos"). It does not claim the files were sent, since each one has its own state. Overrides the language default.
+         */
+        "uploadedText"?: string;
+        /**
+          * Label of the uploading state of a file. Overrides the language default.
+         */
+        "uploadingText"?: string;
+    }
 }
 export interface BdsAccordionCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9818,6 +9976,10 @@ export interface UaiTextareaAiCustomEvent<T> extends CustomEvent<T> {
 export interface UaiToastCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiToastElement;
+}
+export interface UaiUploadCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUaiUploadElement;
 }
 declare global {
     interface HTMLBdsAccordionElementEventMap {
@@ -11315,6 +11477,9 @@ declare global {
         "bdsUploadDelete": any;
         "bdsUploadChange": any;
     }
+    /**
+     * @deprecated Use uai-upload with UaiThemeProvider for tokenized styling.
+     */
     interface HTMLBdsUploadElement extends Components.BdsUpload, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBdsUploadElementEventMap>(type: K, listener: (this: HTMLBdsUploadElement, ev: BdsUploadCustomEvent<HTMLBdsUploadElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -12945,6 +13110,30 @@ declare global {
         prototype: HTMLUaiTypoElement;
         new (): HTMLUaiTypoElement;
     };
+    interface HTMLUaiUploadElementEventMap {
+        "uaiUploadChange": UaiUploadEventDetail;
+        "uaiUploadDelete": UaiUploadEventDetail;
+    }
+    /**
+     * File upload with a drop zone and a list of the selected files. Use it to attach one or more files to a form:
+     * drag and drop or choose with the native file picker, with type, size and count limits. Pair it with a form `name`
+     * and, for files sent right away, `setFileState` to show the progress of each file. Avoid it for a single image that
+     * becomes an avatar (use uai-avatar upload). Wrap the app in UaiThemeProvider.
+     */
+    interface HTMLUaiUploadElement extends Components.UaiUpload, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiUploadElementEventMap>(type: K, listener: (this: HTMLUaiUploadElement, ev: UaiUploadCustomEvent<HTMLUaiUploadElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiUploadElementEventMap>(type: K, listener: (this: HTMLUaiUploadElement, ev: UaiUploadCustomEvent<HTMLUaiUploadElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUaiUploadElement: {
+        prototype: HTMLUaiUploadElement;
+        new (): HTMLUaiUploadElement;
+    };
     interface HTMLElementTagNameMap {
         "bds-accordion": HTMLBdsAccordionElement;
         "bds-accordion-body": HTMLBdsAccordionBodyElement;
@@ -13136,6 +13325,7 @@ declare global {
         "uai-toast-container": HTMLUaiToastContainerElement;
         "uai-tooltip": HTMLUaiTooltipElement;
         "uai-typo": HTMLUaiTypoElement;
+        "uai-upload": HTMLUaiUploadElement;
     }
 }
 declare namespace LocalJSX {
@@ -17074,6 +17264,9 @@ declare namespace LocalJSX {
          */
         "variant"?: FontSize;
     }
+    /**
+     * @deprecated Use uai-upload with UaiThemeProvider for tokenized styling.
+     */
     interface BdsUpload {
         /**
           * Used to accept a especific type of file.
@@ -22677,6 +22870,159 @@ declare namespace LocalJSX {
          */
         "variant"?: UaiTypoVariant;
     }
+    /**
+     * File upload with a drop zone and a list of the selected files. Use it to attach one or more files to a form:
+     * drag and drop or choose with the native file picker, with type, size and count limits. Pair it with a form `name`
+     * and, for files sent right away, `setFileState` to show the progress of each file. Avoid it for a single image that
+     * becomes an avatar (use uai-avatar upload). Wrap the app in UaiThemeProvider.
+     */
+    interface UaiUpload {
+        /**
+          * Accepted types, as in the native accept attribute (".pdf,image/*"). Filters the picker and rejects other dropped files. Use it for MIME types or extensions; pair with subtitle to tell the rule; avoid it with dataAccept.
+         */
+        "accept"?: string;
+        /**
+          * Screen reader announcement when files are added. Use {names}. Overrides the language default.
+         */
+        "addedText"?: string;
+        /**
+          * Accepted extensions as an array or a JSON string ('[".pdf", ".png"]'). Takes precedence over accept. Use it to keep the bds-upload contract; pair with subtitle; avoid MIME types here (use accept).
+          * @default []
+         */
+        "dataAccept"?: string[] | string;
+        /**
+          * If true, the drop zone, the picker and the remove buttons are disabled, and the files are not submitted. A disabled fieldset has the same effect. Use while the field does not apply; avoid it during an upload in progress.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Label of the done state of a file. Overrides the language default.
+         */
+        "doneText"?: string;
+        /**
+          * Instruction shown while files are dragged over the drop zone. Overrides the language default.
+         */
+        "dropHereText"?: string;
+        /**
+          * Instruction inside the drop zone. Overrides the language default. Use to adapt the instruction to the context.
+         */
+        "dropOrClickText"?: string;
+        /**
+          * Prefix of the data-test attribute of each remove button, followed by "-<index>". Use in automated tests; avoid styling by it.
+          * @default null
+         */
+        "dtButtonDelete"?: string;
+        /**
+          * Value of the data-test attribute of the native file input. Use in automated tests; avoid styling by it.
+          * @default null
+         */
+        "dtInputFiles"?: string;
+        /**
+          * Value of the data-test attribute of the drop zone label. Use in automated tests; avoid styling by it.
+          * @default null
+         */
+        "dtLabelAddFile"?: string;
+        /**
+          * Error message of the field, shown with an icon under the drop zone and set as the input's aria-invalid state. Use it for server or business validation; pair with a reason the user can act on; avoid color-only feedback.
+         */
+        "error"?: string;
+        /**
+          * Label of the error state of a file, shown when setFileState has no message. Overrides the language default.
+         */
+        "failedText"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Message for a file of a type that is not accepted. Use {name} for the file name. Overrides the default.
+         */
+        "formatErrorMessage"?: string;
+        /**
+          * Language of the default texts: 'pt_BR' (default), 'en_US' or 'es_ES'. Use the language of the interface; pair with the *Text and *ErrorMessage props to override defaults; avoid other values, which fall back to 'pt_BR' with a console warning.
+          * @default 'pt_BR'
+         */
+        "language"?: UaiUploadLanguage;
+        /**
+          * Look of the attachments above the drop zone, side by side in a row that scrolls sideways, with faded edges while there is more to scroll: 'list' (default) shows a small thumbnail or icon beside the name; 'image' shows a card with a large thumbnail on top. Use 'image' when the files are mostly images; pair with showListPreview; avoid 'image' for documents, where the large area would only hold an icon.
+          * @default 'list'
+         */
+        "listLayout"?: UaiUploadListLayout;
+        /**
+          * Maximum size of each file, in bytes. Larger files are rejected with sizeErrorMessage. Use the backend limit; pair with subtitle to tell the limit; avoid limits the backend does not enforce.
+         */
+        "maxFileSize"?: number;
+        /**
+          * Maximum number of files with multiple. Files beyond the limit are rejected with maxFilesErrorMessage. Use the backend limit; pair with subtitle; avoid it without multiple (a single file is always the limit).
+         */
+        "maxFiles"?: number;
+        /**
+          * Message for files beyond maxFiles. Use {max}. Overrides the language default.
+         */
+        "maxFilesErrorMessage"?: string;
+        /**
+          * If true, the user can select several files, added to the list. Without it, a new file replaces the current one. Use for attachments; pair with maxFiles; avoid it when the backend takes a single file.
+         */
+        "multiple"?: boolean;
+        /**
+          * Name used in the submitted form data: each file is appended under this name. Without a name, the files are not submitted. Use the field name the backend expects; pair with a native form; avoid it when uploading on select.
+         */
+        "name"?: string;
+        /**
+          * Emitted when the list of files changes: files added, removed or cleared by a form reset. detail: { value: File[] } with the whole list. Same payload as bdsUploadChange. Use it to keep the files in the app state.
+         */
+        "onUaiUploadChange"?: (event: UaiUploadCustomEvent<UaiUploadEventDetail>) => void;
+        /**
+          * Emitted when files are removed, before uaiUploadChange. detail: { value: File[] } with the removed files. Same payload as bdsUploadDelete. Use it to cancel an upload in progress.
+         */
+        "onUaiUploadDelete"?: (event: UaiUploadCustomEvent<UaiUploadEventDetail>) => void;
+        /**
+          * Label of the processing state of a file. Overrides the language default.
+         */
+        "processingText"?: string;
+        /**
+          * Accessible name of each remove button. Use {name} for the file name; avoid a label without it.
+         */
+        "removeLabel"?: string;
+        /**
+          * Screen reader announcement when files are removed. Use {names}. Overrides the language default.
+         */
+        "removedText"?: string;
+        /**
+          * If true, a form with no file selected is not submitted and the field shows requiredErrorMessage. Use for mandatory attachments; pair with titleName stating it; avoid it without a form.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Message when required and no file is selected on submit. Overrides the language default.
+         */
+        "requiredErrorMessage"?: string;
+        /**
+          * If true (default), shows the list of selected files above the drop zone. Use false when the app shows the files elsewhere; pair with uaiUploadChange; avoid hiding it without another way to remove a file.
+          * @default true
+         */
+        "showListPreview"?: boolean;
+        /**
+          * Message for a file larger than maxFileSize. Use {name} and {max}. Overrides the language default.
+         */
+        "sizeErrorMessage"?: string;
+        /**
+          * Supporting text under the title, announced as the description of the file input. Use it for the accepted types and limits ("PDF ou PNG, até 5 MB"); pair with accept and maxFileSize; avoid error messages here (use error).
+         */
+        "subtitle"?: string;
+        /**
+          * Title of the drop zone, part of the accessible name of the file input. Use a short noun phrase ("Comprovantes"); pair with subtitle for the rules; avoid repeating the instruction text.
+         */
+        "titleName"?: string;
+        /**
+          * Label after the file count ("3 arquivos"). It does not claim the files were sent, since each one has its own state. Overrides the language default.
+         */
+        "uploadedText"?: string;
+        /**
+          * Label of the uploading state of a file. Overrides the language default.
+         */
+        "uploadingText"?: string;
+    }
 
     interface BdsAccordionAttributes {
         "startOpen": boolean;
@@ -24580,6 +24926,39 @@ declare namespace LocalJSX {
         "tag": UaiTypoTag;
         "dataTest": string;
     }
+    interface UaiUploadAttributes {
+        "language": UaiUploadLanguage;
+        "titleName": string;
+        "subtitle": string;
+        "error": string;
+        "multiple": boolean;
+        "accept": string;
+        "dataAccept": string[] | string;
+        "dtInputFiles": string;
+        "dtLabelAddFile": string;
+        "dtButtonDelete": string;
+        "showListPreview": boolean;
+        "listLayout": UaiUploadListLayout;
+        "name": string;
+        "disabled": boolean;
+        "required": boolean;
+        "maxFileSize": number;
+        "maxFiles": number;
+        "dropOrClickText": string;
+        "dropHereText": string;
+        "uploadedText": string;
+        "formatErrorMessage": string;
+        "sizeErrorMessage": string;
+        "maxFilesErrorMessage": string;
+        "requiredErrorMessage": string;
+        "removeLabel": string;
+        "addedText": string;
+        "removedText": string;
+        "uploadingText": string;
+        "processingText": string;
+        "doneText": string;
+        "failedText": string;
+    }
 
     interface IntrinsicElements {
         "bds-accordion": Omit<BdsAccordion, keyof BdsAccordionAttributes> & { [K in keyof BdsAccordion & keyof BdsAccordionAttributes]?: BdsAccordion[K] } & { [K in keyof BdsAccordion & keyof BdsAccordionAttributes as `attr:${K}`]?: BdsAccordionAttributes[K] } & { [K in keyof BdsAccordion & keyof BdsAccordionAttributes as `prop:${K}`]?: BdsAccordion[K] };
@@ -24772,6 +25151,7 @@ declare namespace LocalJSX {
         "uai-toast-container": Omit<UaiToastContainer, keyof UaiToastContainerAttributes> & { [K in keyof UaiToastContainer & keyof UaiToastContainerAttributes]?: UaiToastContainer[K] } & { [K in keyof UaiToastContainer & keyof UaiToastContainerAttributes as `attr:${K}`]?: UaiToastContainerAttributes[K] } & { [K in keyof UaiToastContainer & keyof UaiToastContainerAttributes as `prop:${K}`]?: UaiToastContainer[K] };
         "uai-tooltip": Omit<UaiTooltip, keyof UaiTooltipAttributes> & { [K in keyof UaiTooltip & keyof UaiTooltipAttributes]?: UaiTooltip[K] } & { [K in keyof UaiTooltip & keyof UaiTooltipAttributes as `attr:${K}`]?: UaiTooltipAttributes[K] } & { [K in keyof UaiTooltip & keyof UaiTooltipAttributes as `prop:${K}`]?: UaiTooltip[K] };
         "uai-typo": Omit<UaiTypo, keyof UaiTypoAttributes> & { [K in keyof UaiTypo & keyof UaiTypoAttributes]?: UaiTypo[K] } & { [K in keyof UaiTypo & keyof UaiTypoAttributes as `attr:${K}`]?: UaiTypoAttributes[K] } & { [K in keyof UaiTypo & keyof UaiTypoAttributes as `prop:${K}`]?: UaiTypo[K] };
+        "uai-upload": Omit<UaiUpload, keyof UaiUploadAttributes> & { [K in keyof UaiUpload & keyof UaiUploadAttributes]?: UaiUpload[K] } & { [K in keyof UaiUpload & keyof UaiUploadAttributes as `attr:${K}`]?: UaiUploadAttributes[K] } & { [K in keyof UaiUpload & keyof UaiUploadAttributes as `prop:${K}`]?: UaiUpload[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -25104,6 +25484,9 @@ declare module "@stencil/core" {
              * @deprecated Use uai-typo with UaiThemeProvider for tokenized typography scale and theme-aware colors.
              */
             "bds-typo": LocalJSX.IntrinsicElements["bds-typo"] & JSXBase.HTMLAttributes<HTMLBdsTypoElement>;
+            /**
+             * @deprecated Use uai-upload with UaiThemeProvider for tokenized styling.
+             */
             "bds-upload": LocalJSX.IntrinsicElements["bds-upload"] & JSXBase.HTMLAttributes<HTMLBdsUploadElement>;
             "bds-warning": LocalJSX.IntrinsicElements["bds-warning"] & JSXBase.HTMLAttributes<HTMLBdsWarningElement>;
             /**
@@ -25633,6 +26016,13 @@ declare module "@stencil/core" {
              * tag sets the HTML element, so use h1-h6 for titles. Default: body-base, regular, <p>. Wrap the app in UaiThemeProvider.
              */
             "uai-typo": LocalJSX.IntrinsicElements["uai-typo"] & JSXBase.HTMLAttributes<HTMLUaiTypoElement>;
+            /**
+             * File upload with a drop zone and a list of the selected files. Use it to attach one or more files to a form:
+             * drag and drop or choose with the native file picker, with type, size and count limits. Pair it with a form `name`
+             * and, for files sent right away, `setFileState` to show the progress of each file. Avoid it for a single image that
+             * becomes an avatar (use uai-avatar upload). Wrap the app in UaiThemeProvider.
+             */
+            "uai-upload": LocalJSX.IntrinsicElements["uai-upload"] & JSXBase.HTMLAttributes<HTMLUaiUploadElement>;
         }
     }
 }

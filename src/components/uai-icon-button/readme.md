@@ -66,6 +66,7 @@ Type: `Promise<void>`
 ### Used by
 
  - [uai-textarea-ai](../uai-textarea-ai)
+ - [uai-upload](../uai-upload)
 
 ### Depends on
 
@@ -76,6 +77,7 @@ Type: `Promise<void>`
 graph TD;
   uai-icon-button --> uai-icon
   uai-textarea-ai --> uai-icon-button
+  uai-upload --> uai-icon-button
   style uai-icon-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

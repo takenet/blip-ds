@@ -33,6 +33,19 @@ avoid using it to communicate critical status without accompanying text.
 | `"track"` | The background track of the progress bar.         |
 
 
+## Dependencies
+
+### Used by
+
+ - [uai-upload](../uai-upload)
+
+### Graph
+```mermaid
+graph TD;
+  uai-upload --> uai-progress-bar
+  style uai-progress-bar fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

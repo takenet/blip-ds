@@ -78,6 +78,7 @@ tag sets the HTML element, so use h1-h6 for titles. Default: body-base, regular,
  - [uai-textarea](../uai-textarea)
  - [uai-toast](../uai-toast)
  - [uai-tooltip](../uai-tooltip)
+ - [uai-upload](../uai-upload)
 
 ### Graph
 ```mermaid
@@ -116,6 +117,7 @@ graph TD;
   uai-textarea --> uai-typo
   uai-toast --> uai-typo
   uai-tooltip --> uai-typo
+  uai-upload --> uai-typo
   style uai-typo fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

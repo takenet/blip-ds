@@ -935,6 +935,23 @@
     "bds-typo": {
       "uai": "uai-typo",
       "differences": []
+    },
+    "bds-upload": {
+      "uai": "uai-upload",
+      "differences": [
+        {
+          "kind": "payload",
+          "name": "bdsUploadChange",
+          "status": "equivalent",
+          "reason": "Mesmo formato `{ value: File[] }`, agora tipado como `UaiUploadEventDetail`."
+        },
+        {
+          "kind": "payload",
+          "name": "bdsUploadDelete",
+          "status": "equivalent",
+          "reason": "Mesmo formato `{ value: File[] }`, agora tipado como `UaiUploadEventDetail`."
+        }
+      ]
     }
   }
 }
