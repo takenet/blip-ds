@@ -390,14 +390,14 @@ const UaiSlider = class {
         const visibleSteps = this.stepArray.length <= 12
             ? this.stepArray
             : this.stepArray.filter((_, idx) => idx === 0 || idx === this.stepArray.length - 1);
-        return (h(Host, { key: '89b2fc2e6427212b9ba56e119149184f8e54e243', "aria-disabled": this.isDisabled ? 'true' : null }, h("div", { key: '1dface0803e9202582f57825205bde571f63df96', part: "root", class: {
+        return (h(Host, { key: 'e9dcef75d382117be2f30116de45338db4f4d105', "aria-disabled": this.isDisabled ? 'true' : null }, h("div", { key: 'e0bf8c1c158d80ea75c7a75fe51f2391ac2ea8f3', part: "root", class: {
                 slider: true,
                 'slider--disabled': Boolean(this.isDisabled),
                 'slider--range': isRange,
                 'slider--no-linear': isNoLinear,
                 'slider--hovered': this.isHovered && !this.isDisabled,
                 'slider--focused': this.isFocused && !this.isDisabled,
-            } }, this.showHeader && (h("div", { key: '4bd15a9bd9e654f9b27c857fe003e10e38acfd07', part: "header", class: "slider__header" }, h("span", { key: '97adc9ab36e7717669a85011393e4db1ff82723c', class: "slider__header-label" }, this.headerLabel), h("span", { key: 'c20c41de326870a9dd547dfde1300f9f7f21f13b', class: "slider__header-value" }, this.getHeaderDisplayValue()))), h("div", { key: '9981f0fdcc54a9ce160560315d64c03a6d76301f', part: "control", class: "slider__control", onMouseEnter: this.handleMouseEnter, onMouseLeave: this.handleMouseLeave }, h("div", { key: '9e73b0d76a0973bd5666fa913b87a74e94562318', part: "track", class: "slider__track" }, !isNoLinear && (h("div", { key: '3c4d9dd2fc1fe2182ae5f4a27d279d51d0e601d9', part: "range", class: "slider__range", style: { left: `${startPercent}%`, width: `${rangeWidth}%` } }))), isRange ? ([
+            } }, this.showHeader && (h("div", { key: 'a1194a39d25a00bcd86c53ce4492495f8e782d27', part: "header", class: "slider__header" }, h("span", { key: 'b8371a9dd7372fb2dc35801810577d82c7638858', class: "slider__header-label" }, this.headerLabel), h("span", { key: '81c7c29ffd34d35f7fd58e67aa21890b3eb25872', class: "slider__header-value" }, this.getHeaderDisplayValue()))), h("div", { key: '463b1f4890655e7ba8d8a2aa9743b2e5e8f502f2', part: "control", class: "slider__control", onMouseEnter: this.handleMouseEnter, onMouseLeave: this.handleMouseLeave }, h("div", { key: 'e75d940b04e0d049942e6530417345c68a3f7b48', part: "track", class: "slider__track" }, !isNoLinear && (h("div", { key: 'b11e90794853b56b1f1a5ea637345d60eecf8fef', part: "range", class: "slider__range", style: { left: `${startPercent}%`, width: `${rangeWidth}%` } }))), isRange ? ([
             h("div", { key: "thumb-start", part: "thumb", class: {
                     slider__thumb: true,
                     'slider__thumb--active': this.activeThumb === 'start',
@@ -415,10 +415,10 @@ const UaiSlider = class {
         ]) : ([
             h("div", { key: "thumb-single", part: "thumb", class: "slider__thumb slider__thumb--active", style: { left: `${endPercent}%` } }, tooltipVisible && (h("span", { part: "tooltip", class: "slider__tooltip" }, this.getTooltipLabel(this.singleValue)))),
             h("input", { key: "input-single", type: "range", class: "slider__input", min: `${min}`, max: `${max}`, step: `${step}`, value: `${this.singleValue}`, disabled: this.isDisabled, "aria-label": accessibleName, "aria-valuetext": this.getTooltipLabel(this.singleValue), "data-test": this.dataTest, onInput: this.handleSingleInput, onPointerDown: this.handlePointerDown('end'), onFocus: this.handleFocus('end'), onBlur: this.handleBlur }),
-        ])), this.markers && visibleSteps.length > 0 && (h("div", { key: '1192ec2cc475d7ebaddacc3936416cb19d938c73', part: "markers", class: "slider__markers", "aria-hidden": "true" }, visibleSteps.map((item) => {
+        ])), this.markers && visibleSteps.length > 0 && (h("div", { key: '4fc3011359bf7fa2b448dbb4bbaf8296b917463d', part: "markers", class: "slider__markers", "aria-hidden": "true" }, visibleSteps.map((item) => {
             const stepIndex = this.stepArray.indexOf(item);
             return (h("span", { key: stepIndex, class: "slider__tick", style: { left: `${this.getStepPercent(item, stepIndex)}%` } }));
-        }))), this.label && visibleSteps.length > 0 && (h("div", { key: '8eca7d2c7109ec32c8e8c63f8470289f065c5632', part: "labels", class: "slider__labels", "aria-hidden": "true" }, visibleSteps.map((item) => {
+        }))), this.label && visibleSteps.length > 0 && (h("div", { key: 'caa104815bc240251d35cc25c70848b3c7ab8cf2', part: "labels", class: "slider__labels", "aria-hidden": "true" }, visibleSteps.map((item) => {
             const stepIndex = this.stepArray.indexOf(item);
             const percent = this.getStepPercent(item, stepIndex);
             return (h("span", { key: stepIndex, class: {

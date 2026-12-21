@@ -73,7 +73,7 @@ const UaiTableRow = class {
         const size = SIZES.find((candidate) => candidate === this.size) || 'default';
         if (size !== this.size)
             deprecation.warnLegacyValue('uai-table-row', 'size', this.size, size);
-        return (index.h(index.Host, { key: '242b414b486f68b6bd5cf9eb61e01ed6e3b3001a', role: "row", "aria-selected": this.selected ? 'true' : undefined, tabindex: this.clickable ? 0 : undefined, "data-size": size, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: this.onKeyDown }, index.h("slot", { key: '5a2dd32413a81900bdba0419fe4b5238a2bb9ddc' })));
+        return (index.h(index.Host, { key: 'f0420f1d9506cce040077798c5b188ce36e35eea', role: "row", "aria-selected": this.selected ? 'true' : undefined, tabindex: this.clickable ? 0 : undefined, "data-size": size, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: this.onKeyDown }, index.h("slot", { key: 'ef75dc167ba975a6eef7021e3ec89a184fee90a9' })));
     }
     get el() { return index.getElement(this); }
 };

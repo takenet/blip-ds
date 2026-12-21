@@ -54,14 +54,14 @@ const BdsLoadingSpinner = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: 'df0db60c7f6c8b924aed85e3d8799da9bbb922c9' }, index.h("div", { key: '675a8d2cb30efbc3d2d7bcbb3da1ad67586921f8', class: {
+        return (index.h(index.Host, { key: '940609ae050c906ef4584cdbb6a99b168a73a59c' }, index.h("div", { key: 'be3fe22b7bf013dec4aa6310dd164ca0385beb3d', class: {
                 spinner_container: true,
                 [`spinner_background_${this.size}`]: true,
-            }, "data-test": this.dataTest }, index.h("div", { key: 'd53ff0a9fae8da75e3b8e56e9712f4b251aeef23', class: {
+            }, "data-test": this.dataTest }, index.h("div", { key: '6c9370302e2b85b13e47b84cb6e825248bc5d09b', class: {
                 spinner_background: true,
                 [`spinner_background_${this.size}`]: true,
                 [`spinner_background_${this.color}`]: true,
-            } }), index.h("div", { key: 'cf636da92299f13b5d60b29347536aa4f00b3c5e', class: {
+            } }), index.h("div", { key: 'ed69de38d58e209ad63931418004a013a9e450db', class: {
                 spinner_loading: true,
                 [`spinner_loading_${this.size}`]: true,
                 [`spinner_loading_${this.color}`]: true,

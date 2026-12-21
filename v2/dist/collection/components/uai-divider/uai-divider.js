@@ -35,9 +35,9 @@ export class UaiDivider {
     render() {
         const orientation = this.resolvedOrientation;
         const styleType = this.resolvedStyleType;
-        return (h(Host, { key: '0661a783259917221505dd992a5dd54b7aea6db1', class: {
+        return (h(Host, { key: 'b46ebdb74c21c5946d4b436adc62a1edc2dc6278', class: {
                 [`uai-divider--${orientation}`]: true,
-            } }, h("hr", { key: 'dd3e00f717b2aba439f746cd163c28ec74f9a12f', part: "line", class: {
+            } }, h("hr", { key: 'dd5b6d4a0c0c7419c910b706af7b4b18a8e61a08', part: "line", class: {
                 divider: true,
                 [`divider--${orientation}`]: true,
                 [`divider--${styleType}`]: true,

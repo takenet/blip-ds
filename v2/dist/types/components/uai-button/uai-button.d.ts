@@ -1,5 +1,5 @@
 import { EventEmitter } from '../../stencil-public-runtime';
-import { colorsVariants, LoadingSpinnerVariant } from '../loading-spinner/loading-spinner';
+import { UaiSpinnerColor, UaiSpinnerVariant } from '../uai-spinner/uai-spinner';
 export type UaiButtonVariant = 'solid' | 'outline' | 'text';
 export type UaiButtonColor = 'primary' | 'content' | 'negative' | 'positive';
 export type UaiButtonSize = 'compact' | 'short' | 'medium' | 'large';
@@ -126,11 +126,11 @@ export declare class UaiButton {
     /**
      * @deprecated The spinner follows the button variant and color. This prop has no effect.
      */
-    bdsLoadingVariant?: LoadingSpinnerVariant;
+    bdsLoadingVariant?: UaiSpinnerVariant;
     /**
      * @deprecated The spinner follows the button variant and color. This prop has no effect.
      */
-    bdsLoadingColor?: colorsVariants;
+    bdsLoadingColor?: UaiSpinnerColor;
     /**
      * Accessible name of the button. Required when the button has no visible label.
      */

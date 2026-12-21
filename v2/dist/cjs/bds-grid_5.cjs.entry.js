@@ -9,7 +9,7 @@ const Grid = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '8b2c8c28f5e481349c1f2b11dc5d8b33573caf09', class: {
+        return (index.h(index.Host, { key: '89a3631de300d2e761673262abfd11f68ea6707e', class: {
                 host: true,
                 [`direction--${this.direction}`]: true,
                 [`justify_content--${this.justifyContent}`]: true,
@@ -33,7 +33,7 @@ const Grid = class {
                 [`padding--${this.padding}`]: true,
                 [`margin--${this.margin}`]: true,
                 [this.bgColor || '']: true,
-            }, style: { height: this.height } }, index.h("slot", { key: '4c8aa3fecc9a96b60e5427d94240a960ea1fc3db' })));
+            }, style: { height: this.height } }, index.h("slot", { key: 'e69434cfd90f7889302b82c1e0b52044a91f822f' })));
     }
 };
 Grid.style = gridCss();
@@ -78,12 +78,12 @@ const Paper = class {
         this.border === true ? (this.hasBorder = false) : (this.hasBorder = true);
     }
     render() {
-        return (index.h(index.Host, { key: 'c159111b58b3be5a3afb5abc4e1b92e406acbf5d', class: {
+        return (index.h(index.Host, { key: 'a7ba3c59f7403fb5d4b3eb118041ec97c34c15a8', class: {
                 [`paper__elevation--${this.elevation}`]: this.hasBorder,
                 border: this.border,
                 [`bg-${this.bgColor}`]: true,
                 [`border-${this.borderColor}`]: true,
-            }, style: { height: `${this.height}`, width: `${this.width}` } }, index.h("div", { key: 'c16f84134f97647bbfc2f6c0e496101ce213e5c9', class: "paper__display", "data-test": this.dataTest }, index.h("slot", { key: '1b3deca1646fd46c91f484ee9dd13a06ec196949' }))));
+            }, style: { height: `${this.height}`, width: `${this.width}` } }, index.h("div", { key: 'e312c0fe5ce08ff1488c6eb9f16b48f9f6480c39', class: "paper__display", "data-test": this.dataTest }, index.h("slot", { key: 'd3624498a952853b527d04ea5caaaf262a378a71' }))));
     }
 };
 Paper.style = paperCss();
@@ -95,7 +95,7 @@ const TestComponent = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h("bds-grid", { key: '8921679f30c336c6d5498b9fd0f312f745b0f433', xxs: "12", padding: "x-2", "flex-wrap": "wrap" }, index.h("bds-grid", { key: 'd6ac9c43719743a7f9519ad6d508cdfe4c3d16c2', xxs: "12", margin: "t-2" }, index.h("div", { key: 'b30ce114e46d4994e389f67f8a4ef0ee3d5438e5', class: "titulo" }, index.h("bds-typo", { key: 'a41385bfc993bfba0439d79db84f9aa6da16dafe', variant: "fs-40", bold: "bold" }, "Titulo de teste fora de temas"))), index.h("bds-grid", { key: '9222472cb9ae52040104913e56acb3ade629de9b', xxs: "6", padding: "r-1" }, index.h("bds-theme-provider", { key: 'c628da41fd551d27ded23d4889abaff5100002bb', theme: "light" }, index.h("bds-paper", { key: 'f8fe96ec88fc02fb725212a93195637af159f066', elevation: "none", border: true }, index.h("bds-grid", { key: 'b763390a6ead4e7ce1696f3d5cc1e7966083f15a', padding: "2" })))), index.h("bds-grid", { key: '114bbdee5b2f2d23c1a9d10ce58f72a419d8d83c', xxs: "6", padding: "l-1" }, index.h("bds-theme-provider", { key: 'a13c1d44e8242aa000b3d75d035e8bac73a5c5f6', theme: "dark" }, index.h("bds-paper", { key: '4f99af218c19fab3d5ac332169eb4cfbd586c010', elevation: "none", border: true }, index.h("bds-grid", { key: '0e781475dafcacad9f73a908adc1de9a4db38e36', padding: "2" }))))));
+        return (index.h("bds-grid", { key: '4604b3fd0a2625a6cee37ebebaac63721b170e21', xxs: "12", padding: "x-2", "flex-wrap": "wrap" }, index.h("bds-grid", { key: 'd9d0136b126362eef036878868c2285338ce0c64', xxs: "12", margin: "t-2" }, index.h("div", { key: 'fcccbaf749cee3d1ddf1e393fc72e57d7638b886', class: "titulo" }, index.h("bds-typo", { key: '91655078e66c99b051ba07b4f20fbb405ed8f6ed', variant: "fs-40", bold: "bold" }, "Titulo de teste fora de temas"))), index.h("bds-grid", { key: 'eaf7d9a7742669695efa46c641a2ea5ad86eb6a5', xxs: "6", padding: "r-1" }, index.h("bds-theme-provider", { key: 'b5f85134fca18a3eb14e9d9489a46e611fc02395', theme: "light" }, index.h("bds-paper", { key: 'd6f656842987ab55411df56dff9d1ce3dce34429', elevation: "none", border: true }, index.h("bds-grid", { key: '0e9e5120b070f3cd4f7b5857184eff5e3c02b5b3', padding: "2" })))), index.h("bds-grid", { key: 'ec0ec6d922ab210b36d4b1488906aad452ade612', xxs: "6", padding: "l-1" }, index.h("bds-theme-provider", { key: '1f23011dcaa858f8331ea698fdcd871c2d4c4256', theme: "dark" }, index.h("bds-paper", { key: '29ba6402ceed2c33d1c6d1ec828adaf64bbe53e0', elevation: "none", border: true }, index.h("bds-grid", { key: '01270d18c7dba5232910d42030072d11fd1db763', padding: "2" }))))));
     }
 };
 TestComponent.style = testComponentCss();

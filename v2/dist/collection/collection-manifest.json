@@ -53,6 +53,7 @@
     "components/uai-banner/uai-banner.js",
     "components/uai-bar-chart/uai-bar-chart.js",
     "components/uai-breadcrumb/uai-breadcrumb.js",
+    "components/uai-spinner/uai-spinner.js",
     "components/uai-button/uai-button.js",
     "components/uai-button-group/uai-button-group.js",
     "components/uai-card/uai-card.js",

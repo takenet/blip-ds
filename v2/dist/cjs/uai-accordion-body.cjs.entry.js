@@ -52,11 +52,11 @@ const UaiAccordionBody = class {
         this.hasDivisor = value !== false;
     }
     render() {
-        return (index.h(index.Host, { key: 'a250fdea152c4b5e83dd174bf2c7ac2648462b7a', role: "region", class: {
+        return (index.h(index.Host, { key: 'ea72de85b69bd9aa63a8d8d1e62fd7303a9f5059', role: "region", class: {
                 'uai-accordion-body--open': this.expanded,
                 'uai-accordion-body--divisor': this.hasDivisor,
                 'uai-accordion-body--short': this.size === 'short',
-            } }, index.h("div", { key: '31115bf7fda5d812e3a4e423cb246db7f3c4b5fb', class: "body", part: "body" }, index.h("div", { key: '8e2d0b18aea0b74d30c0f6ab8fe16cc9f46383d5', class: "body__clip" }, index.h("div", { key: '232249420500b5b4df4e03f85c58e61a408e8c5e', class: "body__content", part: "content", "data-test": this.dataTest }, index.h("slot", { key: '64a19a7f41f28c6e6a567adc3411bd85f5a4e3ec' }))))));
+            } }, index.h("div", { key: '78a6fa6e09a395bddcc922f33c0a1c11b1c6d544', class: "body", part: "body" }, index.h("div", { key: 'a2535101bb200a28edebf1b6137c12e56d73f8da', class: "body__clip" }, index.h("div", { key: 'fa97c1c3353ea7728dc2f116fcb01f0ca96ae155', class: "body__content", part: "content", "data-test": this.dataTest }, index.h("slot", { key: '6d33f48685d463e080c76fce4869a79e83951ef7' }))))));
     }
     get el() { return index.getElement(this); }
 };

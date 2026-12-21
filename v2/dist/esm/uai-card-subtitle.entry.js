@@ -12,7 +12,7 @@ const UaiCardSubtitle = class {
         this.text = '';
     }
     render() {
-        return (h(Host, { key: 'a24dcb8ac7f9299f3226c283a03a431998d677b9' }, h("uai-typo", { key: '9bba3f0453ad7692a288b9903000e4bf52f9fae4', variant: "body-base", tag: "p", bold: "regular", margin: false }, this.text ? this.text : h("slot", null))));
+        return (h(Host, { key: '6a772652ca7b3f9f2c54b23b398553861800961a' }, h("uai-typo", { key: '8566905135363b743ad6f7d4642a1abe9d3d45ad', variant: "body-base", tag: "p", bold: "regular", margin: false }, this.text ? this.text : h("slot", null))));
     }
 };
 UaiCardSubtitle.style = uaiCardSubtitleCss();

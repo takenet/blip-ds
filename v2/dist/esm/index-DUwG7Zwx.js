@@ -819,10 +819,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './bds-loading-spinner.entry.js').then(processMod, consoleError);
-                case 'uai-button':
+                case 'uai-button_2':
                     return import(
                       /* webpackMode: "lazy" */
-                      './uai-button.entry.js').then(processMod, consoleError);
+                      './uai-button_2.entry.js').then(processMod, consoleError);
                 case 'bds-button-icon':
                     return import(
                       /* webpackMode: "lazy" */

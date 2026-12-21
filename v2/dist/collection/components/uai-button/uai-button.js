@@ -318,7 +318,7 @@ export class UaiButton {
         if (iconOnly && !this.ariaLabel) {
             warnOnce('uai-button', 'icon-only-accessible-name', 'Icon-only buttons require an aria-label.');
         }
-        const left = loading ? (h("span", { class: "button__spinner", "aria-hidden": "true" })) : leftIconName ? (this.renderIcon(leftIconName, size, 'left')) : null;
+        const left = loading ? (h("uai-spinner", { class: "button__spinner", shape: "ring", color: "current", size: "extra-small", decorative: true })) : leftIconName ? (this.renderIcon(leftIconName, size, 'left')) : null;
         const right = rightIconName && !(iconOnly && loading) ? this.renderIcon(rightIconName, size, 'right') : null;
         const label = (h("span", { class: { button__label: true, 'button__label--hidden': !this.hasLabel } }, h("uai-typo", { class: "button__typo", tag: "span", variant: size === 'compact' ? 'caption' : 'body-base', bold: "medium", margin: false, noWrap: true }, h("slot", { onSlotchange: this.updateHasLabel }))));
         const grouped = this.groupIcon && justify === 'space-between' && left;
@@ -815,14 +815,14 @@ export class UaiButton {
                 "type": "string",
                 "mutable": false,
                 "complexType": {
-                    "original": "LoadingSpinnerVariant",
+                    "original": "UaiSpinnerVariant",
                     "resolved": "\"delete\" | \"ghost\" | \"primary\" | \"secondary\" | \"tertiary\"",
                     "references": {
-                        "LoadingSpinnerVariant": {
+                        "UaiSpinnerVariant": {
                             "location": "import",
-                            "path": "../loading-spinner/loading-spinner",
-                            "id": "src/components/loading-spinner/loading-spinner.tsx::LoadingSpinnerVariant",
-                            "referenceLocation": "LoadingSpinnerVariant"
+                            "path": "../uai-spinner/uai-spinner",
+                            "id": "src/components/uai-spinner/uai-spinner.tsx::UaiSpinnerVariant",
+                            "referenceLocation": "UaiSpinnerVariant"
                         }
                     }
                 },
@@ -844,14 +844,14 @@ export class UaiButton {
                 "type": "string",
                 "mutable": false,
                 "complexType": {
-                    "original": "colorsVariants",
-                    "resolved": "\"content\" | \"light\" | \"main\" | \"negative\" | \"positive\"",
+                    "original": "UaiSpinnerColor",
+                    "resolved": "\"content\" | \"current\" | \"light\" | \"main\" | \"negative\" | \"positive\"",
                     "references": {
-                        "colorsVariants": {
+                        "UaiSpinnerColor": {
                             "location": "import",
-                            "path": "../loading-spinner/loading-spinner",
-                            "id": "src/components/loading-spinner/loading-spinner.tsx::colorsVariants",
-                            "referenceLocation": "colorsVariants"
+                            "path": "../uai-spinner/uai-spinner",
+                            "id": "src/components/uai-spinner/uai-spinner.tsx::UaiSpinnerColor",
+                            "referenceLocation": "UaiSpinnerColor"
                         }
                     }
                 },

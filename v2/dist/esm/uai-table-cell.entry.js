@@ -16,7 +16,7 @@ const UaiTableCell = class {
         const justify = JUSTIFY.find((candidate) => candidate === this.justifyContent) || 'left';
         if (justify !== this.justifyContent)
             warnLegacyValue('uai-table-cell', 'justifyContent', this.justifyContent, justify);
-        return (h(Host, { key: '7d665095e78c573ea9605887c2d01253984e1462', role: "cell" }, h("uai-typo", { key: 'db515b5df93c1f8920f7b42835df7781c6aed81f', tag: "span", variant: "body-base", margin: false }, h("slot", { key: '06c20ec1c1532d995a6484ccc8e07cdfebc932f3' }))));
+        return (h(Host, { key: 'a0e24ae133358f04ddcd5e1e4c43e505c4c85a25', role: "cell" }, h("uai-typo", { key: '2616b3ee86616f40d66d0e85f4214e4302a1c900', tag: "span", variant: "body-base", margin: false }, h("slot", { key: 'f580a83d2a572c220b47eb0e08065a31672679a6' }))));
     }
 };
 UaiTableCell.style = uaiTableCellCss();

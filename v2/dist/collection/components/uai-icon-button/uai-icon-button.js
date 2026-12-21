@@ -214,7 +214,7 @@ export class UaiIconButton {
                 'icon-button--active': !!this.active,
                 active: !!this.active,
                 'icon-button--loading': !!this.loading,
-            }, disabled: this.disabled, "aria-disabled": this.loading ? 'true' : undefined, "aria-busy": this.loading ? 'true' : undefined, "aria-label": resolvedAriaLabel || undefined, "aria-pressed": this.active === undefined ? undefined : String(this.active), "data-test": this.dataTest, onClick: this.handleClick }, this.loading ? (h("span", { class: "icon-button__spinner", "aria-hidden": "true" })) : (h("uai-icon", { class: "icon-button__icon", name: this.icon, theme: theme, size: ICON_SIZE[size], "aria-hidden": "true" })))));
+            }, disabled: this.disabled, "aria-disabled": this.loading ? 'true' : undefined, "aria-busy": this.loading ? 'true' : undefined, "aria-label": resolvedAriaLabel || undefined, "aria-pressed": this.active === undefined ? undefined : String(this.active), "data-test": this.dataTest, onClick: this.handleClick }, this.loading ? (h("uai-spinner", { class: "icon-button__spinner", shape: "ring", color: "current", size: "extra-small", decorative: true })) : (h("uai-icon", { class: "icon-button__icon", name: this.icon, theme: theme, size: ICON_SIZE[size], "aria-hidden": "true" })))));
     }
     static get is() { return "uai-icon-button"; }
     static get encapsulation() { return "shadow"; }

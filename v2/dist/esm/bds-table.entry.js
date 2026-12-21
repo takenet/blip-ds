@@ -7,7 +7,7 @@ const Table = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h(Host, { key: '88acec87e3de6a6d7b223a2dad0ef820c1b069a0', class: { scrollable: this.scrollable, 'dense-table': this.denseTable } }, h("div", { key: 'cb00b8b93c26247d1ac3f02fd63a4c6a60be76cc', class: "bds-table" }, h("slot", { key: '663698d698c2f04bfadc61e03af65d56b2e11395' }))));
+        return (h(Host, { key: '5d7bf64ed72829f46b262f1a5ef2b85c77428162', class: { scrollable: this.scrollable, 'dense-table': this.denseTable } }, h("div", { key: 'f881c074329a8536b18bda20bd2040a50ddac0e3', class: "bds-table" }, h("slot", { key: '0e0c4fc61faebd1577540703e01cd8a57b906b45' }))));
     }
 };
 Table.style = tableCss();

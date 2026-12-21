@@ -4,6 +4,9 @@ export type colorsVariants = 'main' | 'light' | 'content' | 'positive' | 'negati
 export type LoadingSpinnerColorMap = {
     [key in LoadingSpinnerVariant]: string;
 };
+/**
+ * @deprecated Use uai-spinner with UaiThemeProvider for tokenized styling.
+ */
 export declare class BdsLoadingSpinner {
     private requestVersion;
     private svgContent?;

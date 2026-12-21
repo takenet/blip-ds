@@ -839,10 +839,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
                         /* webpackMode: "lazy" */
                         './bds-loading-spinner.cjs.entry.js')); }).then(processMod, consoleError);
-                case 'uai-button.cjs':
+                case 'uai-button_2.cjs':
                     return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
                         /* webpackMode: "lazy" */
-                        './uai-button.cjs.entry.js')); }).then(processMod, consoleError);
+                        './uai-button_2.cjs.entry.js')); }).then(processMod, consoleError);
                 case 'bds-button-icon.cjs':
                     return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
                         /* webpackMode: "lazy" */
