@@ -19,7 +19,7 @@ export class BdsDivider {
     }
     render() {
         const orientationClass = `${this.orientation} ${this.styleType} color-${this.color} `;
-        return (h(Host, { key: 'eb412d8c9dea0cd7eee2f68945b5e05d5701cab6', class: orientationClass }, h("hr", { key: '4d97aacbc601a7a4b5bbaca466b67292f49c4592', class: `${this.orientation} ${this.styleType} color-${this.color}` })));
+        return (h(Host, { key: '7472187b92f405e4ec32e4a7637675f8bfdb95c8', class: orientationClass }, h("hr", { key: 'c36326d9b23c17f8a306b56c79374d31626a05e9', class: `${this.orientation} ${this.styleType} color-${this.color}` })));
     }
     static get is() { return "bds-divider"; }
     static get encapsulation() { return "shadow"; }

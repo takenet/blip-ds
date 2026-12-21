@@ -599,10 +599,6 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-paper.entry.js').then(processMod, consoleError);
-                case 'uai-progress-bar':
-                    return import(
-                      /* webpackMode: "lazy" */
-                      './uai-progress-bar.entry.js').then(processMod, consoleError);
                 case 'uai-radio-group':
                     return import(
                       /* webpackMode: "lazy" */
@@ -695,6 +691,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-toast-container.entry.js').then(processMod, consoleError);
+                case 'uai-upload':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-upload.entry.js').then(processMod, consoleError);
                 case 'bds-badge':
                     return import(
                       /* webpackMode: "lazy" */
@@ -739,14 +739,14 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-dropdown.entry.js').then(processMod, consoleError);
-                case 'uai-icon-button':
-                    return import(
-                      /* webpackMode: "lazy" */
-                      './uai-icon-button.entry.js').then(processMod, consoleError);
                 case 'uai-list-item':
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-list-item.entry.js').then(processMod, consoleError);
+                case 'uai-progress-bar':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-progress-bar.entry.js').then(processMod, consoleError);
                 case 'bds-banner':
                     return import(
                       /* webpackMode: "lazy" */
@@ -771,6 +771,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-checkbox_3.entry.js').then(processMod, consoleError);
+                case 'uai-icon-button':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-icon-button.entry.js').then(processMod, consoleError);
                 case 'uai-select':
                     return import(
                       /* webpackMode: "lazy" */

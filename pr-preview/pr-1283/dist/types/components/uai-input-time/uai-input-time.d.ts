@@ -27,6 +27,7 @@ export declare class UaiInputTime {
     activeColumn: Column;
     activeHour: number;
     activeMinute: number;
+    navigated: boolean;
     private nativeInput?;
     private control?;
     private panel?;
@@ -200,11 +201,13 @@ export declare class UaiInputTime {
     private validity;
     private showValidation;
     private setTime;
+    private nearestMinute;
     private openPanel;
     private closePanel;
     private onOverlayClose;
     private pickHour;
     private pickMinute;
+    private confirmTyped;
     private moveActive;
     private onInput;
     private onFocus;

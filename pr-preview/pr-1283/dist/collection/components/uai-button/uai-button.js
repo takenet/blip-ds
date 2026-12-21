@@ -1,6 +1,6 @@
 import { Host, h } from "@stencil/core";
 import { isUaiIcon } from "../../globals/uai-icons";
-import { warnDeprecated, warnLegacyValue, warnOnce } from "../../utils/deprecation";
+import { warnDeprecated, warnDeprecatedValue, warnLegacyValue, warnOnce } from "../../utils/deprecation";
 import { linkRel } from "../../utils/link-rel";
 const VARIANTS = ['solid', 'outline', 'text'];
 const COLORS = ['primary', 'content', 'negative', 'positive'];
@@ -11,6 +11,21 @@ const ICON_SIZE = {
     short: 'small',
     medium: 'medium',
     large: 'medium',
+};
+// Legacy bds-button values, mapped to the closest current pair (migration guide, table 3.1).
+const LEGACY_VARIANTS = {
+    primary: { variant: 'solid', color: 'primary' },
+    secondary: { variant: 'outline', color: 'content' },
+    'secondary--white': { variant: 'outline', color: 'content' },
+    tertiary: { variant: 'text', color: 'content' },
+    ghost: { variant: 'text', color: 'content' },
+    dashed: { variant: 'outline', color: 'content' },
+    facebook: { variant: 'outline' },
+    delete: { variant: 'solid', color: 'negative' },
+};
+const LEGACY_SIZES = {
+    tall: 'large',
+    standard: 'medium',
 };
 const supported = (prop, value, allowed, fallback) => {
     if (allowed.includes(value))
@@ -58,18 +73,17 @@ export class UaiButton {
          */
         this.disabled = false;
         /**
-         * Color of the button. Can be one of:
-         * 'primary', 'content', 'negative', 'positive'.
-         */
-        this.color = 'primary';
-        /**
          * Size of the button. Can be one of:
          * 'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`).
+         * The legacy bds-button values are deprecated and still accepted with a warning: 'tall' renders 'large' and 'standard' renders 'medium'.
          */
         this.size = 'medium';
         /**
          * Visual style of the button. Can be one of:
          * 'solid', 'outline', 'text'.
+         * The legacy bds-button values are deprecated and still accepted with a warning, mapped to their current pair:
+         * 'primary' (solid primary), 'secondary' and 'secondary--white' (outline content), 'tertiary' and 'ghost' (text content),
+         * 'delete' (solid negative), 'dashed' (outline content) and 'facebook' (outline). An explicit color wins over the mapped one.
          */
         this.variant = 'solid';
         /**
@@ -149,7 +163,7 @@ export class UaiButton {
             this.hasLabel = Array.from(this.el.childNodes).some((node) => node.nodeType === Node.ELEMENT_NODE ? true : node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== '');
         };
         this.handleClick = (ev) => {
-            if (this.disabled || this.loading) {
+            if (this.disabled || this.isLoading) {
                 ev.preventDefault();
                 ev.stopPropagation();
                 return;
@@ -206,6 +220,9 @@ export class UaiButton {
         if (this.groupIcon !== undefined) {
             warnDeprecated('uai-button', 'groupIcon', 'Put the left icon and the label together in the default slot.');
         }
+        if (this.bdsLoading !== undefined) {
+            warnDeprecated('uai-button', 'bdsLoading', 'Use "loading" instead.');
+        }
         if (this.bdsLoadingVariant !== undefined) {
             warnDeprecated('uai-button', 'bdsLoadingVariant');
         }
@@ -242,6 +259,30 @@ export class UaiButton {
             .filter(Boolean);
         button.ariaControlsElements = controlled.length ? controlled : null;
     }
+    get isLoading() {
+        return !!(this.loading || this.bdsLoading);
+    }
+    /** Current variant and color; a legacy bds-button variant maps to its pair, and an explicit color wins. */
+    resolveVariantAndColor() {
+        var _a, _b, _c;
+        const raw = String((_a = this.variant) !== null && _a !== void 0 ? _a : 'solid');
+        const legacy = VARIANTS.includes(raw) ? undefined : LEGACY_VARIANTS[raw];
+        const color = supported('color', (_c = (_b = this.color) !== null && _b !== void 0 ? _b : legacy === null || legacy === void 0 ? void 0 : legacy.color) !== null && _c !== void 0 ? _c : 'primary', COLORS, 'primary');
+        if (!legacy)
+            return { variant: supported('variant', raw, VARIANTS, 'solid'), color };
+        warnDeprecatedValue('uai-button', 'variant', raw, `variant="${legacy.variant}" color="${color}"`);
+        return { variant: legacy.variant, color };
+    }
+    /** Current size; a legacy bds-button size maps to its equivalent. */
+    resolveSize() {
+        var _a;
+        const raw = String((_a = this.size) !== null && _a !== void 0 ? _a : 'medium');
+        const legacy = LEGACY_SIZES[raw];
+        if (!legacy)
+            return supported('size', raw, SIZES, 'medium');
+        warnDeprecatedValue('uai-button', 'size', raw, `size="${legacy}"`);
+        return legacy;
+    }
     // The native button lives in the shadow root, outside the light-DOM form, so a temporary native button
     // inside the form performs the submit or reset (keeping validation and the submit event).
     actOnForm() {
@@ -267,9 +308,9 @@ export class UaiButton {
         return (h("bds-icon", { class: classes, name: name, theme: this.iconTheme, type: this.typeIcon, color: "inherit", size: ICON_SIZE[size], "aria-hidden": "true" }));
     }
     render() {
-        const variant = supported('variant', this.variant, VARIANTS, 'solid');
-        const color = supported('color', this.color, COLORS, 'primary');
-        const size = supported('size', this.size, SIZES, 'medium');
+        const { variant, color } = this.resolveVariantAndColor();
+        const size = this.resolveSize();
+        const loading = this.isLoading;
         const justify = supported('justifyContent', this.justifyContent, JUSTIFY, 'center');
         const leftIconName = this.icon || this.iconLeft;
         const rightIconName = this.arrow ? 'arrow-right' : this.iconRight;
@@ -277,8 +318,8 @@ export class UaiButton {
         if (iconOnly && !this.ariaLabel) {
             warnOnce('uai-button', 'icon-only-accessible-name', 'Icon-only buttons require an aria-label.');
         }
-        const left = this.loading ? (h("uai-spinner", { class: "button__spinner", shape: "ring", color: "current", size: "extra-small", decorative: true })) : leftIconName ? (this.renderIcon(leftIconName, size, 'left')) : null;
-        const right = rightIconName && !(iconOnly && this.loading) ? this.renderIcon(rightIconName, size, 'right') : null;
+        const left = loading ? (h("uai-spinner", { class: "button__spinner", shape: "ring", color: "current", size: "extra-small", decorative: true })) : leftIconName ? (this.renderIcon(leftIconName, size, 'left')) : null;
+        const right = rightIconName && !(iconOnly && loading) ? this.renderIcon(rightIconName, size, 'right') : null;
         const label = (h("span", { class: { button__label: true, 'button__label--hidden': !this.hasLabel } }, h("uai-typo", { class: "button__typo", tag: "span", variant: size === 'compact' ? 'caption' : 'body-base', bold: "medium", margin: false, noWrap: true }, h("slot", { onSlotchange: this.updateHasLabel }))));
         const grouped = this.groupIcon && justify === 'space-between' && left;
         const classes = {
@@ -290,7 +331,7 @@ export class UaiButton {
             [`button--position-${this.direction}-${this.position}`]: !!this.position,
             'button--icon-only': iconOnly,
             'button--active': !!this.active,
-            'button--loading': this.loading,
+            'button--loading': loading,
         };
         const content = [
             grouped ? (h("span", { class: "button__group" }, left, label)) : ([left, label]),
@@ -302,11 +343,11 @@ export class UaiButton {
         };
         if (this.href) {
             // A link: no address while disabled or loading (it does not navigate, and says so).
-            const inactive = this.disabled || this.loading;
+            const inactive = this.disabled || loading;
             const rel = linkRel(this.target, this.rel);
-            return (h(Host, { class: host }, h("a", { class: Object.assign(Object.assign({}, classes), { 'button--disabled': this.disabled }), part: "button", href: inactive ? undefined : this.href, target: inactive ? undefined : this.target || undefined, rel: inactive ? undefined : rel, role: inactive ? 'link' : undefined, "aria-disabled": inactive ? 'true' : undefined, "aria-busy": this.loading ? 'true' : undefined, "aria-label": this.ariaLabel || undefined, "data-test": this.dataTest, onClick: this.handleClick }, content)));
+            return (h(Host, { class: host }, h("a", { class: Object.assign(Object.assign({}, classes), { 'button--disabled': this.disabled }), part: "button", href: inactive ? undefined : this.href, target: inactive ? undefined : this.target || undefined, rel: inactive ? undefined : rel, role: inactive ? 'link' : undefined, "aria-disabled": inactive ? 'true' : undefined, "aria-busy": loading ? 'true' : undefined, "aria-label": this.ariaLabel || undefined, "data-test": this.dataTest, onClick: this.handleClick }, content)));
         }
-        return (h(Host, { class: host }, h("button", { class: classes, part: "button", type: "button", disabled: this.disabled, "aria-disabled": this.loading ? 'true' : undefined, "aria-busy": this.loading ? 'true' : undefined, "aria-label": this.ariaLabel || undefined, "aria-expanded": this.ariaExpanded, "aria-haspopup": this.ariaHaspopup || undefined, "aria-pressed": this.active === undefined ? undefined : String(this.active), "data-test": this.dataTest, onClick: this.handleClick }, content)));
+        return (h(Host, { class: host }, h("button", { class: classes, part: "button", type: "button", disabled: this.disabled, "aria-disabled": loading ? 'true' : undefined, "aria-busy": loading ? 'true' : undefined, "aria-label": this.ariaLabel || undefined, "aria-expanded": this.ariaExpanded, "aria-haspopup": this.ariaHaspopup || undefined, "aria-pressed": this.active === undefined ? undefined : String(this.active), "data-test": this.dataTest, onClick: this.handleClick }, content)));
     }
     static get is() { return "uai-button"; }
     static get encapsulation() { return "shadow"; }
@@ -447,14 +488,16 @@ export class UaiButton {
                 "required": false,
                 "optional": true,
                 "docs": {
-                    "tags": [],
-                    "text": "Color of the button. Can be one of:\n'primary', 'content', 'negative', 'positive'."
+                    "tags": [{
+                            "name": "default",
+                            "text": "'primary'"
+                        }],
+                    "text": "Color of the button. Can be one of:\n'primary' (default), 'content', 'negative', 'positive'.\nWhen it is not set, a legacy variant defines the color; any color set as attribute or property wins over it."
                 },
                 "getter": false,
                 "setter": false,
                 "reflect": false,
-                "attribute": "color",
-                "defaultValue": "'primary'"
+                "attribute": "color"
             },
             "size": {
                 "type": "string",
@@ -474,7 +517,7 @@ export class UaiButton {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Size of the button. Can be one of:\n'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`)."
+                    "text": "Size of the button. Can be one of:\n'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`).\nThe legacy bds-button values are deprecated and still accepted with a warning: 'tall' renders 'large' and 'standard' renders 'medium'."
                 },
                 "getter": false,
                 "setter": false,
@@ -500,7 +543,7 @@ export class UaiButton {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Visual style of the button. Can be one of:\n'solid', 'outline', 'text'."
+                    "text": "Visual style of the button. Can be one of:\n'solid', 'outline', 'text'.\nThe legacy bds-button values are deprecated and still accepted with a warning, mapped to their current pair:\n'primary' (solid primary), 'secondary' and 'secondary--white' (outline content), 'tertiary' and 'ghost' (text content),\n'delete' (solid negative), 'dashed' (outline content) and 'facebook' (outline). An explicit color wins over the mapped one."
                 },
                 "getter": false,
                 "setter": false,
@@ -745,6 +788,28 @@ export class UaiButton {
                 "reflect": false,
                 "attribute": "loading",
                 "defaultValue": "false"
+            },
+            "bdsLoading": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [{
+                            "name": "deprecated",
+                            "text": "Use loading instead.\nLegacy alias of loading kept from bds-button. Use only while migrating; pair with nothing; avoid in new code: true\nalso shows the spinner and blocks uaiClick."
+                        }],
+                    "text": ""
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "bds-loading"
             },
             "bdsLoadingVariant": {
                 "type": "string",
@@ -1117,6 +1182,9 @@ export class UaiButton {
     static get watchers() {
         return [{
                 "propName": "groupIcon",
+                "methodName": "warnDeprecated"
+            }, {
+                "propName": "bdsLoading",
                 "methodName": "warnDeprecated"
             }, {
                 "propName": "bdsLoadingVariant",

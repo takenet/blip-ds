@@ -1,4 +1,4 @@
-import { Build, Host, h, } from "@stencil/core";
+import { Host, h, } from "@stencil/core";
 import { UaiFormControl } from "../../utils/uai-form-control";
 import { warnOnce } from "../../utils/deprecation";
 let checkboxIds = 0;
@@ -119,7 +119,7 @@ export class UaiCheckbox {
                 },
             });
         }
-        if (Build.isDev && !this.label && !this.ariaLabel) {
+        if (!this.label && !this.ariaLabel) {
             warnOnce('uai-checkbox', 'accessible-name', 'Checkbox without a visible label requires an aria-label.');
         }
     }
@@ -178,11 +178,11 @@ export class UaiCheckbox {
     }
     render() {
         const disabled = this.effectiveDisabled;
-        return (h(Host, { key: '31625552c3f7bd7eb095206c3be6b8940836bd66', "aria-disabled": disabled ? 'true' : null, "aria-invalid": this.invalid ? 'true' : null, class: {
+        return (h(Host, { key: 'bf3f103dfe009b08474952ee43506a0c3c8038ed', "aria-disabled": disabled ? 'true' : null, "aria-invalid": this.invalid ? 'true' : null, class: {
                 'uai-checkbox--disabled': disabled,
                 'uai-checkbox--short': this.size === 'short',
                 'uai-checkbox--tall': this.size === 'tall',
-            } }, h("label", { key: '250334da75de29a2334f636df41904e100ccc92b', class: "checkbox", part: "label" }, h("span", { key: '4d281d75df8cf6c9adf14f6e86fbf486a766fbde', class: "checkbox__box" }, h("input", { key: '133916a9bd15d22a09fb49d87be7b7fabcf9680b', id: this.inputId, class: "checkbox__control", part: "control", type: "checkbox", name: this.name, value: this.value, checked: this.checked, disabled: disabled, required: this.required, "aria-checked": this.indeterminate ? 'mixed' : String(this.checked), "aria-required": this.required ? 'true' : null, "aria-label": this.label ? null : this.ariaLabel, "data-test": this.dataTest, onChange: this.onChange, onKeyDown: this.onKeyDown, ref: (input) => (this.nativeInput = input) }), h("span", { key: 'c0608b085f734e30c88416767dca330e7b0c245c', class: "checkbox__indicator", part: "indicator", "aria-hidden": "true" })), this.label && h("span", { key: '1923f9f2ca6ed7b18dab4829ecd74417487218d8', class: "checkbox__text" }, this.label))));
+            } }, h("label", { key: '2a4f70c21a227c8cd48cabd66f79d220fd916995', class: "checkbox", part: "label" }, h("span", { key: '51abe230b6d2850a0e628cf4daca9e225acab576', class: "checkbox__box" }, h("input", { key: '45437cead6e08d9e9fcf7cef3ac92e70552a5c4c', id: this.inputId, class: "checkbox__control", part: "control", type: "checkbox", name: this.name, value: this.value, checked: this.checked, disabled: disabled, required: this.required, "aria-checked": this.indeterminate ? 'mixed' : String(this.checked), "aria-required": this.required ? 'true' : null, "aria-label": this.label ? null : this.ariaLabel, "data-test": this.dataTest, onChange: this.onChange, onKeyDown: this.onKeyDown, ref: (input) => (this.nativeInput = input) }), h("span", { key: 'b84ed8df5af0b287f5c8636f94680c914ffda101', class: "checkbox__indicator", part: "indicator", "aria-hidden": "true" })), this.label && h("span", { key: 'e5dff3ecce599388528d09607a3ffacf96aba1e9', class: "checkbox__text" }, this.label))));
     }
     static get is() { return "uai-checkbox"; }
     static get encapsulation() { return "shadow"; }

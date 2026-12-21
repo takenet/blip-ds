@@ -1,6 +1,7 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
+var uaiFormControl = require('./uai-form-control-B_Rr3WRq.js');
 
 const uaiSliderCss = () => `:host{display:block;width:100%}.slider{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:var(--uai-spacing-xs, 0.5rem);width:100%;font-family:var(--uai-font-family-sans, Figtree), sans-serif}.slider__header{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:justify;justify-content:space-between;gap:var(--uai-spacing-xs, 0.5rem);width:100%}.slider__header-label{color:var(--uai-content-primary, #242729);font-size:var(--uai-body-sm-font-size, 0.75rem);font-weight:var(--uai-font-weight-medium, 500);line-height:var(--uai-body-sm-line-height, 1.25rem)}.slider__header-value{color:var(--uai-content-secondary, #5f676d);font-family:var(--uai-font-family-mono, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace), monospace;font-size:var(--uai-caption-font-size, 0.75rem);font-weight:var(--uai-font-weight-regular, 400);line-height:var(--uai-caption-line-height, 1.25rem)}.slider__control{position:relative;display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;width:100%;height:var(--uai-sizing-lg, 1.5rem)}.slider__track{position:relative;width:100%;height:var(--uai-sizing-2xs, 0.5rem);border-radius:var(--uai-radius-full, 624.9375rem);background-color:var(--uai-border-input, #adb4b8);pointer-events:none}.slider__range{position:absolute;top:0;bottom:0;border-radius:var(--uai-radius-full, 624.9375rem);background-color:var(--uai-action-primary-default, #242729);-webkit-transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.slider__range{-webkit-transition:none;transition:none}}.slider__thumb{position:absolute;top:50%;-webkit-box-sizing:border-box;box-sizing:border-box;width:var(--uai-sizing-md, 1.25rem);height:var(--uai-sizing-md, 1.25rem);border:var(--uai-border-width-thick, 2px) solid var(--uai-action-primary-default, #242729);border-radius:var(--uai-radius-full, 624.9375rem);background-color:var(--uai-surface-paper, #ffffff);-webkit-box-shadow:var(--uai-elevation-1, 0px 2px 8px -2px rgba(0, 0, 0, 0.16));box-shadow:var(--uai-elevation-1, 0px 2px 8px -2px rgba(0, 0, 0, 0.16));-webkit-transform:translate(-50%, -50%);transform:translate(-50%, -50%);pointer-events:none;-webkit-transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.slider__thumb{-webkit-transition:none;transition:none}}.slider__thumb::before{position:absolute;inset:calc(-1 * var(--uai-spacing-xs, 0.5rem));border-radius:var(--uai-radius-full, 624.9375rem);background-color:var(--uai-overlay-hover, rgba(0, 0, 0, 0.08));content:"";opacity:0;-webkit-transform:scale(0.75);transform:scale(0.75);pointer-events:none;-webkit-transition:opacity var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:opacity var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:opacity var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:opacity var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-transform var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.slider__thumb::before{-webkit-transition:none;transition:none}}.slider--hovered .slider__range,.slider--focused .slider__range{background-color:var(--uai-action-primary-hover, #181a1b)}.slider--hovered .slider__thumb,.slider--focused .slider__thumb--active{border-color:var(--uai-action-primary-hover, #181a1b)}.slider--hovered .slider__thumb::before,.slider--focused .slider__thumb--active::before{opacity:1;-webkit-transform:scale(1);transform:scale(1)}.slider__tooltip{position:absolute;bottom:calc(100% + var(--uai-spacing-xs, 0.5rem));left:50%;padding:var(--uai-spacing-2xs, 0.25rem) var(--uai-spacing-xs, 0.5rem);border-radius:var(--uai-radius-sm, 0.25rem);background-color:var(--uai-surface-inverse, #242729);color:var(--uai-content-inverse, #ffffff);font-size:var(--uai-caption-font-size, 0.75rem);font-weight:var(--uai-font-weight-medium, 500);line-height:var(--uai-caption-line-height, 1.25rem);-webkit-box-shadow:var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16));box-shadow:var(--uai-elevation-2, 0px 6px 16px -4px rgba(0, 0, 0, 0.16));white-space:nowrap;-webkit-transform:translateX(-50%);transform:translateX(-50%);pointer-events:none}.slider__input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;-webkit-appearance:none;-moz-appearance:none;appearance:none}.slider--range .slider__input{pointer-events:none;z-index:1}.slider--range .slider__input.slider__input--top{z-index:2}.slider--range .slider__input::-webkit-slider-thumb{width:var(--uai-sizing-md, 1.25rem);height:var(--uai-sizing-md, 1.25rem);pointer-events:auto;cursor:pointer;-webkit-appearance:none;appearance:none}.slider--range .slider__input::-moz-range-thumb{width:var(--uai-sizing-md, 1.25rem);height:var(--uai-sizing-md, 1.25rem);pointer-events:auto;cursor:pointer}.slider__markers{position:relative;width:100%;height:var(--uai-sizing-2xs, 0.5rem)}.slider__tick{position:absolute;top:0;display:inline-block;width:0;height:var(--uai-sizing-2xs, 0.5rem);border-left:var(--uai-border-width-thick, 2px) solid var(--uai-content-disabled, #848e94);border-radius:var(--uai-radius-full, 624.9375rem);-webkit-transform:translateX(-50%);transform:translateX(-50%)}.slider__labels{position:relative;width:100%;height:var(--uai-sizing-md, 1.25rem)}.slider__step-label{position:absolute;top:0;color:var(--uai-content-secondary, #5f676d);font-size:var(--uai-caption-font-size, 0.75rem);font-weight:var(--uai-font-weight-regular, 400);line-height:var(--uai-caption-line-height, 1.25rem);white-space:nowrap;-webkit-transform:translateX(-50%);transform:translateX(-50%)}.slider__step-label--start{-webkit-transform:translateX(0);transform:translateX(0)}.slider__step-label--end{-webkit-transform:translateX(-100%);transform:translateX(-100%)}.slider--disabled .slider__input{cursor:not-allowed}.slider--disabled .slider__range{background-color:var(--uai-content-disabled, #848e94)}.slider--disabled .slider__thumb{border-color:var(--uai-content-disabled, #848e94);background-color:var(--uai-surface-muted, #f2f3f3);-webkit-box-shadow:none;box-shadow:none}.slider--disabled .slider__header-label,.slider--disabled .slider__header-value,.slider--disabled .slider__step-label{color:var(--uai-content-disabled, #848e94)}@media (forced-colors: active){.slider__track{border:var(--uai-border-width-default, 1px) solid ButtonText;background-color:Canvas;forced-color-adjust:none}.slider__range{background-color:Highlight}.slider__thumb{border-color:Highlight;background-color:Canvas}.slider--disabled .slider__range,.slider--disabled .slider__thumb{border-color:GrayText;background-color:GrayText}}`;
 
@@ -9,10 +10,26 @@ const SLIDER_LABELS = {
     en_US: { defaultLabel: 'Slider', min: 'minimum', max: 'maximum' },
     es_ES: { defaultLabel: 'Control deslizante', min: 'mínimo', max: 'máximo' },
 };
+// Number of decimal places of a number, including exponent notation (1e-7).
+const decimalsOf = (value) => {
+    if (!Number.isFinite(value))
+        return 0;
+    const [mantissa, exponent] = String(value).toLowerCase().split('e');
+    const decimals = (mantissa.split('.')[1] || '').length - Number(exponent || 0);
+    return Math.min(20, Math.max(0, decimals));
+};
 const UaiSlider = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
         this.uaiChange = index.createEvent(this, "uaiChange");
+        if (hostRef.$hostElement$["s-ei"]) {
+            this.internals = hostRef.$hostElement$["s-ei"];
+        }
+        else {
+            this.internals = hostRef.$hostElement$.attachInternals();
+            hostRef.$hostElement$["s-ei"] = this.internals;
+        }
+        this.disabledByForm = false;
         this.stepArray = [];
         this.singleValue = 0;
         this.rangeValues = [20, 80];
@@ -111,17 +128,17 @@ const UaiSlider = class {
          */
         this.dataTest = null;
         this.handleSingleInput = (event) => {
-            if (this.disabled)
+            if (this.isDisabled)
                 return;
             const target = event.target;
             const next = this.clamp(Number(target.value));
             this.singleValue = next;
             this.value = next;
-            const option = this.resolveStepOption(next);
-            this.uaiChange.emit(option !== null && option !== void 0 ? option : next);
+            this.syncFormValue();
+            this.uaiChange.emit(this.toStepOption(next));
         };
         this.handleRangeInput = (thumb) => (event) => {
-            if (this.disabled)
+            if (this.isDisabled)
                 return;
             const target = event.target;
             const raw = this.clamp(Number(target.value));
@@ -135,10 +152,11 @@ const UaiSlider = class {
             this.activeThumb = thumb;
             this.rangeValues = [nextStart, nextEnd];
             this.value = [nextStart, nextEnd];
+            this.syncFormValue();
             this.uaiChange.emit([nextStart, nextEnd]);
         };
         this.handlePointerDown = (thumb) => () => {
-            if (!this.disabled) {
+            if (!this.isDisabled) {
                 this.activeThumb = thumb;
                 this.isFocused = true;
             }
@@ -151,7 +169,7 @@ const UaiSlider = class {
             this.isFocused = false;
         };
         this.handleMouseEnter = () => {
-            if (!this.disabled) {
+            if (!this.isDisabled) {
                 this.isHovered = true;
             }
         };
@@ -166,9 +184,73 @@ const UaiSlider = class {
     handleValueChange() {
         this.syncValueFromProp();
     }
+    handleNameChange() {
+        this.syncFormValue();
+    }
     componentWillLoad() {
+        var _a;
+        this.initialValue = Array.isArray(this.value) ? [this.value[0], this.value[1]] : this.value;
+        if (typeof ((_a = this.internals) === null || _a === void 0 ? void 0 : _a.setFormValue) === 'function') {
+            this.formControl = new uaiFormControl.UaiFormControl({
+                internals: this.internals,
+                defaultValue: () => null,
+                onReset: () => this.restoreInitialValue(),
+                onDisabledChange: (disabled) => {
+                    this.disabledByForm = disabled;
+                },
+            });
+        }
         this.syncSteps();
         this.syncValueFromProp();
+    }
+    formResetCallback() {
+        var _a;
+        (_a = this.formControl) === null || _a === void 0 ? void 0 : _a.reset();
+    }
+    formDisabledCallback(disabled) {
+        var _a;
+        (_a = this.formControl) === null || _a === void 0 ? void 0 : _a.setDisabled(disabled);
+    }
+    formStateRestoreCallback(state) {
+        var _a;
+        if (!state)
+            return;
+        const values = state.split(',').map(Number);
+        if (values.some((value) => Number.isNaN(value)))
+            return;
+        this.value = this.type === 'range' ? [values[0], (_a = values[1]) !== null && _a !== void 0 ? _a : values[0]] : values[0];
+    }
+    get isDisabled() {
+        return Boolean(this.disabled || this.disabledByForm);
+    }
+    restoreInitialValue() {
+        const initial = this.initialValue;
+        this.value = Array.isArray(initial) ? [initial[0], initial[1]] : initial;
+        this.syncValueFromProp();
+        this.uaiChange.emit(this.type === 'range' ? [...this.rangeValues] : this.toStepOption(this.singleValue));
+    }
+    formValue() {
+        if (this.type !== 'range')
+            return `${this.singleValue}`;
+        if (!this.name)
+            return null;
+        const data = new FormData();
+        data.append(this.name, `${this.rangeValues[0]}`);
+        data.append(this.name, `${this.rangeValues[1]}`);
+        return data;
+    }
+    syncFormValue() {
+        if (!this.formControl)
+            return;
+        const state = this.type === 'range' ? this.rangeValues.join(',') : `${this.singleValue}`;
+        this.formControl.setValue(this.formValue(), state);
+    }
+    /** Rounds to the precision of step (and min), so 0.1 + 0.2 reads 0.3. */
+    round(val) {
+        if (this.internalOptions)
+            return Math.round(val);
+        const precision = Math.max(decimalsOf(this.getEffectiveStep()), decimalsOf(this.getEffectiveMin()));
+        return Number(val.toFixed(precision));
     }
     getEffectiveMin() {
         if (this.internalOptions)
@@ -192,7 +274,7 @@ const UaiSlider = class {
         const max = this.getEffectiveMax();
         if (Number.isNaN(val))
             return min;
-        return Math.min(max, Math.max(min, val));
+        return Math.min(max, Math.max(min, this.round(val)));
     }
     syncSteps() {
         this.internalOptions = undefined;
@@ -224,7 +306,7 @@ const UaiSlider = class {
         const total = Number.isInteger(count) ? count + 1 : Math.floor(count) + 1;
         const items = [];
         for (let i = 0; i < total; i++) {
-            const numericVal = min + i * step;
+            const numericVal = this.round(min + i * step);
             items.push({ value: i, name: `${numericVal}` });
         }
         this.stepArray = items;
@@ -250,6 +332,7 @@ const UaiSlider = class {
             const parsed = raw !== undefined && raw !== null && `${raw}`.trim() !== '' ? Number(raw) : Number.NaN;
             this.singleValue = !Number.isNaN(parsed) ? this.clamp(parsed) : min;
         }
+        this.syncFormValue();
     }
     toPercent(val) {
         const min = this.getEffectiveMin();
@@ -267,6 +350,13 @@ const UaiSlider = class {
             return this.stepArray[val];
         }
         return this.stepArray.find((item) => Number(item.name) === val);
+    }
+    // The fill and no-linear payload: always a StepOption, also for values between the generated steps.
+    toStepOption(val) {
+        const option = this.resolveStepOption(val);
+        if (option)
+            return option;
+        return { value: Math.round((val - this.getEffectiveMin()) / this.getEffectiveStep()), name: `${val}` };
     }
     getTooltipLabel(val) {
         const option = this.resolveStepOption(val);
@@ -298,18 +388,18 @@ const UaiSlider = class {
         const startPercent = isRange ? this.toPercent(this.rangeValues[0]) : 0;
         const endPercent = isRange ? this.toPercent(this.rangeValues[1]) : this.toPercent(this.singleValue);
         const rangeWidth = Math.max(0, endPercent - startPercent);
-        const tooltipVisible = Boolean(this.showTooltip && !this.disabled && (this.isHovered || this.isFocused));
+        const tooltipVisible = Boolean(this.showTooltip && !this.isDisabled && (this.isHovered || this.isFocused));
         const visibleSteps = this.stepArray.length <= 12
             ? this.stepArray
             : this.stepArray.filter((_, idx) => idx === 0 || idx === this.stepArray.length - 1);
-        return (index.h(index.Host, { key: '93f3aa37b09e38361e248121262f142ec133c467', "aria-disabled": this.disabled ? 'true' : null }, index.h("div", { key: '0e94ce491deaf3fdb4e6a75cb6c4e6bab5a1a726', part: "root", class: {
+        return (index.h(index.Host, { key: 'e9dcef75d382117be2f30116de45338db4f4d105', "aria-disabled": this.isDisabled ? 'true' : null }, index.h("div", { key: 'e0bf8c1c158d80ea75c7a75fe51f2391ac2ea8f3', part: "root", class: {
                 slider: true,
-                'slider--disabled': Boolean(this.disabled),
+                'slider--disabled': Boolean(this.isDisabled),
                 'slider--range': isRange,
                 'slider--no-linear': isNoLinear,
-                'slider--hovered': this.isHovered && !this.disabled,
-                'slider--focused': this.isFocused && !this.disabled,
-            } }, this.showHeader && (index.h("div", { key: 'cbe054c6caafe8efff7323778152c11689b88659', part: "header", class: "slider__header" }, index.h("span", { key: '3b88650f6bc6546606820a92abfdb64f06b793e0', class: "slider__header-label" }, this.headerLabel), index.h("span", { key: '80225c52e831aec5d7bf5bdf6eeb67e32c27a181', class: "slider__header-value" }, this.getHeaderDisplayValue()))), index.h("div", { key: 'c382e4786efcb483f2658b6bcbcb7a9a755b7c71', part: "control", class: "slider__control", onMouseEnter: this.handleMouseEnter, onMouseLeave: this.handleMouseLeave }, index.h("div", { key: '14bdfe550c9143310229693ff308f9cbffe0b0fe', part: "track", class: "slider__track" }, !isNoLinear && (index.h("div", { key: '8ee85b4caeca5fae949325573a3d48951a2a8239', part: "range", class: "slider__range", style: { left: `${startPercent}%`, width: `${rangeWidth}%` } }))), isRange ? ([
+                'slider--hovered': this.isHovered && !this.isDisabled,
+                'slider--focused': this.isFocused && !this.isDisabled,
+            } }, this.showHeader && (index.h("div", { key: 'a1194a39d25a00bcd86c53ce4492495f8e782d27', part: "header", class: "slider__header" }, index.h("span", { key: 'b8371a9dd7372fb2dc35801810577d82c7638858', class: "slider__header-label" }, this.headerLabel), index.h("span", { key: '81c7c29ffd34d35f7fd58e67aa21890b3eb25872', class: "slider__header-value" }, this.getHeaderDisplayValue()))), index.h("div", { key: '463b1f4890655e7ba8d8a2aa9743b2e5e8f502f2', part: "control", class: "slider__control", onMouseEnter: this.handleMouseEnter, onMouseLeave: this.handleMouseLeave }, index.h("div", { key: 'e75d940b04e0d049942e6530417345c68a3f7b48', part: "track", class: "slider__track" }, !isNoLinear && (index.h("div", { key: 'b11e90794853b56b1f1a5ea637345d60eecf8fef', part: "range", class: "slider__range", style: { left: `${startPercent}%`, width: `${rangeWidth}%` } }))), isRange ? ([
             index.h("div", { key: "thumb-start", part: "thumb", class: {
                     slider__thumb: true,
                     'slider__thumb--active': this.activeThumb === 'start',
@@ -322,15 +412,15 @@ const UaiSlider = class {
                     slider__input: true,
                     'slider__input--start': true,
                     'slider__input--top': startOnTop,
-                }, name: this.name ? `${this.name}-start` : undefined, min: `${min}`, max: `${max}`, step: `${step}`, value: `${this.rangeValues[0]}`, disabled: this.disabled, "aria-label": `${accessibleName} ${labels.min}`, "aria-valuetext": this.getTooltipLabel(this.rangeValues[0]), "data-test": this.dataTest ? `${this.dataTest}-start` : undefined, onInput: this.handleRangeInput('start'), onPointerDown: this.handlePointerDown('start'), onFocus: this.handleFocus('start'), onBlur: this.handleBlur }),
-            index.h("input", { key: "input-end", type: "range", class: "slider__input slider__input--end", name: this.name ? `${this.name}-end` : undefined, min: `${min}`, max: `${max}`, step: `${step}`, value: `${this.rangeValues[1]}`, disabled: this.disabled, "aria-label": `${accessibleName} ${labels.max}`, "aria-valuetext": this.getTooltipLabel(this.rangeValues[1]), "data-test": this.dataTest ? `${this.dataTest}-end` : undefined, onInput: this.handleRangeInput('end'), onPointerDown: this.handlePointerDown('end'), onFocus: this.handleFocus('end'), onBlur: this.handleBlur }),
+                }, min: `${min}`, max: `${max}`, step: `${step}`, value: `${this.rangeValues[0]}`, disabled: this.isDisabled, "aria-label": `${accessibleName} ${labels.min}`, "aria-valuetext": this.getTooltipLabel(this.rangeValues[0]), "data-test": this.dataTest ? `${this.dataTest}-start` : undefined, onInput: this.handleRangeInput('start'), onPointerDown: this.handlePointerDown('start'), onFocus: this.handleFocus('start'), onBlur: this.handleBlur }),
+            index.h("input", { key: "input-end", type: "range", class: "slider__input slider__input--end", min: `${min}`, max: `${max}`, step: `${step}`, value: `${this.rangeValues[1]}`, disabled: this.isDisabled, "aria-label": `${accessibleName} ${labels.max}`, "aria-valuetext": this.getTooltipLabel(this.rangeValues[1]), "data-test": this.dataTest ? `${this.dataTest}-end` : undefined, onInput: this.handleRangeInput('end'), onPointerDown: this.handlePointerDown('end'), onFocus: this.handleFocus('end'), onBlur: this.handleBlur }),
         ]) : ([
             index.h("div", { key: "thumb-single", part: "thumb", class: "slider__thumb slider__thumb--active", style: { left: `${endPercent}%` } }, tooltipVisible && (index.h("span", { part: "tooltip", class: "slider__tooltip" }, this.getTooltipLabel(this.singleValue)))),
-            index.h("input", { key: "input-single", type: "range", class: "slider__input", name: this.name, min: `${min}`, max: `${max}`, step: `${step}`, value: `${this.singleValue}`, disabled: this.disabled, "aria-label": accessibleName, "aria-valuetext": this.getTooltipLabel(this.singleValue), "data-test": this.dataTest, onInput: this.handleSingleInput, onPointerDown: this.handlePointerDown('end'), onFocus: this.handleFocus('end'), onBlur: this.handleBlur }),
-        ])), this.markers && visibleSteps.length > 0 && (index.h("div", { key: 'a7f9386948d5af71f34523793931b8716fe3d4f4', part: "markers", class: "slider__markers", "aria-hidden": "true" }, visibleSteps.map((item) => {
+            index.h("input", { key: "input-single", type: "range", class: "slider__input", min: `${min}`, max: `${max}`, step: `${step}`, value: `${this.singleValue}`, disabled: this.isDisabled, "aria-label": accessibleName, "aria-valuetext": this.getTooltipLabel(this.singleValue), "data-test": this.dataTest, onInput: this.handleSingleInput, onPointerDown: this.handlePointerDown('end'), onFocus: this.handleFocus('end'), onBlur: this.handleBlur }),
+        ])), this.markers && visibleSteps.length > 0 && (index.h("div", { key: '4fc3011359bf7fa2b448dbb4bbaf8296b917463d', part: "markers", class: "slider__markers", "aria-hidden": "true" }, visibleSteps.map((item) => {
             const stepIndex = this.stepArray.indexOf(item);
             return (index.h("span", { key: stepIndex, class: "slider__tick", style: { left: `${this.getStepPercent(item, stepIndex)}%` } }));
-        }))), this.label && visibleSteps.length > 0 && (index.h("div", { key: 'ad0afdb79f823034d260067ed7cc9b232ae8d027', part: "labels", class: "slider__labels", "aria-hidden": "true" }, visibleSteps.map((item) => {
+        }))), this.label && visibleSteps.length > 0 && (index.h("div", { key: 'caa104815bc240251d35cc25c70848b3c7ab8cf2', part: "labels", class: "slider__labels", "aria-hidden": "true" }, visibleSteps.map((item) => {
             const stepIndex = this.stepArray.indexOf(item);
             const percent = this.getStepPercent(item, stepIndex);
             return (index.h("span", { key: stepIndex, class: {
@@ -340,6 +430,7 @@ const UaiSlider = class {
                 }, style: { left: `${percent}%` } }, item.name));
         }))))));
     }
+    static get formAssociated() { return true; }
     static get watchers() { return {
         "dataMarkers": [{
                 "handleScaleChange": 0
@@ -358,6 +449,9 @@ const UaiSlider = class {
             }],
         "type": [{
                 "handleValueChange": 0
+            }],
+        "name": [{
+                "handleNameChange": 0
             }]
     }; }
 };

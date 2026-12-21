@@ -17,12 +17,37 @@ const POSITIONS = [
 ];
 let tooltipIds = 0;
 const formatText = (text) => (text ? text.replace(/<br>/gi, '\r\n') : '');
+/** What the browser focuses by itself (a tabindex makes anything focusable). */
+const FOCUSABLE = 'a[href], area[href], button, input:not([type="hidden"]), select, textarea, summary, iframe, [contenteditable=""], [contenteditable="true"], [tabindex]';
+const tokens = (value) => (value || '').split(/\s+/).filter(Boolean);
+/**
+ * Find the first focusable control. A shadow host represents its internal control, if any;
+ * its light DOM (such as dropdown panel items) is not part of the search.
+ */
+const findTrigger = (element) => {
+    var _a;
+    if (element.matches(FOCUSABLE))
+        return element;
+    const root = (_a = element.shadowRoot) !== null && _a !== void 0 ? _a : element;
+    for (const child of Array.from(root.children)) {
+        const trigger = findTrigger(child);
+        if (trigger)
+            return element.shadowRoot ? element : trigger;
+    }
+    return null;
+};
 /**
  * Short supplementary text shown on hover or keyboard focus of the wrapped element.
  * Use for brief hints; pair with UaiThemeProvider; avoid essential information or interactive content.
  *
  * The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
  * wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
+ *
+ * The trigger in the slot (each slotted element or its first focusable descendant, skipping the light DOM of shadow
+ * hosts) is described by the tooltip text: the component keeps a hidden copy of the text in its light DOM
+ * and adds its id to the trigger's `aria-describedby` (an id does not cross a shadow root). When the trigger is a
+ * component (a uai-button), the element that gets the focus inside its shadow root gets the description through
+ * `ariaDescribedByElements`. Other elements that get the focus in the slot are not described.
  *
  * @slot - The element that triggers the tooltip.
  * @part tip - The floating tooltip container.
@@ -39,6 +64,10 @@ export class UaiTooltip {
         this.layerOpen = false;
         /** Bumped by every open and close: a fade-out that ends after the tooltip reopened does not close it. */
         this.closing = 0;
+        /** Elements that got the description's id in their aria-describedby. */
+        this.described = new Set();
+        /** Elements inside a shadow root under the slot (a uai-button's inner button) that got it in ariaDescribedByElements. */
+        this.reflected = new Set();
         /** Tooltip text; <br> breaks the line. Use short hints; pair with the wrapped element; avoid essential information. */
         this.tooltipText = 'Tooltip';
         /** Prevents the tooltip from showing. Use when the wrapped element is unavailable; pair with explanatory text elsewhere. */
@@ -60,6 +89,21 @@ export class UaiTooltip {
             event.preventDefault();
             this.isVisible = false;
         };
+        this.onSlotChange = () => this.describeTriggers();
+        /**
+         * The element that got the focus inside the shadow root of a trigger (the inner button of a uai-button) is described
+         * from then on, until the trigger leaves the slot or the tooltip is disabled. Any other element that gets the focus in
+         * the slot (a second button, an item of a dropdown panel) is left as it is.
+         */
+        this.onFocusIn = (event) => {
+            var _a;
+            this.setVisibility(true);
+            if (this.disabled)
+                return;
+            const focused = (_a = event.composedPath) === null || _a === void 0 ? void 0 : _a.call(event)[0];
+            if ((focused === null || focused === void 0 ? void 0 : focused.nodeType) === 1 && this.insideTrigger(focused, this.triggers()))
+                this.describe(focused);
+        };
     }
     /** Shows the tooltip. Use for imperative control; pair with invisible. Avoid calling it while disabled. */
     async visible() {
@@ -71,6 +115,8 @@ export class UaiTooltip {
     }
     tooltipTextChanged() {
         this.textVerify = formatText(this.tooltipText);
+        if (this.description)
+            this.description.textContent = this.textVerify;
     }
     maxWidthChanged() {
         this.maxWidthTooltip = this.maxWidth;
@@ -78,6 +124,10 @@ export class UaiTooltip {
     disabledChanged() {
         if (this.disabled)
             this.isVisible = false;
+        this.describeTriggers();
+    }
+    componentDidLoad() {
+        this.describeTriggers();
     }
     componentDidRender() {
         if (this.isVisible)
@@ -199,6 +249,98 @@ export class UaiTooltip {
         this.textVerify = formatText(this.tooltipText);
         this.maxWidthTooltip = this.maxWidth;
     }
+    /** The description element, put back in the light DOM if the content around it was replaced. */
+    ensureDescription() {
+        if (!this.description) {
+            this.description = this.el.ownerDocument.createElement('span');
+            this.description.id = `${this.tipId}-description`;
+            this.description.className = 'uai-tooltip__description';
+            this.description.hidden = true;
+        }
+        this.description.textContent = this.textVerify;
+        if (this.description.parentNode !== this.el)
+            this.el.appendChild(this.description);
+        return this.description;
+    }
+    /** At most one trigger per element in the default slot. */
+    triggers() {
+        return Array.from(this.el.children).flatMap((child) => {
+            if (child === this.description || child.hasAttribute('slot'))
+                return [];
+            const target = findTrigger(child);
+            return target ? [target] : [];
+        });
+    }
+    /** Whether an element is inside the shadow root of a trigger (also through nested shadow roots). */
+    insideTrigger(element, triggers) {
+        for (let host = element.getRootNode().host; host; host = host.getRootNode().host) {
+            if (triggers.includes(host))
+                return true;
+        }
+        return false;
+    }
+    /** Points the focusable elements in the slot to the description; takes it away from them while disabled. */
+    describeTriggers() {
+        if (this.disabled) {
+            this.undescribe();
+            return;
+        }
+        const description = this.ensureDescription();
+        const triggers = this.triggers();
+        const focusable = new Set(triggers.filter((element) => element.matches(FOCUSABLE)));
+        this.described.forEach((element) => {
+            if (!focusable.has(element))
+                this.removeToken(element, description.id);
+        });
+        this.reflected.forEach((element) => {
+            if (!this.insideTrigger(element, triggers))
+                this.unreflect(element, description);
+        });
+        focusable.forEach((element) => this.describe(element));
+    }
+    /**
+     * Describes an element: by id when it is in the description's tree, by ariaDescribedByElements when it is inside a
+     * shadow root under the slot (an element may point to one in an ancestor tree; the browser has to support it).
+     */
+    describe(element) {
+        var _a;
+        const description = this.ensureDescription();
+        if (element.getRootNode() === description.getRootNode()) {
+            const ids = tokens(element.getAttribute('aria-describedby'));
+            if (!ids.includes(description.id))
+                element.setAttribute('aria-describedby', [...ids, description.id].join(' '));
+            this.described.add(element);
+            return;
+        }
+        const target = element;
+        if (!('ariaDescribedByElements' in target))
+            return;
+        const elements = (_a = target.ariaDescribedByElements) !== null && _a !== void 0 ? _a : [];
+        if (!elements.includes(description))
+            target.ariaDescribedByElements = [...elements, description];
+        this.reflected.add(target);
+    }
+    removeToken(element, id) {
+        const ids = tokens(element.getAttribute('aria-describedby')).filter((token) => token !== id);
+        if (ids.length)
+            element.setAttribute('aria-describedby', ids.join(' '));
+        else
+            element.removeAttribute('aria-describedby');
+        this.described.delete(element);
+    }
+    undescribe() {
+        if (!this.description)
+            return;
+        const description = this.description;
+        this.described.forEach((element) => this.removeToken(element, description.id));
+        this.reflected.forEach((element) => this.unreflect(element, description));
+    }
+    unreflect(element, description) {
+        var _a;
+        const elements = ((_a = element.ariaDescribedByElements) !== null && _a !== void 0 ? _a : []).filter((candidate) => candidate !== description);
+        element.ariaDescribedByElements = elements.length ? elements : null;
+        this.reflected.delete(element);
+    }
     setVisibility(value) {
         this.isVisible = this.disabled ? false : value;
     }
@@ -206,11 +348,11 @@ export class UaiTooltip {
         const position = POSITIONS.find((candidate) => candidate === this.position) || 'left-center';
         if (position !== this.position)
             warnLegacyValue('uai-tooltip', 'position', this.position, position);
-        return (h(Host, { key: 'a9e09d4e02a12037734e80f46511e53d8cd70cd8' }, h("div", { key: '74181fb160eb73ac82629f40806dec0ef9651d5a', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, h("div", { key: '988fc5bf118910c9f039f0f821aee5b9c7c85d8d', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: () => this.setVisibility(true), onFocusout: () => this.setVisibility(false), "data-test": this.dataTest, "aria-describedby": this.tipId }, h("slot", { key: '7ebd5b4c705bcbec209bd7b60c629d5c094e814e' })), h("div", { key: '4f785094d07d9cc1dc3e43f814fe24492a88e48b', class: "tooltip__layer", popover: this.usesPopover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, h("div", { key: '1640a8102770ac4b4ed6d3a8b8d7d6c97e60b0a2', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
+        return (h(Host, { key: 'c10fac7dbbb0c0ced1e00c7c501ffbd2733a4d9b' }, h("div", { key: '518d72f0eb3ab61c7b6781ed44eb98d03fb4a2d4', class: "tooltip__wrapper", ref: (element) => (this.wrapper = element) }, h("div", { key: '3b306dbbe188df87605957bc5beefe358dcf3dae', class: "tooltip__trigger", onMouseEnter: () => this.setVisibility(true), onMouseLeave: () => this.setVisibility(false), onFocusin: this.onFocusIn, onFocusout: () => this.setVisibility(false), "data-test": this.dataTest }, h("slot", { key: 'bf8b43ab03e2c1940a5d692908f4fe67c31acac3', onSlotchange: this.onSlotChange })), h("div", { key: '6c0cbf5043955c1fdf300a89968e1219c69268e0', class: "tooltip__layer", popover: this.usesPopover ? 'manual' : undefined, ref: (element) => (this.layer = element) }, h("div", { key: '270608b3c30efdad0d031f8ee1274c69eee0e756', id: this.tipId, ref: (element) => (this.tip = element), part: "tip", role: "tooltip", class: {
                 tooltip__tip: true,
                 [`tooltip__tip--${position}`]: true,
                 'tooltip__tip--visible': this.isVisible,
-            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: '7ac00276db9c7c81f41a0d5b0891a6053e3c18f5', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
+            }, style: { maxWidth: this.maxWidthTooltip } }, h("uai-typo", { key: 'd08b9503906b19ea66172f705c1f518e13fe57ee', class: "tooltip__text", tag: "span", variant: "caption", margin: false }, this.textVerify))))));
     }
     static get is() { return "uai-tooltip"; }
     static get encapsulation() { return "shadow"; }

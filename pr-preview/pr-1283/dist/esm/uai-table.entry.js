@@ -1,4 +1,5 @@
 import { r as registerInstance, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
+import { w as warnLegacyValue } from './deprecation-DMB5IRbp.js';
 
 const uaiTableCss = () => `:host{display:block;-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;background-color:var(--uai-surface-paper, #ffffff);color:var(--uai-content-primary, #242729);font-family:var(--uai-font-family-sans, Figtree), sans-serif}:host([data-size=large]){--uai-table-row-height:calc(     var(--uai-sizing-5xl, 4.5rem) + var(--uai-sizing-sm, 1rem)   )}.table__toolbar{display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem);padding:var(--uai-spacing-md, 1rem) var(--uai-spacing-lg, 1.5rem);border-bottom:var(--uai-border-width-default, 1px) solid var(--uai-border-default, #e4e6e7)}.table__toolbar--empty{display:none}.table__scroll{container-type:inline-size;width:100%;overflow-x:auto}.table__footer{padding:var(--uai-spacing-md, 1rem) var(--uai-spacing-lg, 1.5rem) var(--uai-spacing-lg, 1.5rem)}.table__footer--empty{display:none}`;
 
@@ -34,7 +35,9 @@ const UaiTable = class {
     }
     render() {
         const size = SIZES.find((candidate) => candidate === this.size) || 'default';
-        return (h(Host, { key: '22412252f02c4801d9fae0c3ea8ed1deba272dd8', "data-size": size, style: this.columns ? { '--uai-table-columns': this.columns } : undefined }, h("div", { key: '3cbb2fd93a4023fd06e5f60fff186a787f57736f', class: { table__toolbar: true, 'table__toolbar--empty': !this.hasToolbar }, part: "toolbar" }, h("slot", { key: 'c20cf2c526f9829478ada9a99cd1b772fc5bb45a', name: "toolbar", onSlotchange: this.onToolbarSlotChange })), h("div", { key: '6e3f6be1f6f2d268c19eb2217aa3612d01bb73cd', class: "table__scroll", part: "scroll", role: "table", "aria-label": this.label }, h("slot", { key: '590839f8fe053bbe91d3c5e2421687acca2f893d' })), h("div", { key: '0b93397b586d3d86e7d7cd67eb83e07a0ca5382a', class: { table__footer: true, 'table__footer--empty': !this.hasFooter }, part: "footer" }, h("slot", { key: '46aac32497e762b5f9c05823169fe2b799fd45fe', name: "footer", onSlotchange: this.onFooterSlotChange }))));
+        if (size !== this.size)
+            warnLegacyValue('uai-table', 'size', this.size, size);
+        return (h(Host, { key: '7d0e1743dbf0654f6518fa2a795465db1b7ee9ec', "data-size": size, style: this.columns ? { '--uai-table-columns': this.columns } : undefined }, h("div", { key: 'fe463072a9dda31ad3ccf1f891a4f60f0de30d24', class: { table__toolbar: true, 'table__toolbar--empty': !this.hasToolbar }, part: "toolbar" }, h("slot", { key: 'b4934e680bfc9881549a84383a89689f2f08ee60', name: "toolbar", onSlotchange: this.onToolbarSlotChange })), h("div", { key: '9f9c1349ea5a281b412a2e032bcada8dae59b4da', class: "table__scroll", part: "scroll", role: "table", "aria-label": this.label }, h("slot", { key: '943ebd2470eae405bd2587d107f290b46336e61e' })), h("div", { key: '701e8aff430459a2b359783dc83237ad383cbf45', class: { table__footer: true, 'table__footer--empty': !this.hasFooter }, part: "footer" }, h("slot", { key: '13cb9e1455b5e5f71a60c1abcc9001964b4fce1f', name: "footer", onSlotchange: this.onFooterSlotChange }))));
     }
     get el() { return getElement(this); }
 };

@@ -1,1 +1,1 @@
-import{U as o,d as r}from"./p-Dc_7YroX.js";const s=o,p=r;export{s as UaiSpinner,p as defineCustomElement}
+import{U as o,d as p}from"./p-Bn59p436.js";const s=o,r=p;export{s as UaiSpinner,r as defineCustomElement}

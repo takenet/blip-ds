@@ -1,5 +1,8 @@
 import { EventEmitter } from '../../stencil-public-runtime';
 import { languages } from './languages';
+/**
+ * @deprecated Use uai-upload with UaiThemeProvider for tokenized styling.
+ */
 export declare class BdsUpload {
     private inputElement?;
     private dropArea;

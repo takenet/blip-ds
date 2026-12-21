@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
-var deprecation = require('./deprecation-DQqFZBv-.js');
+var deprecation = require('./deprecation-sR0KZkQo.js');
 var uaiFormControl = require('./uai-form-control-B_Rr3WRq.js');
 
 //#region \0rolldown/runtime.js
@@ -30873,7 +30873,11 @@ const UaiRichText = class {
         this.validationText = '';
         /** Menu (dropdown) of the toolbar that is open, so its tooltip stays hidden while the panel is shown. */
         this.openMenu = null;
-        this.id = `uai-rich-text-${nextId++}`;
+        /**
+         * Not `id`: that is the native element property, and in the custom elements build the component class is the
+         * element, so assigning it in the constructor writes an `id` attribute and `document.createElement` throws.
+         */
+        this.fieldId = `uai-rich-text-${nextId++}`;
         this.buttons = new Map();
         this.valueOnFocus = '';
         /** Value restored by a form reset: the content the field started with, after the editor normalized it. */
@@ -31054,7 +31058,7 @@ const UaiRichText = class {
                 attributes: {
                     role: 'textbox',
                     'aria-multiline': 'true',
-                    id: `${this.id}-editor`,
+                    id: `${this.fieldId}-editor`,
                     class: 'rich-text__content',
                 },
             },
@@ -31074,6 +31078,16 @@ const UaiRichText = class {
         this.revision += 1;
     }
     componentDidRender() {
+        this.syncEditorAttributes();
+        this.syncPressedButtons();
+    }
+    // Moving the element in the DOM disconnects and reconnects it: the editor destroyed on disconnect is built again with
+    // the value it had.
+    connectedCallback() {
+        if (this.editor || !this.formControl || !this.editorEl)
+            return;
+        this.createEditor(this.value || '');
+        this.syncForm();
         this.syncEditorAttributes();
         this.syncPressedButtons();
     }
@@ -31135,13 +31149,13 @@ const UaiRichText = class {
             return;
         const set = (name, value) => value === null ? content.removeAttribute(name) : content.setAttribute(name, value);
         const invalid = this.danger || this.validationDanger;
-        set('aria-labelledby', this.label ? `${this.id}-label` : null);
+        set('aria-labelledby', this.label ? `${this.fieldId}-label` : null);
         set('aria-label', this.label ? null : this.ariaLabel);
         set('aria-invalid', invalid ? 'true' : null);
         set('aria-required', this.required ? 'true' : null);
         set('aria-readonly', this.readonly ? 'true' : null);
         set('aria-disabled', this.disabled || this.disabledByForm ? 'true' : null);
-        set('aria-describedby', this.message() ? `${this.id}-message` : null);
+        set('aria-describedby', this.message() ? `${this.fieldId}-message` : null);
         set('data-test', this.dataTest);
     }
     syncPressedButtons() {
@@ -31371,7 +31385,7 @@ const UaiRichText = class {
                     return this.renderButton(buttons.get(tool), disabled);
             }
         })).filter((group) => group.length);
-        return (index.h("div", { class: "rich-text__toolbar", part: "toolbar", role: "toolbar", "aria-label": "Formata\u00E7\u00E3o", "aria-controls": `${this.id}-editor` }, groups.map((group, index$1) => [
+        return (index.h("div", { class: "rich-text__toolbar", part: "toolbar", role: "toolbar", "aria-label": "Formata\u00E7\u00E3o", "aria-controls": `${this.fieldId}-editor` }, groups.map((group, index$1) => [
             index$1 > 0 && index.h("span", { class: "rich-text__divider", "aria-hidden": "true" }),
             group,
         ])));
@@ -31382,12 +31396,12 @@ const UaiRichText = class {
         const success = this.success && !invalid;
         const message = this.message();
         const enabled = this.features();
-        return (index.h(index.Host, { key: '538bf8e96f2581c5e96c2e8be6527cb28edd5fa9', "aria-disabled": disabled ? 'true' : null, class: {
+        return (index.h(index.Host, { key: 'dd6903c31825aaf66df212d0a04d7672cdef95e3', "aria-disabled": disabled ? 'true' : null, class: {
                 'uai-rich-text--danger': invalid,
                 'uai-rich-text--success': success,
                 'uai-rich-text--disabled': disabled,
                 'uai-rich-text--readonly': this.readonly && !disabled,
-            } }, index.h("div", { key: 'ce5a19d5d0bec02513128b562259cec30f4f1ac2', class: "rich-text" }, this.label && (index.h("span", { key: '5afcc6b7054dfcae3d60cc7886fcf9d3e1cee793', id: `${this.id}-label`, class: "rich-text__label" }, index.h("uai-typo", { key: '0b68b9e44826a4a8828bdbaab7a41e4e64625444', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), index.h("div", { key: 'e6ddd58c3dacc6a7785f8ac0118e6ac10249819c', class: "rich-text__control", part: "input-container" }, !this.readonly && enabled.size > 0 && this.renderToolbar(enabled, disabled), index.h("div", { key: '6fa2a55c1b4791d14989762fb516dbb47e6e120e', class: "rich-text__editor", part: "editor", ref: (element) => (this.editorEl = element), style: Object.assign(Object.assign({}, (this.minHeight !== undefined ? { minHeight: `${this.minHeight}px` } : {})), (this.maxHeight !== undefined ? { maxHeight: `${this.maxHeight}px` } : {})) })), message && (index.h("div", { key: '5f271eb5e30cfc6a345d50b283419610453fc7a0', id: `${this.id}-message`, class: "rich-text__message", part: "input__message" }, index.h("uai-typo", { key: 'e03323dcb8f449bdef8c3fa890b0a4d701ad1d9b', variant: "caption", tag: "span", margin: false }, message))))));
+            } }, index.h("div", { key: '34dcfe8102442fb5628c6ebe57ca04969c80d036', class: "rich-text" }, this.label && (index.h("span", { key: '558e53b5309eb1d54fe52f962bd70de92c27ad07', id: `${this.fieldId}-label`, class: "rich-text__label" }, index.h("uai-typo", { key: '9a22309dc162978a7adb996493d0d858df500a71', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), index.h("div", { key: '8a882fae473e400649f5908d0263f799cd39bf9d', class: "rich-text__control", part: "input-container" }, !this.readonly && enabled.size > 0 && this.renderToolbar(enabled, disabled), index.h("div", { key: '9a4554aa2102ae1f9cf5b9f84fcfc6d1cb7009f1', class: "rich-text__editor", part: "editor", ref: (element) => (this.editorEl = element), style: Object.assign(Object.assign({}, (this.minHeight !== undefined ? { minHeight: `${this.minHeight}px` } : {})), (this.maxHeight !== undefined ? { maxHeight: `${this.maxHeight}px` } : {})) })), message && (index.h("div", { key: 'b45693ad575b2e69dc5d389a9a5db38861ff010f', id: `${this.fieldId}-message`, class: "rich-text__message", part: "input__message" }, index.h("uai-typo", { key: '921f3a11787ca4b78113d29513118b838a7abeb2', variant: "caption", tag: "span", margin: false }, message))))));
     }
     static get delegatesFocus() { return true; }
     static get formAssociated() { return true; }

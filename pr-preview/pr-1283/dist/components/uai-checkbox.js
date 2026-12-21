@@ -1,1 +1,1 @@
-import{U as s,d as o}from"./p-D8sfUizJ.js";const p=s,r=o;export{p as UaiCheckbox,r as defineCustomElement}
+import{U as o,d as s}from"./p-EmI1RnE3.js";const m=o,p=s;export{m as UaiCheckbox,p as defineCustomElement}

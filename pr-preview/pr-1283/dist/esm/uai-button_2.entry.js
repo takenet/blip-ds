@@ -1,6 +1,6 @@
 import { r as registerInstance, c as createEvent, t as transformTag, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
 import { i as isUaiIcon } from './uai-icons-CpfEyjiZ.js';
-import { w as warnOnce } from './deprecation-B4L0JRQZ.js';
+import { a as warnDeprecated, b as warnOnce, c as warnDeprecatedValue, w as warnLegacyValue } from './deprecation-DMB5IRbp.js';
 import { l as linkRel } from './link-rel-BLeiWaTr.js';
 
 const uaiButtonCss = () => `:host{display:-ms-inline-flexbox;display:inline-flex;position:relative;width:-webkit-fit-content;width:-moz-fit-content;width:fit-content;max-width:100%;vertical-align:middle}:host(.uai-button--block){display:-ms-flexbox;display:flex;width:100%}:host(.uai-button--group){width:auto}.button{--button-height:var(--uai-control-height-medium, 2.5rem);--button-padding-x:var(--uai-spacing-sm, 0.75rem);--button-radius:var(--uai-radius-lg, 0.75rem);--button-icon-size:var(--uai-sizing-lg, 1.5rem);--button-bg:transparent;--button-bg-hover:var(--button-bg);--button-bg-pressed:var(--button-bg);--button-fg:var(--uai-content-primary, #242729);--button-border:transparent;--button-overlay-hover:transparent;--button-overlay-pressed:transparent;position:relative;display:-ms-inline-flexbox;display:inline-flex;-ms-flex:1 1 auto;flex:1 1 auto;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;gap:var(--uai-spacing-xs, 0.5rem);-webkit-box-sizing:border-box;box-sizing:border-box;min-width:0;min-height:var(--button-height);margin:0;padding:0 var(--button-padding-x);border:var(--uai-border-width-default, 1px) solid var(--button-border);border-radius:var(--button-radius);background-color:var(--button-bg);color:var(--button-fg);white-space:nowrap;text-decoration:none;cursor:pointer;-webkit-appearance:none;-moz-appearance:none;appearance:none;outline:none;-webkit-transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.button{-webkit-transition:none;transition:none}}.button::after{content:"";position:absolute;inset:calc(-1 * var(--uai-border-width-default, 1px));border-radius:inherit;background-color:transparent;pointer-events:none;-webkit-transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.button::after{-webkit-transition:none;transition:none}}.button:hover{background-color:var(--button-bg-hover)}.button:hover::after{background-color:var(--button-overlay-hover)}.button:active,.button.button--active{background-color:var(--button-bg-pressed)}.button:active::after,.button.button--active::after{background-color:var(--button-overlay-pressed)}.button:focus-visible{outline:var(--uai-border-width-thick, 2px) solid var(--uai-border-ring, #242729);outline-offset:var(--uai-spacing-3xs, 0.125rem)}.button:disabled,.button.button--disabled{opacity:var(--uai-opacity-disabled, 0.5);cursor:not-allowed}.button:disabled,.button.button--disabled,.button.button--loading{background-color:var(--button-bg)}.button:disabled::after,.button.button--disabled::after,.button.button--loading::after{background-color:transparent}.button.button--loading{cursor:progress}.button--size-compact{--button-height:var(--uai-control-height-compact, 1.5rem);--button-padding-x:var(--uai-spacing-xs, 0.5rem);--button-radius:var(--uai-radius-md, 0.5rem);--button-icon-size:var(--uai-sizing-sm, 1rem)}.button--size-short{--button-height:var(--uai-control-height-short, 2rem);--button-icon-size:var(--uai-sizing-md, 1.25rem)}.button--size-large{--button-height:var(--uai-control-height-large, 3.5rem);--button-padding-x:var(--uai-spacing-md, 1rem)}.button--icon-only{min-width:var(--button-height);padding:0}.button--solid.button--color-primary{--button-bg:var(--uai-action-primary-default, #242729);--button-bg-hover:var(--uai-action-primary-hover, #181a1b);--button-bg-pressed:var(--uai-action-primary-pressed, #0a0a0a);--button-fg:var(--uai-action-primary-foreground, #ffffff)}.button--solid.button--color-content,.button--solid.button--color-positive,.button--solid.button--color-negative{--button-overlay-hover:var(--uai-overlay-hover, rgba(0, 0, 0, 0.08));--button-overlay-pressed:var(--uai-overlay-pressed, rgba(0, 0, 0, 0.16))}.button--solid.button--color-content{--button-bg:var(--uai-content-primary, #242729);--button-fg:var(--uai-surface-background, #f2f3f3)}.button--solid.button--color-positive{--button-bg:var(--uai-action-positive, #047857);--button-fg:var(--uai-action-positive-foreground, #ffffff)}.button--solid.button--color-negative{--button-bg:var(--uai-action-destructive, #cf0022);--button-fg:var(--uai-action-destructive-foreground, #ffffff)}.button--outline,.button--text{--button-bg:transparent;--button-bg-hover:var(--uai-action-outline-hover, #f2f3f3);--button-bg-pressed:var(--uai-action-outline-pressed, #e4e6e7)}.button--outline.button--color-primary,.button--text.button--color-primary{--button-fg:var(--uai-action-primary-default, #242729)}.button--outline.button--color-content,.button--text.button--color-content{--button-fg:var(--uai-content-primary, #242729)}.button--outline.button--color-positive,.button--text.button--color-positive{--button-fg:var(--uai-feedback-success, #047857)}.button--outline.button--color-negative,.button--text.button--color-negative{--button-fg:var(--uai-action-destructive, #cf0022)}.button--outline.button--color-primary,.button--outline.button--color-positive,.button--outline.button--color-negative{--button-border:var(--button-fg)}.button--outline.button--color-content{--button-border:var(--uai-border-input, #adb4b8)}.button--outline.button--color-content:hover:not(:disabled):not(.button--disabled):not(.button--loading),.button--outline.button--color-content:active:not(:disabled):not(.button--disabled):not(.button--loading){--button-border:var(--uai-content-secondary, #5f676d)}.button--outline.button--color-content:disabled,.button--outline.button--color-content.button--disabled{--button-border:var(--uai-border-default, #e4e6e7)}.button--justify-space-between{-ms-flex-pack:justify;justify-content:space-between}.button--position-row-first{border-top-right-radius:0;border-bottom-right-radius:0}.button--position-row-middle,.button--position-column-middle{border-radius:0}.button--position-row-last{border-top-left-radius:0;border-bottom-left-radius:0}.button--position-column-first{border-bottom-left-radius:0;border-bottom-right-radius:0}.button--position-column-last{border-top-left-radius:0;border-top-right-radius:0}.button__typo{--uai-typo-color:currentColor}.button__label{display:-ms-inline-flexbox;display:inline-flex;-ms-flex-align:center;align-items:center;min-width:0}.button__label--hidden{display:none}.button__group{display:-ms-inline-flexbox;display:inline-flex;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem)}.button__icon,.button__spinner{-ms-flex-negative:0;flex-shrink:0;pointer-events:none}.button__icon{--uai-icon-size:var(--button-icon-size);color:inherit}.button__spinner{--uai-spinner-size:var(--button-icon-size)}:host(.uai-button--group) .button{--button-border:transparent;border-radius:0}:host(.uai-button--group) .button:focus-visible{outline-offset:calc(-1 * var(--uai-spacing-3xs, 0.125rem))}`;
@@ -15,9 +15,25 @@ const ICON_SIZE = {
     medium: 'medium',
     large: 'medium',
 };
+// Legacy bds-button values, mapped to the closest current pair (migration guide, table 3.1).
+const LEGACY_VARIANTS = {
+    primary: { variant: 'solid', color: 'primary' },
+    secondary: { variant: 'outline', color: 'content' },
+    'secondary--white': { variant: 'outline', color: 'content' },
+    tertiary: { variant: 'text', color: 'content' },
+    ghost: { variant: 'text', color: 'content' },
+    dashed: { variant: 'outline', color: 'content' },
+    facebook: { variant: 'outline' },
+    delete: { variant: 'solid', color: 'negative' },
+};
+const LEGACY_SIZES = {
+    tall: 'large',
+    standard: 'medium',
+};
 const supported = (prop, value, allowed, fallback) => {
     if (allowed.includes(value))
         return value;
+    warnLegacyValue('uai-button', prop, value, fallback);
     return fallback;
 };
 const hasThemeRoot = (el) => {
@@ -53,18 +69,17 @@ const UaiButton = class {
          */
         this.disabled = false;
         /**
-         * Color of the button. Can be one of:
-         * 'primary', 'content', 'negative', 'positive'.
-         */
-        this.color = 'primary';
-        /**
          * Size of the button. Can be one of:
          * 'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`).
+         * The legacy bds-button values are deprecated and still accepted with a warning: 'tall' renders 'large' and 'standard' renders 'medium'.
          */
         this.size = 'medium';
         /**
          * Visual style of the button. Can be one of:
          * 'solid', 'outline', 'text'.
+         * The legacy bds-button values are deprecated and still accepted with a warning, mapped to their current pair:
+         * 'primary' (solid primary), 'secondary' and 'secondary--white' (outline content), 'tertiary' and 'ghost' (text content),
+         * 'delete' (solid negative), 'dashed' (outline content) and 'facebook' (outline). An explicit color wins over the mapped one.
          */
         this.variant = 'solid';
         /**
@@ -144,7 +159,7 @@ const UaiButton = class {
             this.hasLabel = Array.from(this.el.childNodes).some((node) => node.nodeType === Node.ELEMENT_NODE ? true : node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== '');
         };
         this.handleClick = (ev) => {
-            if (this.disabled || this.loading) {
+            if (this.disabled || this.isLoading) {
                 ev.preventDefault();
                 ev.stopPropagation();
                 return;
@@ -198,6 +213,18 @@ const UaiButton = class {
         this.variant = variant;
     }
     warnDeprecated() {
+        if (this.groupIcon !== undefined) {
+            warnDeprecated('uai-button', 'groupIcon', 'Put the left icon and the label together in the default slot.');
+        }
+        if (this.bdsLoading !== undefined) {
+            warnDeprecated('uai-button', 'bdsLoading', 'Use "loading" instead.');
+        }
+        if (this.bdsLoadingVariant !== undefined) {
+            warnDeprecated('uai-button', 'bdsLoadingVariant');
+        }
+        if (this.bdsLoadingColor !== undefined) {
+            warnDeprecated('uai-button', 'bdsLoadingColor');
+        }
     }
     componentWillLoad() {
         this.warnDeprecated();
@@ -228,6 +255,30 @@ const UaiButton = class {
             .filter(Boolean);
         button.ariaControlsElements = controlled.length ? controlled : null;
     }
+    get isLoading() {
+        return !!(this.loading || this.bdsLoading);
+    }
+    /** Current variant and color; a legacy bds-button variant maps to its pair, and an explicit color wins. */
+    resolveVariantAndColor() {
+        var _a, _b, _c;
+        const raw = String((_a = this.variant) !== null && _a !== void 0 ? _a : 'solid');
+        const legacy = VARIANTS.includes(raw) ? undefined : LEGACY_VARIANTS[raw];
+        const color = supported('color', (_c = (_b = this.color) !== null && _b !== void 0 ? _b : legacy === null || legacy === void 0 ? void 0 : legacy.color) !== null && _c !== void 0 ? _c : 'primary', COLORS$1, 'primary');
+        if (!legacy)
+            return { variant: supported('variant', raw, VARIANTS, 'solid'), color };
+        warnDeprecatedValue('uai-button', 'variant', raw, `variant="${legacy.variant}" color="${color}"`);
+        return { variant: legacy.variant, color };
+    }
+    /** Current size; a legacy bds-button size maps to its equivalent. */
+    resolveSize() {
+        var _a;
+        const raw = String((_a = this.size) !== null && _a !== void 0 ? _a : 'medium');
+        const legacy = LEGACY_SIZES[raw];
+        if (!legacy)
+            return supported('size', raw, SIZES$1, 'medium');
+        warnDeprecatedValue('uai-button', 'size', raw, `size="${legacy}"`);
+        return legacy;
+    }
     // The native button lives in the shadow root, outside the light-DOM form, so a temporary native button
     // inside the form performs the submit or reset (keeping validation and the submit event).
     actOnForm() {
@@ -253,9 +304,9 @@ const UaiButton = class {
         return (h("bds-icon", { class: classes, name: name, theme: this.iconTheme, type: this.typeIcon, color: "inherit", size: ICON_SIZE[size], "aria-hidden": "true" }));
     }
     render() {
-        const variant = supported('variant', this.variant, VARIANTS, 'solid');
-        const color = supported('color', this.color, COLORS$1, 'primary');
-        const size = supported('size', this.size, SIZES$1, 'medium');
+        const { variant, color } = this.resolveVariantAndColor();
+        const size = this.resolveSize();
+        const loading = this.isLoading;
         const justify = supported('justifyContent', this.justifyContent, JUSTIFY, 'center');
         const leftIconName = this.icon || this.iconLeft;
         const rightIconName = this.arrow ? 'arrow-right' : this.iconRight;
@@ -263,8 +314,8 @@ const UaiButton = class {
         if (iconOnly && !this.ariaLabel) {
             warnOnce('uai-button', 'icon-only-accessible-name', 'Icon-only buttons require an aria-label.');
         }
-        const left = this.loading ? (h("uai-spinner", { class: "button__spinner", shape: "ring", color: "current", size: "extra-small", decorative: true })) : leftIconName ? (this.renderIcon(leftIconName, size, 'left')) : null;
-        const right = rightIconName && !(iconOnly && this.loading) ? this.renderIcon(rightIconName, size, 'right') : null;
+        const left = loading ? (h("uai-spinner", { class: "button__spinner", shape: "ring", color: "current", size: "extra-small", decorative: true })) : leftIconName ? (this.renderIcon(leftIconName, size, 'left')) : null;
+        const right = rightIconName && !(iconOnly && loading) ? this.renderIcon(rightIconName, size, 'right') : null;
         const label = (h("span", { class: { button__label: true, 'button__label--hidden': !this.hasLabel } }, h("uai-typo", { class: "button__typo", tag: "span", variant: size === 'compact' ? 'caption' : 'body-base', bold: "medium", margin: false, noWrap: true }, h("slot", { onSlotchange: this.updateHasLabel }))));
         const grouped = this.groupIcon && justify === 'space-between' && left;
         const classes = {
@@ -276,7 +327,7 @@ const UaiButton = class {
             [`button--position-${this.direction}-${this.position}`]: !!this.position,
             'button--icon-only': iconOnly,
             'button--active': !!this.active,
-            'button--loading': this.loading,
+            'button--loading': loading,
         };
         const content = [
             grouped ? (h("span", { class: "button__group" }, left, label)) : ([left, label]),
@@ -288,15 +339,18 @@ const UaiButton = class {
         };
         if (this.href) {
             // A link: no address while disabled or loading (it does not navigate, and says so).
-            const inactive = this.disabled || this.loading;
+            const inactive = this.disabled || loading;
             const rel = linkRel(this.target, this.rel);
-            return (h(Host, { class: host }, h("a", { class: Object.assign(Object.assign({}, classes), { 'button--disabled': this.disabled }), part: "button", href: inactive ? undefined : this.href, target: inactive ? undefined : this.target || undefined, rel: inactive ? undefined : rel, role: inactive ? 'link' : undefined, "aria-disabled": inactive ? 'true' : undefined, "aria-busy": this.loading ? 'true' : undefined, "aria-label": this.ariaLabel || undefined, "data-test": this.dataTest, onClick: this.handleClick }, content)));
+            return (h(Host, { class: host }, h("a", { class: Object.assign(Object.assign({}, classes), { 'button--disabled': this.disabled }), part: "button", href: inactive ? undefined : this.href, target: inactive ? undefined : this.target || undefined, rel: inactive ? undefined : rel, role: inactive ? 'link' : undefined, "aria-disabled": inactive ? 'true' : undefined, "aria-busy": loading ? 'true' : undefined, "aria-label": this.ariaLabel || undefined, "data-test": this.dataTest, onClick: this.handleClick }, content)));
         }
-        return (h(Host, { class: host }, h("button", { class: classes, part: "button", type: "button", disabled: this.disabled, "aria-disabled": this.loading ? 'true' : undefined, "aria-busy": this.loading ? 'true' : undefined, "aria-label": this.ariaLabel || undefined, "aria-expanded": this.ariaExpanded, "aria-haspopup": this.ariaHaspopup || undefined, "aria-pressed": this.active === undefined ? undefined : String(this.active), "data-test": this.dataTest, onClick: this.handleClick }, content)));
+        return (h(Host, { class: host }, h("button", { class: classes, part: "button", type: "button", disabled: this.disabled, "aria-disabled": loading ? 'true' : undefined, "aria-busy": loading ? 'true' : undefined, "aria-label": this.ariaLabel || undefined, "aria-expanded": this.ariaExpanded, "aria-haspopup": this.ariaHaspopup || undefined, "aria-pressed": this.active === undefined ? undefined : String(this.active), "data-test": this.dataTest, onClick: this.handleClick }, content)));
     }
     get el() { return getElement(this); }
     static get watchers() { return {
         "groupIcon": [{
+                "warnDeprecated": 0
+            }],
+        "bdsLoading": [{
                 "warnDeprecated": 0
             }],
         "bdsLoadingVariant": [{
@@ -311,6 +365,7 @@ UaiButton.style = uaiButtonCss();
 
 const uaiSpinnerCss = () => `:host{--spinner-size:var(--uai-sizing-4xl, 4rem);--spinner-stroke:calc(var(--uai-border-width-thick, 2px) * 2);--spinner-color:var(--uai-content-primary, #242729);display:-ms-inline-flexbox;display:inline-flex;-ms-flex-negative:0;flex-shrink:0;vertical-align:middle;color:var(--spinner-color)}:host(.uai-spinner--extra-small){--spinner-size:var(--uai-sizing-sm, 1rem);--spinner-stroke:var(--uai-border-width-thick, 2px)}:host(.uai-spinner--small){--spinner-size:var(--uai-sizing-xl, 2rem);--spinner-stroke:calc(var(--uai-border-width-thick, 2px) * 1.5)}:host(.uai-spinner--color-light){--spinner-color:var(--uai-action-primary-foreground, #ffffff)}:host(.uai-spinner--color-content){--spinner-color:var(--uai-content-inverse, #ffffff)}:host(.uai-spinner--color-positive){--spinner-color:var(--uai-feedback-success, #047857)}:host(.uai-spinner--color-negative){--spinner-color:var(--uai-feedback-error, #b91c1c)}:host(.uai-spinner--color-current){--spinner-color:currentColor}.spinner{display:-ms-inline-flexbox;display:inline-flex;position:relative}.spinner__drawing{display:block;width:var(--uai-spinner-size, var(--spinner-size));height:var(--uai-spinner-size, var(--spinner-size));fill:none;stroke:currentColor;stroke-width:var(--spinner-stroke);stroke-linecap:round;-webkit-animation:uai-spinner-spin var(--uai-duration-loop, 800ms) var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) infinite;animation:uai-spinner-spin var(--uai-duration-loop, 800ms) var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) infinite}@media (prefers-reduced-motion: reduce){.spinner__drawing{-webkit-animation-duration:calc(var(--uai-duration-loop, 800ms) * 4);animation-duration:calc(var(--uai-duration-loop, 800ms) * 4)}}.spinner__line{stroke-width:2}.spinner__track,.spinner__arc{vector-effect:non-scaling-stroke}.spinner__track{stroke:var(--uai-spinner-track, transparent)}.spinner__arc{stroke-dasharray:75 100}.spinner__label{position:absolute;width:var(--uai-sizing-2xs, 0.5rem);height:var(--uai-sizing-2xs, 0.5rem);margin:0;padding:0;overflow:hidden;-webkit-clip-path:inset(50%);clip-path:inset(50%);white-space:nowrap;border:0}@media (forced-colors: active){:host{--spinner-color:CanvasText}:host(.uai-spinner--color-current){--spinner-color:currentColor}}@-webkit-keyframes uai-spinner-spin{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}@keyframes uai-spinner-spin{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}`;
 
+const TAG = 'uai-spinner';
 const SIZES = ['extra-small', 'small', 'standard'];
 const COLORS = ['main', 'light', 'content', 'positive', 'negative', 'current'];
 const SHAPES = ['lines', 'ring'];
@@ -334,6 +389,8 @@ const LINES = [
 const pick = (prop, value, allowed, fallback) => {
     if (allowed.includes(value))
         return value;
+    if (value !== undefined && value !== null)
+        warnLegacyValue(TAG, prop, value, fallback);
     return fallback;
 };
 const UaiSpinner = class {
@@ -411,6 +468,8 @@ const UaiSpinner = class {
         });
     }
     componentWillLoad() {
+        if (this.variant && this.variant !== 'primary')
+            warnDeprecated(TAG, 'variant', 'Use color.');
     }
     get labelText() {
         if (this.label)

@@ -1,4 +1,4 @@
-import { Build, Host, h, } from "@stencil/core";
+import { Host, h, } from "@stencil/core";
 import { warnLegacyValue, warnOnce } from "../../utils/deprecation";
 import { UaiFormControl } from "../../utils/uai-form-control";
 import { UaiOverlay } from "../../utils/uai-overlay";
@@ -31,6 +31,9 @@ export class UaiInputTime {
         this.activeColumn = 'hour';
         this.activeHour = 0;
         this.activeMinute = 0;
+        // True after the arrows move through the open panel, until the person types again: only then the highlighted option
+        // is shown, exposed through aria-activedescendant and picked by Enter instead of the typed time.
+        this.navigated = false;
         this.defaultValue = '';
         this.typing = false;
         this.inputId = `uai-input-time-${++instances}`;
@@ -123,13 +126,16 @@ export class UaiInputTime {
             }
             (_b = input.setSelectionRange) === null || _b === void 0 ? void 0 : _b.call(input, caret, caret);
             this.display = display;
+            this.navigated = false;
             this.typing = true;
             this.value = digitsToTime(digits);
             this.typing = false;
-            // While the panel is open, it follows the hour being typed.
+            // While the panel is open, it follows the hour being typed, and the nearest minute once the time is complete.
             if (this.isOpen && digits.length >= 2 && !this.hourDisabled(Number(digits.slice(0, 2)))) {
                 this.activeHour = Number(digits.slice(0, 2));
             }
+            if (this.isOpen && digits.length === 4)
+                this.activeMinute = this.nearestMinute(Number(digits.slice(2)));
             this.uaiInput.emit(event);
         };
         this.onFocus = () => {
@@ -153,11 +159,21 @@ export class UaiInputTime {
                     ArrowUp: () => this.moveActive(-1),
                     ArrowRight: () => (this.activeColumn = 'minute'),
                     ArrowLeft: () => (this.activeColumn = 'hour'),
-                    Enter: () => this.activeColumn === 'hour' ? this.pickHour(this.activeHour) : this.pickMinute(this.activeMinute),
+                    Enter: () => {
+                        if (!this.navigated)
+                            return this.confirmTyped();
+                        if (this.activeColumn === 'hour')
+                            this.pickHour(this.activeHour);
+                        else
+                            this.pickMinute(this.activeMinute);
+                    },
                 };
                 if (keys[event.key]) {
                     event.preventDefault();
+                    const revealing = event.key.startsWith('Arrow') && !this.navigated;
                     keys[event.key]();
+                    if (revealing)
+                        this.navigated = true;
                 }
                 else if (event.key === 'Tab') {
                     this.closePanel();
@@ -272,7 +288,7 @@ export class UaiInputTime {
                 },
             });
         }
-        if (Build.isDev && this.label === '' && !this.ariaLabel) {
+        if (this.label === '' && !this.ariaLabel) {
             warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
         }
     }
@@ -379,6 +395,9 @@ export class UaiInputTime {
         this.display = time;
         this.value = time;
     }
+    nearestMinute(minute) {
+        return this.minutes.reduce((best, candidate) => Math.abs(candidate - minute) < Math.abs(best - minute) ? candidate : best);
+    }
     // The panel starts on the hour and minute of the value, or on the first ones it can offer.
     openPanel() {
         var _a, _b;
@@ -386,12 +405,12 @@ export class UaiInputTime {
             return;
         const [hour, minute] = isTime(this.value) ? this.value.split(':').map(Number) : [null, null];
         this.activeHour = (_a = hour !== null && hour !== void 0 ? hour : HOURS.find((candidate) => !this.hourDisabled(candidate))) !== null && _a !== void 0 ? _a : 0;
-        const minutes = this.minutes;
         this.activeMinute =
             minute === null
-                ? ((_b = minutes.find((candidate) => !this.minuteDisabled(candidate))) !== null && _b !== void 0 ? _b : 0)
-                : minutes.reduce((best, candidate) => (Math.abs(candidate - minute) < Math.abs(best - minute) ? candidate : best));
+                ? ((_b = this.minutes.find((candidate) => !this.minuteDisabled(candidate))) !== null && _b !== void 0 ? _b : 0)
+                : this.nearestMinute(minute);
         this.activeColumn = 'hour';
+        this.navigated = false;
         this.isOpen = true;
     }
     closePanel(reason = 'api') {
@@ -424,7 +443,16 @@ export class UaiInputTime {
         this.closePanel();
         (_a = this.nativeInput) === null || _a === void 0 ? void 0 : _a.focus();
     }
+    // Enter without moving through the panel keeps what was typed: a complete time stays, an incomplete one shows the
+    // error. The highlighted option never replaces typed digits.
+    confirmTyped() {
+        this.closePanel();
+        this.showValidation(true);
+    }
     moveActive(step) {
+        // The first arrow on a field with no time only reveals the option the panel starts on, so it can be picked too.
+        if (!this.navigated && !isTime(this.value))
+            return;
         if (this.activeColumn === 'hour') {
             for (let hour = this.activeHour + step; hour >= 0 && hour < 24; hour += step) {
                 if (!this.hourDisabled(hour))
@@ -450,7 +478,7 @@ export class UaiInputTime {
             return (h("li", { id: this.optionId(column, item), role: "option", part: "picker-option", "aria-selected": chosen === item ? 'true' : 'false', "aria-disabled": disabled ? 'true' : null, class: {
                     option: true,
                     'option--current': item === active,
-                    'option--active': item === active && this.activeColumn === column,
+                    'option--active': this.navigated && item === active && this.activeColumn === column,
                     'option--disabled': disabled,
                 }, onClick: () => (column === 'hour' ? this.pickHour(item) : this.pickMinute(item)) }, h("uai-typo", { variant: "body-base", tag: "span", margin: false }, pad(item))));
         })));
@@ -473,14 +501,14 @@ export class UaiInputTime {
         const label = (_a = this.label) !== null && _a !== void 0 ? _a : locale.label;
         const panelId = `${this.inputId}-picker`;
         const activeValue = this.activeColumn === 'hour' ? this.activeHour : this.activeMinute;
-        return (h(Host, { key: '477e0314c80629b682fbe6f84c87edc0fb63636a', "aria-disabled": disabled ? 'true' : null, class: {
+        return (h(Host, { key: 'e1cb19b35a02195d34382a18b89af42d707da975', "aria-disabled": disabled ? 'true' : null, class: {
                 [`uai-input-time--size-${this.sizeValue}`]: true,
                 'uai-input-time--danger': invalid,
                 'uai-input-time--success': success,
                 'uai-input-time--disabled': disabled,
                 'uai-input-time--readonly': this.readonly && !disabled,
                 'uai-input-time--open': this.isOpen,
-            } }, h("div", { key: '56e28528ec14f96dae39e8da48455d2cc02c3d69', class: "input" }, label && (h("label", { key: 'c3d104f0a756467df897260973c24bcaa0ac0744', class: "input__label", for: this.inputId }, h("uai-typo", { key: '8eb27c162a798d932ad2949236d773745942b60e', variant: "caption", bold: "semibold", tag: "span", margin: false }, label))), h("div", { key: '0e72bb984af8a849d4c5e368839148b8b3665892', class: "input__control", part: "input-container", ref: (control) => (this.control = control), onClick: this.onControlClick }, this.icon && h("uai-icon", { key: '637a54ac476d39c3df8fb52237b565ed6ef05c10', class: "input__icon", name: this.icon, size: "medium" }), h("div", { key: '8a3b2fec12385b2a6110c4a873b2a4e0b712f674', class: "input__field" }, h("input", { key: '741e8666fc27fc373b6455cc013fd6dad87b1bd5', id: this.inputId, ref: (input) => (this.nativeInput = input), class: "input__native", part: "input", type: "text", role: "combobox", inputMode: "numeric", autocomplete: "off", maxLength: 5, value: this.display, placeholder: (_b = this.placeholder) !== null && _b !== void 0 ? _b : 'hh:mm', required: this.required, readOnly: this.readonly, disabled: disabled, "aria-label": this.ariaLabel || null, "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": panelId, "aria-activedescendant": this.isOpen ? this.optionId(this.activeColumn, activeValue) : null, "aria-invalid": invalid ? 'true' : null, "aria-describedby": message ? `${this.inputId}-message` : null, "data-test": this.dataTest, onInput: this.onInput, onClick: this.onInputClick, onFocus: this.onFocus, onBlur: this.onBlur, onKeyDown: this.onKeyDown })), invalid && h("uai-icon", { key: '8d591d7fdbbf19c6a5abb17e1cb895349a466e2d', class: "input__feedback", name: "error", theme: "outline", size: "medium" }), success && h("uai-icon", { key: '96ea2a224aebd02f661ec6ba0435ef83d5a39831', class: "input__feedback", name: "checkball", theme: "solid", size: "medium" }), !this.readonly && (h("button", { key: 'cda8350c85983598c1ee5ab6e14a471412c56b5e', type: "button", class: "clock", part: "picker-button", "aria-label": locale.picker, "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": panelId, disabled: disabled, onClick: this.onButtonClick }, h("uai-icon", { key: 'e902426a8b0d3bb52cb0a7eb39ff30e6d6e21279', name: "clock", size: "medium" }))), h("slot", { key: '9039c833df667ab893e0350aea145cc82de6aa6a', name: "input-right" })), message && (h("div", { key: 'b8556d314cbe04ff4bbdad1d7d4b92417207cfd1', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, h("uai-typo", { key: '8e0661ce80a3f51e67c6f0149ddb937f587b763f', variant: "caption", tag: "span", margin: false }, message)))), h("div", { key: 'f10fd8f0d675747aad4c619664dfaa9cd8858460', id: panelId, ref: (panel) => (this.panel = panel), class: "panel", part: "picker", role: "group", "aria-label": locale.picker, onPointerDown: (event) => event.preventDefault() }, this.isOpen && this.renderColumn('hour', locale.hours, HOURS), this.isOpen && this.renderColumn('minute', locale.minutes, this.minutes))));
+            } }, h("div", { key: '7445db53a304b91cae4df4ce8693aa72225c4f84', class: "input" }, label && (h("label", { key: '60c01958fefd3494a957023f853f4896eed9d694', class: "input__label", for: this.inputId }, h("uai-typo", { key: 'a3d0a8fa998c05830387739630adf984d59def2e', variant: "caption", bold: "semibold", tag: "span", margin: false }, label))), h("div", { key: '3b7337fa591d6120388c8170399b7032068cb510', class: "input__control", part: "input-container", ref: (control) => (this.control = control), onClick: this.onControlClick }, this.icon && h("uai-icon", { key: '8536c32d6ffe76fa75ec7b0d69d4492eb99cf6dd', class: "input__icon", name: this.icon, size: "medium" }), h("div", { key: '5c2f8777a36f3e103019d886408c999f102957b1', class: "input__field" }, h("input", { key: 'b3502f8288b7d65616079a19d70c25c9dbfc0d54', id: this.inputId, ref: (input) => (this.nativeInput = input), class: "input__native", part: "input", type: "text", role: "combobox", inputMode: "numeric", autocomplete: "off", maxLength: 5, value: this.display, placeholder: (_b = this.placeholder) !== null && _b !== void 0 ? _b : 'hh:mm', required: this.required, readOnly: this.readonly, disabled: disabled, "aria-label": this.ariaLabel || null, "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": panelId, "aria-activedescendant": this.isOpen && this.navigated ? this.optionId(this.activeColumn, activeValue) : null, "aria-invalid": invalid ? 'true' : null, "aria-describedby": message ? `${this.inputId}-message` : null, "data-test": this.dataTest, onInput: this.onInput, onClick: this.onInputClick, onFocus: this.onFocus, onBlur: this.onBlur, onKeyDown: this.onKeyDown })), invalid && h("uai-icon", { key: '5b7f1b81e6e6ee02bb60a8d1f3cb3730a26dba51', class: "input__feedback", name: "error", theme: "outline", size: "medium" }), success && h("uai-icon", { key: '77d3baa028bccc808381e407106207105037a6b5', class: "input__feedback", name: "checkball", theme: "solid", size: "medium" }), !this.readonly && (h("button", { key: '9326165eacae939407aabc676c7f03191364c8eb', type: "button", class: "clock", part: "picker-button", "aria-label": locale.picker, "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": panelId, disabled: disabled, onClick: this.onButtonClick }, h("uai-icon", { key: '03fd5663c667b67eff9d4f3de11ce9bf4e25c6ef', name: "clock", size: "medium" }))), h("slot", { key: '45690cd0c465c6bec0be2b35f3db2e3f4b29752e', name: "input-right" })), message && (h("div", { key: '4a35a441febbb176221ce7cc65107e6d42cd113c', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, h("uai-typo", { key: '57f9db2bb8782b00f9a703b823274ded3f80a145', variant: "caption", tag: "span", margin: false }, message)))), h("div", { key: 'b0e7e05a50fcd4177ee10d8874c88ad765a248dd', id: panelId, ref: (panel) => (this.panel = panel), class: "panel", part: "picker", role: "group", "aria-label": locale.picker, onPointerDown: (event) => event.preventDefault() }, this.isOpen && this.renderColumn('hour', locale.hours, HOURS), this.isOpen && this.renderColumn('minute', locale.minutes, this.minutes))));
     }
     static get is() { return "uai-input-time"; }
     static get encapsulation() { return "shadow"; }
@@ -1011,7 +1039,8 @@ export class UaiInputTime {
             "isOpen": {},
             "activeColumn": {},
             "activeHour": {},
-            "activeMinute": {}
+            "activeMinute": {},
+            "navigated": {}
         };
     }
     static get events() {

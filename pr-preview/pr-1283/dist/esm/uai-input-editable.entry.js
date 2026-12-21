@@ -1,8 +1,10 @@
 import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
+import { a as warnDeprecated, b as warnOnce, w as warnLegacyValue } from './deprecation-DMB5IRbp.js';
 import { U as UaiFormControl } from './uai-form-control-BkRP7pRQ.js';
 
 const uaiInputEditableCss = () => `:host{--input-height:var(--uai-control-height-medium, 2.5rem);--input-background:var(--uai-surface-paper, #ffffff);--input-border:var(--uai-border-input, #adb4b8);--input-content:var(--uai-content-primary, #242729);--input-label:var(--uai-content-primary, #242729);--input-message:var(--uai-content-secondary, #5f676d);--input-feedback:var(--input-content);--input-halo:color-mix(     in srgb,     var(--uai-border-ring, #242729) calc(var(--uai-opacity-focus-ring, 0.3) * 100%),     transparent   );display:block;width:var(--uai-input-editable-width, 100%)}:host(.uai-input-editable--size-short){--input-height:var(--uai-control-height-short, 2rem)}:host(.uai-input-editable--size-tall){--input-height:var(--uai-control-height-large, 3.5rem)}:host(.uai-input-editable--danger){--input-border:var(--uai-feedback-error, #b91c1c);--input-label:var(--uai-feedback-error, #b91c1c);--input-message:var(--uai-feedback-error, #b91c1c);--input-feedback:var(--uai-feedback-error, #b91c1c)}:host(.uai-input-editable--success){--input-border:var(--uai-feedback-success, #047857);--input-message:var(--uai-feedback-success, #047857);--input-feedback:var(--uai-feedback-success, #047857)}:host(.uai-input-editable--disabled){--input-border:var(--uai-border-default, #e4e6e7);opacity:var(--uai-opacity-disabled, 0.5)}.input{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:var(--uai-spacing-2xs, 0.25rem)}.input__label,.input__message{--uai-typo-color:currentColor}.input__label{padding:0 var(--uai-spacing-xs, 0.5rem);color:var(--input-label)}.input__message{padding:0 var(--uai-spacing-xs, 0.5rem);color:var(--input-message)}.input__control{display:-ms-flexbox;display:flex;-webkit-box-sizing:border-box;box-sizing:border-box;-ms-flex-align:center;align-items:center;gap:var(--uai-spacing-xs, 0.5rem);height:var(--input-height);padding:0 var(--uai-spacing-xs, 0.5rem);border:var(--uai-border-width-default, 1px) solid var(--input-border);border-radius:var(--uai-radius-lg, 0.75rem);background-color:var(--input-background);color:var(--input-content);-webkit-transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:border-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), -webkit-box-shadow var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.input__control{-webkit-transition:none;transition:none}}.input__control:focus-within{--input-border:var(--uai-border-ring, #242729);-webkit-box-shadow:0 0 0 var(--uai-border-width-thick, 2px) var(--input-halo);box-shadow:0 0 0 var(--uai-border-width-thick, 2px) var(--input-halo)}@media (forced-colors: active){.input__control:focus-within{-webkit-box-shadow:none;box-shadow:none;outline:var(--uai-border-width-thick, 2px) solid CanvasText}}:host(:not(.uai-input-editable--disabled):not(.uai-input-editable--readonly):not(.uai-input-editable--danger):not(.uai-input-editable--success)) .input__control:hover:not(:focus-within){--input-border:var(--uai-content-secondary, #5f676d)}:host(.uai-input-editable--disabled) .input__control{cursor:not-allowed}.input__field{display:-ms-flexbox;display:flex;-ms-flex:1 1 auto;flex:1 1 auto;-ms-flex-align:center;align-items:center;min-width:0;height:100%}.input__native{-ms-flex:1 1 auto;flex:1 1 auto;-webkit-box-sizing:border-box;box-sizing:border-box;min-width:0;height:100%;margin:0;padding:0;border:0;outline:none;background:transparent;color:inherit;font-family:var(--uai-font-family-sans, Figtree), sans-serif;font-size:var(--uai-body-base-font-size, 0.875rem);font-weight:var(--uai-font-weight-regular, 400);line-height:var(--uai-body-base-line-height, 1.375rem);text-overflow:ellipsis;-webkit-appearance:none;-moz-appearance:none;appearance:none}.input__native::-webkit-input-placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.input__native::-moz-placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.input__native:-ms-input-placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.input__native::-ms-input-placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.input__native::placeholder{color:var(--uai-content-placeholder, #adb4b8);opacity:1}.input__native:disabled{cursor:not-allowed;opacity:1;-webkit-text-fill-color:currentColor}.view__value{-ms-flex:1 1 auto;flex:1 1 auto;min-width:0;overflow:hidden;color:var(--input-content);font-family:var(--uai-font-family-sans, Figtree), sans-serif;font-size:var(--uai-body-base-font-size, 0.875rem);font-weight:var(--uai-font-weight-regular, 400);line-height:var(--uai-body-base-line-height, 1.375rem);text-overflow:ellipsis;white-space:nowrap;cursor:text}.view__value--placeholder{color:var(--uai-content-placeholder, #adb4b8)}:host(.uai-input-editable--disabled) .view__value{cursor:not-allowed}.action{display:-ms-inline-flexbox;display:inline-flex;-ms-flex:none;flex:none;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;margin:0;padding:0;border:0;border-radius:var(--uai-radius-md, 0.5rem);background:transparent;color:var(--input-content);cursor:pointer;-webkit-transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1));transition:background-color var(--uai-duration-fast, 150ms) var(--uai-easing-standard, cubic-bezier(0.25, 0.1, 0.25, 1))}@media (prefers-reduced-motion: reduce){.action{-webkit-transition:none;transition:none}}.action:focus-visible{outline:var(--uai-border-width-thick, 2px) solid var(--uai-border-ring, #242729);outline-offset:var(--uai-spacing-3xs, 0.125rem)}.action:hover{background:var(--uai-overlay-hover, rgba(0, 0, 0, 0.08))}@media (forced-colors: active){.action{border:var(--uai-border-width-default, 1px) solid ButtonText}}`;
 
+const TAG = 'uai-input-editable';
 const SIZES = ['short', 'standard', 'tall'];
 const LANGUAGES = ['pt_BR', 'en_US', 'es_ES'];
 const TEXTS = {
@@ -184,6 +186,7 @@ const UaiInputEditable = class {
             this.name = this.inputName;
     }
     expandChanged() {
+        warnDeprecated(TAG, 'expand', 'The field takes the width of its container.');
     }
     disabledChanged(disabled) {
         if (disabled)
@@ -218,6 +221,12 @@ const UaiInputEditable = class {
                 },
             });
         }
+        if (this.expand !== undefined && this.expand !== null) {
+            warnDeprecated(TAG, 'expand', 'The field takes the width of its container.');
+        }
+        if (!this.label && !this.ariaLabel) {
+            warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
+        }
     }
     componentDidRender() {
         var _a, _b, _c;
@@ -249,6 +258,7 @@ const UaiInputEditable = class {
     get texts() {
         if (LANGUAGES.includes(this.language))
             return TEXTS[this.language];
+        warnLegacyValue(TAG, 'language', this.language, 'pt_BR');
         return TEXTS.pt_BR;
     }
     get sizeValue() {
@@ -256,6 +266,7 @@ const UaiInputEditable = class {
             return 'standard';
         if (SIZES.includes(this.size))
             return this.size;
+        warnLegacyValue(TAG, 'size', this.size, 'standard');
         return 'standard';
     }
     get isDisabled() {
@@ -339,13 +350,13 @@ const UaiInputEditable = class {
                     ? this.successMessage
                     : this.helperMessage;
         const describedBy = message ? `${this.inputId}-message` : null;
-        return (h(Host, { key: '9d59c17848b929fed7e21a7f3bb4246e07ad67d9', "aria-disabled": disabled ? 'true' : null, class: {
+        return (h(Host, { key: '6eac22334587be106c2b0720c3a88fac7f42ef81', "aria-disabled": disabled ? 'true' : null, class: {
                 [`uai-input-editable--size-${this.sizeValue}`]: true,
                 'uai-input-editable--editing': editing,
                 'uai-input-editable--danger': invalid,
                 'uai-input-editable--success': success,
                 'uai-input-editable--disabled': disabled,
-            } }, h("div", { key: '079680078c21ae4a97dcc8595faa45a9c8ed3950', class: "input" }, this.label && (h("label", Object.assign({ key: '246432c3e2852785483c423a53aa9d756e944461', class: "input__label" }, (editing ? { for: this.inputId } : {})), h("uai-typo", { key: '00445a4d1931bd6cadcee3fe32616d5126d9b779', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: '3ac2e6d453975338bcfaf8aeed2bc3906e7e20d6', class: "input__control", part: "input-container" }, editing ? this.renderEdit(invalid, describedBy) : this.renderView(disabled)), message && (h("div", { key: 'f6ac4780a4daaf2a54f0bea3600681d4fdf5eb67', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, h("uai-typo", { key: 'd8c3a6385535cded5da9c9878c9781cf68a66dfb', variant: "caption", tag: "span", margin: false }, message))))));
+            } }, h("div", { key: '1cfc914b7349136e3f34b8fe042cee2267cdaa2c', class: "input" }, this.label && (h("label", Object.assign({ key: '918ef911d4f73759e0f6291bbd2f78248036c05e', class: "input__label" }, (editing ? { for: this.inputId } : {})), h("uai-typo", { key: '5a092d8453924b7b09669a365f9795fdd4d940a2', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: 'fc0b125faa4e8f0b3295164d5e4c2ee3bb8ef820', class: "input__control", part: "input-container" }, editing ? this.renderEdit(invalid, describedBy) : this.renderView(disabled)), message && (h("div", { key: '51671a95ddfa2965b61bd6200c1a9c9f094dcf9f', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, h("uai-typo", { key: '41750f7578fe8af5b59524aa1e536fadd1e3da8e', variant: "caption", tag: "span", margin: false }, message))))));
     }
     static get delegatesFocus() { return true; }
     static get formAssociated() { return true; }

@@ -42,7 +42,9 @@ export class UaiIcon {
          */
         this.size = 'medium';
         /**
-         * Accessible name. Set it when the icon conveys meaning on its own. Without it, the icon is decorative and hidden from assistive technology.
+         * Accessible name, written on the host (`role="img"`) also when set as a property. Use it when the icon conveys meaning
+         * on its own; pair with an icon that is not next to the same text. Avoid it on decorative icons: without it (or blank),
+         * the icon gets `aria-hidden="true"`.
          */
         this.ariaLabel = null;
         /**
@@ -58,10 +60,12 @@ export class UaiIcon {
         const size = supported('size', this.size, SIZES, 'medium');
         const color = this.color ? supported('color', this.color, COLORS, undefined) : undefined;
         const known = isUaiIcon(theme, this.name);
+        // Written on the host: set as a property (as the React wrapper does), the name would not reach the attribute.
+        const label = typeof this.ariaLabel === 'string' ? this.ariaLabel.trim() : '';
         if (!known) {
             warnOnce('uai-icon', `name:${theme}:${this.name}`, `"${this.name}" is not a ${theme} icon of the UAI icon font.`);
         }
-        return (h(Host, { key: '0fac0ce5607e9e18af8552a91e52256191e27de4', class: { [`uai-icon--size-${size}`]: true, [`uai-icon--color-${color}`]: !!color }, role: this.ariaLabel ? 'img' : undefined, "aria-hidden": this.ariaLabel ? undefined : 'true' }, h("span", { key: 'c365601231de1e9752f5c61a94b74fe6c648462b', class: { 'uai-icon': true, [`uai-icon-${theme}-${this.name}`]: known }, style: { '--uai-icon-font-family': `"${ICON_FONT_FAMILY}"` }, part: "glyph", "data-test": this.dataTest })));
+        return (h(Host, { key: '2e8bfbd1802eb9ce1c48bf2c34d878920614bcb6', class: { [`uai-icon--size-${size}`]: true, [`uai-icon--color-${color}`]: !!color }, role: label ? 'img' : undefined, "aria-label": label || undefined, "aria-hidden": label ? undefined : 'true' }, h("span", { key: 'b1a2039bc23ab52cfbf168c0a64e66a202451b04', class: { 'uai-icon': true, [`uai-icon-${theme}-${this.name}`]: known }, style: { '--uai-icon-font-family': `"${ICON_FONT_FAMILY}"` }, part: "glyph", "data-test": this.dataTest })));
     }
     static get is() { return "uai-icon"; }
     static get encapsulation() { return "shadow"; }
@@ -186,7 +190,7 @@ export class UaiIcon {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "Accessible name. Set it when the icon conveys meaning on its own. Without it, the icon is decorative and hidden from assistive technology."
+                    "text": "Accessible name, written on the host (`role=\"img\"`) also when set as a property. Use it when the icon conveys meaning\non its own; pair with an icon that is not next to the same text. Avoid it on decorative icons: without it (or blank),\nthe icon gets `aria-hidden=\"true\"`."
                 },
                 "getter": false,
                 "setter": false,

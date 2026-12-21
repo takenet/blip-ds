@@ -37,10 +37,12 @@ export class UaiList {
         };
     }
     componentWillLoad() {
-        this.data && this.dataChanged();
+        if (this.data)
+            this.dataChanged();
     }
     componentWillRender() {
-        this.data && this.updateData();
+        if (this.data)
+            this.updateData();
         if (!this.data) {
             this.setItemListElement();
         }
@@ -116,7 +118,7 @@ export class UaiList {
         }
     }
     render() {
-        return (h(Host, { key: '0647031e31b63bb8661f72b54b75a0a1b9efde96', role: this.typeList == 'radio' ? 'radiogroup' : 'list' }, h("div", { key: '3fd588c62d5e66eeae8c0f6fe56365576a203ce3', class: "list" }, this.internalData ? (this.internalData.map((item, idx) => (h("uai-list-item", { key: idx, role: this.itemRole, value: item.value, text: item.text, typeList: this.typeList ? this.typeList : item.typeList, secondaryText: item.secondaryText, avatarName: item.avatarName, avatarThumbnail: item.avatarThumbnail, checked: item.checked, icon: item.icon, chips: item.chips, actionsButtons: item.actionsButtons, onUaiChecked: this.changedOptions, onUaiClickActionButtom: this.onClickActionsButtons, dataTest: item.dataTest })))) : (h("slot", null)))));
+        return (h(Host, { key: '3402c758e5d52c060b7e4f2f4eab9eaa2e044d7c', role: this.typeList == 'radio' ? 'radiogroup' : 'list' }, h("div", { key: 'a509d28ab3329fdaf656ef91c5849e987c6aba51', class: "list" }, this.internalData ? (this.internalData.map((item, idx) => (h("uai-list-item", { key: idx, role: this.itemRole, value: item.value, text: item.text, typeList: this.typeList ? this.typeList : item.typeList, secondaryText: item.secondaryText, avatarName: item.avatarName, avatarThumbnail: item.avatarThumbnail, checked: item.checked, icon: item.icon, chips: item.chips, actionsButtons: item.actionsButtons, onUaiChecked: this.changedOptions, onUaiClickActionButtom: this.onClickActionsButtons, dataTest: item.dataTest })))) : (h("slot", null)))));
     }
     static get is() { return "uai-list"; }
     static get encapsulation() { return "shadow"; }

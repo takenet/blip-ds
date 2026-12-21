@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
-var deprecation = require('./deprecation-DQqFZBv-.js');
+var deprecation = require('./deprecation-sR0KZkQo.js');
 var escapeHtml = require('./escape-html-B45RAHsl.js');
 var uaiFormControl = require('./uai-form-control-B_Rr3WRq.js');
 
@@ -289,6 +289,15 @@ const UaiInput = class {
     }
     warnLegacyUsage() {
         for (const [prop, hint] of LEGACY_PROPS) {
+            const value = this[prop];
+            if (value !== undefined && value !== null)
+                deprecation.warnDeprecated(TAG, prop, hint);
+        }
+        const legacy = LEGACY_TYPES[this.type];
+        if (legacy)
+            deprecation.warnDeprecated(TAG, `type=${this.type}`, `Use ${legacy.replacement}.`);
+        if (!this.label && !this.ariaLabel) {
+            deprecation.warnOnce(TAG, 'accessible-name', 'Fields without a visible label require an aria-label.');
         }
     }
     get nativeType() {
@@ -297,6 +306,7 @@ const UaiInput = class {
         const legacy = LEGACY_TYPES[this.type];
         if (legacy)
             return legacy.native;
+        deprecation.warnLegacyValue(TAG, 'type', this.type, 'text');
         return 'text';
     }
     // The suggestions as a list: an array from JS, a JSON array from HTML. Anything else offers nothing.
@@ -316,6 +326,7 @@ const UaiInput = class {
     get sizeValue() {
         if (SIZES.includes(this.size))
             return this.size;
+        deprecation.warnLegacyValue(TAG, 'size', this.size, 'medium');
         return 'medium';
     }
     // Message for the first failing constraint: the contract prop or, without it, the browser message.
@@ -391,13 +402,13 @@ const UaiInput = class {
         const describedBy = [message && `${this.inputId}-message`, this.counterLength && `${this.inputId}-counter`]
             .filter(Boolean)
             .join(' ');
-        return (index.h(index.Host, { key: 'b45cea03919f3f445e866579460e2c6eaf81c57d', "aria-disabled": disabled ? 'true' : null, class: {
+        return (index.h(index.Host, { key: '777c823a4f061e93f312b0097a56feca3f3608bf', "aria-disabled": disabled ? 'true' : null, class: {
                 [`uai-input--size-${this.sizeValue}`]: true,
                 'uai-input--danger': invalid,
                 'uai-input--success': success,
                 'uai-input--disabled': disabled,
                 'uai-input--readonly': this.readonly && !disabled,
-            } }, index.h("div", { key: 'fc803bbd3a4ad754f2929facae55f508269f9ba2', class: "input" }, this.label && (index.h("label", { key: '01f32eeb1222277cd60941d143ef9e1a9c35d473', class: "input__label", for: this.inputId }, index.h("uai-typo", { key: '6ab2cbfef28c03729a8133662d9603a504a92be4', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), index.h("div", { key: '070da09439ceecac275684b92dd01c0755314b72', class: "input__control", part: "input-container", onClick: this.onControlClick }, this.icon && index.h("uai-icon", { key: '7014b8a578d3343b64d2fc3badb98ce5255a2f57', class: "input__icon", name: this.icon, size: "medium" }), index.h("slot", { key: '0583c756d0691a11373c3e37296702ef8299057a', name: "input-left" }), index.h("div", { key: '93dc484a2aa9a04af42c7443b8d980525fe69a7f', class: "input__field" }, index.h("slot", { key: '0f4c6d1629e442c3dc44820df1a3cf54febb1686', name: "inside-input-left" }), index.h("input", { key: '6cb9e97fce0c36a6421dcf365c543e64df58bec0', id: this.inputId, ref: (input) => (this.nativeInput = input), class: "input__native", part: "input", type: this.nativeType, min: this.min, max: this.max, step: this.step, list: listId, minLength: this.minlength, maxLength: this.maxlength, pattern: this.pattern, value: this.value || '', placeholder: this.placeholder, autocapitalize: this.autoCapitalize, autocomplete: this.autoComplete, required: this.required, readOnly: this.readonly, disabled: disabled, "aria-label": this.label ? null : this.ariaLabel, "aria-invalid": invalid ? 'true' : null, "aria-describedby": describedBy || null, "data-test": this.dataTest, onInput: this.onInput, onBlur: this.onBlur, onFocus: this.onFocus, onKeyDown: this.onKeyDown }), listId && (index.h("datalist", { key: '9698a35f6a19796519be0e2836c247399d816ee3', id: listId }, suggestions.map((suggestion) => (index.h("option", { value: suggestion })))))), this.counterLength && (index.h("uai-typo", { key: '35e311b9b3be759186531de5ebac22b1def5e309', id: `${this.inputId}-counter`, class: { input__counter: true, [`input__counter--${counterState}`]: !!counterState }, variant: "caption", tag: "span", margin: false }, this.maxlength ? `${length}/${this.maxlength}` : `${length}`)), invalid && index.h("uai-icon", { key: '8e780e42dc38b22b791126c0de680fac6d45032a', class: "input__feedback", name: "error", theme: "outline", size: "medium" }), success && index.h("uai-icon", { key: '7d1713bcdd217cdfc4ed9f9d0131e1169f08f31b', class: "input__feedback", name: "checkball", theme: "solid", size: "medium" }), index.h("slot", { key: '72fb658bdc24f681299b6996ddd759919d56ab71', name: "input-right" })), message && (index.h("div", { key: '2ce1741af784f26c8de87ed42717e6ffe938aa04', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, index.h("uai-typo", { key: '0c79f6e03a49069b0ffbef1e7be9d0fe97ef6f19', variant: "caption", tag: "span", margin: false }, message))))));
+            } }, index.h("div", { key: '987d48e028df26a51cfa9b3d82309bcdcb5c2412', class: "input" }, this.label && (index.h("label", { key: '617e234de7c5ad612543a6328c70ad0bf828dd1f', class: "input__label", for: this.inputId }, index.h("uai-typo", { key: 'f6967d7352dda0ecf80c199e174aa0c8237ec8bd', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), index.h("div", { key: 'e4b2e913c8348ae4d86e09c2b41dd6b376c7a9c3', class: "input__control", part: "input-container", onClick: this.onControlClick }, this.icon && index.h("uai-icon", { key: '6245dcd14e0509e14784cbc8b72a1b623f007721', class: "input__icon", name: this.icon, size: "medium" }), index.h("slot", { key: '6a2afb60cedd4e185e1c8daf76464b08a79b5e54', name: "input-left" }), index.h("div", { key: 'a0eac4abbcb647a807ac56b81eba4c811a8ced63', class: "input__field" }, index.h("slot", { key: 'f1af4376834595f4464fd982d4f31d65046337fb', name: "inside-input-left" }), index.h("input", { key: 'd6a17ee709ce9541623c7bf95a6f710ba09ae806', id: this.inputId, ref: (input) => (this.nativeInput = input), class: "input__native", part: "input", type: this.nativeType, min: this.min, max: this.max, step: this.step, list: listId, minLength: this.minlength, maxLength: this.maxlength, pattern: this.pattern, value: this.value || '', placeholder: this.placeholder, autocapitalize: this.autoCapitalize, autocomplete: this.autoComplete, required: this.required, readOnly: this.readonly, disabled: disabled, "aria-label": this.label ? null : this.ariaLabel, "aria-invalid": invalid ? 'true' : null, "aria-describedby": describedBy || null, "data-test": this.dataTest, onInput: this.onInput, onBlur: this.onBlur, onFocus: this.onFocus, onKeyDown: this.onKeyDown }), listId && (index.h("datalist", { key: '900409d70984758bc692d71290d8f394d0cc514d', id: listId }, suggestions.map((suggestion) => (index.h("option", { value: suggestion })))))), this.counterLength && (index.h("uai-typo", { key: 'd34c08669a12dc98dd76bd1d7554c8932ab79b30', id: `${this.inputId}-counter`, class: { input__counter: true, [`input__counter--${counterState}`]: !!counterState }, variant: "caption", tag: "span", margin: false }, this.maxlength ? `${length}/${this.maxlength}` : `${length}`)), invalid && index.h("uai-icon", { key: '34ca0e42c268b93ecc1ce1fcc098da7c50ab89cd', class: "input__feedback", name: "error", theme: "outline", size: "medium" }), success && index.h("uai-icon", { key: 'afb531704689e64293f05f410681bfbfba238d03', class: "input__feedback", name: "checkball", theme: "solid", size: "medium" }), index.h("slot", { key: '3fc0a8648fc0a26951c6430fbaf9b93ea8908578', name: "input-right" })), message && (index.h("div", { key: 'ebb7265241a05d601ddb9043c417b06efc777724', id: `${this.inputId}-message`, class: "input__message", part: "input__message" }, index.h("uai-typo", { key: '97be4ff8ccf629fab1240d5d7b3feb6350e4f33c', variant: "caption", tag: "span", margin: false }, message))))));
     }
     static get delegatesFocus() { return true; }
     static get formAssociated() { return true; }

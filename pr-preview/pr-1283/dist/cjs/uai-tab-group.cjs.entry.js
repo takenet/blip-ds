@@ -2,7 +2,7 @@
 
 var index = require('./index-JW9Yq-qX.js');
 var uaiIcons = require('./uai-icons-ccPWG-eM.js');
-var deprecation = require('./deprecation-DQqFZBv-.js');
+var deprecation = require('./deprecation-sR0KZkQo.js');
 var tagName = require('./tag-name-Iv4NZpK2.js');
 
 const UAI_TAB_ITEM_PROPS = [
@@ -23,6 +23,7 @@ let nextPanelId = 0;
 const supported = (prop, value, allowed, fallback) => {
     if (allowed.some((option) => option === value))
         return value;
+    deprecation.warnLegacyValue('uai-tab-group', prop, value, fallback);
     return fallback;
 };
 const UaiTabGroup = class {
@@ -308,9 +309,9 @@ const UaiTabGroup = class {
         const language = supported('language', this.language, ['pt_BR', 'en_US', 'es_ES'], 'pt_BR');
         const labels = LABELS[language];
         const selected = this.items.find((item) => item.open);
-        return (index.h(index.Host, { key: '2372c10ec8832b23eb9a222d91c9440720db50ff' }, index.h("div", { key: '7a3258e60121568615f19fca3be1942d7ba4ef97', class: "uai-tabs" }, index.h("div", { key: '4dae2c98d225ffe573fe0782b78a726f3d64ed45', class: { 'uai-tabs__header': true, [`uai-tabs__header--${align}`]: true }, style: this.styles(selected === null || selected === void 0 ? void 0 : selected.headerStyle) }, index.h("div", { key: 'dc90d65f5efb41d35c3b9d0804ab3b0bb7c5324c', class: { 'uai-tabs__navigation': true,
+        return (index.h(index.Host, { key: '6b65048b9cc4ce6d29962c90dd84390b30851092' }, index.h("div", { key: 'e1719b3209485b3caa52ca8dd82fdbd5c44d89ce', class: "uai-tabs" }, index.h("div", { key: '398cc218eb93475874509d2bf17724f9dd8514f8', class: { 'uai-tabs__header': true, [`uai-tabs__header--${align}`]: true }, style: this.styles(selected === null || selected === void 0 ? void 0 : selected.headerStyle) }, index.h("div", { key: '5ab66c8fe2679fbd02d8843423a789030d9372de', class: { 'uai-tabs__navigation': true,
                 'uai-tabs__navigation--overflow': this.canScrollPrev || this.canScrollNext,
-                'uai-tabs__navigation--prev': this.canScrollPrev, 'uai-tabs__navigation--next': this.canScrollNext } }, index.h("uai-button", { key: '0bca7fcc9979c8a612d5ffcc45927195f5857e7d', class: { 'uai-tabs__arrow': true, 'uai-tabs__arrow--hidden': !this.canScrollPrev }, variant: "text", color: "content", size: "short", icon: "arrow-left", "aria-label": labels.previous, dataTest: this.dtButtonPrev, ref: (el) => this.prevButton = el, onUaiClick: () => this.scroll(-1) }), index.h("div", { key: '9431c077d00876721206afeb4827227071add4c7', class: "uai-tabs__viewport", ref: (el) => this.viewport = el, onScroll: this.updateOverflow }, index.h("div", { key: '0ee574f1888bea72c52acbba9ef98237ec75c1e7', class: "uai-tabs__list", role: "tablist", "aria-label": this.ariaLabel || undefined, "aria-labelledby": this.ariaLabelledBy || undefined, ref: (el) => this.track = el }, index.h("span", { key: '82ee4476ca6bdf465e824b56b2a4adf5f7689eed', "aria-hidden": "true", class: "uai-tabs__indicator", ref: (el) => this.indicator = el }), this.items.map((item, index$1) => {
+                'uai-tabs__navigation--prev': this.canScrollPrev, 'uai-tabs__navigation--next': this.canScrollNext } }, index.h("uai-button", { key: 'd4d71f8a48aff8ef2f5c2623471ab724297e7716', class: { 'uai-tabs__arrow': true, 'uai-tabs__arrow--hidden': !this.canScrollPrev }, variant: "text", color: "content", size: "short", icon: "arrow-left", "aria-label": labels.previous, dataTest: this.dtButtonPrev, ref: (el) => this.prevButton = el, onUaiClick: () => this.scroll(-1) }), index.h("div", { key: '98799cdf19efd4d60d037b3574b2b74af10c7e59', class: "uai-tabs__viewport", ref: (el) => this.viewport = el, onScroll: this.updateOverflow }, index.h("div", { key: '4d27e70dabe28fdc5cdc093c78cc7c43ce275d32', class: "uai-tabs__list", role: "tablist", "aria-label": this.ariaLabel || undefined, "aria-labelledby": this.ariaLabelledBy || undefined, ref: (el) => this.track = el }, index.h("span", { key: '06709ce1456db69e88274df724b70ee92a06448e', "aria-hidden": "true", class: "uai-tabs__indicator", ref: (el) => this.indicator = el }), this.items.map((item, index$1) => {
             var _a;
             if (!((_a = (item.ariaLabel || item.label)) === null || _a === void 0 ? void 0 : _a.trim())) {
                 deprecation.warnOnce('uai-tab-group', `unnamed:${item.element.id}`, 'Each tab requires label or aria-label, including icon-only tabs.');
@@ -321,7 +322,7 @@ const UaiTabGroup = class {
                     if (!item.disable)
                         this.focusedItem = item.element;
                 }, onClick: () => this.activate(item), onKeyDown: (event) => this.handleKeyDown(event, item) }, item.icon && item.iconPosition === 'left' && this.renderIcon(item.icon, item.iconTheme), item.badge && item.badgePosition === 'left' && this.renderBadge(item), !item.iconOnly && index.h("uai-typo", { tag: "span", variant: "body-base", bold: "medium", margin: false, noWrap: true }, item.label), item.error && index.h("uai-icon", { class: "uai-tabs__icon", name: "warning", size: "small", "aria-hidden": "true" }), item.icon && item.iconPosition === 'right' && this.renderIcon(item.icon, item.iconTheme), item.badge && item.badgePosition === 'right' && this.renderBadge(item)));
-        }))), index.h("uai-button", { key: 'f88a7a77e9e5641507724be515593b5cf2db9898', class: { 'uai-tabs__arrow': true, 'uai-tabs__arrow--hidden': !this.canScrollNext }, variant: "text", color: "content", size: "short", icon: "arrow-right", "aria-label": labels.next, dataTest: this.dtButtonNext, ref: (el) => this.nextButton = el, onUaiClick: () => this.scroll(1) }))), index.h("div", { key: '424ad5248014add062e7071577920702112f3921', class: { 'uai-tabs__content': true, 'uai-tabs__content--scrollable': this.contentScrollable }, style: this.styles(selected === null || selected === void 0 ? void 0 : selected.contentStyle) }, index.h("slot", { key: 'be8affcce246e782dcd83c03e6e0dd1575f80b6d', onSlotchange: () => this.loaded && this.syncItems() })))));
+        }))), index.h("uai-button", { key: '84c2ba41b6e7b16f7d654feb4f4d295425f51c7e', class: { 'uai-tabs__arrow': true, 'uai-tabs__arrow--hidden': !this.canScrollNext }, variant: "text", color: "content", size: "short", icon: "arrow-right", "aria-label": labels.next, dataTest: this.dtButtonNext, ref: (el) => this.nextButton = el, onUaiClick: () => this.scroll(1) }))), index.h("div", { key: '7bee95a5b35c5bc9708329a04260a1ef49443ceb', class: { 'uai-tabs__content': true, 'uai-tabs__content--scrollable': this.contentScrollable }, style: this.styles(selected === null || selected === void 0 ? void 0 : selected.contentStyle) }, index.h("slot", { key: '0f924e2f7405b0f89b899deef30da90f440492c8', onSlotchange: () => this.loaded && this.syncItems() })))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

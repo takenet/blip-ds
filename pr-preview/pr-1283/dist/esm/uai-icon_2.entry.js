@@ -1,6 +1,6 @@
 import { r as registerInstance, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
 import { i as isUaiIcon } from './uai-icons-CpfEyjiZ.js';
-import { w as warnOnce } from './deprecation-B4L0JRQZ.js';
+import { b as warnOnce, w as warnLegacyValue, a as warnDeprecated } from './deprecation-DMB5IRbp.js';
 import { a as assets } from './asset-config-v1hBuOFp.js';
 
 /**
@@ -53,6 +53,7 @@ const COLORS = [
 const supported$1 = (prop, value, allowed, fallback) => {
     if (allowed.includes(value))
         return value;
+    warnLegacyValue('uai-icon', prop, value, String(fallback));
     return fallback;
 };
 const UaiIcon = class {
@@ -67,7 +68,9 @@ const UaiIcon = class {
          */
         this.size = 'medium';
         /**
-         * Accessible name. Set it when the icon conveys meaning on its own. Without it, the icon is decorative and hidden from assistive technology.
+         * Accessible name, written on the host (`role="img"`) also when set as a property. Use it when the icon conveys meaning
+         * on its own; pair with an icon that is not next to the same text. Avoid it on decorative icons: without it (or blank),
+         * the icon gets `aria-hidden="true"`.
          */
         this.ariaLabel = null;
         /**
@@ -83,10 +86,12 @@ const UaiIcon = class {
         const size = supported$1('size', this.size, SIZES, 'medium');
         const color = this.color ? supported$1('color', this.color, COLORS, undefined) : undefined;
         const known = isUaiIcon(theme, this.name);
+        // Written on the host: set as a property (as the React wrapper does), the name would not reach the attribute.
+        const label = typeof this.ariaLabel === 'string' ? this.ariaLabel.trim() : '';
         if (!known) {
             warnOnce('uai-icon', `name:${theme}:${this.name}`, `"${this.name}" is not a ${theme} icon of the UAI icon font.`);
         }
-        return (h(Host, { key: '0fac0ce5607e9e18af8552a91e52256191e27de4', class: { [`uai-icon--size-${size}`]: true, [`uai-icon--color-${color}`]: !!color }, role: this.ariaLabel ? 'img' : undefined, "aria-hidden": this.ariaLabel ? undefined : 'true' }, h("span", { key: 'c365601231de1e9752f5c61a94b74fe6c648462b', class: { 'uai-icon': true, [`uai-icon-${theme}-${this.name}`]: known }, style: { '--uai-icon-font-family': `"${ICON_FONT_FAMILY}"` }, part: "glyph", "data-test": this.dataTest })));
+        return (h(Host, { key: '2e8bfbd1802eb9ce1c48bf2c34d878920614bcb6', class: { [`uai-icon--size-${size}`]: true, [`uai-icon--color-${color}`]: !!color }, role: label ? 'img' : undefined, "aria-label": label || undefined, "aria-hidden": label ? undefined : 'true' }, h("span", { key: 'b1a2039bc23ab52cfbf168c0a64e66a202451b04', class: { 'uai-icon': true, [`uai-icon-${theme}-${this.name}`]: known }, style: { '--uai-icon-font-family': `"${ICON_FONT_FAMILY}"` }, part: "glyph", "data-test": this.dataTest })));
     }
 };
 UaiIcon.style = uaiIconCss();
@@ -117,6 +122,7 @@ const MARGIN_VARIANTS = ['display', 'heading-xl', 'heading-lg', 'heading-md'];
 const supported = (prop, value, allowed, fallback) => {
     if (allowed.includes(value))
         return value;
+    warnLegacyValue('uai-typo', prop, value, String(fallback));
     return fallback;
 };
 const hasThemeRoot = (el) => {
@@ -172,6 +178,9 @@ const UaiTypo = class {
         this.dataTest = null;
     }
     warnDeprecated() {
+        if (this.lineHeight !== undefined && this.lineHeight !== null) {
+            warnDeprecated('uai-typo', 'lineHeight', 'It has no effect. The line height comes from the variant.');
+        }
     }
     componentWillLoad() {
         this.warnDeprecated();
@@ -186,7 +195,7 @@ const UaiTypo = class {
         const bold = supported('bold', this.bold, BOLDS, 'regular');
         const letterSpacing = supported('letterSpacing', this.letterSpacing, LETTER_SPACINGS, 'normal');
         const Tag = supported('tag', this.tag, TAGS, 'p');
-        return (h(Host, { key: '1c843e6c82fcf0004c10b0e38f3117bb23832c78', class: { 'uai-typo--no-wrap': this.noWrap } }, h(Tag, { key: 'e2c54b1eb52e56c16ef54b9abb72d16f6df1d5f0', class: {
+        return (h(Host, { key: '7f2fe117d8bd80a5fa485d99d35fe48f09a47de7', class: { 'uai-typo--no-wrap': this.noWrap } }, h(Tag, { key: 'fcdeaa7804f498e0866d6cace584fa9e96ae0157', class: {
                 typo: true,
                 [`typo--variant-${variant}`]: true,
                 [`typo--bold-${bold}`]: true,
@@ -195,7 +204,7 @@ const UaiTypo = class {
                 'typo--paragraph': this.paragraph,
                 'typo--italic': this.italic,
                 'typo--no-wrap': this.noWrap,
-            }, part: "uai-typo__text", "data-test": this.dataTest }, h("slot", { key: '86c64094ec029e18b3b7aa16ba14361e58d95d57' }))));
+            }, part: "uai-typo__text", "data-test": this.dataTest }, h("slot", { key: 'd5e70e58e0ee13f601f89331e9253fa92df5c9f2' }))));
     }
     get el() { return getElement(this); }
     static get watchers() { return {

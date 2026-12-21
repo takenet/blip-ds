@@ -82,7 +82,7 @@ const Accordion = class {
         }
     }
     render() {
-        return (index.h("div", { key: 'ec447b5e339d07479c69306506c7544716f41ec8', class: "accordion_group" }, index.h("slot", { key: '4c6734ea62ddd51903a424f3838fa0c4f1832df7' })));
+        return (index.h("div", { key: 'bd5ed68696e2f6237da6d2b5928bb9f4eb681e72', class: "accordion_group" }, index.h("slot", { key: '70f3b304799f4416ae423bc45d5147e8f0e44791' })));
     }
     get element() { return index.getElement(this); }
     static get watchers() { return {

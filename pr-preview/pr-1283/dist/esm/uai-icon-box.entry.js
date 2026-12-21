@@ -1,4 +1,5 @@
 import { r as registerInstance, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
+import { w as warnLegacyValue } from './deprecation-DMB5IRbp.js';
 
 const uaiIconBoxCss = () => `:host{display:-ms-inline-flexbox;display:inline-flex;-ms-flex-negative:0;flex-shrink:0;vertical-align:middle}.icon-box{--icon-box-glyph-size:var(--uai-sizing-lg, 1.5rem);display:-ms-inline-flexbox;display:inline-flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;-webkit-box-sizing:border-box;box-sizing:border-box;padding:var(--uai-spacing-xs, 0.5rem);border-radius:var(--uai-radius-md, 0.5rem);background-color:var(--uai-surface-background, #f2f3f3);color:var(--uai-content-primary, #242729)}.icon-box--size-sm{--icon-box-glyph-size:var(--uai-sizing-md, 1.25rem)}.icon-box--size-md{--icon-box-glyph-size:var(--uai-sizing-lg, 1.5rem)}.icon-box--size-lg{--icon-box-glyph-size:var(--uai-sizing-xl, 2rem)}.icon-box__icon{--uai-icon-size:var(--icon-box-glyph-size);color:inherit}::slotted(*){width:var(--icon-box-glyph-size);height:var(--icon-box-glyph-size);color:inherit}`;
 
@@ -44,6 +45,7 @@ const UaiIconBox = class {
         if (SIZES.includes(rawSize)) {
             return rawSize;
         }
+        warnLegacyValue('uai-icon-box', 'size', rawSize, 'md');
         return 'md';
     }
     resolveTheme() {
@@ -52,13 +54,14 @@ const UaiIconBox = class {
         if (THEMES.includes(rawTheme)) {
             return rawTheme;
         }
+        warnLegacyValue('uai-icon-box', 'iconTheme', rawTheme, 'outline');
         return 'outline';
     }
     render() {
         const size = this.resolveSize();
         const theme = this.resolveTheme();
         const ariaLabel = (this.ariaLabel || this.el.getAttribute('aria-label') || '').trim();
-        return (h(Host, { key: '68811e9509f208170be04e38b7d2639b29bf9671', role: ariaLabel ? 'img' : undefined, "aria-label": ariaLabel || undefined, "aria-hidden": ariaLabel ? undefined : 'true' }, h("div", { key: '71e6ed0bb2a13a5d44ecb10bee3655667166b52f', class: {
+        return (h(Host, { key: '90541c5eda0ab2ad3ae297e61b6c13073f1c4f4b', role: ariaLabel ? 'img' : undefined, "aria-label": ariaLabel || undefined, "aria-hidden": ariaLabel ? undefined : 'true' }, h("div", { key: '17c297e1fbb650d72e6a8bdf1aef258ed4744357', class: {
                 'icon-box': true,
                 [`icon-box--size-${size}`]: true,
             }, part: "box", "data-test": this.dataTest }, this.icon ? (h("uai-icon", { class: "icon-box__icon", name: this.icon, theme: theme, size: ICON_SIZE[size], "aria-hidden": "true" })) : (h("slot", null)))));

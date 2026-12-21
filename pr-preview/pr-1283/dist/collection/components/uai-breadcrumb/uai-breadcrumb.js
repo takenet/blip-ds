@@ -1,6 +1,6 @@
 import { Host, h } from "@stencil/core";
 import { UaiOverlay } from "../../utils/uai-overlay";
-import { warnLegacyValue } from "../../utils/deprecation";
+import { warnLegacyValue, warnOnce } from "../../utils/deprecation";
 const TEXTS = {
     pt_BR: {
         navigation: 'breadcrumb',
@@ -145,13 +145,13 @@ export class UaiBreadcrumb {
                 parsed = JSON.parse(value);
             }
             catch (error) {
-                console.warn('[uai-breadcrumb] Failed to parse items:', error);
+                warnOnce('uai-breadcrumb', `items:${value}`, `Failed to parse items: ${String(error)}`);
                 this.parsedItems = [];
                 return;
             }
         }
         if (!Array.isArray(parsed) || !parsed.every(isItem)) {
-            console.warn('[uai-breadcrumb] Expected items to be an array of { label: string; href?: string }.');
+            warnOnce('uai-breadcrumb', `items:${typeof value === 'string' ? value : 'object'}`, 'Expected items to be an array of { label: string; href?: string }.');
             this.parsedItems = [];
             return;
         }
@@ -224,7 +224,7 @@ export class UaiBreadcrumb {
     render() {
         const collapsed = this.wrapItems && this.parsedItems.length > 3;
         const last = this.parsedItems.length - 1;
-        return (h(Host, { key: '42a0fdfecce26743c4e2f9370ac6e43f2676db38' }, this.parsedItems.length === 0 ? (h("uai-typo", { class: "breadcrumb__empty", variant: "body-base", margin: false }, this.texts.empty)) : (h("nav", { "aria-label": this.texts.navigation }, h("ol", { class: "breadcrumb__list" }, collapsed
+        return (h(Host, { key: '9fb1c81635a6870597d8f68d1b93b60a9148af5c' }, this.parsedItems.length === 0 ? (h("uai-typo", { class: "breadcrumb__empty", variant: "body-base", margin: false }, this.texts.empty)) : (h("nav", { "aria-label": this.texts.navigation }, h("ol", { class: "breadcrumb__list" }, collapsed
             ? [
                 this.renderItem(this.parsedItems[0], 0),
                 this.renderCollapsed(),

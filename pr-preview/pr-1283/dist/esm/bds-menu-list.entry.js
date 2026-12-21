@@ -7,7 +7,7 @@ const MenuList = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h(Host, { key: 'c8b5394d26c4891598c7ffb2fbc5adcaa3b62ff7' }, h("div", { key: 'd8f7e080b084c208b367c510ddebe9313e560d24', class: "menu-list" }, h("div", { key: '5fd97c139bc8a5dd1dc198f444af24a4d716acf1', class: "menu-list__left" }), h("slot", { key: '22181c4209dfbf6e0888cb9caefcab58c2ffe220' }), h("div", { key: '275b95164889aa4703c7149c0811d530a32d51f1', class: "menu-list__right" }))));
+        return (h(Host, { key: '48e1f9c5d1b426141d3860bd3703f8a3c7f0ccf0' }, h("div", { key: '14c0fed638bb209e8b69880201771beb0c98fd07', class: "menu-list" }, h("div", { key: '64b176ed6b04ea6c311e483b5821506131273b3b', class: "menu-list__left" }), h("slot", { key: 'a3db6126c8f46d52d212ff01db013ddcdba3e3b4' }), h("div", { key: 'f706808ff740db8228992d91e36f9e47a4a10da4', class: "menu-list__right" }))));
     }
 };
 MenuList.style = menuListCss();

@@ -2,7 +2,7 @@ import { Host, h } from "@stencil/core";
 export class MenuListItem {
     render() {
         const color = this.color || 'currentColor';
-        return (h(Host, { key: 'c3cf8c98798d10a6671bcc6d0886c9effb370fea', role: "button" }, h("div", { key: '66cf61e8b0fdd7e805418ec62cf298eb7ef33d78', class: "menu-list-item" }, h("bds-icon", { key: '140f04e5fd115711a3b95e21685c91f02d8d08ed', color: color, name: this.icon }), h("bds-typo", { key: '67757a2b9b438461084c44f820749b5a1fc30ab7', class: "menu-list-item__text", variant: "fs-10" }, h("slot", { key: '68258d29f3d28bb6c059fa4697d6cf38e6405244' })))));
+        return (h(Host, { key: 'd27565f8bb3f5b8f8ad26568dc9c5ef395153b18', role: "button" }, h("div", { key: '6744cbe2cb2e933e47e4742f805a1ab9e0c7ba5d', class: "menu-list-item" }, h("bds-icon", { key: '425299ed396d2cd157d5bbae4a2549bd9ac96598', color: color, name: this.icon }), h("bds-typo", { key: 'c8428275bd3b68976cb56a1951bf200a87d3238b', class: "menu-list-item__text", variant: "fs-10" }, h("slot", { key: '22b2f2188dda96025d609a16058564578b8f3ea5' })))));
     }
     static get is() { return "bds-menu-list-item"; }
     static get encapsulation() { return "shadow"; }

@@ -1,1 +1,1 @@
-import{U as s,d as o}from"./p-FXY2nsXF.js";const p=s,r=o;export{p as UaiBadge,r as defineCustomElement}
+import{U as o,d as s}from"./p-BcWYctYH.js";const t=o,c=s;export{t as UaiBadge,c as defineCustomElement}

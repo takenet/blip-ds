@@ -48,17 +48,23 @@ export declare class UaiButton {
     disabled?: boolean;
     /**
      * Color of the button. Can be one of:
-     * 'primary', 'content', 'negative', 'positive'.
+     * 'primary' (default), 'content', 'negative', 'positive'.
+     * When it is not set, a legacy variant defines the color; any color set as attribute or property wins over it.
+     * @default 'primary'
      */
     color?: UaiButtonColor;
     /**
      * Size of the button. Can be one of:
      * 'compact' (`control-height/compact`), 'short' (`control-height/short`), 'medium' (`control-height/medium`), 'large' (`control-height/large`).
+     * The legacy bds-button values are deprecated and still accepted with a warning: 'tall' renders 'large' and 'standard' renders 'medium'.
      */
     size?: UaiButtonSize;
     /**
      * Visual style of the button. Can be one of:
      * 'solid', 'outline', 'text'.
+     * The legacy bds-button values are deprecated and still accepted with a warning, mapped to their current pair:
+     * 'primary' (solid primary), 'secondary' and 'secondary--white' (outline content), 'tertiary' and 'ghost' (text content),
+     * 'delete' (solid negative), 'dashed' (outline content) and 'facebook' (outline). An explicit color wins over the mapped one.
      */
     variant?: UaiButtonVariant;
     /**
@@ -111,6 +117,12 @@ export declare class UaiButton {
      * If true, shows a loading spinner and blocks uaiClick.
      */
     loading?: boolean;
+    /**
+     * @deprecated Use loading instead.
+     * Legacy alias of loading kept from bds-button. Use only while migrating; pair with nothing; avoid in new code: true
+     * also shows the spinner and blocks uaiClick.
+     */
+    bdsLoading?: boolean;
     /**
      * @deprecated The spinner follows the button variant and color. This prop has no effect.
      */
@@ -184,6 +196,11 @@ export declare class UaiButton {
      * are linked by element reference (ARIA element reflection), which may point to elements of an ancestor tree.
      */
     private linkControls;
+    private get isLoading();
+    /** Current variant and color; a legacy bds-button variant maps to its pair, and an explicit color wins. */
+    private resolveVariantAndColor;
+    /** Current size; a legacy bds-button size maps to its equivalent. */
+    private resolveSize;
     private updateHasLabel;
     private handleClick;
     private actOnForm;
