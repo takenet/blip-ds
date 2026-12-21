@@ -16,10 +16,12 @@ Regras para criar ou alterar um componente `uai-*` no blip-ds. Elas valem para q
 
 O `bds-*` equivalente é a linha de base do contrato.
 
-1. **Mesmos nomes.** Props, valores, slots e métodos têm o mesmo nome e o mesmo significado. Toda diferença entra no manifesto de migração; diferença sem registro é defeito.
+1. **Mesmos nomes.** Props, valores, slots e métodos têm o mesmo nome e o mesmo significado. Toda diferença entra no manifesto de migração (`tests/contracts/uai-migration-manifest.json`), com `status` (`breaking`, `restore` ou `equivalent`) e `reason`; diferença sem registro é defeito. `npm run test:migration` compara o contrato gerado pelo build (`storybook-server/stencil-docs.json`) com o manifesto e roda no CI.
+   - **O que a verificação cobre:** nomes de props, métodos, slots e eventos (com a troca de prefixo `bds` → `uai`) e o tipo do `detail` de cada evento.
+   - **O que ela ainda não cobre:** valores e tipos de props. Uma prop que mantém o nome mas muda os valores aceitos ou o tipo passa no `test:migration`; confira essas mudanças na revisão. A comparação de tipos de props está prevista em um próximo passo.
 2. **Eventos.** `bdsChange` vira `uaiChange`; um evento sem prefixo perde o nome do componente e ganha `uai` (`chipClickableClose` vira `uaiClose`). O payload é o mesmo.
 3. **Props legadas não saem.** Uma prop sem lugar no componente UAI continua aceita, marcada como deprecated, mantém o comportamento quando possível e avisa uma única vez por página no console, indicando a substituta.
-4. **Vocabulário atual.** Só os valores atuais são aceitos. Um valor legado ou desconhecido cai no padrão e avisa no console; o manifesto registra o mapeamento (`primary` → `solid`).
+4. **Vocabulário atual.** Só os valores atuais são aceitos. Um valor legado ou desconhecido cai no padrão e avisa no console. O mapeamento (`primary` → `solid`) fica no aviso e na documentação do componente: o manifesto ainda não registra valores de props.
 5. **Extensões só acrescentam.** Uma prop, valor, slot, método ou evento novo nunca muda o significado de um nome herdado.
 
 Use os helpers `warnDeprecated` e `warnLegacyValue` (`src/utils/deprecation.ts`) para os avisos de prop e valor legado. Os avisos aparecem uma vez por página, também no build de produção: é ele que quem consome o pacote recebe.
