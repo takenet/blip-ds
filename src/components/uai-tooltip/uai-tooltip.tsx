@@ -43,17 +43,16 @@ type DescribedElement = HTMLElement & { ariaDescribedByElements?: HTMLElement[] 
 
 const tokens = (value: string | null): string[] => (value || '').split(/\s+/).filter(Boolean);
 
-const isCustomElement = (element: Element): boolean => element.tagName.includes('-');
-
 /**
- * The trigger inside a slotted element: the element itself or its first descendant that is focusable or a component.
- * It does not look into the light DOM of a component (the items of a dropdown panel are not the trigger).
+ * Find the first focusable control. A shadow host represents its internal control, if any;
+ * its light DOM (such as dropdown panel items) is not part of the search.
  */
 const findTrigger = (element: HTMLElement): HTMLElement | null => {
-  if (element.matches(FOCUSABLE) || isCustomElement(element)) return element;
-  for (const child of Array.from(element.children) as HTMLElement[]) {
+  if (element.matches(FOCUSABLE)) return element;
+  const root = element.shadowRoot ?? element;
+  for (const child of Array.from(root.children) as HTMLElement[]) {
     const trigger = findTrigger(child);
-    if (trigger) return trigger;
+    if (trigger) return element.shadowRoot ? element : trigger;
   }
   return null;
 };
@@ -65,8 +64,8 @@ const findTrigger = (element: HTMLElement): HTMLElement | null => {
  * The tip opens in the top layer (Popover API; `position: fixed` where it is missing), in a layer laid over the
  * wrapped element, so a container that scrolls or clips (`overflow`) around it does not cut it.
  *
- * The trigger in the slot (each slotted element or its first focusable descendant, without looking into the light DOM of
- * another component) is described by the tooltip text: the component keeps a hidden copy of the text in its light DOM
+ * The trigger in the slot (each slotted element or its first focusable descendant, skipping the light DOM of shadow
+ * hosts) is described by the tooltip text: the component keeps a hidden copy of the text in its light DOM
  * and adds its id to the trigger's `aria-describedby` (an id does not cross a shadow root). When the trigger is a
  * component (a uai-button), the element that gets the focus inside its shadow root gets the description through
  * `ariaDescribedByElements`. Other elements that get the focus in the slot are not described.
@@ -281,10 +280,7 @@ export class UaiTooltip {
     return this.description;
   }
 
-  /**
-   * The triggers in the slot, in the light DOM: for each slotted element, itself or its first descendant that is
-   * focusable or a component (see findTrigger).
-   */
+  /** At most one trigger per element in the default slot. */
   private triggers(): HTMLElement[] {
     return (Array.from(this.el.children) as HTMLElement[]).flatMap((child) => {
       if (child === this.description || child.hasAttribute('slot')) return [];

@@ -1,4 +1,6 @@
 import { newSpecPage } from '@stencil/core/testing';
+import { UaiDropdown } from '../../uai-dropdown/uai-dropdown';
+import { UaiIcon } from '../../uai-icon/uai-icon';
 import { UaiTooltip } from '../uai-tooltip';
 
 describe('uai-tooltip', () => {
@@ -58,10 +60,31 @@ describe('uai-tooltip', () => {
     expect(link.getAttribute('aria-describedby')).toBe(`help ${description.id}`);
   });
 
-  it('does not take the focusables in the light DOM of a nested component as the trigger', async () => {
+  it('skips a decorative shadow icon before the trigger', async () => {
+    const page = await newSpecPage({
+      components: [UaiTooltip, UaiIcon],
+      html: '<uai-tooltip><span><uai-icon name="info"></uai-icon><button>Salvar</button></span></uai-tooltip>',
+    });
+    expect(page.root.querySelector('uai-icon').shadowRoot).not.toBeNull();
+    expect(page.root.querySelector('button').getAttribute('aria-describedby')).toBe(
+      page.root.querySelector('.uai-tooltip__description').id,
+    );
+  });
+
+  it('describes the button inside a custom element without a shadow root', async () => {
     const page = await newSpecPage({
       components: [UaiTooltip],
-      html: '<uai-tooltip tooltip-text="Dica"><div><x-menu><button>Item</button></x-menu><button>Depois</button></div></uai-tooltip>',
+      html: '<uai-tooltip><app-save-button><button>Salvar</button></app-save-button></uai-tooltip>',
+    });
+    expect(page.root.querySelector('button').getAttribute('aria-describedby')).toBe(
+      page.root.querySelector('.uai-tooltip__description').id,
+    );
+  });
+
+  it('does not take the light DOM of a dropdown or a later sibling as the trigger', async () => {
+    const page = await newSpecPage({
+      components: [UaiTooltip, UaiDropdown],
+      html: '<uai-tooltip><div><uai-dropdown><button>Item</button></uai-dropdown><button>Depois</button></div></uai-tooltip>',
     });
     page.root
       .querySelectorAll('button')
