@@ -84,20 +84,20 @@
   margin-top: 1rem;
   white-space: nowrap;
 }
-.track-bg .step.step--first {
+.track-bg .step.step--first:not(.step--positioned), .track-bg .step.step--range-min {
   justify-content: flex-start;
 }
-.track-bg .step.step--custom {
+.track-bg .step.step--positioned {
   position: absolute;
   transform: translateX(-50%);
 }
-.track-bg .step.step--custom.step--first:not(.step--last) {
+.track-bg .step.step--positioned.step--range-min {
   transform: none;
 }
-.track-bg .step.step--custom.step--last:not(.step--first) {
+.track-bg .step.step--positioned.step--range-max {
   transform: translateX(-100%);
 }
-.track-bg .step.step--last .label-step {
+.track-bg .step.step--last:not(.step--positioned) .label-step, .track-bg .step.step--range-max .label-step {
   position: absolute;
   right: 0;
   top: 0;
