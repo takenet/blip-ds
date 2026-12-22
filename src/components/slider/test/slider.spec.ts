@@ -72,6 +72,66 @@ describe('bds-slider', () => {
     expect(steps[1].style.left).toBe('100%');
   });
 
+  it('should convert valid array marker values to numbers', async () => {
+    const page = await newSpecPage({
+      components: [Slider],
+      html: '<bds-slider></bds-slider>',
+    });
+
+    page.rootInstance.markerValues = [1, '2'];
+    expect(page.rootInstance.parseMarkerValues()).toEqual([1, 2]);
+  });
+
+  it('should return null for arrays containing non-numeric marker values', async () => {
+    const page = await newSpecPage({
+      components: [Slider],
+      html: '<bds-slider></bds-slider>',
+    });
+
+    page.rootInstance.markerValues = [1, 'abc'];
+    expect(page.rootInstance.parseMarkerValues()).toBeNull();
+  });
+
+  it('should parse JSON arrays of numeric marker values', async () => {
+    const page = await newSpecPage({
+      components: [Slider],
+      html: '<bds-slider></bds-slider>',
+    });
+
+    page.rootInstance.markerValues = '["10", 20]';
+    expect(page.rootInstance.parseMarkerValues()).toEqual([10, 20]);
+  });
+
+  it('should warn and fall back to automatic markers for malformed marker values', async () => {
+    const consoleWarn = jest.spyOn(console, 'warn').mockImplementation();
+
+    try {
+      const page = await newSpecPage({
+        components: [Slider],
+        html: '<bds-slider markers="true" marker-values="not-json"></bds-slider>',
+      });
+
+      expect(page.rootInstance.parseMarkerValues()).toBeNull();
+      expect(consoleWarn).toHaveBeenCalled();
+      expect(page.rootInstance.stepArray.length).toBeGreaterThan(0);
+      expect(page.root.shadowRoot.querySelector('.step')).not.toHaveClass('step--custom');
+    } finally {
+      consoleWarn.mockRestore();
+    }
+  });
+
+  it('should return null for empty, missing, or non-array marker values', async () => {
+    const page = await newSpecPage({
+      components: [Slider],
+      html: '<bds-slider></bds-slider>',
+    });
+
+    for (const markerValues of ['', '   ', null, undefined, '{"a": 1}']) {
+      page.rootInstance.markerValues = markerValues;
+      expect(page.rootInstance.parseMarkerValues()).toBeNull();
+    }
+  });
+
   it('should apply step--first class to the first step and step--last class to the last step', async () => {
     const page = await newSpecPage({
       components: [Slider],

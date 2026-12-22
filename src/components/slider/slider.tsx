@@ -12,6 +12,7 @@ export class Slider {
   private inputSlide?: HTMLInputElement;
   private bdsTooltip?: HTMLBdsTooltipElement;
   private progressBar?: HTMLElement;
+  private hasCustomMarkerValues = false;
 
   @State() stepArray?: StepOption[];
   @State() internalOptions?: StepOption[];
@@ -89,9 +90,9 @@ export class Slider {
       const percent = this.stepArray.length > 1 ? (initialIndex / (this.stepArray.length - 1)) * 100 : 50;
       this.tooltipPosition = this.computeTooltipPosition(percent);
     } else {
-      if (this.markerValues) {
-        const markerValues: number[] =
-          typeof this.markerValues === 'string' ? JSON.parse(this.markerValues) : this.markerValues;
+      const markerValues = this.parseMarkerValues();
+      if (markerValues !== null) {
+        this.hasCustomMarkerValues = true;
         const min = this.min ?? 0;
         const max = this.max ?? 100;
         this.stepArray = Array.from(
@@ -113,6 +114,32 @@ export class Slider {
       this.tooltipPosition = this.computeTooltipPosition(percent);
     }
   }
+
+  private toStrictNumbers = (values: unknown[]): number[] | null => {
+    const numbers = values.map(Number);
+    return numbers.some(Number.isNaN) ? null : numbers;
+  };
+
+  private parseMarkerValues = (): number[] | null => {
+    if (Array.isArray(this.markerValues)) {
+      return this.toStrictNumbers(this.markerValues);
+    }
+
+    if (typeof this.markerValues !== 'string' || this.markerValues.trim() === '') {
+      return null;
+    }
+
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(this.markerValues);
+    } catch {
+      // eslint-disable-next-line no-console
+      console.warn('Unable to parse marker-values JSON.');
+      return null;
+    }
+
+    return Array.isArray(parsed) ? this.toStrictNumbers(parsed) : null;
+  };
 
   componentDidLoad() {
     this.progressBar.style.width = `${this.valuePercent(this.inputSlide)}%`;
@@ -240,9 +267,9 @@ export class Slider {
                   step: true,
                   'step--first': index === 0,
                   'step--last': index === this.stepArray.length - 1,
-                  'step--custom': Boolean(this.markerValues),
+                  'step--custom': this.hasCustomMarkerValues,
                 }}
-                style={this.markerValues ? { left: `${this.markerPosition(item)}%` } : undefined}
+                style={this.hasCustomMarkerValues ? { left: `${this.markerPosition(item)}%` } : undefined}
               >
                 {this.label && <bds-typo class="label-step" variant="fs-10">{`${item.name}`}</bds-typo>}
               </div>
