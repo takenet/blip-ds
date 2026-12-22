@@ -4,6 +4,7 @@ export declare class Slider {
   private inputSlide?;
   private bdsTooltip?;
   private progressBar?;
+  private hasCustomMarkerValues;
   stepArray?: StepOption[];
   internalOptions?: StepOption[];
   inputValue?: string;
@@ -53,6 +54,8 @@ export declare class Slider {
    */
   bdsChange?: EventEmitter;
   componentWillLoad(): void;
+  private toStrictNumbers;
+  private parseMarkerValues;
   componentDidLoad(): void;
   componentDidRender(): void;
   componentDidUpdate(): void;
