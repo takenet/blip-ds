@@ -1,6 +1,21 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { Slider } from '../slider';
 
+const createSliderParser = () =>
+  new Slider() as unknown as {
+    parseMarkerValues: () => number[] | null;
+    toStrictNumbers: (values: unknown[]) => number[] | null;
+  };
+
+const parseSliderMarkerValues = (markerValues: unknown) => {
+  const slider = createSliderParser();
+  Object.defineProperty(slider, 'markerValues', { value: markerValues });
+  return slider.parseMarkerValues();
+};
+
+const markerValuesWarningCount = (spy: jest.SpyInstance) =>
+  spy.mock.calls.filter(([message]) => `${message}`.startsWith('[bds-slider] Invalid marker-values')).length;
+
 describe('bds-slider', () => {
   it('should render with default properties', async () => {
     const page = await newSpecPage({
@@ -57,7 +72,9 @@ describe('bds-slider', () => {
     const steps = page.root.shadowRoot.querySelectorAll('.step');
     expect(steps.length).toBeLessThanOrEqual(100);
     expect(page.rootInstance.stepArray.length).toBeLessThanOrEqual(100);
-    expect(page.rootInstance.emiterChange(500000)).toEqual({ value: 500000, name: 500000 });
+    expect(steps[0].style.left).toBe('0%');
+    expect(steps[steps.length - 1].style.left).toBe('100%');
+    expect(page.rootInstance.emiterChange(500000)).toEqual({ value: 500000, name: '500000' });
   });
 
   it('should render only the configured numeric marker values at their range positions', async () => {
@@ -72,34 +89,44 @@ describe('bds-slider', () => {
     expect(steps[1].style.left).toBe('100%');
   });
 
-  it('should convert valid array marker values to numbers', async () => {
+  it('should center custom markers that are not at the range endpoints', async () => {
     const page = await newSpecPage({
       components: [Slider],
-      html: '<bds-slider></bds-slider>',
+      html: '<bds-slider min="0" max="500000" markers="true" marker-values="[250000,400000]"></bds-slider>',
     });
 
-    page.rootInstance.markerValues = [1, '2'];
-    expect(page.rootInstance.parseMarkerValues()).toEqual([1, 2]);
+    const steps = page.root.shadowRoot.querySelectorAll('.step');
+    expect(steps[0].style.left).toBe('50%');
+    expect(steps[0]).not.toHaveClass('step--range-min');
+    expect(steps[0]).not.toHaveClass('step--range-max');
+    expect(steps[1].style.left).toBe('80%');
+    expect(steps[1]).not.toHaveClass('step--range-min');
+    expect(steps[1]).not.toHaveClass('step--range-max');
+  });
+
+  it('should convert valid array marker values to numbers', async () => {
+    expect(parseSliderMarkerValues([1, '2'])).toEqual([1, 2]);
   });
 
   it('should return null for arrays containing non-numeric marker values', async () => {
-    const page = await newSpecPage({
-      components: [Slider],
-      html: '<bds-slider></bds-slider>',
-    });
-
-    page.rootInstance.markerValues = [1, 'abc'];
-    expect(page.rootInstance.parseMarkerValues()).toBeNull();
+    const consoleWarn = jest.spyOn(console, 'warn').mockImplementation();
+    try {
+      for (const markerValues of [
+        [1, 'abc'],
+        [null, 50],
+        ['', 50],
+        [true, 50],
+      ]) {
+        expect(parseSliderMarkerValues(markerValues)).toBeNull();
+      }
+      expect(markerValuesWarningCount(consoleWarn)).toBe(4);
+    } finally {
+      consoleWarn.mockRestore();
+    }
   });
 
   it('should parse JSON arrays of numeric marker values', async () => {
-    const page = await newSpecPage({
-      components: [Slider],
-      html: '<bds-slider></bds-slider>',
-    });
-
-    page.rootInstance.markerValues = '["10", 20]';
-    expect(page.rootInstance.parseMarkerValues()).toEqual([10, 20]);
+    expect(parseSliderMarkerValues('["10", 20]')).toEqual([10, 20]);
   });
 
   it('should warn and fall back to automatic markers for malformed marker values', async () => {
@@ -121,15 +148,51 @@ describe('bds-slider', () => {
   });
 
   it('should return null for empty, missing, or non-array marker values', async () => {
+    const consoleWarn = jest.spyOn(console, 'warn').mockImplementation();
+    try {
+      for (const markerValues of ['', '   ', null, undefined]) {
+        expect(parseSliderMarkerValues(markerValues)).toBeNull();
+      }
+      expect(markerValuesWarningCount(consoleWarn)).toBe(0);
+    } finally {
+      consoleWarn.mockRestore();
+    }
+  });
+
+  it('should warn for valid JSON that is not an array or contains invalid values', async () => {
+    const consoleWarn = jest.spyOn(console, 'warn').mockImplementation();
+    try {
+      for (const markerValues of ['50', '{"a":1}', '[1,"abc"]']) {
+        expect(parseSliderMarkerValues(markerValues)).toBeNull();
+      }
+      expect(markerValuesWarningCount(consoleWarn)).toBe(3);
+    } finally {
+      consoleWarn.mockRestore();
+    }
+  });
+
+  it('should recalculate numeric markers when markerValues, min, max, and step change', async () => {
     const page = await newSpecPage({
       components: [Slider],
-      html: '<bds-slider></bds-slider>',
+      html: '<bds-slider markers="true" min="0" max="100" step="10"></bds-slider>',
     });
 
-    for (const markerValues of ['', '   ', null, undefined, '{"a": 1}']) {
-      page.rootInstance.markerValues = markerValues;
-      expect(page.rootInstance.parseMarkerValues()).toBeNull();
-    }
+    page.root.setAttribute('marker-values', '[10, 50, 100]');
+    await page.waitForChanges();
+    expect(page.rootInstance.stepArray.map(({ name }) => name)).toEqual(['10', '50', '100']);
+
+    page.root.setAttribute('min', '10');
+    await page.waitForChanges();
+    expect(page.root.shadowRoot.querySelectorAll('.step')[0].style.left).toBe('0%');
+
+    page.root.setAttribute('max', '60');
+    await page.waitForChanges();
+    expect(page.rootInstance.stepArray.map(({ name }) => name)).toEqual(['10', '50']);
+    expect(page.root.shadowRoot.querySelectorAll('.step')[1].style.left).toBe('80%');
+
+    page.root.setAttribute('step', '20');
+    await page.waitForChanges();
+    expect(page.rootInstance.stepArray.map(({ value }) => value)).toEqual([0, 2]);
   });
 
   it('should apply step--first class to the first step and step--last class to the last step', async () => {
@@ -298,8 +361,8 @@ describe('bds-slider', () => {
     const stepArray = page.rootInstance.stepArray;
     expect(stepArray).toBeDefined();
     expect(stepArray.length).toBe(6); // (10-0)/2 + 1 = 6 steps
-    expect(stepArray[0]).toEqual({ value: 0, name: 0 });
-    expect(stepArray[1]).toEqual({ value: 1, name: 2 });
+    expect(stepArray[0]).toEqual({ value: 0, name: '0' });
+    expect(stepArray[1]).toEqual({ value: 1, name: '2' });
   });
 
   it('should update progress bar width based on value', async () => {
@@ -460,7 +523,7 @@ describe('bds-slider', () => {
     await page.waitForChanges();
 
     const result = page.rootInstance.emiterChange(5);
-    expect(result).toEqual({ value: 1, name: 5 });
+    expect(result).toEqual({ value: 1, name: '5' });
   });
 
   it('should generate correct array for non-integer division', async () => {
@@ -476,10 +539,10 @@ describe('bds-slider', () => {
     const result = page.rootInstance.arrayToSteps(3.75, false);
     expect(result).toHaveLength(4); // Updated to match actual behavior
     expect(result).toEqual([
-      { value: 0, name: 0 },
-      { value: 1, name: 4 },
-      { value: 2, name: 8 },
-      { value: 3, name: 12 }
+      { value: 0, name: '0' },
+      { value: 1, name: '4' },
+      { value: 2, name: '8' },
+      { value: 3, name: '12' },
     ]);
   });
 

@@ -42,7 +42,7 @@ Properties.args = {
   label: false,
   type: 'fill',
   dataMarkers: '',
-  markerValues: '[1, 100]',
+  markerValues: '',
 };
 
 Properties.argTypes = {
@@ -101,7 +101,7 @@ Properties.argTypes = {
   markerValues: {
     description: 'Numeric values to display as markers, e.g. [1, 500000].',
     table: {
-      defaultValue: { summary: '[1, 100]' },
+      defaultValue: { summary: 'vazio' },
     },
     control: 'text',
   },
@@ -114,6 +114,12 @@ export const WithCustomTooltip = () => (
       label
       data-markers='[{"value": 0, "name": "standard", "tooltip": "Plano básico com recursos limitados"}, {"value": 1, "name": "plus"}, {"value": 2, "name": "gold", "tooltip": "Melhor custo-benefício"}, {"value": 3, "name": "platinum", "tooltip": "Plano completo premium"}]'
     ></bds-slider>
+  </bds-grid>
+);
+
+export const WithCustomMarkers = () => (
+  <bds-grid padding="t-6" xxs={12}>
+    <bds-slider min={0} max={100} step={10} markers label marker-values="[1, 100]"></bds-slider>
   </bds-grid>
 );
 
