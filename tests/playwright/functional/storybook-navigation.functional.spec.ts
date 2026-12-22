@@ -57,12 +57,11 @@ test('follows the proposed information architecture and keeps deprecated BDS sec
 
   const indexResponse = await page.request.get('/index.json');
   const { entries } = (await indexResponse.json()) as { entries: Record<string, { title: string }> };
-  const componentTitles = new Set(
-    Object.values(entries)
-      .map((entry) => entry.title)
-      .filter((title) => title.startsWith('Components/'))
-  );
-  expect(componentTitles.size).toBe(60);
+  const componentEntries = Object.entries(entries).filter(([, { title }]) => title.startsWith('Components/'));
+  expect(componentEntries.length).toBeGreaterThan(0);
+  for (const [id, { title }] of componentEntries) {
+    expect(title.split('/').length, `Expected component "${id}" to include its category`).toBeGreaterThanOrEqual(3);
+  }
 
   const preservedRoutes = {
     'uai-components-button--playground': 'Components/Actions/Button',

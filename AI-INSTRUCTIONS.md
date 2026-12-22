@@ -29,7 +29,7 @@ Use estes componentes, nesta ordem de preferência: `uai-*`, depois `bds-*` apen
 | `uai-upload` | Anexar arquivos com arrastar e soltar ou seletor nativo, com limites de tipo, tamanho e quantidade, `name` no formulário e estado por arquivo (`setFileState`) | `uai-button` de envio, `subtitle` com os limites | Usar `bds-upload`; validar só por cor; enviar arquivos sem `name` esperando que entrem no `FormData` |
 | `uai-sparkline`, `uai-bar-chart`, `uai-line-chart` | Visualizações analíticas em SVG responsivo tokenizado | `uai-card` (`sm` p/ sparkline, `md` p/ gráficos completos) | Cores hexadecimais literais nas séries |
 
-A lista cresce por onda. Consulte o Storybook (`UAI Foundation/*` para tokens e regras, `UAI Components/*` para os componentes) e `UAI Snippets/*` (por exemplo, `UAI Snippets/Cards e Analytics`) para receitas prontas.
+A lista cresce por onda. Consulte o Storybook (`Foundations/*` para tokens e regras, `Components/*` para os componentes) e `Patterns & Snippets/*` (por exemplo, `Patterns & Snippets/Cards e Analytics`) para receitas prontas.
 
 ## Tokens
 
