@@ -3,7 +3,8 @@ import { UaiButton, UaiButtonGroup, UaiDatepicker, UaiThemeProvider } from '../.
 import DocumentationTemplate from './uai-datepicker.mdx';
 
 export default {
-  title: 'UAI Components/Datepicker',
+  id: 'uai-components-datepicker',
+  title: 'Components/Selection/Datepicker',
   component: UaiDatepicker,
   tags: ['autodocs'],
   parameters: {

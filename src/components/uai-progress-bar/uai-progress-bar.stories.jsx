@@ -3,7 +3,8 @@ import { UaiProgressBar, UaiThemeProvider } from '../../../blip-ds-react/dist/co
 import DocumentationTemplate from './uai-progress-bar.mdx';
 
 export default {
-  title: 'UAI Components/Progress Bar',
+  id: 'uai-components-progress-bar',
+  title: 'Components/Feedback/Progress Bar',
   component: UaiProgressBar,
   tags: ['autodocs'],
   parameters: {

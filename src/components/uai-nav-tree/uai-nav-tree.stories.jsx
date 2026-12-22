@@ -9,7 +9,8 @@ import {
 import DocumentationTemplate from './uai-nav-tree.mdx';
 
 export default {
-  title: 'UAI Components/Nav Tree',
+  id: 'uai-components-nav-tree',
+  title: 'Components/Navigation/Nav Tree',
   component: UaiNavTree,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

@@ -4,7 +4,8 @@ import assetConfig from '../../utils/asset-config.json';
 import DocumentationTemplate from './uai-emoji.mdx';
 
 export default {
-  title: 'UAI Components/Emoji',
+  id: 'uai-components-emoji',
+  title: 'Components/Visual Elements/Emoji',
   component: UaiEmoji,
   tags: ['autodocs'],
   parameters: {

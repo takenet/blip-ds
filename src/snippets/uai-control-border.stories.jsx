@@ -9,7 +9,8 @@ import {
 } from '../../blip-ds-react/dist/components';
 
 export default {
-  title: 'UAI Snippets/Borda de controle',
+  id: 'uai-snippets-borda-de-controle',
+  title: 'Patterns & Snippets/Borda de controle',
   parameters: {
     layout: 'fullscreen',
     docs: {

@@ -3,7 +3,8 @@ import { UaiAvatar, UaiThemeProvider } from '../../../blip-ds-react/dist/compone
 import DocumentationTemplate from './uai-avatar.mdx';
 
 export default {
-  title: 'UAI Components/Avatar',
+  id: 'uai-components-avatar',
+  title: 'Components/Visual Elements/Avatar',
   component: UaiAvatar,
   tags: ['autodocs'],
   parameters: {

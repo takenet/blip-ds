@@ -14,7 +14,8 @@ import {
 } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'Templates/Portal/Sidebar + Content',
+  id: 'templates-portal-sidebar-content',
+  title: 'BDS Templates/Portal/[deprecated] Sidebar + Content',
 };
 
 export const SidebarContent = (args) => (

@@ -3,7 +3,8 @@ import { UaiButton, UaiDropdown, UaiInput, UaiThemeProvider, UaiTypo } from '../
 import DocumentationTemplate from './uai-dropdown.mdx';
 
 export default {
-  title: 'UAI Components/Dropdown',
+  id: 'uai-components-dropdown',
+  title: 'Components/Overlays/Dropdown',
   component: UaiDropdown,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

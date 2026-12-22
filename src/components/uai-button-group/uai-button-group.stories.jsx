@@ -3,7 +3,8 @@ import { UaiButton, UaiButtonGroup, UaiThemeProvider, UaiTypo } from '../../../b
 import DocumentationTemplate from './uai-button-group.mdx';
 
 export default {
-  title: 'UAI Components/Button Group',
+  id: 'uai-components-button-group',
+  title: 'Components/Actions/Button Group',
   component: UaiButtonGroup,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

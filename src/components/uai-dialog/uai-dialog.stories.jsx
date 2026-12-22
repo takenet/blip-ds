@@ -3,7 +3,8 @@ import { UaiButton, UaiDialog, UaiThemeProvider } from '../../../blip-ds-react/d
 import DocumentationTemplate from './uai-dialog.mdx';
 
 export default {
-  title: 'UAI Components/Dialog',
+  id: 'uai-components-dialog',
+  title: 'Components/Overlays/Dialog',
   component: UaiDialog,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

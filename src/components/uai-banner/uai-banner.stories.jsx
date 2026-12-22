@@ -3,7 +3,8 @@ import { UaiBanner, UaiButton, UaiThemeProvider } from '../../../blip-ds-react/d
 import DocumentationTemplate from './uai-banner.mdx';
 
 export default {
-  title: 'UAI Components/Banner',
+  id: 'uai-components-banner',
+  title: 'Components/Feedback/Banner',
   component: UaiBanner,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

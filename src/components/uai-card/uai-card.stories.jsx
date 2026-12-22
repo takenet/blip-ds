@@ -15,7 +15,8 @@ import {
 const CARD_DEMO_WIDTH = 'calc(var(--uai-sizing-4xl) * 6)';
 
 export default {
-  title: 'UAI Components/Card',
+  id: 'uai-components-card',
+  title: 'Components/Layout/Card',
   component: UaiCard,
   parameters: {
     docs: {

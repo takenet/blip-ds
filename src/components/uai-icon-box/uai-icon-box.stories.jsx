@@ -5,7 +5,8 @@ import DocumentationTemplate from './uai-icon-box.mdx';
 const SIZES = ['sm', 'md', 'lg'];
 
 export default {
-  title: 'UAI Components/Icon Box',
+  id: 'uai-components-icon-box',
+  title: 'Components/Visual Elements/Icon Box',
   component: UaiIconBox,
   tags: ['autodocs'],
   parameters: {

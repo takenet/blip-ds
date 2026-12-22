@@ -3,7 +3,8 @@ import { UaiButton, UaiModal, UaiModalAction, UaiThemeProvider, UaiTypo } from '
 import DocumentationTemplate from './uai-modal.mdx';
 
 export default {
-  title: 'UAI Components/Modal',
+  id: 'uai-components-modal',
+  title: 'Components/Overlays/Modal',
   component: UaiModal,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

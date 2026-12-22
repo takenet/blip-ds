@@ -6,7 +6,8 @@ const VARIANTS = ['neutral', 'positive', 'negative'];
 const SAMPLE_DATA = [18, 24, 21, 32, 29, 41, 38, 52];
 
 export default {
-  title: 'UAI Components/Sparkline',
+  id: 'uai-components-sparkline',
+  title: 'Components/Data Visualization/Sparkline',
   component: UaiSparkline,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

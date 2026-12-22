@@ -3,7 +3,8 @@ import { UaiSwitch, UaiThemeProvider } from '../../../blip-ds-react/dist/compone
 import DocumentationTemplate from './uai-switch.mdx';
 
 export default {
-  title: 'UAI Components/Switch',
+  id: 'uai-components-switch',
+  title: 'Components/Controls/Switch',
   component: UaiSwitch,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

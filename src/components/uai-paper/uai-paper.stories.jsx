@@ -7,7 +7,8 @@ const PAPER_HEIGHT = 'var(--uai-sizing-5xl)';
 const PAPER_WIDTH = 'calc(var(--uai-sizing-5xl) * 2)';
 
 export default {
-  title: 'UAI Components/Paper',
+  id: 'uai-components-paper',
+  title: 'Components/Layout/Paper',
   component: UaiPaper,
   parameters: {
     docs: {

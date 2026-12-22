@@ -2,7 +2,8 @@ import React from 'react';
 import { UaiButton, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'UAI Components/Theme provider',
+  id: 'uai-components-theme-provider',
+  title: 'Foundations/Theme Provider',
   component: UaiThemeProvider,
   tags: ['autodocs'],
   parameters: {

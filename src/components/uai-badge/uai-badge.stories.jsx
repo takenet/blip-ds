@@ -31,7 +31,8 @@ const Labeled = ({ label, children }) => (
 );
 
 export default {
-  title: 'UAI Components/Badge',
+  id: 'uai-components-badge',
+  title: 'Components/Feedback/Badge',
   component: UaiBadge,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

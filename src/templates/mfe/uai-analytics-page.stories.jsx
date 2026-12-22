@@ -19,7 +19,8 @@ import {
 } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'Templates/MFE/Página Analítica UAI',
+  title: 'Templates/(MFE) Dashboard Analytics',
+  id: 'templates-mfe-página-analítica-uai',
   parameters: {
     layout: 'fullscreen',
   },

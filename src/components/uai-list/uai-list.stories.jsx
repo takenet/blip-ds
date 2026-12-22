@@ -3,7 +3,8 @@ import { UaiList, UaiListItem, UaiThemeProvider } from '../../../blip-ds-react/d
 import DocumentationTemplate from './uai-list.mdx';
 
 export default {
-  title: 'UAI Components/List',
+  id: 'uai-components-list',
+  title: 'Components/Layout/List',
   component: UaiList,
   subcomponents: { UaiListItem },
   tags: ['autodocs'],

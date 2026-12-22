@@ -3,7 +3,8 @@ import { UaiButton, UaiThemeProvider } from '../../../blip-ds-react/dist/compone
 import DocumentationTemplate from './uai-button.mdx';
 
 export default {
-  title: 'UAI Components/Button',
+  id: 'uai-components-button',
+  title: 'Components/Actions/Button',
   component: UaiButton,
   tags: ['autodocs'],
   parameters: {

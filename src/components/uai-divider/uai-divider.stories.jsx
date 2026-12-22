@@ -5,7 +5,8 @@ import DocumentationTemplate from './uai-divider.mdx';
 const styleTypes = ['solid', 'dashed', 'dotted'];
 
 export default {
-  title: 'UAI Components/Divider',
+  id: 'uai-components-divider',
+  title: 'Components/Layout/Divider',
   component: UaiDivider,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

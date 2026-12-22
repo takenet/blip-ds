@@ -3,7 +3,8 @@ import DocumentationTemplate from './uai-grid.mdx';
 import { UaiGrid, UaiCard, UaiTypo } from '../../../blip-ds-react/dist/components';
 
 export default {
-  title: 'UAI Components/Grid',
+  id: 'uai-components-grid',
+  title: 'Components/Layout/Grid',
   component: UaiGrid,
   parameters: {
     docs: {

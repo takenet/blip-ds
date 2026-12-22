@@ -4,7 +4,8 @@ import assetConfig from '../../utils/asset-config.json';
 import DocumentationTemplate from './uai-logo.mdx';
 
 export default {
-  title: 'UAI Components/Logo',
+  id: 'uai-components-logo',
+  title: 'Components/Visual Elements/Logo',
   component: UaiLogo,
   tags: ['autodocs'],
   parameters: {

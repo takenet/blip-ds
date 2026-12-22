@@ -3,7 +3,8 @@ import { UaiButton, UaiIconButton, UaiTextareaAi, UaiThemeProvider } from '../..
 import DocumentationTemplate from './uai-textarea-ai.mdx';
 
 export default {
-  title: 'UAI Components/TextareaAI',
+  id: 'uai-components-textareaai',
+  title: 'Components/Text Editors/Text Chat',
   component: UaiTextareaAi,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

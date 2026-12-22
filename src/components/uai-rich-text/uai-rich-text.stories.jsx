@@ -5,7 +5,8 @@ import colors from './uai-rich-text-colors.json';
 import features from './uai-rich-text-features.json';
 
 export default {
-  title: 'UAI Components/Rich Text',
+  id: 'uai-components-rich-text',
+  title: 'Components/Text Editors/Rich Text',
   component: UaiRichText,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },

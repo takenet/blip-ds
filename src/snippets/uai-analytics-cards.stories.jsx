@@ -15,7 +15,8 @@ import {
 } from '../../blip-ds-react/dist/components';
 
 export default {
-  title: 'UAI Snippets/Cards e Analytics',
+  id: 'uai-snippets-cards-e-analytics',
+  title: 'Patterns & Snippets/Cards e Analytics',
   parameters: {
     layout: 'fullscreen',
   },

@@ -3,7 +3,8 @@ import { UaiTypo, UaiThemeProvider } from '../../../blip-ds-react/dist/component
 import DocumentationTemplate from './uai-typo.mdx';
 
 export default {
-  title: 'UAI Components/Typo',
+  id: 'uai-components-typo',
+  title: 'Components/Visual Elements/Typo',
   component: UaiTypo,
   tags: ['autodocs'],
   parameters: {
