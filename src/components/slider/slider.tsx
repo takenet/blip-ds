@@ -1,5 +1,7 @@
-import { Component, Host, h, State, Prop, EventEmitter, Event } from '@stencil/core';
+import { Component, Host, h, State, Prop, EventEmitter, Event, Watch } from '@stencil/core';
 import { typeRange, StepOption } from './slider-interface';
+
+const MAX_MARKERS = 100;
 
 @Component({
   tag: 'bds-slider',
@@ -10,6 +12,7 @@ export class Slider {
   private inputSlide?: HTMLInputElement;
   private bdsTooltip?: HTMLBdsTooltipElement;
   private progressBar?: HTMLElement;
+  private areNumericMarkers = false;
 
   @State() stepArray?: StepOption[];
   @State() internalOptions?: StepOption[];
@@ -56,6 +59,11 @@ export class Slider {
   @Prop() dataMarkers?: string | StepOption[];
 
   /**
+   * Marker values to render for numeric ranges.
+   */
+  @Prop() markerValues?: string | number[];
+
+  /**
    * Data test is the prop to specifically test the component action object.
    */
   @Prop() dataTest?: string = null;
@@ -67,6 +75,7 @@ export class Slider {
 
   componentWillLoad() {
     if (this.dataMarkers) {
+      this.areNumericMarkers = false;
       if (typeof this.dataMarkers === 'string') {
         this.internalOptions = JSON.parse(this.dataMarkers);
         this.stepArray = this.internalOptions;
@@ -82,16 +91,85 @@ export class Slider {
       const percent = this.stepArray.length > 1 ? (initialIndex / (this.stepArray.length - 1)) * 100 : 50;
       this.tooltipPosition = this.computeTooltipPosition(percent);
     } else {
-      this.stepArray = this.arrayToSteps(
-        (this.max - this.min) / this.step,
-        Number.isInteger((this.max - this.min) / this.step),
-      ) as StepOption[];
+      this.updateNumericMarkers();
       const min = this.min ?? 0;
       const max = this.max ?? 100;
       const value = this.value ?? min;
       const percent = max !== min ? ((value - min) * 100) / (max - min) : 50;
       this.tooltipPosition = this.computeTooltipPosition(percent);
     }
+  }
+
+  private toStrictNumbers = (values: unknown[]): number[] | null => {
+    const numbers = values.map((value) => {
+      if (typeof value === 'number') return value;
+      if (typeof value !== 'string' || value.trim() === '') return NaN;
+      return Number(value);
+    });
+    return numbers.every(Number.isFinite) ? numbers : null;
+  };
+
+  private warnInvalidMarkerValues = (): void => {
+    // eslint-disable-next-line no-console
+    console.warn('[bds-slider] Invalid marker-values; expected a JSON array of finite numbers.');
+  };
+
+  private parseMarkerValues = (): number[] | null => {
+    if (Array.isArray(this.markerValues)) {
+      const markerValues = this.toStrictNumbers(this.markerValues);
+      if (markerValues === null) this.warnInvalidMarkerValues();
+      return markerValues;
+    }
+
+    if (typeof this.markerValues !== 'string' || this.markerValues.trim() === '') {
+      return null;
+    }
+
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(this.markerValues);
+    } catch {
+      this.warnInvalidMarkerValues();
+      return null;
+    }
+
+    if (!Array.isArray(parsed)) {
+      this.warnInvalidMarkerValues();
+      return null;
+    }
+
+    const markerValues = this.toStrictNumbers(parsed);
+    if (markerValues === null) this.warnInvalidMarkerValues();
+    return markerValues;
+  };
+
+  private updateNumericMarkers = (): void => {
+    const markerValues = this.parseMarkerValues();
+    this.areNumericMarkers = true;
+
+    if (markerValues !== null) {
+      const min = this.min ?? 0;
+      const max = this.max ?? 100;
+      this.stepArray = Array.from(new Set(markerValues.filter((value) => value >= min && value <= max)))
+        .sort((first, second) => first - second)
+        .map((value) => ({ value: (value - min) / (this.step ?? 1), name: String(value) }));
+      return;
+    }
+
+    const min = this.min ?? 0;
+    const max = this.max ?? 100;
+    const step = this.step ?? 1;
+    const numberOfSteps = (max - min) / step;
+    this.stepArray = this.arrayToSteps(numberOfSteps, Number.isInteger(numberOfSteps));
+  };
+
+  @Watch('markerValues')
+  @Watch('min')
+  @Watch('max')
+  @Watch('step')
+  onNumericMarkerOptionsChange(): void {
+    if (this.dataMarkers) return;
+    this.updateNumericMarkers();
   }
 
   componentDidLoad() {
@@ -170,18 +248,31 @@ export class Slider {
     if (this.internalOptions) {
       return this.stepArray[value];
     } else {
-      return this.stepArray.find((item) => parseInt(item.name) === value);
+      const min = this.min ?? 0;
+      const step = this.step ?? 1;
+      return { value: (value - min) / step, name: String(value) };
     }
   };
 
-  private arrayToSteps(value: number, int: boolean): unknown {
+  private arrayToSteps(value: number, int: boolean): StepOption[] {
     const numberToCalc = int ? value + 1 : value;
-    const valueSteps = [];
-    for (let i = 0; i < numberToCalc; i++) {
+    const stepCount = Math.ceil(numberToCalc);
+    const markerInterval = Math.max(1, Math.ceil((stepCount - 1) / (MAX_MARKERS - 1)));
+    const valueSteps: number[] = [];
+    for (let i = 0; i < stepCount; i += markerInterval) {
       valueSteps.push(i);
     }
-    return valueSteps.map((term) => ({ value: term, name: term * this.step + this.min }));
+    if (stepCount > 0 && valueSteps[valueSteps.length - 1] !== stepCount - 1) {
+      valueSteps.push(stepCount - 1);
+    }
+    return valueSteps.map((term) => ({ value: term, name: String(term * (this.step ?? 1) + (this.min ?? 0)) }));
   }
+
+  private markerPosition = (item: StepOption): number => {
+    const min = this.min ?? 0;
+    const max = this.max ?? 100;
+    return max !== min ? ((Number(item.name) - min) * 100) / (max - min) : 50;
+  };
 
   render() {
     return (
@@ -201,7 +292,24 @@ export class Slider {
         <div class="track-bg">
           {this.markers &&
             this.stepArray.map((item, index) => (
-              <div key={index} class={{ step: true, 'step--first': index === 0, 'step--last': index === this.stepArray.length - 1 }}>
+              <div
+                key={index}
+                class={{
+                  step: true,
+                  'step--first': index === 0,
+                  'step--last': index === this.stepArray.length - 1,
+                  'step--positioned': this.areNumericMarkers,
+                  'step--range-min':
+                    this.areNumericMarkers &&
+                    (this.max ?? 100) !== (this.min ?? 0) &&
+                    Number(item.name) === (this.min ?? 0),
+                  'step--range-max':
+                    this.areNumericMarkers &&
+                    (this.max ?? 100) !== (this.min ?? 0) &&
+                    Number(item.name) === (this.max ?? 100),
+                }}
+                style={this.areNumericMarkers ? { left: `${this.markerPosition(item)}%` } : undefined}
+              >
                 {this.label && <bds-typo class="label-step" variant="fs-10">{`${item.name}`}</bds-typo>}
               </div>
             ))}

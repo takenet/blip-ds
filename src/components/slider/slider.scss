@@ -75,10 +75,22 @@
       margin-top: 1rem;
       white-space: nowrap;
     }
-    &.step--first {
+    &.step--first:not(.step--positioned),
+    &.step--range-min {
       justify-content: flex-start;
     }
-    &.step--last {
+    &.step--positioned {
+      position: absolute;
+      transform: translateX(-50%);
+      &.step--range-min {
+        transform: none;
+      }
+      &.step--range-max {
+        transform: translateX(-100%);
+      }
+    }
+    &.step--last:not(.step--positioned),
+    &.step--range-max {
       & .label-step {
         position: absolute;
         right: 0;

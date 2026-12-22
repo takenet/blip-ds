@@ -27,6 +27,7 @@ export const Properties = (args) => {
         label={args.label}
         type={args.type}
         data-markers={args.dataMarkers}
+        marker-values={args.markerValues}
       ></bds-slider>
     </bds-grid>
   );
@@ -41,6 +42,7 @@ Properties.args = {
   label: false,
   type: 'fill',
   dataMarkers: '',
+  markerValues: '',
 };
 
 Properties.argTypes = {
@@ -96,6 +98,13 @@ Properties.argTypes = {
     },
     control: 'text',
   },
+  markerValues: {
+    description: 'Numeric values to display as markers, e.g. [1, 500000].',
+    table: {
+      defaultValue: { summary: 'vazio' },
+    },
+    control: 'text',
+  },
 };
 
 export const WithCustomTooltip = () => (
@@ -108,11 +117,17 @@ export const WithCustomTooltip = () => (
   </bds-grid>
 );
 
+export const WithCustomMarkers = () => (
+  <bds-grid padding="t-6" xxs={12}>
+    <bds-slider min={0} max={100} step={10} markers label marker-values="[1, 100]"></bds-slider>
+  </bds-grid>
+);
+
 export const Events = () => {
   useEffect(() => {
     const slider = document.getElementById('slider');
-    slider.addEventListener('bdsChange', (obj) => {
-      console.log('Evento Change funcionando: ', obj);
+    slider.addEventListener('bdsChange', (event) => {
+      console.log('Evento Change funcionando: ', Number(event.detail.name));
     });
   });
   return (

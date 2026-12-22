@@ -20,7 +20,11 @@ O componente Slider permite que os usuários ajustem valores dentro de um interv
 
 As propriedades a seguir são compartilhadas pelo componente Slider.
 
-<Controls />
+<Controls of={SliderStories.Properties} />
+
+<br></br>
+
+Em intervalos numéricos grandes, o componente exibe no máximo 100 marcadores distribuídos pelo intervalo. Para escolher marcadores específicos, informe seus valores em `marker-values`, por exemplo: `[1, 500000]`.
 
 <br></br>
 
@@ -44,6 +48,7 @@ Alguns exemplos de eventos do componente Slider.
   </tbody>
 </table>
 
+Na v2, `event.detail.name` era emitido como `number` em runtime; agora é `string` (por exemplo, `"500000"`) para corresponder ao tipo `StepOption`. Para obter o valor numérico, use `Number(event.detail.name)`; `event.detail.value` representa o índice do passo.
 
 <Source of={SliderStories.Events} />
 
