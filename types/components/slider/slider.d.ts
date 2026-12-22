@@ -4,6 +4,7 @@ export declare class Slider {
   private inputSlide?;
   private bdsTooltip?;
   private progressBar?;
+  private areNumericMarkers;
   stepArray?: StepOption[];
   internalOptions?: StepOption[];
   inputValue?: string;
@@ -41,6 +42,10 @@ export declare class Slider {
    */
   dataMarkers?: string | StepOption[];
   /**
+   * Marker values to render for numeric ranges.
+   */
+  markerValues?: string | number[];
+  /**
    * Data test is the prop to specifically test the component action object.
    */
   dataTest?: string;
@@ -49,6 +54,11 @@ export declare class Slider {
    */
   bdsChange?: EventEmitter;
   componentWillLoad(): void;
+  private toStrictNumbers;
+  private warnInvalidMarkerValues;
+  private parseMarkerValues;
+  private updateNumericMarkers;
+  onNumericMarkerOptionsChange(): void;
   componentDidLoad(): void;
   componentDidRender(): void;
   componentDidUpdate(): void;
@@ -63,5 +73,6 @@ export declare class Slider {
   private onInputMouseLeave;
   private emiterChange;
   private arrayToSteps;
+  private markerPosition;
   render(): any;
 }
