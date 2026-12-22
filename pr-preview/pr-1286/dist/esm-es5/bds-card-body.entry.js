@@ -1,1 +1,0 @@
-import{r as registerInstance,h}from"./index-DUwG7Zwx.js";var CardBody=/** @class */function(){function d(d){registerInstance(this,d)}d.prototype.render=function(){return h("bds-grid",{key:"b1e1fa7b4584525106d606b0de63d6a99624259e"},h("slot",{key:"fad49c03523c744273d6da874403d121173fe43b"}))};return d}();export{CardBody as bds_card_body};
