@@ -1,0 +1,1 @@
+import{B as s,d as o}from"./p-CksGPtbI.js";const t=s,p=o;export{t as BdsBadge,p as defineCustomElement}
