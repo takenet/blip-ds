@@ -126,8 +126,8 @@ export const WithCustomMarkers = () => (
 export const Events = () => {
   useEffect(() => {
     const slider = document.getElementById('slider');
-    slider.addEventListener('bdsChange', (obj) => {
-      console.log('Evento Change funcionando: ', obj);
+    slider.addEventListener('bdsChange', (event) => {
+      console.log('Evento Change funcionando: ', Number(event.detail.name));
     });
   });
   return (

@@ -141,7 +141,7 @@ describe('bds-slider', () => {
       expect(page.rootInstance.parseMarkerValues()).toBeNull();
       expect(consoleWarn).toHaveBeenCalled();
       expect(page.rootInstance.stepArray.length).toBeGreaterThan(0);
-      expect(page.root.shadowRoot.querySelector('.step')).not.toHaveClass('step--custom');
+      expect(page.root.shadowRoot.querySelector('.step')).toHaveClass('step--positioned');
     } finally {
       consoleWarn.mockRestore();
     }

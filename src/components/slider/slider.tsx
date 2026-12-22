@@ -12,7 +12,6 @@ export class Slider {
   private inputSlide?: HTMLInputElement;
   private bdsTooltip?: HTMLBdsTooltipElement;
   private progressBar?: HTMLElement;
-  private hasCustomMarkerValues = false;
   private areNumericMarkers = false;
 
   @State() stepArray?: StepOption[];
@@ -77,7 +76,6 @@ export class Slider {
   componentWillLoad() {
     if (this.dataMarkers) {
       this.areNumericMarkers = false;
-      this.hasCustomMarkerValues = false;
       if (typeof this.dataMarkers === 'string') {
         this.internalOptions = JSON.parse(this.dataMarkers);
         this.stepArray = this.internalOptions;
@@ -148,7 +146,6 @@ export class Slider {
   private updateNumericMarkers = (): void => {
     const markerValues = this.parseMarkerValues();
     this.areNumericMarkers = true;
-    this.hasCustomMarkerValues = markerValues !== null;
 
     if (markerValues !== null) {
       const min = this.min ?? 0;
@@ -301,7 +298,6 @@ export class Slider {
                   step: true,
                   'step--first': index === 0,
                   'step--last': index === this.stepArray.length - 1,
-                  'step--custom': this.hasCustomMarkerValues,
                   'step--positioned': this.areNumericMarkers,
                   'step--range-min':
                     this.areNumericMarkers &&

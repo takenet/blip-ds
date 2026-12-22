@@ -48,6 +48,7 @@ Alguns exemplos de eventos do componente Slider.
   </tbody>
 </table>
 
+Na v2, `event.detail.name` era emitido como `number` em runtime; agora é `string` (por exemplo, `"500000"`) para corresponder ao tipo `StepOption`. Para obter o valor numérico, use `Number(event.detail.name)`; `event.detail.value` representa o índice do passo.
 
 <Source of={SliderStories.Events} />
 
