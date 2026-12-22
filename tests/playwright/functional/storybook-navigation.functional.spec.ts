@@ -2,6 +2,10 @@ import { expect, test } from '@playwright/test';
 
 test('follows the proposed information architecture and keeps deprecated BDS sections accessible', async ({ page }) => {
   await page.goto('/?path=/docs/welcome--welcome');
+  await page.addLocatorHandler(
+    page.getByText("Learn what's new in Storybook", { exact: true }),
+    async () => page.getByRole('button', { name: 'Dismiss notification' }).click()
+  );
 
   const sidebar = page.getByRole('navigation', { name: 'Stories' });
   const sections = sidebar.locator('[data-action="collapse-root"]');
