@@ -139,6 +139,8 @@ import { UaiGrid as UaiGridElement } from "blip-ds/dist/components/uai-grid.js";
 import { UaiIconBox as UaiIconBoxElement } from "blip-ds/dist/components/uai-icon-box.js";
 import { UaiIconButton as UaiIconButtonElement } from "blip-ds/dist/components/uai-icon-button.js";
 import { UaiIcon as UaiIconElement } from "blip-ds/dist/components/uai-icon.js";
+import { UaiIllustration as UaiIllustrationElement } from "blip-ds/dist/components/uai-illustration.js";
+import { UaiImage as UaiImageElement } from "blip-ds/dist/components/uai-image.js";
 import { UaiInputChips as UaiInputChipsElement } from "blip-ds/dist/components/uai-input-chips.js";
 import { UaiInputDate as UaiInputDateElement } from "blip-ds/dist/components/uai-input-date.js";
 import { UaiInputEditable as UaiInputEditableElement } from "blip-ds/dist/components/uai-input-editable.js";
@@ -859,6 +861,10 @@ export type UaiIconButtonEvents = {
     onUaiClick: EventName<UaiIconButtonCustomEvent<MouseEvent>>;
 };
 export declare const UaiIconButton: StencilReactComponent<UaiIconButtonElement, UaiIconButtonEvents, Components.UaiIconButton>;
+export type UaiIllustrationEvents = NonNullable<unknown>;
+export declare const UaiIllustration: StencilReactComponent<UaiIllustrationElement, UaiIllustrationEvents, Components.UaiIllustration>;
+export type UaiImageEvents = NonNullable<unknown>;
+export declare const UaiImage: StencilReactComponent<UaiImageElement, UaiImageEvents, Components.UaiImage>;
 export type UaiInputEvents = {
     onUaiChange: EventName<UaiInputCustomEvent<{
         value: string;

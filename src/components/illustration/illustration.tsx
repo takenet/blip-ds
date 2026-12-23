@@ -2,6 +2,9 @@ import { Component, h, Host, Prop, State, Watch } from '@stencil/core';
 import { IllustrationType } from './illustration-interface';
 import { getAssetUrl } from '../../utils/asset-loader';
 
+/**
+ * @deprecated Use `uai-illustration` instead.
+ */
 @Component({
   tag: 'bds-illustration',
   assetsDirs: ['svg'],

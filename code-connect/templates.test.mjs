@@ -18,6 +18,8 @@ const checkboxSource = readFileSync(new URL('./uai-checkbox.figma.ts', import.me
 const radioSource = readFileSync(new URL('./uai-radio.figma.ts', import.meta.url), 'utf8');
 const switchSource = readFileSync(new URL('./uai-switch.figma.ts', import.meta.url), 'utf8');
 const sliderSource = readFileSync(new URL('./uai-slider.figma.ts', import.meta.url), 'utf8');
+const illustrationSource = readFileSync(new URL('./uai-illustration.figma.ts', import.meta.url), 'utf8');
+const imageSource = readFileSync(new URL('./uai-image.figma.ts', import.meta.url), 'utf8');
 
 const evaluate = (source, properties = {}, swaps = {}, instances = {}) => {
   const figma = {
@@ -1205,4 +1207,31 @@ test('slider covers every type and state with valid React', () => {
       assert.ok(sl.example.includes('showHeader'));
       assert.ok(sl.example.includes('headerLabel={"Temperatura"}'));
     }
+});
+
+test('illustration covers every Figma type and name with valid React', () => {
+  const cases = [
+    ['default', 'air-ballon', 'air-ballon'],
+    ['empty-states', 'image-not-found', 'image-not-found'],
+    ['empty-states', 'broken-image', 'broken-image'],
+    ['screens', 'dashboard', 'dashboard'],
+    ['spots', 'air-ballon', 'air-ballon'],
+    ['brand', 'blip-academy', 'blip-academy-blue-black'],
+  ];
+  for (const [type, name, expectedName] of cases) {
+    const ill = evaluate(illustrationSource, { type, name });
+    assertJsx(ill.example);
+    assert.equal(ill.id, 'uai-illustration');
+    assert.equal(ill.example.includes(`type="${type}"`), type !== 'default');
+    assert.ok(ill.example.includes(`name="${expectedName}"`));
+  }
+});
+
+test('image covers every Figma state with valid React', () => {
+  for (const state of ['default', 'loading', 'empty', 'error']) {
+    const img = evaluate(imageSource, { state });
+    assertJsx(img.example);
+    assert.equal(img.id, 'uai-image');
+    assert.equal(img.example.includes('src='), state !== 'empty');
+  }
 });
