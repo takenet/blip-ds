@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { UaiButton, UaiPageHeader, UaiThemeProvider, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-page-header.mdx';
 
 export default {
@@ -7,14 +8,11 @@ export default {
   title: 'Components/Layout/Page Header',
   component: UaiPageHeader,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme()],
 };
 
 const items = [

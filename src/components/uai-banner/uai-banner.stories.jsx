@@ -1,5 +1,6 @@
 import React from 'react';
-import { UaiBanner, UaiButton, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiBanner, UaiButton } from '../../../blip-ds-react/dist/components';
+import { withUaiTheme } from '../../../.storybook/uai-decorators';
 import DocumentationTemplate from './uai-banner.mdx';
 
 export default {
@@ -7,14 +8,11 @@ export default {
   title: 'Components/Feedback/Banner',
   component: UaiBanner,
   tags: ['autodocs'],
-  parameters: { docs: { page: DocumentationTemplate } },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
+  parameters: {
+    layout: 'padded',
+    docs: { page: DocumentationTemplate },
+  },
+  decorators: [withUaiTheme()],
 };
 
 const column = { display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)' };
