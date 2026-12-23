@@ -1,7 +1,26 @@
 import { Canvas, Meta, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as InputPhoneNumberStories from './input-phone-number.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 # InputPhoneNumber
+
+<Localized locale="en">
+
+> **Deprecated:** use `<uai-input-phone>` in new UAI experiences. `bds-input-phone-number` and its props and events remain supported for existing consumers.
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=12313-424557&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets Form](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-form--vis%C3%A3o-geral)
+
+<br></br>
+
+## Structure
+
+Inputs are used for users to enter and edit phone numbers.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Deprecado:** use `<uai-input-phone>` em novas experiências UAI. `bds-input-phone-number` e seus props e eventos continuam suportados para consumidores existentes.
 
@@ -15,13 +34,107 @@ import * as InputPhoneNumberStories from './input-phone-number.stories';
 
 Os inputs são usados para que os usuários insiram e editem números de telefones.
 
+</Localized>
+
+<Localized locale="es">
+
+> **Deprecado:** usa `<uai-input-phone>` en nuevas experiencias UAI. `bds-input-phone-number` y sus props y eventos siguen siendo compatibles para los consumidores existentes.
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=12313-424557&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets Form](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-form--vis%C3%A3o-geral)
+
+<br></br>
+
+## Estructura
+
+Los inputs se utilizan para que los usuarios ingresen y editen números de teléfono.
+
+</Localized>
+
 <Canvas of={InputPhoneNumberStories.Properties}></Canvas>
 
 <Meta isTemplate />
 
+<Localized locale="en">
+
+The following properties are shared by InputPhoneNumber.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As seguintes propriedades são compartilhadas pelo InputPhoneNumber.
 
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por InputPhoneNumber.
+
+</Localized>
+
 <Controls />
+
+<Localized locale="en">
+
+Inputs with country code
+We use this input style to make selecting a phone number easier within the platform, in areas that receive this type of content such as the account area or WhatsApp message templates.
+
+## Component specifications:
+
+• When selecting a country, the dialing code with "+" is inserted into the input.
+
+• Accept numeric characters only.
+
+• Allow setting the component as required.
+
+• Brazil flag by default.
+
+• Once the country is selected, the code is not editable.
+
+<br></br>
+
+## Events
+
+Some examples of InputPhoneNumber events.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsBlur</td>
+      <td>Emits when the select loses focus.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsCancel</td>
+      <td>Emits when the selection is canceled.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsFocus</td>
+      <td>Emits when the select receives focus.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsPhoneNumberChange</td>
+      <td>Emits when the value changes.</td>
+      <td>CustomEvent&lt;SelectChangeEventDetail&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Inputs com código de região
 Utilizamos esse estilo de input para facilitar a seleção de número de telefone dentro da plataforma, em áreas que podem receber esse tipo de conteúdo como nossa área de account ou nos templates de mensagem do WhatsApp.
 
@@ -42,6 +155,7 @@ Utilizamos esse estilo de input para facilitar a seleção de número de telefon
 ## Eventos
 
 Alguns exemplos de Eventos do InputPhoneNumber.
+
 <table border="1">
   <thead>
     <tr>
@@ -74,11 +188,85 @@ Alguns exemplos de Eventos do InputPhoneNumber.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+Inputs con código de país
+Utilizamos este estilo de input para facilitar la selección de números de teléfono dentro de la plataforma, en áreas que pueden recibir este tipo de contenido como nuestra área de cuenta o las plantillas de mensajes de WhatsApp.
+
+## Especificaciones del componente:
+
+• Al seleccionar el país, el código con "+" se inserta en el input.
+
+• Aceptar únicamente caracteres numéricos.
+
+• Permitir definir el componente como required.
+
+• Bandera de Brasil por defecto.
+
+• Una vez seleccionado el país, el código no será editable.
+
+<br></br>
+
+## Eventos
+
+Algunos ejemplos de eventos de InputPhoneNumber.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsBlur</td>
+      <td>Se emite cuando el select pierde el foco.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsCancel</td>
+      <td>Se emite cuando se cancela la selección.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsFocus</td>
+      <td>Se emite cuando el select recibe el foco.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsPhoneNumberChange</td>
+      <td>Se emite cuando cambia el valor.</td>
+      <td>CustomEvent&lt;SelectChangeEventDetail&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
 
 <Source of={InputPhoneNumberStories.Events} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={InputPhoneNumberStories.FrameworkReact} />

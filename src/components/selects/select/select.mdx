@@ -1,18 +1,59 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../../.storybook/Localization';
 import * as SelectStories from './select.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
 
 # Select
 
+<Localized locale="en">
+
+> **UAI Migration:** use `uai-select` in new developments. The legacy component remains available with no runtime changes. See [Components/Selection/Select](?path=/docs/uai-components-select--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=854-11505&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 > **Migração UAI:** use `uai-select` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Selection/Select](?path=/docs/uai-components-select--visão-geral).
 
 [Design e Acessibilidade](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=854-11505&t=TyXNmrAZbhl7DmWw-1)
 
+</Localized>
+
+<Localized locale="es">
+
+> **Migración UAI:** usa `uai-select` en nuevos desarrollos. El componente heredado sigue disponible sin cambios en tiempo de ejecución. Consulta [Components/Selection/Select](?path=/docs/uai-components-select--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=854-11505&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Overview
+
+The Select component allows users to make selections from a set of options.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão Geral
 
 O componente Select permite que os usuários façam seleções em um conjunto de opções.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+El componente Select permite a los usuarios realizar selecciones de un conjunto de opciones.
+
+</Localized>
 
 <Canvas of={SelectStories.Properties}></Canvas>
 
@@ -20,11 +61,141 @@ O componente Select permite que os usuários façam seleções em um conjunto de
 
 <br></br>
 
+<Localized locale="en">
+
+The following properties are shared by the Select component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As propriedades a seguir são compartilhadas pelo componente Select.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por el componente Select.
+
+</Localized>
 
 <Controls />
 
 <br></br>
+
+<Localized locale="en">
+
+## Properties of `bds-select-option`
+
+The following properties are shared by `bds-select-option`.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Description</th>
+      <th>Type</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bulk-option</td>
+      <td>Adds a quantitative description of an option's value. Located on the right side of the component.</td>
+      <td>string</td>
+      <td>empty</td>
+    </tr>
+    <tr>
+      <td>selected</td>
+      <td>The text value of the option.</td>
+      <td>"true" | "false"</td>
+      <td>"false"</td>
+    </tr>
+    <tr>
+      <td>disabled</td>
+      <td>If true, the user cannot interact with the option.</td>
+      <td>"true" | "false"</td>
+      <td>"false"</td>
+    </tr>
+    <tr>
+      <td>slot-align</td>
+      <td>Alignment of the option's contents.</td>
+      <td>"baseline" | "center" | "flex-end" | "flex-start" | "end" | "start"</td>
+      <td>"center"</td>
+    </tr>
+    <tr>
+      <td>invisible</td>
+      <td>Used to hide the option.</td>
+      <td>"true" | "false"</td>
+      <td>"false"</td>
+    </tr>
+    <tr>
+      <td>status</td>
+      <td>Text displayed right-aligned in the option.</td>
+      <td>string</td>
+      <td>empty</td>
+    </tr>
+    <tr>
+      <td>title-text</td>
+      <td>A title displayed in the input.</td>
+      <td>string</td>
+      <td>empty</td>
+    </tr>
+    <tr>
+      <td>value</td>
+      <td>Prop to pass the value of the select.</td>
+      <td>string</td>
+      <td>empty</td>
+    </tr>
+  </tbody>
+</table>
+
+<br></br>
+
+## Events
+
+Some examples of Select events.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>optionSelected</td>
+      <td>Emits the event that initially selects an option.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsBlur</td>
+      <td>Emits an event when the select loses focus.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsCancel</td>
+      <td>Emits an event when the selection is canceled.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsChange</td>
+      <td>Emits an event when the value changes.</td>
+      <td>CustomEvent&lt;SelectChangeEventDetail&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsFocus</td>
+      <td>Emits an event when the select receives focus.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Propriedades do bds-select-option
 
@@ -92,9 +263,11 @@ As seguintes as propriedades que são compartilhadas por bds-select-option.
 </table>
 
 <br></br>
+
 ## Eventos
 
 Alguns exemplos de eventos do Select.
+
 <table border="1">
   <thead>
     <tr>
@@ -132,11 +305,140 @@ Alguns exemplos de eventos do Select.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Propiedades de `bds-select-option`
+
+Las siguientes propiedades son compartidas por `bds-select-option`.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Propiedad</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+      <th>Predeterminado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bulk-option</td>
+      <td>Agrega una descripción cuantitativa del valor de una opción. Ubicada en el lado derecho del componente.</td>
+      <td>string</td>
+      <td>vacío</td>
+    </tr>
+    <tr>
+      <td>selected</td>
+      <td>El valor de texto de la opción.</td>
+      <td>"true" | "false"</td>
+      <td>"false"</td>
+    </tr>
+    <tr>
+      <td>disabled</td>
+      <td>Si es verdadero, el usuario no podrá interactuar con la opción.</td>
+      <td>"true" | "false"</td>
+      <td>"false"</td>
+    </tr>
+    <tr>
+      <td>slot-align</td>
+      <td>Alineación del contenido de las opciones.</td>
+      <td>"baseline" | "center" | "flex-end" | "flex-start" | "end" | "start"</td>
+      <td>"center"</td>
+    </tr>
+    <tr>
+      <td>invisible</td>
+      <td>Se utiliza para ocultar la opción.</td>
+      <td>"true" | "false"</td>
+      <td>"false"</td>
+    </tr>
+    <tr>
+      <td>status</td>
+      <td>Texto que se muestra alineado a la derecha en la opción.</td>
+      <td>string</td>
+      <td>vacío</td>
+    </tr>
+    <tr>
+      <td>title-text</td>
+      <td>Título que se muestra en el input.</td>
+      <td>string</td>
+      <td>vacío</td>
+    </tr>
+    <tr>
+      <td>value</td>
+      <td>Prop para pasar el valor del select.</td>
+      <td>string</td>
+      <td>vacío</td>
+    </tr>
+  </tbody>
+</table>
+
+<br></br>
+
+## Eventos
+
+Algunos ejemplos de eventos de Select.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>optionSelected</td>
+      <td>Emite el evento que selecciona inicialmente una opción.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsBlur</td>
+      <td>Emite un evento cuando el select pierde el foco.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsCancel</td>
+      <td>Emite un evento cuando se cancela la selección.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsChange</td>
+      <td>Emite un evento cuando cambia el valor.</td>
+      <td>CustomEvent&lt;SelectChangeEventDetail&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsFocus</td>
+      <td>Emite un evento cuando el select recibe el foco.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
 
 <Source of={SelectStories.Events} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando no React
+
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
 
 <Source of={SelectStories.FrameworkReact} />

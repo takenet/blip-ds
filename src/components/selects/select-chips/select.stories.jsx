@@ -32,7 +32,7 @@ Properties.args = {
   canAddNew: true,
   newPrefix: 'Create: ',
   chips: '["Millie Bobby"]',
-  placeholder: 'nome completo',
+  placeholder: 'Full name',
   label: '',
   disabled: false,
   danger: false,
@@ -53,25 +53,25 @@ Properties.argTypes = {
   },
   newPrefix: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
   chips: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
   placeholder: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
   label: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
@@ -89,31 +89,31 @@ Properties.argTypes = {
   },
   icon: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
   value: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
   errorMessage: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
   helperMessage: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
   successMessage: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },

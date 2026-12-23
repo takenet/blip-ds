@@ -1,9 +1,24 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as ListStories from './uai-list.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # List
+
+<Localized locale="en">
+
+## Overview
+
+List of `uai-list-item` rows, built from `data` or child elements. Works for simple lists and single selection (`radio`), multiple selection (`checkbox`), or toggle (`switch`). For columnar data, use `uai-table`.
+
+In React, import `UaiList`, `UaiListItem`, `UaiListItemContent`, and `UaiThemeProvider` from `blip-ds-react/dist/components`. As a custom element: `<uai-list type-list="radio" data='[{"value":"01","text":"Opção"}]'></uai-list>`.
+
+## Playground
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
@@ -13,32 +28,138 @@ No React, importe `UaiList`, `UaiListItem`, `UaiListItemContent` e `UaiThemeProv
 
 ## Playground
 
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+Lista de filas `uai-list-item`, armada a partir de `data` o de elementos hijos. Sirve para listas simples y para selección única (`radio`), múltiple (`checkbox`) o encendido/apagado (`switch`). Para datos en columnas, use `uai-table`.
+
+En React, importe `UaiList`, `UaiListItem`, `UaiListItemContent` y `UaiThemeProvider` desde `blip-ds-react/dist/components`. Como custom element: `<uai-list type-list="radio" data='[{"value":"01","text":"Opção"}]'></uai-list>`.
+
+## Playground
+
+</Localized>
+
 <Canvas of={ListStories.Playground} />
 <Controls of={ListStories.Playground} />
+
+<Localized locale="en">
+
+## Usage
+
+Use the same `typeList` across all rows. With `data`, child elements are ignored. Listen to `uaiListRadioChange`, `uaiListCheckboxChange`, or `uaiListSwitchChange` to store the selection; in a `radio` list, `value` reads and sets the selected row.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Como usar
 
 Use o mesmo `typeList` em todas as linhas. Com `data`, os filhos são ignorados. Ouça `uaiListRadioChange`, `uaiListCheckboxChange` ou `uaiListSwitchChange` para guardar a seleção; numa lista `radio`, `value` lê e define a linha selecionada.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Use el mismo `typeList` en todas las filas. Con `data`, se ignoran los hijos. Escuche `uaiListRadioChange`, `uaiListCheckboxChange` o `uaiListSwitchChange` para guardar la selección; en una lista `radio`, `value` lee y define la fila seleccionada.
+
+</Localized>
+
 <Canvas of={ListStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+## Controls
+
+`checkbox` and `radio` are placed on the left; `switch` is placed on the right. With a control, the row is always clickable and the action area does not appear. `radio` stays checked on a second click; `checkbox` and `switch` toggle.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Controles
 
 `checkbox` e `radio` ficam à esquerda; `switch` fica à direita. Com um controle, a linha é sempre clicável e a área de ação não aparece. `radio` fica marcado num segundo clique; `checkbox` e `switch` alternam.
 
+</Localized>
+
+<Localized locale="es">
+
+## Controles
+
+`checkbox` y `radio` se ubican a la izquierda; `switch` a la derecha. Con un control, la fila es siempre clicable y el área de acción no aparece. `radio` permanece marcado en un segundo clic; `checkbox` y `switch` alternan.
+
+</Localized>
+
 <Canvas of={ListStories.TypeLists} />
+
+<Localized locale="en">
+
+## States
+
+`clickable` shows hover (`overlay/hover`) and pressed (`overlay/pressed`) states. `active` highlights the current row with `overlay/selected`, a solid icon, and bold text, independently of `checked`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estados
 
 `clickable` mostra hover (`overlay/hover`) e pressed (`overlay/pressed`). `active` marca a linha atual com `overlay/selected`, ícone sólido e texto em negrito, e independe de `checked`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+`clickable` muestra los estados hover (`overlay/hover`) y pressed (`overlay/pressed`). `active` destaca la fila actual con `overlay/selected`, icono sólido y texto en negrita, e independientemente de `checked`.
+
+</Localized>
+
 <Canvas of={ListStories.States} />
+
+<Localized locale="en">
+
+## Sizes
+
+`size` changes padding: `tall` (`spacing/md`), `standard` (`spacing/xs` × `spacing/md`, default), and `short` (`spacing/xs`). In `tall` and `standard` the title uses `body/lg` regular; in `short` it uses `body/base` medium, more compact. With `active`, the title is bold in all three.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Tamanhos
 
 `size` muda o padding: `tall` (`spacing/md`), `standard` (`spacing/xs` × `spacing/md`, padrão) e `short` (`spacing/xs`). Em `tall` e `standard` o título usa `body/lg` regular; em `short` usa `body/base` medium, mais compacto. Com `active`, o título fica em negrito nos três.
 
+</Localized>
+
+<Localized locale="es">
+
+## Tamaños
+
+`size` cambia el padding: `tall` (`spacing/md`), `standard` (`spacing/xs` × `spacing/md`, predeterminado) y `short` (`spacing/xs`). En `tall` y `standard` el título usa `body/lg` regular; en `short` usa `body/base` medium, más compacto. Con `active`, el título aparece en negrita en los tres.
+
+</Localized>
+
 <Canvas of={ListStories.Sizes} />
+
+<Localized locale="en">
+
+## Long text
+
+`text` and `secondaryText` stay on a single line and truncate with ellipsis when they do not fit, across all three sizes. The full text remains in the DOM for screen readers and in the `title` attribute, which shows the native tooltip. For truncation to take effect, the row needs a width constrained by its container.
+
+The default slot (before the text) only takes space when it has content: when empty, it does not add a `gap` before the text.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Texto longo
 
@@ -46,7 +167,39 @@ Use o mesmo `typeList` em todas as linhas. Com `data`, os filhos são ignorados.
 
 O slot padrão (antes do texto) só ocupa espaço quando tem conteúdo: vazio, ele não soma o `gap` antes do texto.
 
+</Localized>
+
+<Localized locale="es">
+
+## Texto largo
+
+`text` y `secondaryText` se mantienen en una sola línea y terminan con puntos suspensivos cuando no caben, en los tres tamaños. El texto completo permanece en el DOM para el lector de pantalla y en el atributo `title`, que muestra el tooltip nativo. Para que el truncado funcione, la fila necesita un ancho limitado por el contenedor.
+
+El slot predeterminado (antes del texto) solo ocupa espacio cuando tiene contenido: vacío, no agrega un `gap` antes del texto.
+
+</Localized>
+
 <Canvas of={ListStories.LongText} />
+
+<Localized locale="en">
+
+## Parts
+
+| Part | Element | Usage |
+| --- | --- | --- |
+| `item` | Row `div` | Padding, background, border |
+| `text` | Main text `uai-typo` | Title color or width; `::part(text)` |
+| `secondary-text` | Secondary text `uai-typo` | Supporting text color or width; `::part(secondary-text)` |
+
+Prefer props; use parts only for composition adjustments, with UAI tokens.
+
+## Chips and actions
+
+`chips` accepts JSON or an array; chips longer than 30 characters are truncated with "..." and show the full text in a tooltip. `actionsButtons` accepts UAI icon names and only appears when `typeList` is null or `default`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Partes
 
@@ -62,7 +215,76 @@ Prefira as props; use as partes só para ajustes de composição, com tokens UAI
 
 `chips` aceita JSON ou array; chips com mais de 30 caracteres são cortados com "..." e mostram o texto inteiro num tooltip. `actionsButtons` recebe nomes de ícone UAI e só aparece com `typeList` nulo ou `default`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Partes
+
+| Part | Elemento | Uso |
+| --- | --- | --- |
+| `item` | `div` de la fila | padding, fondo, borde |
+| `text` | `uai-typo` del texto principal | color o ancho del título; `::part(text)` |
+| `secondary-text` | `uai-typo` del texto secundario | color o ancho del texto de apoyo; `::part(secondary-text)` |
+
+Prefiera las props; use las partes solo para ajustes de composición, con tokens UAI.
+
+## Chips y acciones
+
+`chips` acepta JSON o un array; los chips con más de 30 caracteres se truncan con "..." y muestran el texto completo en un tooltip. `actionsButtons` recibe nombres de iconos UAI y solo aparece cuando `typeList` es nulo o `default`.
+
+</Localized>
+
 <Canvas of={ListStories.Chips} />
+
+<Localized locale="en">
+
+## Behavior
+
+| Rule | Coverage |
+| --- | --- |
+| Defaults, `data` as JSON or array, children ignored when `data` is set | `uai-list.spec.tsx` |
+| Change events with all checked rows (`checkbox`, `switch`) or the selected row (`radio`) | `uai-list.spec.tsx` |
+| Element order, chip truncation, avatar precedence over icon | `uai-list-item.spec.tsx` |
+| Visible focus, Enter and Space, hover only on clickable rows | `uai-list-item.e2e.ts` |
+| Clicking an action button does not toggle `checked` | `uai-list-item.spec.tsx`, `uai-list-item.e2e.ts` |
+| Primary and secondary text on 1 line with ellipsis across all three sizes, full text in DOM and `title` | `uai-list-item.spec.tsx`, `uai-list-item.e2e.ts` |
+| `body/base` medium title in `short`; `text` and `secondary-text` parts; empty default slot without `gap` | `uai-list-item.spec.tsx`, `uai-list-item.e2e.ts` |
+
+## Accessibility
+
+The list has `role="list"` (`radiogroup` with `radio`) and each row `listitem`. Rows with a control have `role` `checkbox`, `radio`, or `switch` with `aria-checked`; clickable `default` rows have `role="button"`. Interactive rows receive Tab focus, display the `border/ring` ring on `:focus-visible`, and Enter or Space behave like clicking. Internal controls are visual only (`aria-hidden`, `inert`). The background transition uses `duration/fast` and is disabled with `prefers-reduced-motion: reduce`. There is no `disabled`, just like `bds-list`.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Row | `spacing/md`, `spacing/xs`, `radius/none`, `radius/md`, `content/primary`, `font-family/sans` |
+| States | `overlay/hover`, `overlay/pressed`, `overlay/selected`, `border/ring`, `border-width/thick` |
+| Text | `body/lg`, `body/base`, `font-weight/medium`, `caption`, `content/secondary` |
+| Provisional chip | `surface/muted`, `border/default`, `border-width/default`, `radius/full`, `sizing/lg` |
+
+## Migration from `bds-list`
+
+Props, defaults, and `Data` format remain the same; events replace the `bds` prefix with `uai`.
+
+| `bds-list` / `bds-list-item` | `uai-list` / `uai-list-item` |
+| --- | --- |
+| `list.value` becomes the row object when clicking a radio; external `value` does not select | `value` stores the row's `value`; external `value` selects the radio |
+| Null `typeList` on the list clears children's `typeList` | Only overrides when the list specifies `typeList` |
+| Clicking an action button toggles `checked` | Does not toggle; the action event still fires |
+| `bdsChecked` fires on programmatic changes and with `false` on unchecked radios | `uaiChecked` fires only on click, Enter, or Space |
+| Text never grows (`chips.length < 0`) | Text grows when there are no chips and no content or action slots |
+| `bdsClickActionButtom` / `bdsClickActionsButtons` | `uaiClickActionButtom` / `uaiClickActionsButtons` as well as `uaiClickActionButton` / `uaiClickActionsButton`, with the same `detail` |
+| No visible focus, keyboard, ARIA, or reduced motion | Focus ring, Enter and Space, roles and `aria-checked`, transition removed under `reduce` |
+
+## Design
+
+[UaiListItem in UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4754-216) · [UaiList examples](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4767-530).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -106,3 +328,52 @@ Props, padrões e formato de `Data` iguais; os eventos trocam o prefixo `bds` po
 ## Design
 
 [UaiListItem no UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4754-216) · [exemplos de UaiList](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4767-530).
+
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+| Regla | Cobertura |
+| --- | --- |
+| Valores predeterminados, `data` en JSON o array, hijos ignorados con `data` | `uai-list.spec.tsx` |
+| Eventos de cambio con todas las filas marcadas (`checkbox`, `switch`) o la fila seleccionada (`radio`) | `uai-list.spec.tsx` |
+| Orden de los elementos, recorte de chips, prioridad del avatar sobre el icono | `uai-list-item.spec.tsx` |
+| Foco visible, Enter y Espacio, hover solo en filas clicables | `uai-list-item.e2e.ts` |
+| Hacer clic en un botón de acción no alterna `checked` | `uai-list-item.spec.tsx`, `uai-list-item.e2e.ts` |
+| Texto y texto secundario en 1 línea con puntos suspensivos en los tres tamaños, texto completo en el DOM y en `title` | `uai-list-item.spec.tsx`, `uai-list-item.e2e.ts` |
+| Título `body/base` medium en `short`; partes `text` y `secondary-text`; slot predeterminado vacío sin `gap` | `uai-list-item.spec.tsx`, `uai-list-item.e2e.ts` |
+
+## Accesibilidad
+
+La lista tiene `role="list"` (`radiogroup` con `radio`) y cada fila `listitem`. Las filas con control tienen `role` `checkbox`, `radio` o `switch` con `aria-checked`; las filas `default` clicables tienen `role="button"`. Las filas interactivas reciben foco con Tab, muestran el anillo `border/ring` en `:focus-visible`, y Enter o Espacio hacen lo mismo que el clic. Los controles internos son solo visuales (`aria-hidden`, `inert`). La transición de fondo usa `duration/fast` y desaparece con `prefers-reduced-motion: reduce`. No hay `disabled`, igual que en `bds-list`.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Fila | `spacing/md`, `spacing/xs`, `radius/none`, `radius/md`, `content/primary`, `font-family/sans` |
+| Estados | `overlay/hover`, `overlay/pressed`, `overlay/selected`, `border/ring`, `border-width/thick` |
+| Texto | `body/lg`, `body/base`, `font-weight/medium`, `caption`, `content/secondary` |
+| Chip provisional | `surface/muted`, `border/default`, `border-width/default`, `radius/full`, `sizing/lg` |
+
+## Migración desde `bds-list`
+
+Props, valores predeterminados y formato de `Data` iguales; los eventos cambian el prefijo `bds` por `uai`.
+
+| `bds-list` / `bds-list-item` | `uai-list` / `uai-list-item` |
+| --- | --- |
+| `list.value` pasa a ser el objeto de la fila al hacer clic en un radio; `value` externo no selecciona | `value` guarda el `value` de la fila; `value` externo selecciona el radio |
+| `typeList` nulo en la lista borra el `typeList` de los hijos | solo sobrescribe cuando la lista tiene `typeList` |
+| hacer clic en un botón de acción alterna `checked` | no alterna; el evento de acción continúa |
+| `bdsChecked` se dispara en cambios por código y con `false` en radios desmarcados | `uaiChecked` solo por clic, Enter o Espacio |
+| el texto nunca crece (`chips.length < 0`) | el texto crece cuando no hay chips ni slots de contenido o acción |
+| `bdsClickActionButtom` / `bdsClickActionsButtons` | `uaiClickActionButtom` / `uaiClickActionsButtons` y también `uaiClickActionButton` / `uaiClickActionsButton`, con el mismo `detail` |
+| sin foco visible, teclado, ARIA ni movimiento reducido | anillo de foco, Enter y Espacio, roles y `aria-checked`, transición eliminada con `reduce` |
+
+## Diseño
+
+[UaiListItem en UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4754-216) · [ejemplos de UaiList](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4767-530).
+
+</Localized>

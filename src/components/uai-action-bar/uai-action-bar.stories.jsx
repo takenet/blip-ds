@@ -1,6 +1,28 @@
 import React, { useRef, useState } from 'react';
 import { UaiActionBar, UaiCheckbox, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-action-bar.mdx';
+
+const COPY = {
+  en: {
+    requirementText: 'Required fields missing',
+    updatedText: 'Last updated 05/12/2025',
+    primaryLabel: 'Continue',
+    requirementsFilled: 'Required fields filled',
+  },
+  'pt-BR': {
+    requirementText: 'Requisitos necessários',
+    updatedText: 'Última atualização 12/05/2025',
+    primaryLabel: 'Avançar',
+    requirementsFilled: 'Requisitos obrigatórios preenchidos',
+  },
+  es: {
+    requirementText: 'Requisitos necesarios',
+    updatedText: 'Última actualización 12/05/2025',
+    primaryLabel: 'Continuar',
+    requirementsFilled: 'Requisitos obligatorios completados',
+  },
+};
 
 export default {
   id: 'uai-components-actionbar',
@@ -22,14 +44,14 @@ export const Playground = (args) => <UaiActionBar {...args} />;
 Playground.args = {
   position: 'docked',
   showCancel: true,
-  cancelLabel: 'Cancelar',
-  requirementText: 'Requisitos necessários',
-  updatedText: 'Última atualização 12/05/2025',
+  cancelLabel: 'Cancel',
+  requirementText: 'Required fields missing',
+  updatedText: 'Last updated 05/12/2025',
   saving: true,
-  savingText: 'Salvando alterações',
+  savingText: 'Saving changes',
   showSecondaryAction: true,
-  secondaryLabel: 'Voltar',
-  primaryLabel: 'Avançar',
+  secondaryLabel: 'Back',
+  primaryLabel: 'Continue',
   primaryDisabled: false,
 };
 
@@ -41,49 +63,53 @@ Playground.argTypes = {
 };
 
 export const ValidationShake = () => {
+  const locale = useStorybookLocale();
   const actionBarRef = useRef(null);
   const [ready, setReady] = useState(false);
-  const [requirementText, setRequirementText] = useState(null);
+  const [showRequirement, setShowRequirement] = useState(false);
 
   const handlePrimaryAction = () => {
     if (!ready) {
-      setRequirementText('Requisitos necessários');
+      setShowRequirement(true);
       actionBarRef.current?.shake();
       return;
     }
-    setRequirementText(null);
+    setShowRequirement(false);
   };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)' }}>
       <UaiCheckbox
-        label="Requisitos obrigatórios preenchidos"
+        label={translate(COPY, 'requirementsFilled', locale)}
         checked={ready}
         onUaiChange={(event) => {
           const isChecked = Boolean(event.detail?.checked);
           setReady(isChecked);
-          if (isChecked) setRequirementText(null);
+          if (isChecked) setShowRequirement(false);
         }}
       />
       <UaiActionBar
         ref={actionBarRef}
         position="docked"
-        requirementText={requirementText}
-        primaryLabel="Avançar"
+        requirementText={showRequirement ? translate(COPY, 'requirementText', locale) : null}
+        primaryLabel={translate(COPY, 'primaryLabel', locale)}
         onUaiPrimaryAction={handlePrimaryAction}
       />
     </div>
   );
 };
 
-export const States = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-xl)' }}>
-    <UaiActionBar
-      position="docked"
-      requirementText="Requisitos necessários"
-      updatedText="Última atualização 12/05/2025"
-      saving
-    />
-    <UaiActionBar position="docked" requirementText="Requisitos necessários" />
-  </div>
-);
+export const States = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-xl)' }}>
+      <UaiActionBar
+        position="docked"
+        requirementText={translate(COPY, 'requirementText', locale)}
+        updatedText={translate(COPY, 'updatedText', locale)}
+        saving
+      />
+      <UaiActionBar position="docked" requirementText={translate(COPY, 'requirementText', locale)} />
+    </div>
+  );
+};

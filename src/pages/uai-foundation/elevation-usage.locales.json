@@ -1,0 +1,22 @@
+{
+  "en": {
+    "uai-elevation-1": "Cards and raised surfaces.",
+    "uai-elevation-2": "Dropdowns, popovers, and tooltips.",
+    "uai-elevation-3": "Floating panels above content.",
+    "uai-elevation-dialog": "Modals and dialogs.",
+    "uai-elevation-floating-control": "Small floating controls and chips.",
+    "uai-elevation-tab-active": "Active tab.",
+    "uai-elevation-sidebar-left": "Drawer or sidebar opening from the right (shadow to the left).",
+    "uai-elevation-sidebar-right": "Drawer or sidebar opening from the left (shadow to the right)."
+  },
+  "es": {
+    "uai-elevation-1": "Tarjetas y superficies elevadas.",
+    "uai-elevation-2": "Menús desplegables, popovers y tooltips.",
+    "uai-elevation-3": "Paneles flotantes sobre el contenido.",
+    "uai-elevation-dialog": "Ventanas modales y diálogos.",
+    "uai-elevation-floating-control": "Controles flotantes pequeños y chips.",
+    "uai-elevation-tab-active": "Pestaña activa.",
+    "uai-elevation-sidebar-left": "Drawer o barra lateral que se abre desde la derecha (sombra hacia la izquierda).",
+    "uai-elevation-sidebar-right": "Drawer o barra lateral que se abre desde la izquierda (sombra hacia la derecha)."
+  }
+}

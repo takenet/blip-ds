@@ -1,9 +1,24 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiEmojiStories from './uai-emoji.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Emoji
+
+<Localized locale="en">
+
+`<uai-emoji>` displays an SVG emoji published in `blip-tokens`. Use it for expressions and reactions; for brands, use `<uai-logo>`, and for interface icons, use `<uai-icon>`.
+
+## Overview
+
+The name selects an asset from the installed manifest. The component preserves the original artwork and does not define a scale: apply width to the host; the SVG scales to that width while preserving the intrinsic `viewBox` aspect ratio.
+
+The component does not depend on the icon font. In React, import the wrapper and the theme provider:
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 `<uai-emoji>` exibe um emoji SVG publicado em `blip-tokens`. Use-o para expressões e reações; para marcas, use `<uai-logo>`, e para ícones de interface, use `<uai-icon>`.
 
@@ -13,6 +28,20 @@ O nome seleciona um asset do manifesto instalado. O componente preserva a aparê
 
 O componente não depende da fonte de ícones. Em React, importe o wrapper e o provider de tema:
 
+</Localized>
+
+<Localized locale="es">
+
+`<uai-emoji>` muestra un emoji SVG publicado en `blip-tokens`. Úsalo para expresiones y reacciones; para marcas, usa `<uai-logo>`, y para íconos de interfaz, usa `<uai-icon>`.
+
+## Visión general
+
+El nombre selecciona un asset del manifiesto instalado. El componente preserva la apariencia original y no define una escala: aplica el ancho al host; el SVG acompaña ese ancho y mantiene la relación de aspecto intrínseca del `viewBox`.
+
+El componente no depende de la fuente de íconos. En React, importa el wrapper y el proveedor de tema:
+
+</Localized>
+
 ```jsx
 import { UaiEmoji, UaiThemeProvider } from 'blip-ds-react/dist/components';
 
@@ -21,7 +50,23 @@ import { UaiEmoji, UaiThemeProvider } from 'blip-ds-react/dist/components';
 </UaiThemeProvider>;
 ```
 
+<Localized locale="en">
+
+In HTML, use the custom element:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Em HTML, use o custom element:
+
+</Localized>
+
+<Localized locale="es">
+
+En HTML, usa el custom element:
+
+</Localized>
 
 ```html
 <uai-emoji name="smiling-face" aria-label="Sorrindo" style="width: var(--uai-sizing-5xl)"></uai-emoji>
@@ -32,6 +77,29 @@ Em HTML, use o custom element:
 <Canvas of={UaiEmojiStories.Playground} />
 
 <Controls of={UaiEmojiStories.Playground} />
+
+<Localized locale="en">
+
+## How to use
+
+- `name` is the manifest name without the `asset-emoji-` prefix; for example, `asset-emoji-smiling-face` corresponds to `name="smiling-face"`.
+- `ariaLabel` in the React wrapper maps to the HTML `aria-label` attribute.
+- `dataTest` is meant for testing and is forwarded as `data-test` to the SVG.
+- There is no `size` prop. Set dimensions on the host via `style` or CSS; for example, `style={{ width: 'var(--uai-sizing-5xl)' }}` in React.
+- React examples use the generated `UaiEmoji` wrapper. Outside React, use `<uai-emoji>`.
+
+## Behavior
+
+| Situation | Behavior |
+| --- | --- |
+| Known `name` | Loads the original SVG for the `asset-emoji-<name>` key in the versioned manifest. |
+| Unknown `name` | Renders no broken image and does not break the screen; logs a one-time warning for that name. |
+| Host width changed | The SVG matches the width and preserves the `viewBox` aspect ratio. |
+| `name` changed | The asset updates to the new name. |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Como usar
 
@@ -50,7 +118,43 @@ Em HTML, use o custom element:
 | Largura do host alterada | O SVG acompanha a largura e mantém a razão de aspecto do `viewBox`. |
 | `name` alterado | O asset é atualizado para o novo nome. |
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+- `name` es el nombre del manifiesto sin el prefijo `asset-emoji-`; por ejemplo, `asset-emoji-smiling-face` corresponde a `name="smiling-face"`.
+- `ariaLabel` en el wrapper de React corresponde al atributo HTML `aria-label`.
+- `dataTest` está destinado a pruebas y se reenvía como `data-test` al SVG.
+- No existe prop `size`. Define la dimensión en el host con `style` o CSS; por ejemplo, `style={{ width: 'var(--uai-sizing-5xl)' }}` en React.
+- Los ejemplos de React usan el wrapper generado `UaiEmoji`. Fuera de React, usa `<uai-emoji>`.
+
+## Comportamiento
+
+| Situación | Comportamiento |
+| --- | --- |
+| `name` conocido | Carga el SVG original de la clave `asset-emoji-<name>` en el manifiesto versionado. |
+| `name` desconocido | No renderiza una imagen rota ni interrumpe la pantalla; emite una advertencia una sola vez para ese nombre. |
+| Cambio de ancho del host | El SVG acompaña el ancho y mantiene la relación de aspecto del `viewBox`. |
+| Cambio de `name` | El asset se actualiza al nuevo nombre. |
+
+</Localized>
+
 <Canvas of={UaiEmojiStories.Dimensions} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- With `ariaLabel`/`aria-label`, the host exposes `role="img"` and the provided name.
+- Without a label, the emoji is decorative and hidden from assistive technologies via `aria-hidden="true"`.
+- The component is non-interactive, does not receive focus, and must not replace the accessible name of a button or link.
+- If adjacent text already describes the expression, leave the emoji decorative to avoid duplicate announcements.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
@@ -59,7 +163,32 @@ Em HTML, use o custom element:
 - O componente não é interativo, não recebe foco e não deve ser usado como substituto do nome acessível de um botão ou link.
 - Se a expressão já estiver descrita por texto adjacente, deixe o emoji decorativo para evitar anúncio duplicado.
 
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- Con `ariaLabel`/`aria-label`, el host expone `role="img"` y el nombre proporcionado.
+- Sin etiqueta, el emoji es decorativo y permanece oculto para tecnologías asistivas mediante `aria-hidden="true"`.
+- El componente no es interactivo, no recibe foco y no debe usarse como sustituto del nombre accesible de un botón o enlace.
+- Si el texto adyacente ya describe la expresión, deja el emoji como decorativo para evitar anuncios duplicados.
+
+</Localized>
+
 <Canvas of={UaiEmojiStories.Accessibility} />
+
+<Localized locale="en">
+
+## Tokens and origin
+
+The component does not apply color, spacing, or size tokens to the artwork. Width belongs to the host styling and the SVG preserves its original appearance and proportions. Names come from `src/utils/asset-config.json`, generated from the `blip-tokens@2.4.1` manifest; the loader resolves SVGs from the installed version's CDN.
+
+The catalog automatically derives all `asset-emoji-*` keys from the installed manifest (36 emojis). Assets are images rather than individual component nodes in Figma; therefore, there is no per-asset Code Connect mapping.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Tokens e origem
 
@@ -67,7 +196,37 @@ O componente não aplica tokens de cor, espaçamento ou tamanho ao artwork. A la
 
 O catálogo deriva automaticamente todas as chaves `asset-emoji-*` do manifesto instalado (36 emojis). Os assets são imagens, não nós de componente individual no Figma; por isso, não há Code Connect por asset.
 
+</Localized>
+
+<Localized locale="es">
+
+## Tokens y origen
+
+El componente no aplica tokens de color, espaciado o tamaño al arte. El ancho pertenece al estilo del host y el SVG mantiene su apariencia y proporciones originales. Los nombres provienen de `src/utils/asset-config.json`, generado a partir del manifiesto de `blip-tokens@2.4.1`; el cargador resuelve los SVG en el CDN de la versión instalada.
+
+El catálogo deriva automáticamente todas las claves `asset-emoji-*` del manifiesto instalado (36 emojis). Los assets son imágenes, no nodos de componente individuales en Figma; por eso, no existe Code Connect por asset.
+
+</Localized>
+
 <Canvas of={UaiEmojiStories.Catalog} />
+
+<Localized locale="en">
+
+## Migration from `bds-icon`
+
+| `BdsIcon` | `UaiEmoji` |
+| --- | --- |
+| `type="emoji"` and `name="smiling-face"` | `<UaiEmoji name="smiling-face" />` |
+| `size` | Remove the prop and set width on the host via CSS/style. |
+| `ariaLabel` | Keep as `ariaLabel` in React or `aria-label` on the custom element. |
+| `dataTest` | Keep as `dataTest` in React or `data-test` on the custom element. |
+| `src`, `icon`, `lazy`, `theme`, `color` | Not applicable; the asset is selected by `name` and keeps its original appearance. |
+
+`bds-icon` remains supported. For new experiences, use the dedicated tag for the asset family.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Migração do `bds-icon`
 
@@ -80,3 +239,21 @@ O catálogo deriva automaticamente todas as chaves `asset-emoji-*` do manifesto 
 | `src`, `icon`, `lazy`, `theme`, `color` | Não aplicável; o asset é escolhido pelo `name` e mantém a aparência de origem. |
 
 `bds-icon` continua suportado. Para experiências novas, use a tag específica da família de asset.
+
+</Localized>
+
+<Localized locale="es">
+
+## Migración desde `bds-icon`
+
+| `BdsIcon` | `UaiEmoji` |
+| --- | --- |
+| `type="emoji"` y `name="smiling-face"` | `<UaiEmoji name="smiling-face" />` |
+| `size` | Elimina la prop y define el ancho en el host mediante estilo. |
+| `ariaLabel` | Mantenla como `ariaLabel` en React o `aria-label` en el custom element. |
+| `dataTest` | Mantenla como `dataTest` en React o `data-test` en el custom element. |
+| `src`, `icon`, `lazy`, `theme`, `color` | No aplica; el asset se elige mediante `name` y conserva su apariencia original. |
+
+`bds-icon` sigue siendo compatible. Para nuevas experiencias, usa la etiqueta específica de la familia de assets.
+
+</Localized>

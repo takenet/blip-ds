@@ -101,6 +101,10 @@ See **Integrations / Tags com prefixo (micro frontends)** in the [Storybook](htt
 
 In Storybook, start with **Getting Started**, then explore **Foundations** and the categorized **Components**. Components, snippets, and templates stay in their respective BDS sections until they are migrated to UAI, even if they are not individually deprecated. **Releases** follows **Templates**, just before the collapsed BDS sections. Existing story links continue to work after navigation changes.
 
+The Storybook theme applies to the navigation, documentation, and examples, and is remembered in the browser. A language selector is available in the Storybook toolbar for English (default), Brazilian Portuguese, and Spanish, and remembers the chosen locale in the browser. You can also append `&globals=locale:pt-BR` or `&globals=locale:es` to a Storybook URL (`locale:en` for English). Sidebar labels are mapped by their existing Storybook IDs in `.storybook/sidebar-labels.mjs`; component names and routes must remain unchanged.
+
+Production Storybook publication is blocked until `npm run storybook:check-localization` passes. Use `npm run storybook:check-localization -- --all` to list all outstanding reviews. It conservatively inventories Storybook sources, including auxiliary content and package manifests, and compares each file with the human review recorded in `storybook-localization-audit.json`. For each reviewed file, record its SHA-256 digest and either `{"kind":"localized","locales":["en","pt-BR","es"]}` after checking all three languages, or `{"kind":"neutral","reason":"..."}` for content with no translatable text. Code examples, component names, props, and identifiers must remain unchanged; document deliberate exclusions in the review. New, changed, or deleted files require review. This guard verifies review coverage and file integrity, not translation quality; package releases and PR previews are not blocked by it.
+
 ## Development
 
 ### Prerequisites

@@ -15,7 +15,7 @@ export default {
 };
 
 /**
- * Agrupe as ações de navegação com UaiNavbarContent. Use horizontal no topo da página e vertical como barra lateral; space-between deixa as ações principais no início e as da conta no fim.
+ * Group navigation actions with UaiNavbarContent. Use horizontal at the top of the page and vertical as a sidebar; space-between places primary actions at the start and account actions at the end.
  */
 export const Playground = (args) => (
   <UaiNavbar {...args}>
@@ -40,19 +40,19 @@ Playground.args = { orientation: 'horizontal', justifyContent: 'space-between', 
 Playground.argTypes = {
   orientation: {
     table: { defaultValue: { summary: 'vertical' } },
-    description: 'Direção do eixo principal dos grupos de conteúdo.',
+    description: 'Main axis direction of the content groups.',
     control: 'select',
     options: ['horizontal', 'vertical'],
   },
   justifyContent: {
     table: { defaultValue: { summary: 'space-between' } },
-    description: 'Distribuição dos grupos de conteúdo no eixo principal.',
+    description: 'Distribution of content groups along the main axis.',
     control: 'select',
     options: ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'],
   },
   backgroundColor: {
     table: { defaultValue: { summary: 'surface-paper' } },
-    description: 'Token de superfície UAI usado no fundo da barra de navegação.',
+    description: 'UAI surface token used as the navigation bar background.',
     control: 'select',
     options: ['surface-background', 'surface-contrast', 'surface-inverse', 'surface-muted', 'surface-paper'],
   },

@@ -1,17 +1,50 @@
 import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import * as UaiNavbarStories from './uai-navbar.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Nav Bar
 
+<Localized locale="en">
+
+Groups navigation actions into one or more content groups. Use horizontally at the top of the page, or vertically as a sidebar.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Agrupa as ações de navegação em um ou mais grupos de conteúdo. Use na horizontal, no topo da página, ou na vertical, como barra lateral.
+
+</Localized>
+
+<Localized locale="es">
+
+Agrupa las acciones de navegación en uno o más grupos de contenido. Úsela en horizontal, en la parte superior de la página, o en vertical, como barra lateral.
+
+</Localized>
 
 <Canvas of={UaiNavbarStories.Playground} />
 
 <Controls of={UaiNavbarStories.Playground} />
 
+<Localized locale="en">
+
+## Usage
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
+
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+</Localized>
 
 ```jsx
 import { UaiNavbar, UaiNavbarContent, BdsButtonIcon, BdsAvatar } from 'blip-ds-react/dist/components';
@@ -26,6 +59,48 @@ import { UaiNavbar, UaiNavbarContent, BdsButtonIcon, BdsAvatar } from 'blip-ds-r
   </UaiNavbarContent>
 </UaiNavbar>;
 ```
+
+<Localized locale="en">
+
+- Wrap each set of navigation items in a `UaiNavbarContent`. Groups follow the bar's orientation and center their items.
+- Load UAI tokens and define the theme on an ancestor element: wrap the page in a `UaiThemeProvider`, or load `blip-tokens/build/css/uai.css` and set `data-uai-theme="light"` or `"dark"`. Without a theme, the bar uses light theme values.
+- Outside React, use the `<uai-navbar>` and `<uai-navbar-content>` custom elements with kebab-case attributes (`justify-content`, `background-color`).
+
+## API
+
+| React prop | Default | Description |
+| --- | --- | --- |
+| `orientation` | `vertical` | Main axis direction. `horizontal` places groups in a row; `vertical`, in a column. |
+| `justifyContent` | `space-between` | Distribution of groups along the main axis: `flex-start`, `center`, `flex-end`, `space-between`, `space-around`, or `space-evenly`. |
+| `backgroundColor` | `surface-paper` | UAI surface token: `surface-background`, `surface-contrast`, `surface-inverse`, `surface-muted`, or `surface-paper`. |
+| `dataTest` | `null` | Optional test selector applied to the inner bar element. |
+
+## Layout
+
+- Items inside a `UaiNavbarContent` are spaced 8px apart (`spacing-xs`).
+- Groups are spaced 24px apart (`spacing-lg`).
+- Horizontally, the bar spans full width with 16px vertical padding (`spacing-md`).
+- Vertically, the bar fits its content width, spans full height, and has 16px padding on every side (`spacing-md`).
+
+## Accessibility
+
+- Every icon-only action requires an accessible name, such as `aria-label` on the button.
+- Keep group order aligned with the page reading order: primary navigation first, account actions last.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Background | `surface-background`, `surface-contrast`, `surface-inverse`, `surface-muted`, `surface-paper` |
+| Spacing | `spacing-xs`, `spacing-md`, `spacing-lg` |
+
+## Migration from `bds-navbar`
+
+`BdsNavbar` is deprecated. Use `UaiNavbar` with `UaiNavbarContent` groups.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - Envolva cada conjunto de itens de navegação em um `UaiNavbarContent`. Os grupos seguem a orientação da barra e centralizam os itens.
 - Carregue os tokens UAI e defina o tema em um elemento acima: envolva a página em um `UaiThemeProvider`, ou carregue `blip-tokens/build/css/uai.css` e use `data-uai-theme="light"` ou `"dark"`. Sem tema, a barra usa os valores do tema claro.
@@ -62,3 +137,45 @@ import { UaiNavbar, UaiNavbarContent, BdsButtonIcon, BdsAvatar } from 'blip-ds-r
 ## Migração do `bds-navbar`
 
 O `BdsNavbar` está deprecado. Use o `UaiNavbar` com grupos `UaiNavbarContent`.
+
+</Localized>
+
+<Localized locale="es">
+
+- Envuelva cada conjunto de elementos de navegación en un `UaiNavbarContent`. Los grupos siguen la orientación de la barra y centran los elementos.
+- Cargue los tokens UAI y defina el tema en un elemento superior: envuelva la página en un `UaiThemeProvider`, o cargue `blip-tokens/build/css/uai.css` y use `data-uai-theme="light"` o `"dark"`. Sin tema, la barra utiliza los valores del tema claro.
+- Fuera de React, use los custom elements `<uai-navbar>` y `<uai-navbar-content>`, con atributos en kebab-case (`justify-content`, `background-color`).
+
+## API
+
+| Prop React | Predeterminado | Descripción |
+| --- | --- | --- |
+| `orientation` | `vertical` | Dirección del eje principal. `horizontal` coloca los grupos en fila; `vertical`, en columna. |
+| `justifyContent` | `space-between` | Distribución de los grupos en el eje principal: `flex-start`, `center`, `flex-end`, `space-between`, `space-around` o `space-evenly`. |
+| `backgroundColor` | `surface-paper` | Token de superficie UAI: `surface-background`, `surface-contrast`, `surface-inverse`, `surface-muted` o `surface-paper`. |
+| `dataTest` | `null` | Selector opcional para pruebas, aplicado en el elemento interno de la barra. |
+
+## Layout
+
+- Los elementos dentro de un `UaiNavbarContent` se separan 8px entre sí (`spacing-xs`).
+- Los grupos se separan 24px entre sí (`spacing-lg`).
+- En horizontal, la barra ocupa todo el ancho y tiene 16px de padding vertical (`spacing-md`).
+- En vertical, la barra tiene el ancho del contenido, ocupa toda la altura y tiene 16px de padding en cada lado (`spacing-md`).
+
+## Accesibilidad
+
+- Toda acción solo con icono necesita un nombre accesible, como `aria-label` en el botón.
+- Mantenga el orden de los grupos alineado con el orden de lectura de la página: navegación principal primero, acciones de la cuenta al final.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Fondo | `surface-background`, `surface-contrast`, `surface-inverse`, `surface-muted`, `surface-paper` |
+| Espaciado | `spacing-xs`, `spacing-md`, `spacing-lg` |
+
+## Migración desde `bds-navbar`
+
+`BdsNavbar` está deprecado. Use `UaiNavbar` con grupos `UaiNavbarContent`.
+
+</Localized>

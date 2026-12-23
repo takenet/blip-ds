@@ -1,14 +1,68 @@
 import { background } from 'storybook/theming';
 import React from 'react';
+import { translate, useStorybookLocale } from '../../.storybook/Localization';
 
 export default {
   title: 'BDS Snippets/Carousel',
 };
-const DATACAROUSEL = [
+
+const COPY = {
+  en: {
+    slideTitle1: '1 - Slide Title',
+    slideTitle2: '2 - Slide Title',
+    slideTitle3: '3 - Slide Title',
+    slideTitle4: '4 - Slide Title',
+    slideSubtitle:
+      'Highlight key product updates or onboarding steps with clear, concise messaging.',
+    title: 'Title up to one line',
+    paragraph:
+      'Description up to two lines about the item highlighted in the carousel following content design guidelines.',
+    notes: 'Notes up to one line',
+    learnMore: 'Learn more',
+    imageAlt: 'Example image',
+    aiTag: 'Artificial Intelligence',
+    primaryAction: 'Primary action',
+    secondaryAction: 'Secondary action',
+  },
+  'pt-BR': {
+    slideTitle1: '1 - Título do Slide',
+    slideTitle2: '2 - Título do Slide',
+    slideTitle3: '3 - Título do Slide',
+    slideTitle4: '4 - Título do Slide',
+    slideSubtitle:
+      'Destaque novidades do produto ou etapas de onboarding com mensagens claras e objetivas.',
+    title: 'Título com até uma linha',
+    paragraph:
+      'Descrição com até duas linhas sobre o item destacado no carrossel respeitando as orientações de uso de content design.',
+    notes: 'Observações com até uma linha',
+    learnMore: 'Saiba mais',
+    imageAlt: 'Imagem de exemplo',
+    aiTag: 'Inteligência Artificial',
+    primaryAction: 'Ação principal',
+    secondaryAction: 'Ação secundária',
+  },
+  es: {
+    slideTitle1: '1 - Título de la diapositiva',
+    slideTitle2: '2 - Título de la diapositiva',
+    slideTitle3: '3 - Título de la diapositiva',
+    slideTitle4: '4 - Título de la diapositiva',
+    slideSubtitle:
+      'Destaca novedades del producto o pasos de bienvenida con mensajes claros y concisos.',
+    title: 'Título de hasta una línea',
+    paragraph:
+      'Descripción de hasta dos líneas sobre el elemento destacado en el carrusel siguiendo las pautas de content design.',
+    notes: 'Observaciones de hasta una línea',
+    learnMore: 'Saber más',
+    imageAlt: 'Imagen de ejemplo',
+    aiTag: 'Inteligencia Artificial',
+    primaryAction: 'Acción principal',
+    secondaryAction: 'Acción secundaria',
+  },
+};
+
+const DATACAROUSEL_ITEMS = [
   {
-    title: '1 - Título do Slide',
-    subTitle:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent ipsum augue, pulvinar sit amet tincidunt non.',
+    titleKey: 'slideTitle1',
     illustration: {
       type: 'spots',
       name: 'star',
@@ -17,9 +71,7 @@ const DATACAROUSEL = [
     theme: 'light',
   },
   {
-    title: '2 - Título do Slide',
-    subTitle:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent ipsum augue, pulvinar sit amet tincidunt non.',
+    titleKey: 'slideTitle2',
     illustration: {
       type: 'spots',
       name: 'check',
@@ -28,9 +80,7 @@ const DATACAROUSEL = [
     theme: 'dark',
   },
   {
-    title: '3 - Título do Slide',
-    subTitle:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent ipsum augue, pulvinar sit amet tincidunt non.',
+    titleKey: 'slideTitle3',
     illustration: {
       type: 'spots',
       name: 'air-ballon',
@@ -39,9 +89,7 @@ const DATACAROUSEL = [
     theme: 'light',
   },
   {
-    title: '4 - Título do Slide',
-    subTitle:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent ipsum augue, pulvinar sit amet tincidunt non.',
+    titleKey: 'slideTitle4',
     illustration: {
       type: 'spots',
       name: 'air-ballon',
@@ -50,11 +98,6 @@ const DATACAROUSEL = [
     theme: 'dark',
   },
 ];
-const title = 'Título com até uma linha';
-const paragraph =
-  'Descrição com até duas linhas sobre o item destacado no carrosel respeitando as orientações de uso de content design.';
-const longParagraph =
-  'Descrição com até duas linhas sobre o item destacado no carrosel respeitando as orientações de uso de content design.';
 
 const imageContent = {
   borderRadius: '8px',
@@ -62,6 +105,11 @@ const imageContent = {
 };
 
 export const BasicCarousel = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const title = t('title');
+  const paragraph = t('paragraph');
+
   const el = document.getElementsByClassName('sb-story');
   for (var i = 0; i < el.length; i++) {
     el[i].style.width = '800px';
@@ -79,7 +127,7 @@ export const BasicCarousel = () => {
                 1 - {title}
               </bds-typo>
               <bds-typo variant="fs-16">{paragraph}</bds-typo>
-              <bds-button>Saiba mais</bds-button>
+              <bds-button>{t('learnMore')}</bds-button>
             </bds-grid>
           </bds-grid>
         </bds-paper>
@@ -95,7 +143,7 @@ export const BasicCarousel = () => {
                 2 - {title}
               </bds-typo>
               <bds-typo variant="fs-16">{paragraph}</bds-typo>
-              <bds-button>Saiba mais</bds-button>
+              <bds-button>{t('learnMore')}</bds-button>
             </bds-grid>
           </bds-grid>
         </bds-paper>
@@ -111,7 +159,7 @@ export const BasicCarousel = () => {
                 3 - {title}
               </bds-typo>
               <bds-typo variant="fs-16">{paragraph}</bds-typo>
-              <bds-button>Saiba mais</bds-button>
+              <bds-button>{t('learnMore')}</bds-button>
             </bds-grid>
           </bds-grid>
         </bds-paper>
@@ -127,7 +175,7 @@ export const BasicCarousel = () => {
                 4 - {title}
               </bds-typo>
               <bds-typo variant="fs-16">{paragraph}</bds-typo>
-              <bds-button>Saiba mais</bds-button>
+              <bds-button>{t('learnMore')}</bds-button>
             </bds-grid>
           </bds-grid>
         </bds-paper>
@@ -137,6 +185,11 @@ export const BasicCarousel = () => {
 };
 
 export const BasicCarouselMobile = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const title = t('title');
+  const paragraph = t('paragraph');
+
   return (
     <bds-grid style={{ maxWidth: `320px` }}>
       <bds-carousel arrows="none" autoplay>
@@ -151,7 +204,7 @@ export const BasicCarouselMobile = () => {
                   1 - {title}
                 </bds-typo>
                 <bds-typo variant="fs-16">{paragraph}</bds-typo>
-                <bds-button>Saiba mais</bds-button>
+                <bds-button>{t('learnMore')}</bds-button>
               </bds-grid>
             </bds-grid>
           </bds-paper>
@@ -167,7 +220,7 @@ export const BasicCarouselMobile = () => {
                   2 - {title}
                 </bds-typo>
                 <bds-typo variant="fs-16">{paragraph}</bds-typo>
-                <bds-button>Saiba mais</bds-button>
+                <bds-button>{t('learnMore')}</bds-button>
               </bds-grid>
             </bds-grid>
           </bds-paper>
@@ -183,7 +236,7 @@ export const BasicCarouselMobile = () => {
                   3 - {title}
                 </bds-typo>
                 <bds-typo variant="fs-16">{paragraph}</bds-typo>
-                <bds-button>Saiba mais</bds-button>
+                <bds-button>{t('learnMore')}</bds-button>
               </bds-grid>
             </bds-grid>
           </bds-paper>
@@ -199,7 +252,7 @@ export const BasicCarouselMobile = () => {
                   4 - {title}
                 </bds-typo>
                 <bds-typo variant="fs-16">{paragraph}</bds-typo>
-                <bds-button>Saiba mais</bds-button>
+                <bds-button>{t('learnMore')}</bds-button>
               </bds-grid>
             </bds-grid>
           </bds-paper>
@@ -210,6 +263,11 @@ export const BasicCarouselMobile = () => {
 };
 
 export const CarouselWithCard = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const title = t('title');
+  const longParagraph = t('paragraph');
+
   return (
     <bds-carousel bullets="outside" slide-per-page={3} gap="2">
       <bds-carousel-item>
@@ -269,6 +327,11 @@ export const CarouselWithCard = () => {
 };
 
 export const CarouselWithCardMobile = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const title = t('title');
+  const longParagraph = t('paragraph');
+
   return (
     <bds-grid style={{ maxWidth: `320px` }}>
       <bds-carousel arrows="none" gap="2">
@@ -330,6 +393,9 @@ export const CarouselWithCardMobile = () => {
 };
 
 export const CarouselImage = () => {
+  const locale = useStorybookLocale();
+  const imageAlt = translate(COPY, 'imageAlt', locale);
+
   return (
     <bds-carousel
       arrows="inside"
@@ -345,7 +411,7 @@ export const CarouselImage = () => {
       <bds-carousel-item>
         <bds-image
           style={imageContent}
-          alt="Example of a image"
+          alt={imageAlt}
           width="100%"
           height="420px"
           object-fit="cover"
@@ -355,7 +421,7 @@ export const CarouselImage = () => {
       <bds-carousel-item>
         <bds-image
           style={imageContent}
-          alt="Example of a image"
+          alt={imageAlt}
           width="100%"
           height="420px"
           object-fit="cover"
@@ -365,7 +431,7 @@ export const CarouselImage = () => {
       <bds-carousel-item>
         <bds-image
           style={imageContent}
-          alt="Example of a image"
+          alt={imageAlt}
           width="100%"
           height="420px"
           object-fit="cover"
@@ -377,6 +443,9 @@ export const CarouselImage = () => {
 };
 
 export const CarouselImageMobile = () => {
+  const locale = useStorybookLocale();
+  const imageAlt = translate(COPY, 'imageAlt', locale);
+
   return (
     <bds-grid style={{ maxWidth: `320px` }}>
       <bds-carousel
@@ -393,7 +462,7 @@ export const CarouselImageMobile = () => {
         <bds-carousel-item>
           <bds-image
             style={imageContent}
-            alt="Example of a image"
+            alt={imageAlt}
             width="100%"
             height="210px"
             object-fit="cover"
@@ -403,7 +472,7 @@ export const CarouselImageMobile = () => {
         <bds-carousel-item>
           <bds-image
             style={imageContent}
-            alt="Example of a image"
+            alt={imageAlt}
             width="100%"
             height="210px"
             object-fit="cover"
@@ -413,7 +482,7 @@ export const CarouselImageMobile = () => {
         <bds-carousel-item>
           <bds-image
             style={imageContent}
-            alt="Example of a image"
+            alt={imageAlt}
             width="100%"
             height="210px"
             object-fit="cover"
@@ -426,6 +495,12 @@ export const CarouselImageMobile = () => {
 };
 
 export const CarouselImageDesciption = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const title = t('title');
+  const paragraph = t('paragraph');
+  const imageAlt = t('imageAlt');
+
   return (
     <bds-carousel auto-height bullets="inside" bullets-position="right" slide-per-page={2} gap="2">
       <bds-carousel-item>
@@ -443,7 +518,7 @@ export const CarouselImageDesciption = () => {
       <bds-carousel-item>
         <bds-image
           style={imageContent}
-          alt="Example of a image"
+          alt={imageAlt}
           width="100%"
           height="290px"
           object-fit="cover"
@@ -465,7 +540,7 @@ export const CarouselImageDesciption = () => {
       <bds-carousel-item>
         <bds-image
           style={imageContent}
-          alt="Example of a image"
+          alt={imageAlt}
           width="100%"
           height="290px"
           object-fit="cover"
@@ -487,7 +562,7 @@ export const CarouselImageDesciption = () => {
       <bds-carousel-item>
         <bds-image
           style={imageContent}
-          alt="Example of a image"
+          alt={imageAlt}
           width="100%"
           height="290px"
           object-fit="cover"
@@ -499,6 +574,12 @@ export const CarouselImageDesciption = () => {
 };
 
 export const CarouselImageDesciptionMobile = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const title = t('title');
+  const paragraph = t('paragraph');
+  const imageAlt = t('imageAlt');
+
   return (
     <bds-grid style={{ maxWidth: `320px` }}>
       <bds-carousel arrows="none" bullets="inside" gap="2">
@@ -516,7 +597,7 @@ export const CarouselImageDesciptionMobile = () => {
             </bds-paper>
             <bds-image
               style={imageContent}
-              alt="Example of a image"
+              alt={imageAlt}
               width="100%"
               height="180px"
               object-fit="cover"
@@ -538,7 +619,7 @@ export const CarouselImageDesciptionMobile = () => {
             </bds-paper>
             <bds-image
               style={imageContent}
-              alt="Example of a image"
+              alt={imageAlt}
               width="100%"
               height="180px"
               object-fit="cover"
@@ -560,7 +641,7 @@ export const CarouselImageDesciptionMobile = () => {
             </bds-paper>
             <bds-image
               style={imageContent}
-              alt="Example of a image"
+              alt={imageAlt}
               width="100%"
               height="180px"
               object-fit="cover"
@@ -574,6 +655,11 @@ export const CarouselImageDesciptionMobile = () => {
 };
 
 export const CarouselProduct = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const title = t('title');
+  const paragraph = t('paragraph');
+
   return (
     <bds-grid container>
       <bds-carousel arrows="none" slide-per-page={1} gap="2">
@@ -590,24 +676,21 @@ export const CarouselProduct = () => {
                   name="blip-store-blue-white"
                   style={{ width: '100px' }}
                 ></bds-illustration>
-                <bds-chip-tag color="outline">Inteligência Artificial</bds-chip-tag>
+                <bds-chip-tag color="outline">{t('aiTag')}</bds-chip-tag>
               </bds-grid>
               <bds-grid direction="column" gap="2">
                 <bds-typo variant="fs-32" bold="bold" margin={false}>
-                  Título com até uma linha
+                  {title}
                 </bds-typo>
-                <bds-typo variant="fs-16">
-                  Descrição com até duas linhas sobre o item destacado no carrosel respeitando as orientações de uso de
-                  content design.
-                </bds-typo>
-                <bds-typo variant="fs-16">Observações com até uma linha</bds-typo>
+                <bds-typo variant="fs-16">{paragraph}</bds-typo>
+                <bds-typo variant="fs-16">{t('notes')}</bds-typo>
               </bds-grid>
               <bds-grid gap="2">
                 <bds-button color="content" variant="solid">
-                  Ação principal
+                  {t('primaryAction')}
                 </bds-button>
                 <bds-button color="content" variant="outline">
-                  Ação secundária
+                  {t('secondaryAction')}
                 </bds-button>
               </bds-grid>
             </bds-grid>
@@ -624,24 +707,21 @@ export const CarouselProduct = () => {
                   name="blip-store-blue-black"
                   style={{ width: '100px' }}
                 ></bds-illustration>
-                <bds-chip-tag color="outline">Inteligência Artificial</bds-chip-tag>
+                <bds-chip-tag color="outline">{t('aiTag')}</bds-chip-tag>
               </bds-grid>
               <bds-grid direction="column" gap="2">
                 <bds-typo variant="fs-32" bold="bold" margin={false}>
-                  Título com até uma linha
+                  {title}
                 </bds-typo>
-                <bds-typo variant="fs-16">
-                  Descrição com até duas linhas sobre o item destacado no carrosel respeitando as orientações de uso de
-                  content design.
-                </bds-typo>
-                <bds-typo variant="fs-16">Observações com até uma linha</bds-typo>
+                <bds-typo variant="fs-16">{paragraph}</bds-typo>
+                <bds-typo variant="fs-16">{t('notes')}</bds-typo>
               </bds-grid>
               <bds-grid gap="2">
                 <bds-button color="content" variant="solid">
-                  Ação principal
+                  {t('primaryAction')}
                 </bds-button>
                 <bds-button color="content" variant="outline">
-                  Ação secundária
+                  {t('secondaryAction')}
                 </bds-button>
               </bds-grid>
             </bds-grid>
@@ -661,24 +741,21 @@ export const CarouselProduct = () => {
                   name="blip-store-blue-white"
                   style={{ width: '100px' }}
                 ></bds-illustration>
-                <bds-chip-tag color="outline">Inteligência Artificial</bds-chip-tag>
+                <bds-chip-tag color="outline">{t('aiTag')}</bds-chip-tag>
               </bds-grid>
               <bds-grid direction="column" gap="2">
                 <bds-typo variant="fs-32" bold="bold" margin={false}>
-                  Título com até uma linha
+                  {title}
                 </bds-typo>
-                <bds-typo variant="fs-16">
-                  Descrição com até duas linhas sobre o item destacado no carrosel respeitando as orientações de uso de
-                  content design.
-                </bds-typo>
-                <bds-typo variant="fs-16">Observações com até uma linha</bds-typo>
+                <bds-typo variant="fs-16">{paragraph}</bds-typo>
+                <bds-typo variant="fs-16">{t('notes')}</bds-typo>
               </bds-grid>
               <bds-grid gap="2">
                 <bds-button color="content" variant="solid">
-                  Ação principal
+                  {t('primaryAction')}
                 </bds-button>
                 <bds-button color="content" variant="outline">
-                  Ação secundária
+                  {t('secondaryAction')}
                 </bds-button>
               </bds-grid>
             </bds-grid>
@@ -697,24 +774,21 @@ export const CarouselProduct = () => {
                   name="blip-store-blue-black"
                   style={{ width: '100px' }}
                 ></bds-illustration>
-                <bds-chip-tag color="outline">Inteligência Artificial</bds-chip-tag>
+                <bds-chip-tag color="outline">{t('aiTag')}</bds-chip-tag>
               </bds-grid>
               <bds-grid direction="column" gap="2">
                 <bds-typo variant="fs-32" bold="bold" margin={false}>
-                  Título com até uma linha
+                  {title}
                 </bds-typo>
-                <bds-typo variant="fs-16">
-                  Descrição com até duas linhas sobre o item destacado no carrosel respeitando as orientações de uso de
-                  content design.
-                </bds-typo>
-                <bds-typo variant="fs-16">Observações com até uma linha</bds-typo>
+                <bds-typo variant="fs-16">{paragraph}</bds-typo>
+                <bds-typo variant="fs-16">{t('notes')}</bds-typo>
               </bds-grid>
               <bds-grid gap="2">
                 <bds-button color="content" variant="solid">
-                  Ação principal
+                  {t('primaryAction')}
                 </bds-button>
                 <bds-button color="content" variant="outline">
-                  Ação secundária
+                  {t('secondaryAction')}
                 </bds-button>
               </bds-grid>
             </bds-grid>
@@ -726,6 +800,11 @@ export const CarouselProduct = () => {
 };
 
 export const CarouselProductMobile = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const title = t('title');
+  const paragraph = t('paragraph');
+
   return (
     <bds-grid style={{ maxWidth: `320px` }}>
       <bds-carousel arrows="none" slide-per-page={1} gap="2">
@@ -745,21 +824,21 @@ export const CarouselProductMobile = () => {
           >
             <bds-grid justify-content="space-between">
               <bds-illustration type="brand" name="blip-store-blue-white" style={{ width: '100px' }}></bds-illustration>
-              <bds-chip-tag color="outline">Inteligência Artificial</bds-chip-tag>
+              <bds-chip-tag color="outline">{t('aiTag')}</bds-chip-tag>
             </bds-grid>
             <bds-grid direction="column" gap="2">
               <bds-typo variant="fs-20" bold="bold" margin={false}>
                 {title}
               </bds-typo>
               <bds-typo variant="fs-16">{paragraph}</bds-typo>
-              <bds-typo variant="fs-16">Observações com até uma linha</bds-typo>
+              <bds-typo variant="fs-16">{t('notes')}</bds-typo>
             </bds-grid>
             <bds-grid gap="2">
               <bds-button color="content" variant="solid">
-                Ação principal
+                {t('primaryAction')}
               </bds-button>
               <bds-button color="content" variant="outline">
-                Ação secundária
+                {t('secondaryAction')}
               </bds-button>
             </bds-grid>
           </bds-grid>
@@ -777,21 +856,21 @@ export const CarouselProductMobile = () => {
           >
             <bds-grid justify-content="space-between">
               <bds-illustration type="brand" name="blip-store-blue-black" style={{ width: '100px' }}></bds-illustration>
-              <bds-chip-tag color="outline">Inteligência Artificial</bds-chip-tag>
+              <bds-chip-tag color="outline">{t('aiTag')}</bds-chip-tag>
             </bds-grid>
             <bds-grid direction="column" gap="2">
               <bds-typo variant="fs-20" bold="bold" margin={false}>
                 {title}
               </bds-typo>
               <bds-typo variant="fs-16">{paragraph}</bds-typo>
-              <bds-typo variant="fs-16">Observações com até uma linha</bds-typo>
+              <bds-typo variant="fs-16">{t('notes')}</bds-typo>
             </bds-grid>
             <bds-grid gap="2">
               <bds-button color="content" variant="solid">
-                Ação principal
+                {t('primaryAction')}
               </bds-button>
               <bds-button color="content" variant="outline">
-                Ação secundária
+                {t('secondaryAction')}
               </bds-button>
             </bds-grid>
           </bds-grid>
@@ -809,7 +888,7 @@ export const CarouselProductMobile = () => {
           >
             <bds-grid justify-content="space-between">
               <bds-illustration type="brand" name="blip-store-blue-white" style={{ width: '100px' }}></bds-illustration>
-              <bds-chip-tag color="outline">Inteligência Artificial</bds-chip-tag>
+              <bds-chip-tag color="outline">{t('aiTag')}</bds-chip-tag>
             </bds-grid>
             <bds-grid direction="column" gap="2">
               <bds-grid gap="3">
@@ -819,14 +898,14 @@ export const CarouselProductMobile = () => {
                 </bds-typo>
               </bds-grid>
               <bds-typo variant="fs-16">{paragraph}</bds-typo>
-              <bds-typo variant="fs-16">Observações com até uma linha</bds-typo>
+              <bds-typo variant="fs-16">{t('notes')}</bds-typo>
             </bds-grid>
             <bds-grid gap="2">
               <bds-button color="content" variant="solid">
-                Ação principal
+                {t('primaryAction')}
               </bds-button>
               <bds-button color="content" variant="outline">
-                Ação secundária
+                {t('secondaryAction')}
               </bds-button>
             </bds-grid>
           </bds-grid>
@@ -844,7 +923,7 @@ export const CarouselProductMobile = () => {
           >
             <bds-grid justify-content="space-between">
               <bds-illustration type="brand" name="blip-store-blue-black" style={{ width: '100px' }}></bds-illustration>
-              <bds-chip-tag color="outline">Inteligência Artificial</bds-chip-tag>
+              <bds-chip-tag color="outline">{t('aiTag')}</bds-chip-tag>
             </bds-grid>
             <bds-grid direction="column" gap="2">
               <bds-grid gap="3">
@@ -854,14 +933,14 @@ export const CarouselProductMobile = () => {
                 </bds-typo>
               </bds-grid>
               <bds-typo variant="fs-16">{paragraph}</bds-typo>
-              <bds-typo variant="fs-16">Observações com até uma linha</bds-typo>
+              <bds-typo variant="fs-16">{t('notes')}</bds-typo>
             </bds-grid>
             <bds-grid gap="2">
               <bds-button color="content" variant="solid">
-                Ação principal
+                {t('primaryAction')}
               </bds-button>
               <bds-button color="content" variant="outline">
-                Ação secundária
+                {t('secondaryAction')}
               </bds-button>
             </bds-grid>
           </bds-grid>
@@ -872,11 +951,20 @@ export const CarouselProductMobile = () => {
 };
 
 export const CarouselBulletsExamples = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
+  const carouselData = DATACAROUSEL_ITEMS.map((item) => ({
+    ...item,
+    title: t(item.titleKey),
+    subTitle: t('slideSubtitle'),
+  }));
+
   return (
     <bds-grid xxs="12" padding="x-2" flex-wrap="wrap">
       <bds-grid xxs="6" padding="6" direction="column" gap="6">
         <bds-carousel arrows="inside" bullets="inside" bullets-position="left" infinite-loop={false} slide-per-page={1}>
-          {DATACAROUSEL.map((item, index) => {
+          {carouselData.map((item, index) => {
             return (
               <bds-carousel-item key={index} bg-color={item.bgColor} theme={item.theme}>
                 <bds-grid padding="x-7" margin="y-6" align-items="center">
@@ -888,7 +976,7 @@ export const CarouselBulletsExamples = () => {
                       {item.title}
                     </bds-typo>
                     <bds-typo variant="fs-16">{item.subTitle}</bds-typo>
-                    <bds-button>Saiba mais</bds-button>
+                    <bds-button>{t('learnMore')}</bds-button>
                   </bds-grid>
                 </bds-grid>
               </bds-carousel-item>
@@ -903,7 +991,7 @@ export const CarouselBulletsExamples = () => {
           slide-per-page={1}
           gap="2"
         >
-          {DATACAROUSEL.map((item, index) => {
+          {carouselData.map((item, index) => {
             return (
               <bds-carousel-item key={index} bg-color={item.bgColor} theme={item.theme}>
                 <bds-grid padding="x-7" margin="y-6" align-items="center">
@@ -915,7 +1003,7 @@ export const CarouselBulletsExamples = () => {
                       {item.title}
                     </bds-typo>
                     <bds-typo variant="fs-16">{item.subTitle}</bds-typo>
-                    <bds-button>Saiba mais</bds-button>
+                    <bds-button>{t('learnMore')}</bds-button>
                   </bds-grid>
                 </bds-grid>
               </bds-carousel-item>
@@ -930,7 +1018,7 @@ export const CarouselBulletsExamples = () => {
           slide-per-page={1}
           gap="2"
         >
-          {DATACAROUSEL.map((item, index) => {
+          {carouselData.map((item, index) => {
             return (
               <bds-carousel-item key={index} bg-color={item.bgColor} theme={item.theme}>
                 <bds-grid padding="x-7" margin="y-6" align-items="center">
@@ -942,7 +1030,7 @@ export const CarouselBulletsExamples = () => {
                       {item.title}
                     </bds-typo>
                     <bds-typo variant="fs-16">{item.subTitle}</bds-typo>
-                    <bds-button>Saiba mais</bds-button>
+                    <bds-button>{t('learnMore')}</bds-button>
                   </bds-grid>
                 </bds-grid>
               </bds-carousel-item>
@@ -959,7 +1047,7 @@ export const CarouselBulletsExamples = () => {
           slide-per-page={1}
           gap="2"
         >
-          {DATACAROUSEL.map((item, index) => {
+          {carouselData.map((item, index) => {
             return (
               <bds-carousel-item key={index} bg-color={item.bgColor} theme={item.theme}>
                 <bds-grid padding="x-7" margin="y-5" align-items="center">
@@ -971,7 +1059,7 @@ export const CarouselBulletsExamples = () => {
                       {item.title}
                     </bds-typo>
                     <bds-typo variant="fs-16">{item.subTitle}</bds-typo>
-                    <bds-button>Saiba mais</bds-button>
+                    <bds-button>{t('learnMore')}</bds-button>
                   </bds-grid>
                 </bds-grid>
               </bds-carousel-item>
@@ -986,7 +1074,7 @@ export const CarouselBulletsExamples = () => {
           slide-per-page={1}
           gap="2"
         >
-          {DATACAROUSEL.map((item, index) => {
+          {carouselData.map((item, index) => {
             return (
               <bds-carousel-item key={index} bg-color={item.bgColor} theme={item.theme}>
                 <bds-grid padding="x-7" margin="y-5" align-items="center">
@@ -998,7 +1086,7 @@ export const CarouselBulletsExamples = () => {
                       {item.title}
                     </bds-typo>
                     <bds-typo variant="fs-16">{item.subTitle}</bds-typo>
-                    <bds-button>Saiba mais</bds-button>
+                    <bds-button>{t('learnMore')}</bds-button>
                   </bds-grid>
                 </bds-grid>
               </bds-carousel-item>
@@ -1013,7 +1101,7 @@ export const CarouselBulletsExamples = () => {
           slide-per-page={1}
           gap="2"
         >
-          {DATACAROUSEL.map((item, index) => {
+          {carouselData.map((item, index) => {
             return (
               <bds-carousel-item key={index} bg-color={item.bgColor} theme={item.theme}>
                 <bds-grid padding="x-7" margin="y-5" align-items="center">
@@ -1025,7 +1113,7 @@ export const CarouselBulletsExamples = () => {
                       {item.title}
                     </bds-typo>
                     <bds-typo variant="fs-16">{item.subTitle}</bds-typo>
-                    <bds-button>Saiba mais</bds-button>
+                    <bds-button>{t('learnMore')}</bds-button>
                   </bds-grid>
                 </bds-grid>
               </bds-carousel-item>

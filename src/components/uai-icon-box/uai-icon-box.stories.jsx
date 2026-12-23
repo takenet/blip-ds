@@ -24,9 +24,9 @@ export default {
     ),
   ],
   argTypes: {
-    icon: { control: 'text', description: 'Nome do glifo na fonte de ícones UAI.' },
-    iconTheme: { options: ['outline', 'solid'], control: 'select', description: 'Estilo do glifo UAI.' },
-    size: { options: SIZES, control: 'select', description: 'Escala do contêiner (`sm`, `md` ou `lg`).' },
+    icon: { control: 'text', description: 'Glyph name in the UAI icon font.' },
+    iconTheme: { options: ['outline', 'solid'], control: 'select', description: 'UAI glyph style.' },
+    size: { options: SIZES, control: 'select', description: 'Container scale (`sm`, `md`, or `lg`).' },
   },
 };
 

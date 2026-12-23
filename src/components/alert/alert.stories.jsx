@@ -8,6 +8,28 @@ import {
   BdsGrid
 } from '../../../blip-ds-react/dist/components';
 import DocumentationTemplate from './alert.mdx';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    attention: 'Attention!',
+    cancel: 'Cancel',
+    confirm: 'Confirm',
+    openAlert: 'Open Alert',
+  },
+  'pt-BR': {
+    attention: 'Atenção!',
+    cancel: 'Cancelar',
+    confirm: 'Confirmar',
+    openAlert: 'Abrir Alert',
+  },
+  es: {
+    attention: '¡Atención!',
+    cancel: 'Cancelar',
+    confirm: 'Confirmar',
+    openAlert: 'Abrir Alert',
+  },
+};
 
 export default {
   title: 'BDS Components/[deprecated] Alert',
@@ -19,17 +41,18 @@ export default {
 };
 
 export const Properties = (args) => {
- const el = document.getElementsByClassName('sb-story');
-if (el.length !== 0) {
-  el[0].style.width = '720px';
-  el[0].style.height = '400px';
-  el[0].style.position = 'relative';
-  el[0].style.background = 'none';
-}
+  const locale = useStorybookLocale();
+  const el = document.getElementsByClassName('sb-story');
+  if (el.length !== 0) {
+    el[0].style.width = '720px';
+    el[0].style.height = '400px';
+    el[0].style.position = 'relative';
+    el[0].style.background = 'none';
+  }
   return (
     <bds-alert open={args.open} position="contain">
       <bds-alert-header variant={args.variant} icon={args.icon}>
-        Atenção!
+        {translate(COPY, 'attention', locale)}
       </bds-alert-header>
       <bds-alert-body>
         Lorem ipsum dolor, sit amet consectetur adipisicing elit. At corporis eligendi cumque ratione nulla a quos
@@ -37,10 +60,10 @@ if (el.length !== 0) {
       </bds-alert-body>
       <bds-alert-actions>
         <bds-button variant="secondary" bold={true}>
-          Cancelar
+          {translate(COPY, 'cancel', locale)}
         </bds-button>
         <bds-button variant="secondary" bold={true}>
-          Confirmar
+          {translate(COPY, 'confirm', locale)}
         </bds-button>
       </bds-alert-actions>
     </bds-alert>
@@ -53,15 +76,15 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'system' },
     },
-    description: 'Escolha o estado do componente.',
+    description: 'Choose the component state.',
     options: ['system' , 'error' , 'warning' , 'delete'],
     control: 'select',
   },
   icon: {
       table: {
-        defaultValue: { summary: 'vazio' },
+        defaultValue: { summary: 'empty' },
       },
-      description: 'Escolha o ícone do cabeçalho.',
+      description: 'Choose the header icon.',
       control: 'text',
     },
 };
@@ -108,6 +131,7 @@ export const Events = () => {
 };
 
 export const Methods = () => {
+  const locale = useStorybookLocale();
 
   const btToggle = async id => {
     const alert = document.getElementById(id);
@@ -116,19 +140,19 @@ export const Methods = () => {
   return (
     <BdsGrid>
       <BdsButton onClick={() => btToggle('alert')}>
-        Abrir Alert
+        {translate(COPY, 'openAlert', locale)}
       </BdsButton>
       <BdsAlert id="alert">
       <BdsAlertHeader variant="system" icon="info">
-        Atenção!
+        {translate(COPY, 'attention', locale)}
       </BdsAlertHeader>
       <BdsAlertBody>
         Lorem ipsum dolor, sit amet consectetur adipisicing elit. At corporis eligendi cumque ratione nulla a quos
         error!
       </BdsAlertBody>
       <BdsAlertActions>
-        <BdsButton variant="tertiary" onClick={() => btToggle('alert')}>Cancelar</BdsButton>
-        <bds-button variant="primary" onClick={() => btToggle('alert')}>Confirmar</bds-button>
+        <BdsButton variant="tertiary" onClick={() => btToggle('alert')}>{translate(COPY, 'cancel', locale)}</BdsButton>
+        <bds-button variant="primary" onClick={() => btToggle('alert')}>{translate(COPY, 'confirm', locale)}</bds-button>
       </BdsAlertActions>
     </BdsAlert>
     </BdsGrid>

@@ -1,8 +1,24 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
 import * as AlertStories from './alert.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 # Alert
+
+<Localized locale="en">
+
+> **[DEPRECATED]** Use `uai-dialog` in new developments. The legacy component remains available with no runtime changes. See [Components/Overlays/Dialog](?path=/docs/uai-components-dialog--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=44-3513&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+## Structure
+
+Dialogs that appear to the user when they need to perform an action with some level of criticality.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **[DEPRECATED]** Use `uai-dialog` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Overlays/Dialog](?path=/docs/uai-components-dialog--visão-geral).
 
@@ -13,18 +29,82 @@ import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source 
 
 São caixinhas que aparecem para o usuário quando ele precisa realizar uma ação que possui algum nível de criticidade.
 
+</Localized>
+
+<Localized locale="es">
+
+> **[DEPRECATED]** Usa `uai-dialog` en nuevos desarrollos. El componente legado sigue disponible sin cambios de runtime. Consulta [Components/Overlays/Dialog](?path=/docs/uai-components-dialog--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=44-3513&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+## Estructura
+
+Son cuadros de diálogo que aparecen al usuario cuando necesita realizar una acción con algún nivel de criticidad.
+
+</Localized>
+
 <Canvas of={AlertStories.Properties} >
 </Canvas>
 
 <Meta isTemplate />
 
 <br></br>
+
+<Localized locale="en">
+
+## Properties
+
+The following properties are shared by **Alert** and **alert-header**.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Propriedades
 
 As seguintes propriedades que são compartilhadas por **Alert** e **alert-header**.
 
+</Localized>
+
+<Localized locale="es">
+
+## Propiedades
+
+Las siguientes propiedades son compartidas por **Alert** y **alert-header**.
+
+</Localized>
+
 <Controls />
 <br></br>
+
+<Localized locale="en">
+
+## Events
+
+Some examples of **Alert** events.
+
+<table>
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Description</th>
+            <th>Type</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>bdsAlertChanged</code></td>
+            <td>Emits an event when the alert is opened or closed.</td>
+            <td><code>CustomEvent&lt;void&gt;</code></td>
+        </tr>
+    </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de eventos do **Alert**.
@@ -46,12 +126,66 @@ Alguns exemplos de eventos do **Alert**.
     </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos de **Alert**.
+
+<table>
+    <thead>
+        <tr>
+            <th>Evento</th>
+            <th>Descripción</th>
+            <th>Tipo</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>bdsAlertChanged</code></td>
+            <td>Emite un evento cuando el alert se abre o se cierra.</td>
+            <td><code>CustomEvent&lt;void&gt;</code></td>
+        </tr>
+    </tbody>
+</table>
+
+</Localized>
+
 <Source of={AlertStories.Events} />
 
 <br></br>
+
+<Localized locale="en">
+
+## Methods
+
+The following methods are shared by **Alert**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>toggle()</code></td>
+      <td>Can be used to open/close the Alert component.</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Métodos
 
 Os seguintes métodos que são compartilhados por **Alert**.
+
 <table>
   <thead>
     <tr>
@@ -67,9 +201,51 @@ Os seguintes métodos que são compartilhados por **Alert**.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Métodos
+
+Los siguientes métodos son compartidos por **Alert**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>toggle()</code></td>
+      <td>Puede utilizarse para abrir/cerrar el componente Alert.</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <Source of={AlertStories.Methods} />
 
 <br></br>
+
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={AlertStories.FrameworkReact} />

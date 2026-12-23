@@ -1,6 +1,49 @@
 import React, { useState } from 'react';
 import { UaiSlider, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-slider.mdx';
+
+const COPY = {
+  en: {
+    defaultFill: 'Default (fill)',
+    rangeLabel: 'Range (range)',
+    relativePosition: 'Relative position',
+    disabled: 'Disabled',
+    numericScale: 'Numeric scale',
+    plan: 'Plan',
+    basicPlan: 'Basic plan',
+    intermediatePlan: 'Intermediate plan',
+    bestValue: 'Best value',
+    completePlan: 'Complete plan',
+    temperature: 'Temperature',
+  },
+  'pt-BR': {
+    defaultFill: 'Padrão (fill)',
+    rangeLabel: 'Intervalo (range)',
+    relativePosition: 'Posição relativa',
+    disabled: 'Desabilitado',
+    numericScale: 'Escala numérica',
+    plan: 'Plano',
+    basicPlan: 'Plano básico',
+    intermediatePlan: 'Plano intermediário',
+    bestValue: 'Melhor custo-benefício',
+    completePlan: 'Plano completo',
+    temperature: 'Temperatura',
+  },
+  es: {
+    defaultFill: 'Predeterminado (fill)',
+    rangeLabel: 'Intervalo (range)',
+    relativePosition: 'Posición relativa',
+    disabled: 'Deshabilitado',
+    numericScale: 'Escala numérica',
+    plan: 'Plan',
+    basicPlan: 'Plan básico',
+    intermediatePlan: 'Plan intermedio',
+    bestValue: 'Mejor relación calidad-precio',
+    completePlan: 'Plan completo',
+    temperature: 'Temperatura',
+  },
+};
 
 export default {
   id: 'uai-components-slider',
@@ -41,7 +84,7 @@ Playground.args = {
   markers: false,
   label: false,
   showHeader: true,
-  headerLabel: 'Temperatura do modelo',
+  headerLabel: 'Model temperature',
   showTooltip: false,
   disabled: false,
 };
@@ -59,35 +102,45 @@ Playground.argTypes = {
   disabled: { control: 'boolean' },
 };
 
-export const States = () => (
-  <div style={column}>
-    <UaiSlider type="fill" value={50} showHeader headerLabel="Padrão (fill)" showTooltip />
-    <UaiSlider type="range" value={[20, 80]} showHeader headerLabel="Intervalo (range)" />
-    <UaiSlider type="no-linear" value={50} step={25} markers label ariaLabel="Posição relativa" />
-    <UaiSlider type="fill" value={50} disabled showHeader headerLabel="Desabilitado" />
-  </div>
-);
+export const States = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  return (
+    <div style={column}>
+      <UaiSlider type="fill" value={50} showHeader headerLabel={t('defaultFill')} showTooltip />
+      <UaiSlider type="range" value={[20, 80]} showHeader headerLabel={t('rangeLabel')} />
+      <UaiSlider type="no-linear" value={50} step={25} markers label ariaLabel={t('relativePosition')} />
+      <UaiSlider type="fill" value={50} disabled showHeader headerLabel={t('disabled')} />
+    </div>
+  );
+};
 
-export const MarkersAndLabels = () => (
-  <div style={column}>
-    <UaiSlider value={50} min={0} max={100} step={25} markers label ariaLabel="Escala numérica" />
-    <UaiSlider
-      value={1}
-      markers
-      label
-      showTooltip
-      ariaLabel="Plano"
-      dataMarkers={[
-        { value: 0, name: 'Standard', tooltip: 'Plano básico' },
-        { value: 1, name: 'Plus', tooltip: 'Plano intermediário' },
-        { value: 2, name: 'Gold', tooltip: 'Melhor custo-benefício' },
-        { value: 3, name: 'Platinum', tooltip: 'Plano completo' },
-      ]}
-    />
-  </div>
-);
+export const MarkersAndLabels = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  return (
+    <div style={column}>
+      <UaiSlider value={50} min={0} max={100} step={25} markers label ariaLabel={t('numericScale')} />
+      <UaiSlider
+        value={1}
+        markers
+        label
+        showTooltip
+        ariaLabel={t('plan')}
+        dataMarkers={[
+          { value: 0, name: 'Standard', tooltip: t('basicPlan') },
+          { value: 1, name: 'Plus', tooltip: t('intermediatePlan') },
+          { value: 2, name: 'Gold', tooltip: t('bestValue') },
+          { value: 3, name: 'Platinum', tooltip: t('completePlan') },
+        ]}
+      />
+    </div>
+  );
+};
 
 export const Usage = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
   const [value, setValue] = useState(50);
   return (
     <UaiSlider
@@ -97,7 +150,7 @@ export const Usage = () => {
       step={5}
       value={value}
       showHeader
-      headerLabel="Temperatura"
+      headerLabel={t('temperature')}
       valueText={`${value}%`}
       showTooltip
       onUaiChange={(event) => setValue(Number(event.detail.name))}
@@ -117,7 +170,7 @@ Usage.parameters = {
     step={5}
     value={value}
     showHeader
-    headerLabel="Temperatura"
+    headerLabel="Temperature"
     valueText={\`\${value}%\`}
     showTooltip
     onUaiChange={(event) => setValue(Number(event.detail.name))}

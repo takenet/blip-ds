@@ -1,15 +1,40 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as BannerStories from './uai-banner.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Banner
+
+<Localized locale="en">
+
+## Overview
+
+Notification bar for system, info, success, warning, or error messages. Use for page- or section-level notices; for transient feedback, use a toast.
+
+In React, import `UaiBanner` and `UaiThemeProvider` from `blip-ds-react/dist/components`. Declare the theme at the root and load the **Figtree** font and the UAI icons CSS (`blip-tokens/uai-icons/css`) once in the application.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
 Barra de notificação para mensagens de sistema, informação, sucesso, alerta ou erro. Use para avisos da página ou de uma seção; para retornos passageiros, use um toast.
 
 No React, importe `UaiBanner` e `UaiThemeProvider` de `blip-ds-react/dist/components`. Declare o tema na raiz e carregue a fonte **Figtree** e o CSS dos ícones UAI (`blip-tokens/uai-icons/css`) uma vez na aplicação.
+
+</Localized>
+
+<Localized locale="es">
+
+## Visión general
+
+Barra de notificación para mensajes de sistema, información, éxito, advertencia o error. Úsala para avisos de página o de una sección; para retroalimentación pasajera, usa un toast.
+
+En React, importa `UaiBanner` y `UaiThemeProvider` de `blip-ds-react/dist/components`. Declara el tema en la raíz y carga la fuente **Figtree** y el CSS de los íconos UAI (`blip-tokens/uai-icons/css`) una vez en la aplicación.
+
+</Localized>
 
 ```jsx
 import { UaiBanner, UaiThemeProvider } from 'blip-ds-react/dist/components';
@@ -30,23 +55,97 @@ import 'blip-tokens/uai-icons/css';
 <Canvas of={BannerStories.Playground} />
 <Controls of={BannerStories.Playground} />
 
+<Localized locale="en">
+
+## Variants
+
+Each variant has its own icon and uses semantic tokens: `system` (inverted action surface), `info`, `success`, `warning`, and `error`. Meaning never relies on color alone: the icon accompanies the variant.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Variantes
 
 Cada variante tem um ícone próprio e usa tokens semânticos: `system` (superfície de ação invertida), `info`, `success`, `warning` e `error`. O significado nunca depende só da cor: o ícone acompanha a variante.
 
+</Localized>
+
+<Localized locale="es">
+
+## Variantes
+
+Cada variante tiene su propio ícono y usa tokens semánticos: `system` (superficie de acción invertida), `info`, `success`, `warning` y `error`. El significado nunca depende solo del color: el ícono acompaña a la variante.
+
+</Localized>
+
 <Canvas of={BannerStories.Variants} />
+
+<Localized locale="en">
+
+## Heading and text
+
+`heading` is optional: use a short, objective title without a trailing period stating the reason for the notification. Body text goes in the default slot, preferably on a single line.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Título e texto
 
 `heading` é opcional: use um título curto e objetivo, sem ponto final, informando o motivo da notificação. O texto vai no slot padrão, preferencialmente em uma linha.
 
+</Localized>
+
+<Localized locale="es">
+
+## Título y texto
+
+`heading` es opcional: usa un título breve y objetivo, sin punto final, indicando el motivo de la notificación. El texto va en el slot predeterminado, preferiblemente en una línea.
+
+</Localized>
+
 <Canvas of={BannerStories.WithoutHeading} />
+
+<Localized locale="en">
+
+## Context
+
+`outside` (default) is a full-width bar with square corners. `inside` rounds the corners for use inside a container and matches the UAI Core design.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Contexto
 
 `outside` (padrão) é uma barra de largura total, sem cantos arredondados. `inside` arredonda os cantos para uso dentro de um contêiner e corresponde ao desenho do UAI Core.
 
+</Localized>
+
+<Localized locale="es">
+
+## Contexto
+
+`outside` (predeterminado) es una barra de ancho completo, sin esquinas redondeadas. `inside` redondea las esquinas para uso dentro de un contenedor y corresponde al diseño de UAI Core.
+
+</Localized>
+
 <Canvas of={BannerStories.Contexts} />
+
+<Localized locale="en">
+
+## Link and close
+
+The `link` slot accepts a link or action displayed before the close button; use an `<a>` or `<button>` with short text. `button-close="true"` shows the close button, which emits `uaiBannerClose` and hides the banner. `closeLabel` sets the button's accessible name.
+
+## Methods
+
+`toggle()` toggles banner visibility.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Link e fechar
 
@@ -56,13 +155,49 @@ O slot `link` recebe um link ou ação exibido antes do botão de fechar; use um
 
 `toggle()` alterna a visibilidade do banner.
 
+</Localized>
+
+<Localized locale="es">
+
+## Enlace y cierre
+
+El slot `link` recibe un enlace o acción mostrado antes del botón de cierre; usa un `<a>` o `<button>` con texto breve. `button-close="true"` muestra el botón de cierre, que emite `uaiBannerClose` y oculta el banner. `closeLabel` define el nombre accesible del botón.
+
+## Métodos
+
+`toggle()` alterna la visibilidad del banner.
+
+</Localized>
+
 <Canvas of={BannerStories.Methods} sourceState="shown" />
+
+<Localized locale="en">
+
+## Accessibility
+
+`error` and `warning` variants use `role="alert"`; the others use `role="status"`. The icon is decorative. The close button is a native `<button>` with `aria-label`, visible focus, and a 40px target.
+
+## Migration from `bds-banner`
+
+Replace `BdsBanner` with `UaiBanner`, `onBdsBannerClose` with `onUaiBannerClose`, and wrap the application in `UaiThemeProvider`. `bannerAlign`, `buttonClose`, `context`, `variant`, `dtButtonClose`, and the `toggle()` method are preserved. Differences:
+
+- Variant icons follow UAI Core: `system` uses the balloon and `info` uses the "i" (they were swapped in legacy).
+- The link goes in the `link` slot instead of `bds-banner-link`. `bannerAlign` is kept only for compatibility, with no visual effect.
+- `heading`, `closeLabel`, and ARIA roles are additions.
+
+Tokens: `action-primary-default`, `action-primary-foreground`, `surface-paper`, `content-primary`, `feedback-info`, `feedback-success`, `feedback-warning`, `feedback-error`, `border-width-default`, `radius-md`, `radius-lg`, `radius-xl`, `spacing-md`, `spacing-sm`, `sizing-xl`, `sizing-3xl`, `control-height-medium`, `elevation-dialog`, `body-base`, `font-weight-medium`, `border-ring`, `duration-fast`, and `easing-standard`.
+
+[Component in UAI Core](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=2827-6304).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
 Variantes `error` e `warning` usam `role="alert"`; as demais, `role="status"`. O ícone é decorativo. O botão de fechar é um `<button>` nativo com `aria-label`, foco visível e alvo de 40px.
 
-## Migração do bds-banner
+## Migração do `bds-banner`
 
 Troque `BdsBanner` por `UaiBanner`, `onBdsBannerClose` por `onUaiBannerClose` e envolva a aplicação em `UaiThemeProvider`. `bannerAlign`, `buttonClose`, `context`, `variant`, `dtButtonClose` e o método `toggle()` são preservados. Diferenças:
 
@@ -73,3 +208,25 @@ Troque `BdsBanner` por `UaiBanner`, `onBdsBannerClose` por `onUaiBannerClose` e 
 Tokens: `action-primary-default`, `action-primary-foreground`, `surface-paper`, `content-primary`, `feedback-info`, `feedback-success`, `feedback-warning`, `feedback-error`, `border-width-default`, `radius-md`, `radius-lg`, `radius-xl`, `spacing-md`, `spacing-sm`, `sizing-xl`, `sizing-3xl`, `control-height-medium`, `elevation-dialog`, `body-base`, `font-weight-medium`, `border-ring`, `duration-fast` e `easing-standard`.
 
 [Componente no UAI Core](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=2827-6304).
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+Las variantes `error` y `warning` usan `role="alert"`; las demás, `role="status"`. El ícono es decorativo. El botón de cierre es un `<button>` nativo con `aria-label`, foco visible y un área táctil de 40px.
+
+## Migración desde `bds-banner`
+
+Reemplaza `BdsBanner` por `UaiBanner`, `onBdsBannerClose` por `onUaiBannerClose` y envuelve la aplicación en `UaiThemeProvider`. Se preservan `bannerAlign`, `buttonClose`, `context`, `variant`, `dtButtonClose` y el método `toggle()`. Diferencias:
+
+- Los íconos de las variantes siguen UAI Core: `system` usa el globo y `info` usa la "i" (en el legado estaban invertidos).
+- El enlace va en el slot `link`, no en `bds-banner-link`. `bannerAlign` se mantiene solo por compatibilidad, sin efecto visual.
+- `heading`, `closeLabel` y los roles ARIA son incorporaciones nuevas.
+
+Tokens: `action-primary-default`, `action-primary-foreground`, `surface-paper`, `content-primary`, `feedback-info`, `feedback-success`, `feedback-warning`, `feedback-error`, `border-width-default`, `radius-md`, `radius-lg`, `radius-xl`, `spacing-md`, `spacing-sm`, `sizing-xl`, `sizing-3xl`, `control-height-medium`, `elevation-dialog`, `body-base`, `font-weight-medium`, `border-ring`, `duration-fast` y `easing-standard`.
+
+[Componente en UAI Core](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=2827-6304).
+
+</Localized>

@@ -2,6 +2,25 @@ import React from 'react';
 import { useEffect } from 'react';
 import DocumentationTemplate from './accordion.mdx';
 import { BdsAccordion, BdsAccordionBody, BdsAccordionHeader, BdsTypo } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    accordionTitle: 'Accordion title',
+    paragraph:
+      'An accordion is a vertically stacked list of headers that reveal or hide associated sections of content.',
+  },
+  'pt-BR': {
+    accordionTitle: 'Título do accordion',
+    paragraph:
+      'Um accordion é uma lista de cabeçalhos empilhados verticalmente que revelam ou ocultam seções de conteúdo associados.',
+  },
+  es: {
+    accordionTitle: 'Título del accordion',
+    paragraph:
+      'Un accordion es una lista de encabezados apilados verticalmente que revelan u ocultan secciones de contenido asociadas.',
+  },
+};
 
 export default {
   title: 'BDS Components/[deprecated] Accordion',
@@ -17,6 +36,8 @@ const paragraph =
   'Um accordion é uma lista de cabeçalhos empilhados verticalmente que revelam ou ocultam seções de conteúdo associados.';
 
 export const Properties = (args) => {
+  const locale = useStorybookLocale();
+
   return (
     <bds-accordion start-open={args.startOpen} divisor={args.divisor}>
       <bds-accordion-header
@@ -27,7 +48,7 @@ export const Properties = (args) => {
         avatar-thumb={args.avatarThumb}
       ></bds-accordion-header>
       <bds-accordion-body>
-        <bds-typo variant="fs-16">{paragraph}</bds-typo>
+        <bds-typo variant="fs-16">{translate(COPY, 'paragraph', locale)}</bds-typo>
       </bds-accordion-body>
     </bds-accordion>
   );
@@ -36,57 +57,57 @@ export const Properties = (args) => {
 Properties.argTypes = {
   accordionTitle: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Coloque o titulo do cabeçalho.',
+    description: 'Set the header title.',
     control: 'text',
   },
   icon: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Defina o ícone que será utilizado no botão (Apenas outline).',
+    description: 'Set the icon used in the button (outline only).',
     control: 'text',
   },
   iconColor: {
     table: {
       defaultValue: { summary: 'inherit' },
     },
-    description: 'Defina a cor do ícone que será utilizado no botão (Apenas outline).',
+    description: 'Set the color of the icon used in the button (outline only).',
     control: 'text',
   },
   avatarName: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Defina o nome aplicado no avatar.',
+    description: 'Set the name applied to the avatar.',
     control: 'text',
   },
   avatarThumb: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Insira o link da imagem.',
+    description: 'Set the image URL.',
     control: 'text',
   },
   startOpen: {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Escolha se o accordion será iniciado aberto.',
+    description: 'Choose whether the accordion starts open.',
     control: 'boolean',
   },
   divisor: {
     table: {
       defaultValue: { summary: 'true' },
     },
-    description: 'Escolha se o accordion terá a linha inferior.',
+    description: 'Choose whether the accordion displays the bottom divider line.',
     control: 'boolean',
   },
 };
 
 Properties.args = {
-  accordionTitle: 'Título do accordion',
+  accordionTitle: 'Accordion title',
   avatarName: '',
   avatarThumb: '',
   icon: '',
@@ -96,6 +117,8 @@ Properties.args = {
 };
 
 export const Methods = () => {
+  const locale = useStorybookLocale();
+
   const btToggle = async (id) => {
     const acc = document.getElementById(id);
     await acc.toggle();
@@ -123,14 +146,14 @@ export const Methods = () => {
       </bds-grid>
       <bds-accordion id="accordion">
         <bds-accordion-header
-          accordion-title="Título do accordion"
+          accordion-title={translate(COPY, 'accordionTitle', locale)}
           icon=""
           icon-color=""
           avatar-name=""
           avatar-thumb=""
         ></bds-accordion-header>
         <bds-accordion-body>
-          <bds-typo variant="fs-16">{paragraph}</bds-typo>
+          <bds-typo variant="fs-16">{translate(COPY, 'paragraph', locale)}</bds-typo>
         </bds-accordion-body>
       </bds-accordion>
     </bds-grid>

@@ -1,23 +1,79 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiInputPhoneStories from './uai-input-phone.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Input Phone
 
+<Localized locale="en">
+
+Phone number field with a country calling code selector on the left. Use when the number can belong to another country. For a number without a country code, use input; to choose from a list without typing, use select.
+
+## Playground
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Campo para número de telefone com o código do país (DDI) em um seletor à esquerda. Use quando o número pode ser de outro país. Para um número sem país, use o input; para escolher de uma lista sem digitar, use o select.
 
 ## Playground
+
+</Localized>
+
+<Localized locale="es">
+
+Campo para número de teléfono con el código de país (prefijo internacional) en un selector a la izquierda. Úselo cuando el número pueda ser de otro país. Para un número sin país, use input; para elegir de una lista sin escribir, use select.
+
+## Playground
+
+</Localized>
 
 <Canvas of={UaiInputPhoneStories.Playground} />
 
 <Controls of={UaiInputPhoneStories.Playground} />
 
+<Localized locale="en">
+
+## Usage
+
+A contact form with the phone number controlled by state, native validation, and submission. The code below can be copied as a starting point.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
 
 Um formulário de contato com o telefone controlado por estado, validação nativa e envio. O código abaixo pode ser copiado como ponto de partida.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Un formulario de contacto con el teléfono controlado por estado, validación nativa y envío. El código siguiente puede copiarse como punto de partida.
+
+</Localized>
+
 <Canvas of={UaiInputPhoneStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+- Wrap the screen in a `UaiThemeProvider` and load the **Figtree** font and the UAI icon CSS once in the application.
+- `text` is the phone number and `value` is the dialing code (`+55` by default). The number is free-form: the component does not apply a mask or detect the country from the number.
+- Without `label`, the label defaults to the localized text: "Telefone" (`pt_BR`), "Phone number" (`en_US`), or "Teléfono" (`es_ES`).
+- Outside React, use the `<uai-input-phone>` custom element with kebab-case properties (`helper-message`) and events `uaiPhoneNumberChange`, `uaiInput`, etc.
+
+## States
+
+`danger` takes precedence over `success`. Error and success display an icon in addition to color. Focus appears on the field border and, on the prefix, as its own ring. In `readonly` and `disabled`, the list does not open: in `readonly`, the prefix arrow is hidden, and in `disabled`, it is dimmed along with the rest of the field, which is excluded from form submission.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - Envolva a tela em um `UaiThemeProvider` e carregue a fonte **Figtree** e o CSS dos ícones UAI uma vez na aplicação.
 - `text` é o número e `value` é o código discável (`+55` por padrão). O número é livre: o componente não aplica máscara nem detecta o país pelo número.
@@ -28,16 +84,75 @@ Um formulário de contato com o telefone controlado por estado, validação nati
 
 `danger` tem prioridade sobre `success`. Erro e sucesso mostram um ícone além da cor. O foco aparece no contorno do campo e, no prefixo, como anel próprio. Em `readonly` e `disabled` a lista não abre: em `readonly` a seta do prefixo some e, em `disabled`, ela fica esmaecida como o resto do campo, que sai do formulário.
 
+</Localized>
+
+<Localized locale="es">
+
+- Envuelva la pantalla en un `UaiThemeProvider` y cargue la fuente **Figtree** y el CSS de los iconos UAI una sola vez en la aplicación.
+- `text` es el número y `value` es el código telefónico (`+55` por defecto). El número es libre: el componente no aplica máscara ni detecta el país a partir del número.
+- Sin `label`, la etiqueta usa el texto predeterminado del idioma: "Telefone" (`pt_BR`), "Phone number" (`en_US`) o "Teléfono" (`es_ES`).
+- Fuera de React, use el custom element `<uai-input-phone>`, con las propiedades en kebab-case (`helper-message`) y los eventos `uaiPhoneNumberChange`, `uaiInput`, etc.
+
+## Estados
+
+`danger` tiene prioridad sobre `success`. Error y éxito muestran un icono además del color. El foco aparece en el contorno del campo y, en el prefijo, como un anillo propio. En `readonly` y `disabled`, la lista no se abre: en `readonly` la flecha del prefijo desaparece y, en `disabled`, se atenúa como el resto del campo, que sale del formulario.
+
+</Localized>
+
 <Canvas of={UaiInputPhoneStories.States} />
 
 <Canvas of={UaiInputPhoneStories.Focus} />
+
+<Localized locale="en">
+
+| Size | Height |
+| --- | --- |
+| `short` | `control-height/short` |
+| `medium` (default) | `control-height/medium` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 | Tamanho | Altura |
 | --- | --- |
 | `short` | `control-height/short` |
 | `medium` (padrão) | `control-height/medium` |
 
+</Localized>
+
+<Localized locale="es">
+
+| Tamaño | Altura |
+| --- | --- |
+| `short` | `control-height/short` |
+| `medium` (predeterminado) | `control-height/medium` |
+
+</Localized>
+
 <Canvas of={UaiInputPhoneStories.Sizes} />
+
+<Localized locale="en">
+
+## Behavior
+
+### Country selector
+
+| Rule | Test |
+| --- | --- |
+| The prefix is a `<button>` with `aria-haspopup="listbox"` and `aria-expanded`; click, Enter, or Space opens the list on the top layer | `test/uai-input-phone.e2e.ts` |
+| The list has a maximum height of 200 px at default scale (five `control-height/medium`), reduced to available space on smaller screens, with internal scrolling | `test/uai-input-phone.e2e.ts` |
+| Arrow keys, Home, and End move the active option; Enter or Space selects, closes the list, and returns focus to the prefix | `test/uai-input-phone.e2e.ts` |
+| Typing a letter activates the first country whose name starts with it | `test/uai-input-phone.e2e.ts` |
+| Esc or clicking outside closes without changing the country and emits `uaiCancel`; Tab closes the list | `test/uai-input-phone.e2e.ts` |
+| `changeCountry(code, isoCode, flag)` changes code and flag and emits `uaiPhoneNumberChange` | `test/uai-input-phone.spec.tsx` |
+| Official flag at `sizing/sm` with `alt=""`; a country without published artwork displays only the code | `test/uai-input-phone.spec.tsx` |
+| In `readonly` or `disabled`, no arrow and the list does not open | `test/uai-input-phone.spec.tsx` |
+| Unknown `language` falls back to `pt_BR` and unknown `size` to `medium`, with a single warning | `test/uai-input-phone.spec.tsx` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -55,9 +170,48 @@ Um formulário de contato com o telefone controlado por estado, validação nati
 | Em `readonly` ou `disabled`, sem seta e sem abrir a lista | `test/uai-input-phone.spec.tsx` |
 | `language` desconhecido cai em `pt_BR` e `size` desconhecido em `medium`, com aviso único | `test/uai-input-phone.spec.tsx` |
 
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+### Selector de país
+
+| Regla | Prueba |
+| --- | --- |
+| El prefijo es un `<button>` con `aria-haspopup="listbox"` y `aria-expanded`; clic, Enter o Espacio abren la lista en la top layer | `test/uai-input-phone.e2e.ts` |
+| La lista tiene una altura máxima de 200 px en la escala predeterminada (cinco `control-height/medium`), reducida al espacio disponible en pantallas más pequeñas, con desplazamiento interno | `test/uai-input-phone.e2e.ts` |
+| Las flechas, Home y End mueven la opción activa; Enter o Espacio seleccionan, cierran la lista y devuelven el foco al prefijo | `test/uai-input-phone.e2e.ts` |
+| Escribir una letra activa el primer país cuyo nombre comienza con ella | `test/uai-input-phone.e2e.ts` |
+| Esc o clic fuera cierran sin cambiar de país y emiten `uaiCancel`; Tab cierra la lista | `test/uai-input-phone.e2e.ts` |
+| `changeCountry(code, isoCode, flag)` cambia el código y la bandera y emite `uaiPhoneNumberChange` | `test/uai-input-phone.spec.tsx` |
+| Bandera oficial en `sizing/sm`, con `alt=""`; un país sin ilustración publicada muestra solo el código | `test/uai-input-phone.spec.tsx` |
+| En `readonly` o `disabled`, sin flecha y sin abrir la lista | `test/uai-input-phone.spec.tsx` |
+| Un `language` desconocido vuelve a `pt_BR` y un `size` desconocido a `medium`, con una sola advertencia | `test/uai-input-phone.spec.tsx` |
+
+</Localized>
+
 <Canvas of={UaiInputPhoneStories.Countries} />
 
 <Canvas of={UaiInputPhoneStories.Languages} />
+
+<Localized locale="en">
+
+### Form and validation
+
+| Rule | Test |
+| --- | --- |
+| With `name` (or `inputName`), submits a `"<code> <number>"` entry without normalization, such as `phone=+55 11 99999-0000`; without a name or number, nothing is submitted | `test/uai-input-phone.e2e.ts` |
+| Resetting the form restores the initial number and code and clears validation | `test/uai-input-phone.e2e.ts` |
+| Inside a disabled `fieldset`, field and prefix are disabled and the value is not submitted | `test/uai-input-phone.e2e.ts` |
+| Empty `required` shows `requiredErrorMessage` on blur or submit | `test/uai-input-phone.e2e.ts` |
+| Characters other than digits, space, `+`, `-`, `(`, `)`, and `.` show `numberErrorMessage` and `isValid()` returns `false`; without the prop, the browser message is used | `test/uai-input-phone.e2e.ts` |
+| With code `+55`, the number accepts up to 25 characters, as in legacy | `test/uai-input-phone.spec.tsx` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Formulário e validação
 
@@ -70,7 +224,43 @@ Um formulário de contato com o telefone controlado por estado, validação nati
 | Caracteres fora de dígitos, espaço, `+`, `-`, `(`, `)` e `.` mostram `numberErrorMessage` e `isValid()` retorna `false`; sem a prop, vale a mensagem do navegador | `test/uai-input-phone.e2e.ts` |
 | Com o código `+55`, o número aceita até 25 caracteres, como no legado | `test/uai-input-phone.spec.tsx` |
 
+</Localized>
+
+<Localized locale="es">
+
+### Formulario y validación
+
+| Regla | Prueba |
+| --- | --- |
+| Con `name` (o `inputName`), envía una entrada `"<código> <número>"` sin normalización, como `phone=+55 11 99999-0000`; sin nombre o sin número, no se envía nada | `test/uai-input-phone.e2e.ts` |
+| Restablecer el formulario vuelve al número y código iniciales y limpia la validación | `test/uai-input-phone.e2e.ts` |
+| Dentro de un `fieldset` deshabilitado, el campo y el prefijo quedan deshabilitados y el valor no se envía | `test/uai-input-phone.e2e.ts` |
+| `required` vacío muestra `requiredErrorMessage` al salir del campo o al enviar | `test/uai-input-phone.e2e.ts` |
+| Los caracteres distintos de dígitos, espacio, `+`, `-`, `(`, `)` y `.` muestran `numberErrorMessage` e `isValid()` devuelve `false`; sin la prop, se usa el mensaje del navegador | `test/uai-input-phone.e2e.ts` |
+| Con el código `+55`, el número acepta hasta 25 caracteres, como en el legado | `test/uai-input-phone.spec.tsx` |
+
+</Localized>
+
 <Canvas of={UaiInputPhoneStories.Form} />
+
+<Localized locale="en">
+
+### Events and methods
+
+| React | Custom element | When | `detail` |
+| --- | --- | --- | --- |
+| `onUaiPhoneNumberChange` | `uaiPhoneNumberChange` | Number or country changes | `{ value, code, isoCode, country }` (`value` is the number, `code` is the dialing code) |
+| `onUaiInput` | `uaiInput` | On each keystroke in the number | Native `InputEvent` |
+| `onUaiCancel` | `uaiCancel` | The list closes without picking a country | — |
+| `onUaiFocus` / `onUaiBlur` | `uaiFocus` / `uaiBlur` | Field gains or loses focus | — |
+
+Covered by `test/uai-input-phone.spec.tsx` (payload and methods) and `test/uai-input-phone.e2e.ts` (typing, focus, and Esc).
+
+Methods: `changeCountry(code, isoCode, flag)`, `setFocus()`, `removeFocus()`, `isValid()`, and `clear()`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Eventos e métodos
 
@@ -85,7 +275,84 @@ Cobertos por `test/uai-input-phone.spec.tsx` (payload e métodos) e `test/uai-in
 
 Métodos: `changeCountry(code, isoCode, flag)`, `setFocus()`, `removeFocus()`, `isValid()` e `clear()`.
 
+</Localized>
+
+<Localized locale="es">
+
+### Eventos y métodos
+
+| React | Custom element | Cuándo | `detail` |
+| --- | --- | --- | --- |
+| `onUaiPhoneNumberChange` | `uaiPhoneNumberChange` | Cambia el número o el país | `{ value, code, isoCode, country }` (`value` es el número, `code` es el código de país) |
+| `onUaiInput` | `uaiInput` | Con cada tecla en el número | `InputEvent` nativo |
+| `onUaiCancel` | `uaiCancel` | La lista se cierra sin elegir un país | — |
+| `onUaiFocus` / `onUaiBlur` | `uaiFocus` / `uaiBlur` | El campo gana o pierde el foco | — |
+
+Cubiertos por `test/uai-input-phone.spec.tsx` (payload y métodos) y `test/uai-input-phone.e2e.ts` (escritura, foco y Esc).
+
+Métodos: `changeCountry(code, isoCode, flag)`, `setFocus()`, `removeFocus()`, `isValid()` y `clear()`.
+
+</Localized>
+
 <Canvas of={UaiInputPhoneStories.Events} />
+
+<Localized locale="en">
+
+### Motion
+
+Field hover and focus, list opening, and arrow rotation use `duration/fast`, `duration/moderate`, and `easing/standard`. With `prefers-reduced-motion: reduce`, everything happens without transition (`test/uai-input-phone.e2e.ts`).
+
+## Accessibility
+
+- The label is a `<label>` associated with the native number input: clicking it focuses the field. Without `label`, the default localized text ensures an accessible name; `aria-label` overrides it when context requires more specific wording.
+- The prefix is a native `<button>` whose name includes the country and code ("Country code: Brazil +55"), `aria-haspopup="listbox"`, and `aria-expanded`.
+- The list is a `listbox` ("Countries") with one `option` per country (flag, name, and code); the current country has `aria-selected="true"` and the active option is indicated by `aria-activedescendant`.
+- When closing the list, focus returns to the prefix. Tab order is: prefix, number, `input-right` slot.
+- Messages are linked to the field via `aria-describedby`; error sets `aria-invalid` and displays an icon and text in addition to color.
+- Focus appears on the field border (`:focus-within`) and on the prefix (`:focus-visible`), using `border/ring`. In high-contrast mode, it becomes a system outline.
+- The flag is decorative (`alt=""`): the code is always visible and included in the button name.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Size and shape | `control-height-short`, `control-height-medium`, `radius-lg`, `border-width-default` |
+| Spacing | `spacing-2xs` (left padding, label, and message), `spacing-xs` (right padding and gap) |
+| Rest and hover | `surface-paper`, `border-input`, `content-secondary` |
+| Focus | `border-ring`, `border-width-thick`, `opacity-focus-ring` |
+| Error and success | `feedback-error`, `feedback-success` |
+| Disabled | `surface-muted`, `border-default`, `content-disabled` |
+| Prefix | `surface-muted`, `radius-md`, `spacing-2xs`, `sizing-sm` (flag), `sizing-lg` (arrow) |
+| Country list | `width-menu`, `surface-paper`, `border-default`, `radius-lg`, `elevation-2`, `spacing-2xs` |
+| Option | `spacing-xs`, `radius-md`, `overlay-hover` (active), `overlay-selected` (selected) |
+| Text | `body-base` (number), `caption` semibold (label), `caption` (message), `content-primary`, `content-placeholder` |
+| Motion | `duration-fast`, `duration-moderate`, `easing-standard`; no transition with reduced motion |
+
+## Migration from `bds-input-phone-number`
+
+Props, slots, and methods keep the same names. Differences:
+
+| `BdsInputPhoneNumber` | `UaiInputPhone` |
+| --- | --- |
+| `onBdsPhoneNumberChange`, `onBdsInput`, `onBdsCancel`, `onBdsFocus`, `onBdsBlur` | `onUaiPhoneNumberChange`, `onUaiInput`, `onUaiCancel`, `onUaiFocus`, `onUaiBlur`, same `detail` |
+| — | `uaiCancel` is also emitted when the list closes without a selection (Esc or outside click) |
+| Default `label` "Phone number" | Default localized text: "Telefone", "Phone number", or "Teléfono" |
+| Prefix is a focusable `div` with inline list | Prefix is a native `<button>` and the list opens on the top layer with listbox keyboard navigation |
+| Legacy flags | Official flags from blip-tokens; countries without artwork show only the code |
+| `options` | Deprecated, no effect; single console warning |
+| Invalid internal `pattern` | Character validation with `numberErrorMessage` |
+| Field outside native `<form>` | Participates in the form: `FormData` (`"<code> <number>"`), reset, validation, and `fieldset` |
+| — | `size` (`short` \| `medium`), `name`, `inputName`, `placeholder`, `readonly`, `aria-label`, `setFocus()`, `isValid()`, `clear()` |
+
+Slot `input-right` and parts `input-container` and `input__message` remain; `input`, `country-button`, `country-list`, and `country-option` are new.
+
+## Design
+
+[UaiInputPhone in Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2294-375)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Movimento
 
@@ -138,3 +405,61 @@ Slot `input-right` e parts `input-container` e `input__message` continuam; `inpu
 ## Design
 
 [UaiInputPhone no Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2294-375)
+
+</Localized>
+
+<Localized locale="es">
+
+### Movimiento
+
+Hover y foco del campo, apertura de la lista y rotación de la flecha usan `duration/fast`, `duration/moderate` y `easing/standard`. Con `prefers-reduced-motion: reduce`, todo ocurre sin transición (`test/uai-input-phone.e2e.ts`).
+
+## Accesibilidad
+
+- La etiqueta es un `<label>` asociado al input nativo del número: hacer clic en ella enfoca el campo. Sin `label`, el texto predeterminado del idioma garantiza el nombre; `aria-label` sustituye el nombre accesible cuando el contexto pide un texto más específico.
+- El prefijo es un `<button>` nativo con un nombre que incluye el país y el código ("Código de país: Brasil +55"), `aria-haspopup="listbox"` y `aria-expanded`.
+- La lista es un `listbox` ("Países") con una `option` por país (bandera, nombre y código); el país actual tiene `aria-selected="true"` y la opción activa se indica mediante `aria-activedescendant`.
+- Al cerrar la lista, el foco vuelve al prefijo. El orden de Tab es: prefijo, número, slot `input-right`.
+- Los mensajes se vinculan al campo mediante `aria-describedby`; el error define `aria-invalid` y muestra icono y texto además del color.
+- El foco aparece en el contorno del campo (`:focus-within`) y en el prefijo (`:focus-visible`), con `border/ring`. En modo de alto contraste, se convierte en un contorno del sistema.
+- La bandera es decorativa (`alt=""`): el código está siempre visible y en el nombre del botón.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Tamaño y forma | `control-height-short`, `control-height-medium`, `radius-lg`, `border-width-default` |
+| Espacios | `spacing-2xs` (padding izquierdo, etiqueta y mensaje), `spacing-xs` (padding derecho y gap) |
+| Reposo y hover | `surface-paper`, `border-input`, `content-secondary` |
+| Foco | `border-ring`, `border-width-thick`, `opacity-focus-ring` |
+| Error y éxito | `feedback-error`, `feedback-success` |
+| Deshabilitado | `surface-muted`, `border-default`, `content-disabled` |
+| Prefijo | `surface-muted`, `radius-md`, `spacing-2xs`, `sizing-sm` (bandera), `sizing-lg` (flecha) |
+| Lista de países | `width-menu`, `surface-paper`, `border-default`, `radius-lg`, `elevation-2`, `spacing-2xs` |
+| Opción | `spacing-xs`, `radius-md`, `overlay-hover` (activa), `overlay-selected` (seleccionada) |
+| Texto | `body-base` (número), `caption` semibold (etiqueta), `caption` (mensaje), `content-primary`, `content-placeholder` |
+| Movimiento | `duration-fast`, `duration-moderate`, `easing-standard`; sin transición con movimiento reducido |
+
+## Migración desde `bds-input-phone-number`
+
+Props, slots y métodos mantienen los mismos nombres. Diferencias:
+
+| `BdsInputPhoneNumber` | `UaiInputPhone` |
+| --- | --- |
+| `onBdsPhoneNumberChange`, `onBdsInput`, `onBdsCancel`, `onBdsFocus`, `onBdsBlur` | `onUaiPhoneNumberChange`, `onUaiInput`, `onUaiCancel`, `onUaiFocus`, `onUaiBlur`, mismo `detail` |
+| — | `uaiCancel` también se emite cuando la lista se cierra sin selección (Esc o clic fuera) |
+| `label` predeterminado "Phone number" | Texto predeterminado del idioma: "Telefone", "Phone number" o "Teléfono" |
+| El prefijo es un `div` enfocable con lista inline | El prefijo es un `<button>` nativo y la lista se abre en la top layer, con teclado de listbox |
+| Banderas del legado | Banderas oficiales de blip-tokens; un país sin ilustración muestra solo el código |
+| `options` | Deprecada, sin efecto; advertencia única en la consola |
+| `pattern` interno inválido | Validación de caracteres con `numberErrorMessage` |
+| Campo fuera del `<form>` nativo | Participa en el formulario: `FormData` (`"<código> <número>"`), reset, validación y `fieldset` |
+| — | `size` (`short` \| `medium`), `name`, `inputName`, `placeholder`, `readonly`, `aria-label`, `setFocus()`, `isValid()`, `clear()` |
+
+El slot `input-right` y los parts `input-container` e `input__message` continúan; `input`, `country-button`, `country-list` y `country-option` son nuevos.
+
+## Diseño
+
+[UaiInputPhone en Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2294-375)
+
+</Localized>

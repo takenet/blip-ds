@@ -40,13 +40,13 @@ Properties.argTypes = {
   },
   name: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
   refer: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },

@@ -99,7 +99,7 @@ Properties.argTypes = {
   },
   index: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
   },
   last: {

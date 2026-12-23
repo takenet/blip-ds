@@ -1,9 +1,22 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as NavTreeStories from './uai-nav-tree.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Nav Tree
+
+<Localized locale="en">
+
+## Overview
+
+Container-agnostic navigation tree migrated 1:1 from `bds-nav-tree`: `uai-nav-tree` (root node), `uai-nav-tree-item` (children, indented with a guide line), and `uai-nav-tree-group` (group wrapper coordinating `collapse`). Works in side menus, documentation indexes, and side panels; the container (header, footer, rail, collapse button) lives in the app.
+
+In React, import `UaiNavTree`, `UaiNavTreeItem`, `UaiNavTreeGroup`, and `UaiThemeProvider` from `blip-ds-react` (or `blip-ds-react/dist/scoped`). Declare the theme at the root and load the **Figtree** font and the UAI icon CSS (`blip-tokens/uai-icons/css`) once in the application.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
@@ -11,10 +24,46 @@ import * as NavTreeStories from './uai-nav-tree.stories';
 
 No React, importe `UaiNavTree`, `UaiNavTreeItem`, `UaiNavTreeGroup` e `UaiThemeProvider` de `blip-ds-react` (ou de `blip-ds-react/dist/scoped`). Declare o tema na raiz e carregue a fonte **Figtree** e o CSS dos ícones UAI (`blip-tokens/uai-icons/css`) uma vez na aplicação.
 
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+Árbol de navegación agnóstico al contenedor, migrado 1:1 desde `bds-nav-tree`: `uai-nav-tree` (nodo raíz), `uai-nav-tree-item` (hijos, sangrados con línea guía) y `uai-nav-tree-group` (agrupador que coordina `collapse`). Funciona en menús laterales, índices de documentación y paneles laterales; el contenedor (header, footer, rail, botón de contraer) queda en la aplicación.
+
+En React, importe `UaiNavTree`, `UaiNavTreeItem`, `UaiNavTreeGroup` y `UaiThemeProvider` desde `blip-ds-react` (o desde `blip-ds-react/dist/scoped`). Declare el tema en la raíz y cargue la fuente **Figtree** y el CSS de los iconos UAI (`blip-tokens/uai-icons/css`) una sola vez en la aplicación.
+
+</Localized>
+
 <Canvas of={NavTreeStories.Playground} />
 <Controls of={NavTreeStories.Playground} />
 
-## Mesma API do bds-nav-tree
+<Localized locale="en">
+
+## Same API as `bds-nav-tree`
+
+Tags, props, values, defaults, slots, and methods are the same; only the event prefix changes.
+
+| bds | uai |
+| --- | --- |
+| `bds-nav-tree`, `bds-nav-tree-item`, `bds-nav-tree-group` | `uai-nav-tree`, `uai-nav-tree-item`, `uai-nav-tree-group` |
+| Props `collapse`, `isOpen`, `icon`, `text`, `secondaryText`, `loading`, `disable`, `dataTest` | identical |
+| Slots `header-content` and default | identical |
+| Events `bdsToogleChange`, `bdsNavTreeGroupCloseAll`, `bdsNavTreeGroupOpenAll` | `uaiToogleChange`, `uaiNavTreeGroupCloseAll`, `uaiNavTreeGroupOpenAll` |
+| Methods `toggle()`, `open()`, `close()`, `reciveNumber()`, `closeAll()`, `openAll()` | identical |
+
+Optional non-breaking extensions: `selected` (current page, `aria-current="page"`), `href` and `target` (turns the row into a native link), `iconOnly` (icon only, with text in a tooltip; on the group, applies to all nodes), `hasSubpanel` (chevron › for items that open a subpanel), and `treeLabel` on the group (accessible name of the tree).
+
+## States
+
+Default, hover, focus, selected, loading, and disabled, collapsed and expanded, and icon-only mode.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+## Mesma API do `bds-nav-tree`
 
 Tags, props, valores, padrões, slots e métodos são os mesmos; só o prefixo dos eventos muda.
 
@@ -32,21 +81,114 @@ Extensões opcionais, sem quebrar nada: `selected` (página atual, `aria-current
 
 Default, hover, foco, selecionado, carregando e desabilitado, fechados e abertos, e o modo só ícone.
 
+</Localized>
+
+<Localized locale="es">
+
+## Misma API que `bds-nav-tree`
+
+Etiquetas, props, valores, predeterminados, slots y métodos son los mismos; solo cambia el prefijo de los eventos.
+
+| bds | uai |
+| --- | --- |
+| `bds-nav-tree`, `bds-nav-tree-item`, `bds-nav-tree-group` | `uai-nav-tree`, `uai-nav-tree-item`, `uai-nav-tree-group` |
+| Props `collapse`, `isOpen`, `icon`, `text`, `secondaryText`, `loading`, `disable`, `dataTest` | iguales |
+| Slots `header-content` y el predeterminado | iguales |
+| Eventos `bdsToogleChange`, `bdsNavTreeGroupCloseAll`, `bdsNavTreeGroupOpenAll` | `uaiToogleChange`, `uaiNavTreeGroupCloseAll`, `uaiNavTreeGroupOpenAll` |
+| Métodos `toggle()`, `open()`, `close()`, `reciveNumber()`, `closeAll()`, `openAll()` | iguales |
+
+Extensiones opcionales sin romper compatibilidad: `selected` (página actual, `aria-current="page"`), `href` y `target` (la fila se convierte en un enlace nativo), `iconOnly` (solo icono, con el texto en tooltip; en el grupo aplica a todos los nodos), `hasSubpanel` (chevron › en elementos que abren un subpanel) y `treeLabel` en el grupo (nombre accesible del árbol).
+
+## Estados
+
+Default, hover, foco, seleccionado, cargando y deshabilitado, contraídos y expandidos, y modo solo icono.
+
+</Localized>
+
 <Canvas of={NavTreeStories.States} />
 
-## Grupo: single e multiple
+<Localized locale="en">
+
+## Group: `single` and `multiple`
+
+With `collapse="single"`, opening one node closes the others; with `multiple`, several can remain open. Counters go in the `header-content` slot (a `uai-badge`).
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+## Grupo: `single` e `multiple`
 
 Com `collapse="single"`, abrir um nó fecha os outros; com `multiple`, vários ficam abertos. Contadores vão no slot `header-content` (um `uai-badge`).
 
+</Localized>
+
+<Localized locale="es">
+
+## Grupo: `single` y `multiple`
+
+Con `collapse="single"`, abrir un nodo cierra los demás; con `multiple`, varios permanecen abiertos. Los contadores van en el slot `header-content` (un `uai-badge`).
+
+</Localized>
+
 <Canvas of={NavTreeStories.Group} />
+
+<Localized locale="en">
+
+## Icon only
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Só ícone
 
+</Localized>
+
+<Localized locale="es">
+
+## Solo icono
+
+</Localized>
+
 <Canvas of={NavTreeStories.IconOnly} />
+
+<Localized locale="en">
+
+## Outside a menu
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Fora de um menu
 
+</Localized>
+
+<Localized locale="es">
+
+## Fuera de un menú
+
+</Localized>
+
 <Canvas of={NavTreeStories.Index} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- The group has `role="tree"` (named by `treeLabel`); each row has `role="treeitem"`, with `aria-expanded` when it has children, `aria-current="page"` when selected, and `aria-disabled` when disabled or loading.
+- Keyboard: ↑/↓ move between visible nodes, Home/End jump to first and last, → expands a collapsed node or enters its first child, ← collapses an expanded node or moves up to the parent, Enter and Space activate (on a link, Enter follows the URL).
+- Visible focus using the UAI focus ring in both light and dark themes.
+
+## Do and don't
+
+- Do: use inside the app's container (side menu, sidebar, index); pass counters through `header-content`; use `uai-list` for flat non-hierarchical lists.
+- Don't: place header, footer, rail, or collapse button inside the tree (they belong to the container); apply arbitrary colors or heavy borders to the selected item.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
@@ -58,3 +200,20 @@ Com `collapse="single"`, abrir um nó fecha os outros; com `multiple`, vários f
 
 - Faça: use dentro do contêiner do app (side menu, sidebar, índice); passe contadores pelo `header-content`; use `uai-list` para listas planas sem hierarquia.
 - Evite: header, footer, rail ou botão de recolher dentro da árvore (são do contêiner); cores soltas ou borda forte no item selecionado.
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- El grupo tiene `role="tree"` (nombrado por `treeLabel`); cada fila tiene `role="treeitem"`, con `aria-expanded` cuando tiene hijos, `aria-current="page"` cuando está seleccionada y `aria-disabled` cuando está deshabilitada o cargando.
+- Teclado: ↑/↓ navegan entre los nodos visibles, Home/End van al primero y al último, → expande el nodo contraído o entra al primer hijo, ← contrae el nodo abierto o sube al padre, Enter y Espacio activan (en un enlace, Enter sigue la dirección).
+- Foco visible con el anillo de foco UAI, en temas claro y oscuro.
+
+## Qué hacer y qué evitar
+
+- Haga: úselo dentro del contenedor de la aplicación (menú lateral, barra lateral, índice); pase contadores mediante `header-content`; use `uai-list` para listas planas sin jerarquía.
+- Evite: incluir header, footer, rail o botón de contraer dentro del árbol (pertenecen al contenedor); colores sueltos o bordes fuertes en el elemento seleccionado.
+
+</Localized>

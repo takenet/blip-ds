@@ -1,50 +1,155 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import { ColorTokens } from './foundation-blocks';
 
 <Meta id="uai-foundation-colors" title="Foundations/Colors" />
 
-# Colors
+<Localized locale="en">
+
+<h1 id="colors">Colors</h1>
+
+UAI colors are semantic: each token has a role, and its value changes between light and dark themes. Choose by role and always use the variable, such as `var(--uai-surface-paper)`.
+
+<h2 id="surface">Surface</h2>
+
+Backgrounds for pages, cards, panels, and highlighted areas.
+
+<ColorTokens group="surface" />
+
+<h2 id="content">Content</h2>
+
+Text and icons. Combine them with the surface where they appear.
+
+<ColorTokens group="content" />
+
+<h2 id="action">Action</h2>
+
+Interactive components, such as buttons. Normally you use the component, which already applies these tokens.
+
+<ColorTokens group="action" />
+
+<h2 id="border">Border</h2>
+
+Borders, dividers, and focus rings.
+
+<ColorTokens group="border" />
+
+<h2 id="feedback">Feedback</h2>
+
+Statuses: information, success, warning, and error. The `-subtle` tokens are alert backgrounds; use the corresponding strong token for the icon.
+
+<ColorTokens group="feedback" />
+
+<h2 id="overlay">Overlay</h2>
+
+Translucent hover and pressed layers on any interactive surface.
+
+<ColorTokens group="overlay" />
+
+<h2 id="fixed">Fixed</h2>
+
+Colors that do not change with the theme, for use on backgrounds that also remain unchanged.
+
+<ColorTokens group="fixed" />
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h1 id="colors">Cores</h1>
 
 As cores do UAI são semânticas: cada token tem um papel, e o valor muda entre o tema claro e o escuro. Escolha pelo papel e use sempre a variável, como `var(--uai-surface-paper)`.
 
-## Surface
+<h2 id="surface">Superfícies</h2>
 
 Fundos de página, cards, painéis e áreas com destaque.
 
 <ColorTokens group="surface" />
 
-## Content
+<h2 id="content">Conteúdo</h2>
 
 Textos e ícones. Combine com a superfície onde eles aparecem.
 
 <ColorTokens group="content" />
 
-## Action
+<h2 id="action">Ações</h2>
 
 Componentes interativos, como botões. Normalmente você usa o componente, que já aplica estes tokens.
 
 <ColorTokens group="action" />
 
-## Border
+<h2 id="border">Bordas</h2>
 
 Bordas, divisores e o anel de foco.
 
 <ColorTokens group="border" />
 
-## Feedback
+<h2 id="feedback">Feedback</h2>
 
 Status: informação, sucesso, atenção e erro. Os tokens `-subtle` são fundos de alertas; use com o token forte no ícone.
 
 <ColorTokens group="feedback" />
 
-## Overlay
+<h2 id="overlay">Camadas sobrepostas</h2>
 
 Camadas translúcidas de hover e pressed sobre qualquer superfície interativa.
 
 <ColorTokens group="overlay" />
 
-## Fixed
+<h2 id="fixed">Cores fixas</h2>
 
 Cores que não mudam com o tema, para usar sobre fundos que também não mudam.
 
 <ColorTokens group="fixed" />
+
+</Localized>
+
+<Localized locale="es">
+
+<h1 id="colors">Colores</h1>
+
+Los colores de UAI son semánticos: cada token tiene una función y su valor cambia entre los temas claro y oscuro. Elige según su función y usa siempre la variable, como `var(--uai-surface-paper)`.
+
+<h2 id="surface">Superficies</h2>
+
+Fondos de páginas, tarjetas, paneles y áreas destacadas.
+
+<ColorTokens group="surface" />
+
+<h2 id="content">Contenido</h2>
+
+Textos e íconos. Combínalos con la superficie donde aparecen.
+
+<ColorTokens group="content" />
+
+<h2 id="action">Acciones</h2>
+
+Componentes interactivos, como botones. Normalmente se usa el componente, que ya aplica estos tokens.
+
+<ColorTokens group="action" />
+
+<h2 id="border">Bordes</h2>
+
+Bordes, divisores y anillos de foco.
+
+<ColorTokens group="border" />
+
+<h2 id="feedback">Estados</h2>
+
+Estados: información, éxito, advertencia y error. Los tokens `-subtle` son fondos de alertas; usa el token intenso correspondiente en el ícono.
+
+<ColorTokens group="feedback" />
+
+<h2 id="overlay">Capas superpuestas</h2>
+
+Capas translúcidas de hover y pressed sobre cualquier superficie interactiva.
+
+<ColorTokens group="overlay" />
+
+<h2 id="fixed">Colores fijos</h2>
+
+Colores que no cambian con el tema, para usar sobre fondos que tampoco cambian.
+
+<ColorTokens group="fixed" />
+
+</Localized>

@@ -156,7 +156,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'medium' },
     },
-    description: 'Defina qual a interação para abrir o componente.',
+    description: 'Set the icon size.',
     options: [
       'brand',
       'xxx-large',
@@ -194,7 +194,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'icon' },
     },
-    description: 'Define o tipo do ícone como emoji ou logo. (opcional)',
+    description: 'Set the icon type as emoji or logo. (optional)',
     control: 'text',
   },
 };
@@ -216,7 +216,7 @@ export const AllOutlineIcons = () => {
   }, []);
 
   useEffect(() => {
-    // Aqui você pode filtrar os ícones com base no valor de pesquisa.
+    // Filter icons based on the search value.
     const filtered = outlineIconsName.filter((name) => name.toLowerCase().includes(searchValue.toLowerCase()));
     setFilteredIcons(filtered);
   }, [searchValue]);
@@ -254,7 +254,7 @@ export const AllSolidIcons = () => {
   }, []);
 
   useEffect(() => {
-    // Aqui você pode filtrar os ícones com base no valor de pesquisa.
+    // Filter icons based on the search value.
     const filtered = solidIconsName.filter((name) => name.toLowerCase().includes(searchValue.toLowerCase()));
     setFilteredIcons(filtered);
   }, [searchValue]);
@@ -292,7 +292,7 @@ export const AllEmojis = () => {
   }, []);
 
   useEffect(() => {
-    // Aqui você pode filtrar os ícones com base no valor de pesquisa.
+    // Filter emojis based on the search value.
     const filtered = emojiNames.filter((name) => name.toLowerCase().includes(searchValue.toLowerCase()));
     setFilteredIcons(filtered);
   }, [searchValue]);
@@ -330,7 +330,7 @@ export const AllLogos = () => {
   }, []);
 
   useEffect(() => {
-    // Aqui você pode filtrar os ícones com base no valor de pesquisa.
+    // Filter logos based on the search value.
     const filtered = logoNames.filter((name) => name.toLowerCase().includes(searchValue.toLowerCase()));
     setFilteredIcons(filtered);
   }, [searchValue]);

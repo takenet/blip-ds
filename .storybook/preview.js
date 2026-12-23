@@ -1,5 +1,8 @@
 import React from 'react';
 import { defineCustomElements } from '../loader/index.js';
+import { ThemedDocsContainer } from './DocsTheme';
+import { LocaleProvider } from './Localization';
+import { isLocale, readLocale, readTheme } from './preferences';
 // https://github.com/storybookjs/storybook-addon-console/issues/86
 //import { withConsole } from '@storybook/addon-console';
 import './preview.css';
@@ -20,11 +23,28 @@ const jsxDisplayName = ({ type }) => {
   return isTagName(name) ? toPascalCase(name) : name;
 };
 
+export const initialGlobals = {
+  hasTheme: readTheme(),
+  locale: readLocale(),
+};
+
 export const globalTypes = {
+  locale: {
+    name: 'Language',
+    description: 'Language used by translated Storybook content',
+    toolbar: {
+      icon: 'globe',
+      dynamicTitle: true,
+      items: [
+        { value: 'en', title: 'English', right: 'EN' },
+        { value: 'pt-BR', title: 'Português (BR)', right: 'PT-BR' },
+        { value: 'es', title: 'Español', right: 'ES' },
+      ],
+    },
+  },
   hasTheme: {
     name: 'Theme',
     description: 'Defina o tema que o componente será aplicado',
-    defaultValue: 'light',
     values: [
       { name: 'light', value: '#ffffff' },
       { name: 'dark', value: '#292929' },
@@ -39,6 +59,7 @@ export const parameters = {
   //decorators: [(storyFn, context) => withConsole()(storyFn)(context)],
   actions: { argTypesRegex: '^on[A-Z].*' },
   jsx: { displayName: jsxDisplayName },
+  docs: { container: ThemedDocsContainer },
   options: {
     storySort: {
       method: 'alphabetical',
@@ -120,15 +141,17 @@ export const decorators = [
     }, []);
 
     return (
-      <bds-grid height="100%" direction="column">
-        <bds-theme-provider theme={themeValue()}>
-          <bds-grid style={(themeValue() === 'dark' ? {backgroundColor: '#292929', minHeight: '100%', width:'100%'} : {backgroundColor: '#f6f6f6', minHeight: '100%', width:'100%'})} justify-content="center">
-            <bds-grid xxs="12" direction="column" padding="2" data-uai-theme={themeValue()} style={{minHeight: '300px', minWidth: '300px'}}>
-              <Story {...context} />
+      <LocaleProvider value={isLocale(context.globals.locale) ? context.globals.locale : readLocale()}>
+        <bds-grid height="100%" direction="column">
+          <bds-theme-provider theme={themeValue()}>
+            <bds-grid style={(themeValue() === 'dark' ? {backgroundColor: '#292929', minHeight: '100%', width:'100%'} : {backgroundColor: '#f6f6f6', minHeight: '100%', width:'100%'})} justify-content="center">
+              <bds-grid xxs="12" direction="column" padding="2" data-uai-theme={themeValue()} style={{minHeight: '300px', minWidth: '300px'}}>
+                <Story {...context} />
+              </bds-grid>
             </bds-grid>
-          </bds-grid>
-        </bds-theme-provider>
-      </bds-grid>
+          </bds-theme-provider>
+        </bds-grid>
+      </LocaleProvider>
     );
   },
 ];

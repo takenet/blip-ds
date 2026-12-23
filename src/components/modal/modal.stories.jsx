@@ -1,6 +1,25 @@
 import React, { useEffect } from 'react';
 import DocumentationTemplate from './modal.mdx';
 import { BdsButton, BdsModal, BdsModalAction, BdsTypo } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    tutorial: 'Tutorial',
+    confirm: 'Got it',
+    openModal: 'Open modal',
+  },
+  'pt-BR': {
+    tutorial: 'Tutorial',
+    confirm: 'Ok, entendi',
+    openModal: 'Abrir Modal',
+  },
+  es: {
+    tutorial: 'Tutorial',
+    confirm: 'Entendido',
+    openModal: 'Abrir modal',
+  },
+};
 
 export default {
   title: 'BDS Components/[deprecated] Modal',
@@ -12,6 +31,7 @@ export default {
 };
 
 export const Properties = (args) => {
+  const locale = useStorybookLocale();
   const el = document.getElementsByClassName('sb-story');
   if (el.length !== 0) {
     el[0].style.width = '720px';
@@ -35,9 +55,9 @@ export const Properties = (args) => {
       <bds-modal-action>
         <div style={{ display: 'flex', gap: '16px', justifyContent: 'flex-end', width: '100%' }}>
           <bds-button icon="video" variant="secondary">
-            Tutorial
+            {translate(COPY, 'tutorial', locale)}
           </bds-button>
-          <bds-button>Ok, entendi</bds-button>
+          <bds-button>{translate(COPY, 'confirm', locale)}</bds-button>
         </div>
       </bds-modal-action>
     </bds-modal>
@@ -118,6 +138,7 @@ export const Events = () => {
 };
 
 export const Methods = () => {
+  const locale = useStorybookLocale();
   const btToggle = async (id) => {
     const acc = document.getElementById(id);
     await acc.toggle();
@@ -125,7 +146,7 @@ export const Methods = () => {
   return (
     <>
       <bds-button onClick={() => btToggle('modal')} variant="primary" size="short">
-        Abrir Modal
+        {translate(COPY, 'openModal', locale)}
       </bds-button>
       <bds-modal open={true} outzone-close={true} close-button={true} id="modal">
         <bds-typo variant="fs-14" bold="regular">
@@ -137,9 +158,9 @@ export const Methods = () => {
         <bds-modal-action>
           <div style={{ display: 'flex', gap: '16px', justifyContent: 'flex-end', width: '100%' }}>
             <bds-button icon="video" variant="secondary">
-              Tutorial
+              {translate(COPY, 'tutorial', locale)}
             </bds-button>
-            <bds-button onClick={() => btToggle('modal')} >Ok, entendi</bds-button>
+            <bds-button onClick={() => btToggle('modal')}>{translate(COPY, 'confirm', locale)}</bds-button>
           </div>
         </bds-modal-action>
       </bds-modal>

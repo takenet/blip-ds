@@ -1,63 +1,252 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import { DimensionTokens, TokenTable } from './foundation-blocks';
 
 <Meta id="uai-foundation-layout" title="Foundations/Layout" />
 
-# Layout
+<Localized locale="en">
+
+<h1 id="layout">Layout</h1>
+
+Spacing, sizes, control heights, radii, borders, widths, and layers are identical across both themes. Use tokens instead of arbitrary values so screens share the same rhythm as components.
+
+<h2 id="spacing">Spacing</h2>
+
+Space between and inside elements (`gap`, `padding`, `margin`). UAI components primarily use `spacing-xs` (8px), `spacing-sm` (12px), `spacing-md` (16px), and `spacing-lg` (24px).
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h1 id="layout">Layout</h1>
 
 Espaços, tamanhos, alturas de controle, raios, bordas, larguras e camadas são iguais nos dois temas. Use os tokens em vez de valores soltos, para as telas manterem o mesmo ritmo dos componentes.
 
-## Spacing
+<h2 id="spacing">Espaçamento</h2>
 
 Espaço entre elementos e dentro deles (gap, padding, margem). Os componentes UAI usam principalmente `spacing-xs` (8px), `spacing-sm` (12px), `spacing-md` (16px) e `spacing-lg` (24px).
 
+</Localized>
+
+<Localized locale="es">
+
+<h1 id="layout">Diseño</h1>
+
+Espacios, tamaños, alturas de control, radios, bordes, anchos y capas son iguales en ambos temas. Usa los tokens en lugar de valores arbitrarios para que las pantallas mantengan el mismo ritmo que los componentes.
+
+<h2 id="spacing">Espaciado</h2>
+
+Espacio entre elementos y dentro de ellos (`gap`, `padding`, `margin`). Los componentes UAI usan principalmente `spacing-xs` (8px), `spacing-sm` (12px), `spacing-md` (16px) y `spacing-lg` (24px).
+
+</Localized>
+
 <DimensionTokens group="spacing" />
 
-## Sizing
+<Localized locale="en">
+
+<h2 id="sizing">Sizing</h2>
+
+Fixed sizes for icons, avatars, indicators, and cells. Do not use for control heights (use `control-height`) or spacing (use `spacing`). Icons use `sizing-sm` (16px), `sizing-md` (20px), and `sizing-lg` (24px).
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h2 id="sizing">Tamanhos</h2>
 
 Tamanhos fixos de ícones, avatares, indicadores e células. Não use em altura de controle (use `control-height`) nem em espaços (use `spacing`). Os ícones usam `sizing-sm` (16px), `sizing-md` (20px) e `sizing-lg` (24px).
 
+</Localized>
+
+<Localized locale="es">
+
+<h2 id="sizing">Tamaños</h2>
+
+Tamaños fijos de íconos, avatares, indicadores y celdas. No los uses para alturas de control (usa `control-height`) ni para espacios (usa `spacing`). Los íconos usan `sizing-sm` (16px), `sizing-md` (20px) y `sizing-lg` (24px).
+
+</Localized>
+
 <DimensionTokens group="sizing" />
 
-## Control height
+<Localized locale="en">
+
+<h2 id="control-height">Control height</h2>
+
+Height of buttons, inputs, selects, and other controls. `control-height-medium` is the default; when in doubt, use it.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h2 id="control-height">Altura de controle</h2>
 
 Altura de botões, inputs, selects e outros controles. `control-height-medium` é o padrão; na dúvida, use ele.
 
+</Localized>
+
+<Localized locale="es">
+
+<h2 id="control-height">Altura de control</h2>
+
+Altura de botones, inputs, selects y otros controles. `control-height-medium` es el valor predeterminado; ante la duda, úsalo.
+
+</Localized>
+
 <DimensionTokens group="control-height" />
 
-## Radius
+<Localized locale="en">
+
+<h2 id="radius">Radius</h2>
+
+Corner rounding.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h2 id="radius">Raio</h2>
 
 Arredondamento de cantos.
 
+</Localized>
+
+<Localized locale="es">
+
+<h2 id="radius">Radio</h2>
+
+Redondeo de esquinas.
+
+</Localized>
+
 <DimensionTokens group="radius" />
 
-## Border width
+<Localized locale="en">
+
+<h2 id="border-width">Border width</h2>
+
+Thickness of borders and focus rings.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h2 id="border-width">Espessura de borda</h2>
 
 Espessura de bordas e do anel de foco.
 
+</Localized>
+
+<Localized locale="es">
+
+<h2 id="border-width">Grosor de borde</h2>
+
+Grosor de bordes y del anillo de foco.
+
+</Localized>
+
 <DimensionTokens group="border-width" />
 
-## Opacity
+<Localized locale="en">
+
+<h2 id="opacity">Opacity</h2>
+
+Use opacity only where the component contract specifies it. Disabled form controls use `content-disabled` colors, not opacity.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h2 id="opacity">Opacidade</h2>
 
 Opacidade só onde o contrato do componente define. Controles de formulário desabilitados usam as cores `content-disabled`, não opacidade.
 
+</Localized>
+
+<Localized locale="es">
+
+<h2 id="opacity">Opacidad</h2>
+
+Usa opacidad solo donde el contrato del componente lo define. Los controles de formulario deshabilitados usan los colores `content-disabled`, no opacidad.
+
+</Localized>
+
 <DimensionTokens group="opacity" />
 
-## Width
+<Localized locale="en">
+
+<h2 id="width">Width</h2>
+
+Surface widths: menu, panel, tooltip, dialog, sidebar, side menu, and content. Fields and menus that size to their content do not use a fixed width: they grow with content between a minimum and a maximum.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h2 id="width">Largura</h2>
 
 Larguras de superfícies: menu, painel, tooltip, dialog, sidebar, side menu e conteúdo. Campos e menus que acompanham o conteúdo não usam largura fixa: crescem pelo conteúdo, com mínimo e máximo.
 
+</Localized>
+
+<Localized locale="es">
+
+<h2 id="width">Ancho</h2>
+
+Anchos de superficies: menú, panel, tooltip, diálogo, barra lateral, menú lateral y contenido. Los campos y menús que se adaptan al contenido no usan ancho fijo: crecen según el contenido, con mínimo y máximo.
+
+</Localized>
+
 <TokenTable category="layout" group="width" />
 
-## Layer
+<Localized locale="en">
+
+<h2 id="layer">Layer</h2>
+
+Stacking order (`z-index`) across content, navigation, and header. Dropdowns, tooltips, dialogs, drawers, and toasts do not use layers: they open in the browser top layer.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h2 id="layer">Camadas</h2>
 
 Ordem de empilhamento (`z-index`) entre conteúdo, navegação e header. Dropdowns, tooltips, dialogs, drawers e toasts não usam layers: abrem na top layer do navegador.
 
+</Localized>
+
+<Localized locale="es">
+
+<h2 id="layer">Capas</h2>
+
+Orden de apilamiento (`z-index`) entre contenido, navegación y header. Los dropdowns, tooltips, diálogos, drawers y toasts no usan capas: se abren en la top layer del navegador.
+
+</Localized>
+
 <TokenTable category="layout" group="layer" />
 
-## Breakpoint
+<Localized locale="en">
+
+<h2 id="breakpoint">Breakpoint</h2>
+
+Screen widths for max-width media queries. Media queries cannot read CSS custom properties, so breakpoints exist only in SCSS and JS:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h2 id="breakpoint">Breakpoints</h2>
 
 Larguras de tela para media queries de largura máxima. Media query não lê variável CSS, então os breakpoints existem só em SCSS e JS:
+
+</Localized>
+
+<Localized locale="es">
+
+<h2 id="breakpoint">Breakpoints</h2>
+
+Anchos de pantalla para media queries de ancho máximo. Las media queries no leen variables CSS, por lo que los breakpoints existen solo en SCSS y JS:
+
+</Localized>
 
 ```scss
 @use 'blip-tokens/build/scss/uai-layout' as layout;
@@ -69,7 +258,31 @@ Larguras de tela para media queries de largura máxima. Media query não lê var
 
 <TokenTable category="layout" group="breakpoint" />
 
-## Anatomia de página e relação Shell ↔ MFE
+<Localized locale="en">
+
+<h2 id="anatomia-de-página-e-relação-shell--mfe">Page anatomy and Shell ↔ MFE relationship</h2>
+
+In the UAI Core reference frames ([Light](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4649-22352) and [Dark](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4649-21730)), the screen splits responsibilities between the **Portal Shell** and the **MFE Page (`Content`)**:
+
+1. **Shell responsibility (outside the MFE):** renders the global top `Header` and lateral `UaiSidemenu` (`width-side-menu-collapsed` when collapsed / `width-side-menu` when expanded), providing the module a viewport with `--uai-surface-background` background, `--uai-border-default` border, and `--uai-radius-2xl` top-left corner. Inside the isolated MFE, the root container occupies `width: 100%; min-width: 0; container-type: inline-size`.
+2. **Unified horizontal axis across the 5 MFE zones:** all vertical MFE sections share the same side gutter (`--uai-spacing-6xl` on desktop; reducing to `--uai-spacing-md` on narrow viewports below `$uai-breakpoint-sm`) and the same centered usable width (`max-width: var(--uai-width-content)`).
+   - **Why the `--uai-spacing-6xl` gutter is essential:** besides aligning `UaiPageHeader`, Hero, `UaiFilterBar`, `Content`, and the institutional footer, it reserves enough side space for the floating handles (`calc(-1 * var(--uai-spacing-lg))`) of `UaiGrid type="draggable"` without clipping the drag and add (`+`) buttons.
+
+| Vertical MFE zone | Horizontal padding (gutter) | Vertical padding | Internal usable width | Gap between items |
+| --- | --- | --- | --- | --- |
+| **1. `UaiPageHeader`** | `--uai-spacing-6xl` (`--uai-spacing-md` narrow) | `--uai-spacing-md` | `--uai-width-content` | `--uai-spacing-md` |
+| **2. Page Hero** *(optional)* | `--uai-spacing-6xl` (`--uai-spacing-md` narrow) | `--uai-spacing-3xl` | `--uai-width-content` | `--uai-spacing-md` |
+| **3. `UaiFilterBar`** *(optional)* | `--uai-spacing-6xl` (`--uai-spacing-md` narrow) | `--uai-spacing-none` outer; `--uai-spacing-lg` inside card | `--uai-width-content` | `--uai-spacing-xs` |
+| **4. `Content` body (`UaiGrid` stack)** | `--uai-spacing-6xl` (`--uai-spacing-md` narrow) | `--uai-spacing-xl` *(no `padding-top` when flush below Hero without `UaiFilterBar`)* | Each `UaiGrid`: `--uai-width-content` | Vertical between rows: `--uai-spacing-md` (`gap="2"`) · Horizontal between `UaiCard`s: `--uai-spacing-md` (`gap="2"`) |
+| **5. Institutional footer** *(optional)* | `--uai-spacing-6xl` on `--uai-surface-contrast` | `--uai-spacing-xl` | `--uai-width-content` | `--uai-spacing-lg` between `UaiSectionTitle` and `UaiGrid` |
+
+<h3 id="receita-cssjsx-recomendada-para-o-mfe">Recommended CSS/JSX recipe for the MFE</h3>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h2 id="anatomia-de-página-e-relação-shell--mfe">Anatomia de página e relação Shell ↔ MFE</h2>
 
 Nos frames de referência do UAI Core ([Light](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4649-22352) e [Dark](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4649-21730)), a tela divide responsabilidades entre o **Shell do Portal** e a **Página do MFE (`Content`)**:
 
@@ -85,7 +298,31 @@ Nos frames de referência do UAI Core ([Light](https://www.figma.com/design/4H8E
 | **4. Corpo `Content` (pilha `UaiGrid`)** | `--uai-spacing-6xl` (`--uai-spacing-md` estreito) | `--uai-spacing-xl` *(sem `padding-top` quando colado direto ao Hero sem `UaiFilterBar`)* | Cada `UaiGrid`: `--uai-width-content` | Vertical entre linhas: `--uai-spacing-md` (`gap="2"`) · Horizontal entre `UaiCard`s: `--uai-spacing-md` (`gap="2"`) |
 | **5. Rodapé institucional** *(opcional)* | `--uai-spacing-6xl` sobre `--uai-surface-contrast` | `--uai-spacing-xl` | `--uai-width-content` | `--uai-spacing-lg` entre `UaiSectionTitle` e `UaiGrid` |
 
-### Receita CSS/JSX recomendada para o MFE
+<h3 id="receita-cssjsx-recomendada-para-o-mfe">Receita CSS/JSX recomendada para o MFE</h3>
+
+</Localized>
+
+<Localized locale="es">
+
+<h2 id="anatomia-de-página-e-relação-shell--mfe">Anatomía de página y relación Shell ↔ MFE</h2>
+
+En los marcos de referencia de UAI Core ([Light](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4649-22352) y [Dark](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4649-21730)), la pantalla divide responsabilidades entre el **Shell del Portal** y la **Página del MFE (`Content`)**:
+
+1. **Responsabilidad del Shell (fuera del MFE):** renderiza el `Header` global superior y el `UaiSidemenu` lateral (`width-side-menu-collapsed` colapsado / `width-side-menu` expandido), entregando al módulo un área con fondo `--uai-surface-background`, borde `--uai-border-default` y esquina superior izquierda `--uai-radius-2xl`. Dentro del MFE aislado, el contenedor raíz ocupa `width: 100%; min-width: 0; container-type: inline-size`.
+2. **Eje horizontal unificado de las 5 zonas del MFE:** todas las secciones verticales del MFE comparten el mismo margen lateral (`--uai-spacing-6xl` en escritorio; reducido a `--uai-spacing-md` en viewports estrechos por debajo de `$uai-breakpoint-sm`) y el mismo ancho útil centrado (`max-width: var(--uai-width-content)`).
+   - **Por qué el margen `--uai-spacing-6xl` es esencial:** además de alinear `UaiPageHeader`, Hero, `UaiFilterBar`, `Content` y el pie institucional, reserva espacio lateral suficiente para las asas flotantes (`calc(-1 * var(--uai-spacing-lg))`) de `UaiGrid type="draggable"` sin recortar los botones de arrastre y adición (`+`).
+
+| Zona vertical del MFE | Padding horizontal (margen) | Padding vertical | Ancho útil interno | Gap entre elementos |
+| --- | --- | --- | --- | --- |
+| **1. `UaiPageHeader`** | `--uai-spacing-6xl` (`--uai-spacing-md` estrecho) | `--uai-spacing-md` | `--uai-width-content` | `--uai-spacing-md` |
+| **2. Hero de página** *(opcional)* | `--uai-spacing-6xl` (`--uai-spacing-md` estrecho) | `--uai-spacing-3xl` | `--uai-width-content` | `--uai-spacing-md` |
+| **3. `UaiFilterBar`** *(opcional)* | `--uai-spacing-6xl` (`--uai-spacing-md` estrecho) | `--uai-spacing-none` externo; `--uai-spacing-lg` en la tarjeta | `--uai-width-content` | `--uai-spacing-xs` |
+| **4. Cuerpo `Content` (pila `UaiGrid`)** | `--uai-spacing-6xl` (`--uai-spacing-md` estrecho) | `--uai-spacing-xl` *(sin `padding-top` cuando va directo tras Hero sin `UaiFilterBar`)* | Cada `UaiGrid`: `--uai-width-content` | Vertical entre filas: `--uai-spacing-md` (`gap="2"`) · Horizontal entre `UaiCard`s: `--uai-spacing-md` (`gap="2"`) |
+| **5. Pie institucional** *(opcional)* | `--uai-spacing-6xl` sobre `--uai-surface-contrast` | `--uai-spacing-xl` | `--uai-width-content` | `--uai-spacing-lg` entre `UaiSectionTitle` y `UaiGrid` |
+
+<h3 id="receita-cssjsx-recomendada-para-o-mfe">Receta CSS/JSX recomendada para el MFE</h3>
+
+</Localized>
 
 ```scss
 @use 'blip-tokens/build/scss/uai-dimensions' as *;
@@ -136,4 +373,20 @@ Nos frames de referência do UAI Core ([Light](https://www.figma.com/design/4H8E
 }
 ```
 
+<Localized locale="en">
+
+Also see the interactive template **`Templates/(MFE) Dashboard Analytics`** in Storybook to visually inspect the `padding` and `gap` guides in Light and Dark themes.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Consulte também o template interativo **`Templates/(MFE) Dashboard Analytics`** no Storybook para inspecionar visualmente as guias de `padding` e `gap` em Light e Dark.
+
+</Localized>
+
+<Localized locale="es">
+
+Consulta también la plantilla interactiva **`Templates/(MFE) Dashboard Analytics`** en Storybook para inspeccionar visualmente las guías de `padding` y `gap` en Light y Dark.
+
+</Localized>

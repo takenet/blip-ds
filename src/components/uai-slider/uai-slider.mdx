@@ -1,24 +1,86 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as SliderStories from './uai-slider.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Slider
 
+<Localized locale="en">
+
+## Overview
+
+Horizontal slider for continuous, discrete, or range selection (2 thumbs). Use when users need to adjust relative values or define a numeric range with immediate visual feedback.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Visão geral
 
 Controle deslizante horizontal para seleção contínua, discreta ou de intervalo (2 thumbs). Use quando o usuário precisa ajustar valores relativos ou delimitar uma faixa numérica com feedback visual imediato.
+
+</Localized>
+
+<Localized locale="es">
+
+## Visión general
+
+Control deslizante horizontal para selección continua, discreta o de rango (2 thumbs). Úsalo cuando la persona necesita ajustar valores relativos o delimitar un rango numérico con retroalimentación visual inmediata.
+
+</Localized>
 
 ## Playground
 
 <Canvas of={SliderStories.Playground} />
 <Controls of={SliderStories.Playground} />
 
+<Localized locale="en">
+
+## How to use
+
+Control `value` with React state and listen to `onUaiChange`. For range selection, use `type="range"` with a `[min, max]` tuple.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
 
 Controle `value` com estado React e ouça `onUaiChange`. Para seleção de intervalo, use `type="range"` com uma tupla `[min, max]`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Controla `value` con estado de React y escucha `onUaiChange`. Para selección de rango, usa `type="range"` con una tupla `[min, max]`.
+
+</Localized>
+
 <Canvas of={SliderStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+### `uaiChange` event
+
+`detail` always has the same shape for a given `type`:
+
+| `type` | `detail` |
+| --- | --- |
+| `fill` and `no-linear` | `StepOption`: `{ value, name, tooltip? }`. Without `dataMarkers`, `value` is the step index and `name` is the value as text (`'0.3'`); with `dataMarkers`, it is the matching item. Read the number with `Number(event.detail.name)`. |
+| `range` | Tuple `[start, end]` of numbers. |
+
+Numbers are rounded to the precision of `step` (and `min`): with `step={0.1}`, the value, labels, and `detail` display `0.3`, never `0.30000000000000004`.
+
+### Form
+
+`uai-slider` participates in native `<form>` elements when `name` is set. In `fill` and `no-linear`, it submits one field with the current value (the step index when `dataMarkers` is used). In `range`, it submits **two fields with the same name**, start and then end, like `uai-datepicker` ranges: read them with `formData.getAll('preco')`. Form reset restores the initial `value` and emits `uaiChange`; a disabled `fieldset` disables the slider.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Evento `uaiChange`
 
@@ -35,23 +97,111 @@ Os números são arredondados pela precisão de `step` (e de `min`): com `step={
 
 O `uai-slider` participa do `<form>` nativo quando tem `name`. Em `fill` e `no-linear`, envia um campo com o valor atual (o índice do passo quando há `dataMarkers`). Em `range`, envia **dois campos com o mesmo nome**, início e depois fim, como o período do `uai-datepicker`: leia com `formData.getAll('preco')`. O reset do formulário volta ao `value` inicial e emite `uaiChange`; um `fieldset` desabilitado desabilita o slider.
 
+</Localized>
+
+<Localized locale="es">
+
+### Evento `uaiChange`
+
+`detail` siempre tiene el mismo formato para un mismo `type`:
+
+| `type` | `detail` |
+| --- | --- |
+| `fill` y `no-linear` | `StepOption`: `{ value, name, tooltip? }`. Sin `dataMarkers`, `value` es el índice del paso y `name` es el valor como texto (`'0.3'`); con `dataMarkers`, es el elemento correspondiente. Lee el número con `Number(event.detail.name)`. |
+| `range` | Tupla `[inicio, fin]` de números. |
+
+Los números se redondean según la precisión de `step` (y de `min`): con `step={0.1}`, el valor, las etiquetas y `detail` muestran `0.3`, nunca `0.30000000000000004`.
+
+### Formulario
+
+`uai-slider` participa en `<form>` nativo cuando tiene `name`. En `fill` y `no-linear`, envía un campo con el valor actual (el índice del paso cuando se usa `dataMarkers`). En `range`, envía **dos campos con el mismo nombre**, inicio y luego fin, como el periodo de `uai-datepicker`: léelos con `formData.getAll('preco')`. El reinicio del formulario vuelve al `value` inicial y emite `uaiChange`; un `fieldset` deshabilitado deshabilita el slider.
+
+</Localized>
+
 ```jsx
 <form onSubmit={(event) => console.log(new FormData(event.currentTarget).getAll('preco'))}>
   <UaiSlider name="preco" type="range" min={0} max={1000} step={50} value={[100, 600]} ariaLabel="Preço" />
 </form>
 ```
 
+<Localized locale="en">
+
+## States and modes
+
+Supports three modes (`fill`, `range`, and `no-linear`), an optional header (`showHeader`), a floating tooltip (`showTooltip`), and the `disabled` state.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Estados e modos
 
 Suporta três modos (`fill`, `range` e `no-linear`), cabeçalho opcional (`showHeader`), tooltip flutuante (`showTooltip`) e estado `disabled`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados y modos
+
+Admite tres modos (`fill`, `range` y `no-linear`), encabezado opcional (`showHeader`), tooltip flotante (`showTooltip`) y estado `disabled`.
+
+</Localized>
+
 <Canvas of={SliderStories.States} />
+
+<Localized locale="en">
+
+## Markers and steps
+
+Enable `markers` and `label` for discrete numeric or nominal scales via `dataMarkers`. Both ticks and labels are positioned proportionally to each step value; on scales with more than 12 steps, only the two endpoints (start and end) are displayed to prevent visual overlap.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Marcadores e degraus
 
 Ative `markers` e `label` para escalas discretas numéricas ou nominais via `dataMarkers`. Tanto os ticks quanto os rótulos são posicionados proporcionalmente ao valor de cada passo; em escalas com mais de 12 passos, apenas os dois extremos (inicial e final) são exibidos para evitar sobreposição visual.
 
+</Localized>
+
+<Localized locale="es">
+
+## Marcadores y pasos
+
+Activa `markers` y `label` para escalas discretas numéricas o nominales mediante `dataMarkers`. Tanto las marcas como las etiquetas se posicionan proporcionalmente al valor de cada paso; en escalas con más de 12 pasos, solo se muestran los dos extremos (inicial y final) para evitar superposición visual.
+
+</Localized>
+
 <Canvas of={SliderStories.MarkersAndLabels} />
+
+<Localized locale="en">
+
+## Behavior
+
+| Rule | Coverage |
+| --- | --- |
+| Preserves `min`, `max`, `step`, `value`, `markers`, `label`, `type`, `dataMarkers`, and `dataTest` | `uai-slider.spec.ts` |
+| `range` mode prevents start and end thumbs from crossing and emits `[start, end]` | `uai-slider.spec.ts` |
+| `disabled` blocks pointer and keyboard interaction and applies disabled tokens | `uai-slider.spec.ts` / `uai-slider.e2e.ts` |
+| `uaiChange` replaces `bdsChange`: always `StepOption` in `fill` and `no-linear`, `[start, end]` tuple in `range` | `uai-slider.spec.ts` / `uai-slider.e2e.ts` |
+| Decimal `step` rounds value, labels, and `detail` to the step precision | `uai-slider.spec.ts` / `uai-slider.e2e.ts` |
+| With `name`, submits the value in `FormData` (two fields in `range`), restores initial value on reset, and follows disabled `fieldset` | `uai-slider.e2e.ts` |
+
+## Accessibility
+
+Uses native `<input type="range">` elements with `aria-label` (localizable via `language`) and `aria-valuetext`. Keyboard focus displays a semantic outline via `border-ring` and full navigation with arrow keys, Home, End, PageUp, and PageDown.
+
+## Migration from `bds-slider`
+
+Replace `BdsSlider` with `UaiSlider`, `onBdsChange` with `onUaiChange`, and wrap the application in `UaiThemeProvider`. All legacy props (`min`, `max`, `step`, `value`, `markers`, `label`, `type`, `dataMarkers`, `dataTest`) are preserved; `type="range"`, `disabled`, `showHeader`, `headerLabel`, `valueText`, `showTooltip`, `name`, and `ariaLabel` are additive extensions.
+
+[Component in UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5?node-id=5254-310).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -68,8 +218,35 @@ Ative `markers` e `label` para escalas discretas numéricas ou nominais via `dat
 
 Utiliza `<input type="range">` nativos com `aria-label` (localizável via `language`) e `aria-valuetext`. O foco por teclado exibe contorno semântico via `border-ring` e navegação completa por setas, Home, End, PageUp e PageDown.
 
-## Migração do bds-slider
+## Migração do `bds-slider`
 
 Troque `BdsSlider` por `UaiSlider`, `onBdsChange` por `onUaiChange` e envolva a aplicação em `UaiThemeProvider`. Todas as props legadas (`min`, `max`, `step`, `value`, `markers`, `label`, `type`, `dataMarkers`, `dataTest`) são preservadas; `type="range"`, `disabled`, `showHeader`, `headerLabel`, `valueText`, `showTooltip`, `name` e `ariaLabel` são extensões aditivas.
 
 [Componente no UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5?node-id=5254-310).
+
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+| Regla | Cobertura |
+| --- | --- |
+| Preserva `min`, `max`, `step`, `value`, `markers`, `label`, `type`, `dataMarkers` y `dataTest` | `uai-slider.spec.ts` |
+| El modo `range` impide que los thumbs inicial y final se crucen y emite `[start, end]` | `uai-slider.spec.ts` |
+| `disabled` bloquea la interacción con puntero y teclado y aplica tokens deshabilitados | `uai-slider.spec.ts` / `uai-slider.e2e.ts` |
+| `uaiChange` reemplaza a `bdsChange`: siempre `StepOption` en `fill` y `no-linear`, tupla `[inicio, fin]` en `range` | `uai-slider.spec.ts` / `uai-slider.e2e.ts` |
+| Un `step` decimal redondea valor, etiquetas y `detail` según la precisión del paso | `uai-slider.spec.ts` / `uai-slider.e2e.ts` |
+| Con `name`, envía el valor en `FormData` (dos campos en `range`), vuelve al inicial al reiniciar y respeta un `fieldset` deshabilitado | `uai-slider.e2e.ts` |
+
+## Accesibilidad
+
+Utiliza `<input type="range">` nativos con `aria-label` (localizable mediante `language`) y `aria-valuetext`. El foco por teclado muestra un contorno semántico mediante `border-ring` y navegación completa con flechas, Home, End, PageUp y PageDown.
+
+## Migración desde `bds-slider`
+
+Reemplaza `BdsSlider` por `UaiSlider`, `onBdsChange` por `onUaiChange` y envuelve la aplicación en `UaiThemeProvider`. Se preservan todas las props legadas (`min`, `max`, `step`, `value`, `markers`, `label`, `type`, `dataMarkers`, `dataTest`); `type="range"`, `disabled`, `showHeader`, `headerLabel`, `valueText`, `showTooltip`, `name` y `ariaLabel` son extensiones aditivas.
+
+[Componente en UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5?node-id=5254-310).
+
+</Localized>

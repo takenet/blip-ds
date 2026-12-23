@@ -29,7 +29,7 @@ Properties.args = {
 Properties.argTypes = {
   size: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     options: ['small', 'default'],
@@ -37,7 +37,7 @@ Properties.argTypes = {
   },
   percent: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'number',

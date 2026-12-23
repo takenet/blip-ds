@@ -27,13 +27,13 @@ Properties.argTypes = {
   },
   icon: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
   avatar: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },

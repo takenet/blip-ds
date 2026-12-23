@@ -1,11 +1,28 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiTextareaAiStories from './uai-textarea-ai.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Text Chat
 
+<Localized locale="en">
+
+Multiline conversational composer for the Brain module. Groups the prompt field, `actions-left` slot, and adaptive send button (`outline` disabled when empty; `solid` active while typing) inside a single `radius/xl` box.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Composer conversacional multilinha para o módulo Brain. Agrupa campo de prompt, slot `actions-left` e botão de envio adaptativo (`outline` desabilitado quando vazio; `solid` ativo ao digitar) em uma única caixa `radius/xl`.
+
+</Localized>
+
+<Localized locale="es">
+
+Compositor conversacional multilínea para el módulo Brain. Agrupa el campo de prompt, el slot `actions-left` y el botón de envío adaptativo (`outline` deshabilitado cuando está vacío; `solid` activo al escribir) en una única caja `radius/xl`.
+
+</Localized>
 
 ## Playground
 
@@ -13,7 +30,29 @@ Composer conversacional multilinha para o módulo Brain. Agrupa campo de prompt,
 
 <Controls of={UaiTextareaAiStories.Playground} />
 
+<Localized locale="en">
+
+## Design
+
+- **Official component (`UAI Core - Components`)**: [UaiTextareaAI (5201:3178)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5201-3178)
+- **Bento Usage Guide**: [❖ Guia de Uso (5209:902)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5209-902)
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Design
 
 - **Componente oficial (`UAI Core - Components`)**: [UaiTextareaAI (5201:3178)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5201-3178)
 - **Guia de Uso Bento**: [❖ Guia de Uso (5209:902)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5209-902)
+
+</Localized>
+
+<Localized locale="es">
+
+## Diseño
+
+- **Componente oficial (`UAI Core - Components`)**: [UaiTextareaAI (5201:3178)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5201-3178)
+- **Guía de Uso Bento**: [❖ Guia de Uso (5209:902)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5209-902)
+
+</Localized>

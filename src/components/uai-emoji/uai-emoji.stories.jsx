@@ -1,7 +1,29 @@
 import React from 'react';
 import { UaiEmoji, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import assetConfig from '../../utils/asset-config.json';
 import DocumentationTemplate from './uai-emoji.mdx';
+
+const COPY = {
+  en: {
+    maskLabel: 'Person wearing a mask',
+    allGood: 'All good',
+    searchEmoji: 'Search emoji',
+    searchPlaceholder: 'e.g. smiling-face',
+  },
+  'pt-BR': {
+    maskLabel: 'Pessoa usando máscara',
+    allGood: 'Tudo certo',
+    searchEmoji: 'Buscar emoji',
+    searchPlaceholder: 'Ex.: smiling-face',
+  },
+  es: {
+    maskLabel: 'Persona usando mascarilla',
+    allGood: 'Todo bien',
+    searchEmoji: 'Buscar emoji',
+    searchPlaceholder: 'Ej.: smiling-face',
+  },
+};
 
 export default {
   id: 'uai-components-emoji',
@@ -37,7 +59,7 @@ const caption = {
   color: 'var(--uai-content-secondary)',
 };
 
-/** Testa as propriedades disponíveis. A largura é definida pelo estilo do host, não por uma prop `size`. */
+/** Test available properties. Width is controlled by host styling rather than a `size` prop. */
 export const Playground = (args) => <UaiEmoji {...args} />;
 
 Playground.args = {
@@ -46,20 +68,20 @@ Playground.args = {
 
 Playground.argTypes = {
   name: {
-    description: 'Nome do emoji no manifesto de `blip-tokens`, sem o prefixo `asset-emoji-`.',
+    description: 'Emoji name in the `blip-tokens` manifest, without the `asset-emoji-` prefix.',
     control: 'text',
   },
   ariaLabel: {
-    description: 'Descrição acessível do emoji. Sem ela, o emoji é decorativo e oculto de tecnologias assistivas.',
+    description: 'Accessible label for the emoji. When omitted, the emoji is decorative and hidden from assistive technologies.',
     control: 'text',
   },
   dataTest: {
-    description: 'Valor de `data-test` encaminhado para o SVG.',
+    description: 'Value of `data-test` forwarded to the SVG.',
     control: 'text',
   },
 };
 
-/** A largura aplicada ao host redimensiona o SVG sem alterar a proporção do seu viewBox. */
+/** Width applied to the host scales the SVG while preserving its viewBox aspect ratio. */
 export const Dimensions = () => (
   <div style={row}>
     {[
@@ -74,32 +96,37 @@ export const Dimensions = () => (
   </div>
 );
 
-/** Use ariaLabel quando a expressão transmitir informação; emojis decorativos podem ficar sem rótulo. */
-export const Accessibility = () => (
-  <div style={row}>
-    <UaiEmoji name="face-with-mask" ariaLabel="Pessoa usando máscara" />
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--uai-spacing-xs)' }}>
-      <UaiEmoji name="smiling-face" style={{ width: 'var(--uai-sizing-lg)' }} />
-      Tudo certo
-    </span>
-  </div>
-);
+/** Use ariaLabel when the expression conveys meaning; decorative emojis can omit a label. */
+export const Accessibility = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={row}>
+      <UaiEmoji name="face-with-mask" ariaLabel={translate(COPY, 'maskLabel', locale)} />
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--uai-spacing-xs)' }}>
+        <UaiEmoji name="smiling-face" style={{ width: 'var(--uai-sizing-lg)' }} />
+        {translate(COPY, 'allGood', locale)}
+      </span>
+    </div>
+  );
+};
 
-/** Catálogo completo derivado das chaves asset-emoji-* do manifesto instalado. */
+/** Complete catalog derived from the `asset-emoji-*` keys in the installed manifest. */
 export const Catalog = () => {
+  const locale = useStorybookLocale();
   const [query, setQuery] = React.useState('');
   const all = React.useMemo(emojiNames, []);
   const normalizedQuery = query.trim().toLowerCase();
   const names = all.filter((name) => name.includes(normalizedQuery));
+  const searchLabel = translate(COPY, 'searchEmoji', locale);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)', width: '100%' }}>
       <label style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-xs)' }}>
-        <span>Buscar emoji</span>
+        <span>{searchLabel}</span>
         <input
           type="search"
-          aria-label="Buscar emoji"
-          placeholder="Ex.: smiling-face"
+          aria-label={searchLabel}
+          placeholder={translate(COPY, 'searchPlaceholder', locale)}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           style={{

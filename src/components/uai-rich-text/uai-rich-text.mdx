@@ -1,9 +1,24 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as RichTextStories from './uai-rich-text.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Rich Text
+
+<Localized locale="en">
+
+## Overview
+
+Field for editing formatted HTML content, such as a page: headings, bold, italic, underline, strikethrough, code, text and highlight colors, links, images, tables, lists, blockquotes, horizontal rules, alignment, undo, and redo. It is a form field like `uai-textarea`: it has a label, helper, error, and success messages, `required`, `disabled`, and `readonly`, and submits its value (HTML) with the form.
+
+Use it for content that will be rendered as HTML. For plain text, use `uai-textarea`. For messaging formats (such as WhatsApp), HTML is not the right format.
+
+## How to use
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
@@ -12,6 +27,20 @@ Campo para editar conteúdo HTML formatado, como uma página: títulos, negrito,
 Use para conteúdo que será exibido como HTML. Para texto simples, use o `uai-textarea`. Para formatos de mensagem (como o do WhatsApp), o HTML não é o formato certo.
 
 ## Como usar
+
+</Localized>
+
+<Localized locale="es">
+
+## Visión general
+
+Campo para editar contenido HTML con formato, como una página: encabezados, negrita, cursiva, subrayado, tachado, código, colores de texto y resaltado, enlaces, imágenes, tablas, listas, citas, línea divisoria, alineación, deshacer y rehacer. Es un campo de formulario como `uai-textarea`: tiene etiqueta, mensajes de ayuda, error y éxito, `required`, `disabled` y `readonly`, y su valor (HTML) se envía con el formulario.
+
+Úsalo para contenido que se mostrará como HTML. Para texto simple, usa `uai-textarea`. Para formatos de mensajería (como WhatsApp), HTML no es el formato adecuado.
+
+## Cómo usar
+
+</Localized>
 
 ```jsx
 import { UaiRichText, UaiThemeProvider } from 'blip-ds-react/dist/components';
@@ -30,12 +59,46 @@ import { UaiRichText, UaiThemeProvider } from 'blip-ds-react/dist/components';
 </UaiThemeProvider>;
 ```
 
+<Localized locale="en">
+
+- `value` receives and returns HTML. When the field is empty, the value is `''`.
+- `uaiInput` is emitted on every change, and `uaiChange` when the field loses focus after changing; both carry `{ value }`.
+- Outside React, use the custom element `<uai-rich-text>` with kebab-case properties: `<uai-rich-text bold bullet-list text-align clear-formatting>`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 - `value` recebe e devolve HTML. Quando o campo está vazio, o valor é `''`.
 - `uaiInput` é emitido a cada mudança, e `uaiChange` quando o campo perde o foco depois de mudar; os dois trazem `{ value }`.
 - Fora do React, use o custom element `<uai-rich-text>`, com as propriedades em kebab-case: `<uai-rich-text bold bullet-list text-align clear-formatting>`.
 
+</Localized>
+
+<Localized locale="es">
+
+- `value` recibe y devuelve HTML. Cuando el campo está vacío, el valor es `''`.
+- `uaiInput` se emite en cada cambio, y `uaiChange` cuando el campo pierde el foco después de cambiar; ambos incluyen `{ value }`.
+- Fuera de React, usa el custom element `<uai-rich-text>` con las propiedades en kebab-case: `<uai-rich-text bold bullet-list text-align clear-formatting>`.
+
+</Localized>
+
 <Canvas of={RichTextStories.Playground} />
 <Controls of={RichTextStories.Playground} />
+
+<Localized locale="en">
+
+## HTML security
+
+The editor parses HTML through its own content schema: anything outside the schema is stripped on input, such as `<script>`, event attributes (`onclick`...), and styles other than colors and alignment. Links only accept `http(s):`, `mailto:`, `tel:`, and relative paths (never `javascript:`), and images only accept `http(s)` URLs. Even so, sanitize HTML on the server before publishing it, as with any user-submitted content.
+
+## Features
+
+Each feature is a boolean property, **off by default**: enable only what the field needs. A disabled feature has no button or keyboard shortcut and is stripped from the content (when pasting or setting `value`): the HTML produced by the field contains only what was enabled. With no features enabled, the field accepts only plain paragraph text and hides the toolbar.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Segurança do HTML
 
@@ -45,9 +108,46 @@ O editor lê o HTML pelo próprio esquema de conteúdo: o que não faz parte del
 
 Cada recurso é uma propriedade booleana, **desligada por padrão**: ligue só o que o campo precisa. Um recurso desligado não tem botão, nem atalho de teclado, e é descartado do conteúdo (ao colar ou ao definir `value`): o HTML que o campo produz é só o que foi ligado. Sem nenhum recurso ligado, o campo aceita só texto em parágrafos e não mostra a barra.
 
+</Localized>
+
+<Localized locale="es">
+
+## Seguridad del HTML
+
+El editor procesa el HTML según su propio esquema de contenido: lo que no forma parte de él se descarta en la entrada, como `<script>`, atributos de evento (`onclick`...) y estilos fuera de colores y alineación. Los enlaces solo aceptan `http(s):`, `mailto:`, `tel:` y rutas relativas (nunca `javascript:`), y las imágenes solo mediante direcciones `http(s)`. Aun así, sanitiza el HTML en el servidor antes de publicarlo, como con cualquier contenido enviado por usuarios.
+
+## Funciones
+
+Cada función es una propiedad booleana, **desactivada por defecto**: activa solo lo que el campo necesita. Una función desactivada no tiene botón ni atajo de teclado, y se descarta del contenido (al pegar o al definir `value`): el HTML que produce el campo es únicamente lo que se activó. Sin ninguna función activada, el campo solo acepta texto en párrafos y no muestra la barra.
+
+</Localized>
+
 ```jsx
 <UaiRichText label="Conteúdo" bold italic heading bulletList orderedList table image />
 ```
+
+<Localized locale="en">
+
+| Property                                | Feature                                                         |
+| --------------------------------------- | --------------------------------------------------------------- |
+| `heading`                               | Paragraph and headings 1 to 3, with style selector              |
+| `bold`, `italic`, `underline`, `strike` | Bold, italic, underline, and strikethrough                      |
+| `code`                                  | Inline and block code                                           |
+| `textColor`, `highlight`                | Text color and highlight color from a palette                   |
+| `link`                                  | Links, including typed URLs that automatically become links     |
+| `image`                                 | Images by URL, with description (alt text)                      |
+| `table`                                 | Tables, with a menu for rows, columns, and header               |
+| `bulletList`, `orderedList`             | Bulleted and numbered lists                                     |
+| `blockquote`, `horizontalRule`          | Blockquote and horizontal divider                               |
+| `textAlign`                             | Left, center, and right alignment                               |
+| `clearFormatting`                       | Button that removes formatting from the selection               |
+| `history`                               | Undo and redo buttons                                           |
+
+Undo and redo (`Ctrl/Cmd + Z` and `Shift + Z`) always work; `history` only shows the buttons. Toggling a feature while the field is in use recreates the editor and preserves its content.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 | Propriedade                             | Recurso                                                       |
 | --------------------------------------- | ------------------------------------------------------------- |
@@ -66,7 +166,43 @@ Cada recurso é uma propriedade booleana, **desligada por padrão**: ligue só o
 
 Desfazer e refazer (`Ctrl/Cmd + Z` e `Shift + Z`) funcionam sempre; `history` só mostra os botões. Ligar ou desligar um recurso com o campo em uso recria o editor e mantém o conteúdo.
 
+</Localized>
+
+<Localized locale="es">
+
+| Propiedad                               | Función                                                            |
+| --------------------------------------- | ------------------------------------------------------------------ |
+| `heading`                               | Párrafo y encabezados del 1 al 3, con selector de estilo           |
+| `bold`, `italic`, `underline`, `strike` | Negrita, cursiva, subrayado y tachado                              |
+| `code`                                  | Código en línea y en bloque                                        |
+| `textColor`, `highlight`                | Color de texto y color de resaltado de una paleta                  |
+| `link`                                  | Enlaces, incluidas direcciones escritas que se convierten en links |
+| `image`                                 | Imágenes por dirección, con descripción (texto alternativo)        |
+| `table`                                 | Tablas, con menú para filas, columnas y encabezado                 |
+| `bulletList`, `orderedList`             | Listas con viñetas y numeradas                                     |
+| `blockquote`, `horizontalRule`          | Cita y línea divisoria                                             |
+| `textAlign`                             | Alineación a la izquierda, al centro y a la derecha                |
+| `clearFormatting`                       | Botón que elimina el formato de la selección                       |
+| `history`                               | Botones de deshacer y rehacer                                      |
+
+Deshacer y rehacer (`Ctrl/Cmd + Z` y `Shift + Z`) funcionan siempre; `history` solo muestra los botones. Activar o desactivar una función con el campo en uso recrea el editor y conserva el contenido.
+
+</Localized>
+
 <Canvas of={RichTextStories.SomeFeatures} />
+
+<Localized locale="en">
+
+- **Colors:** the palette uses fixed values (from the light theme of the UAI tokens) because the HTML is rendered outside the design system. When applying a highlight to text without its own color, the text also receives the dark color to stay legible.
+- **Link:** select the text and enter the URL; without a protocol, `https://` is added.
+- **Image:** enter the URL and a description (alt text).
+- **Table:** insert a 3 × 3 table and, with the cursor inside it, add or delete rows and columns, toggle the header row, or delete the table.
+
+## States
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - **Cores:** a paleta usa valores fixos (os do tema claro dos tokens UAI), porque o HTML é usado fora do design system. Ao aplicar um destaque a um texto sem cor própria, o texto ganha também a cor escura, para continuar legível.
 - **Link:** selecione o texto e informe o endereço; sem protocolo, `https://` é adicionado.
@@ -75,27 +211,111 @@ Desfazer e refazer (`Ctrl/Cmd + Z` e `Shift + Z`) funcionam sempre; `history` s�
 
 ## Estados
 
+</Localized>
+
+<Localized locale="es">
+
+- **Colores:** la paleta usa valores fijos (los del tema claro de los tokens UAI), porque el HTML se usa fuera del sistema de diseño. Al aplicar un resaltado a un texto sin color propio, el texto también recibe el color oscuro para mantenerse legible.
+- **Enlace:** selecciona el texto e indica la dirección; sin protocolo, se agrega `https://`.
+- **Imagen:** indica la dirección y una descripción (texto alternativo).
+- **Tabla:** inserta una tabla 3 × 3 y, con el cursor dentro, agrega o elimina filas y columnas, alterna la fila de encabezado o elimina la tabla.
+
+## Estados
+
+</Localized>
+
 <Canvas of={RichTextStories.States} />
+
+<Localized locale="en">
+
+## Form
+
+With `name`, the HTML is submitted with the form. With `required`, the form is not submitted when the field is empty, and the error message appears on the field.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Formulário
 
 Com `name`, o HTML é enviado com o formulário. Com `required`, o formulário não é enviado com o campo vazio, e a mensagem de erro aparece no campo.
 
+</Localized>
+
+<Localized locale="es">
+
+## Formulario
+
+Con `name`, el HTML se envía con el formulario. Con `required`, el formulario no se envía si el campo está vacío, y el mensaje de error aparece en el campo.
+
+</Localized>
+
 <Canvas of={RichTextStories.InAForm} sourceState="shown" />
+
+<Localized locale="en">
+
+## Events and methods
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Eventos e métodos
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos y métodos
+
+</Localized>
+
 <Canvas of={RichTextStories.Events} sourceState="shown" />
+
+<Localized locale="en">
+
+`getContent()` returns the current HTML, `clear()` clears the content, and `setFocus()` focuses the field.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 `getContent()` devolve o HTML atual, `clear()` apaga o conteúdo e `setFocus()` foca o campo.
 
+</Localized>
+
+<Localized locale="es">
+
+`getContent()` devuelve el HTML actual, `clear()` borra el contenido y `setFocus()` enfoca el campo.
+
+</Localized>
+
 <Canvas of={RichTextStories.Methods} sourceState="shown" />
+
+<Localized locale="en">
+
+## Accessibility
+
+The editable area has `role="textbox"` and `aria-multiline`, and is named by the label (or `aria-label`). The toolbar has `role="toolbar"`; buttons have accessible names and formatting buttons expose their state with `aria-pressed`. Each button shows a tooltip with its name and shortcut on hover or focus: `Ctrl/Cmd + B` (bold), `I`, `U`, `Shift + S` (strikethrough), `E` (code), `Shift + 8` and `Shift + 7` (lists), `Shift + B` (blockquote), `Shift + L`, `E`, and `R` (align), `Z` and `Shift + Z` (undo and redo).
+
+## Migration from `bds-rich-text`
+
+Replace `BdsRichText` with `UaiRichText` and `onBdsRichTextChange` with `onUaiChange` (or `onUaiInput` for every change). Differences:
+
+- It is a form field: label, messages, `required`, `name`, and form reset.
+- Features are chosen via individual boolean properties that are off by default (`bold`, `italic`, `link`...), instead of props like `weightButton` and `italicButton` that were on by default.
+- New features: text and highlight colors, images, tables, horizontal rule, undo, and redo.
+- The engine is [Tiptap](https://tiptap.dev) (ProseMirror, MIT license) instead of manual DOM editing.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
 A área editável tem `role="textbox"` e `aria-multiline`, e é nomeada pela label (ou por `aria-label`). A barra tem `role="toolbar"`; os botões têm nome acessível e os de formatação mostram o estado com `aria-pressed`. Cada botão mostra uma dica (tooltip) com o nome e o atalho, ao passar o mouse ou receber foco: `Ctrl/Cmd + B` (negrito), `I`, `U`, `Shift + S` (tachado), `E` (código), `Shift + 8` e `Shift + 7` (listas), `Shift + B` (citação), `Shift + L`, `E` e `R` (alinhar), `Z` e `Shift + Z` (desfazer e refazer).
 
-## Migração do bds-rich-text
+## Migração do `bds-rich-text`
 
 Troque `BdsRichText` por `UaiRichText` e `onBdsRichTextChange` por `onUaiChange` (ou `onUaiInput` para cada mudança). Diferenças:
 
@@ -103,3 +323,22 @@ Troque `BdsRichText` por `UaiRichText` e `onBdsRichTextChange` por `onUaiChange`
 - Os recursos são escolhidos por uma propriedade booleana cada, desligadas por padrão (`bold`, `italic`, `link`...), no lugar das props `weightButton`, `italicButton` e afins, que eram ligadas por padrão.
 - Novidades: cores de texto e destaque, imagens, tabelas, linha divisória, desfazer e refazer.
 - O motor é o [Tiptap](https://tiptap.dev) (ProseMirror, licença MIT), no lugar da edição manual do DOM.
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+El área editable tiene `role="textbox"` y `aria-multiline`, y toma su nombre de la etiqueta (o de `aria-label`). La barra tiene `role="toolbar"`; los botones tienen nombre accesible y los de formato muestran su estado con `aria-pressed`. Cada botón muestra un tooltip con el nombre y el atajo al pasar el cursor o recibir foco: `Ctrl/Cmd + B` (negrita), `I`, `U`, `Shift + S` (tachado), `E` (código), `Shift + 8` y `Shift + 7` (listas), `Shift + B` (cita), `Shift + L`, `E` y `R` (alinear), `Z` y `Shift + Z` (deshacer y rehacer).
+
+## Migración desde `bds-rich-text`
+
+Reemplaza `BdsRichText` por `UaiRichText` y `onBdsRichTextChange` por `onUaiChange` (o `onUaiInput` para cada cambio). Diferencias:
+
+- Es un campo de formulario: etiqueta, mensajes, `required`, `name` y reinicio del formulario.
+- Las funciones se eligen mediante una propiedad booleana cada una, desactivadas por defecto (`bold`, `italic`, `link`...), en lugar de las props `weightButton`, `italicButton` y similares, que estaban activadas por defecto.
+- Novedades: colores de texto y resaltado, imágenes, tablas, línea divisoria, deshacer y rehacer.
+- El motor es [Tiptap](https://tiptap.dev) (ProseMirror, licencia MIT), en lugar de la edición manual del DOM.
+
+</Localized>

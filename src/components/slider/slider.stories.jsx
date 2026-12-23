@@ -1,6 +1,25 @@
 import React, { useEffect } from 'react';
 import DocumentationTemplate from './slider.mdx';
 import { BdsGrid, BdsSlider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    standardTooltip: 'Basic plan with limited features',
+    goldTooltip: 'Best value for money',
+    platinumTooltip: 'Complete premium plan',
+  },
+  'pt-BR': {
+    standardTooltip: 'Plano básico com recursos limitados',
+    goldTooltip: 'Melhor custo-benefício',
+    platinumTooltip: 'Plano completo premium',
+  },
+  es: {
+    standardTooltip: 'Plan básico con funciones limitadas',
+    goldTooltip: 'Mejor relación calidad-precio',
+    platinumTooltip: 'Plan premium completo',
+  },
+};
 
 export default {
   title: 'BDS Components/[deprecated] Slider',
@@ -70,13 +89,13 @@ Properties.argTypes = {
   },
   markers: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'boolean',
   },
   label: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'boolean',
   },
@@ -98,15 +117,21 @@ Properties.argTypes = {
   },
 };
 
-export const WithCustomTooltip = () => (
-  <bds-grid padding="t-6" xxs={12}>
-    <bds-slider
-      markers
-      label
-      data-markers='[{"value": 0, "name": "standard", "tooltip": "Plano básico com recursos limitados"}, {"value": 1, "name": "plus"}, {"value": 2, "name": "gold", "tooltip": "Melhor custo-benefício"}, {"value": 3, "name": "platinum", "tooltip": "Plano completo premium"}]'
-    ></bds-slider>
-  </bds-grid>
-);
+export const WithCustomTooltip = () => {
+  const locale = useStorybookLocale();
+  const dataMarkers = JSON.stringify([
+    { value: 0, name: 'standard', tooltip: translate(COPY, 'standardTooltip', locale) },
+    { value: 1, name: 'plus' },
+    { value: 2, name: 'gold', tooltip: translate(COPY, 'goldTooltip', locale) },
+    { value: 3, name: 'platinum', tooltip: translate(COPY, 'platinumTooltip', locale) },
+  ]);
+
+  return (
+    <bds-grid padding="t-6" xxs={12}>
+      <bds-slider markers label data-markers={dataMarkers}></bds-slider>
+    </bds-grid>
+  );
+};
 
 export const Events = () => {
   useEffect(() => {

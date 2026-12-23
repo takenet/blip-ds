@@ -8,6 +8,22 @@ import {
   BdsIllustration,
   BdsTypo,
 } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    slideTitle: 'Slide Title',
+    learnMore: 'Learn more',
+  },
+  'pt-BR': {
+    slideTitle: 'Título do Slide',
+    learnMore: 'Saiba mais',
+  },
+  es: {
+    slideTitle: 'Título de la diapositiva',
+    learnMore: 'Saber más',
+  },
+};
 
 export default {
   title: 'BDS Components/Carousel',
@@ -70,6 +86,10 @@ const DATACAROUSEL = [
 ];
 
 export const Properties = (args) => {
+  const locale = useStorybookLocale();
+  const slideTitle = translate(COPY, 'slideTitle', locale);
+  const learnMore = translate(COPY, 'learnMore', locale);
+
   const el = document.getElementsByClassName('sb-story');
   if (el.length !== 0) {
     el[0].style.width = '800px';
@@ -100,10 +120,10 @@ export const Properties = (args) => {
           </bds-grid>
           <bds-grid xxs="9" direction="column" margin="y-1" gap="1">
             <bds-typo variant="fs-20" bold="bold" margin={false}>
-              1 - {title}
+              1 - {slideTitle}
             </bds-typo>
             <bds-typo variant="fs-16">{paragraph}</bds-typo>
-            <bds-button>Saiba mais</bds-button>
+            <bds-button>{learnMore}</bds-button>
           </bds-grid>
         </bds-grid>
       </bds-carousel-item>
@@ -114,10 +134,10 @@ export const Properties = (args) => {
           </bds-grid>
           <bds-grid xxs="9" direction="column" margin="y-1" gap="1">
             <bds-typo variant="fs-20" bold="bold" margin={false}>
-              2 - {title}
+              2 - {slideTitle}
             </bds-typo>
             <bds-typo variant="fs-16">{paragraph}</bds-typo>
-            <bds-button>Saiba mais</bds-button>
+            <bds-button>{learnMore}</bds-button>
           </bds-grid>
         </bds-grid>
       </bds-carousel-item>
@@ -128,10 +148,10 @@ export const Properties = (args) => {
           </bds-grid>
           <bds-grid xxs="9" direction="column" margin="y-1" gap="1">
             <bds-typo variant="fs-20" bold="bold" margin={false}>
-              3 - {title}
+              3 - {slideTitle}
             </bds-typo>
             <bds-typo variant="fs-16">{paragraph}</bds-typo>
-            <bds-button>Saiba mais</bds-button>
+            <bds-button>{learnMore}</bds-button>
           </bds-grid>
         </bds-grid>
       </bds-carousel-item>
@@ -142,10 +162,10 @@ export const Properties = (args) => {
           </bds-grid>
           <bds-grid xxs="9" direction="column" margin="y-1" gap="1">
             <bds-typo variant="fs-20" bold="bold" margin={false}>
-              4 - {title}
+              4 - {slideTitle}
             </bds-typo>
             <bds-typo variant="fs-16">{paragraph}</bds-typo>
-            <bds-button>Saiba mais</bds-button>
+            <bds-button>{learnMore}</bds-button>
           </bds-grid>
         </bds-grid>
       </bds-carousel-item>
@@ -158,42 +178,42 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Habilite o autoplay do componente.',
+    description: 'Enable component autoplay.',
     control: 'boolean',
   },
   autoplayTimeout: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Escolha o tempo do Autoplay em milissegundo, ex: 5000.',
+    description: 'Set the autoplay interval in milliseconds, e.g. 5000.',
     control: 'text',
   },
   autoplayHoverPause: {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Habilite se tera a função de pausar o autoplay quando estiver com hover.',
+    description: 'Enable pausing autoplay on hover.',
     control: 'boolean',
   },
   autoHeight: {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Habilite-o caso você queira que o componente se ajuste a altura em relação aos items ativos.',
+    description: 'Enable automatic height adjustment based on the active items.',
     control: 'boolean',
   },
   infiniteLoop: {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Habilite se o componente terá Loop infinito.',
+    description: 'Enable infinite loop navigation.',
     control: 'boolean',
   },
   bullets: {
     table: {
       defaultValue: { summary: 'outside' },
     },
-    description: 'Escolha o tipo de navegação por bullets do componente.',
+    description: 'Choose the bullet navigation style.',
     options: ['outside', 'inside', 'none'],
     control: 'select',
   },
@@ -201,7 +221,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'center' },
     },
-    description: 'Escolha o posicionamento dos bullets no componente.',
+    description: 'Choose the alignment of the navigation bullets.',
     options: ['left', 'center', 'right'],
     control: 'select',
   },
@@ -209,7 +229,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'outside' },
     },
-    description: 'Escolha o tipo de navegação por seta do componente.',
+    description: 'Choose the arrow navigation style.',
     options: ['outside', 'inside', 'none'],
     control: 'select',
   },
@@ -217,14 +237,14 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 1 },
     },
-    description: 'Escolha o número de colunas que terá disponível no carousel.',
+    description: 'Choose the number of slides visible per page in the carousel.',
     control: 'number',
   },
   gap: {
     table: {
       defaultValue: { summary: 'none' },
     },
-    description: 'Selecione a distancia do intervalo entre os itens.',
+    description: 'Select the spacing between items.',
     options: ['none', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'half'],
     control: 'select',
   },
@@ -232,35 +252,35 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'true' },
     },
-    description: 'Habilite se o componente terá função de Grab',
+    description: 'Enable drag-to-scroll (grab) interaction.',
     control: 'boolean',
   },
   bgColor: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Selecione a cor de fundo para o item.',
+    description: 'Select the background color for the item.',
     control: 'text',
   },
   bgImage: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Selecione a imagem de fundo para o item.',
+    description: 'Select the background image for the item.',
     control: 'text',
   },
   bgImageBrightness: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Selecione o brilho na imagem de fundo disponibilizada para o item.',
+    description: 'Set the brightness of the item background image.',
     control: 'number',
   },
   theme: {
     table: {
       defaultValue: { summary: 'light' },
     },
-    description: 'Selecione o tema especifico para o item.',
+    description: 'Select the specific theme for the item.',
     options: ['light', 'dark', 'high-contrast'],
     control: 'select',
   },
@@ -310,6 +330,9 @@ const col2 = {
 };
 
 export const Methods = () => {
+  const locale = useStorybookLocale();
+  const slideTitle = translate(COPY, 'slideTitle', locale);
+  const learnMore = translate(COPY, 'learnMore', locale);
   const [DATAITEMS, SETDATAITEMS] = useState(DATACAROUSEL);
 
   const nextSlide = async (id) => {
@@ -335,7 +358,7 @@ export const Methods = () => {
   const buildCarousel = async (id) => {
     const acc = document.getElementById(id);
     const NEWITEM = {
-      title: `${DATAITEMS.length + 1} - Título do Slide`,
+      title: `${DATAITEMS.length + 1} - ${slideTitle}`,
       subTitle:
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent ipsum augue, pulvinar sit amet tincidunt non.',
       illustration: {
@@ -388,10 +411,10 @@ export const Methods = () => {
                 </bds-grid>
                 <bds-grid xxs="10" direction="column" gap="1">
                   <bds-typo variant="fs-20" bold="bold" margin={false}>
-                    {item.title}
+                    {`${index + 1} - ${slideTitle}`}
                   </bds-typo>
                   <bds-typo variant="fs-16">{item.subTitle}</bds-typo>
-                  <bds-button>Saiba mais</bds-button>
+                  <bds-button>{learnMore}</bds-button>
                 </bds-grid>
               </bds-grid>
             </bds-carousel-item>

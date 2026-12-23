@@ -46,7 +46,7 @@ Properties.args = {
 Properties.argTypes = {
   label: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'text',
@@ -60,21 +60,21 @@ Properties.argTypes = {
   },
   danger: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'boolean',
   },
   icon: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'text',
   },
   value: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'text',
@@ -88,14 +88,14 @@ Properties.argTypes = {
   },
   errorMessage: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'text',
   },
   helperMessage: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'text',

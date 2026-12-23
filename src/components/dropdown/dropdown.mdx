@@ -1,7 +1,24 @@
 import { Canvas, Meta, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as DropdownStories from './dropdown.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 # Dropdown
+
+<Localized locale="en">
+
+> **UAI Migration:** use `uai-dropdown` in new developments. The legacy component remains available with no runtime changes. See [Components/Overlays/Dropdown](?path=/docs/uai-components-dropdown--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=14733-534895&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+
+## Structure
+
+Dropdowns are panels that open below a component to enable selections or item listings.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Migração UAI:** use `uai-dropdown` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Overlays/Dropdown](?path=/docs/uai-components-dropdown--visão-geral).
 
@@ -13,15 +30,81 @@ import * as DropdownStories from './dropdown.stories';
 
 Dropdown são espaços que se abrem abaixo de um componente para habilitar seleções ou listagens de itens
 
+</Localized>
+
+<Localized locale="es">
+
+> **Migración UAI:** usa `uai-dropdown` en nuevos desarrollos. El componente legado sigue disponible sin cambios de runtime. Consulta [Components/Overlays/Dropdown](?path=/docs/uai-components-dropdown--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=14733-534895&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+
+## Estructura
+
+Los dropdowns son espacios que se abren debajo de un componente para habilitar selecciones o listados de elementos.
+
+</Localized>
+
 <Canvas of={DropdownStories.Properties}></Canvas>
 
 <Meta isTemplate />
 
+<Localized locale="en">
+
+The following properties are shared by **Dropdown**.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As seguintes propriedades são compartilhadas pelo **Dropdown**.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por **Dropdown**.
+
+</Localized>
 
 <Controls />
 
 <br></br>
+
+<Localized locale="en">
+
+## Methods
+
+Some examples of **Dropdown** methods.
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>toogle() =&gt; Promise&lt;void&gt;</td>
+      <td>Used to toggle the component state between open and closed.</td>
+    </tr>
+    <tr>
+      <td>setOpen() =&gt; Promise&lt;void&gt;</td>
+      <td>Used to set the component state to open.</td>
+    </tr>
+    <tr>
+      <td>setClose() =&gt; Promise&lt;void&gt;</td>
+      <td>Used to set the component state to closed.</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Métodos
 
 Alguns exemplos de Métodos do **Dropdown**.
@@ -48,12 +131,75 @@ Alguns exemplos de Métodos do **Dropdown**.
     </tr>
   </tbody>
 </table>
+
+</Localized>
+
+<Localized locale="es">
+
+## Métodos
+
+Algunos ejemplos de métodos de **Dropdown**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>toogle() =&gt; Promise&lt;void&gt;</td>
+      <td>Se utiliza para alternar el estado del componente entre abierto y cerrado.</td>
+    </tr>
+    <tr>
+      <td>setOpen() =&gt; Promise&lt;void&gt;</td>
+      <td>Se utiliza para cambiar el estado del componente a abierto.</td>
+    </tr>
+    <tr>
+      <td>setClose() =&gt; Promise&lt;void&gt;</td>
+      <td>Se utiliza para cambiar el estado del componente a cerrado.</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <Source of={DropdownStories.Events} />
 
 <br></br>
+
+<Localized locale="en">
+
+## Events
+
+Some examples of **Dropdown** events.
+
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsToggle</td>
+      <td>Event emitted when the component's 'Open' state changes.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de Eventos do **Dropdown**.
+
 <table>
   <thead>
     <tr>
@@ -71,11 +217,53 @@ Alguns exemplos de Eventos do **Dropdown**.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos de **Dropdown**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsToggle</td>
+      <td>Evento emitido cuando cambia el estado 'Open' del componente.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
 
 <Source of={DropdownStories.Events} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={DropdownStories.FrameworkReact} />

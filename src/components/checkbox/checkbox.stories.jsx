@@ -24,13 +24,13 @@ export const Properties = (args) => (
 Properties.argTypes = {
   label: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
   name: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
@@ -57,7 +57,7 @@ Properties.argTypes = {
 };
 
 Properties.args = {
-  label: 'Opção do checkbox',
+  label: 'Checkbox option',
   name: 'check',
   disabled: false,
   checked: true,

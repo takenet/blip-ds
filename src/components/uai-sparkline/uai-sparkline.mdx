@@ -1,15 +1,40 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as SparklineStories from './uai-sparkline.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Sparkline
+
+<Localized locale="en">
+
+## Overview
+
+`uai-sparkline` displays a responsive axis-free SVG micro-trend, ideal for accompanying numeric indicators in KPI cards. Always pair it with a visible text value and a descriptive `label` for assistive technologies.
+
+In React, import `UaiSparkline` and `UaiThemeProvider` from `blip-ds-react/dist/components`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
 `uai-sparkline` exibe uma microtendência responsiva em SVG sem eixos, ideal para acompanhar indicadores numéricos em cards de KPI. Combine sempre com um valor textual visível e um `label` descritivo para tecnologias assistivas.
 
 No React, importe `UaiSparkline` e `UaiThemeProvider` de `blip-ds-react/dist/components`.
+
+</Localized>
+
+<Localized locale="es">
+
+## Visión general
+
+`uai-sparkline` muestra una microtendencia responsiva en SVG sin ejes, ideal para acompañar indicadores numéricos en tarjetas de KPI. Combínalo siempre con un valor textual visible y un `label` descriptivo para tecnologías de asistencia.
+
+En React, importa `UaiSparkline` y `UaiThemeProvider` desde `blip-ds-react/dist/components`.
+
+</Localized>
 
 ```jsx
 <UaiSparkline
@@ -24,14 +49,54 @@ No React, importe `UaiSparkline` e `UaiThemeProvider` de `blip-ds-react/dist/com
 <Canvas of={SparklineStories.Playground} />
 <Controls of={SparklineStories.Playground} />
 
+<Localized locale="en">
+
+## Semantic variants
+
+`neutral` applies `--uai-content-disabled`, `positive` applies `--uai-feedback-success`, and `negative` applies `--uai-feedback-error`. All variants, including `neutral`, display the subtle gradient area from Figma: the color transitions from opaque at the top to transparent at the bottom, with layer opacity `--uai-opacity-focus-ring` and fill opacity `--uai-opacity-disabled`. Use `showArea={false}` to hide it.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Variantes semânticas
 
 `neutral` aplica `--uai-content-disabled`, `positive` aplica `--uai-feedback-success` e `negative` aplica `--uai-feedback-error`. Todas as variantes, inclusive `neutral`, exibem a área com gradiente sutil do Figma: a cor vai de opaca no topo a transparente na base, com camada em `--uai-opacity-focus-ring` e preenchimento em `--uai-opacity-disabled`. Use `showArea={false}` para ocultá-la.
 
+</Localized>
+
+<Localized locale="es">
+
+## Variantes semánticas
+
+`neutral` aplica `--uai-content-disabled`, `positive` aplica `--uai-feedback-success` y `negative` aplica `--uai-feedback-error`. Todas las variantes, incluida `neutral`, muestran el área con degradado sutil de Figma: el color va de opaco en la parte superior a transparente en la base, con capa en `--uai-opacity-focus-ring` y relleno en `--uai-opacity-disabled`. Usa `showArea={false}` para ocultarla.
+
+</Localized>
+
 <Canvas of={SparklineStories.Variants} />
+
+<Localized locale="en">
+
+## Constant series
+
+When all data points have the same value (or there is only one point), the component draws a centered horizontal line while keeping the gradient underneath.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Série constante
 
 Quando todos os pontos têm o mesmo valor (ou há apenas um ponto), o componente desenha uma linha horizontal centralizada, mantendo o gradiente abaixo dela.
+
+</Localized>
+
+<Localized locale="es">
+
+## Serie constante
+
+Cuando todos los puntos tienen el mismo valor (o solo hay un punto), el componente dibuja una línea horizontal centrada, manteniendo el degradado debajo de ella.
+
+</Localized>
 
 <Canvas of={SparklineStories.ConstantSeries} />

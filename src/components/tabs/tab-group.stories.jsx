@@ -102,13 +102,13 @@ Properties.argTypes = {
   },
   label: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
   icon: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
@@ -141,7 +141,7 @@ Properties.argTypes = {
   },
   badgeColor: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
@@ -179,7 +179,7 @@ Properties.argTypes = {
   },
   dataTest: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },

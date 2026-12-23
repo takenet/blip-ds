@@ -1,6 +1,30 @@
 import React from 'react';
 import { UaiSparkline, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-sparkline.mdx';
+
+const COPY = {
+  en: {
+    stableTrend: 'Stable trend',
+    growthTrend: 'Growth trend',
+    downwardTrend: 'Downward trend',
+    constantSeries: 'Constant series with no variation',
+  },
+  'pt-BR': {
+    stableTrend: 'Tendência estável',
+    growthTrend: 'Tendência de crescimento',
+    downwardTrend: 'Tendência de queda',
+    constantSeries: 'Série constante sem variação',
+  },
+  es: {
+    stableTrend: 'Tendencia estable',
+    growthTrend: 'Tendencia de crecimiento',
+    downwardTrend: 'Tendencia a la baja',
+    constantSeries: 'Serie constante sin variación',
+  },
+};
+
+const toComponentLanguage = (locale) => (locale === 'pt-BR' ? 'pt_BR' : locale === 'es' ? 'es_ES' : 'en_US');
 
 const VARIANTS = ['neutral', 'positive', 'negative'];
 const SAMPLE_DATA = [18, 24, 21, 32, 29, 41, 38, 52];
@@ -39,20 +63,33 @@ Playground.args = {
   variant: 'positive',
   smooth: true,
   showArea: true,
-  label: 'Tendência positiva de conversas na última semana',
-  language: 'pt_BR',
+  label: 'Positive conversation trend over the last week',
+  language: 'en_US',
 };
 
-export const Variants = () => (
-  <div style={{ display: 'grid', gap: 'var(--uai-spacing-lg)', maxWidth: 'var(--uai-width-panel)' }}>
-    <UaiSparkline data={[22, 24, 23, 25, 24, 24]} variant="neutral" label="Tendência estável" />
-    <UaiSparkline data={[12, 16, 15, 24, 28, 39]} variant="positive" label="Tendência de crescimento" />
-    <UaiSparkline data={[40, 36, 38, 27, 21, 14]} variant="negative" label="Tendência de queda" />
-  </div>
-);
+export const Variants = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const language = toComponentLanguage(locale);
+  return (
+    <div style={{ display: 'grid', gap: 'var(--uai-spacing-lg)', maxWidth: 'var(--uai-width-panel)' }}>
+      <UaiSparkline data={[22, 24, 23, 25, 24, 24]} variant="neutral" label={t('stableTrend')} language={language} />
+      <UaiSparkline data={[12, 16, 15, 24, 28, 39]} variant="positive" label={t('growthTrend')} language={language} />
+      <UaiSparkline data={[40, 36, 38, 27, 21, 14]} variant="negative" label={t('downwardTrend')} language={language} />
+    </div>
+  );
+};
 
-export const ConstantSeries = () => (
-  <div style={{ maxWidth: 'var(--uai-width-panel)' }}>
-    <UaiSparkline data={[30, 30, 30, 30, 30]} variant="neutral" label="Série constante sem variação" />
-  </div>
-);
+export const ConstantSeries = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={{ maxWidth: 'var(--uai-width-panel)' }}>
+      <UaiSparkline
+        data={[30, 30, 30, 30, 30]}
+        variant="neutral"
+        label={translate(COPY, 'constantSeries', locale)}
+        language={toComponentLanguage(locale)}
+      />
+    </div>
+  );
+};

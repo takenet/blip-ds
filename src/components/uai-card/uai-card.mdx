@@ -1,9 +1,22 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiCardStories from './uai-card.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Card
+
+<Localized locale="en">
+
+Structured surface for grouping indicators, goals, charts, and actionable content with optional header, body, and footer. When you only need a neutral container without internal regions, use `UaiPaper`.
+
+## Overview
+
+Wrap the application in `UaiThemeProvider`. `UaiCard` works in a hybrid model: via quick props and named slots (`heading`, `description`, `slot="icon"`, `slot="actions"`, `slot="media"`, `slot="footer"`) or with the subcomponents `UaiCardHeader`, `UaiCardTitle`, `UaiCardSubtitle`, `UaiCardBody`, and `UaiCardFooter`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Superfície estruturada para agrupar indicadores, metas, gráficos e conteúdos acionáveis com cabeçalho, corpo e rodapé opcionais. Quando precisar apenas de um contêiner neutro sem regiões internas, use `UaiPaper`.
 
@@ -11,27 +24,133 @@ Superfície estruturada para agrupar indicadores, metas, gráficos e conteúdos 
 
 Envolva a aplicação em `UaiThemeProvider`. O `UaiCard` funciona no modelo híbrido: por props rápidas e slots nomeados (`heading`, `description`, `slot="icon"`, `slot="actions"`, `slot="media"`, `slot="footer"`) ou com os subcomponentes `UaiCardHeader`, `UaiCardTitle`, `UaiCardSubtitle`, `UaiCardBody` e `UaiCardFooter`.
 
+</Localized>
+
+<Localized locale="es">
+
+Superficie estructurada para agrupar indicadores, metas, gráficos y contenidos accionables con encabezado, cuerpo y pie opcionales. Cuando solo necesites un contenedor neutro sin regiones internas, usa `UaiPaper`.
+
+## Visión general
+
+Envuelve la aplicación en `UaiThemeProvider`. `UaiCard` funciona en modelo híbrido: mediante props rápidas y slots nombrados (`heading`, `description`, `slot="icon"`, `slot="actions"`, `slot="media"`, `slot="footer"`) o con los subcomponentes `UaiCardHeader`, `UaiCardTitle`, `UaiCardSubtitle`, `UaiCardBody` y `UaiCardFooter`.
+
+</Localized>
+
 ## Playground
 
 <Canvas of={UaiCardStories.Playground} />
 
 <Controls of={UaiCardStories.Playground} />
 
+<Localized locale="en">
+
+## How to use
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+</Localized>
+
 <Canvas of={UaiCardStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+## Compositions
+
+By default the card is a passive surface with no shadow: it does not react to hover, and actions live inside internal controls (`slot="actions"`, buttons in the body or footer).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Composições
 
 Por padrão o card é uma superfície passiva sem sombra: não reage a hover, e as ações ficam em controles internos (`slot="actions"`, botões no corpo ou no rodapé).
 
+</Localized>
+
+<Localized locale="es">
+
+## Composiciones
+
+Por defecto, el card es una superficie pasiva sin sombra: no reacciona al hover, y las acciones se ubican en controles internos (`slot="actions"`, botones en el cuerpo o en el pie).
+
+</Localized>
+
 <Canvas of={UaiCardStories.States} />
+
+<Localized locale="en">
+
+### Clickable card
+
+Use `clickable` when the entire card represents a single action (opening a detail view, navigating). On hover it lifts by `spacing/2xs` (4px) and applies `elevation-2`, matching `State=Hover` in Figma; on click it returns to rest without shadow. Under reduced motion, only the shadow changes. Inside a `uai-grid` with `type="draggable"` (reordering mode), card hover is disabled.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Card clicável
 
 Use `clickable` quando o card inteiro for uma única ação (abrir um detalhe, navegar). No hover ele sobe `spacing/2xs` (4px) e aplica `elevation-2`, como o `State=Hover` do Figma; no clique volta ao repouso sem sombra. Com movimento reduzido, só a sombra muda. Dentro de um `uai-grid` com `type="draggable"` (modo de organização), o hover do card fica desativado.
 
+</Localized>
+
+<Localized locale="es">
+
+### Card clicable
+
+Usa `clickable` cuando todo el card representa una única acción (abrir un detalle, navegar). En hover se eleva `spacing/2xs` (4px) y aplica `elevation-2`, como `State=Hover` en Figma; al hacer clic vuelve al reposo sin sombra. Con movimiento reducido, solo cambia la sombra. Dentro de un `uai-grid` con `type="draggable"` (modo de organización), el hover del card queda desactivado.
+
+</Localized>
+
 <Canvas of={UaiCardStories.Clickable} />
+
+<Localized locale="en">
+
+## Behavior
+
+- Optional regions (`media`, `header`, `footer`) do not render spacing when empty (`test/uai-card.spec.tsx`).
+
+## Accessibility
+
+- A passive card is excluded from `Tab` focus order (fixing legacy ghost focus); only internal controls receive focus.
+- A `clickable` card becomes a single button (`role="button"`, `tabindex="0"`), with a `border/ring` focus ring, and emits `uaiClick` on click, Enter, and Space.
+- Do not place other controls inside a `clickable` card to avoid nested interactive elements. If the card needs its own actions, keep it passive.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Surface and border | `--uai-surface-paper`, `--uai-border-width-default`, `--uai-border-default`, `--uai-radius-xl` |
+| Elevation | No shadow at rest; `--uai-elevation-2` on clickable hover |
+| Clickable hover | `--uai-spacing-2xs` (offset), `--uai-duration-fast`, `--uai-easing-standard`, `--uai-border-ring` (focus) |
+| Spacing | `--uai-spacing-lg`, `--uai-spacing-md`, `--uai-spacing-sm`, `--uai-spacing-xs` |
+| Typography | `--uai-font-family-sans`, `--uai-body-lg-font-size`, `--uai-body-lg-line-height`, `--uai-font-weight-semibold`, `--uai-body-base-font-size`, `--uai-body-base-line-height`, `--uai-content-primary`, `--uai-content-secondary` |
+
+## Migration from `bds-card`
+
+| Legacy | UAI | Change |
+| --- | --- | --- |
+| `bds-card` / `BdsCard` | `uai-card` / `UaiCard` | Fixed surface `--uai-surface-paper` and `width: 100%` by default (in `bds-card` it was `fit-content`; pass `width="fit-content"` if you need the old behavior); adds `size`, `heading`, `headingTag`, `description`, and named slots. `clickable` keeps its name (now with Figma elevated hover) and emits `uaiClick`; `selectable`, `selected`, `bgColor`, and `borderColor` remain accepted as `@deprecated` with no effect (log a console warning) |
+| `bdsClick` | — | Removed: use internal controls for actions |
+| `bds-card-header`, `-body`, `-footer`, `-title`, `-subtitle` | `uai-card-header`, `-body`, `-footer`, `-title`, `-subtitle` | Same props (`align`, `text`), automatically routed to header and footer regions |
+
+## Design
+
+- [UaiCard in Figma UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4652-27579)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -64,3 +183,41 @@ Use `clickable` quando o card inteiro for uma única ação (abrir um detalhe, n
 ## Design
 
 - [UaiCard no Figma UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4652-27579)
+
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+- Las regiones opcionales (`media`, `header`, `footer`) no renderizan espaciado cuando están vacías (`test/uai-card.spec.tsx`).
+
+## Accesibilidad
+
+- El card pasivo no entra en el orden de foco con `Tab` (corrigiendo el foco fantasma del legado); solo los controles internos reciben foco.
+- El card `clickable` se convierte en un único botón (`role="button"`, `tabindex="0"`), con anillo de foco `border/ring`, y emite `uaiClick` con clic, Enter y Espacio.
+- No coloques otros controles dentro de un card `clickable` para no anidar elementos interactivos. Si el card necesita acciones propias, mantenlo pasivo.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Superficie y borde | `--uai-surface-paper`, `--uai-border-width-default`, `--uai-border-default`, `--uai-radius-xl` |
+| Elevación | Sin sombra en reposo; `--uai-elevation-2` en hover del clicable |
+| Hover del clicable | `--uai-spacing-2xs` (desplazamiento), `--uai-duration-fast`, `--uai-easing-standard`, `--uai-border-ring` (foco) |
+| Espaciados | `--uai-spacing-lg`, `--uai-spacing-md`, `--uai-spacing-sm`, `--uai-spacing-xs` |
+| Tipografía | `--uai-font-family-sans`, `--uai-body-lg-font-size`, `--uai-body-lg-line-height`, `--uai-font-weight-semibold`, `--uai-body-base-font-size`, `--uai-body-base-line-height`, `--uai-content-primary`, `--uai-content-secondary` |
+
+## Migración desde `bds-card`
+
+| Legado | UAI | Cambio |
+| --- | --- | --- |
+| `bds-card` / `BdsCard` | `uai-card` / `UaiCard` | Superficie fija `--uai-surface-paper` y `width: 100%` por defecto (en `bds-card` era `fit-content`; pasa `width="fit-content"` si necesitas el comportamiento anterior); agrega `size`, `heading`, `headingTag`, `description` y slots nombrados. `clickable` mantiene su nombre (ahora con hover elevado de Figma) y emite `uaiClick`; `selectable`, `selected`, `bgColor` y `borderColor` siguen aceptándose como `@deprecated` sin efecto (emiten advertencia en consola) |
+| `bdsClick` | — | Eliminado: usa controles internos para las acciones |
+| `bds-card-header`, `-body`, `-footer`, `-title`, `-subtitle` | `uai-card-header`, `-body`, `-footer`, `-title`, `-subtitle` | Mismas props (`align`, `text`), enrutadas automáticamente a las regiones de header y footer |
+
+## Diseño
+
+- [UaiCard en Figma UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4652-27579)
+
+</Localized>

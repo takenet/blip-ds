@@ -1,21 +1,64 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta id="uai-foundation-tokens" title="Foundations/Tokens" />
 
-# Tokens
+<Localized locale="en">
+
+<h1 id="tokens">Tokens</h1>
+
+Tokens are UAI's named visual decisions: colors, sizes, spacing, radii, shadows, and typography. They come from the `blip-tokens` package and are generated from Figma variables (UAI Design Tokens). UAI components use only tokens, and screens should do the same.
+
+<h2 id="como-escolher-um-token">How to choose a token</h2>
+
+1. **Choose by role, not value.** Find the token for what the element does: `surface-paper` for a card background, `content-secondary` for supporting text, `feedback-error` for an error. Two tokens can have the same value today and change independently tomorrow.
+2. **Read the description.** Each token describes where to use it. Descriptions appear in this section and in Figma.
+3. **Prefer a component.** If a UAI component exists for what you are building, use it instead of recreating its appearance with tokens.
+4. **Do not use arbitrary values.** If no token fits, talk to the design team before using a fixed value.
+
+<h2 id="tema-claro-e-escuro">Light and dark themes</h2>
+
+Colors change between themes; sizes, spacing, radii, and typography are the same in both. Wrap your application in a `UaiThemeProvider` to choose a theme and declare the tokens:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h1 id="tokens">Tokens</h1>
 
 Tokens são as decisões visuais do UAI com nome: cores, tamanhos, espaços, raios, sombras e tipografia. Eles vêm do pacote `blip-tokens`, gerados a partir das variáveis do Figma (UAI Design Tokens). Os componentes UAI usam só tokens, e as telas devem fazer o mesmo.
 
-## Como escolher um token
+<h2 id="como-escolher-um-token">Como escolher um token</h2>
 
 1. **Escolha pelo papel, não pelo valor.** Procure o token pelo que o elemento é: `surface-paper` para o fundo de um card, `content-secondary` para um texto de apoio, `feedback-error` para um erro. Dois tokens podem ter o mesmo valor hoje e mudar separados amanhã.
 2. **Leia a descrição.** Cada token diz onde usar. Ela aparece nas páginas desta seção e no Figma.
 3. **Prefira um componente.** Se existe um componente UAI para o que você está construindo, use o componente em vez de recriar o visual com tokens.
 4. **Não use valores soltos.** Se nenhum token serve, fale com o time de design antes de usar um valor fixo.
 
-## Tema claro e escuro
+<h2 id="tema-claro-e-escuro">Tema claro e escuro</h2>
 
 As cores mudam entre os temas; tamanhos, espaços, raios e tipografia são iguais nos dois. Envolva a aplicação em um `UaiThemeProvider` para escolher o tema e declarar os tokens:
+
+</Localized>
+
+<Localized locale="es">
+
+<h1 id="tokens">Tokens</h1>
+
+Los tokens son las decisiones visuales de UAI con nombre: colores, tamaños, espacios, radios, sombras y tipografía. Provienen del paquete `blip-tokens` y se generan a partir de las variables de Figma (UAI Design Tokens). Los componentes UAI usan solo tokens, y las pantallas deben hacer lo mismo.
+
+<h2 id="como-escolher-um-token">Cómo elegir un token</h2>
+
+1. **Elige por función, no por valor.** Busca el token según la función del elemento: `surface-paper` para el fondo de una tarjeta, `content-secondary` para texto de apoyo, `feedback-error` para un error. Dos tokens pueden tener el mismo valor hoy y cambiar de forma independiente mañana.
+2. **Lee la descripción.** Cada token indica dónde usarlo. La descripción aparece en esta sección y en Figma.
+3. **Prefiere un componente.** Si existe un componente UAI para lo que estás construyendo, úsalo en lugar de recrear su apariencia con tokens.
+4. **No uses valores arbitrarios.** Si ningún token sirve, habla con el equipo de diseño antes de usar un valor fijo.
+
+<h2 id="tema-claro-e-escuro">Temas claro y oscuro</h2>
+
+Los colores cambian entre temas; los tamaños, espacios, radios y la tipografía son iguales en ambos. Envuelve la aplicación en un `UaiThemeProvider` para elegir el tema y declarar los tokens:
+
+</Localized>
 
 ```jsx
 import { UaiThemeProvider } from 'blip-ds-react/dist/components';
@@ -25,9 +68,59 @@ import { UaiThemeProvider } from 'blip-ds-react/dist/components';
 </UaiThemeProvider>;
 ```
 
+<Localized locale="en">
+
+Without the provider, you can also load `blip-tokens/build/css/uai.css` and put `data-uai-theme="light"` or `"dark"` on an element.
+
+<h2 id="rota-de-escolha-componente--token-semântico--fundação">Selection path: component → semantic token → foundation</h2>
+
+Follow this order and stop at the first step that solves the need.
+
+1. **Component.** Is there a `uai-*` for what you need? Use it. It already applies the right tokens in both themes.
+2. **Semantic token.** If not, choose the token by the element's **role** (`surface-*`, `content-*`, `action-*`, `border-*`, `feedback-*`, `overlay-*`, `spacing-*`, `radius-*`). Screens and compositions use these tokens.
+3. **Foundation.** Raw values (palette and scales) sit below semantic tokens and are **not** used directly by screens or components. When a role is missing, the design team creates the semantic token in Figma and `blip-tokens`; do not create a duplicate alias or use a foundation value as a shortcut.
+
+<h3 id="exemplos-por-público">Examples by audience</h3>
+
+| Audience | Need | Use | Do not use |
+| --- | --- | --- | --- |
+| Screen authors | A card with supporting text | `uai-*` when available; otherwise `surface-paper`, `content-secondary`, `spacing-md`, `radius-lg` | An arbitrary color or dimension; a component token |
+| Screen authors | Show an error | `feedback-error` (text) and `feedback-error-subtle` (background) | Fixed red |
+| Component authors | Field focus | `border-ring` with `opacity-focus-ring` | A ring with a custom color |
+| Component authors | Control height | `control-height/*` (from `blip-tokens` 2.4.0) | `sizing-*` or `spacing-*` |
+| Component authors | Hover transition | `duration/fast` and `easing/standard` (from `blip-tokens` 2.4.0) | A literal `0.15s` |
+| Component authors | Disabled item | `content-disabled` | Lowering the opacity of the whole control |
+
+In Figma, the handoff model marks which variables are semantic choices for direct use and which are specialized for component authoring.
+
+<h2 id="como-usar-em-código">How to use in code</h2>
+
+| Where | How |
+| --- | --- |
+| CSS | `var(--uai-surface-paper)` |
+| SCSS | `$uai-surface-paper` (light theme), with `@use 'blip-tokens/build/scss/uai-colors-light'` |
+| blip-ds components | `var(--uai-surface-paper, #{$uai-surface-paper})`: the theme variable, with the light value as a fallback |
+| Figma | Variables from the **UAI Design Tokens** library |
+
+<h2 id="nos-agentes-de-ia">In AI agents</h2>
+
+The Storybook MCP (`https://ds.blip.tools/mcp`) publishes all UAI tokens, with descriptions and values, in the **UAI Tokens** entry. Ask the agent to consult it before choosing colors, spacing, or typography.
+
+<h2 id="nesta-seção">In this section</h2>
+
+- **Colors**: surfaces, content, actions, borders, feedback, and overlays.
+- **Typography**: fonts, weights, and Figma text styles.
+- **Layout**: spacing, sizes, radii, and borders.
+- **Elevation**: shadows.
+- **Icons**: the UAI icon font.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Sem o provider, também dá para carregar `blip-tokens/build/css/uai.css` e colocar `data-uai-theme="light"` ou `"dark"` em um elemento.
 
-## Rota de escolha: componente → token semântico → fundação
+<h2 id="rota-de-escolha-componente--token-semântico--fundação">Rota de escolha: componente → token semântico → fundação</h2>
 
 Siga sempre nesta ordem e pare no primeiro passo que resolve.
 
@@ -35,7 +128,7 @@ Siga sempre nesta ordem e pare no primeiro passo que resolve.
 2. **Token semântico.** Se não existe, escolha o token pelo **papel** do elemento (`surface-*`, `content-*`, `action-*`, `border-*`, `feedback-*`, `overlay-*`, `spacing-*`, `radius-*`). É o que telas e composições usam.
 3. **Fundação.** Os valores brutos (paleta e escalas) ficam abaixo dos tokens semânticos e **não** são usados direto por telas nem por componentes. Quando falta um papel, o time de design cria o token semântico no Figma e no `blip-tokens`; ninguém cria alias duplicado nem usa a fundação como atalho.
 
-### Exemplos por público
+<h3 id="exemplos-por-público">Exemplos por público</h3>
 
 | Público | Quer | Usa | Não usa |
 | --- | --- | --- | --- |
@@ -48,7 +141,7 @@ Siga sempre nesta ordem e pare no primeiro passo que resolve.
 
 No Figma, o modelo de handoff marca quais variáveis são escolhas semânticas de uso direto e quais são especializadas para autoria de componentes.
 
-## Como usar em código
+<h2 id="como-usar-em-código">Como usar em código</h2>
 
 | Onde | Como |
 | --- | --- |
@@ -57,14 +150,64 @@ No Figma, o modelo de handoff marca quais variáveis são escolhas semânticas d
 | Componentes do blip-ds | `var(--uai-surface-paper, #{$uai-surface-paper})`: a variável do tema, com o valor claro como reserva |
 | Figma | Variáveis da biblioteca **UAI Design Tokens** |
 
-## Nos agentes de IA
+<h2 id="nos-agentes-de-ia">Nos agentes de IA</h2>
 
 O MCP do Storybook (`https://ds.blip.tools/mcp`) publica todos os tokens UAI, com descrição e valores, na entrada **UAI Tokens**. Peça ao agente para consultá-la antes de escolher cores, espaços ou tipografia.
 
-## Nesta seção
+<h2 id="nesta-seção">Nesta seção</h2>
 
-- **Colors**: superfícies, conteúdo, ações, bordas, feedback e overlays.
-- **Typography**: fontes, pesos e os estilos de texto do Figma.
+- **Cores**: superfícies, conteúdo, ações, bordas, feedback e overlays.
+- **Tipografia**: fontes, pesos e os estilos de texto do Figma.
 - **Layout**: espaçamento, tamanhos, raios e bordas.
-- **Elevation**: sombras.
-- **Icons**: a fonte de ícones UAI.
+- **Elevação**: sombras.
+- **Ícones**: a fonte de ícones UAI.
+
+</Localized>
+
+<Localized locale="es">
+
+Sin el provider, también puedes cargar `blip-tokens/build/css/uai.css` y colocar `data-uai-theme="light"` o `"dark"` en un elemento.
+
+<h2 id="rota-de-escolha-componente--token-semântico--fundação">Ruta de elección: componente → token semántico → fundación</h2>
+
+Sigue este orden y detente en el primer paso que resuelva la necesidad.
+
+1. **Componente.** ¿Existe un `uai-*` para lo que necesitas? Úsalo. Ya aplica los tokens correctos en ambos temas.
+2. **Token semántico.** Si no existe, elige el token según la **función** del elemento (`surface-*`, `content-*`, `action-*`, `border-*`, `feedback-*`, `overlay-*`, `spacing-*`, `radius-*`). Las pantallas y composiciones usan estos tokens.
+3. **Fundación.** Los valores básicos (paleta y escalas) están por debajo de los tokens semánticos y las pantallas y los componentes **no** los usan directamente. Cuando falta una función, el equipo de diseño crea el token semántico en Figma y `blip-tokens`; no se crea un alias duplicado ni se usa la fundación como atajo.
+
+<h3 id="exemplos-por-público">Ejemplos por audiencia</h3>
+
+| Audiencia | Necesidad | Usa | No uses |
+| --- | --- | --- | --- |
+| Quien crea pantallas | Una tarjeta con texto de apoyo | `uai-*` cuando exista; si no, `surface-paper`, `content-secondary`, `spacing-md`, `radius-lg` | Color o medida arbitrarios; token de componente |
+| Quien crea pantallas | Mostrar un error | `feedback-error` (texto) y `feedback-error-subtle` (fondo) | Rojo fijo |
+| Quien crea componentes | Foco de un campo | `border-ring` con `opacity-focus-ring` | Anillo con color propio |
+| Quien crea componentes | Altura de un control | `control-height/*` (desde `blip-tokens` 2.4.0) | `sizing-*` o `spacing-*` |
+| Quien crea componentes | Transición de hover | `duration/fast` y `easing/standard` (desde `blip-tokens` 2.4.0) | `0.15s` literal |
+| Quien crea componentes | Elemento deshabilitado | `content-disabled` | Reducir la opacidad de todo el control |
+
+En Figma, el modelo de handoff marca qué variables son opciones semánticas de uso directo y cuáles están especializadas para la creación de componentes.
+
+<h2 id="como-usar-em-código">Cómo usar en código</h2>
+
+| Dónde | Cómo |
+| --- | --- |
+| CSS | `var(--uai-surface-paper)` |
+| SCSS | `$uai-surface-paper` (tema claro), con `@use 'blip-tokens/build/scss/uai-colors-light'` |
+| Componentes de blip-ds | `var(--uai-surface-paper, #{$uai-surface-paper})`: la variable del tema, con el valor claro como respaldo |
+| Figma | Variables de la biblioteca **UAI Design Tokens** |
+
+<h2 id="nos-agentes-de-ia">En agentes de IA</h2>
+
+El MCP de Storybook (`https://ds.blip.tools/mcp`) publica todos los tokens UAI, con descripción y valores, en la entrada **UAI Tokens**. Pide al agente que la consulte antes de elegir colores, espacios o tipografía.
+
+<h2 id="nesta-seção">En esta sección</h2>
+
+- **Colores**: superficies, contenido, acciones, bordes, feedback y overlays.
+- **Tipografía**: fuentes, pesos y estilos de texto de Figma.
+- **Diseño**: espaciado, tamaños, radios y bordes.
+- **Elevación**: sombras.
+- **Íconos**: la fuente de íconos UAI.
+
+</Localized>

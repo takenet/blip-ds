@@ -1,9 +1,24 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiLogoStories from './uai-logo.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Logo
+
+<Localized locale="en">
+
+`<uai-logo>` displays an SVG logo published in `blip-tokens`. Use it to identify a brand; for expressive illustrations, use `<uai-emoji>`, and for interface icons, use `<uai-icon>`.
+
+## Overview
+
+The name selects an asset from the installed manifest. The component preserves original colors and does not define a scale: apply width to the host; the SVG follows that width and preserves the intrinsic `viewBox` aspect ratio.
+
+The component does not depend on the icon font. In React, import the wrapper and the theme provider:
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 `<uai-logo>` exibe um logo SVG publicado em `blip-tokens`. Use-o para identificar uma marca; para ilustrações de expressão, use `<uai-emoji>`, e para ícones de interface, use `<uai-icon>`.
 
@@ -13,6 +28,20 @@ O nome seleciona um asset do manifesto instalado. O componente mantém as cores 
 
 O componente não depende da fonte de ícones. Em React, importe o wrapper e o provider de tema:
 
+</Localized>
+
+<Localized locale="es">
+
+`<uai-logo>` muestra un logotipo SVG publicado en `blip-tokens`. Úselo para identificar una marca; para ilustraciones expresivas, use `<uai-emoji>`, y para iconos de interfaz, use `<uai-icon>`.
+
+## Descripción general
+
+El nombre selecciona un asset del manifiesto instalado. El componente mantiene los colores originales y no define una escala: aplique el ancho al host; el SVG acompaña ese ancho y preserva la relación de aspecto intrínseca del `viewBox`.
+
+El componente no depende de la fuente de iconos. En React, importe el wrapper y el proveedor de tema:
+
+</Localized>
+
 ```jsx
 import { UaiLogo, UaiThemeProvider } from 'blip-ds-react/dist/components';
 
@@ -21,17 +50,72 @@ import { UaiLogo, UaiThemeProvider } from 'blip-ds-react/dist/components';
 </UaiThemeProvider>;
 ```
 
+<Localized locale="en">
+
+In HTML, use the custom element:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Em HTML, use o custom element:
+
+</Localized>
+
+<Localized locale="es">
+
+En HTML, use el custom element:
+
+</Localized>
 
 ```html
 <uai-logo name="whatsapp" aria-label="WhatsApp" style="width: var(--uai-sizing-5xl)"></uai-logo>
 ```
 
+<Localized locale="en">
+
 ## Playground
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+## Playground
+
+</Localized>
+
+<Localized locale="es">
+
+## Playground
+
+</Localized>
 
 <Canvas of={UaiLogoStories.Playground} />
 
 <Controls of={UaiLogoStories.Playground} />
+
+<Localized locale="en">
+
+## Usage
+
+- `name` is the manifest name without the `asset-logo-` prefix; for example, `asset-logo-whatsapp` corresponds to `name="whatsapp"`.
+- `ariaLabel` in the React wrapper corresponds to the HTML `aria-label` attribute.
+- `dataTest` is intended for testing and is forwarded as `data-test` to the SVG.
+- There is no `size` prop. Set the dimension on the host via `style` or CSS; for example, `style={{ width: 'var(--uai-sizing-5xl)' }}` in React.
+- React examples use the generated `UaiLogo` wrapper. Outside React, use `<uai-logo>`.
+
+## Behavior
+
+| Situation | Behavior |
+| --- | --- |
+| Known `name` | Loads the original SVG for the `asset-logo-<name>` key in the versioned manifest. |
+| Unknown `name` | Does not render a broken image or crash the screen; logs a single warning for the name. |
+| Host width changed | The SVG follows the width and preserves the `viewBox` aspect ratio. |
+| `name` changed | The asset updates to the new name. |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Como usar
 
@@ -50,7 +134,43 @@ Em HTML, use o custom element:
 | Largura do host alterada | O SVG acompanha a largura e mantém a razão de aspecto do `viewBox`. |
 | `name` alterado | O asset é atualizado para o novo nome. |
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+- `name` es el nombre del manifiesto sin el prefijo `asset-logo-`; por ejemplo, `asset-logo-whatsapp` corresponde a `name="whatsapp"`.
+- `ariaLabel` en el wrapper de React corresponde al atributo HTML `aria-label`.
+- `dataTest` está destinado a pruebas y se reenvía como `data-test` al SVG.
+- No existe prop `size`. Defina la dimensión en el host con `style` o CSS; por ejemplo, `style={{ width: 'var(--uai-sizing-5xl)' }}` en React.
+- Los ejemplos de React usan el wrapper generado `UaiLogo`. Fuera de React, use `<uai-logo>`.
+
+## Comportamiento
+
+| Situación | Comportamiento |
+| --- | --- |
+| `name` conocido | Carga el SVG original de la clave `asset-logo-<name>` en el manifiesto versionado. |
+| `name` desconocido | No renderiza una imagen inválida ni interrumpe la pantalla; emite una sola advertencia para el nombre. |
+| Cambio de ancho del host | El SVG acompaña el ancho y mantiene la relación de aspecto del `viewBox`. |
+| Cambio de `name` | El asset se actualiza al nuevo nombre. |
+
+</Localized>
+
 <Canvas of={UaiLogoStories.Dimensions} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- With `ariaLabel`/`aria-label`, the host exposes `role="img"` and the provided name.
+- Without the label, the logo is decorative and hidden from assistive technologies via `aria-hidden="true"`.
+- The component is non-interactive, does not receive focus, and should not be used as a substitute for the accessible name of a button or link.
+- If the brand is already identified by adjacent text, keep the logo decorative to avoid duplicate announcements.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
@@ -59,7 +179,32 @@ Em HTML, use o custom element:
 - O componente não é interativo, não recebe foco e não deve ser usado como substituto do nome acessível de um botão ou link.
 - Se a marca já estiver identificada por texto adjacente, deixe o logo decorativo para evitar anúncio duplicado.
 
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- Con `ariaLabel`/`aria-label`, el host expone `role="img"` y el nombre proporcionado.
+- Sin la etiqueta, el logotipo es decorativo y queda oculto para las tecnologías de asistencia mediante `aria-hidden="true"`.
+- El componente no es interactivo, no recibe foco y no debe usarse como sustituto del nombre accesible de un botón o enlace.
+- Si la marca ya está identificada por texto adyacente, mantenga el logotipo decorativo para evitar anuncios duplicados.
+
+</Localized>
+
 <Canvas of={UaiLogoStories.Accessibility} />
+
+<Localized locale="en">
+
+## Tokens and origin
+
+The component does not apply color, spacing, or size tokens to the artwork. Width belongs to the host styling, and the SVG preserves its original colors and proportions. Names come from `src/utils/asset-config.json`, generated from the `blip-tokens@2.4.1` manifest; the loader resolves SVGs from the CDN for the installed version.
+
+The catalog below automatically derives `asset-logo-*` keys from the installed manifest (62 logos) and visually replaces Google Ads, Google RCS, and Meta with local previews of the provided SVGs. Those three previews are Storybook-only; `<uai-logo>` still loads the versions published in `blip-tokens@2.4.1`, and `name="google-ads"` is not yet available in the API. Once the new artwork is published in the manifest, the catalog will render them through `<uai-logo>` like the others. Assets are images rather than individual component nodes in Figma, so there is no per-asset Code Connect.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Tokens e origem
 
@@ -67,7 +212,37 @@ O componente não aplica tokens de cor, espaçamento ou tamanho ao artwork. A la
 
 O catálogo abaixo deriva automaticamente as chaves `asset-logo-*` do manifesto instalado (62 logos) e substitui visualmente Google Ads, Google RCS e Meta pelas prévias locais dos SVGs fornecidos. As três prévias são exclusivas do Storybook; `<uai-logo>` ainda carrega as versões publicadas em `blip-tokens@2.4.1`, e `name="google-ads"` ainda não está disponível na API. Quando as novas artes forem publicadas no manifesto, o catálogo passará a renderizá-las pelo `<uai-logo>` como os demais. Os assets são imagens, não nós de componente individual no Figma; por isso, não há Code Connect por asset.
 
+</Localized>
+
+<Localized locale="es">
+
+## Tokens y origen
+
+El componente no aplica tokens de color, espaciado ni tamaño al artwork. El ancho pertenece al estilo del host y el SVG preserva sus colores y proporciones originales. Los nombres provienen de `src/utils/asset-config.json`, generado a partir del manifiesto de `blip-tokens@2.4.1`; el cargador resuelve los SVG desde el CDN de la versión instalada.
+
+El catálogo siguiente deriva automáticamente las claves `asset-logo-*` del manifiesto instalado (62 logotipos) y reemplaza visualmente Google Ads, Google RCS y Meta con vistas previas locales de los SVG proporcionados. Esas tres vistas previas son exclusivas de Storybook; `<uai-logo>` sigue cargando las versiones publicadas en `blip-tokens@2.4.1`, y `name="google-ads"` aún no está disponible en la API. Cuando las nuevas ilustraciones se publiquen en el manifiesto, el catálogo pasará a renderizarlas mediante `<uai-logo>` como las demás. Los assets son imágenes y no nodos de componente individuales en Figma; por ello, no existe Code Connect por asset.
+
+</Localized>
+
 <Canvas of={UaiLogoStories.Catalog} />
+
+<Localized locale="en">
+
+## Migration from `bds-icon`
+
+| `BdsIcon` | `UaiLogo` |
+| --- | --- |
+| `type="logo"` and `name="whatsapp"` | `<UaiLogo name="whatsapp" />` |
+| `size` | Remove the prop and set width on the host via style. |
+| `ariaLabel` | Keep as `ariaLabel` in React or `aria-label` on the custom element. |
+| `dataTest` | Keep as `dataTest` in React or `data-test` on the custom element. |
+| `src`, `icon`, `lazy`, `theme`, `color` | Not applicable; the asset is selected by `name` and preserves its original appearance. |
+
+`bds-icon` remains supported. For new experiences, use the dedicated tag for the asset family.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Migração do `bds-icon`
 
@@ -80,3 +255,21 @@ O catálogo abaixo deriva automaticamente as chaves `asset-logo-*` do manifesto 
 | `src`, `icon`, `lazy`, `theme`, `color` | Não aplicável; o asset é escolhido pelo `name` e mantém a aparência de origem. |
 
 `bds-icon` continua suportado. Para experiências novas, use a tag específica da família de asset.
+
+</Localized>
+
+<Localized locale="es">
+
+## Migración desde `bds-icon`
+
+| `BdsIcon` | `UaiLogo` |
+| --- | --- |
+| `type="logo"` y `name="whatsapp"` | `<UaiLogo name="whatsapp" />` |
+| `size` | Elimine la prop y defina el ancho en el host mediante estilo. |
+| `ariaLabel` | Mantenga como `ariaLabel` en React o `aria-label` en el custom element. |
+| `dataTest` | Mantenga como `dataTest` en React o `data-test` en el custom element. |
+| `src`, `icon`, `lazy`, `theme`, `color` | No aplica; el asset se elige por `name` y mantiene su apariencia original. |
+
+`bds-icon` sigue siendo compatible. Para experiencias nuevas, use la etiqueta específica de la familia de assets.
+
+</Localized>

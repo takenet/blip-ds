@@ -1,9 +1,24 @@
 import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
 import * as UaiGridStories from './uai-grid.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # UaiGrid
+
+<Localized locale="en">
+
+[Design & Accessibility](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2433-10)
+
+## Structure
+
+`uai-grid` is the flexible UAI layout container. It preserves the prop names and 12-column spans from `bds-grid` to simplify migration; `bds-grid` remains available unchanged.
+
+Spacing, backgrounds, and default container width use UAI tokens, with support for themes that provide `--uai-*` variables. `container` uses `uai-width-content`; `container-fluid` preserves the wider responsive limits of `bds-grid`. Numeric names for `gap`, `padding`, and `margin` are compatible aliases: `1` maps to `spacing-xs`, `2` to `spacing-md`, `3` to `spacing-lg`, and so on. `padding` and `margin` also accept a space-separated list such as `padding="t-2 x-3"`; when values overlap, the side (`t-`, `b-`, `l-`, `r-`) wins over the axis (`x-`, `y-`), and the axis wins over all sides, regardless of written order. Breakpoint names, spans, and thresholds remain compatible with `bds-grid`, which stays unchanged.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 [Design e Acessibilidade](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2433-10)
 
@@ -13,35 +28,145 @@ O `uai-grid` é o container flexível de layout UAI. Mantém os nomes de props e
 
 Os espaçamentos, fundos e a largura do container padrão usam tokens UAI, com suporte a temas que fornecem as variáveis `--uai-*`. `container` usa `uai-width-content`; `container-fluid` mantém os limites responsivos mais amplos do `bds-grid`. Os nomes numéricos de `gap`, `padding` e `margin` são aliases compatíveis: `1` mapeia para `spacing-xs`, `2` para `spacing-md`, `3` para `spacing-lg`, e assim por diante. `padding` e `margin` aceitam também uma lista separada por espaço, como `padding="t-2 x-3"`; quando os valores se sobrepõem, o lado (`t-`, `b-`, `l-`, `r-`) vence o eixo (`x-`, `y-`), e o eixo vence todos os lados, independentemente da ordem escrita. Os nomes, spans e thresholds dos breakpoints permanecem compatíveis com `bds-grid`, que continua inalterado.
 
+</Localized>
+
+<Localized locale="es">
+
+[Diseño y Accesibilidad](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2433-10)
+
+## Estructura
+
+`uai-grid` es el contenedor flexible de diseño UAI. Mantiene los nombres de props y los spans de 12 columnas de `bds-grid` para facilitar la migración; `bds-grid` sigue disponible sin cambios.
+
+Los espaciados, fondos y el ancho del contenedor predeterminado usan tokens UAI, con soporte para temas que proporcionan las variables `--uai-*`. `container` usa `uai-width-content`; `container-fluid` mantiene los límites responsivos más amplios de `bds-grid`. Los nombres numéricos de `gap`, `padding` y `margin` son alias compatibles: `1` mapea a `spacing-xs`, `2` a `spacing-md`, `3` a `spacing-lg`, y así sucesivamente. `padding` y `margin` también aceptan una lista separada por espacios, como `padding="t-2 x-3"`; cuando los valores se superponen, el lado (`t-`, `b-`, `l-`, `r-`) prevalece sobre el eje (`x-`, `y-`), y el eje prevalece sobre todos los lados, independientemente del orden escrito. Los nombres, spans y umbrales de los breakpoints siguen siendo compatibles con `bds-grid`, que permanece sin cambios.
+
+</Localized>
+
 <Canvas of={UaiGridStories.Playground} />
+
+<Localized locale="en">
+
+## Properties
+
+Use the controls to experiment with container and item properties. Spans and offsets are applied to each item in the example; `itemCount` only changes the number of items displayed and is not a component prop. The Playground starts with `gap="none"`: columns already have internal horizontal padding. An additional `gap` takes space between items and may cause them to wrap even when spans add up to 12, just like in `bds-grid`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Propriedades
 
 Use os controles para experimentar as propriedades do contêiner e dos itens. Os spans e offsets são aplicados a cada item do exemplo; `itemCount` apenas altera a quantidade de itens exibidos e não é uma prop do componente. O Playground começa com `gap="none"`: as colunas já têm padding horizontal interno. Um `gap` adicional ocupa espaço entre os itens e pode fazê-los quebrar de linha mesmo quando os spans somam 12, como também acontece no `bds-grid`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Propiedades
+
+Use los controles para experimentar con las propiedades del contenedor y de los elementos. Los spans y offsets se aplican a cada elemento del ejemplo; `itemCount` solo cambia la cantidad de elementos mostrados y no es una prop del componente. El Playground comienza con `gap="none"`: las columnas ya tienen padding horizontal interno. Un `gap` adicional ocupa espacio entre los elementos y puede hacer que salten de línea incluso cuando los spans suman 12, tal como ocurre en `bds-grid`.
+
+</Localized>
+
 <Controls of={UaiGridStories.Playground} />
+
+<Localized locale="en">
+
+## Three equal columns
+
+Each child receives span `4` in a 12-column grid, so each one takes one third of the row.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Três colunas iguais
 
 Cada filho recebe span `4` em uma grade de 12 colunas, então cada um ocupa um terço da linha.
 
+</Localized>
+
+<Localized locale="es">
+
+## Tres columnas iguales
+
+Cada hijo recibe un span `4` en una cuadrícula de 12 columnas, por lo que cada uno ocupa un tercio de la fila.
+
+</Localized>
+
 <Canvas of={UaiGridStories.EqualColumns} />
+
+<Localized locale="en">
+
+## Responsive and nested
+
+The responsive example uses span 12 at the base and span 4 from the `md` breakpoint upward. The inner grids are nested instances of the same component.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Responsivo e aninhado
 
 O exemplo responsivo usa span 12 na base e span 4 a partir do breakpoint `md`. Os grids internos são instâncias aninhadas do mesmo componente.
 
+</Localized>
+
+<Localized locale="es">
+
+## Responsivo y anidado
+
+El ejemplo responsivo usa span 12 en la base y span 4 a partir del breakpoint `md`. Las cuadrículas internas son instancias anidadas del mismo componente.
+
+</Localized>
+
 <Canvas of={UaiGridStories.ResponsiveColumns} />
 
 <Canvas of={UaiGridStories.NestedGrid} />
+
+<Localized locale="en">
+
+## Fluid container
+
+`container` uses the `uai-width-content` limit (1112px with the default 16px root). `container-fluid` stays wider on large viewports, keeping the responsive limits of `bds-grid`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Container fluido
 
 `container` usa o limite `uai-width-content` (1112px com a raiz de 16px padrão). `container-fluid` continua mais largo em viewports grandes, mantendo os limites responsivos do `bds-grid`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Contenedor fluido
+
+`container` usa el límite `uai-width-content` (1112px con la raíz predeterminada de 16px). `container-fluid` sigue siendo más ancho en viewports grandes, manteniendo los límites responsivos de `bds-grid`.
+
+</Localized>
+
 <Canvas of={UaiGridStories.FluidContainer} />
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
 
 ```tsx
 import { UaiGrid } from 'blip-ds-react/dist/components';
@@ -55,8 +180,28 @@ import { UaiGrid } from 'blip-ds-react/dist/components';
 
 <Source of={UaiGridStories.EqualColumns} />
 
+<Localized locale="en">
+
+## Reorderable rows (`type="draggable"` + `sortable`)
+
+In configurable dashboards ([UaiGrid Draggable in Figma UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4670-30584)), use `sortable` on the parent vertical `UaiGrid` (`direction="column" gap="2"`) and `type="draggable"` on each row. The side handle shows `cursor: grab` / `cursor: grabbing` and supports `Alt+ArrowUp` / `Alt+ArrowDown`; the `+` button on the right emits `uaiAddClick` while maintaining the `gap` between inner items until reaching `maxItems` (when it sets `aria-disabled="true"`). The handle and `+` appear on row hover or keyboard focus inside it; `+` hides while dragging, and other rows ignore pointer events while the list is reordering. The slot receives no internal padding and uses `radius/xl` (cards keep their width and the rounding fits the continuous `surface/contrast` frame), the row keeps `spacing/2xs` top and bottom, and cards inside draggable rows do not trigger hover elevation.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Linhas reordenáveis (`type="draggable"` + `sortable`)
 
 Em painéis configuráveis (nó [UaiGrid Draggable no Figma UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4670-30584)), use `sortable` no `UaiGrid` vertical pai (`direction="column" gap="2"`) e `type="draggable"` em cada linha. A alça lateral exibe `cursor: grab` / `cursor: grabbing` e suporta `Alt+ArrowUp` / `Alt+ArrowDown`; o botão `+` à direita emite `uaiAddClick` mantendo o `gap` entre os itens internos até atingir `maxItems` (quando marca `aria-disabled="true"`). A alça e o `+` aparecem no hover da linha ou com o foco de teclado dentro dela; o `+` some durante o arraste, e as demais linhas não reagem ao ponteiro enquanto a lista ordena. O slot não ganha padding interno e usa `radius/xl` (os cards mantêm a largura e o arredondamento encaixa na moldura contínua `surface/contrast`), a linha mantém `spacing/2xs` em cima e embaixo, e os cards dentro do draggable não ativam o hover de elevação.
+
+</Localized>
+
+<Localized locale="es">
+
+## Filas reordenables (`type="draggable"` + `sortable`)
+
+En paneles configurables ([UaiGrid Draggable en Figma UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4670-30584)), use `sortable` en el `UaiGrid` vertical padre (`direction="column" gap="2"`) y `type="draggable"` en cada fila. El asa lateral muestra `cursor: grab` / `cursor: grabbing` y admite `Alt+ArrowUp` / `Alt+ArrowDown`; el botón `+` a la derecha emite `uaiAddClick` manteniendo el `gap` entre los elementos internos hasta alcanzar `maxItems` (cuando marca `aria-disabled="true"`). El asa y el `+` aparecen al pasar el cursor sobre la fila o con foco de teclado dentro de ella; el `+` se oculta durante el arrastre y las demás filas no reaccionan al puntero mientras la lista se reordena. El slot no recibe padding interno y usa `radius/xl` (las tarjetas mantienen el ancho y el redondeo encaja en el marco continuo `surface/contrast`), la fila mantiene `spacing/2xs` arriba y abajo, y las tarjetas dentro de draggable no activan la elevación al pasar el cursor.
+
+</Localized>
 
 <Canvas of={UaiGridStories.DraggableRows} />

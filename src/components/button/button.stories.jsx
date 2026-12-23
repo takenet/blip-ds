@@ -1,6 +1,31 @@
 import { useState, useEffect } from 'react';
 import { BdsButton } from '../../../blip-ds-react/dist/components';
 import DocumentationTemplate from './button.mdx';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    defaultHeading: 'Default (dynamic width, centered content)',
+    fullWidthHeading: 'Full Width (100% width, centered content)',
+    spaceBetweenHeading: 'Space Between (left icon + label on the left, right icon on the right)',
+    spaceBetweenGroupHeading: 'Space Between + Group Icon (left icon grouped with label)',
+    actionLabel: 'Verb + complement',
+  },
+  'pt-BR': {
+    defaultHeading: 'Padrão (width dinâmico, conteúdo centralizado)',
+    fullWidthHeading: 'Full Width (100% largura, conteúdo centralizado)',
+    spaceBetweenHeading: 'Space Between (ícone esquerdo + label à esquerda, ícone direito à direita)',
+    spaceBetweenGroupHeading: 'Space Between + Group Icon (ícone esquerdo agrupado com label)',
+    actionLabel: 'Verbo + complemento',
+  },
+  es: {
+    defaultHeading: 'Predeterminado (ancho dinámico, contenido centrado)',
+    fullWidthHeading: 'Full Width (100% de ancho, contenido centrado)',
+    spaceBetweenHeading: 'Space Between (ícono izquierdo + etiqueta a la izquierda, ícono derecho a la derecha)',
+    spaceBetweenGroupHeading: 'Space Between + Group Icon (ícono izquierdo agrupado con la etiqueta)',
+    actionLabel: 'Verbo + complemento',
+  },
+};
 
 export default {
   title: 'BDS Components/[deprecated] Button',
@@ -42,7 +67,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'solid' },
     },
-    description: 'Escolha o estilo do botão.',
+    description: 'Choose the button style.',
     options: ['solid', 'outline', 'text'],
     control: { type: 'select' },
   },
@@ -50,29 +75,29 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'primary' },
     },
-    description: 'Escolha o estilo do botão.',
+    description: 'Choose the button color.',
     options: ['primary', 'content', 'positive', 'negative'],
     control: { type: 'select' },
   },
   text: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Coloque o texto do botão. (Não é uma propriedade)',
+    description: 'Set the button label text. (Not a component property)',
     control: 'text',
   },
   disabled: {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Defina se o botão será desabilitado.',
+    description: 'Set whether the button is disabled.',
     control: 'boolean',
   },
   size: {
     table: {
       defaultValue: { summary: 'medium' },
     },
-    description: 'Defina a altura do botão.',
+    description: 'Set the button height.',
     options: ['medium', 'large'],
     control: { type: 'select' },
   },
@@ -80,7 +105,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'button' },
     },
-    description: 'Defina o tipo do botão. (Sem alteração visual)',
+    description: 'Set the button type. (No visual change)',
     options: ['button', 'submit', 'reset'],
     control: { type: 'select' },
   },
@@ -88,7 +113,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'icon' },
     },
-    description: 'Defina o tipo do elemento visual ao lado direito do texto.',
+    description: 'Set the type of visual element beside the text.',
     options: ['icon', 'logo', 'emoji'],
     control: { type: 'select' },
   },
@@ -96,7 +121,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'outline' },
     },
-    description: 'Defina o tema do icone.',
+    description: 'Set the icon theme.',
     options: ['outline', 'solid'],
     control: { type: 'select' },
   },
@@ -104,42 +129,42 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Ativa o loading do botão. (Outros elementos visuais não apareceram enquanto essa prop estiver ativa)',
+    description: 'Enable the button loading state. (Other visual elements are hidden while this prop is active)',
     control: { type: 'boolean' },
   },
   iconLeft: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Defina o ícone que será utilizado no botão (Apenas outline).',
+    description: 'Set the left icon used in the button (outline only).',
     control: 'text',
   },
   iconRight: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Defina o ícone que será utilizado no botão (Apenas outline).',
+    description: 'Set the right icon used in the button (outline only).',
     control: 'text',
   },
   dataTest: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Defina o id para testes externos. (Sem alteração visual).',
+    description: 'Set the id for external testing. (No visual change)',
     control: 'text',
   },
   fullWidth: {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Se verdadeiro, o botão ocupa 100% da largura com conteúdo centralizado.',
+    description: 'When true, the button spans 100% width with centered content.',
     control: 'boolean',
   },
   justifyContent: {
     table: {
       defaultValue: { summary: 'center' },
     },
-    description: 'Controla o alinhamento horizontal do conteúdo do botão.',
+    description: 'Controls the horizontal alignment of the button content.',
     options: ['center', 'space-between'],
     control: { type: 'select' },
   },
@@ -147,7 +172,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Se verdadeiro, agrupa o ícone esquerdo com o label quando justifyContent é "space-between".',
+    description: 'When true, groups the left icon with the label when justifyContent is "space-between".',
     control: 'boolean',
   },
 };
@@ -197,33 +222,36 @@ export const FrameworkReact = () => {
 };
 
 export const FlexibleLayouts = () => {
+  const locale = useStorybookLocale();
+  const actionLabel = translate(COPY, 'actionLabel', locale);
+
   return (
     <bds-grid direction="column" gap="3" padding="3">
       <bds-grid direction="column" gap="1">
-        <bds-typo variant="fs-16" bold="bold">Padrão (width dinâmico, conteúdo centralizado)</bds-typo>
+        <bds-typo variant="fs-16" bold="bold">{translate(COPY, 'defaultHeading', locale)}</bds-typo>
         <bds-button variant="solid" color="primary" icon-left="info" icon-right="arrow-right">
-          Verbo + complemento
+          {actionLabel}
         </bds-button>
       </bds-grid>
 
       <bds-grid direction="column" gap="1">
-        <bds-typo variant="fs-16" bold="bold">Full Width (100% largura, conteúdo centralizado)</bds-typo>
+        <bds-typo variant="fs-16" bold="bold">{translate(COPY, 'fullWidthHeading', locale)}</bds-typo>
         <bds-button variant="solid" color="primary" icon-left="info" icon-right="arrow-right" full-width>
-          Verbo + complemento
+          {actionLabel}
         </bds-button>
       </bds-grid>
 
       <bds-grid direction="column" gap="1">
-        <bds-typo variant="fs-16" bold="bold">Space Between (ícone esquerdo + label à esquerda, ícone direito à direita)</bds-typo>
+        <bds-typo variant="fs-16" bold="bold">{translate(COPY, 'spaceBetweenHeading', locale)}</bds-typo>
         <bds-button variant="solid" color="primary" icon-left="info" icon-right="arrow-right" full-width justify-content="space-between">
-          Verbo + complemento
+          {actionLabel}
         </bds-button>
       </bds-grid>
 
       <bds-grid direction="column" gap="1">
-        <bds-typo variant="fs-16" bold="bold">Space Between + Group Icon (ícone esquerdo agrupado com label)</bds-typo>
+        <bds-typo variant="fs-16" bold="bold">{translate(COPY, 'spaceBetweenGroupHeading', locale)}</bds-typo>
         <bds-button variant="solid" color="primary" icon-left="info" icon-right="arrow-right" full-width justify-content="space-between" group-icon>
-          Verbo + complemento
+          {actionLabel}
         </bds-button>
       </bds-grid>
     </bds-grid>

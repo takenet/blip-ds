@@ -1,6 +1,37 @@
 import React from 'react';
 import { UaiButton, UaiChipTag, UaiSpinner, UaiThemeProvider, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-spinner.mdx';
+
+const COPY = {
+  en: {
+    saving: 'Saving',
+    syncingContacts: 'Syncing contacts',
+    loadingOrders: 'Loading orders',
+    syncing: 'Syncing',
+    validatingCode: 'Validating code',
+    processingTitle: 'Processing your request',
+    processingBody: 'Please wait while we process your request. Do not refresh the page.',
+  },
+  'pt-BR': {
+    saving: 'Salvando',
+    syncingContacts: 'Sincronizando contatos',
+    loadingOrders: 'Carregando pedidos',
+    syncing: 'Sincronizando',
+    validatingCode: 'Validando o código',
+    processingTitle: 'Processando sua solicitação',
+    processingBody: 'Aguarde enquanto processamos. Não atualize a página.',
+  },
+  es: {
+    saving: 'Guardando',
+    syncingContacts: 'Sincronizando contactos',
+    loadingOrders: 'Cargando pedidos',
+    syncing: 'Sincronizando',
+    validatingCode: 'Validando el código',
+    processingTitle: 'Procesando tu solicitud',
+    processingBody: 'Espera mientras procesamos tu solicitud. No actualices la página.',
+  },
+};
 
 export default {
   id: 'uai-components-spinner',
@@ -37,50 +68,54 @@ Playground.args = {
   color: 'main',
   shape: 'lines',
   label: '',
-  language: 'pt_BR',
+  language: 'en_US',
   decorative: false,
 };
 Playground.argTypes = {
   size: {
     control: 'inline-radio',
     options: ['extra-small', 'small', 'standard'],
-    description: 'Tamanho: sizing/sm, sizing/xl ou sizing/4xl.',
+    description: 'Size: sizing/sm, sizing/xl, or sizing/4xl.',
   },
   color: {
     control: 'select',
     options: ['main', 'light', 'content', 'positive', 'negative', 'current'],
-    description: 'Cor pelo papel do token.',
+    description: 'Color by token role.',
   },
-  shape: { control: 'inline-radio', options: ['lines', 'ring'], description: 'Traços (padrão) ou anel.' },
-  label: { control: 'text', description: 'Nome lido pelo leitor de tela.' },
-  language: { control: 'select', options: ['pt_BR', 'en_US', 'es_ES'], description: 'Idioma do nome padrão.' },
-  decorative: { control: 'boolean', description: 'Esconde do leitor de tela quando o pai já anuncia.' },
+  shape: { control: 'inline-radio', options: ['lines', 'ring'], description: 'Lines (default) or ring.' },
+  label: { control: 'text', description: 'Accessible name read by screen readers.' },
+  language: { control: 'select', options: ['pt_BR', 'en_US', 'es_ES'], description: 'Language of the default label.' },
+  decorative: { control: 'boolean', description: 'Hides from screen readers when the parent already announces loading.' },
 };
 
-const usageSource = `<UaiButton loading>Salvando</UaiButton>
+const usageSource = `<UaiButton loading>Saving</UaiButton>
 
 <UaiTypo variant="body-sm" tag="p">
-  <UaiSpinner size="extra-small" color="current" decorative /> Sincronizando contatos
+  <UaiSpinner size="extra-small" color="current" decorative /> Syncing contacts
 </UaiTypo>
 
-<UaiSpinner size="small" label="Carregando pedidos" />`;
+<UaiSpinner size="small" label="Loading orders" />`;
 
-/** Os três usos mais comuns: no botão (pelo loading), ao lado de um texto e numa área que carrega. */
-export const Usage = () => (
-  <div style={column}>
-    <div style={row}>
-      <UaiButton loading>Salvando</UaiButton>
-      <UaiTypo
-        variant="body-sm"
-        tag="p"
-        style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--uai-spacing-xs)' }}
-      >
-        <UaiSpinner size="extra-small" color="current" decorative /> Sincronizando contatos
-      </UaiTypo>
+/** The three most common usages: in a button (via loading), inline with text, and inside a loading region. */
+export const Usage = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  return (
+    <div style={column}>
+      <div style={row}>
+        <UaiButton loading>{t('saving')}</UaiButton>
+        <UaiTypo
+          variant="body-sm"
+          tag="p"
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--uai-spacing-xs)' }}
+        >
+          <UaiSpinner size="extra-small" color="current" decorative /> {t('syncingContacts')}
+        </UaiTypo>
+      </div>
+      <UaiSpinner size="small" label={t('loadingOrders')} />
     </div>
-    <UaiSpinner size="small" label="Carregando pedidos" />
-  </div>
-);
+  );
+};
 Usage.parameters = {
   docs: { source: { code: usageSource, language: 'jsx' } },
 };
@@ -104,7 +139,7 @@ export const Shapes = () => (
   </div>
 );
 
-/** Cada cor no fundo para o qual o token foi feito. */
+/** Each color shown on the surface background its token is designed for. */
 export const Colors = () => (
   <div style={row}>
     <span style={tile('var(--uai-surface-paper)')}>
@@ -125,42 +160,46 @@ export const Colors = () => (
   </div>
 );
 
-/** Composição: em tag, numa frase e numa área vazia que carrega. Em botões, use a prop loading. */
-export const InContext = () => (
-  <div style={column}>
-    <div style={row}>
-      <UaiChipTag color="system">
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--uai-spacing-2xs)' }}>
-          <UaiSpinner size="extra-small" color="current" decorative /> Sincronizando
-        </span>
-      </UaiChipTag>
-      <UaiTypo
-        variant="body-sm"
-        tag="p"
-        style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--uai-spacing-xs)' }}
+/** Composition: inside a tag, inline in a sentence, and inside an empty loading area. For buttons, use the loading prop. */
+export const InContext = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  return (
+    <div style={column}>
+      <div style={row}>
+        <UaiChipTag color="system">
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--uai-spacing-2xs)' }}>
+            <UaiSpinner size="extra-small" color="current" decorative /> {t('syncing')}
+          </span>
+        </UaiChipTag>
+        <UaiTypo
+          variant="body-sm"
+          tag="p"
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--uai-spacing-xs)' }}
+        >
+          {t('validatingCode')} <UaiSpinner size="extra-small" color="current" decorative />
+        </UaiTypo>
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 'var(--uai-spacing-sm)',
+          padding: 'var(--uai-spacing-xl)',
+          border: 'var(--uai-border-width-default) dashed var(--uai-border-default)',
+          borderRadius: 'var(--uai-radius-lg)',
+          textAlign: 'center',
+        }}
       >
-        Validando o código <UaiSpinner size="extra-small" color="current" decorative />
-      </UaiTypo>
+        <UaiSpinner size="small" decorative />
+        <UaiTypo variant="body-base" bold="semibold" tag="p">
+          {t('processingTitle')}
+        </UaiTypo>
+        <UaiTypo variant="body-sm" tag="p" role="status">
+          {t('processingBody')}
+        </UaiTypo>
+      </div>
     </div>
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: 'var(--uai-spacing-sm)',
-        padding: 'var(--uai-spacing-xl)',
-        border: 'var(--uai-border-width-default) dashed var(--uai-border-default)',
-        borderRadius: 'var(--uai-radius-lg)',
-        textAlign: 'center',
-      }}
-    >
-      <UaiSpinner size="small" decorative />
-      <UaiTypo variant="body-base" bold="semibold" tag="p">
-        Processando sua solicitação
-      </UaiTypo>
-      <UaiTypo variant="body-sm" tag="p" role="status">
-        Aguarde enquanto processamos. Não atualize a página.
-      </UaiTypo>
-    </div>
-  </div>
-);
+  );
+};

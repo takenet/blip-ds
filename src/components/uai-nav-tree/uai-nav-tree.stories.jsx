@@ -6,7 +6,62 @@ import {
   UaiNavTreeItem,
   UaiThemeProvider,
 } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-nav-tree.mdx';
+
+const COPY = {
+  en: {
+    campaigns: 'Campaigns',
+    ads: 'Ads',
+    activeMessages: 'Active messages',
+    engagementJourneys: 'Engagement journeys',
+    service: 'Support',
+    queues: 'Queues',
+    errorMonitor: 'Error monitor',
+    menu: 'Menu',
+    index: 'Index',
+    gettingStarted: 'Getting started',
+    supportedChannels: 'Supported channels',
+    default: 'Default',
+    selected: 'Selected',
+    loading: 'Loading',
+    disable: 'Disabled',
+  },
+  'pt-BR': {
+    campaigns: 'Campanhas',
+    ads: 'Anúncios',
+    activeMessages: 'Mensagens ativas',
+    engagementJourneys: 'Réguas de engajamento',
+    service: 'Atendimento',
+    queues: 'Filas',
+    errorMonitor: 'Monitor de erros',
+    menu: 'Menu',
+    index: 'Índice',
+    gettingStarted: 'Primeiros passos',
+    supportedChannels: 'Canais suportados',
+    default: 'Padrão',
+    selected: 'Selecionado',
+    loading: 'Carregando',
+    disable: 'Desabilitado',
+  },
+  es: {
+    campaigns: 'Campañas',
+    ads: 'Anuncios',
+    activeMessages: 'Mensajes activos',
+    engagementJourneys: 'Flujos de engagement',
+    service: 'Atención',
+    queues: 'Colas',
+    errorMonitor: 'Monitor de errores',
+    menu: 'Menú',
+    index: 'Índice',
+    gettingStarted: 'Primeros pasos',
+    supportedChannels: 'Canales compatibles',
+    default: 'Predeterminado',
+    selected: 'Seleccionado',
+    loading: 'Cargando',
+    disable: 'Deshabilitado',
+  },
+};
 
 export default {
   id: 'uai-components-nav-tree',
@@ -39,20 +94,24 @@ const rail = {
   borderRadius: 'var(--uai-radius-lg)',
 };
 
-export const Playground = (args) => (
-  <div style={menu}>
-    <UaiNavTreeGroup collapse="single">
-      <UaiNavTree {...args}>
-        <UaiNavTreeItem text="Anúncios" selected hasSubpanel />
-        <UaiNavTreeItem text="Mensagens ativas" hasSubpanel />
-        <UaiNavTreeItem text="Réguas de engajamento" />
-      </UaiNavTree>
-    </UaiNavTreeGroup>
-  </div>
-);
+export const Playground = (args) => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  return (
+    <div style={menu}>
+      <UaiNavTreeGroup collapse="single">
+        <UaiNavTree {...args}>
+          <UaiNavTreeItem text={t('ads')} selected hasSubpanel />
+          <UaiNavTreeItem text={t('activeMessages')} hasSubpanel />
+          <UaiNavTreeItem text={t('engagementJourneys')} />
+        </UaiNavTree>
+      </UaiNavTreeGroup>
+    </div>
+  );
+};
 Playground.args = {
   icon: 'megaphone',
-  text: 'Campanhas',
+  text: 'Campaigns',
   secondaryText: '',
   isOpen: true,
   selected: false,
@@ -73,11 +132,13 @@ Playground.argTypes = {
 
 /** The states of the Figma (default, selected, loading, disabled), closed and open, and only the icon. */
 export const States = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
   const states = [
-    { label: 'Default', props: {} },
-    { label: 'Selected', props: { selected: true } },
-    { label: 'Loading', props: { loading: true } },
-    { label: 'Disable', props: { disable: true } },
+    { key: 'default', props: {} },
+    { key: 'selected', props: { selected: true } },
+    { key: 'loading', props: { loading: true } },
+    { key: 'disable', props: { disable: true } },
   ];
   return (
     <div style={row}>
@@ -86,13 +147,13 @@ export const States = () => {
           <UaiNavTreeGroup collapse="multiple">
             {states.map((state) => (
               <UaiNavTree
-                key={state.label}
+                key={state.key}
                 icon="megaphone"
-                text={`Campanhas · ${state.label}`}
+                text={`${t('campaigns')} · ${t(state.key)}`}
                 isOpen={open}
                 {...state.props}
               >
-                <UaiNavTreeItem text="Anúncios" />
+                <UaiNavTreeItem text={t('ads')} />
               </UaiNavTree>
             ))}
           </UaiNavTreeGroup>
@@ -101,7 +162,12 @@ export const States = () => {
       <div style={rail}>
         <UaiNavTreeGroup iconOnly>
           {states.map((state) => (
-            <UaiNavTree key={state.label} icon="megaphone" text={`Campanhas · ${state.label}`} {...state.props} />
+            <UaiNavTree
+              key={state.key}
+              icon="megaphone"
+              text={`${t('campaigns')} · ${t(state.key)}`}
+              {...state.props}
+            />
           ))}
         </UaiNavTreeGroup>
       </div>
@@ -110,48 +176,60 @@ export const States = () => {
 };
 
 /** A side menu: a parent open with its items (the current page selected), a closed parent and a counter in header-content. */
-export const Group = () => (
-  <div style={row}>
-    {['single', 'multiple'].map((collapse) => (
-      <div key={collapse} style={menu}>
-        <UaiNavTreeGroup collapse={collapse} treeLabel={`Menu (${collapse})`}>
-          <UaiNavTree icon="megaphone" text="Campanhas" isOpen>
-            <UaiNavTreeItem text="Anúncios" selected hasSubpanel href="#anuncios" />
-            <UaiNavTreeItem text="Mensagens ativas" hasSubpanel />
-            <UaiNavTreeItem text="Réguas de engajamento" />
-          </UaiNavTree>
-          <UaiNavTree icon="megaphone" text="Atendimento" isOpen={collapse === 'multiple'}>
-            <UaiNavTreeItem text="Filas" />
-          </UaiNavTree>
-          <UaiNavTree icon="megaphone" text="Monitor de erros">
-            <UaiBadge slot="header-content" number={3} />
-          </UaiNavTree>
-        </UaiNavTreeGroup>
-      </div>
-    ))}
-  </div>
-);
+export const Group = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  return (
+    <div style={row}>
+      {['single', 'multiple'].map((collapse) => (
+        <div key={collapse} style={menu}>
+          <UaiNavTreeGroup collapse={collapse} treeLabel={`${t('menu')} (${collapse})`}>
+            <UaiNavTree icon="megaphone" text={t('campaigns')} isOpen>
+              <UaiNavTreeItem text={t('ads')} selected hasSubpanel href="#ads" />
+              <UaiNavTreeItem text={t('activeMessages')} hasSubpanel />
+              <UaiNavTreeItem text={t('engagementJourneys')} />
+            </UaiNavTree>
+            <UaiNavTree icon="megaphone" text={t('service')} isOpen={collapse === 'multiple'}>
+              <UaiNavTreeItem text={t('queues')} />
+            </UaiNavTree>
+            <UaiNavTree icon="megaphone" text={t('errorMonitor')}>
+              <UaiBadge slot="header-content" number={3} />
+            </UaiNavTree>
+          </UaiNavTreeGroup>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 /** Only the icons (a narrow rail): the text goes to the tooltip and the aria-label. */
-export const IconOnly = () => (
-  <div style={rail}>
-    <UaiNavTreeGroup iconOnly treeLabel="Menu">
-      <UaiNavTree icon="megaphone" text="Campanhas" selected />
-      <UaiNavTree icon="megaphone" text="Atendimento" />
-      <UaiNavTree icon="megaphone" text="Monitor de erros" />
-    </UaiNavTreeGroup>
-  </div>
-);
+export const IconOnly = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  return (
+    <div style={rail}>
+      <UaiNavTreeGroup iconOnly treeLabel={t('menu')}>
+        <UaiNavTree icon="megaphone" text={t('campaigns')} selected />
+        <UaiNavTree icon="megaphone" text={t('service')} />
+        <UaiNavTree icon="megaphone" text={t('errorMonitor')} />
+      </UaiNavTreeGroup>
+    </div>
+  );
+};
 
 /** Out of a menu: a docs index without icons, with nested items. */
-export const Index = () => (
-  <div style={menu}>
-    <UaiNavTreeGroup collapse="multiple" treeLabel="Índice">
-      <UaiNavTree text="Primeiros passos" />
-      <UaiNavTree text="Canais suportados" isOpen>
-        <UaiNavTreeItem text="WhatsApp Business" selected />
-        <UaiNavTreeItem text="Blip Chat" />
-      </UaiNavTree>
-    </UaiNavTreeGroup>
-  </div>
-);
+export const Index = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  return (
+    <div style={menu}>
+      <UaiNavTreeGroup collapse="multiple" treeLabel={t('index')}>
+        <UaiNavTree text={t('gettingStarted')} />
+        <UaiNavTree text={t('supportedChannels')} isOpen>
+          <UaiNavTreeItem text="WhatsApp Business" selected />
+          <UaiNavTreeItem text="Blip Chat" />
+        </UaiNavTree>
+      </UaiNavTreeGroup>
+    </div>
+  );
+};

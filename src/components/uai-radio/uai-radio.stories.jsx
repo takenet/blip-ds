@@ -1,6 +1,40 @@
 import React from 'react';
 import { UaiRadio, UaiRadioGroup, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-radio.mdx';
+
+const COPY = {
+  en: {
+    unselected: 'Unselected',
+    selected: 'Selected',
+    disabled: 'Disabled',
+    selectedDisabled: 'Selected and disabled',
+    paymentMethod: 'Payment method',
+    creditCard: 'Credit card',
+    bankSlip: 'Bank slip',
+    pix: 'Pix',
+  },
+  'pt-BR': {
+    unselected: 'Não selecionado',
+    selected: 'Selecionado',
+    disabled: 'Desabilitado',
+    selectedDisabled: 'Selecionado e desabilitado',
+    paymentMethod: 'Forma de pagamento',
+    creditCard: 'Cartão de crédito',
+    bankSlip: 'Boleto',
+    pix: 'Pix',
+  },
+  es: {
+    unselected: 'No seleccionado',
+    selected: 'Seleccionado',
+    disabled: 'Deshabilitado',
+    selectedDisabled: 'Seleccionado y deshabilitado',
+    paymentMethod: 'Método de pago',
+    creditCard: 'Tarjeta de crédito',
+    bankSlip: 'Boleta bancaria',
+    pix: 'Pix',
+  },
+};
 
 export default {
   id: 'uai-components-radio',
@@ -30,7 +64,7 @@ const column = {
 export const Playground = (args) => <UaiRadio {...args} />;
 
 Playground.args = {
-  label: 'Cartão de crédito',
+  label: 'Credit card',
   size: 'standard',
   name: 'payment',
   value: 'card',
@@ -40,31 +74,39 @@ Playground.args = {
 
 Playground.argTypes = {
   size: { control: 'select', options: ['short', 'standard', 'tall'] },
-  label: { description: 'Rótulo visível e nome acessível.', control: 'text' },
-  name: { description: 'Nome usado no FormData fora de UaiRadioGroup.', control: 'text' },
-  value: { description: 'Valor enviado quando selecionado.', control: 'text' },
-  checked: { description: 'Estado selecionado.', control: 'boolean' },
-  disabled: { description: 'Impede a interação e remove o valor do formulário.', control: 'boolean' },
+  label: { description: 'Visible label and accessible name.', control: 'text' },
+  name: { description: 'Name used in FormData outside UaiRadioGroup.', control: 'text' },
+  value: { description: 'Value submitted when selected.', control: 'text' },
+  checked: { description: 'Selected state.', control: 'boolean' },
+  disabled: { description: 'Prevents interaction and excludes the value from form submission.', control: 'boolean' },
 };
 
-export const States = () => (
-  <div style={column}>
-    <UaiRadio label="Não selecionado" name="unselected" value="unselected" />
-    <UaiRadio label="Selecionado" name="selected" value="selected" checked />
-    <UaiRadio label="Desabilitado" name="disabled" value="disabled" disabled />
-    <UaiRadio label="Selecionado e desabilitado" name="selected-disabled" value="selected-disabled" checked disabled />
-  </div>
-);
-
-export const Group = () => (
-  <UaiRadioGroup aria-label="Forma de pagamento" name="payment" value="card">
+export const States = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  return (
     <div style={column}>
-      <UaiRadio label="Cartão de crédito" value="card" />
-      <UaiRadio label="Boleto" value="invoice" />
-      <UaiRadio label="Pix" value="pix" />
+      <UaiRadio label={t('unselected')} name="unselected" value="unselected" />
+      <UaiRadio label={t('selected')} name="selected" value="selected" checked />
+      <UaiRadio label={t('disabled')} name="disabled" value="disabled" disabled />
+      <UaiRadio label={t('selectedDisabled')} name="selected-disabled" value="selected-disabled" checked disabled />
     </div>
-  </UaiRadioGroup>
-);
+  );
+};
+
+export const Group = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  return (
+    <UaiRadioGroup aria-label={t('paymentMethod')} name="payment" value="card">
+      <div style={column}>
+        <UaiRadio label={t('creditCard')} value="card" />
+        <UaiRadio label={t('bankSlip')} value="invoice" />
+        <UaiRadio label={t('pix')} value="pix" />
+      </div>
+    </UaiRadioGroup>
+  );
+};
 
 export const Sizes = () => (
   <div style={column}>

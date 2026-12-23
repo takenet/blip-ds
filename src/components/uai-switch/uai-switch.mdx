@@ -1,24 +1,79 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as SwitchStories from './uai-switch.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Switch
 
+<Localized locale="en">
+
+## Overview
+
+Toggles a binary setting. Use when the change takes effect immediately; for selecting items, use Checkbox.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Visão geral
 
 Alterna uma configuração binária. Use quando a alteração entra em vigor imediatamente; para seleção de itens, use Checkbox.
+
+</Localized>
+
+<Localized locale="es">
+
+## Visión general
+
+Alterna una configuración binaria. Úsalo cuando el cambio entra en vigor de inmediato; para seleccionar elementos, usa Checkbox.
+
+</Localized>
 
 ## Playground
 
 <Canvas of={SwitchStories.Playground} />
 <Controls of={SwitchStories.Playground} />
 
+<Localized locale="en">
+
+## How to use
+
+Control `checked` with React state and read `event.detail.checked`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
 
 Controle `checked` com estado React e leia `event.detail.checked`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Controla `checked` con estado de React y lee `event.detail.checked`.
+
+</Localized>
+
 <Canvas of={SwitchStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+## States
+
+The `standard` size follows the DS Intelligence Switch. `short` and `tall` preserve the legacy contract options with tokenized dimensions.
+
+The circular `overlay-hover` halo appears around the handle on hover and keyboard focus, following its position. It does not appear when the control is disabled.
+
+The halo fades in with subtle expansion and fades out with contraction using `duration-fast` and `easing-standard`. The focus outline is immediate; `prefers-reduced-motion: reduce` removes both halo and handle animations.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estados
 
@@ -28,8 +83,38 @@ O halo circular `overlay-hover` aparece ao redor do handle no hover e no foco po
 
 O halo entra com fade e expansão sutil e sai com fade e contração usando `duration-fast` e `easing-standard`. O contorno de foco é imediato; `prefers-reduced-motion: reduce` remove a animação do halo e do handle.
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+El tamaño `standard` sigue al Switch de DS Intelligence. `short` y `tall` preservan las opciones del contrato legado con dimensiones tokenizadas.
+
+El halo circular `overlay-hover` aparece alrededor del handle al pasar el cursor y al enfocar con teclado, siguiendo su posición. No aparece cuando el control está deshabilitado.
+
+El halo entra con desvanecimiento y expansión sutil y sale con desvanecimiento y contracción usando `duration-fast` y `easing-standard`. El contorno de foco es inmediato; `prefers-reduced-motion: reduce` elimina la animación del halo y del handle.
+
+</Localized>
+
 <Canvas of={SwitchStories.States} />
 <Canvas of={SwitchStories.Sizes} />
+
+<Localized locale="en">
+
+## Behavior
+
+| Rule                                                                                | Coverage                                      |
+| ----------------------------------------------------------------------------------- | --------------------------------------------- |
+| Space and Enter toggle once; disabled blocks interaction                            | `uai-switch.e2e.ts`: keyboard and events      |
+| `uaiChange` tracks changes to `checked`, including programmatic ones                | `uai-switch.spec.ts`: programmatic change     |
+| FormData includes only checked switches; reset restores the initial state           | `uai-switch.e2e.ts`: form                     |
+| `fieldset disabled` disables the control and omits the submitted value              | `uai-switch.e2e.ts`: form                     |
+| Themes preserve dimensions and use semantic colors; reduced-motion removes transitions | `uai-switch.e2e.ts`: geometry and motion   |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -41,16 +126,68 @@ O halo entra com fade e expansão sutil e sai com fade e contração usando `dur
 | `fieldset disabled` desabilita o controle e remove o valor enviado                  | `uai-switch.e2e.ts`: formulário            |
 | Temas preservam dimensões e usam cores semânticas; reduced-motion remove transições | `uai-switch.e2e.ts`: geometria e movimento |
 
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+| Regla                                                                                 | Cobertura                                  |
+| ------------------------------------------------------------------------------------- | ------------------------------------------ |
+| Space y Enter alternan una vez; disabled bloquea la interacción                       | `uai-switch.e2e.ts`: teclado y eventos     |
+| `uaiChange` acompaña cambios en `checked`, incluidos los programáticos                | `uai-switch.spec.ts`: cambio programático  |
+| FormData incluye solo el switch activado; reset restaura el estado inicial            | `uai-switch.e2e.ts`: formulario            |
+| `fieldset disabled` deshabilita el control y omite el valor enviado                   | `uai-switch.e2e.ts`: formulario            |
+| Los temas preservan dimensiones y usan colores semánticos; reduced-motion quita transiciones | `uai-switch.e2e.ts`: geometría y movimiento |
+
+</Localized>
+
 <Canvas of={SwitchStories.Form} />
+
+<Localized locale="en">
+
+## Accessibility
+
+A native input with `role="switch"` provides the single focus point. Use `label` for the visible setting name: clicking the text also toggles the control and triggers the halo. Without visible text, provide `aria-label`. Focus follows the handle with the halo and displays an outline indicator; state is also communicated by the handle's position.
+
+## Migration from `bds-switch`
+
+Replace `BdsSwitch` with `UaiSwitch`, `onBdsChange` with `onUaiChange`, and wrap the application in `UaiThemeProvider`. Props `refer`, `size`, `name`, `checked`, `disabled`, `dataTest`, and methods `getInputElement()`/`getValue()` are preserved. `label`, `value`, `aria-label`, and form association are additive extensions. Legacy duplicate focus is not reproduced.
+
+Tokens: `sizing-2xl`, `sizing-md`, `sizing-sm`, `spacing-3xs`, `radius-full`, `border-input`, `action-primary-default`, `action-primary-foreground`, `content-disabled`, `overlay-hover`, `border-ring`, `duration-fast`, and `easing-standard`.
+
+[Component in UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5?node-id=4168-14678).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
 Um input nativo com `role="switch"` fornece o único ponto de foco. Use `label` para o nome visível da configuração: clicar no texto também alterna o controle e recebe o halo. Sem texto visível, informe `aria-label`. O foco acompanha o handle com halo e possui indicador de contorno; o estado também é comunicado pela posição do handle.
 
-## Migração do bds-switch
+## Migração do `bds-switch`
 
 Troque `BdsSwitch` por `UaiSwitch`, `onBdsChange` por `onUaiChange` e envolva a aplicação em `UaiThemeProvider`. Props `refer`, `size`, `name`, `checked`, `disabled`, `dataTest` e métodos `getInputElement()`/`getValue()` são preservados. `label`, `value`, `aria-label` e associação a formulário são extensões aditivas. O foco duplicado legado não é reproduzido.
 
 Tokens: `sizing-2xl`, `sizing-md`, `sizing-sm`, `spacing-3xs`, `radius-full`, `border-input`, `action-primary-default`, `action-primary-foreground`, `content-disabled`, `overlay-hover`, `border-ring`, `duration-fast` e `easing-standard`.
 
 [Componente no UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5?node-id=4168-14678).
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+Un input nativo con `role="switch"` proporciona el único punto de foco. Usa `label` para el nombre visible de la configuración: hacer clic en el texto también alterna el control y activa el halo. Sin texto visible, proporciona `aria-label`. El foco acompaña al handle con el halo y cuenta con un indicador de contorno; el estado también se comunica mediante la posición del handle.
+
+## Migración desde `bds-switch`
+
+Reemplaza `BdsSwitch` por `UaiSwitch`, `onBdsChange` por `onUaiChange` y envuelve la aplicación en `UaiThemeProvider`. Se preservan las props `refer`, `size`, `name`, `checked`, `disabled`, `dataTest` y los métodos `getInputElement()`/`getValue()`. `label`, `value`, `aria-label` y la asociación a formularios son extensiones aditivas. El foco duplicado del legado no se reproduce.
+
+Tokens: `sizing-2xl`, `sizing-md`, `sizing-sm`, `spacing-3xs`, `radius-full`, `border-input`, `action-primary-default`, `action-primary-foreground`, `content-disabled`, `overlay-hover`, `border-ring`, `duration-fast` y `easing-standard`.
+
+[Componente en UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5?node-id=4168-14678).
+
+</Localized>

@@ -1,13 +1,38 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import * as UaiIconStories from '../../components/uai-icon/uai-icon.stories';
 
 <Meta id="uai-foundation-icons" title="Foundations/Icons" />
 
-# Icons
+<Localized locale="en">
+
+<h1 id="icons">Icons</h1>
+
+UAI icons come from an icon font in `blip-tokens`, with 323 `outline` icons and the same 323 in `solid`. Their names match the Figma icon library without the theme prefix: `outline/message/info` becomes `info`.
+
+Use the [`UaiIcon`](?path=/docs/uai-components-icon--vis%C3%A3o-geral) component:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h1 id="icons">Ícones</h1>
 
 Os ícones do UAI vêm de uma fonte de ícones do `blip-tokens`, com 323 ícones `outline` e os mesmos 323 em `solid`. Os nomes são os da biblioteca de ícones do Figma, sem o prefixo do tema: `outline/message/info` é `info`.
 
 Use o componente [`UaiIcon`](?path=/docs/uai-components-icon--vis%C3%A3o-geral):
+
+</Localized>
+
+<Localized locale="es">
+
+<h1 id="icons">Íconos</h1>
+
+Los íconos de UAI provienen de una fuente de íconos de `blip-tokens`, con 323 íconos `outline` y los mismos 323 en `solid`. Sus nombres coinciden con la biblioteca de íconos de Figma sin el prefijo del tema: `outline/message/info` es `info`.
+
+Usa el componente [`UaiIcon`](?path=/docs/uai-components-icon--vis%C3%A3o-geral):
+
+</Localized>
 
 ```jsx
 import { UaiIcon } from 'blip-ds-react/dist/components';
@@ -16,10 +41,34 @@ import 'blip-tokens/uai-icons/css';
 <UaiIcon name="info" />;
 ```
 
+<Localized locale="en">
+
+- Sizes: `x-small` (16px), `small` (20px), and `medium` (24px, default).
+- Without `color`, the icon uses the surrounding text color. With `color`, use a `content-*` or `feedback-*` token.
+- Use `outline` by default and `solid` for active or selected states.
+
+<h2 id="catálogo">Catalog</h2>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 - Tamanhos: `x-small` (16px), `small` (20px) e `medium` (24px, padrão).
 - Sem `color`, o ícone usa a cor do texto em volta. Com `color`, use um token de `content-*` ou `feedback-*`.
 - Use `outline` por padrão e `solid` para estados ativos ou selecionados.
 
-## Catálogo
+<h2 id="catálogo">Catálogo</h2>
+
+</Localized>
+
+<Localized locale="es">
+
+- Tamaños: `x-small` (16px), `small` (20px) y `medium` (24px, predeterminado).
+- Sin `color`, el ícono usa el color del texto que lo rodea. Con `color`, usa un token de `content-*` o `feedback-*`.
+- Usa `outline` de forma predeterminada y `solid` para estados activos o seleccionados.
+
+<h2 id="catálogo">Catálogo</h2>
+
+</Localized>
 
 <Canvas of={UaiIconStories.Catalog} />

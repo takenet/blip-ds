@@ -1,8 +1,24 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
 import * as BannerStories from './banner.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 # Banner
+
+<Localized locale="en">
+
+> **UAI Migration:** use `uai-banner` in new developments. The legacy component remains available with no runtime changes. See [Components/Feedback/Banner](?path=/docs/uai-components-banner--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=69-3883&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+## Structure
+
+Notification that communicates a problem or warning.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Migração UAI:** use `uai-banner` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Feedback/Banner](?path=/docs/uai-components-banner--visão-geral).
 
@@ -13,21 +29,86 @@ import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source 
 
 Notificação que demonstra um problema ou aviso.
 
+</Localized>
+
+<Localized locale="es">
+
+> **Migración UAI:** usa `uai-banner` en nuevos desarrollos. El componente legado sigue disponible sin cambios de runtime. Consulta [Components/Feedback/Banner](?path=/docs/uai-components-banner--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=69-3883&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+## Estructura
+
+Notificación que muestra un problema o aviso.
+
+</Localized>
+
 <Canvas of={BannerStories.Properties} />
 
 <Meta isTemplate />
 
 <br></br>
+
+<Localized locale="en">
+
+## Properties
+
+The following properties are shared by **Banner**.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Propriedades
 
 As seguintes propriedades são compartilhadas pelo **Banner**.
 
+</Localized>
+
+<Localized locale="es">
+
+## Propiedades
+
+Las siguientes propiedades son compartidas por **Banner**.
+
+</Localized>
+
 <Controls />
 
 <br></br>
+
+<Localized locale="en">
+
+## Methods
+
+Some examples of **Banner** methods.
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>toggle</td>
+      <td>Toggles the visibility of the banner.</td>
+      <td>() =&gt; Promise&lt;void&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Métodos
 
 Alguns exemplos de métodos do **Banner**.
+
 <table>
   <thead>
     <tr>
@@ -45,12 +126,68 @@ Alguns exemplos de métodos do **Banner**.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Métodos
+
+Algunos ejemplos de métodos de **Banner**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>toggle</td>
+      <td>Alterna la visibilidad del banner.</td>
+      <td>() =&gt; Promise&lt;void&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <Source of={BannerStories.Methods} />
 
 <br></br>
+
+<Localized locale="en">
+
+## Events
+
+Some examples of **Banner** events.
+
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>bdsBannerClose</code></td>
+      <td>Emits an event when the banner is closed.</td>
+      <td><code>CustomEvent&lt;void&gt;</code></td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de eventos do **Banner**.
+
 <table>
   <thead>
     <tr>
@@ -68,9 +205,53 @@ Alguns exemplos de eventos do **Banner**.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos de **Banner**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>bdsBannerClose</code></td>
+      <td>Emite un evento cuando se cierra el banner.</td>
+      <td><code>CustomEvent&lt;void&gt;</code></td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <Source of={BannerStories.Events} />
 
 <br></br>
+
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={BannerStories.FrameworkReact} />

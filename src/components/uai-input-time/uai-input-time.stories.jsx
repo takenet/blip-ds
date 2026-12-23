@@ -1,6 +1,73 @@
 import React, { useState } from 'react';
 import { UaiButton, UaiInputDate, UaiInputTime, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-input-time.mdx';
+
+const COPY = {
+  en: {
+    defaultLabel: 'Default',
+    filledLabel: 'Filled',
+    errorLabel: 'Error',
+    successLabel: 'Success',
+    disabledLabel: 'Disabled',
+    readonlyLabel: 'Read-only',
+    helperMessage: 'Helper message',
+    outsideHours: 'Outside business hours.',
+    timeConfirmed: 'Time confirmed.',
+    opening: 'Opening',
+    closing: 'Closing',
+    businessHoursHelper: 'From 08:00 to 18:00.',
+    returnDate: 'Return date',
+    returnTime: 'Return time',
+    openingRequired: 'Enter the opening time.',
+    save: 'Save',
+    submitted: 'Submitted:',
+    earlyHoursHelper: 'From 06:00 to 12:00.',
+    opensAt: 'Opens at',
+  },
+  'pt-BR': {
+    defaultLabel: 'Padrão',
+    filledLabel: 'Preenchido',
+    errorLabel: 'Erro',
+    successLabel: 'Sucesso',
+    disabledLabel: 'Desabilitado',
+    readonlyLabel: 'Somente leitura',
+    helperMessage: 'Mensagem de ajuda',
+    outsideHours: 'Fora do horário de atendimento.',
+    timeConfirmed: 'Horário confirmado.',
+    opening: 'Abertura',
+    closing: 'Fechamento',
+    businessHoursHelper: 'Das 08:00 às 18:00.',
+    returnDate: 'Data do retorno',
+    returnTime: 'Horário do retorno',
+    openingRequired: 'Informe a abertura.',
+    save: 'Salvar',
+    submitted: 'Enviado:',
+    earlyHoursHelper: 'Das 06:00 às 12:00.',
+    opensAt: 'Abre às',
+  },
+  es: {
+    defaultLabel: 'Predeterminado',
+    filledLabel: 'Completado',
+    errorLabel: 'Error',
+    successLabel: 'Éxito',
+    disabledLabel: 'Deshabilitado',
+    readonlyLabel: 'Solo lectura',
+    helperMessage: 'Mensaje de ayuda',
+    outsideHours: 'Fuera del horario de atención.',
+    timeConfirmed: 'Hora confirmada.',
+    opening: 'Apertura',
+    closing: 'Cierre',
+    businessHoursHelper: 'De 08:00 a 18:00.',
+    returnDate: 'Fecha de regreso',
+    returnTime: 'Hora de regreso',
+    openingRequired: 'Ingresa la hora de apertura.',
+    save: 'Guardar',
+    submitted: 'Enviado:',
+    earlyHoursHelper: 'De 06:00 a 12:00.',
+    opensAt: 'Abre a las',
+  },
+};
 
 export default {
   id: 'uai-components-input-time',
@@ -41,7 +108,7 @@ const caption = {
 };
 
 /**
- * Teste todas as propriedades.
+ * Test all properties.
  */
 export const Playground = (args) => <UaiInputTime {...args} />;
 
@@ -51,13 +118,13 @@ Playground.args = {
   min: '',
   max: '',
   minuteStep: 5,
-  language: 'pt_BR',
+  language: 'en_US',
   placeholder: '',
   size: 'medium',
-  helperMessage: 'Clique para escolher ou digite só os números.',
-  errorMessage: 'Informe um horário válido.',
-  successMessage: 'Horário confirmado.',
-  requiredErrorMessage: 'Informe o horário.',
+  helperMessage: 'Click to pick or type digits only.',
+  errorMessage: 'Enter a valid time.',
+  successMessage: 'Time confirmed.',
+  requiredErrorMessage: 'Enter the time.',
   timeErrorMessage: '',
   minErrorMessage: '',
   maxErrorMessage: '',
@@ -71,64 +138,91 @@ Playground.args = {
 
 Playground.argTypes = {
   label: {
-    description: 'Rótulo acima do campo. Sem valor, usa o texto padrão do idioma ("Horário", "Time" ou "Hora").',
+    description: 'Label above the field. When omitted, uses the default localized label ("Time", "Horário", or "Hora").',
     control: 'text',
   },
-  value: { description: 'Horário em `HH:mm`, de `00:00` a `23:59`. Vazio enquanto incompleto.', control: 'text' },
-  min: { description: 'Horário mínimo aceito, em `HH:mm`. Também desabilita os itens antes dele no painel.', control: 'text' },
-  max: { description: 'Horário máximo aceito, em `HH:mm`. Também desabilita os itens depois dele no painel.', control: 'text' },
+  value: { description: 'Time in `HH:mm`, from `00:00` to `23:59`. Empty while incomplete.', control: 'text' },
+  min: { description: 'Minimum accepted time in `HH:mm`. Also disables earlier items in the picker.', control: 'text' },
+  max: { description: 'Maximum accepted time in `HH:mm`. Also disables later items in the picker.', control: 'text' },
   minuteStep: {
     table: { defaultValue: { summary: 5 } },
-    description: 'Intervalo dos minutos oferecidos no painel, de 1 a 30. Digitando, qualquer minuto é aceito.',
+    description: 'Minute interval offered in the picker, from 1 to 30. Typing accepts any minute.',
     control: { type: 'number', min: 1, max: 30 },
   },
   language: {
     table: { defaultValue: { summary: 'pt_BR' } },
-    description: 'Idioma dos textos padrão.',
+    description: 'Language of default texts.',
     options: ['pt_BR', 'en_US', 'es_ES'],
     control: { type: 'select' },
   },
-  placeholder: { description: 'Texto de exemplo. Sem valor, mostra `hh:mm`.', control: 'text' },
+  placeholder: { description: 'Placeholder text. Defaults to `hh:mm` when omitted.', control: 'text' },
   size: {
     table: { defaultValue: { summary: 'medium' } },
-    description: 'Altura do campo.',
+    description: 'Field height.',
     options: ['short', 'medium'],
     control: { type: 'select' },
   },
-  helperMessage: { description: 'Mensagem de ajuda abaixo do campo.', control: 'text' },
-  errorMessage: { description: 'Mensagem exibida com `danger`.', control: 'text' },
-  successMessage: { description: 'Mensagem exibida com `success`.', control: 'text' },
-  requiredErrorMessage: { description: 'Mensagem quando `required` e vazio.', control: 'text' },
-  timeErrorMessage: { description: 'Mensagem quando o horário está incompleto.', control: 'text' },
-  minErrorMessage: { description: 'Mensagem quando o horário é anterior a `min`.', control: 'text' },
-  maxErrorMessage: { description: 'Mensagem quando o horário é posterior a `max`.', control: 'text' },
-  icon: { description: 'Nome de um UaiIcon exibido antes do texto.', control: 'text' },
-  danger: { description: 'Estado de erro. Tem prioridade sobre `success`.', control: 'boolean' },
-  success: { description: 'Estado de sucesso.', control: 'boolean' },
+  helperMessage: { description: 'Helper message below the field.', control: 'text' },
+  errorMessage: { description: 'Message shown with `danger`.', control: 'text' },
+  successMessage: { description: 'Message shown with `success`.', control: 'text' },
+  requiredErrorMessage: { description: 'Message when `required` and empty.', control: 'text' },
+  timeErrorMessage: { description: 'Message when the time is incomplete.', control: 'text' },
+  minErrorMessage: { description: 'Message when the time is earlier than `min`.', control: 'text' },
+  maxErrorMessage: { description: 'Message when the time is later than `max`.', control: 'text' },
+  icon: { description: 'Name of a UaiIcon displayed before the text.', control: 'text' },
+  danger: { description: 'Error state. Takes precedence over `success`.', control: 'boolean' },
+  success: { description: 'Success state.', control: 'boolean' },
   disabled: {
-    description: 'Desabilita o campo e o botão do seletor e remove o valor do formulário.',
+    description: 'Disables the field and picker button and excludes the value from form submission.',
     control: 'boolean',
   },
-  readonly: { description: 'Permite selecionar e copiar, sem editar. Esconde o botão do seletor.', control: 'boolean' },
-  required: { description: 'Bloqueia o envio do formulário sem um horário.', control: 'boolean' },
+  readonly: { description: 'Allows selecting and copying without editing. Hides the picker button.', control: 'boolean' },
+  required: { description: 'Blocks form submission without a time.', control: 'boolean' },
 };
 
 /**
- * Estados do campo, nos dois temas.
+ * Field states in both themes.
  */
-export const States = () => (
-  <div style={grid}>
-    <UaiInputTime label="Padrão" helperMessage="Mensagem de ajuda" />
-    <UaiInputTime label="Preenchido" value="09:30" helperMessage="Mensagem de ajuda" />
-    <UaiInputTime label="Erro" value="09:30" danger errorMessage="Fora do horário de atendimento." />
-    <UaiInputTime label="Sucesso" value="09:30" success successMessage="Horário confirmado." />
-    <UaiInputTime label="Desabilitado" value="09:30" disabled helperMessage="Mensagem de ajuda" />
-    <UaiInputTime label="Somente leitura" value="09:30" readonly helperMessage="Mensagem de ajuda" />
-  </div>
-);
+export const States = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={grid}>
+      <UaiInputTime label={translate(COPY, 'defaultLabel', locale)} helperMessage={translate(COPY, 'helperMessage', locale)} />
+      <UaiInputTime
+        label={translate(COPY, 'filledLabel', locale)}
+        value="09:30"
+        helperMessage={translate(COPY, 'helperMessage', locale)}
+      />
+      <UaiInputTime
+        label={translate(COPY, 'errorLabel', locale)}
+        value="09:30"
+        danger
+        errorMessage={translate(COPY, 'outsideHours', locale)}
+      />
+      <UaiInputTime
+        label={translate(COPY, 'successLabel', locale)}
+        value="09:30"
+        success
+        successMessage={translate(COPY, 'timeConfirmed', locale)}
+      />
+      <UaiInputTime
+        label={translate(COPY, 'disabledLabel', locale)}
+        value="09:30"
+        disabled
+        helperMessage={translate(COPY, 'helperMessage', locale)}
+      />
+      <UaiInputTime
+        label={translate(COPY, 'readonlyLabel', locale)}
+        value="09:30"
+        readonly
+        helperMessage={translate(COPY, 'helperMessage', locale)}
+      />
+    </div>
+  );
+};
 
 /**
- * Tamanhos `short` e `medium`.
+ * `short` and `medium` sizes.
  */
 export const Sizes = () => (
   <div style={grid}>
@@ -138,26 +232,50 @@ export const Sizes = () => (
 );
 
 /**
- * `min` e `max` em `HH:mm`. Fora da faixa, o campo mostra a mensagem padrão com o limite.
+ * `min` and `max` in `HH:mm`. Outside the range, the field displays the default message with the bound.
  */
-export const Range = () => (
-  <div style={grid}>
-    <UaiInputTime label="Abertura" min="08:00" max="18:00" value="07:30" helperMessage="Das 08:00 às 18:00." />
-    <UaiInputTime label="Fechamento" min="08:00" max="18:00" value="12:00" helperMessage="Das 08:00 às 18:00." />
-  </div>
-);
+export const Range = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={grid}>
+      <UaiInputTime
+        label={translate(COPY, 'opening', locale)}
+        min="08:00"
+        max="18:00"
+        value="07:30"
+        helperMessage={translate(COPY, 'businessHoursHelper', locale)}
+      />
+      <UaiInputTime
+        label={translate(COPY, 'closing', locale)}
+        min="08:00"
+        max="18:00"
+        value="12:00"
+        helperMessage={translate(COPY, 'businessHoursHelper', locale)}
+      />
+    </div>
+  );
+};
 
 /**
- * Data e horário lado a lado, como no retorno de uma pausa.
+ * Date and time side by side, such as when returning from a pause.
  */
 export const DateAndTime = () => {
+  const locale = useStorybookLocale();
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   return (
     <div style={column}>
       <div style={row}>
-        <UaiInputDate label="Data do retorno" value={date} onUaiChange={(event) => setDate(event.detail.value)} />
-        <UaiInputTime label="Horário do retorno" value={time} onUaiChange={(event) => setTime(event.detail.value)} />
+        <UaiInputDate
+          label={translate(COPY, 'returnDate', locale)}
+          value={date}
+          onUaiChange={(event) => setDate(event.detail.value)}
+        />
+        <UaiInputTime
+          label={translate(COPY, 'returnTime', locale)}
+          value={time}
+          onUaiChange={(event) => setTime(event.detail.value)}
+        />
       </div>
       <span style={caption}>
         value: {date || '—'} {time || '—'}
@@ -167,21 +285,31 @@ export const DateAndTime = () => {
 };
 
 /**
- * Dentro de um formulário: o valor vai em `HH:mm` com o `name`.
+ * Inside a form: the value is submitted in `HH:mm` under `name`.
  */
 export const Form = () => {
+  const locale = useStorybookLocale();
   const [sent, setSent] = useState('');
   return (
     <form
       style={column}
       onSubmit={(event) => {
         event.preventDefault();
-        setSent(new FormData(event.currentTarget).get('abertura') || '');
+        setSent(new FormData(event.currentTarget).get('opening') || '');
       }}
     >
-      <UaiInputTime label="Abertura" name="abertura" required requiredErrorMessage="Informe a abertura." />
-      <UaiButton type="submit">Salvar</UaiButton>
-      {sent && <span style={caption}>Enviado: {sent}</span>}
+      <UaiInputTime
+        label={translate(COPY, 'opening', locale)}
+        name="opening"
+        required
+        requiredErrorMessage={translate(COPY, 'openingRequired', locale)}
+      />
+      <UaiButton type="submit">{translate(COPY, 'save', locale)}</UaiButton>
+      {sent && (
+        <span style={caption}>
+          {translate(COPY, 'submitted', locale)} {sent}
+        </span>
+      )}
     </form>
   );
 };
@@ -201,25 +329,26 @@ export function OpeningHours() {
       }}
     >
       <UaiInputTime
-        label="Abertura"
-        name="abertura"
+        label="Opening"
+        name="opening"
         min="06:00"
         max="12:00"
         value={opening}
         required
-        helperMessage="Das 06:00 às 12:00."
+        helperMessage="From 06:00 to 12:00."
         onUaiChange={(event) => setOpening(event.detail.value)}
       />
-      <UaiButton type="submit">Salvar</UaiButton>
-      {saved && <span>Abre às {saved}.</span>}
+      <UaiButton type="submit">Save</UaiButton>
+      {saved && <span>Opens at {saved}.</span>}
     </form>
   );
 }`;
 
 /**
- * Um horário controlado por estado, limitado por `min` e `max`, com validação nativa e envio.
+ * A state-controlled time bounded by `min` and `max`, with native validation and submission.
  */
 export const Usage = () => {
+  const locale = useStorybookLocale();
   const [opening, setOpening] = useState('08:00');
   const [saved, setSaved] = useState('');
   return (
@@ -231,17 +360,21 @@ export const Usage = () => {
       }}
     >
       <UaiInputTime
-        label="Abertura"
-        name="abertura"
+        label={translate(COPY, 'opening', locale)}
+        name="opening"
         min="06:00"
         max="12:00"
         value={opening}
         required
-        helperMessage="Das 06:00 às 12:00."
+        helperMessage={translate(COPY, 'earlyHoursHelper', locale)}
         onUaiChange={(event) => setOpening(event.detail.value)}
       />
-      <UaiButton type="submit">Salvar</UaiButton>
-      {saved && <span style={caption}>Abre às {saved}.</span>}
+      <UaiButton type="submit">{translate(COPY, 'save', locale)}</UaiButton>
+      {saved && (
+        <span style={caption}>
+          {translate(COPY, 'opensAt', locale)} {saved}.
+        </span>
+      )}
     </form>
   );
 };

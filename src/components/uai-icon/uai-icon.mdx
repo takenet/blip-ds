@@ -1,17 +1,50 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiIconStories from './uai-icon.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Icon
 
+<Localized locale="en">
+
+Interface icon from the `blip-tokens` UAI icon font. Use alongside text and inside controls to help recognize an action or status. For logos and emojis, use `<uai-logo>` and `<uai-emoji>`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Ícone de interface da fonte de ícones UAI do `blip-tokens`. Use ao lado de textos e dentro de controles para ajudar a reconhecer uma ação ou um status. Para logos e emojis, use `<uai-logo>` e `<uai-emoji>`.
+
+</Localized>
+
+<Localized locale="es">
+
+Icono de interfaz de la fuente de iconos UAI de `blip-tokens`. Úselo junto a textos y dentro de controles para ayudar a reconocer una acción o un estado. Para logotipos y emojis, use `<uai-logo>` y `<uai-emoji>`.
+
+</Localized>
 
 <Canvas of={UaiIconStories.Playground} />
 
 <Controls of={UaiIconStories.Playground} />
 
+<Localized locale="en">
+
+## Usage
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
+
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+</Localized>
 
 ```jsx
 import { UaiIcon, UaiThemeProvider } from 'blip-ds-react/dist/components';
@@ -21,6 +54,24 @@ import { UaiIcon, UaiThemeProvider } from 'blip-ds-react/dist/components';
   <UaiIcon name="warning" theme="solid" size="small" color="feedback-warning" aria-label="Atenção" />
 </UaiThemeProvider>;
 ```
+
+<Localized locale="en">
+
+- The font is loaded by the component itself: each `uai-icon` registers the font for the `blip-tokens` release it was built with, under a versioned name (for example, `uai-icon-2-5-0`), served from the CDN. This way a new icon works even inside an application that loaded another version of blip-ds, and versions never swap glyphs with each other. The global `blip-tokens/uai-icons/css` stylesheet is now optional: it is only a fallback for browsers without the `FontFace` API. See **Integrações/Tags com prefixo (micro frontends)**.
+- The name is the icon name in Figma without the theme prefix: `outline/message/info` is `name="info"`. See all of them in the [catalog](#catalog).
+- Outside React, use the `<uai-icon>` custom element.
+
+## Sizes
+
+| `size`            | Size | Token       |
+| ----------------- | ---- | ----------- |
+| `x-small`         | 16px | `sizing-sm` |
+| `small`           | 20px | `sizing-md` |
+| `medium` (default)| 24px | `sizing-lg` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - A fonte é carregada pelo próprio componente: cada `uai-icon` registra a fonte da release do `blip-tokens` com que foi gerado, com um nome versionado (por exemplo, `uai-icon-2-5-0`), servida pelo CDN. Assim um ícone novo funciona mesmo dentro de uma aplicação que carregou outra versão do blip-ds, e as versões nunca trocam glifos entre si. O CSS global `blip-tokens/uai-icons/css` virou opcional: é só uma reserva para navegadores sem a API `FontFace`. Veja **Integrações/Tags com prefixo (micro frontends)**.
 - O nome é o do ícone no Figma sem o prefixo do tema: `outline/message/info` é `name="info"`. Veja todos no [catálogo](#catálogo).
@@ -34,17 +85,83 @@ import { UaiIcon, UaiThemeProvider } from 'blip-ds-react/dist/components';
 | `small`           | 20px    | `sizing-md` |
 | `medium` (padrão) | 24px    | `sizing-lg` |
 
+</Localized>
+
+<Localized locale="es">
+
+- La fuente es cargada por el propio componente: cada `uai-icon` registra la fuente de la release de `blip-tokens` con la que fue generado, con un nombre versionado (por ejemplo, `uai-icon-2-5-0`), servida desde el CDN. Así, un icono nuevo funciona incluso dentro de una aplicación que cargó otra versión de blip-ds, y las versiones nunca intercambian glifos entre sí. El CSS global `blip-tokens/uai-icons/css` pasó a ser opcional: es solo un respaldo para navegadores sin la API `FontFace`. Consulte **Integrações/Tags com prefixo (micro frontends)**.
+- El nombre es el del icono en Figma sin el prefijo del tema: `outline/message/info` es `name="info"`. Véalos todos en el [catálogo](#catálogo).
+- Fuera de React, use el custom element `<uai-icon>`.
+
+## Tamaños
+
+| `size`                    | Tamaño | Token       |
+| ------------------------- | ------ | ----------- |
+| `x-small`                 | 16px   | `sizing-sm` |
+| `small`                   | 20px   | `sizing-md` |
+| `medium` (predeterminado) | 24px   | `sizing-lg` |
+
+</Localized>
+
 <Canvas of={UaiIconStories.Sizes} />
+
+<Localized locale="en">
+
+## Colors
+
+Without `color`, the icon inherits the surrounding text color. With `color`, it uses the selected UAI token.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Cores
 
 Sem `color`, o ícone usa a cor do texto em volta. Com `color`, ele usa o token UAI escolhido.
 
+</Localized>
+
+<Localized locale="es">
+
+## Colores
+
+Sin `color`, el icono usa el color del texto circundante. Con `color`, utiliza el token UAI elegido.
+
+</Localized>
+
 <Canvas of={UaiIconStories.Colors} />
+
+<Localized locale="en">
+
+## Outline and solid
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Outline e solid
 
+</Localized>
+
+<Localized locale="es">
+
+## Outline y solid
+
+</Localized>
+
 <Canvas of={UaiIconStories.Themes} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- Without `aria-label` (or when blank), the icon is decorative and receives `aria-hidden="true"`: it is hidden from screen readers.
+- With `aria-label`, it becomes an image (`role="img"`) with an accessible name written directly on the element even when passed as a property (as in the React wrapper). Use this when the icon communicates something not written beside it.
+- For clickable icons, place the accessible name on the button, not on the icon.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
@@ -52,7 +169,49 @@ Sem `color`, o ícone usa a cor do texto em volta. Com `color`, ele usa o token 
 - Com `aria-label`, ele vira uma imagem (`role="img"`) com nome acessível, escrito no próprio elemento mesmo quando o nome chega como propriedade (como no wrapper React). Use quando o ícone comunica algo que não está escrito ao lado.
 - Para ícones clicáveis, coloque o nome acessível no botão, não no ícone.
 
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- Sin `aria-label` (o si está vacío), el icono es decorativo y recibe `aria-hidden="true"`: queda oculto para lectores de pantalla.
+- Con `aria-label`, se convierte en una imagen (`role="img"`) con nombre accesible, escrito en el propio elemento incluso cuando llega como propiedad (como en el wrapper de React). Úselo cuando el icono comunica algo que no está escrito al lado.
+- Para iconos clicables, coloque el nombre accesible en el botón, no en el icono.
+
+</Localized>
+
 <Canvas of={UaiIconStories.Accessibility} />
+
+<Localized locale="en">
+
+## Tokens
+
+| Part  | Tokens                                                                                                                                                                   |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Size  | `sizing-sm`, `sizing-md`, `sizing-lg`                                                                                                                                    |
+| Color | `content-primary`, `content-secondary`, `content-disabled`, `content-inverse`, `content-link`, `feedback-info`, `feedback-success`, `feedback-warning`, `feedback-error` |
+
+Components that use `UaiIcon` internally, such as `UaiButton`, adjust its size with the `--uai-icon-size` CSS variable.
+
+## Migration from `bds-icon`
+
+| `BdsIcon`                                                                            | `UaiIcon`                                                        |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| `size="x-small"`, `"small"`, `"medium"`                                              | Same names and sizes (16, 20, and 24px)                          |
+| `size` `xxx-small`, `xx-small`, `large`, `x-large`, `xx-large`, `xxx-large`, `brand` | Not accepted: use `x-small`, `small`, or `medium`                |
+| `theme="outline"`, `"solid"`                                                         | Same values                                                      |
+| `color` with any CSS color                                                           | `color` with a UAI token, or none to inherit the text color      |
+| `type="logo"`, `"emoji"`                                                             | `<UaiLogo>` and `<UaiEmoji>`                                     |
+| `name`                                                                               | Same, but only names from the UAI font                           |
+
+Unsupported values fall back to the default and log a console warning.
+
+## Catalog
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Tokens
 
@@ -78,8 +237,58 @@ Valores não aceitos caem no padrão e avisam no console.
 
 ## Catálogo
 
+</Localized>
+
+<Localized locale="es">
+
+## Tokens
+
+| Parte  | Tokens                                                                                                                                                                   |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Tamaño | `sizing-sm`, `sizing-md`, `sizing-lg`                                                                                                                                    |
+| Color  | `content-primary`, `content-secondary`, `content-disabled`, `content-inverse`, `content-link`, `feedback-info`, `feedback-success`, `feedback-warning`, `feedback-error` |
+
+Los componentes que usan `UaiIcon` internamente, como `UaiButton`, cambian su tamaño mediante la variable CSS `--uai-icon-size`.
+
+## Migración desde `bds-icon`
+
+| `BdsIcon`                                                                            | `UaiIcon`                                                       |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| `size="x-small"`, `"small"`, `"medium"`                                              | Los mismos nombres y tamaños (16, 20 y 24px)                    |
+| `size` `xxx-small`, `xx-small`, `large`, `x-large`, `xx-large`, `xxx-large`, `brand` | No aceptados: use `x-small`, `small` o `medium`                 |
+| `theme="outline"`, `"solid"`                                                         | Los mismos valores                                              |
+| `color` con cualquier color CSS                                                      | `color` con un token UAI, o ninguno para heredar el color texto |
+| `type="logo"`, `"emoji"`                                                             | `<UaiLogo>` y `<UaiEmoji>`                                      |
+| `name`                                                                               | Lo mismo, pero solo nombres de la fuente UAI                    |
+
+Los valores no aceptados vuelven al predeterminado y avisan en la consola.
+
+## Catálogo
+
+</Localized>
+
 <Canvas of={UaiIconStories.Catalog} />
+
+<Localized locale="en">
+
+## Design
+
+[UaiIcon in Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2171-239)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Design
 
 [UaiIcon no Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2171-239)
+
+</Localized>
+
+<Localized locale="es">
+
+## Diseño
+
+[UaiIcon en Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2171-239)
+
+</Localized>

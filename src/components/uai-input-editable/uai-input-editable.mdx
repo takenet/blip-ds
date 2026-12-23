@@ -1,9 +1,24 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiInputEditableStories from './uai-input-editable.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Input Editable
+
+<Localized locale="en">
+
+Field that displays a saved value and lets users edit it in place with explicit confirmation. Use to rename or adjust an existing value without opening a form, such as a project or bot name. To enter a new value, use input; for long text, use textarea.
+
+## Overview
+
+In React, import `UaiInputEditable` from `blip-ds-react/dist/components` and pass `label`, `value`, and `onUaiInputEditableSave`. Wrap the screen in a `UaiThemeProvider` and load the **Figtree** font and the UAI icon CSS once in the application. Outside React, use the `<uai-input-editable>` custom element with kebab-case properties (`helper-message`, `minlength-error-message`) and events `uaiInputEditableSave`, `uaiChange`, etc.
+
+## Playground
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Campo que mostra um valor salvo e permite editá-lo no lugar, com confirmação explícita. Use para renomear ou ajustar um valor existente sem abrir um formulário, como o nome de um projeto ou de um bot. Para preencher um valor novo, use o input; para textos longos, use o textarea.
 
@@ -13,15 +28,64 @@ No React, importe `UaiInputEditable` de `blip-ds-react/dist/components` e passe 
 
 ## Playground
 
+</Localized>
+
+<Localized locale="es">
+
+Campo que muestra un valor guardado y permite editarlo en el mismo lugar, con confirmación explícita. Úselo para renombrar o ajustar un valor existente sin abrir un formulario, como el nombre de un proyecto o de un bot. Para ingresar un valor nuevo, use input; para textos largos, use textarea.
+
+## Descripción general
+
+En React, importe `UaiInputEditable` desde `blip-ds-react/dist/components` y pase `label`, `value` y `onUaiInputEditableSave`. Envuelva la pantalla en un `UaiThemeProvider` y cargue la fuente **Figtree** y el CSS de los iconos UAI una sola vez en la aplicación. Fuera de React, use el custom element `<uai-input-editable>`, con las propiedades en kebab-case (`helper-message`, `minlength-error-message`) y los eventos `uaiInputEditableSave`, `uaiChange`, etc.
+
+## Playground
+
+</Localized>
+
 <Canvas of={UaiInputEditableStories.Playground} />
 
 <Controls of={UaiInputEditableStories.Playground} />
+
+<Localized locale="en">
+
+## Usage
+
+Renaming a project, with the value controlled by state. When saved, `onUaiInputEditableSave` updates the state and the screen shows "Salvo: ...". The code below can be copied as a starting point.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Como usar
 
 Renomear um projeto, com o valor controlado por estado. Ao salvar, `onUaiInputEditableSave` atualiza o estado e a tela mostra "Salvo: ...". O código abaixo pode ser copiado como ponto de partida.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Renombrar un proyecto, con el valor controlado por estado. Al guardar, `onUaiInputEditableSave` actualiza el estado y la pantalla muestra "Salvo: ...". El código siguiente puede copiarse como punto de partida.
+
+</Localized>
+
 <Canvas of={UaiInputEditableStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+- In read mode, the field displays the value and the "Edit" button. Clicking the value also opens editing.
+- In edit mode, "Save" (or Enter) confirms and "Cancel" (or Esc) discards. To control via state, update `value` with `event.detail.value` from `onUaiInputEditableSave`.
+- Saving is rejected when the field is empty, has fewer than `minlength` characters, or has `danger`: the field remains in edit mode and displays the message.
+- With `name`, the form receives only the saved value, never the draft being edited.
+
+## States
+
+The field has two modes, read and edit, and both support default, error, and success feedback. `danger` takes precedence over `success`. Error and success display an icon and message in addition to color. Focus appears on the field border and, on buttons, as its own ring. In `disabled`, the "Edit" button is hidden, the value is dimmed, and it is excluded from form submission.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - Em leitura, o campo mostra o valor e o botão "Editar". Clicar no valor também abre a edição.
 - Em edição, "Salvar" (ou Enter) confirma e "Cancelar" (ou Esc) descarta. Para controlar por estado, atualize `value` com `event.detail.value` de `onUaiInputEditableSave`.
@@ -32,7 +96,36 @@ Renomear um projeto, com o valor controlado por estado. Ao salvar, `onUaiInputEd
 
 O campo tem dois modos, leitura e edição, e os dois aceitam os feedbacks padrão, erro e sucesso. `danger` tem prioridade sobre `success`. Erro e sucesso mostram um ícone e a mensagem além da cor. O foco aparece no contorno do campo e, nos botões, como anel próprio. Em `disabled`, o botão "Editar" some, o valor fica esmaecido e sai do formulário.
 
+</Localized>
+
+<Localized locale="es">
+
+- En modo lectura, el campo muestra el valor y el botón "Editar". Hacer clic en el valor también abre la edición.
+- En modo edición, "Guardar" (o Enter) confirma y "Cancelar" (o Esc) descarta. Para controlar por estado, actualice `value` con `event.detail.value` de `onUaiInputEditableSave`.
+- Se rechaza guardar si el campo está vacío, tiene menos de `minlength` caracteres o tiene `danger`: el campo permanece en edición y muestra el mensaje.
+- Con `name`, el formulario recibe solo el valor guardado, nunca el borrador en edición.
+
+## Estados
+
+El campo tiene dos modos, lectura y edición, y ambos admiten los comentarios predeterminado, error y éxito. `danger` tiene prioridad sobre `success`. Error y éxito muestran un icono y el mensaje además del color. El foco aparece en el contorno del campo y, en los botones, como un anillo propio. En `disabled`, el botón "Editar" desaparece, el valor se atenúa y sale del formulario.
+
+</Localized>
+
 <Canvas of={UaiInputEditableStories.States} />
+
+<Localized locale="en">
+
+Size only changes the height; text uses `body/base` across all sizes.
+
+| Size | Height |
+| --- | --- |
+| `short` | `control-height/short` |
+| `standard` (default; `medium` is an alias) | `control-height/medium` |
+| `tall` | `control-height/large` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 O tamanho muda só a altura; o texto usa `body/base` em todos os tamanhos.
 
@@ -42,7 +135,44 @@ O tamanho muda só a altura; o texto usa `body/base` em todos os tamanhos.
 | `standard` (padrão; `medium` é sinônimo) | `control-height/medium` |
 | `tall` | `control-height/large` |
 
+</Localized>
+
+<Localized locale="es">
+
+El tamaño solo cambia la altura; el texto usa `body/base` en todos los tamaños.
+
+| Tamaño | Altura |
+| --- | --- |
+| `short` | `control-height/short` |
+| `standard` (predeterminado; `medium` es sinónimo) | `control-height/medium` |
+| `tall` | `control-height/large` |
+
+</Localized>
+
 <Canvas of={UaiInputEditableStories.Sizes} />
+
+<Localized locale="en">
+
+## Behavior
+
+Rules are covered by `src/components/uai-input-editable/test/uai-input-editable.spec.tsx` (unit) and `src/components/uai-input-editable/test/uai-input-editable.e2e.ts` (integration).
+
+### Read and edit
+
+| Rule | Test |
+| --- | --- |
+| In read mode, the field shows the value and the native `"Edit <label>"` button | `test/uai-input-editable.spec.tsx` |
+| Activating "Edit" or clicking the value opens edit mode with the input focused and text selected | `test/uai-input-editable.e2e.ts` |
+| In edit mode, the native "Save" and "Cancel" buttons appear | `test/uai-input-editable.spec.tsx` |
+| Enter saves and Esc cancels; after saving or canceling, focus returns to "Edit" | `test/uai-input-editable.e2e.ts` |
+| Canceling reverts to the previous value and emits `uaiCancel` | `test/uai-input-editable.e2e.ts` |
+| Saving from `Ana` to `Ana Clara` emits `uaiInputEditableSave` with `{ value: 'Ana Clara', oldValue: 'Ana' }` | `test/uai-input-editable.e2e.ts` |
+| In `disabled`, the "Edit" button does not appear | `test/uai-input-editable.spec.tsx` |
+| `edit()`, `save()`, and `cancel()` behave like the buttons; `setFocus()` focuses the field | `test/uai-input-editable.spec.tsx` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -61,7 +191,45 @@ As regras são cobertas por `src/components/uai-input-editable/test/uai-input-ed
 | Em `disabled`, o botão "Editar" não aparece | `test/uai-input-editable.spec.tsx` |
 | `edit()`, `save()` e `cancel()` fazem o mesmo que os botões; `setFocus()` foca o campo | `test/uai-input-editable.spec.tsx` |
 
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+Las reglas están cubiertas por `src/components/uai-input-editable/test/uai-input-editable.spec.tsx` (unitario) y `src/components/uai-input-editable/test/uai-input-editable.e2e.ts` (integración).
+
+### Lectura y edición
+
+| Regla | Prueba |
+| --- | --- |
+| En lectura, el campo muestra el valor y el botón nativo `"Editar <label>"` | `test/uai-input-editable.spec.tsx` |
+| Activar "Editar" o hacer clic en el valor abre la edición con el input enfocado y el texto seleccionado | `test/uai-input-editable.e2e.ts` |
+| En edición, aparecen los botones nativos "Guardar" y "Cancelar" | `test/uai-input-editable.spec.tsx` |
+| Enter guarda y Esc cancela; después de guardar o cancelar, el foco vuelve a "Editar" | `test/uai-input-editable.e2e.ts` |
+| Cancelar vuelve al valor anterior y emite `uaiCancel` | `test/uai-input-editable.e2e.ts` |
+| Guardar de `Ana` a `Ana Clara` emite `uaiInputEditableSave` con `{ value: 'Ana Clara', oldValue: 'Ana' }` | `test/uai-input-editable.e2e.ts` |
+| En `disabled`, el botón "Editar" no aparece | `test/uai-input-editable.spec.tsx` |
+| `edit()`, `save()` y `cancel()` hacen lo mismo que los botones; `setFocus()` enfoca el campo | `test/uai-input-editable.spec.tsx` |
+
+</Localized>
+
 <Canvas of={UaiInputEditableStories.Editing} />
+
+<Localized locale="en">
+
+### Validation
+
+| Rule | Test |
+| --- | --- |
+| Saving an empty field is rejected: the field remains in edit mode with `requiredErrorMessage` (or the default localized text) | `test/uai-input-editable.e2e.ts` |
+| Saving fewer than `minlength` characters is rejected with `minlengthErrorMessage` (or the default localized text) | `test/uai-input-editable.spec.tsx` |
+| With `danger`, saving is rejected | `test/uai-input-editable.spec.tsx` |
+| Unknown `size` falls back to `standard` and `medium` acts as `standard`; `expand` has no effect | `test/uai-input-editable.spec.tsx` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Validação
 
@@ -72,7 +240,36 @@ As regras são cobertas por `src/components/uai-input-editable/test/uai-input-ed
 | Com `danger`, salvar é recusado | `test/uai-input-editable.spec.tsx` |
 | `size` desconhecido cai em `standard` e `medium` vale como `standard`; `expand` não tem efeito | `test/uai-input-editable.spec.tsx` |
 
+</Localized>
+
+<Localized locale="es">
+
+### Validación
+
+| Regla | Prueba |
+| --- | --- |
+| Guardar con el campo vacío es rechazado: el campo sigue en edición con `requiredErrorMessage` (o el texto predeterminado del idioma) | `test/uai-input-editable.e2e.ts` |
+| Guardar con menos de `minlength` caracteres es rechazado con `minlengthErrorMessage` (o el texto predeterminado del idioma) | `test/uai-input-editable.spec.tsx` |
+| Con `danger`, guardar es rechazado | `test/uai-input-editable.spec.tsx` |
+| Un `size` desconocido vuelve a `standard` y `medium` equivale a `standard`; `expand` no tiene efecto | `test/uai-input-editable.spec.tsx` |
+
+</Localized>
+
 <Canvas of={UaiInputEditableStories.Validation} />
+
+<Localized locale="en">
+
+### Form
+
+| Rule | Test |
+| --- | --- |
+| With `name` (or `inputName`), the form receives only the saved value: with `Ana` saved and draft `Bia` being edited, `FormData.get('title')` is `Ana` | `test/uai-input-editable.e2e.ts` |
+| Resetting the form restores the initial value and exits edit mode | `test/uai-input-editable.e2e.ts` |
+| Inside a disabled `fieldset`, the field is disabled and its value is not submitted | `test/uai-input-editable.e2e.ts` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Formulário
 
@@ -82,7 +279,42 @@ As regras são cobertas por `src/components/uai-input-editable/test/uai-input-ed
 | O reset do formulário volta ao valor inicial e sai da edição | `test/uai-input-editable.e2e.ts` |
 | Dentro de um `fieldset` desabilitado, o campo fica desabilitado e o valor não é enviado | `test/uai-input-editable.e2e.ts` |
 
+</Localized>
+
+<Localized locale="es">
+
+### Formulario
+
+| Regla | Prueba |
+| --- | --- |
+| Con `name` (o `inputName`), el formulario recibe solo el valor guardado: con `Ana` guardado y el borrador `Bia` en edición, `FormData.get('title')` es `Ana` | `test/uai-input-editable.e2e.ts` |
+| Restablecer el formulario vuelve al valor inicial y sale de la edición | `test/uai-input-editable.e2e.ts` |
+| Dentro de un `fieldset` deshabilitado, el campo queda deshabilitado y el valor no se envía | `test/uai-input-editable.e2e.ts` |
+
+</Localized>
+
 <Canvas of={UaiInputEditableStories.Form} />
+
+<Localized locale="en">
+
+### Events and methods
+
+| React | Custom element | When | `detail` |
+| --- | --- | --- | --- |
+| `onUaiInputEditableSave` | `uaiInputEditableSave` | The value is saved | `{ value, oldValue }` |
+| `onUaiChange` | `uaiChange` | On each keystroke while editing | `{ value, oldValue }` |
+| `onUaiInput` | `uaiInput` | On each keystroke while editing | Native `InputEvent` |
+| `onUaiCancel` | `uaiCancel` | Editing is canceled | — |
+| `onUaiFocus` | `uaiFocus` | The editing input gains focus | — |
+| `onUaiBlur` | `uaiBlur` | The editing input loses focus | — |
+
+Covered by `test/uai-input-editable.spec.tsx` (payload and methods) and `test/uai-input-editable.e2e.ts` (keyboard and focus).
+
+Methods: `edit()`, `save()`, `cancel()`, and `setFocus()`. Parts: `input-container`, `input`, `input__message`, `edit-button`, `confirm-button`, and `cancel-button`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Eventos e métodos
 
@@ -99,7 +331,78 @@ Cobertos por `test/uai-input-editable.spec.tsx` (payload e métodos) e `test/uai
 
 Métodos: `edit()`, `save()`, `cancel()` e `setFocus()`. Parts: `input-container`, `input`, `input__message`, `edit-button`, `confirm-button` e `cancel-button`.
 
+</Localized>
+
+<Localized locale="es">
+
+### Eventos y métodos
+
+| React | Custom element | Cuándo | `detail` |
+| --- | --- | --- | --- |
+| `onUaiInputEditableSave` | `uaiInputEditableSave` | Se guarda el valor | `{ value, oldValue }` |
+| `onUaiChange` | `uaiChange` | Con cada tecla en edición | `{ value, oldValue }` |
+| `onUaiInput` | `uaiInput` | Con cada tecla en edición | `InputEvent` nativo |
+| `onUaiCancel` | `uaiCancel` | Se cancela la edición | — |
+| `onUaiFocus` | `uaiFocus` | El input en edición recibe el foco | — |
+| `onUaiBlur` | `uaiBlur` | El input en edición pierde el foco | — |
+
+Cubiertos por `test/uai-input-editable.spec.tsx` (payload y métodos) y `test/uai-input-editable.e2e.ts` (teclado y foco).
+
+Métodos: `edit()`, `save()`, `cancel()` y `setFocus()`. Parts: `input-container`, `input`, `input__message`, `edit-button`, `confirm-button` y `cancel-button`.
+
+</Localized>
+
 <Canvas of={UaiInputEditableStories.Events} />
+
+<Localized locale="en">
+
+### Motion
+
+Field hover and focus, and button hover, use `duration/fast` and `easing/standard`. With `prefers-reduced-motion: reduce`, everything happens without transition (`test/uai-input-editable.e2e.ts`).
+
+## Accessibility
+
+- All three buttons are native `<button>` elements with localized names: `"Editar <label>"`, "Salvar", and "Cancelar" (`pt_BR`); `"Edit <label>"`, "Save", and "Cancel" (`en_US`); `"Editar <label>"`, "Guardar", and "Cancelar" (`es_ES`).
+- In edit mode, the native input has its associated label or, without `label`, `aria-label`.
+- Messages are linked to the input via `aria-describedby`; error sets `aria-invalid` and displays an icon and text in addition to color.
+- When opening edit mode, focus moves to the input with the text selected. After saving or canceling, focus returns to the "Edit" button without losing page position.
+- Focus appears on the field border (`:focus-within`) and on buttons (`:focus-visible`), using `border/ring`. In high-contrast mode, it becomes a system outline.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Size and shape | `control-height-short`, `control-height-medium`, `control-height-large`, `radius-lg`, `border-width-default` |
+| Spacing | `spacing-xs` (padding), `spacing-sm` (left padding), `spacing-2xs` (gap, label, and message) |
+| Rest and hover | `border-input`, `content-secondary` |
+| Focus | `border-ring`, `border-width-thick`, `opacity-focus-ring` |
+| Error and success | `feedback-error`, `feedback-success` |
+| Disabled | `surface-muted`, `border-default`, `content-disabled` |
+| Edit, save, and cancel buttons | `spacing-2xs` (padding), `radius-md`, `sizing-lg` icon, `overlay-hover`, `border-ring` ring |
+| Text | `caption` semibold (label), `body-base` (value), `caption` (message) |
+| Motion | `duration-fast`, `easing-standard`; no transition with reduced motion |
+
+## Migration from `bds-input-editable`
+
+Props, values, and event payloads keep the same names as `BdsInputEditable`. Differences:
+
+| `BdsInputEditable` | `UaiInputEditable` |
+| --- | --- |
+| `onBdsInputEditableSave`, `onBdsChange`, `onBdsInput`, `onBdsCancel`, `onBdsFocus`, `onBdsBlur` | `onUaiInputEditableSave`, `onUaiChange`, `onUaiInput`, `onUaiCancel`, `onUaiFocus`, `onUaiBlur`, with the same payload |
+| Clickable icons to edit, save, and cancel | Native `<button>` elements with localized names; `dtButtonEdit`, `dtButtonConfirm`, and `dtButtonClose` are placed on the buttons |
+| Larger font in `standard` and `tall` | Text always uses `body/base`; size only changes height |
+| `expand` | Deprecated, no effect: the field fills the container width |
+| Esc does not cancel; focus does not return | Esc cancels and focus returns to the "Edit" button |
+| Field outside native `<form>` | Participates in the form: submits only the saved value under `name`, with reset and `fieldset` |
+| — | `label`, `name`, `disabled`, `language`, `aria-label`, `edit()`, `save()`, `cancel()`, `setFocus()`; `size` accepts `medium` as an alias for `standard` |
+
+## Design
+
+[UaiInputEditable in Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2415-4557)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Movimento
 
@@ -144,3 +447,53 @@ Props, valores e o payload dos eventos têm os mesmos nomes do `BdsInputEditable
 ## Design
 
 [UaiInputEditable no Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2415-4557)
+
+</Localized>
+
+<Localized locale="es">
+
+### Movimiento
+
+Hover y foco del campo y hover de los botones usan `duration/fast` y `easing/standard`. Con `prefers-reduced-motion: reduce`, todo ocurre sin transición (`test/uai-input-editable.e2e.ts`).
+
+## Accesibilidad
+
+- Los tres botones son `<button>` nativos con nombres según el idioma: `"Editar <label>"`, "Salvar" y "Cancelar" (`pt_BR`); `"Edit <label>"`, "Save" y "Cancel" (`en_US`); `"Editar <label>"`, "Guardar" y "Cancelar" (`es_ES`).
+- En edición, el input nativo tiene la etiqueta asociada o, sin `label`, el `aria-label`.
+- Los mensajes se vinculan al input mediante `aria-describedby`; el error define `aria-invalid` y muestra icono y texto además del color.
+- Al abrir la edición, el foco va al input con el texto seleccionado. Después de guardar o cancelar, el foco vuelve al botón "Editar", sin perder la posición en la página.
+- El foco aparece en el contorno del campo (`:focus-within`) y en los botones (`:focus-visible`), con `border/ring`. En modo de alto contraste, se convierte en un contorno del sistema.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Tamaño y forma | `control-height-short`, `control-height-medium`, `control-height-large`, `radius-lg`, `border-width-default` |
+| Espacios | `spacing-xs` (padding), `spacing-sm` (padding izquierdo), `spacing-2xs` (gap, etiqueta y mensaje) |
+| Reposo y hover | `border-input`, `content-secondary` |
+| Foco | `border-ring`, `border-width-thick`, `opacity-focus-ring` |
+| Error y éxito | `feedback-error`, `feedback-success` |
+| Deshabilitado | `surface-muted`, `border-default`, `content-disabled` |
+| Botones editar, guardar y cancelar | `spacing-2xs` (padding), `radius-md`, icono `sizing-lg`, `overlay-hover`, anillo `border-ring` |
+| Texto | `caption` semibold (etiqueta), `body-base` (valor), `caption` (mensaje) |
+| Movimiento | `duration-fast`, `easing-standard`; sin transición con movimiento reducido |
+
+## Migración desde `bds-input-editable`
+
+Props, valores y el payload de los eventos mantienen los mismos nombres que `BdsInputEditable`. Diferencias:
+
+| `BdsInputEditable` | `UaiInputEditable` |
+| --- | --- |
+| `onBdsInputEditableSave`, `onBdsChange`, `onBdsInput`, `onBdsCancel`, `onBdsFocus`, `onBdsBlur` | `onUaiInputEditableSave`, `onUaiChange`, `onUaiInput`, `onUaiCancel`, `onUaiFocus`, `onUaiBlur`, con el mismo payload |
+| Iconos clicables para editar, guardar y cancelar | `<button>` nativos con nombre según el idioma; `dtButtonEdit`, `dtButtonConfirm` y `dtButtonClose` van en los botones |
+| Fuente más grande en `standard` y `tall` | Texto siempre en `body/base`; el tamaño solo cambia la altura |
+| `expand` | Deprecated, sin efecto: el campo ocupa el ancho del contenedor |
+| Esc no cancela; el foco no vuelve | Esc cancela y el foco vuelve al botón "Editar" |
+| Campo fuera del `<form>` nativo | Participa en el formulario: envía solo el valor guardado bajo `name`, con reset y `fieldset` |
+| — | `label`, `name`, `disabled`, `language`, `aria-label`, `edit()`, `save()`, `cancel()`, `setFocus()`; `size` acepta `medium` como sinónimo de `standard` |
+
+## Diseño
+
+[UaiInputEditable en Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2415-4557)
+
+</Localized>

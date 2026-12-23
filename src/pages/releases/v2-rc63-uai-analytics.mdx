@@ -1,14 +1,74 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta title="Releases/v2.0.0-rc.63" name="v2.0.0-rc.63" />
 
-# v2.0.0-rc.63
+<Localized locale="en">
+
+<h1 id="v200-rc63">v2.0.0-rc.63</h1>
+
+UAI analytics surfaces, standardized control borders and disabled states, and Storybook reorganization. Planned version; the final version number is determined by semantic-release on merge.
+
+<h2 id="features">Features</h2>
+
+<h3 id="novos-componentes-uai">New UAI components</h3>
+
+- **UaiCard** (`uai-card`, with `uai-card-header`, `-body`, `-footer`, `-title`, and `-subtitle`): surface with `heading`, `description`, and `media`, `icon`, `header`, `actions`, default, and `footer` slots; Figma `sm` and `md` sizes. No shadow at rest; with `clickable`, the card acts as a single action (`uaiClick` on click, Enter, and Space) and lifts by `spacing/2xs` with `elevation-2` on hover (Figma `State=Hover`), without motion under reduced motion and disabled inside `UaiGrid` with `type="draggable"`.
+- **UaiFilterBar** (`uai-filter-bar`): date ranges, search, and a two-level filter panel with applied filter chips.
+- **UaiIconButton** (`uai-icon-button`): `solid`, `outline`, and `ghost` variants; `compact`, `short`, `medium`, and `large` sizes.
+- **UaiIconBox** (`uai-icon-box`), **UaiSectionTitle** (`uai-section-title`), and **UaiProgressBar** (`uai-progress-bar`).
+- **Charts**: **UaiSparkline** (`neutral`, `positive`, and `negative` trends with gradient area), **UaiBarChart**, and **UaiLineChart**.
+
+<h3 id="melhorias">Improvements</h3>
+
+- **UaiGrid**: `type="draggable"` with drag handle and add button, `sortable` on the parent (drag and `Alt` + arrow keys), `maxItems`, and `uaiReorder` / `uaiAddClick` events. The slot has no internal padding (cards keep their width) and the `+` button only appears on hover or keyboard focus, never while dragging.
+- **Chart entry animations**: sparkline and line chart reveal from left to right; bars and progress bar grow from the start. Uses `duration/loop` and `easing/standard` and respects `prefers-reduced-motion`.
+- **Code Connect**: 23 UAI components connected to Figma UAI Core, including Checkbox, Radio, and Switch on UAI nodes.
+- **Documentation**: MFE page anatomy (Shell ↔ content) in UAI Foundation/Layout, cards, analytics, and control border snippets, and an analytics page template.
+
+<h2 id="bug-fixes">Bug Fixes</h2>
+
+- **Control border**: `uai-button` and `uai-icon-button` outline `content`, and `uai-filter-bar` controls, now use the same variables as `uai-input` in each state (`border/input` at rest, `content/secondary` on hover). Previously they used `border/default`, which was barely visible in dark mode.
+- **Disabled state**: fields (`uai-input`, `uai-textarea`, `uai-select`, `uai-input-chips`, `uai-input-editable`, `uai-input-phone`, `uai-input-date`, and `uai-input-password`) now follow `uai-button` — resting colors, `border/default` border, and the whole control at `opacity/disabled`.
+- **UaiSectionTitle**: actions added after initial load now appear properly.
+- **UaiGrid**: toggling `sortable` after mount now takes effect.
+
+<h2 id="depreciações">Deprecations</h2>
+
+No behavioral change; use the UAI replacement.
+
+| Legacy | Replacement |
+| --- | --- |
+| `bds-card` and `bds-card-*` | `uai-card` and `uai-card-*` |
+| `bds-button-icon` | `uai-icon-button` |
+| `bds-progress-bar` | `uai-progress-bar` |
+
+<h2 id="storybook">Storybook</h2>
+
+The sidebar was reorganized into: Vamos Começar, Integrações, UAI Foundation, UAI Components, UAI Snippets, [deprecated] BDS Tokens, BDS Components, BDS Snippets, Templates, Getting Started, and Releases.
+
+**Note on direct links**: component story IDs changed. Update saved links:
+
+| Before | After |
+| --- | --- |
+| `uai-<component>--…` | `uai-components-<component>--…` |
+| `components-…` | `bds-components-…` |
+| `snippets-…` | `bds-snippets-…` |
+| `tokens-…` | `deprecated-bds-tokens-…` |
+
+UAI Foundation (`uai-foundation-…`) and UAI Snippets (`uai-snippets-…`) IDs did not change.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h1 id="v200-rc63">v2.0.0-rc.63</h1>
 
 Superfícies analíticas UAI, padronização de bordas e estados desabilitados dos controles e reorganização do Storybook. Versão prevista; o número final é definido pelo semantic-release no merge.
 
-## Features
+<h2 id="features">Features</h2>
 
-### Novos componentes UAI
+<h3 id="novos-componentes-uai">Novos componentes UAI</h3>
 
 - **UaiCard** (`uai-card`, com `uai-card-header`, `-body`, `-footer`, `-title` e `-subtitle`): superfície com `heading`, `description` e slots `media`, `icon`, `header`, `actions`, padrão e `footer`; tamanhos `sm` e `md` do Figma. Repouso sem sombra; com `clickable`, o card vira uma única ação (`uaiClick` em clique, Enter e Space) e no hover sobe `spacing/2xs` com `elevation-2` (`State=Hover` do Figma), sem deslocamento em movimento reduzido e desativado dentro de `UaiGrid` com `type="draggable"`.
 - **UaiFilterBar** (`uai-filter-bar`): períodos, busca e painel de filtros em dois níveis com chips de filtros aplicados.
@@ -16,21 +76,21 @@ Superfícies analíticas UAI, padronização de bordas e estados desabilitados d
 - **UaiIconBox** (`uai-icon-box`), **UaiSectionTitle** (`uai-section-title`) e **UaiProgressBar** (`uai-progress-bar`).
 - **Gráficos**: **UaiSparkline** (tendências `neutral`, `positive` e `negative` com área em gradiente), **UaiBarChart** e **UaiLineChart**.
 
-### Melhorias
+<h3 id="melhorias">Melhorias</h3>
 
 - **UaiGrid**: `type="draggable"` com alça de arrastar e botão de adicionar, `sortable` no pai (arrastar e `Alt` + setas), `maxItems` e eventos `uaiReorder` e `uaiAddClick`. O slot não tem padding interno (os cards mantêm a largura) e o botão `+` só aparece no hover ou no foco de teclado, nunca durante o arraste.
 - **Animação de entrada dos gráficos**: sparkline e line chart se revelam da esquerda para a direita; barras e progress bar crescem a partir do início. Usa `duration/loop` e `easing/standard` e respeita `prefers-reduced-motion`.
 - **Code Connect**: 23 componentes UAI conectados ao Figma UAI Core, incluindo Checkbox, Radio e Switch nos nós UAI.
 - **Documentação**: anatomia de página do MFE (Shell ↔ conteúdo) em UAI Foundation/Layout, snippets de cards, analytics e borda de controle, e template de página analítica.
 
-## Bug Fixes
+<h2 id="bug-fixes">Bug Fixes</h2>
 
 - **Borda de controle**: `uai-button` e `uai-icon-button` outline `content`, e os controles do `uai-filter-bar`, usam as mesmas variáveis do `uai-input` em cada estado (`border/input` em repouso, `content/secondary` em hover). Antes usavam `border/default`, quase invisível no modo dark.
 - **Desabilitado**: os campos (`uai-input`, `uai-textarea`, `uai-select`, `uai-input-chips`, `uai-input-editable`, `uai-input-phone`, `uai-input-date` e `uai-input-password`) seguem o `uai-button` — cores do repouso, borda `border/default` e o controle inteiro em `opacity/disabled`.
 - **UaiSectionTitle**: ações adicionadas depois do carregamento passam a aparecer.
 - **UaiGrid**: ligar ou desligar `sortable` depois da montagem passa a ter efeito.
 
-## Depreciações
+<h2 id="depreciações">Depreciações</h2>
 
 Sem mudança de comportamento; use o substituto UAI.
 
@@ -40,7 +100,7 @@ Sem mudança de comportamento; use o substituto UAI.
 | `bds-button-icon` | `uai-icon-button` |
 | `bds-progress-bar` | `uai-progress-bar` |
 
-## Storybook
+<h2 id="storybook">Storybook</h2>
 
 A barra lateral foi reorganizada em: Vamos Começar, Integrações, UAI Foundation, UAI Components, UAI Snippets, [deprecated] BDS Tokens, BDS Components, BDS Snippets, Templates, Getting Started e Releases.
 
@@ -54,3 +114,62 @@ A barra lateral foi reorganizada em: Vamos Começar, Integrações, UAI Foundati
 | `tokens-…` | `deprecated-bds-tokens-…` |
 
 Os IDs de UAI Foundation (`uai-foundation-…`) e UAI Snippets (`uai-snippets-…`) não mudaram.
+
+</Localized>
+
+<Localized locale="es">
+
+<h1 id="v200-rc63">v2.0.0-rc.63</h1>
+
+Superficies analíticas UAI, estandarización de bordes y estados deshabilitados de controles y reorganización de Storybook. Versión prevista; el número final lo define semantic-release al hacer merge.
+
+<h2 id="features">Novedades</h2>
+
+<h3 id="novos-componentes-uai">Nuevos componentes UAI</h3>
+
+- **UaiCard** (`uai-card`, con `uai-card-header`, `-body`, `-footer`, `-title` y `-subtitle`): superficie con `heading`, `description` y slots `media`, `icon`, `header`, `actions`, predeterminado y `footer`; tamaños `sm` y `md` de Figma. Sin sombra en reposo; con `clickable`, la tarjeta actúa como una única acción (`uaiClick` con clic, Enter y Space) y en hover sube `spacing/2xs` con `elevation-2` (`State=Hover` de Figma), sin desplazamiento con movimiento reducido y desactivado dentro de `UaiGrid` con `type="draggable"`.
+- **UaiFilterBar** (`uai-filter-bar`): períodos, búsqueda y panel de filtros en dos niveles con chips de filtros aplicados.
+- **UaiIconButton** (`uai-icon-button`): variantes `solid`, `outline` y `ghost`, tamaños `compact`, `short`, `medium` y `large`.
+- **UaiIconBox** (`uai-icon-box`), **UaiSectionTitle** (`uai-section-title`) y **UaiProgressBar** (`uai-progress-bar`).
+- **Gráficos**: **UaiSparkline** (tendencias `neutral`, `positive` y `negative` con área degradada), **UaiBarChart** y **UaiLineChart**.
+
+<h3 id="melhorias">Mejoras</h3>
+
+- **UaiGrid**: `type="draggable"` con asa de arrastre y botón de agregar, `sortable` en el padre (arrastrar y `Alt` + flechas), `maxItems` y eventos `uaiReorder` y `uaiAddClick`. El slot no tiene padding interno (las tarjetas mantienen su ancho) y el botón `+` solo aparece en hover o foco de teclado, nunca durante el arrastre.
+- **Animación de entrada de gráficos**: sparkline y line chart se revelan de izquierda a derecha; las barras y progress bar crecen desde el inicio. Usa `duration/loop` y `easing/standard` y respeta `prefers-reduced-motion`.
+- **Code Connect**: 23 componentes UAI conectados a Figma UAI Core, incluidos Checkbox, Radio y Switch en nodos UAI.
+- **Documentación**: anatomía de página MFE (Shell ↔ contenido) en UAI Foundation/Layout, snippets de tarjetas, analítica y borde de control, y plantilla de página analítica.
+
+<h2 id="bug-fixes">Corrección de errores</h2>
+
+- **Borde de control**: `uai-button` y `uai-icon-button` outline `content`, y los controles de `uai-filter-bar`, usan las mismas variables que `uai-input` en cada estado (`border/input` en reposo, `content/secondary` en hover). Antes usaban `border/default`, casi invisible en modo oscuro.
+- **Deshabilitado**: los campos (`uai-input`, `uai-textarea`, `uai-select`, `uai-input-chips`, `uai-input-editable`, `uai-input-phone`, `uai-input-date` y `uai-input-password`) siguen a `uai-button` — colores de reposo, borde `border/default` y el control completo en `opacity/disabled`.
+- **UaiSectionTitle**: las acciones agregadas después de la carga inicial ahora se muestran correctamente.
+- **UaiGrid**: activar o desactivar `sortable` después del montaje ahora tiene efecto.
+
+<h2 id="depreciações">Deprecaciones</h2>
+
+Sin cambio de comportamiento; usa el reemplazo UAI.
+
+| Legado | Reemplazo |
+| --- | --- |
+| `bds-card` y `bds-card-*` | `uai-card` y `uai-card-*` |
+| `bds-button-icon` | `uai-icon-button` |
+| `bds-progress-bar` | `uai-progress-bar` |
+
+<h2 id="storybook">Storybook</h2>
+
+La barra lateral se reorganizó en: Vamos Começar, Integrações, UAI Foundation, UAI Components, UAI Snippets, [deprecated] BDS Tokens, BDS Components, BDS Snippets, Templates, Getting Started y Releases.
+
+**Atención a los enlaces directos**: los IDs de las historias de componentes cambiaron. Actualiza los enlaces guardados:
+
+| Antes | Después |
+| --- | --- |
+| `uai-<componente>--…` | `uai-components-<componente>--…` |
+| `components-…` | `bds-components-…` |
+| `snippets-…` | `bds-snippets-…` |
+| `tokens-…` | `deprecated-bds-tokens-…` |
+
+Los IDs de UAI Foundation (`uai-foundation-…`) y UAI Snippets (`uai-snippets-…`) no cambiaron.
+
+</Localized>

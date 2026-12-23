@@ -1,6 +1,32 @@
 import React, { useState, useEffect } from 'react';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    title: 'Releases',
+    bugFixes: 'Bug Fixes',
+    features: 'Features',
+  },
+  'pt-BR': {
+    title: 'Lançamentos',
+    bugFixes: 'Correções de bugs',
+    features: 'Novidades',
+  },
+  es: {
+    title: 'Lanzamientos',
+    bugFixes: 'Corrección de errores',
+    features: 'Novedades',
+  },
+};
+
+const DATE_LOCALE = {
+  en: 'en-US',
+  'pt-BR': 'pt-BR',
+  es: 'es-ES',
+};
 
 export const Releases = () => {
+  const locale = useStorybookLocale();
   const [data, setData] = useState([]);
 
   useEffect(() => {
@@ -51,12 +77,9 @@ export const Releases = () => {
             }
           }
 
-          const dataISO8601 = release.created_at;
-          const dataBrasileira = new Date(dataISO8601).toLocaleDateString('pt-BR');
-
           return {
             name: release.name,
-            created_at: dataBrasileira,
+            created_at: release.created_at,
             data: groupedData,
           };
         });
@@ -69,19 +92,19 @@ export const Releases = () => {
     <bds-grid xxs="12" height="100%" margin="auto" direction="column" gap="4">
       <bds-grid>
         <bds-typo bold="extra-bold" variant="fs-32">
-          Releases
+          {translate(COPY, 'title', locale)}
         </bds-typo>
       </bds-grid>
       {data.map((entry, index) => (
         <bds-paper border="true" key={index}>
           <bds-grid padding="3" direction="column">
             <bds-typo bold="bold">{entry.name}</bds-typo>
-            <bds-typo variant="fs-12">{entry.created_at}</bds-typo>
+            <bds-typo variant="fs-12">{new Date(entry.created_at).toLocaleDateString(DATE_LOCALE[locale])}</bds-typo>
             <bds-grid padding="y-3" direction="column">
               {entry.data['Bug Fixes'].length > 0 && (
                 <bds-grid direction="column" padding="y-2">
                   <bds-typo bold="bold" tag="h2">
-                    Bug Fixes
+                    {translate(COPY, 'bugFixes', locale)}
                   </bds-typo>
                   {entry.data['Bug Fixes'].map((bugFix, bugFixIndex) => (
                     <bds-typo key={bugFixIndex}>{bugFix}</bds-typo>
@@ -91,7 +114,7 @@ export const Releases = () => {
               {entry.data['Features'].length > 0 && (
                 <>
                   <bds-typo bold="bold" tag="h2">
-                    Features
+                    {translate(COPY, 'features', locale)}
                   </bds-typo>
                   {entry.data['Features'].map((feature, featureIndex) => (
                     <bds-typo key={featureIndex}>{feature}</bds-typo>

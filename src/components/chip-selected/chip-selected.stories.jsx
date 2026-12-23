@@ -28,36 +28,36 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'default' },
     },
-    description: 'Escolha a cor do chip clickable.',
+    description: 'Choose the chip selected color.',
     options: ['default', 'danger', 'info', 'outline', 'success', 'warning'],
     control: 'select',
   },
   icon: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Escolha o ícone no componente.',
+    description: 'Choose the icon displayed in the component.',
     control: 'text',
   },
   selected: {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Defina se o componente será iniciado selecionado.',
+    description: 'Set whether the component starts selected.',
     control: 'boolean',
   },
   disabled: {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Defina se o componente está desabilitado.',
+    description: 'Set whether the component is disabled.',
     control: 'boolean',
   },
   size: {
     table: {
       defaultValue: { summary: 'standard' },
     },
-    description: 'Escolha a cor do chip tag.',
+    description: 'Choose the chip size.',
     options: ['standard', 'tall'],
     control: 'select',
   },

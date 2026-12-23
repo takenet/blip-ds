@@ -1,7 +1,24 @@
 import { Canvas, Meta, Controls, Source } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import * as InputStories from './input.stories';
 
 # Input
+
+<Localized locale="en">
+
+> **Deprecated:** use `<uai-input>` in new UAI experiences. For multi-line text (`isTextarea`), use `<uai-textarea>`; for passwords, use `<uai-input-password>`. `bds-input` and its props and events remain supported for existing consumers.
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=3-2&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets Form](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-form--vis%C3%A3o-geral)
+&nbsp;|&nbsp;
+[Snippets Search](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-search--vis%C3%A3o-geral)
+&nbsp;|&nbsp;
+[Template Sidebar + Content](https://takenet.github.io/blip-ds/?path=/docs/templates-portal-sidebar-content--vis%C3%A3o-geral)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Deprecado:** use `<uai-input>` em novas experiências UAI. Para texto em várias linhas (`isTextarea`), use `<uai-textarea>`; para senha, use `<uai-input-password>`. `bds-input` e seus props e eventos continuam suportados para consumidores existentes.
 
@@ -13,21 +30,87 @@ import * as InputStories from './input.stories';
 &nbsp;|&nbsp;
 [Template Sidebar + Content](https://takenet.github.io/blip-ds/?path=/docs/templates-portal-sidebar-content--vis%C3%A3o-geral)
 
+</Localized>
+
+<Localized locale="es">
+
+> **Obsoleto:** usa `<uai-input>` en nuevas experiencias UAI. Para texto multilínea (`isTextarea`), usa `<uai-textarea>`; para contraseñas, usa `<uai-input-password>`. `bds-input` y sus props y eventos siguen siendo compatibles para consumidores existentes.
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=3-2&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets Form](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-form--vis%C3%A3o-geral)
+&nbsp;|&nbsp;
+[Snippets Search](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-search--vis%C3%A3o-geral)
+&nbsp;|&nbsp;
+[Template Sidebar + Content](https://takenet.github.io/blip-ds/?path=/docs/templates-portal-sidebar-content--vis%C3%A3o-geral)
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Structure
+
+Inputs are used so users can enter and edit text.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estrutura
 
 Os inputs são usados para que os usuários insiram e editem textos.
 
+</Localized>
+
+<Localized locale="es">
+
+## Estructura
+
+Los inputs se utilizan para que los usuarios ingresen y editen texto.
+
+</Localized>
+
 <Canvas of={InputStories.Properties}></Canvas>
 
 <Meta isTemplate />
 
+<Localized locale="en">
+
+The following properties are shared by Input.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As seguintes propriedades são compartilhadas pelo Input.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por Input.
+
+</Localized>
 
 <Controls />
 
 <br></br>
+
+<Localized locale="en">
+
+## Security
+
+The `encode` property ensures content sanitization in the component, preventing malicious code from being executed and protecting against attacks such as code injection.
+
+## Events
+
+Some examples of Input events.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Segurança
 
@@ -37,10 +120,40 @@ A propriedade encode assegura a sanitização do conteúdo no componente, evitan
 
 Alguns exemplos de Eventos do Input.
 
+</Localized>
+
+<Localized locale="es">
+
+## Seguridad
+
+La propiedad `encode` garantiza la sanitización del contenido en el componente, evitando que se ejecute código malicioso y protegiendo contra ataques como la inyección de código.
+
+## Eventos
+
+Algunos ejemplos de eventos de Input.
+
+</Localized>
+
 <Source of={InputStories.Events} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
 
 <Source of={InputStories.FrameworkReact} />

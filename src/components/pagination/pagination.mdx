@@ -1,8 +1,21 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import * as PaginationStories from './pagination.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
 
-# Paginação
+# Pagination
+
+<Localized locale="en">
+
+> **UAI Migration:** use `uai-pagination` in new developments. The legacy component remains available with no runtime changes. See [Components/Navigation/Pagination](?path=/docs/uai-components-pagination--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=4673-160022&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets Pagination](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-pagination--vis%C3%A3o-geral)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Migração UAI:** use `uai-pagination` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Navigation/Pagination](?path=/docs/uai-components-pagination--visão-geral).
 
@@ -10,11 +23,43 @@ import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source 
 &nbsp;|&nbsp;
 [Snippets Pagination](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-pagination--vis%C3%A3o-geral)
 
+</Localized>
+
+<Localized locale="es">
+
+> **Migración UAI:** usa `uai-pagination` en nuevos desarrollos. El componente heredado sigue disponible sin cambios en tiempo de ejecución. Consulta [Components/Navigation/Pagination](?path=/docs/uai-components-pagination--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=4673-160022&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets Pagination](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-pagination--vis%C3%A3o-geral)
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Overview
+
+The Pagination component allows users to navigate between data sets divided into pages.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
 A componente de paginação permite que os usuários naveguem entre conjuntos de dados divididos em páginas.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+El componente Pagination permite a los usuarios navegar entre conjuntos de datos divididos en páginas.
+
+</Localized>
 
 <Canvas of={PaginationStories.Properties}></Canvas>
 
@@ -22,14 +67,64 @@ A componente de paginação permite que os usuários naveguem entre conjuntos de
 
 <br></br>
 
+<Localized locale="en">
+
+The following properties are shared by the Pagination component:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As seguintes propriedades são compartilhadas pela componente de paginação:
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por el componente Pagination:
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Events
+
+The following events are exported by the Pagination component.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsPaginationChange</td>
+      <td>Emits the event when the selection changes its value.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsItemsPerPageChange</td>
+      <td>Emits the event when the number of items per page changes its value.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
+
 Os seguintes eventos exportados do componente Pagination.
+
 <table border="1">
   <thead>
     <tr>
@@ -52,8 +147,56 @@ Os seguintes eventos exportados do componente Pagination.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Los siguientes eventos son exportados por el componente Pagination.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Propiedad</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsPaginationChange</td>
+      <td>Emite el evento cuando la selección cambia su valor.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsItemsPerPageChange</td>
+      <td>Emite el evento cuando la cantidad de elementos por página cambia su valor.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
 
 <br></br>
+
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando no React
+
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
 
 <Source of={PaginationStories.FrameworkReact} />

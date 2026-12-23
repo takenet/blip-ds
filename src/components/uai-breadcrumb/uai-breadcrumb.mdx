@@ -1,9 +1,24 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiBreadcrumbStories from './uai-breadcrumb.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Breadcrumb
+
+<Localized locale="en">
+
+## Overview
+
+Shows the page's position in the hierarchy, with no depth limit. Use to navigate back to ancestors; for page title and actions, compose with `UaiPageHeader`. Does not replace primary navigation.
+
+### How to use
+
+Controlled React example: the consumer receives the edit request and replaces `items` immutably. Demo links use hash fragments and preserve native navigation.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
@@ -13,9 +28,39 @@ Mostra a posição da página na hierarquia, sem limite de profundidade. Use par
 
 Exemplo React controlado: o consumidor recebe a solicitação de edição e substitui `items` de forma imutável. Os links de demonstração usam fragmentos e mantêm a navegação nativa.
 
+</Localized>
+
+<Localized locale="es">
+
+## Visión general
+
+Muestra la posición de la página en la jerarquía, sin límite de profundidad. Úsalo para volver a los niveles superiores; para título y acciones de página, combínalo con `UaiPageHeader`. No sustituye a la navegación principal.
+
+### Cómo usar
+
+Ejemplo controlado en React: el consumidor recibe la solicitud de edición y reemplaza `items` de forma inmutable. Los enlaces de demostración usan fragmentos y mantienen la navegación nativa.
+
+</Localized>
+
 <Canvas of={UaiBreadcrumbStories.Usage} sourceState="shown" />
 
+<Localized locale="en">
+
+Wrap the application in `UaiThemeProvider`, and load **Figtree** and `blip-tokens/uai-icons/css` once. Outside React:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Envolva a aplicação em `UaiThemeProvider`, carregue **Figtree** e `blip-tokens/uai-icons/css` uma vez. Fora do React:
+
+</Localized>
+
+<Localized locale="es">
+
+Envuelve la aplicación en `UaiThemeProvider` y carga **Figtree** y `blip-tokens/uai-icons/css` una vez. Fuera de React:
+
+</Localized>
 
 ```html
 <uai-theme-provider theme="light">
@@ -28,18 +73,58 @@ Envolva a aplicação em `UaiThemeProvider`, carregue **Figtree** e `blip-tokens
 </uai-theme-provider>
 ```
 
+<Localized locale="en">
+
+Arrays and `labels` can also be assigned as element properties. Use `addEventListener('uaiBreadcrumbItemEdit', handler)` and read `event.detail`; do not use React event attributes in HTML.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Arrays e `labels` também podem ser atribuídos como propriedades do elemento. Use `addEventListener('uaiBreadcrumbItemEdit', handler)` e leia `event.detail`; não use atributos de evento React no HTML.
+
+</Localized>
+
+<Localized locale="es">
+
+Los arrays y `labels` también pueden asignarse como propiedades del elemento. Usa `addEventListener('uaiBreadcrumbItemEdit', handler)` y lee `event.detail`; no uses atributos de eventos de React en HTML.
+
+</Localized>
 
 ## Playground
 
 <Canvas of={UaiBreadcrumbStories.Playground} />
 <Controls of={UaiBreadcrumbStories.Playground} />
 
+<Localized locale="en">
+
+`items: string | Array<{ label: string; href?: string }>` defaults to `[]`; `wrapItems` defaults to `true` and `editable` defaults to `false`. The last item is always the current page, even when it has `href`. There is no public `state` prop.
+
+### Optional editing
+
+Editing is optional and disabled by default (`editable={false}`). Without `editable`, the breadcrumb only navigates and shows no edit trigger. Enable `editable` only when the application handles `uaiBreadcrumbItemEdit` and updates `items`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 `items: string | Array<{ label: string; href?: string }>` tem padrão `[]`; `wrapItems` é `true` e `editable` é `false`. O último item é sempre o atual, mesmo com `href`. Não há prop pública `state`.
 
 ### Edição opcional
 
 A edição é opcional e fica desligada por padrão (`editable={false}`). Sem `editable`, o breadcrumb só navega e não mostra gatilho de edição. Habilite `editable` apenas quando a aplicação tratar `uaiBreadcrumbItemEdit` e atualizar `items`.
+
+</Localized>
+
+<Localized locale="es">
+
+`items: string | Array<{ label: string; href?: string }>` tiene `[]` como predeterminado; `wrapItems` es `true` y `editable` es `false`. El último elemento es siempre el actual, incluso si tiene `href`. No existe una prop pública `state`.
+
+### Edición opcional
+
+La edición es opcional y está desactivada de forma predeterminada (`editable={false}`). Sin `editable`, el breadcrumb solo navega y no muestra un disparador de edición. Habilita `editable` únicamente cuando la aplicación maneje `uaiBreadcrumbItemEdit` y actualice `items`.
+
+</Localized>
 
 ```jsx
 <UaiBreadcrumb items={items} />
@@ -48,14 +133,93 @@ A edição é opcional e fica desligada por padrão (`editable={false}`). Sem `e
 
 <Canvas of={UaiBreadcrumbStories.EditingOptional} />
 
+<Localized locale="en">
+
+## States
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Estados
+
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+</Localized>
 
 <Canvas of={UaiBreadcrumbStories.States} />
 
+<Localized locale="en">
+
+Read-only, current item with link, and empty are content states. The edit trigger is separate from the link: activate it to test focused input, confirm, cancel, and empty/whitespace-only validation errors. Errors show a message, not color alone. Hover and focus are real interactions: hover with the pointer or navigate with Tab. There is no disabled or loading state for the entire breadcrumb.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Leitura, atual com link e vazio são estados de conteúdo. O gatilho de edição é separado do link: ative-o para testar campo focado, confirmar, cancelar e erro por valor vazio/só espaços. O erro tem mensagem, não apenas cor. Hover e foco são interações reais: passe o ponteiro ou use Tab. Não existe estado desabilitado/carregando do breadcrumb inteiro.
+
+</Localized>
+
+<Localized locale="es">
+
+Solo lectura, actual con enlace y vacío son estados de contenido. El disparador de edición está separado del enlace: actívalo para probar el campo enfocado, confirmar, cancelar y el error por valor vacío o solo espacios. El error muestra un mensaje, no solo color. Hover y foco son interacciones reales: pasa el puntero o usa Tab. No existe un estado deshabilitado o cargando para todo el breadcrumb.
+
+</Localized>
 
 <Canvas of={UaiBreadcrumbStories.Hierarchy} />
 <Canvas of={UaiBreadcrumbStories.Themes} />
+
+<Localized locale="en">
+
+In Light and Dark themes, also test the open panel, editing, and error states. On narrow viewports, labels wrap without dropping items; `wrapItems={false}` does not silently change.
+
+## Behavior
+
+### Navigation and collapsing
+
+- With up to three items, all items are shown. Above that, `wrapItems=true` shows the first item, the overflow trigger, and the current item; the panel keeps all intermediate items in their original order.
+- `wrapItems=false` shows all items directly. In HTML, `wrap-items` enables and `wrap-items="false"` disables collapsing.
+- Only items with `href` are links and have hover styling (`overlay-hover` background, no underline). Items without `href` are context text, including inside the panel and on the current item, without hover styling so they do not imply clickability, and do not emit navigation. A current item with `href` remains a native link.
+- Editing is a separate, optional action (`editable`): the current item label does not become an edit trigger.
+- Invalid JSON logs a console warning and renders the empty state: "Sem itens para exibir no Breadcrumb." in the default language.
+- Changes to `items` or `wrapItems` recalculate collapsing and remove stale panels.
+
+### Controlled editing and events
+
+| React | Custom element | When | `detail` |
+| --- | --- | --- | --- |
+| `onUaiBreadcrumbItemClick` | `uaiBreadcrumbItemClick` | Activating a visible or collapsed link | `{ label: string; href?: string }` |
+| `onUaiBreadcrumbItemEdit` | `uaiBreadcrumbItemEdit` | Confirming a valid new label | `{ index: number; oldValue: string; value: string }` |
+
+The click event does not include an index or DOM event. It is a notification, not a routing/cancellation API: do not call `preventDefault()` on it to implement SPA routing. `href` navigation remains native.
+
+The editor composes `UaiInput` and `UaiButton`: it receives focus on open, confirms via Enter or button, and cancels via Escape or button, restoring focus to the trigger when present. Blur neither saves nor cancels. Enter during IME composition does not confirm; Enter in the editor does not submit an outer form or include the draft in `FormData`.
+
+Validation uses `trim` only to reject empty values: whitespace in valid values is preserved. Confirming closes the editor and emits once without mutating `items` or persisting; an identical value closes without emitting. Changing `items` while editing cancels the draft. Persistence, failure feedback, and state updates belong to the consumer.
+
+These rules are the contract for `test/uai-breadcrumb.spec.tsx` (parsing, collapsing, events, and editing) and `test/uai-breadcrumb.e2e.ts` (keyboard, focus, panel, form, IME, and themes); run them to verify the implementation.
+
+### Language and labels
+
+`language: 'pt_BR' | 'en_US' | 'es_ES'` defaults to `pt_BR`. `labels?: Partial<UaiBreadcrumbLabels>` overrides only the provided keys; the rest follow `language`. Item labels in `items` are not translated.
+
+| Key | Purpose |
+| --- | --- |
+| `navigation` | Accessible name of the navigation landmark |
+| `hiddenItems` | Name of the intermediate items trigger |
+| `edit` / `input` | Name of the edit action and the input field |
+| `confirm` / `cancel` | Names of the confirm and cancel actions |
+| `required` | Message shown when confirming an empty value |
+| `empty` | Empty state text |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Em Light e Dark, teste também painel aberto, edição e erro. Com viewport estreita, textos quebram linha sem perder itens; `wrapItems={false}` não muda silenciosamente.
 
@@ -98,7 +262,96 @@ Essas regras são o contrato dos testes `test/uai-breadcrumb.spec.tsx` (parsing,
 | `required` | Mensagem ao confirmar vazio |
 | `empty` | Texto do estado vazio |
 
+</Localized>
+
+<Localized locale="es">
+
+En Light y Dark, prueba también el panel abierto, la edición y el error. En viewports estrechos, los textos hacen salto de línea sin perder elementos; `wrapItems={false}` no cambia silenciosamente.
+
+## Comportamiento
+
+### Navegación y colapsado
+
+- Con hasta tres elementos, se muestran todos. Por encima de eso, `wrapItems=true` muestra el primero, el disparador y el actual; el panel mantiene todos los intermedios en su orden original.
+- `wrapItems=false` muestra todos directamente. En HTML, `wrap-items` habilita y `wrap-items="false"` deshabilita el colapsado.
+- Solo los elementos con `href` son enlaces y tienen hover (fondo `overlay-hover`, sin subrayado). Un elemento sin `href` es texto de contexto, incluso en el panel y en el actual, sin hover para no simular clic, y no emite navegación. El actual con `href` sigue siendo un enlace nativo.
+- Editar es una acción separada y opcional (`editable`): la etiqueta del elemento actual no se convierte en disparador de edición.
+- Un JSON inválido advierte en consola y muestra el estado vacío: "Sem itens para exibir no Breadcrumb." en el idioma predeterminado.
+- Los cambios en `items` o `wrapItems` recalculan el colapsado y eliminan paneles obsoletos.
+
+### Edición controlada y eventos
+
+| React | Custom element | Cuándo | `detail` |
+| --- | --- | --- | --- |
+| `onUaiBreadcrumbItemClick` | `uaiBreadcrumbItemClick` | Al activar un enlace visible o colapsado | `{ label: string; href?: string }` |
+| `onUaiBreadcrumbItemEdit` | `uaiBreadcrumbItemEdit` | Al confirmar una nueva etiqueta válida | `{ index: number; oldValue: string; value: string }` |
+
+El clic no incluye índice ni evento DOM. Es una notificación, no una API de enrutamiento/cancelación: no uses `preventDefault()` en ella para implementar SPA. La navegación por `href` sigue siendo nativa.
+
+El editor compone `UaiInput` y `UaiButton`: recibe foco al abrirse, confirma con Enter o botón y cancela con Escape o botón, restaurando el foco al disparador cuando existe. Blur no guarda ni cancela. Enter durante composición IME no confirma; Enter en el editor no envía un formulario externo ni incluye el borrador en `FormData`.
+
+La validación usa `trim` solo para rechazar valores vacíos: los espacios en valores válidos se preservan. Confirmar cierra el editor y emite una vez, sin mutar `items` ni persistir; un valor idéntico cierra sin emitir evento. Cambiar `items` durante la edición cancela el borrador. La persistencia, retroalimentación de fallos y actualización del estado pertenecen al consumidor.
+
+Estas reglas son el contrato de las pruebas `test/uai-breadcrumb.spec.tsx` (parsing, colapsado, eventos y edición) y `test/uai-breadcrumb.e2e.ts` (teclado, foco, panel, formulario, IME y temas); ejecútalas para verificar la implementación.
+
+### Idioma y textos
+
+`language: 'pt_BR' | 'en_US' | 'es_ES'` tiene `pt_BR` como predeterminado. `labels?: Partial<UaiBreadcrumbLabels>` sobrescribe solo las claves proporcionadas; el resto sigue el idioma. Las etiquetas de `items` no se traducen.
+
+| Clave | Finalidad |
+| --- | --- |
+| `navigation` | Nombre accesible de la navegación |
+| `hiddenItems` | Nombre del disparador de elementos intermedios |
+| `edit` / `input` | Nombre de la acción de editar y del campo |
+| `confirm` / `cancel` | Nombres de las acciones de confirmar y cancelar |
+| `required` | Mensaje al confirmar un valor vacío |
+| `empty` | Texto del estado vacío |
+
+</Localized>
+
 <Canvas of={UaiBreadcrumbStories.Localization} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- Named navigation landmark, ordered list, and `aria-current="page"` only on the last item; decorative separators are excluded from the accessible name.
+- Standalone does not introduce a heading by default. `currentHeadingLevel?: 1 | 2 | 3 | 4 | 5 | 6` sets `role="heading"` and `aria-level` on the current item text, never on the entire navigation. Secondary page headers pass `1`.
+- Native links use Tab/Enter; buttons use Tab/Enter/Space. The panel is a list of links/text, not an ARIA menu; arrow-key navigation is not required.
+- The panel closes on Escape or outside click and restores focus via `UaiOverlay`. Input and buttons have localizable accessible names.
+- Visible focus uses `border/ring`; errors are associated with the input. Reduced motion disables transitions.
+
+### Tokens
+
+| Part | Tokens / composition |
+| --- | --- |
+| Text | `UaiTypo body-base`, `content-primary`, `content-secondary` |
+| Spacing and shape | `spacing-xs`, `spacing-md`, `radius-lg` |
+| Panel and hover | `surface-paper`, `border-default`, `border-width-default`, `overlay-hover` |
+| Focus and motion | `border-ring`, `duration-fast`, `easing-standard` |
+| Editor and icon | `UaiInput`/`UaiButton` short, `control-height-short`, `UaiIcon` x-small |
+
+Use public props; do not override parts, internal styles, or access the Shadow DOM.
+
+## Migration from `bds-breadcrumb`
+
+| Legacy | UAI |
+| --- | --- |
+| `BdsBreadcrumb` / `bds-breadcrumb` | `UaiBreadcrumb` / `uai-breadcrumb` |
+| `items`, `wrapItems` | Same formats, defaults, and collapsing rule |
+| Click event documented but not emitted by legacy | `uaiBreadcrumbItemClick` is the approved, emitted extension |
+| No public editing/localization | Additive `editable`, `language`, `labels`, `currentHeadingLevel`, `uaiBreadcrumbItemEdit` |
+| Legacy controls and typography | UAI controls and theme-aware tokens |
+
+No inherited prop is removed; there are no deprecated props in this API. There are no new public slots or methods for driving editing.
+
+### Design and copy origin
+
+Delegated visual adaptation, not proven parity with UAI Core. There is no suitable UAI Core target for this page breadcrumb; Code Connect remains pending, with no invented mapping. The Content UAI MCP source was unavailable: examples do not claim official content validation.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
@@ -135,3 +388,45 @@ Nenhuma prop herdada é removida; não há prop deprecated nesta API. Não há s
 ### Design e origem dos textos
 
 Adaptação visual delegada, não paridade comprovada com UAI Core. Não existe alvo UAI Core adequado para este breadcrumb de página; Code Connect fica pendente, sem mapeamento inventado. A fonte Content UAI MCP estava indisponível: os exemplos não alegam validação oficial de conteúdo.
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- Navegación nombrada, lista ordenada y `aria-current="page"` solo en el último elemento; los separadores decorativos no entran en el nombre accesible.
+- De forma independiente no introduce un encabezado por defecto. `currentHeadingLevel?: 1 | 2 | 3 | 4 | 5 | 6` define `role="heading"` y `aria-level` en el texto actual, nunca en toda la navegación. El encabezado secundario pasa `1`.
+- Los enlaces nativos usan Tab/Enter; los botones usan Tab/Enter/Espacio. El panel es una lista de enlaces/texto, no un menú ARIA; no requiere navegación con flechas.
+- El panel se cierra con Escape o clic fuera y restaura el foco mediante `UaiOverlay`. El campo y los botones tienen nombres accesibles localizables.
+- El foco visible usa `border/ring`; el error está asociado al campo. El movimiento reducido desactiva las transiciones.
+
+### Tokens
+
+| Parte | Tokens / composición |
+| --- | --- |
+| Texto | `UaiTypo body-base`, `content-primary`, `content-secondary` |
+| Espacios y forma | `spacing-xs`, `spacing-md`, `radius-lg` |
+| Panel y hover | `surface-paper`, `border-default`, `border-width-default`, `overlay-hover` |
+| Foco y movimiento | `border-ring`, `duration-fast`, `easing-standard` |
+| Editor e ícono | `UaiInput`/`UaiButton` short, `control-height-short`, `UaiIcon` x-small |
+
+Usa props públicas; no sobrescribas parts ni estilos internos ni accedas al Shadow DOM.
+
+## Migración desde `bds-breadcrumb`
+
+| Legado | UAI |
+| --- | --- |
+| `BdsBreadcrumb` / `bds-breadcrumb` | `UaiBreadcrumb` / `uai-breadcrumb` |
+| `items`, `wrapItems` | Mismos formatos, valores predeterminados y regla de colapsado |
+| Evento de clic documentado pero no emitido por el legado | `uaiBreadcrumbItemClick` es la extensión aprobada y emitida |
+| Sin edición/localización pública | `editable`, `language`, `labels`, `currentHeadingLevel`, `uaiBreadcrumbItemEdit` aditivos |
+| Controles y tipografía legados | Controles UAI y tokens por tema |
+
+No se elimina ninguna prop heredada; no hay props deprecadas en esta API. No hay nuevos slots ni métodos públicos para controlar la edición.
+
+### Diseño y origen de los textos
+
+Adaptación visual delegada, no paridad comprobada con UAI Core. No existe un equivalente adecuado en UAI Core para este breadcrumb de página; Code Connect queda pendiente, sin mapeo inventado. La fuente Content UAI MCP no estaba disponible: los ejemplos no afirman contar con validación oficial de contenido.
+
+</Localized>

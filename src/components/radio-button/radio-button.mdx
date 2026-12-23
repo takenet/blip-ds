@@ -1,18 +1,59 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import * as RadioGroupStories from './radio-button.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
 
 # Radio Group
 
+<Localized locale="en">
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=621-12363&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets Form](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-form--vis%C3%A3o-geral)
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 [Design e Acessibilidade](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=621-12363&t=TyXNmrAZbhl7DmWw-1)
 &nbsp;|&nbsp;
 [Snippets Form](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-form--vis%C3%A3o-geral)
 
+</Localized>
+
+<Localized locale="es">
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=621-12363&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets Form](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-form--vis%C3%A3o-geral)
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Overview
+
+The Radio Group component allows users to select one option from a set.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão Geral
 
 O componente Radio Group permite que os usuários selecionem uma opção de um conjunto.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+El componente Radio Group permite a los usuarios seleccionar una opción de un conjunto.
+
+</Localized>
 
 <Canvas of={RadioGroupStories.Properties}></Canvas>
 
@@ -20,15 +61,59 @@ O componente Radio Group permite que os usuários selecionem uma opção de um c
 
 <br></br>
 
+<Localized locale="en">
+
+The following properties are shared by the Radio Group component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As propriedades a seguir são compartilhadas pelo componente Radio Group.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por el componente Radio Group.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Events
+
+Some examples of Radio Group events.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Events</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsRadioGroupChange</td>
+      <td>Triggers the event when the selected option changes</td>
+      <td>Promise&lt;HTMLInputElement&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de eventos do Radio Group.
+
 <table border="1">
   <thead>
     <tr>
@@ -43,19 +128,80 @@ Alguns exemplos de eventos do Radio Group.
       <td>Dispara o evento quando a opção selecionada muda</td>
       <td>Promise&lt;HTMLInputElement&gt;</td>
     </tr>
-    
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos de Radio Group.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Eventos</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsRadioGroupChange</td>
+      <td>Dispara el evento cuando cambia la opción seleccionada</td>
+      <td>Promise&lt;HTMLInputElement&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
 
 <Source of={RadioGroupStories.Events} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando no React
 
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
+
 <Source of={RadioGroupStories.FrameworkReact} />
+
+<Localized locale="en">
+
+## Migration to UAI
+
+`bds-radio` and `bds-radio-group` remain available for compatibility, but are deprecated for new developments. Prefer [`uai-radio`](../uai-radio/uai-radio.mdx) and `uai-radio-group`, which provide an accessible name, keyboard navigation, and native form integration.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Migração para UAI
 
 `bds-radio` e `bds-radio-group` continuam disponíveis para compatibilidade, mas são deprecated para novos desenvolvimentos. Prefira [`uai-radio`](../uai-radio/uai-radio.mdx) e `uai-radio-group`, que oferecem nome acessível, navegação por teclado e integração com formulários nativos.
+
+</Localized>
+
+<Localized locale="es">
+
+## Migración a UAI
+
+`bds-radio` y `bds-radio-group` siguen disponibles por compatibilidad, pero están obsoletos para nuevos desarrollos. Prefiere [`uai-radio`](../uai-radio/uai-radio.mdx) y `uai-radio-group`, que ofrecen nombre accesible, navegación por teclado e integración con formularios nativos.
+
+</Localized>

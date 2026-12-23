@@ -1,7 +1,22 @@
 import { Canvas, Meta, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as ImageStories from './image.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 # Image
+
+<Localized locale="en">
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=22042-86&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+
+## Structure
+
+**Image** allows users to render image media in code.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 [Design e Acessibilidade](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=22042-86&t=TyXNmrAZbhl7DmWw-1)
 
@@ -11,15 +26,64 @@ import * as ImageStories from './image.stories';
 
 O **Image** permite que os usuários renderizem mídias de imagem com código.
 
+</Localized>
+
+<Localized locale="es">
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=22042-86&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+
+## Estructura
+
+**Image** permite a los usuarios renderizar medios de imagen mediante código.
+
+</Localized>
+
 <Canvas of={ImageStories.Properties}></Canvas>
 
 <Meta isTemplate />
 
+<Localized locale="en">
+
+The following properties are shared by **Image**.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As seguintes propriedades são compartilhadas pelo **Image**.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por **Image**.
+
+</Localized>
 
 <Controls />
 
 <br></br>
+
+<Localized locale="en">
+
+## Fallback
+
+### Broken image
+
+If the image link is broken, an illustration representing this fallback will be rendered.
+
+### Image not found
+
+If the property is not provided or receives an empty value, an illustration representing this fallback will be rendered.
+
+<br></br>
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Fallback
 
@@ -33,5 +97,24 @@ Caso a propriedade não seja preenchida ou receba vazio, uma ilustração para r
 
 <br></br>
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Fallback
+
+### Imagen rota
+
+Si el enlace de la imagen está roto, se renderizará una ilustración para representar este fallback.
+
+### Imagen no encontrada
+
+Si la propiedad no se completa o recibe un valor vacío, se renderizará una ilustración para representar este fallback.
+
+<br></br>
+## Usando en React
+
+</Localized>
 
 <Source of={ImageStories.FrameworkReact} />

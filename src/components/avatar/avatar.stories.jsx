@@ -21,23 +21,23 @@ export const Properties = (args) => {
 Properties.argTypes = {
   name: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Defina o nome do usuário.',
+    description: 'Set the user name.',
     control: 'text',
   },
   thumbnail: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Defina o link ou caminho da imagem.',
+    description: 'Set the image URL or path.',
     control: 'text',
   },
   size: {
     table: {
       defaultValue: { summary: 'standard' },
     },
-    description: 'Defina o tamanho dos avatares.',
+    description: 'Set the size of the avatar.',
     options: ['micro' ,'extra-small' , 'small' , 'standard' , 'large', 'extra-large' ],
     control: 'select',
   },
@@ -45,7 +45,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'colorLetter' },
     },
-    description: 'Defina a cor de fundo do avatar.',
+    description: 'Set the avatar background color.',
     options: ['colorLetter', 'system', 'success', 'warning', 'error', 'info', 'surface' ],
     control: 'select',
   },
@@ -53,14 +53,14 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Defina se o avatar será clicável.',
+    description: 'Set whether the avatar is clickable.',
     control: 'boolean',
   },
   openUpload: {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Defina se o clique de upload abrirá o seletor de arquivos.',
+    description: 'Set whether clicking upload opens the file picker.',
     control: 'boolean',
   },
 }

@@ -1,8 +1,21 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import * as TooltipStories from './tooltip.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
 
 # Tooltip
+
+<Localized locale="en">
+
+> **UAI Migration:** use `uai-tooltip` in new developments. The legacy component remains available with no runtime changes. See [Components/Overlays/Tooltip](?path=/docs/uai-components-tooltip--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=781-8938&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Template Sidebar + Content](https://takenet.github.io/blip-ds/?path=/docs/templates-portal-sidebar-content--vis%C3%A3o-geral)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Migração UAI:** use `uai-tooltip` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Overlays/Tooltip](?path=/docs/uai-components-tooltip--visão-geral).
 
@@ -10,11 +23,43 @@ import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source 
 &nbsp;|&nbsp;
 [Template Sidebar + Content](https://takenet.github.io/blip-ds/?path=/docs/templates-portal-sidebar-content--vis%C3%A3o-geral)
 
+</Localized>
+
+<Localized locale="es">
+
+> **Migración UAI:** usa `uai-tooltip` en nuevos desarrollos. El componente heredado sigue disponible sin cambios en tiempo de ejecución. Consulta [Components/Overlays/Tooltip](?path=/docs/uai-components-tooltip--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=781-8938&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Template Sidebar + Content](https://takenet.github.io/blip-ds/?path=/docs/templates-portal-sidebar-content--vis%C3%A3o-geral)
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Overview
+
+The Tooltip component allows displaying additional information when the user hovers over an element.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão Geral
 
 O componente Tooltip permite exibir informações adicionais quando o usuário passa o cursor sobre um elemento.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+El componente Tooltip permite mostrar información adicional cuando el usuario pasa el cursor sobre un elemento.
+
+</Localized>
 
 <Canvas of={TooltipStories.Properties}></Canvas>
 
@@ -22,15 +67,61 @@ O componente Tooltip permite exibir informações adicionais quando o usuário p
 
 <br></br>
 
+<Localized locale="en">
+
+The following properties are shared by the Tooltip component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As propriedades a seguir são compartilhadas pelo componente Tooltip.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por el componente Tooltip.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Methods
+
+Some examples of methods available on the Tooltip component.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+      <th>Return</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>visible()</td>
+      <td>Can be used to make the tooltip visible or hidden.</td>
+      <td>Returns</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Métodos
 
 Alguns exemplos de métodos disponíveis no componente Tooltip.
+
 <table border="1">
   <thead>
     <tr>
@@ -50,11 +141,55 @@ Alguns exemplos de métodos disponíveis no componente Tooltip.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Métodos
+
+Algunos ejemplos de métodos disponibles en el componente Tooltip.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Descripción</th>
+      <th>Retorno</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>visible()</td>
+      <td>Se puede utilizar para mostrar u ocultar el tooltip.</td>
+      <td>Devuelve</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
 
 <Source of={TooltipStories.Methods} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando no React
+
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
 
 <Source of={TooltipStories.FrameworkReact} />

@@ -1,8 +1,21 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import * as PaperStories from './paper.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
 
-# Papel
+# Paper
+
+<Localized locale="en">
+
+> **Deprecated:** use `<uai-paper>` in new UAI interfaces. `bds-paper` remains available; the new component uses `--uai-*` tokens.
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=756-8771&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Template Sidebar + Content](https://takenet.github.io/blip-ds/?path=/docs/templates-portal-sidebar-content--vis%C3%A3o-geral)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Deprecado:** use `<uai-paper>` em novas interfaces UAI. O `bds-paper` continua disponível; o novo componente usa tokens `--uai-*`.
 
@@ -10,11 +23,43 @@ import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source 
 &nbsp;|&nbsp;
 [Template Sidebar + Content](https://takenet.github.io/blip-ds/?path=/docs/templates-portal-sidebar-content--vis%C3%A3o-geral)
 
+</Localized>
+
+<Localized locale="es">
+
+> **Obsoleto:** usa `<uai-paper>` en nuevas interfaces UAI. `bds-paper` sigue disponible; el nuevo componente utiliza tokens `--uai-*`.
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=756-8771&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Template Sidebar + Content](https://takenet.github.io/blip-ds/?path=/docs/templates-portal-sidebar-content--vis%C3%A3o-geral)
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Overview
+
+The Paper component allows rendering surfaces for organizing content.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão Geral
 
 O componente Papel permite renderizar superfícies para organização de conteúdo.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+El componente Paper permite renderizar superficies para organizar contenido.
+
+</Localized>
 
 <Canvas of={PaperStories.Properties}></Canvas>
 
@@ -22,12 +67,44 @@ O componente Papel permite renderizar superfícies para organização de conteú
 
 <br></br>
 
+<Localized locale="en">
+
+The following properties are shared by the Paper component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As propriedades a seguir são compartilhadas pelo componente Papel.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por el componente Paper.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando no React
+
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
 
 <Source of={PaperStories.FrameworkReact} />

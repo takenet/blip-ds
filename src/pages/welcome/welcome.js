@@ -1,6 +1,33 @@
 import React, { useState, useEffect } from 'react';
-import bg from './welcome-bg.jpg';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import './welcome.css';
+
+const messages = {
+  en: {
+    smart: 'Being Blip means being smart!',
+    sleep: 'You went to sleep',
+    service: "Your customer service didn't!",
+    conversations: 'where conversations',
+    results: 'drive results',
+    npm: 'View on NPM',
+  },
+  'pt-BR': {
+    smart: 'Inteligente é ser Blip!',
+    sleep: 'Você foi dormir',
+    service: 'Seu atendimento não!',
+    conversations: 'onde as conversas',
+    results: 'geram resultados',
+    npm: 'Ver no NPM',
+  },
+  es: {
+    smart: '¡Ser Blip es ser inteligente!',
+    sleep: 'Te fuiste a dormir',
+    service: '¡Tu atención no!',
+    conversations: 'donde las conversaciones',
+    results: 'generan resultados',
+    npm: 'Ver en NPM',
+  },
+};
 
 const PACKAGES_CONFIG = [
   { name: 'blip-ds', preferredTag: 'rc' },
@@ -77,6 +104,8 @@ const formatVersionLabel = (version) => {
 };
 
 export const Welcome = () => {
+  const locale = useStorybookLocale();
+  const text = (key) => translate(messages, key, locale);
   const [packages, setPackages] = useState({
     'blip-ds': '',
     'blip-tokens': '',
@@ -135,12 +164,7 @@ export const Welcome = () => {
   }, []);
 
   return (
-    <div
-      className="welcome__container"
-      style={{
-        backgroundImage: `url(${bg}), radial-gradient(circle at 92% 18%, #a6dbff 0%, #3799ff 38%, #0a68ef 82%, #0657d8 100%)`,
-      }}
-    >
+    <div className="welcome__container" lang={locale}>
       {/* Animated Background Pulse Shapes + Aligned AI Message Cards */}
       <div className="welcome__pulse-layer" aria-hidden="true">
         <div className="welcome__pulse-stage">
@@ -185,7 +209,7 @@ export const Welcome = () => {
                 <AiSparkleIcon />
               </div>
               <div className="welcome__card-bubble">
-                Inteligente é ser Blip!
+                {text('smart')}
               </div>
             </div>
             <div className="welcome__card welcome__card--top">
@@ -193,9 +217,9 @@ export const Welcome = () => {
                 <AiSparkleIcon />
               </div>
               <div className="welcome__card-bubble">
-                Você foi dormir
+                {text('sleep')}
                 <br />
-                Seu atendimento não!
+                {text('service')}
               </div>
             </div>
             <div className="welcome__card welcome__card--bottom">
@@ -203,9 +227,9 @@ export const Welcome = () => {
                 <AiSparkleIcon />
               </div>
               <div className="welcome__card-bubble">
-                where conversations
+                {text('conversations')}
                 <br />
-                drive results
+                {text('results')}
               </div>
             </div>
           </div>
@@ -252,7 +276,7 @@ export const Welcome = () => {
                     <h2 className="welcome__package-name">{name}</h2>
                     {version && <span className="welcome__package-version">{formatVersionLabel(version)}</span>}
                   </div>
-                  <span className="welcome__package-link">Ver no NPM</span>
+                  <span className="welcome__package-link">{text('npm')}</span>
                 </a>
               );
             })}

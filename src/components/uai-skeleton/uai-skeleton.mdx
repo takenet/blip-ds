@@ -1,9 +1,22 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as SkeletonStories from './uai-skeleton.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Skeleton
+
+<Localized locale="en">
+
+## Overview
+
+Placeholder shape that reserves space for content while it loads. Use one per element, sized to match the final content. For a wait with no layout to anticipate, use a loading indicator.
+
+In React, import `UaiSkeleton` and `UaiThemeProvider` from `blip-ds-react/dist/components`. As a custom element: `<uai-skeleton shape="circle" width="var(--uai-sizing-2xl)" height="var(--uai-sizing-2xl)"></uai-skeleton>`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
@@ -11,22 +24,118 @@ Forma de espera que ocupa o lugar do conteúdo enquanto ele carrega. Use uma por
 
 No React, importe `UaiSkeleton` e `UaiThemeProvider` de `blip-ds-react/dist/components`. Como custom element: `<uai-skeleton shape="circle" width="var(--uai-sizing-2xl)" height="var(--uai-sizing-2xl)"></uai-skeleton>`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Visión general
+
+Forma de espera que ocupa el lugar del contenido mientras carga. Usa una por elemento, con el tamaño del contenido final. Para una espera sin diseño que anticipar, usa un indicador de carga.
+
+En React, importa `UaiSkeleton` y `UaiThemeProvider` desde `blip-ds-react/dist/components`. Como custom element: `<uai-skeleton shape="circle" width="var(--uai-sizing-2xl)" height="var(--uai-sizing-2xl)"></uai-skeleton>`.
+
+</Localized>
+
 ## Playground
 
 <Canvas of={SkeletonStories.Playground} />
 <Controls of={SkeletonStories.Playground} />
 
+<Localized locale="en">
+
+## How to use
+
+Group skeletons inside a container with `role="status"`, `aria-busy="true"`, and an `aria-label` describing what is loading. Remove the container when the content arrives.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
 
 Agrupe os skeletons num contêiner com `role="status"`, `aria-busy="true"` e `aria-label` descrevendo o que carrega. Remova o contêiner quando o conteúdo chegar.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Agrupa los skeletons dentro de un contenedor con `role="status"`, `aria-busy="true"` y un `aria-label` que describa qué está cargando. Elimina el contenedor cuando llegue el contenido.
+
+</Localized>
+
 <Canvas of={SkeletonStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+## States
+
+`shape` defines the radius: `square` uses `radius/md` and `circle` uses `radius/full`. `width` and `height` accept any CSS value and are applied inline. The minimum size is `sizing/2xs` on both axes.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estados
 
 `shape` define o raio: `square` usa `radius/md` e `circle` usa `radius/full`. `width` e `height` aceitam qualquer valor CSS e são aplicados inline. O tamanho mínimo é `sizing/2xs` nos dois eixos.
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+`shape` define el radio: `square` usa `radius/md` y `circle` usa `radius/full`. `width` y `height` aceptan cualquier valor CSS y se aplican en línea. El tamaño mínimo es `sizing/2xs` en ambos ejes.
+
+</Localized>
+
 <Canvas of={SkeletonStories.Shapes} />
+
+<Localized locale="en">
+
+## Behavior
+
+| Rule | Coverage |
+| --- | --- |
+| Defaults `square`, width `100%`, and `bds-skeleton` height; inline `width` and `height` | `uai-skeleton.spec.ts` |
+| Unknown shape falls back to `square` | `uai-skeleton.spec.ts` |
+| Shimmer in a 2.5 s cycle, `ease-out`, infinite, with sweep in the first 20% | `uai-skeleton.e2e.ts` |
+| `prefers-reduced-motion: reduce` removes the shimmer and leaves the shape static | `uai-skeleton.e2e.ts` |
+| Radius per shape and minimum size | `uai-skeleton.e2e.ts` |
+
+The shimmer preserves the `bds-skeleton` timing. There is no 2.5 s UAI token (`duration/loop` is 800 ms), so the cycle is written once in SCSS as a multiple of `duration/loop`.
+
+## Accessibility
+
+The host has `aria-hidden="true"`: the shape is decorative and does not receive focus. Loading state is announced by the container with `role="status"` and `aria-busy="true"`. The shape does not rely on color to exist: under `forced-colors` it receives a border.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Surface | `surface/contrast`, `radius/md`, `radius/full`, `sizing/2xs` |
+| Shimmer | `overlay/hover`, `duration/loop` |
+
+## Migration from `bds-skeleton`
+
+| `bds-skeleton` | `uai-skeleton` |
+| --- | --- |
+| `shape`, `width`, `height`, `data-test` | identical, with the same defaults |
+| `content-default` color at 16% | `surface/contrast` |
+| white shimmer with `mix-blend overlay` | `overlay/hover` band |
+| no ARIA, no `prefers-reduced-motion` | `aria-hidden` on host; shimmer removed with `reduce` |
+
+No events, methods, or slots, just like `bds-skeleton`.
+
+## Design
+
+[UaiSkeleton in UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4748-32).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -65,3 +174,47 @@ Sem eventos, métodos nem slots, como no `bds-skeleton`.
 ## Design
 
 [UaiSkeleton no UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4748-32).
+
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+| Regla | Cobertura |
+| --- | --- |
+| Valores por defecto `square`, ancho `100%` y altura de `bds-skeleton`; `width` y `height` en línea | `uai-skeleton.spec.ts` |
+| Una forma desconocida se convierte en `square` | `uai-skeleton.spec.ts` |
+| Brillo en ciclo de 2,5 s, `ease-out`, infinito, con el barrido en el primer 20% | `uai-skeleton.e2e.ts` |
+| `prefers-reduced-motion: reduce` elimina el brillo y deja la forma estática | `uai-skeleton.e2e.ts` |
+| Radio por forma y tamaño mínimo | `uai-skeleton.e2e.ts` |
+
+El brillo mantiene la duración de `bds-skeleton`. No existe un token UAI de 2,5 s (`duration/loop` es de 800 ms), por lo que el ciclo se define una sola vez en SCSS como múltiplo de `duration/loop`.
+
+## Accesibilidad
+
+El host tiene `aria-hidden="true"`: la forma es decorativa y no recibe foco. El estado de carga es anunciado por el contenedor con `role="status"` y `aria-busy="true"`. La forma no depende del color para existir: con `forced-colors` recibe un borde.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Superficie | `surface/contrast`, `radius/md`, `radius/full`, `sizing/2xs` |
+| Brillo | `overlay/hover`, `duration/loop` |
+
+## Migración desde `bds-skeleton`
+
+| `bds-skeleton` | `uai-skeleton` |
+| --- | --- |
+| `shape`, `width`, `height`, `data-test` | iguales, con los mismos valores por defecto |
+| color `content-default` al 16% | `surface/contrast` |
+| brillo blanco en `mix-blend overlay` | franja `overlay/hover` |
+| sin ARIA, sin `prefers-reduced-motion` | `aria-hidden` en el host; brillo eliminado con `reduce` |
+
+Sin eventos, métodos ni slots, igual que en `bds-skeleton`.
+
+## Diseño
+
+[UaiSkeleton en UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4748-32).
+
+</Localized>

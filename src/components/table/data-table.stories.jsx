@@ -27,8 +27,8 @@ export const Properties = (args) => {
 
 Properties.args = {
   sorting: 'true',
-  column: '[{"heading": "ID", "value": "id"},{"heading": "Name", "value": "name"},{"heading": "Data do primeiro ticket atendido", "value": "data"},{"heading": "Status", "value": "status"}]',
-  options: '[{ "id": "1", "name": "Michael Scott", "avatar":"", "data": "01/01/2022", "status": "ativo" },{ "id": "2", "name" : "Dwight Schrute", "data": "01/01/2022", "status": "ativo" },{ "id": "3", "name" : "Jim Halpert", "avatar":"", "data": "01/01/2022", "status": "ativo" },{ "id": "4", "name" : "Pam Beesly", "avatar":"", "data": "01/01/2022", "status": "inativo"},{ "id": "5", "name" : "Ryan Howard", "avatar":"", "data": "01/01/2022", "status": "inativo" },{ "id": "6", "name" : "Andy Bernard", "avatar":"", "data": "01/01/2022", "status": "ativo"}]',
+  column: '[{"heading": "ID", "value": "id"},{"heading": "Name", "value": "name"},{"heading": "First ticket date", "value": "data"},{"heading": "Status", "value": "status"}]',
+  options: '[{ "id": "1", "name": "Michael Scott", "avatar":"", "data": "01/01/2022", "status": "active" },{ "id": "2", "name" : "Dwight Schrute", "data": "01/01/2022", "status": "active" },{ "id": "3", "name" : "Jim Halpert", "avatar":"", "data": "01/01/2022", "status": "active" },{ "id": "4", "name" : "Pam Beesly", "avatar":"", "data": "01/01/2022", "status": "inactive"},{ "id": "5", "name" : "Ryan Howard", "avatar":"", "data": "01/01/2022", "status": "inactive" },{ "id": "6", "name" : "Andy Bernard", "avatar":"", "data": "01/01/2022", "status": "active"}]',
 };
 
 export const FrameworkReact = () => {

@@ -1,6 +1,19 @@
 import { useEffect } from 'react';
 import { BdsButton, BdsButtonGroup } from '../../../blip-ds-react/dist/components';
 import DocumentationTemplate from './button-group.mdx';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    activateSecond: 'Activate second button',
+  },
+  'pt-BR': {
+    activateSecond: 'Ativar o segundo botão',
+  },
+  es: {
+    activateSecond: 'Activar el segundo botón',
+  },
+};
 
 export default {
   title: 'BDS Components/[deprecated] Button Group',
@@ -29,7 +42,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'medium' },
     },
-    description: 'Define a altura dos botões no grupo.',
+    description: 'Set the height of the buttons in the group.',
     options: ['medium', 'large'],
     control: { type: 'select' },
   },
@@ -37,7 +50,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'primary' },
     },
-    description: 'Define a cor dos botões no grupo.',
+    description: 'Set the color of the buttons in the group.',
     options: ['primary', 'content', 'positive', 'negative'],
     control: { type: 'select' },
   },
@@ -45,7 +58,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'column' },
     },
-    description: 'Define a direção em que os botões são dispostos.',
+    description: 'Set the direction in which the buttons are laid out.',
     options: ['row', 'column'],
     control: { type: 'select' },
   },
@@ -53,7 +66,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: false },
     },
-    description: 'Permite a seleção de múltiplos botões ao mesmo tempo.',
+    description: 'Allow selecting multiple buttons at the same time.',
     control: { type: 'boolean' },
   },
 };
@@ -66,6 +79,8 @@ Properties.args = {
 };
 
 export const Methods = () => {
+  const locale = useStorybookLocale();
+
   useEffect(() => {
     const buttonGroup = document.getElementById('button-group');
     const activateButton = document.getElementById('activate-button');
@@ -83,7 +98,7 @@ export const Methods = () => {
 
   return (
     <bds-grid direction="column" align="center" gap="2">
-      <bds-button id="activate-button" variant="primary">Ativar o segundo botão</bds-button>
+      <bds-button id="activate-button" variant="primary">{translate(COPY, 'activateSecond', locale)}</bds-button>
       <bds-button-group id="button-group">
         <bds-button icon-left="builder-publish-bot" id="bot-builder-publish"></bds-button>
         <bds-button icon-left="search" id="bot-search"></bds-button>

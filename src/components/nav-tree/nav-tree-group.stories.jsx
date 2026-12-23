@@ -1,6 +1,22 @@
 import React, { useEffect } from 'react';
 import DocumentationTemplate from './nav-tree-group.mdx';
 import { BdsNavTree, BdsNavTreeGroup, BdsNavTreeItem } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    title: 'Title',
+    shortDescription: 'Short description',
+  },
+  'pt-BR': {
+    title: 'Título',
+    shortDescription: 'Breve Descrição',
+  },
+  es: {
+    title: 'Título',
+    shortDescription: 'Descripción breve',
+  },
+};
 
 export default {
   title: 'BDS Components/[deprecated] Nav Tree Group',
@@ -12,58 +28,61 @@ export default {
 };
 
 export const Properties = (args) => {
+  const locale = useStorybookLocale();
+  const title = translate(COPY, 'title', locale);
+  const shortDescription = translate(COPY, 'shortDescription', locale);
   return (
     <bds-nav-tree-group collapse={args.colapse}>
-      <bds-nav-tree id="nav-tree" icon="heart" text="Título" secondary-text="Breve Descrição">
-        <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-        <bds-nav-tree-item text="Título" secondary-text="Breve Descrição">
-          <bds-nav-tree-item icon="heart" text="Título" isOpen></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
+      <bds-nav-tree id="nav-tree" icon="heart" text={title} secondary-text={shortDescription}>
+        <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+        <bds-nav-tree-item text={title} secondary-text={shortDescription}>
+          <bds-nav-tree-item icon="heart" text={title} isOpen></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
         </bds-nav-tree-item>
-        <bds-nav-tree-item icon="heart" text="Título" secondary-text="Breve Descrição">
-          <bds-nav-tree-item text="Título"></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
-          <bds-nav-tree-item text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
-        </bds-nav-tree-item>
-      </bds-nav-tree>
-      <bds-nav-tree id="nav-tree" icon="heart" text="Título" secondary-text="Breve Descrição">
-        <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-        <bds-nav-tree-item text="Título" secondary-text="Breve Descrição">
-          <bds-nav-tree-item icon="heart" text="Título" isOpen></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-        </bds-nav-tree-item>
-        <bds-nav-tree-item icon="heart" text="Título" secondary-text="Breve Descrição">
-          <bds-nav-tree-item text="Título"></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
-          <bds-nav-tree-item text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
+        <bds-nav-tree-item icon="heart" text={title} secondary-text={shortDescription}>
+          <bds-nav-tree-item text={title}></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title} secondary-text={shortDescription}></bds-nav-tree-item>
+          <bds-nav-tree-item text={title} secondary-text={shortDescription}></bds-nav-tree-item>
         </bds-nav-tree-item>
       </bds-nav-tree>
-      <bds-nav-tree id="nav-tree" icon="heart" text="Título" secondary-text="Breve Descrição">
-        <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-        <bds-nav-tree-item text="Título" secondary-text="Breve Descrição">
-          <bds-nav-tree-item icon="heart" text="Título" isOpen></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
+      <bds-nav-tree id="nav-tree" icon="heart" text={title} secondary-text={shortDescription}>
+        <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+        <bds-nav-tree-item text={title} secondary-text={shortDescription}>
+          <bds-nav-tree-item icon="heart" text={title} isOpen></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
         </bds-nav-tree-item>
-        <bds-nav-tree-item icon="heart" text="Título" secondary-text="Breve Descrição">
-          <bds-nav-tree-item text="Título"></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
-          <bds-nav-tree-item text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
+        <bds-nav-tree-item icon="heart" text={title} secondary-text={shortDescription}>
+          <bds-nav-tree-item text={title}></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title} secondary-text={shortDescription}></bds-nav-tree-item>
+          <bds-nav-tree-item text={title} secondary-text={shortDescription}></bds-nav-tree-item>
         </bds-nav-tree-item>
       </bds-nav-tree>
-      <bds-nav-tree id="nav-tree" icon="heart" text="Título" secondary-text="Breve Descrição">
-        <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-        <bds-nav-tree-item text="Título" secondary-text="Breve Descrição">
-          <bds-nav-tree-item icon="heart" text="Título" isOpen></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
+      <bds-nav-tree id="nav-tree" icon="heart" text={title} secondary-text={shortDescription}>
+        <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+        <bds-nav-tree-item text={title} secondary-text={shortDescription}>
+          <bds-nav-tree-item icon="heart" text={title} isOpen></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
         </bds-nav-tree-item>
-        <bds-nav-tree-item icon="heart" text="Título" secondary-text="Breve Descrição">
-          <bds-nav-tree-item text="Título"></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
-          <bds-nav-tree-item text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
+        <bds-nav-tree-item icon="heart" text={title} secondary-text={shortDescription}>
+          <bds-nav-tree-item text={title}></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title} secondary-text={shortDescription}></bds-nav-tree-item>
+          <bds-nav-tree-item text={title} secondary-text={shortDescription}></bds-nav-tree-item>
+        </bds-nav-tree-item>
+      </bds-nav-tree>
+      <bds-nav-tree id="nav-tree" icon="heart" text={title} secondary-text={shortDescription}>
+        <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+        <bds-nav-tree-item text={title} secondary-text={shortDescription}>
+          <bds-nav-tree-item icon="heart" text={title} isOpen></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+        </bds-nav-tree-item>
+        <bds-nav-tree-item icon="heart" text={title} secondary-text={shortDescription}>
+          <bds-nav-tree-item text={title}></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title} secondary-text={shortDescription}></bds-nav-tree-item>
+          <bds-nav-tree-item text={title} secondary-text={shortDescription}></bds-nav-tree-item>
         </bds-nav-tree-item>
       </bds-nav-tree>
     </bds-nav-tree-group>
@@ -76,13 +95,16 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'single' },
     },
-    description: 'Selecione a regra de comportamento de abrir e fechar as opções.',
+    description: 'Select the expand and collapse behavior rule for the options.',
     control: 'select',
     options: ['single', 'multiple'],
   },
 };
 
 export const Methods = () => {
+  const locale = useStorybookLocale();
+  const title = translate(COPY, 'title', locale);
+  const shortDescription = translate(COPY, 'shortDescription', locale);
   const btOpenAll = async (id) => {
     const acc = document.getElementById(id);
     await acc.openAll();
@@ -100,25 +122,25 @@ export const Methods = () => {
         closeAll
       </bds-button>
       <bds-nav-tree-group id="nav-tree-group" collapse="multiple">
-        <bds-nav-tree id="nav-tree" icon="heart" text="Título" secondary-text="Breve Descrição">
-          <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-          <bds-nav-tree-item text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
+        <bds-nav-tree id="nav-tree" icon="heart" text={title} secondary-text={shortDescription}>
+          <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+          <bds-nav-tree-item text={title} secondary-text={shortDescription}></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title} secondary-text={shortDescription}></bds-nav-tree-item>
         </bds-nav-tree>
-        <bds-nav-tree id="nav-tree" icon="heart" text="Título" secondary-text="Breve Descrição">
-          <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-          <bds-nav-tree-item text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
+        <bds-nav-tree id="nav-tree" icon="heart" text={title} secondary-text={shortDescription}>
+          <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+          <bds-nav-tree-item text={title} secondary-text={shortDescription}></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title} secondary-text={shortDescription}></bds-nav-tree-item>
         </bds-nav-tree>
-        <bds-nav-tree id="nav-tree" icon="heart" text="Título" secondary-text="Breve Descrição">
-          <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-          <bds-nav-tree-item text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
+        <bds-nav-tree id="nav-tree" icon="heart" text={title} secondary-text={shortDescription}>
+          <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+          <bds-nav-tree-item text={title} secondary-text={shortDescription}></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title} secondary-text={shortDescription}></bds-nav-tree-item>
         </bds-nav-tree>
-        <bds-nav-tree id="nav-tree" icon="heart" text="Título" secondary-text="Breve Descrição">
-          <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-          <bds-nav-tree-item text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
-          <bds-nav-tree-item icon="heart" text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
+        <bds-nav-tree id="nav-tree" icon="heart" text={title} secondary-text={shortDescription}>
+          <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+          <bds-nav-tree-item text={title} secondary-text={shortDescription}></bds-nav-tree-item>
+          <bds-nav-tree-item icon="heart" text={title} secondary-text={shortDescription}></bds-nav-tree-item>
         </bds-nav-tree>
       </bds-nav-tree-group>
     </bds-grid>

@@ -1,18 +1,57 @@
 import React, { useState } from 'react';
 import DocumentationTemplate from './uai-filter-bar.mdx';
 import { UaiFilterBar } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 
-const SAMPLE_CATEGORIES = [
+const COPY = {
+  en: {
+    campaign: 'Campaign',
+    searchCampaign: 'Search campaign',
+    cartReactivation: 'Cart reactivation',
+    launch2026: '2026 Launch',
+    loyaltyCoupon: 'Loyalty coupon',
+    channel: 'Channel',
+    searchByCampaign: 'Search by campaign',
+    noActiveFilters: 'No active filters',
+  },
+  'pt-BR': {
+    campaign: 'Campanha',
+    searchCampaign: 'Buscar campanha',
+    cartReactivation: 'Reativação de carrinho',
+    launch2026: 'Lançamento 2026',
+    loyaltyCoupon: 'Cupom fidelização',
+    channel: 'Canal',
+    searchByCampaign: 'Buscar por campanha',
+    noActiveFilters: 'Sem filtros ativos',
+  },
+  es: {
+    campaign: 'Campaña',
+    searchCampaign: 'Buscar campaña',
+    cartReactivation: 'Reactivación de carrito',
+    launch2026: 'Lanzamiento 2026',
+    loyaltyCoupon: 'Cupón de fidelización',
+    channel: 'Canal',
+    searchByCampaign: 'Buscar por campaña',
+    noActiveFilters: 'Sin filtros activos',
+  },
+};
+
+const getCategories = (locale) => [
   {
-    id: 'campanha',
-    label: 'Campanha',
+    id: 'campaign',
+    label: translate(COPY, 'campaign', locale),
     search: true,
-    searchPlaceholder: 'Buscar campanha',
-    options: ['Black Friday Wpp', 'Reativação de carrinho', 'Lançamento 2026', 'Cupom fidelização'],
+    searchPlaceholder: translate(COPY, 'searchCampaign', locale),
+    options: [
+      'Black Friday Wpp',
+      translate(COPY, 'cartReactivation', locale),
+      translate(COPY, 'launch2026', locale),
+      translate(COPY, 'loyaltyCoupon', locale),
+    ],
   },
   {
-    id: 'canal',
-    label: 'Canal',
+    id: 'channel',
+    label: translate(COPY, 'channel', locale),
     options: ['WhatsApp', 'Instagram', 'Webchat'],
   },
 ];
@@ -28,16 +67,19 @@ export default {
   },
 };
 
-export const Playground = (args) => <UaiFilterBar {...args} categories={SAMPLE_CATEGORIES} />;
+export const Playground = (args) => {
+  const locale = useStorybookLocale();
+  return <UaiFilterBar {...args} categories={getCategories(locale)} />;
+};
 
 Playground.args = {
   selectedPeriod: '7d',
   searchValue: '',
-  searchPlaceholder: 'Buscar indicadores ou campanhas',
+  searchPlaceholder: 'Search metrics or campaigns',
   showPeriods: true,
   showSearch: true,
   showFilterButton: true,
-  language: 'pt_BR',
+  language: 'en_US',
 };
 
 Playground.argTypes = {
@@ -57,16 +99,17 @@ Playground.argTypes = {
 };
 
 export const Usage = () => {
+  const locale = useStorybookLocale();
   const [period, setPeriod] = useState('7d');
   const [search, setSearch] = useState('');
-  const [filters, setFilters] = useState({ canal: ['WhatsApp'] });
+  const [filters, setFilters] = useState({ channel: ['WhatsApp'] });
 
   return (
     <UaiFilterBar
       selectedPeriod={period}
       searchValue={search}
-      searchPlaceholder="Buscar por campanha"
-      categories={SAMPLE_CATEGORIES}
+      searchPlaceholder={translate(COPY, 'searchByCampaign', locale)}
+      categories={getCategories(locale)}
       appliedFilters={filters}
       onUaiPeriodChange={(ev) => setPeriod(ev.detail.id)}
       onUaiSearchChange={(ev) => setSearch(ev.detail.value)}
@@ -80,12 +123,12 @@ Usage.parameters = {
     source: {
       code: `const [period, setPeriod] = useState('7d');
 const [search, setSearch] = useState('');
-const [filters, setFilters] = useState({ canal: ['WhatsApp'] });
+const [filters, setFilters] = useState({ channel: ['WhatsApp'] });
 
 <UaiFilterBar
   selectedPeriod={period}
   searchValue={search}
-  searchPlaceholder="Buscar por campanha"
+  searchPlaceholder="Search by campaign"
   categories={categories}
   appliedFilters={filters}
   onUaiPeriodChange={(ev) => setPeriod(ev.detail.id)}
@@ -96,14 +139,25 @@ const [filters, setFilters] = useState({ canal: ['WhatsApp'] });
   },
 };
 
-export const States = () => (
-  <div style={{ display: 'grid', gap: 'var(--uai-spacing-md)', width: '100%' }}>
-    <UaiFilterBar selectedPeriod="today" searchPlaceholder="Sem filtros ativos" categories={SAMPLE_CATEGORIES} />
-    <UaiFilterBar
-      selectedPeriod="30d"
-      searchValue="Black Friday"
-      categories={SAMPLE_CATEGORIES}
-      appliedFilters={{ campanha: ['Black Friday Wpp', 'Lançamento 2026'], canal: ['WhatsApp'] }}
-    />
-  </div>
-);
+export const States = () => {
+  const locale = useStorybookLocale();
+  const categories = getCategories(locale);
+  return (
+    <div style={{ display: 'grid', gap: 'var(--uai-spacing-md)', width: '100%' }}>
+      <UaiFilterBar
+        selectedPeriod="today"
+        searchPlaceholder={translate(COPY, 'noActiveFilters', locale)}
+        categories={categories}
+      />
+      <UaiFilterBar
+        selectedPeriod="30d"
+        searchValue="Black Friday"
+        categories={categories}
+        appliedFilters={{
+          campaign: ['Black Friday Wpp', translate(COPY, 'launch2026', locale)],
+          channel: ['WhatsApp'],
+        }}
+      />
+    </div>
+  );
+};

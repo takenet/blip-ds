@@ -1,6 +1,22 @@
 import React from 'react';
 import DocumentationTemplate from './tooltip.mdx';
 import { BdsGrid, BdsIcon, BdsTooltip } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    tooltipText: 'Tooltip text',
+    showTooltip: 'Show tooltip',
+  },
+  'pt-BR': {
+    tooltipText: 'Texto do tooltip',
+    showTooltip: 'Mostrar tooltip',
+  },
+  es: {
+    tooltipText: 'Texto del tooltip',
+    showTooltip: 'Mostrar tooltip',
+  },
+};
 
 export default {
   title: 'BDS Components/[deprecated] Tooltip',
@@ -36,7 +52,7 @@ Properties.args = {
 Properties.argTypes = {
   disabled: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'boolean',
   },
@@ -62,29 +78,30 @@ Properties.argTypes = {
   },
   tooltipText: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
   maxWidth: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
 };
 
 export const Methods = () => {
+  const locale = useStorybookLocale();
   const showTooltip = async (id) => {
     const tooltip = document.getElementById(id);
     tooltip.visible();
   };
   return (
     <bds-grid margin="auto" gap="3" direction="column" align-items="center">
-      <bds-tooltip id="tooltip" position="left-center" tooltip-text="Texto do tooltip">
+      <bds-tooltip id="tooltip" position="left-center" tooltip-text={translate(COPY, 'tooltipText', locale)}>
         <bds-icon name="warning"></bds-icon>
       </bds-tooltip>
-      <bds-button onClick={() => showTooltip('tooltip')}>Mostrar tooltip</bds-button>
+      <bds-button onClick={() => showTooltip('tooltip')}>{translate(COPY, 'showTooltip', locale)}</bds-button>
     </bds-grid>
   );
 };

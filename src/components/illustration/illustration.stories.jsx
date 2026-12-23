@@ -479,7 +479,7 @@ Properties.argTypes = {
   },
   name: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
@@ -502,7 +502,7 @@ export const IllustrationsDefault = () => {
   }, []);
 
   useEffect(() => {
-    // Aqui você pode filtrar os ícones com base no valor de pesquisa.
+    // Filter illustrations based on the search value.
     const filtered = defaults.filter((name) => name.toLowerCase().includes(searchValue.toLowerCase()));
     setFilteredIllustration(filtered);
   }, [searchValue]);
@@ -539,7 +539,7 @@ export const IllustrationsScreens = () => {
   }, []);
 
   useEffect(() => {
-    // Aqui você pode filtrar os ícones com base no valor de pesquisa.
+    // Filter illustrations based on the search value.
     const filtered = screens.filter((name) => name.toLowerCase().includes(searchValue.toLowerCase()));
     setFilteredIllustration(filtered);
   }, [searchValue]);
@@ -576,7 +576,7 @@ export const IllustrationsBlipSolid = () => {
   }, []);
 
   useEffect(() => {
-    // Aqui você pode filtrar os ícones com base no valor de pesquisa.
+    // Filter illustrations based on the search value.
     const filtered = blipSolid.filter((name) => name.toLowerCase().includes(searchValue.toLowerCase()));
     setFilteredIllustration(filtered);
   }, [searchValue]);
@@ -613,7 +613,7 @@ export const IllustrationsBlipOutline = () => {
   }, []);
 
   useEffect(() => {
-    // Aqui você pode filtrar os ícones com base no valor de pesquisa.
+    // Filter illustrations based on the search value.
     const filtered = blipOutline.filter((name) => name.toLowerCase().includes(searchValue.toLowerCase()));
     setFilteredIllustration(filtered);
   }, [searchValue]);
@@ -650,7 +650,7 @@ export const IllustrationsBrand = () => {
   }, []);
 
   useEffect(() => {
-    // Aqui você pode filtrar os ícones com base no valor de pesquisa.
+    // Filter illustrations based on the search value.
     const filtered = brand.filter((name) => name.toLowerCase().includes(searchValue.toLowerCase()));
     setFilteredIllustration(filtered);
   }, [searchValue]);
@@ -687,7 +687,7 @@ export const IllustrationsLogoIntegration = () => {
   }, []);
 
   useEffect(() => {
-    // Aqui você pode filtrar os ícones com base no valor de pesquisa.
+    // Filter illustrations based on the search value.
     const filtered = logoIntegration.filter((name) => name.toLowerCase().includes(searchValue.toLowerCase()));
     setFilteredIllustration(filtered);
   }, [searchValue]);
@@ -724,7 +724,7 @@ export const IllustrationsEmptyStates = () => {
   }, []);
 
   useEffect(() => {
-    // Aqui você pode filtrar os ícones com base no valor de pesquisa.
+    // Filter illustrations based on the search value.
     const filtered = emptyStates.filter((name) => name.toLowerCase().includes(searchValue.toLowerCase()));
     setFilteredIllustration(filtered);
   }, [searchValue]);
@@ -761,7 +761,7 @@ export const IllustrationsSegmented = () => {
   }, []);
 
   useEffect(() => {
-    // Aqui você pode filtrar os ícones com base no valor de pesquisa.
+    // Filter illustrations based on the search value.
     const filtered = segmented.filter((name) => name.toLowerCase().includes(searchValue.toLowerCase()));
     setFilteredIllustration(filtered);
   }, [searchValue]);
@@ -798,7 +798,7 @@ export const IllustrationsSmartphone = () => {
   }, []);
 
   useEffect(() => {
-    // Aqui você pode filtrar os ícones com base no valor de pesquisa.
+    // Filter illustrations based on the search value.
     const filtered = smartphone.filter((name) => name.toLowerCase().includes(searchValue.toLowerCase()));
     setFilteredIllustration(filtered);
   }, [searchValue]);
@@ -835,7 +835,7 @@ export const IllustrationsSpots = () => {
   }, []);
 
   useEffect(() => {
-    // Aqui você pode filtrar os ícones com base no valor de pesquisa.
+    // Filter illustrations based on the search value.
     const filtered = spots.filter((name) => name.toLowerCase().includes(searchValue.toLowerCase()));
     setFilteredIllustration(filtered);
   }, [searchValue]);

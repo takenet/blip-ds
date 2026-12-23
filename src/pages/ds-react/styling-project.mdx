@@ -1,11 +1,28 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Unstyled } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 import image from '../../assets/doc/styles-react-1.jpg';
 import image2 from '../../assets/doc/styles-react-2.jpg';
 
 <Meta id="vamos-começar-ds-no-react-estilização-do-projeto" title="Getting Started/DS no React/Estilização do projeto" />
 
+
+<Localized locale="en">
+
+# Project styling
+
+In React, we recommend two ways to style elements on the screen.
+
+## Style with CSS-in-JS
+
+Much like styled component, you can pass a prop to the component's style or to its parent elements and define CSS-in-JS, a common React practice.
+
+<img src={image} alt="Example image" />
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 # Estilização no projeto
 
@@ -16,6 +33,22 @@ No framework React, recomendamos duas formas de estilizar seus elementos em tela
 De forma bem similar ao uso do styled component, existe a possibilidade de passar uma prop para o style do componente ou elementos superiores e definir o CSS-in-JS, como uma prática bem comum no framework react.
 
 <img src={image} alt="Imagem de exemplo" />
+
+</Localized>
+
+<Localized locale="es">
+
+# Estilos del proyecto
+
+En React, recomendamos dos formas de aplicar estilos a los elementos de la pantalla.
+
+## Aplicar estilos con CSS-in-JS
+
+De forma similar a styled component, puedes pasar una prop al estilo del componente o a sus elementos superiores y definir CSS-in-JS, una práctica común en React.
+
+<img src={image} alt="Imagen de ejemplo" />
+
+</Localized>
 
 ```jsx
 import React from "react";
@@ -38,12 +71,40 @@ export default class Test extends React.Component {
 }
 ```
 
+<Localized locale="en">
+
+## Style with className in SCSS
+
+The most appropriate way to style an element on the screen is with className.
+
+<img src={image2} alt="Example image" />
+
+### .jsx file
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Estilizar via className no scss
 A forma mais apropriada para estilizar qualquer elemento em tela seria via className.
 
 <img src={image2} alt="Imagem de exemplo" />
 
 ### Arquivo .jsx
+
+</Localized>
+
+<Localized locale="es">
+
+## Aplicar estilos con className en SCSS
+
+La forma más apropiada de aplicar estilos a un elemento de la pantalla es mediante className.
+
+<img src={image2} alt="Imagen de ejemplo" />
+
+### Archivo .jsx
+
+</Localized>
 
 ```jsx
 import React from "react";
@@ -58,7 +119,24 @@ export default class Test extends React.Component {
   }
 }
 ```
+<Localized locale="en">
+
+### .scss file
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ### Arquivo .scss
+
+</Localized>
+
+<Localized locale="es">
+
+### Archivo .scss
+
+</Localized>
+
 
 ```jsx
 .teste {
@@ -68,11 +146,35 @@ export default class Test extends React.Component {
 }
 ```
 
+<Localized locale="en">
+
+## Style with styled component (discontinued)
+
+Styling with styled component is not recommended, and CamelCase tags will no longer be exported.
+
+For compatibility and to avoid affecting production projects, the legacy components can still be imported for use with styled component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Estilizar via styled component (descontinuada)
 
 Estilização via styled component não é recomendada e não será mais exportada as tags no formato CamelCase,.
 
 Por necessitar de compatibilidade e não causar impacto em produção dos projetos, os componentes antigos ainda podem ser importados para se trabalhar com styled component.
+
+</Localized>
+
+<Localized locale="es">
+
+## Aplicar estilos con styled component (descontinuado)
+
+No se recomienda aplicar estilos con styled component y ya no se exportarán etiquetas en formato CamelCase.
+
+Por compatibilidad y para evitar afectar a proyectos en producción, los componentes antiguos aún se pueden importar para trabajar con styled component.
+
+</Localized>
 
 <table border="1">
   <tr>
@@ -130,4 +232,20 @@ Por necessitar de compatibilidade e não causar impacto em produção dos projet
   </tr>
 </table>
 
+<Localized locale="en">
+
+**_Components marked with * no longer have that name or have been discontinued. Check their availability in the list on the left side of the site._**
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 **_Para todos aqueles com *, são componentes que já não possuem esse nome ou foram descontinuados. Verificar a disponibilidade dos componentes na lista do lado esquerdo do site._**
+
+</Localized>
+
+<Localized locale="es">
+
+**_Los componentes marcados con * ya no tienen ese nombre o fueron descontinuados. Comprueba su disponibilidad en la lista del lado izquierdo del sitio._**
+
+</Localized>

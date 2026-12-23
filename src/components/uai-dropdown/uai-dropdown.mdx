@@ -1,9 +1,24 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as DropdownStories from './uai-dropdown.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Dropdown
+
+<Localized locale="en">
+
+## Overview
+
+Floating panel opened by a trigger, with an optional fixed **header**, scrollable **body**, and optional fixed **footer**. Use for filters, selectors, and short forms anchored to a trigger; to pick a value from a simple list, use select; for tasks that block the screen, use modal.
+
+## How to use
+
+In React, import `UaiDropdown` and `UaiThemeProvider` from `blip-ds-react/dist/components`. Wrap the screen in a `UaiThemeProvider` and load the **Figtree** font and the UAI icons CSS (`blip-tokens/uai-icons/css`) once in the application.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
@@ -13,14 +28,60 @@ Painel flutuante aberto por um gatilho, com **header** opcional fixo, **corpo** 
 
 No React, importe `UaiDropdown` e `UaiThemeProvider` de `blip-ds-react/dist/components`. Envolva a tela em um `UaiThemeProvider` e carregue a fonte **Figtree** e o CSS dos ícones UAI (`blip-tokens/uai-icons/css`) uma vez na aplicação.
 
+</Localized>
+
+<Localized locale="es">
+
+## Visión general
+
+Panel flotante abierto por un disparador, con **header** opcional fijo, **cuerpo** desplazable y **footer** opcional fijo. Úsalo para filtros, selectores y formularios breves junto al disparador; para elegir un valor de una lista simple, usa select; para tareas que bloquean la pantalla, usa modal.
+
+## Cómo usar
+
+En React, importa `UaiDropdown` y `UaiThemeProvider` de `blip-ds-react/dist/components`. Envuelve la pantalla en un `UaiThemeProvider` y carga la fuente **Figtree** y el CSS de los íconos UAI (`blip-tokens/uai-icons/css`) una vez en la aplicación.
+
+</Localized>
+
 <Canvas of={DropdownStories.Usage} sourceState="shown" />
 
+<Localized locale="en">
+
+The trigger goes in the `activator` slot; use a `UaiButton` or native `<button>` so it receives focus and responds to Enter and Space. The panel opens and closes when clicking the trigger, and closes on Escape (returning focus to the trigger), on outside click, or when Tabbing out of the dropdown. Outside React, use the `<uai-dropdown>` custom element with the same properties and the `uaiToggle` event.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 O gatilho vai no slot `activator`; use um `UaiButton` ou um `<button>` nativo, para que receba foco e responda a Enter e Espaço. O painel abre e fecha pelo clique no gatilho, fecha com Escape (devolvendo o foco ao gatilho), com um clique fora ou ao tirar o foco do dropdown com Tab. Fora do React, use o custom element `<uai-dropdown>` com as mesmas propriedades e o evento `uaiToggle`.
+
+</Localized>
+
+<Localized locale="es">
+
+El disparador va en el slot `activator`; usa un `UaiButton` o un `<button>` nativo para que reciba foco y responda a Enter y Espacio. El panel se abre y cierra al hacer clic en el disparador, y se cierra con Escape (devolviendo el foco al disparador), con un clic fuera o al salir del dropdown con Tab. Fuera de React, usa el custom element `<uai-dropdown>` con las mismas propiedades y el evento `uaiToggle`.
+
+</Localized>
 
 ## Playground
 
 <Canvas of={DropdownStories.Playground} />
 <Controls of={DropdownStories.Playground} />
+
+<Localized locale="en">
+
+## Structure
+
+The panel has three areas, matching UAI Core:
+
+- **Header** (`header` slot): title, search field, or any fixed top content. Optional: when empty, the area does not render.
+- **Body** (default slot): the main content. This is the only area that scrolls when the panel exceeds the available viewport height.
+- **Footer** (`footer` slot): fixed bottom actions, with items aligned at opposite ends (for example, a text button on the left and the primary action on the right). Optional.
+
+Header and footer can be added or removed at any time, even while the panel is open (a conditional footer in React works seamlessly).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estrutura
 
@@ -32,13 +93,63 @@ O painel tem três áreas, como no UAI Core:
 
 Header e footer podem ser adicionados ou removidos a qualquer momento, inclusive com o painel aberto (um footer condicional em React funciona).
 
+</Localized>
+
+<Localized locale="es">
+
+## Estructura
+
+El panel tiene tres áreas, como en UAI Core:
+
+- **Header** (slot `header`): título, campo de búsqueda o cualquier contenido fijo en la parte superior. Opcional: sin contenido en el slot, el área no aparece.
+- **Cuerpo** (slot predeterminado): el contenido principal. Es la única área que hace scroll cuando el panel supera el espacio disponible en pantalla.
+- **Footer** (slot `footer`): acciones fijas en la base, con los elementos distribuidos en los extremos (por ejemplo, un botón de texto a la izquierda y la acción principal a la derecha). Opcional.
+
+El header y el footer pueden añadirse o quitarse en cualquier momento, incluso con el panel abierto (un footer condicional en React funciona).
+
+</Localized>
+
 <Canvas of={DropdownStories.Structure} />
+
+<Localized locale="en">
+
+## Position
+
+`position="auto"` (default) chooses side and alignment based on available space. `bottom-left`, `bottom-right`, `top-left`, and `top-right` fix the side (below or above) and alignment with the trigger (`left` at start, `right` at end). The panel still flips side or adjusts edge when it does not fit in the viewport.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Posição
 
 `position="auto"` (padrão) escolhe o lado e o alinhamento pelo espaço disponível. `bottom-left`, `bottom-right`, `top-left` e `top-right` fixam o lado (abaixo ou acima) e o alinhamento com o gatilho (`left` no início, `right` no fim). O painel ainda inverte o lado ou muda de borda quando não cabe na tela.
 
+</Localized>
+
+<Localized locale="es">
+
+## Posición
+
+`position="auto"` (predeterminado) elige el lado y la alineación según el espacio disponible. `bottom-left`, `bottom-right`, `top-left` y `top-right` fijan el lado (abajo o arriba) y la alineación con el disparador (`left` al inicio, `right` al final). El panel aún invierte el lado o cambia de borde cuando no cabe en pantalla.
+
+</Localized>
+
 <Canvas of={DropdownStories.Positions} />
+
+<Localized locale="en">
+
+## Width
+
+`width` sets the panel width in rem (`width={24}` = 24rem). When omitted, it defaults to 21. The panel never exceeds the viewport width.
+
+## Events
+
+`uaiToggle` is emitted on open or close, with `{ value: boolean }`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Largura
 
@@ -48,19 +159,77 @@ Header e footer podem ser adicionados ou removidos a qualquer momento, inclusive
 
 `uaiToggle` é emitido ao abrir ou fechar, com `{ value: boolean }`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Ancho
+
+`width` define el ancho del panel en rem (`width={24}` = 24rem). Si se omite, vale 21. El panel nunca excede el ancho de la pantalla.
+
+## Eventos
+
+`uaiToggle` se emite al abrir o cerrar, con `{ value: boolean }`.
+
+</Localized>
+
 <Canvas of={DropdownStories.Events} sourceState="shown" />
+
+<Localized locale="en">
+
+## Methods
+
+`toggle()`, `setOpen()`, and `setClose()` control the panel programmatically. Use `setClose()` to close from an action inside the panel, such as Save.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Métodos
 
 `toggle()`, `setOpen()` e `setClose()` controlam o painel por código. Use `setClose()` para fechar a partir de uma ação dentro dele, como Salvar.
 
+</Localized>
+
+<Localized locale="es">
+
+## Métodos
+
+`toggle()`, `setOpen()` y `setClose()` controlan el panel mediante código. Usa `setClose()` para cerrarlo desde una acción interna, como Guardar.
+
+</Localized>
+
 <Canvas of={DropdownStories.Methods} sourceState="shown" />
+
+<Localized locale="en">
+
+## Accessibility
+
+The panel has `role="dialog"` and always requires an accessible name: use `label`, or place a heading in the header (`h1` to `h6`, `role="heading"`, or `UaiTypo` with a heading `tag`), whose text becomes the name when `label` is omitted. Without either, the component logs a console warning. The trigger receives `aria-haspopup="dialog"` and `aria-expanded` reflecting the current state; with a `UaiButton`, both are forwarded to the native button. When opened, focus moves to the panel and Tab continues inside it; Escape closes and returns focus to the trigger. The panel opens in the browser's top layer (Popover API), so no ancestor stacking context or `overflow` clips it.
+
+## Migration from `bds-dropdown`
+
+Replace `BdsDropdown` with `UaiDropdown`, `onBdsToggle` with `onUaiToggle`, and wrap the application in `UaiThemeProvider`. `open`, `position`, `dataTest`, and the methods `toggle()`, `setOpen()`, and `setClose()` are preserved. Differences:
+
+- **Slots:** `dropdown-activator` became `activator`, and `dropdown-content` became the default slot. The old names remain accepted as deprecated aliases with a console warning: `dropdown-activator` content renders as the trigger (in a wrapper such as `<div slot="dropdown-activator">`, the first child is the trigger, as in legacy) and `dropdown-content` renders in the body. Migrate to `activator` and the default slot. The new `header` and `footer` slots are additions.
+- **`position`:** `bottom-left`, `bottom-right`, `top-left`, `top-right`, `top-center`, and `bottom-center` remain valid and part of the type (the last two fix the side and keep alignment automatic). `left-*` and `right-*`, which opened beside the trigger, are **not supported** and fall back to `auto` with a console warning.
+- **`activeMode="hover"` and nested submenus:** not supported; the panel opens only on click, and `activeMode` is kept solely for compatibility.
+- The panel opens in the top layer, closes on Escape, and restores focus, which legacy did not do. The trigger receives `aria-expanded` and `aria-haspopup`.
+- `width` and `label` are additions.
+
+Tokens: `surface-paper`, `content-primary`, `border-default`, `border-width-default`, `radius-xl`, `elevation-2`, `spacing-md`, `spacing-xs`, `width-panel`, `sizing-3xl`, `duration-moderate`, and `easing-standard`.
+
+[Component in UAI Core](https://www.figma.com/design/xNgjSCmKfbgd3ed5mIPdHo/UAI-Design-Tokens?node-id=467-2330).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
 O painel tem `role="dialog"` e sempre precisa de um nome acessível: use `label`, ou coloque um título no header (`h1` a `h6`, `role="heading"` ou `UaiTypo` com `tag` de título), cujo texto vira o nome quando não há `label`. Sem nenhum dos dois, o componente avisa no console. O gatilho recebe `aria-haspopup="dialog"` e `aria-expanded` com o estado atual; com um `UaiButton`, os dois chegam ao botão nativo. Ao abrir, o foco vai para o painel e o Tab segue para dentro dele; Escape fecha e devolve o foco ao gatilho. O painel abre na camada superior do navegador (Popover API), então nenhum contexto de empilhamento ou `overflow` de um ancestral o corta.
 
-## Migração do bds-dropdown
+## Migração do `bds-dropdown`
 
 Troque `BdsDropdown` por `UaiDropdown`, `onBdsToggle` por `onUaiToggle` e envolva a aplicação em `UaiThemeProvider`. `open`, `position`, `dataTest` e os métodos `toggle()`, `setOpen()` e `setClose()` são preservados. Diferenças:
 
@@ -73,3 +242,27 @@ Troque `BdsDropdown` por `UaiDropdown`, `onBdsToggle` por `onUaiToggle` e envolv
 Tokens: `surface-paper`, `content-primary`, `border-default`, `border-width-default`, `radius-xl`, `elevation-2`, `spacing-md`, `spacing-xs`, `width-panel`, `sizing-3xl`, `duration-moderate` e `easing-standard`.
 
 [Componente no UAI Core](https://www.figma.com/design/xNgjSCmKfbgd3ed5mIPdHo/UAI-Design-Tokens?node-id=467-2330).
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+El panel tiene `role="dialog"` y siempre necesita un nombre accesible: usa `label`, o coloca un título en el header (`h1` a `h6`, `role="heading"` o `UaiTypo` con `tag` de título), cuyo texto se convierte en el nombre cuando no hay `label`. Sin ninguno de los dos, el componente advierte en consola. El disparador recibe `aria-haspopup="dialog"` y `aria-expanded` con el estado actual; con un `UaiButton`, ambos llegan al botón nativo. Al abrirse, el foco va al panel y Tab avanza en su interior; Escape cierra y devuelve el foco al disparador. El panel se abre en la capa superior del navegador (Popover API), por lo que ningún contexto de apilamiento ni `overflow` de un ancestro lo recorta.
+
+## Migración desde `bds-dropdown`
+
+Reemplaza `BdsDropdown` por `UaiDropdown`, `onBdsToggle` por `onUaiToggle` y envuelve la aplicación en `UaiThemeProvider`. Se preservan `open`, `position`, `dataTest` y los métodos `toggle()`, `setOpen()` y `setClose()`. Diferencias:
+
+- **Slots:** `dropdown-activator` pasó a `activator`, y `dropdown-content` pasó al slot predeterminado. Los nombres antiguos siguen aceptándose como alias deprecados con advertencia en consola: el contenido de `dropdown-activator` aparece como disparador (en un wrapper como `<div slot="dropdown-activator">`, el primer hijo es el disparador, como en el legado) y el de `dropdown-content` aparece en el cuerpo. Migra a `activator` y al slot predeterminado. Los nuevos `header` y `footer` son incorporaciones.
+- **`position`:** `bottom-left`, `bottom-right`, `top-left`, `top-right`, `top-center` y `bottom-center` siguen vigentes y forman parte del tipo (los dos últimos fijan el lado y dejan la alineación automática). `left-*` y `right-*`, que abrían al costado del disparador, **no son compatibles** y vuelven a `auto` con una advertencia en consola.
+- **`activeMode="hover"` y submenús anidados:** no son compatibles; el panel se abre solo por clic, y `activeMode` se mantiene únicamente por compatibilidad.
+- El panel se abre en la capa superior, se cierra con Escape y devuelve el foco, lo cual el legado no hacía. El disparador recibe `aria-expanded` y `aria-haspopup`.
+- `width` y `label` son incorporaciones nuevas.
+
+Tokens: `surface-paper`, `content-primary`, `border-default`, `border-width-default`, `radius-xl`, `elevation-2`, `spacing-md`, `spacing-xs`, `width-panel`, `sizing-3xl`, `duration-moderate` y `easing-standard`.
+
+[Componente en UAI Core](https://www.figma.com/design/xNgjSCmKfbgd3ed5mIPdHo/UAI-Design-Tokens?node-id=467-2330).
+
+</Localized>

@@ -11,43 +11,223 @@ import {
   BdsCheckbox,
   BdsGrid,
 } from '../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../.storybook/Localization';
 
 export default {
   title: 'BDS Snippets/Tables',
 };
 
+const COPY = {
+  en: {
+    colId: 'Id',
+    colProducts: 'Products',
+    colPrice: 'Price',
+    colBrand: 'Brand',
+    colModel: 'Model',
+    colColor: 'Color',
+    colAvailability: 'Availability',
+    colReleaseYear: 'Release Year',
+    colWeight: 'Weight',
+    colRam: 'RAM Memory',
+    colUser: 'User',
+    colAge: 'Age',
+    colMaritalStatus: 'Marital Status',
+    colProfession: 'Profession',
+    colStatus: 'Status',
+    colName: 'Name',
+    colFirstTicketDate: 'First ticket handled date',
+    prodPhone: 'Smartphone',
+    prodLaptop: 'Laptop',
+    prodCamera: 'Camera',
+    prodSmartwatch: 'Smartwatch',
+    prodSmartTv: 'Smart TV',
+    prodHeadphones: 'Headphones',
+    prodBooks: 'Books',
+    colorBlack: 'Black',
+    colorSpaceGray: 'Space Gray',
+    available: 'available',
+    unavailable: 'unavailable',
+    maritalSingle: 'Single',
+    maritalMarried: 'Married',
+    profTeacher: 'Teacher',
+    profDoctor: 'Doctor',
+    profDesigner: 'Designer',
+    profEngineer: 'Engineer',
+    profLawyer: 'Lawyer',
+    profGraphicDesigner: 'Graphic Designer',
+    profAccountant: 'Accountant',
+    statusActive: 'Active',
+    statusInactive: 'Inactive',
+    filterPlaceholder: 'Filter...',
+    descPhone:
+      'Smartphone description, including model, brand, and technical specifications. This smartphone features advanced capabilities such as a high-resolution camera, fast processor, and crisp display. Available in multiple colors and sizes with flexible payment options, warranty, and return policy.',
+    descLaptop:
+      'Laptop description, including brand, model, and detailed specs. This laptop delivers exceptional performance with a powerful processor, ample storage, and high-resolution display. Currently unavailable due to high demand; stay tuned for upcoming promotions and discounts.',
+    descBooks:
+      'Description of available books, including author, title, and literary genre. With a wide variety of engaging and informative titles, these books offer a great reading experience for all tastes, from captivating fiction to academic works.',
+    none: 'None',
+    all: 'All',
+    selected: 'Selected',
+    selectAll: 'Select All',
+    share: 'Share',
+    edit: 'Edit',
+    delete: 'Delete',
+  },
+  'pt-BR': {
+    colId: 'Id',
+    colProducts: 'Produtos',
+    colPrice: 'Valor',
+    colBrand: 'Marca',
+    colModel: 'Modelo',
+    colColor: 'Cor',
+    colAvailability: 'Disponibilidade',
+    colReleaseYear: 'Ano de Lançamento',
+    colWeight: 'Peso',
+    colRam: 'Memória RAM',
+    colUser: 'Usuário',
+    colAge: 'Idade',
+    colMaritalStatus: 'Estado Civil',
+    colProfession: 'Profissão',
+    colStatus: 'Status',
+    colName: 'Nome',
+    colFirstTicketDate: 'Data do primeiro ticket atendido',
+    prodPhone: 'Celular',
+    prodLaptop: 'Notebook',
+    prodCamera: 'Câmera',
+    prodSmartwatch: 'Smartwatch',
+    prodSmartTv: 'Smart TV',
+    prodHeadphones: 'Fones de Ouvido',
+    prodBooks: 'Livros',
+    colorBlack: 'Preto',
+    colorSpaceGray: 'Cinza Espacial',
+    available: 'disponível',
+    unavailable: 'indisponível',
+    maritalSingle: 'Solteiro',
+    maritalMarried: 'Casado',
+    profTeacher: 'Professor',
+    profDoctor: 'Médico',
+    profDesigner: 'Designer',
+    profEngineer: 'Engenheiro',
+    profLawyer: 'Advogado',
+    profGraphicDesigner: 'Designer gráfico',
+    profAccountant: 'Contador',
+    statusActive: 'Ativo',
+    statusInactive: 'Desativado',
+    filterPlaceholder: 'Filtrar...',
+    descPhone:
+      'Descrição do celular, incluindo modelo, marca e especificações técnicas. Este celular possui uma variedade de recursos avançados, como uma câmera de alta resolução, processador rápido e tela de alta qualidade. Ele está disponível em várias cores e tamanhos, e oferece opções flexíveis de pagamento. Com garantia e política de devolução, este celular é uma escolha popular entre os consumidores que buscam qualidade e desempenho.',
+    descLaptop:
+      'Descrição do notebook, incluindo marca, modelo e configurações detalhadas. Este notebook oferece um desempenho excepcional, com um processador potente, grande capacidade de armazenamento e uma tela de alta resolução. Embora a garantia estendida esteja disponível, este produto é atualmente indisponível devido à alta demanda. Fique atento às próximas promoções e descontos especiais para este notebook.',
+    descBooks:
+      'Descrição dos livros disponíveis, incluindo autor, título e gênero literário. Com uma variedade de títulos emocionantes e informativos, estes livros oferecem uma experiência de leitura envolvente para todos os gostos. Desde romances cativantes até obras acadêmicas, há algo para todos. Além disso, aproveite as promoções especiais, como descontos em compras de múltiplos livros, para expandir sua biblioteca pessoal.',
+    none: 'Nenhum',
+    all: 'Todos',
+    selected: 'Selecionados',
+    selectAll: 'Selecionar Todos',
+    share: 'Compartilhar',
+    edit: 'Editar',
+    delete: 'Deletar',
+  },
+  es: {
+    colId: 'Id',
+    colProducts: 'Productos',
+    colPrice: 'Precio',
+    colBrand: 'Marca',
+    colModel: 'Modelo',
+    colColor: 'Color',
+    colAvailability: 'Disponibilidad',
+    colReleaseYear: 'Año de lanzamiento',
+    colWeight: 'Peso',
+    colRam: 'Memoria RAM',
+    colUser: 'Usuario',
+    colAge: 'Edad',
+    colMaritalStatus: 'Estado civil',
+    colProfession: 'Profesión',
+    colStatus: 'Estado',
+    colName: 'Nombre',
+    colFirstTicketDate: 'Fecha del primer ticket atendido',
+    prodPhone: 'Teléfono móvil',
+    prodLaptop: 'Portátil',
+    prodCamera: 'Cámara',
+    prodSmartwatch: 'Reloj inteligente',
+    prodSmartTv: 'Smart TV',
+    prodHeadphones: 'Auriculares',
+    prodBooks: 'Libros',
+    colorBlack: 'Negro',
+    colorSpaceGray: 'Gris Espacial',
+    available: 'disponible',
+    unavailable: 'no disponible',
+    maritalSingle: 'Soltero',
+    maritalMarried: 'Casado',
+    profTeacher: 'Profesor',
+    profDoctor: 'Médico',
+    profDesigner: 'Diseñador',
+    profEngineer: 'Ingeniero',
+    profLawyer: 'Abogado',
+    profGraphicDesigner: 'Diseñador gráfico',
+    profAccountant: 'Contador',
+    statusActive: 'Activo',
+    statusInactive: 'Desactivado',
+    filterPlaceholder: 'Filtrar...',
+    descPhone:
+      'Descripción del teléfono móvil, incluyendo modelo, marca y especificaciones técnicas. Cuenta con recursos avanzados como cámara de alta resolución, procesador rápido y pantalla de alta calidad. Disponible en varios colores y tamaños, con opciones flexibles de pago y garantía.',
+    descLaptop:
+      'Descripción del portátil, incluyendo marca, modelo y configuración detallada. Ofrece un rendimiento excepcional con un procesador potente, gran capacidad de almacenamiento y pantalla de alta resolución. Actualmente no disponible debido a la alta demanda.',
+    descBooks:
+      'Descripción de los libros disponibles, incluyendo autor, título y género literario. Con una variedad de títulos emocionantes e informativos, estos libros ofrecen una experiencia de lectura envolvente para todos los gustos.',
+    none: 'Ninguno',
+    all: 'Todos',
+    selected: 'Seleccionados',
+    selectAll: 'Seleccionar Todos',
+    share: 'Compartir',
+    edit: 'Editar',
+    delete: 'Eliminar',
+  },
+};
+
 export const TableDefault = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   const DATA = [
     {
       id: 1,
-      produto: 'Celular',
+      produto: t('prodPhone'),
       valor: '1500,00',
-      disponibilidade: 'disponivel',
+      available: true,
       marca: 'Samsung',
       modelo: 'Galaxy S20',
-      cor: 'Preto',
+      cor: t('colorBlack'),
     },
     {
       id: 2,
-      produto: 'Notebook',
+      produto: t('prodLaptop'),
       valor: '4000,00',
-      disponibilidade: 'indisponivel',
+      available: false,
       marca: 'Apple',
       modelo: 'MacBook Pro',
-      cor: 'Cinza Espacial',
+      cor: t('colorSpaceGray'),
     },
     {
       id: 3,
-      produto: 'Câmera',
+      produto: t('prodCamera'),
       valor: '800,00',
-      disponibilidade: 'disponivel',
+      available: true,
       marca: 'Canon',
       modelo: 'EOS Rebel T7',
-      cor: 'Preto',
+      cor: t('colorBlack'),
     },
   ];
 
-  const heading = ['Id', 'Produtos', 'Valor', 'Marca', 'Modelo', 'Cor', 'Disponibilidade'];
+  const heading = [
+    t('colId'),
+    t('colProducts'),
+    t('colPrice'),
+    t('colBrand'),
+    t('colModel'),
+    t('colColor'),
+    t('colAvailability'),
+  ];
   return (
     <bds-table>
       <bds-table-header>
@@ -80,10 +260,10 @@ export const TableDefault = () => {
                 <bds-typo variant="fs-14">{row.cor}</bds-typo>
               </bds-table-cell>
               <bds-table-cell>
-                {row.disponibilidade === 'disponivel' ? (
-                  <bds-chip-tag color="success">{row.disponibilidade}</bds-chip-tag>
+                {row.available ? (
+                  <bds-chip-tag color="success">{t('available')}</bds-chip-tag>
                 ) : (
-                  <bds-chip-tag color="danger">{row.disponibilidade}</bds-chip-tag>
+                  <bds-chip-tag color="danger">{t('unavailable')}</bds-chip-tag>
                 )}
               </bds-table-cell>
             </bds-table-row>
@@ -95,13 +275,16 @@ export const TableDefault = () => {
 };
 
 export const TableWithComponents = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   const DATA = [
-    { usuario: 'Marco Antônio', idade: '20', estadoCivil: 'Solteiro', profissao: 'Professor', status: 'Ativo' },
-    { usuario: 'Julia Alves', idade: '34', estadoCivil: 'Casado', profissao: 'Médico', status: 'Ativo' },
-    { usuario: 'Pedro Guimarães', idade: '46', estadoCivil: 'Solteiro', profissao: 'Designer', status: 'Desativado' },
+    { usuario: 'Marco Antônio', idade: '20', estadoCivil: t('maritalSingle'), profissao: t('profTeacher'), active: true },
+    { usuario: 'Julia Alves', idade: '34', estadoCivil: t('maritalMarried'), profissao: t('profDoctor'), active: true },
+    { usuario: 'Pedro Guimarães', idade: '46', estadoCivil: t('maritalSingle'), profissao: t('profDesigner'), active: false },
   ];
 
-  const heading = ['Usuário', 'Idade', 'Estado Civil', 'Profissão', 'Status', ''];
+  const heading = [t('colUser'), t('colAge'), t('colMaritalStatus'), t('colProfession'), t('colStatus'), ''];
 
   return (
     <bds-table>
@@ -128,10 +311,10 @@ export const TableWithComponents = () => {
               </bds-table-cell>
               <bds-table-cell>{row.profissao}</bds-table-cell>
               <bds-table-cell>
-                {row.status === 'Ativo' ? (
-                  <bds-chip-tag color="success">{row.status}</bds-chip-tag>
+                {row.active ? (
+                  <bds-chip-tag color="success">{t('statusActive')}</bds-chip-tag>
                 ) : (
-                  <bds-chip-tag color="danger">{row.status}</bds-chip-tag>
+                  <bds-chip-tag color="danger">{t('statusInactive')}</bds-chip-tag>
                 )}
               </bds-table-cell>
               <bds-table-cell type="action">
@@ -147,65 +330,83 @@ export const TableWithComponents = () => {
 };
 
 export const TableSorting = (props) => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   const el = document.getElementsByClassName('sb-story');
   if (el.length !== 0) {
     el[0].style.width = '800px';
   }
+
+  const columns = JSON.stringify([
+    { heading: 'ID', value: 'id' },
+    { heading: t('colName'), value: 'name' },
+    { heading: t('colFirstTicketDate'), value: 'data' },
+    { heading: t('colProfession'), value: 'profissao' },
+  ]);
+
+  const options = JSON.stringify([
+    { id: '1', name: 'Michael Scott', avatar: '', data: '15/03/2024', profissao: t('profDoctor') },
+    { id: '2', name: 'Dwight Schrute', data: '25/06/2024', profissao: t('profEngineer') },
+    { id: '3', name: 'Jim Halpert', avatar: '', data: '10/09/2024', profissao: t('profTeacher') },
+    { id: '4', name: 'Pam Beesly', avatar: '', data: '05/11/2024', profissao: t('profLawyer') },
+    { id: '5', name: 'Ryan Howard', avatar: '', data: '20/02/2024', profissao: t('profGraphicDesigner') },
+    { id: '6', name: 'Andy Bernard', avatar: '', data: '08/07/2024', profissao: t('profAccountant') },
+  ]);
+
   return (
     <bds-paper width="800px">
-      <bds-data-table
-        sorting="true"
-        column='[
-        {"heading": "ID", "value": "id"},
-        {"heading": "Name", "value": "name"},
-        {"heading": "Data do primeiro ticket atendido", "value": "data"},
-        {"heading": "Profissão", "value": "profissao"}
-        ]'
-        options='[
-          { "id": "1", "name": "Michael Scott", "avatar":"", "data": "15/03/2024", "profissao": "Médico" },
-          { "id": "2", "name" : "Dwight Schrute", "data": "25/06/2024", "profissao": "Engenheiro" },
-          { "id": "3", "name" : "Jim Halpert", "avatar":"", "data": "10/09/2024", "profissao": "Professor" },
-          { "id": "4", "name" : "Pam Beesly", "avatar":"", "data": "05/11/2024", "profissao": "Advogado"},
-          { "id": "5", "name" : "Ryan Howard", "avatar":"", "data": "20/02/2024", "profissao": "Designer gráfico" },
-          { "id": "6", "name" : "Andy Bernard", "avatar":"", "data": "08/07/2024", "profissao": "Contador"}
-      ]'
-      ></bds-data-table>
+      <bds-data-table sorting="true" column={columns} options={options}></bds-data-table>
     </bds-paper>
   );
 };
 
 export const TableWithFilter = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   const DATA = [
     {
       id: 1,
-      produto: 'Celular',
+      produto: t('prodPhone'),
       valor: '1500,00',
-      disponibilidade: 'disponivel',
+      disponibilidade: t('available'),
+      available: true,
       marca: 'Samsung',
       modelo: 'Galaxy S20',
-      cor: 'Preto',
+      cor: t('colorBlack'),
     },
     {
       id: 2,
-      produto: 'Notebook',
+      produto: t('prodLaptop'),
       valor: '4000,00',
-      disponibilidade: 'indisponivel',
+      disponibilidade: t('unavailable'),
+      available: false,
       marca: 'Apple',
       modelo: 'MacBook Pro',
-      cor: 'Cinza Espacial',
+      cor: t('colorSpaceGray'),
     },
     {
       id: 3,
-      produto: 'Câmera',
+      produto: t('prodCamera'),
       valor: '800,00',
-      disponibilidade: 'disponivel',
+      disponibilidade: t('available'),
+      available: true,
       marca: 'Canon',
       modelo: 'EOS Rebel T7',
-      cor: 'Preto',
+      cor: t('colorBlack'),
     },
   ];
 
-  const heading = ['id', 'Produtos', 'Valor', 'Marca', 'Modelo', 'Cor', 'Disponibilidade'];
+  const heading = [
+    t('colId'),
+    t('colProducts'),
+    t('colPrice'),
+    t('colBrand'),
+    t('colModel'),
+    t('colColor'),
+    t('colAvailability'),
+  ];
 
   const [filterText, setFilterText] = useState('');
 
@@ -230,7 +431,7 @@ export const TableWithFilter = () => {
   return (
     <bds-paper>
       <bds-grid padding="1" direction="column" gap="2">
-        <bds-input id="input" placeholder="Filtrar..."></bds-input>
+        <bds-input id="input" placeholder={t('filterPlaceholder')}></bds-input>
         <bds-table>
           <bds-table-header>
             <bds-table-row>
@@ -262,7 +463,7 @@ export const TableWithFilter = () => {
                     <bds-typo variant="fs-14">{row.cor}</bds-typo>
                   </bds-table-cell>
                   <bds-table-cell>
-                    {row.disponibilidade === 'disponivel' ? (
+                    {row.available ? (
                       <bds-chip-tag color="success">{row.disponibilidade}</bds-chip-tag>
                     ) : (
                       <bds-chip-tag color="danger">{row.disponibilidade}</bds-chip-tag>
@@ -279,117 +480,43 @@ export const TableWithFilter = () => {
 };
 
 export const TablePagination = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   const DATA = [
-    {
-      id: 1,
-      produto: 'Celular',
-      valor: '1500,00',
-      disponibilidade: 'disponivel',
-      marca: 'Samsung',
-      modelo: 'Galaxy S20',
-      cor: 'Preto',
-    },
-    {
-      id: 2,
-      produto: 'Notebook',
-      valor: '4000,00',
-      disponibilidade: 'indisponivel',
-      marca: 'Apple',
-      modelo: 'MacBook Pro',
-      cor: 'Cinza Espacial',
-    },
-    {
-      id: 3,
-      produto: 'Câmera',
-      valor: '800,00',
-      disponibilidade: 'disponivel',
-      marca: 'Canon',
-      modelo: 'EOS Rebel T7',
-      cor: 'Preto',
-    },
-    {
-      id: 4,
-      produto: 'Câmera',
-      valor: '800,00',
-      disponibilidade: 'disponivel',
-      marca: 'Canon',
-      modelo: 'EOS Rebel T7',
-      cor: 'Preto',
-    },
-    {
-      id: 5,
-      produto: 'Notebook',
-      valor: '4000,00',
-      disponibilidade: 'indisponivel',
-      marca: 'Apple',
-      modelo: 'MacBook Pro',
-      cor: 'Cinza Espacial',
-    },
-    {
-      id: 6,
-      produto: 'Câmera',
-      valor: '800,00',
-      disponibilidade: 'disponivel',
-      marca: 'Canon',
-      modelo: 'EOS Rebel T7',
-      cor: 'Preto',
-    },
-    {
-      id: 7,
-      produto: 'Câmera',
-      valor: '800,00',
-      disponibilidade: 'disponivel',
-      marca: 'Canon',
-      modelo: 'EOS Rebel T7',
-      cor: 'Preto',
-    },
-    {
-      id: 8,
-      produto: 'Smartwatch',
-      valor: '600,00',
-      disponibilidade: 'disponivel',
-      marca: 'Xiaomi',
-      modelo: 'Mi Band 6',
-      cor: 'Preto',
-    },
-    {
-      id: 9,
-      produto: 'Smart TV',
-      valor: '2500,00',
-      disponibilidade: 'disponivel',
-      marca: 'LG',
-      modelo: 'OLED C1',
-      cor: 'Preto',
-    },
-    {
-      id: 10,
-      produto: 'Fones de Ouvido',
-      valor: '200,00',
-      disponibilidade: 'disponivel',
-      marca: 'Sony',
-      modelo: 'WH-1000XM4',
-      cor: 'Preto',
-    },
+    { id: 1, produto: t('prodPhone'), valor: '1500,00', available: true, marca: 'Samsung', modelo: 'Galaxy S20', cor: t('colorBlack') },
+    { id: 2, produto: t('prodLaptop'), valor: '4000,00', available: false, marca: 'Apple', modelo: 'MacBook Pro', cor: t('colorSpaceGray') },
+    { id: 3, produto: t('prodCamera'), valor: '800,00', available: true, marca: 'Canon', modelo: 'EOS Rebel T7', cor: t('colorBlack') },
+    { id: 4, produto: t('prodCamera'), valor: '800,00', available: true, marca: 'Canon', modelo: 'EOS Rebel T7', cor: t('colorBlack') },
+    { id: 5, produto: t('prodLaptop'), valor: '4000,00', available: false, marca: 'Apple', modelo: 'MacBook Pro', cor: t('colorSpaceGray') },
+    { id: 6, produto: t('prodCamera'), valor: '800,00', available: true, marca: 'Canon', modelo: 'EOS Rebel T7', cor: t('colorBlack') },
+    { id: 7, produto: t('prodCamera'), valor: '800,00', available: true, marca: 'Canon', modelo: 'EOS Rebel T7', cor: t('colorBlack') },
+    { id: 8, produto: t('prodSmartwatch'), valor: '600,00', available: true, marca: 'Xiaomi', modelo: 'Mi Band 6', cor: t('colorBlack') },
+    { id: 9, produto: t('prodSmartTv'), valor: '2500,00', available: true, marca: 'LG', modelo: 'OLED C1', cor: t('colorBlack') },
+    { id: 10, produto: t('prodHeadphones'), valor: '200,00', available: true, marca: 'Sony', modelo: 'WH-1000XM4', cor: t('colorBlack') },
   ];
 
-  const heading = ['id', 'Produtos', 'Valor', 'Marca', 'Modelo', 'Cor', 'Disponibilidade'];
+  const heading = [
+    t('colId'),
+    t('colProducts'),
+    t('colPrice'),
+    t('colBrand'),
+    t('colModel'),
+    t('colColor'),
+    t('colAvailability'),
+  ];
 
   const itemsPerPage = 4;
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [filteredData, setFilteredData] = useState(DATA);
-
-  useEffect(() => {
-    setFilteredData(DATA);
-  }, []);
 
   useEffect(() => {
     document.getElementById('pagination').addEventListener('bdsPaginationChange', handlePageChange);
   });
 
   const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = Math.min(startIndex + itemsPerPage, filteredData.length);
-  const currentItems = filteredData.slice(startIndex, endIndex);
+  const endIndex = Math.min(startIndex + itemsPerPage, DATA.length);
+  const currentItems = DATA.slice(startIndex, endIndex);
 
   const handlePageChange = (newPage) => {
     setCurrentPage(newPage.detail);
@@ -430,10 +557,10 @@ export const TablePagination = () => {
                     <bds-typo variant="fs-14">{row.cor}</bds-typo>
                   </bds-table-cell>
                   <bds-table-cell>
-                    {row.disponibilidade === 'disponivel' ? (
-                      <bds-chip-tag color="success">{row.disponibilidade}</bds-chip-tag>
+                    {row.available ? (
+                      <bds-chip-tag color="success">{t('available')}</bds-chip-tag>
                     ) : (
-                      <bds-chip-tag color="danger">{row.disponibilidade}</bds-chip-tag>
+                      <bds-chip-tag color="danger">{t('unavailable')}</bds-chip-tag>
                     )}
                   </bds-table-cell>
                 </bds-table-row>
@@ -442,7 +569,7 @@ export const TablePagination = () => {
           </bds-table-body>
         </bds-table>
         <bds-grid xxs="12" justify-content="flex-end">
-          <bds-pagination id="pagination" pages={Math.ceil(filteredData.length / itemsPerPage)}></bds-pagination>
+          <bds-pagination id="pagination" pages={Math.ceil(DATA.length / itemsPerPage)}></bds-pagination>
         </bds-grid>
       </bds-grid>
     </bds-paper>
@@ -450,73 +577,28 @@ export const TablePagination = () => {
 };
 
 export const TableDense = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   const DATA = [
-    {
-      id: 1,
-      produto: 'Celular',
-      valor: '1500,00',
-      disponibilidade: 'disponivel',
-      marca: 'Samsung',
-      modelo: 'Galaxy S20',
-      cor: 'Preto',
-    },
-    {
-      id: 2,
-      produto: 'Notebook',
-      valor: '4000,00',
-      disponibilidade: 'indisponivel',
-      marca: 'Apple',
-      modelo: 'MacBook Pro',
-      cor: 'Cinza Espacial',
-    },
-    {
-      id: 3,
-      produto: 'Câmera',
-      valor: '800,00',
-      disponibilidade: 'disponivel',
-      marca: 'Canon',
-      modelo: 'EOS Rebel T7',
-      cor: 'Preto',
-    },
-    {
-      id: 4,
-      produto: 'Câmera',
-      valor: '800,00',
-      disponibilidade: 'disponivel',
-      marca: 'Canon',
-      modelo: 'EOS Rebel T7',
-      cor: 'Preto',
-    },
-    {
-      id: 5,
-      produto: 'Notebook',
-      valor: '4000,00',
-      disponibilidade: 'indisponivel',
-      marca: 'Apple',
-      modelo: 'MacBook Pro',
-      cor: 'Cinza Espacial',
-    },
-    {
-      id: 6,
-      produto: 'Câmera',
-      valor: '800,00',
-      disponibilidade: 'disponivel',
-      marca: 'Canon',
-      modelo: 'EOS Rebel T7',
-      cor: 'Preto',
-    },
-    {
-      id: 7,
-      produto: 'Câmera',
-      valor: '800,00',
-      disponibilidade: 'disponivel',
-      marca: 'Canon',
-      modelo: 'EOS Rebel T7',
-      cor: 'Preto',
-    },
+    { id: 1, produto: t('prodPhone'), valor: '1500,00', available: true, marca: 'Samsung', modelo: 'Galaxy S20', cor: t('colorBlack') },
+    { id: 2, produto: t('prodLaptop'), valor: '4000,00', available: false, marca: 'Apple', modelo: 'MacBook Pro', cor: t('colorSpaceGray') },
+    { id: 3, produto: t('prodCamera'), valor: '800,00', available: true, marca: 'Canon', modelo: 'EOS Rebel T7', cor: t('colorBlack') },
+    { id: 4, produto: t('prodCamera'), valor: '800,00', available: true, marca: 'Canon', modelo: 'EOS Rebel T7', cor: t('colorBlack') },
+    { id: 5, produto: t('prodLaptop'), valor: '4000,00', available: false, marca: 'Apple', modelo: 'MacBook Pro', cor: t('colorSpaceGray') },
+    { id: 6, produto: t('prodCamera'), valor: '800,00', available: true, marca: 'Canon', modelo: 'EOS Rebel T7', cor: t('colorBlack') },
+    { id: 7, produto: t('prodCamera'), valor: '800,00', available: true, marca: 'Canon', modelo: 'EOS Rebel T7', cor: t('colorBlack') },
   ];
 
-  const heading = ['id', 'Produtos', 'Valor', 'Marca', 'Modelo', 'Cor', 'Disponibilidade'];
+  const heading = [
+    t('colId'),
+    t('colProducts'),
+    t('colPrice'),
+    t('colBrand'),
+    t('colModel'),
+    t('colColor'),
+    t('colAvailability'),
+  ];
 
   return (
     <bds-paper>
@@ -552,10 +634,10 @@ export const TableDense = () => {
                     <bds-typo variant="fs-14">{row.cor}</bds-typo>
                   </bds-table-cell>
                   <bds-table-cell>
-                    {row.disponibilidade === 'disponivel' ? (
-                      <bds-chip-tag color="success">{row.disponibilidade}</bds-chip-tag>
+                    {row.available ? (
+                      <bds-chip-tag color="success">{t('available')}</bds-chip-tag>
                     ) : (
-                      <bds-chip-tag color="danger">{row.disponibilidade}</bds-chip-tag>
+                      <bds-chip-tag color="danger">{t('unavailable')}</bds-chip-tag>
                     )}
                   </bds-table-cell>
                 </bds-table-row>
@@ -569,51 +651,54 @@ export const TableDense = () => {
 };
 
 export const TableScrollable = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   const DATA = [
     {
       id: 1,
-      produto: 'Celular',
+      produto: t('prodPhone'),
       valor: '1500,00',
-      disponibilidade: 'disponivel',
+      available: true,
       marca: 'Samsung',
       modelo: 'Galaxy S20',
-      cor: 'Preto',
+      cor: t('colorBlack'),
       anoLancamento: 2020,
       peso: '150g',
       memoriaRAM: '8GB',
     },
     {
       id: 2,
-      produto: 'Notebook',
+      produto: t('prodLaptop'),
       valor: '4000,00',
-      disponibilidade: 'indisponivel',
+      available: false,
       marca: 'Apple',
       modelo: 'MacBook Pro',
-      cor: 'Cinza Espacial',
+      cor: t('colorSpaceGray'),
       anoLancamento: 2021,
       peso: '1.4kg',
       memoriaRAM: '16GB',
     },
     {
       id: 3,
-      produto: 'Câmera',
+      produto: t('prodCamera'),
       valor: '800,00',
-      disponibilidade: 'disponivel',
+      available: true,
       marca: 'Canon',
       modelo: 'EOS Rebel T7',
-      cor: 'Preto',
+      cor: t('colorBlack'),
       anoLancamento: 2019,
       peso: '500g',
       memoriaRAM: '-',
     },
     {
       id: 4,
-      produto: 'Câmera',
+      produto: t('prodCamera'),
       valor: '800,00',
-      disponibilidade: 'disponivel',
+      available: true,
       marca: 'Canon',
       modelo: 'EOS Rebel T7',
-      cor: 'Preto',
+      cor: t('colorBlack'),
       anoLancamento: 2020,
       peso: '500g',
       memoriaRAM: '-',
@@ -621,16 +706,16 @@ export const TableScrollable = () => {
   ];
 
   const heading = [
-    'id',
-    'Produtos',
-    'Valor',
-    'Marca',
-    'Modelo',
-    'Cor',
-    'Disponibilidade',
-    'Ano de Lançamento',
-    'Peso',
-    'Memoria RAM',
+    t('colId'),
+    t('colProducts'),
+    t('colPrice'),
+    t('colBrand'),
+    t('colModel'),
+    t('colColor'),
+    t('colAvailability'),
+    t('colReleaseYear'),
+    t('colWeight'),
+    t('colRam'),
   ];
 
   return (
@@ -676,10 +761,10 @@ export const TableScrollable = () => {
                     <bds-typo variant="fs-14">{row.memoriaRAM}</bds-typo>
                   </bds-table-cell>
                   <bds-table-cell>
-                    {row.disponibilidade === 'disponivel' ? (
-                      <bds-chip-tag color="success">{row.disponibilidade}</bds-chip-tag>
+                    {row.available ? (
+                      <bds-chip-tag color="success">{t('available')}</bds-chip-tag>
                     ) : (
-                      <bds-chip-tag color="danger">{row.disponibilidade}</bds-chip-tag>
+                      <bds-chip-tag color="danger">{t('unavailable')}</bds-chip-tag>
                     )}
                   </bds-table-cell>
                 </bds-table-row>
@@ -693,18 +778,19 @@ export const TableScrollable = () => {
 };
 
 export const TableCollapse = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   const DATA = [
-    { id: 1, produto: 'Celular', valor: '1500,00', disponibilidade: 'disponivel', descricao: 'Descrição do celular, incluindo modelo, marca e especificações técnicas. Este celular possui uma variedade de recursos avançados, como uma câmera de alta resolução, processador rápido e tela de alta qualidade. Ele está disponível em várias cores e tamanhos, e oferece opções flexíveis de pagamento. Com garantia e política de devolução, este celular é uma escolha popular entre os consumidores que buscam qualidade e desempenho.' },
-    { id: 2, produto: 'Notebook', valor: '4000,00', disponibilidade: 'indisponivel', descricao: 'Descrição do notebook, incluindo marca, modelo e configurações detalhadas. Este notebook oferece um desempenho excepcional, com um processador potente, grande capacidade de armazenamento e uma tela de alta resolução. Embora a garantia estendida esteja disponível, este produto é atualmente indisponível devido à alta demanda. Fique atento às próximas promoções e descontos especiais para este notebook.' },
-    { id: 3, produto: 'Livros', valor: '60,00', disponibilidade: 'disponivel', descricao: 'Descrição dos livros disponíveis, incluindo autor, título e gênero literário. Com uma variedade de títulos emocionantes e informativos, estes livros oferecem uma experiência de leitura envolvente para todos os gostos. Desde romances cativantes até obras acadêmicas, há algo para todos. Além disso, aproveite as promoções especiais, como descontos em compras de múltiplos livros, para expandir sua biblioteca pessoal.' },
+    { id: 1, produto: t('prodPhone'), valor: '1500,00', available: true, descricao: t('descPhone') },
+    { id: 2, produto: t('prodLaptop'), valor: '4000,00', available: false, descricao: t('descLaptop') },
+    { id: 3, produto: t('prodBooks'), valor: '60,00', available: true, descricao: t('descBooks') },
   ];
 
-  const heading = ['id', 'Produtos', 'Valor', 'Disponibilidade'];
+  const heading = [t('colId'), t('colProducts'), t('colPrice'), t('colAvailability')];
 
   return (
     <bds-grid xxs="12" direction="row" padding="3" flex-wrap="wrap" gap="2">
-
-
       <bds-grid xxs="12">
         <bds-table collapse={true}>
           <bds-table-header>
@@ -729,10 +815,10 @@ export const TableCollapse = () => {
                     <bds-typo variant="fs-14">{row.valor}</bds-typo>
                   </bds-table-cell>
                   <bds-table-cell type="custom">
-                    {row.disponibilidade === 'disponivel' ? (
-                      <bds-chip-tag color="success">{row.disponibilidade}</bds-chip-tag>
+                    {row.available ? (
+                      <bds-chip-tag color="success">{t('available')}</bds-chip-tag>
                     ) : (
-                      <bds-chip-tag color="danger">{row.disponibilidade}</bds-chip-tag>
+                      <bds-chip-tag color="danger">{t('unavailable')}</bds-chip-tag>
                     )}
                   </bds-table-cell>
                 </bds-table-row>
@@ -745,43 +831,53 @@ export const TableCollapse = () => {
           })}
         </bds-table>
       </bds-grid>
-
     </bds-grid>
   );
-}
+};
 
 export const TableSelected = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   const DATA = [
     {
       id: 1,
-      produto: 'Celular',
+      produto: t('prodPhone'),
       valor: '1500,00',
-      disponibilidade: 'disponivel',
+      available: true,
       marca: 'Samsung',
       modelo: 'Galaxy S20',
-      cor: 'Preto',
+      cor: t('colorBlack'),
     },
     {
       id: 2,
-      produto: 'Notebook',
+      produto: t('prodLaptop'),
       valor: '4000,00',
-      disponibilidade: 'indisponivel',
+      available: false,
       marca: 'Apple',
       modelo: 'MacBook Pro',
-      cor: 'Cinza Espacial',
+      cor: t('colorSpaceGray'),
     },
     {
       id: 3,
-      produto: 'Câmera',
+      produto: t('prodCamera'),
       valor: '800,00',
-      disponibilidade: 'disponivel',
+      available: true,
       marca: 'Canon',
       modelo: 'EOS Rebel T7',
-      cor: 'Preto',
+      cor: t('colorBlack'),
     },
   ];
 
-  const heading = ['Id', 'Produtos', 'Valor', 'Marca', 'Modelo', 'Cor', 'Disponibilidade'];
+  const heading = [
+    t('colId'),
+    t('colProducts'),
+    t('colPrice'),
+    t('colBrand'),
+    t('colModel'),
+    t('colColor'),
+    t('colAvailability'),
+  ];
 
   const [selectedItems, setSelectedItems] = useState([]);
   const [selectAll, setSelectAll] = useState(false);
@@ -810,13 +906,16 @@ export const TableSelected = () => {
   return (
     <BdsGrid direction='column' gap='2'>
       <BdsGrid justifyContent='space-between'>
-        <BdsTypo>{selectedItems.length === 0 ? "Nenhum" : selectedItems.length === DATA.length ? "Todos" : selectedItems.length} Selecionados</BdsTypo>
-      <bds-button-group color="content">
-        <bds-button>Selecionar Todos</bds-button>
-        <bds-button icon-left="share">Compartilhar</bds-button>
-        <bds-button icon-left="edit">Editar</bds-button>
-        <bds-button icon-left="trash">Deletar</bds-button>
-      </bds-button-group>
+        <BdsTypo>
+          {selectedItems.length === 0 ? t('none') : selectedItems.length === DATA.length ? t('all') : selectedItems.length}{' '}
+          {t('selected')}
+        </BdsTypo>
+        <bds-button-group color="content">
+          <bds-button>{t('selectAll')}</bds-button>
+          <bds-button icon-left="share">{t('share')}</bds-button>
+          <bds-button icon-left="edit">{t('edit')}</bds-button>
+          <bds-button icon-left="trash">{t('delete')}</bds-button>
+        </bds-button-group>
       </BdsGrid>
       <BdsTable>
         <BdsTableHeader>
@@ -861,10 +960,10 @@ export const TableSelected = () => {
                 <BdsTypo variant="fs-14">{row.cor}</BdsTypo>
               </BdsTableCell>
               <BdsTableCell>
-                {row.disponibilidade === 'disponivel' ? (
-                  <BdsChipTag color="success">{row.disponibilidade}</BdsChipTag>
+                {row.available ? (
+                  <BdsChipTag color="success">{t('available')}</BdsChipTag>
                 ) : (
-                  <BdsChipTag color="danger">{row.disponibilidade}</BdsChipTag>
+                  <BdsChipTag color="danger">{t('unavailable')}</BdsChipTag>
                 )}
               </BdsTableCell>
             </BdsTableRow>

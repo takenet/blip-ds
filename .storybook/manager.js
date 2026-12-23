@@ -1,18 +1,17 @@
-import { addons } from 'storybook/manager-api';
-import YourTheme from './YourTheme';
+import React from 'react';
+import { addons, useGlobals } from 'storybook/manager-api';
+import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events';
+import { darkTheme, lightTheme } from './YourTheme';
+import { isLocale, readLocale, readTheme, saveLocale, saveTheme } from './preferences';
+import { sidebarLabel } from './sidebar-labels.mjs';
 
-const sidebarLabels = new Map([
-  ['getting-started-releases--releases', 'Visão geral'],
-  ['vamos-começar-usar-temas-do-uai-design-system--visão-geral', 'Guia de uso'],
-  ['uai-components-theme-provider--visão-geral', 'API do componente'],
-  ['deprecated-bds-tokens', '[deprecated] BDS Tokens'],
-  ['bds-components', '[deprecated] BDS Components'],
-  ['bds-snippets', '[deprecated] BDS Snippets'],
-  ['bds-templates', '[deprecated] BDS Templates'],
-]);
+function SidebarLabel({ item }) {
+  const [globals] = useGlobals();
+  return sidebarLabel(item, isLocale(globals.locale) ? globals.locale : readLocale());
+}
 
 addons.setConfig({
-  theme: YourTheme,
+  theme: readTheme() === 'dark' ? darkTheme : lightTheme,
   panelPosition: 'bottom',
   bottomPanelHeight: 600,
   enableShortcuts: true,
@@ -28,7 +27,7 @@ addons.setConfig({
   sidebar: {
     showRoots: true,
     collapsedRoots: ['deprecated-bds-tokens', 'bds-components', 'bds-snippets', 'bds-templates'],
-    renderLabel: (item) => sidebarLabels.get(item.id) ?? item.name,
+    renderLabel: (item) => React.createElement(SidebarLabel, { item }),
   },
   toolbar: {
     title: { hidden: false },
@@ -39,4 +38,17 @@ addons.setConfig({
     'storybook/background': { hidden: false },
     'storybook/viewport': { hidden: false },
   },
+});
+
+addons.register('blip/theme', (api) => {
+  const updateTheme = ({ globals }) => {
+    if (isLocale(globals?.locale)) saveLocale(globals.locale);
+    const theme = globals?.hasTheme;
+    if (theme !== 'dark' && theme !== 'light') return;
+    saveTheme(theme);
+    api.setOptions({ theme: theme === 'dark' ? darkTheme : lightTheme });
+  };
+
+  api.on(SET_GLOBALS, updateTheme);
+  api.on(GLOBALS_UPDATED, updateTheme);
 });

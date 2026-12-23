@@ -1,6 +1,28 @@
 import React, {useEffect} from 'react';
 import DocumentationTemplate from './sidebar.mdx';
 import { BdsSidebar, BdsTypo } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    headerPlaceholder: 'Insert header here',
+    bodyPlaceholder: 'Insert your content here',
+    footerPlaceholder: 'Insert footer here',
+    openSidebar: 'Open Sidebar',
+  },
+  'pt-BR': {
+    headerPlaceholder: 'Insira o header aqui',
+    bodyPlaceholder: 'Insira o seu conteúdo aqui',
+    footerPlaceholder: 'Insira o footer aqui',
+    openSidebar: 'Abrir Sidebar',
+  },
+  es: {
+    headerPlaceholder: 'Inserta el encabezado aquí',
+    bodyPlaceholder: 'Inserta tu contenido aquí',
+    footerPlaceholder: 'Inserta el pie de página aquí',
+    openSidebar: 'Abrir Sidebar',
+  },
+};
 
 export default {
   title: 'BDS Components/Sidebar',
@@ -18,6 +40,7 @@ export default {
 };
 
 export const Properties = (args) => {
+  const locale = useStorybookLocale();
   const el = document.getElementsByClassName('sb-story');
   if (el.length !== 0) {
     el[0].style.width = '500px';
@@ -27,13 +50,13 @@ export const Properties = (args) => {
     <bds-grid xxs="12" height="95vh">
       <bds-sidebar is-open={args.isOpen} sidebar-position={args.sidebarPosition} margin={args.margin} type={args.type} background={args.background} width={args.width}>
         <div slot="header">
-          <bds-typo>Insira o header aqui</bds-typo>
+          <bds-typo>{translate(COPY, 'headerPlaceholder', locale)}</bds-typo>
         </div>
         <div slot="body">
-          <bds-typo>Insira o seu conteúdo aqui</bds-typo>
+          <bds-typo>{translate(COPY, 'bodyPlaceholder', locale)}</bds-typo>
         </div>
         <div slot="footer">
-          <bds-typo>Insira o footer aqui</bds-typo>
+          <bds-typo>{translate(COPY, 'footerPlaceholder', locale)}</bds-typo>
         </div>
       </bds-sidebar>
     </bds-grid>
@@ -86,13 +109,14 @@ Properties.argTypes = {
   },
   width: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'number',
   },
 }
 
 export const Methods = () => {
+  const locale = useStorybookLocale();
   const openSidebar = async (id) => {
     const sb = document.getElementById(id);
     sb.isOpen = true;
@@ -100,18 +124,18 @@ export const Methods = () => {
   return (
     <>
     <bds-button onClick={() => openSidebar('sidebar')}>
-        Abrir Sidebar
+        {translate(COPY, 'openSidebar', locale)}
       </bds-button>
     <bds-grid xxs="12" height="95vh">
       <bds-sidebar id="sidebar" is-open={false} sidebar-position="left" margin={true} type="over">
       <div slot="header">
-          <bds-typo>Insira o header aqui</bds-typo>
+          <bds-typo>{translate(COPY, 'headerPlaceholder', locale)}</bds-typo>
         </div>
         <div slot="body">
-          <bds-typo>Insira o seu conteúdo aqui</bds-typo>
+          <bds-typo>{translate(COPY, 'bodyPlaceholder', locale)}</bds-typo>
         </div>
         <div slot="footer">
-          <bds-typo>Insira o footer aqui</bds-typo>
+          <bds-typo>{translate(COPY, 'footerPlaceholder', locale)}</bds-typo>
         </div>
       </bds-sidebar>
     </bds-grid>

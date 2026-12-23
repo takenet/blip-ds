@@ -1,21 +1,72 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiInputStories from './uai-input.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Input
 
+<Localized locale="en">
+
+Field for short text: name, email, number, or search. Has an optional label above and a helper, error, or success message below, and participates in native forms. For multi-line text, use textarea; to choose from a list, use select.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Campo para texto curto: nome, e-mail, número ou busca. Tem rótulo opcional acima e mensagem de ajuda, erro ou sucesso abaixo, e participa de formulários nativos. Para texto em várias linhas, use o textarea; para escolher de uma lista, use o select.
+
+</Localized>
+
+<Localized locale="es">
+
+Campo para texto corto: nombre, correo electrónico, número o búsqueda. Tiene una etiqueta opcional arriba y un mensaje de ayuda, error o éxito abajo, y participa en formularios nativos. Para texto en varias líneas, use textarea; para elegir de una lista, use select.
+
+</Localized>
 
 <Canvas of={UaiInputStories.Playground} />
 
 <Controls of={UaiInputStories.Playground} />
 
+<Localized locale="en">
+
+## Usage
+
+An email form with the field controlled by state, native validation, and submission. The code below can be copied as a starting point.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
 
 Um formulário de e-mail com o campo controlado por estado, validação nativa e envio. O código abaixo pode ser copiado como ponto de partida.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Un formulario de correo electrónico con el campo controlado por estado, validación nativa y envío. El código siguiente puede copiarse como punto de partida.
+
+</Localized>
+
 <Canvas of={UaiInputStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+- Wrap the screen in a `UaiThemeProvider` and load the **Figtree** font and the UAI icon CSS once in the application.
+- The field fills the container width. To set a fixed width, use `--uai-input-width`.
+- Outside React, use the `<uai-input>` custom element with kebab-case properties (`helper-message`) and events `uaiChange`, `uaiSubmit`, etc.
+
+## States
+
+`danger` takes precedence over `success`. Error and success display an icon in addition to color. `readonly` keeps the default state appearance; `disabled` changes colors and excludes the field from the form.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - Envolva a tela em um `UaiThemeProvider` e carregue a fonte **Figtree** e o CSS dos ícones UAI uma vez na aplicação.
 - O campo ocupa a largura do contêiner. Para fixar a largura, use `--uai-input-width`.
@@ -25,7 +76,34 @@ Um formulário de e-mail com o campo controlado por estado, validação nativa e
 
 `danger` tem prioridade sobre `success`. Erro e sucesso mostram um ícone além da cor. `readonly` mantém a aparência do estado padrão; `disabled` muda as cores e tira o campo do formulário.
 
+</Localized>
+
+<Localized locale="es">
+
+- Envuelva la pantalla en un `UaiThemeProvider` y cargue la fuente **Figtree** y el CSS de los iconos UAI una sola vez en la aplicación.
+- El campo ocupa el ancho del contenedor. Para fijar el ancho, use `--uai-input-width`.
+- Fuera de React, use el custom element `<uai-input>`, con las propiedades en kebab-case (`helper-message`) y los eventos `uaiChange`, `uaiSubmit`, etc.
+
+## Estados
+
+`danger` tiene prioridad sobre `success`. Error y éxito muestran un icono además del color. `readonly` mantiene la apariencia del estado predeterminado; `disabled` cambia los colores y quita el campo del formulario.
+
+</Localized>
+
 <Canvas of={UaiInputStories.States} />
+
+<Localized locale="en">
+
+## Sizes
+
+| Size | Height |
+| --- | --- |
+| `short` | `control-height/short` |
+| `medium` (default) | `control-height/medium` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Tamanhos
 
@@ -34,15 +112,63 @@ Um formulário de e-mail com o campo controlado por estado, validação nativa e
 | `short` | `control-height/short` |
 | `medium` (padrão) | `control-height/medium` |
 
+</Localized>
+
+<Localized locale="es">
+
+## Tamaños
+
+| Tamaño | Altura |
+| --- | --- |
+| `short` | `control-height/short` |
+| `medium` (predeterminado) | `control-height/medium` |
+
+</Localized>
+
 <Canvas of={UaiInputStories.Sizes} />
+
+<Localized locale="en">
+
+## Search, adornments, and counter
+
+Search uses the same field with `type="search"` and `icon="search"`. Use slots for adornments: `input-left` (before content), `inside-input-left` (adjacent to text), and `input-right` (after text, such as a clear action). With `counterLength`, the field displays `characters/maxlength`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Busca, adornos e contador
 
 Busca é o mesmo campo com `type="search"` e `icon="search"`. Use os slots para adornos: `input-left` (antes do conteúdo), `inside-input-left` (colado ao texto) e `input-right` (depois do texto, como uma ação de limpar). Com `counterLength`, o campo mostra `caracteres/maxlength`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Búsqueda, adornos y contador
+
+La búsqueda es el mismo campo con `type="search"` e `icon="search"`. Use los slots para adornos: `input-left` (antes del contenido), `inside-input-left` (junto al texto) e `input-right` (después del texto, como una acción de limpiar). Con `counterLength`, el campo muestra `caracteres/maxlength`.
+
+</Localized>
+
 <Canvas of={UaiInputStories.SearchAndAdornments} />
 
 <Canvas of={UaiInputStories.Widths} />
+
+<Localized locale="en">
+
+## Behavior
+
+### Form
+
+- The value is submitted under the name set in `name` (or `inputName`). Without a name, the field is not submitted.
+- Resetting the form restores the initial value and emits `uaiChange`.
+- `required`, `minlength`, `maxlength`, `min`, `max`, `pattern`, and `type` block submission when unmet. The field displays the error with the message from the corresponding prop (`requiredErrorMessage`, `minlengthErrorMessage`, `minErrorMessage`, `maxErrorMessage`, `emailErrorMessage`, `numberErrorMessage`) or, if omitted, the browser's message.
+- Inside a disabled `fieldset`, the field is disabled.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -53,7 +179,43 @@ Busca é o mesmo campo com `type="search"` e `icon="search"`. Use os slots para 
 - `required`, `minlength`, `maxlength`, `min`, `max`, `pattern` e `type` bloqueiam o envio quando não são atendidos. O campo mostra o erro com a mensagem da prop correspondente (`requiredErrorMessage`, `minlengthErrorMessage`, `minErrorMessage`, `maxErrorMessage`, `emailErrorMessage`, `numberErrorMessage`) ou, sem ela, a mensagem do navegador.
 - Dentro de um `fieldset` desabilitado, o campo fica desabilitado.
 
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+### Formulario
+
+- El valor se envía con el nombre definido en `name` (o `inputName`). Sin nombre, el campo no se envía.
+- Restablecer el formulario vuelve al valor inicial y emite `uaiChange`.
+- `required`, `minlength`, `maxlength`, `min`, `max`, `pattern` y `type` bloquean el envío cuando no se cumplen. El campo muestra el error con el mensaje de la prop correspondiente (`requiredErrorMessage`, `minlengthErrorMessage`, `minErrorMessage`, `maxErrorMessage`, `emailErrorMessage`, `numberErrorMessage`) o, sin ella, el mensaje del navegador.
+- Dentro de un `fieldset` deshabilitado, el campo queda deshabilitado.
+
+</Localized>
+
 <Canvas of={UaiInputStories.Form} />
+
+<Localized locale="en">
+
+### Keyboard and events
+
+| React | Custom element | When | `detail` |
+| --- | --- | --- | --- |
+| `onUaiChange` | `uaiChange` | Value changes, by typing or programmatically | `{ value }` |
+| `onUaiInput` | `uaiInput` | On each keystroke | Native `InputEvent` |
+| `onUaiFocus` / `onUaiOnBlur` | `uaiFocus` / `uaiOnBlur` | Field gains or loses focus | — |
+| `onUaiSubmit` | `uaiSubmit` | Enter | `{ event, value }` |
+| `onUaiKeyDownBackspace` | `uaiKeyDownBackspace` | Backspace or Delete | `{ event, value }` |
+| `onUaiPatternValidation` | `uaiPatternValidation` | Leaving the field with `pattern` | `true` if the value matches the pattern |
+
+Enter inside a form submits the form, just like a native input. To prevent it, call `event.detail.event.preventDefault()` in `onUaiSubmit`. With `isSubmit`, Enter emits `uaiSubmit`, clears the field, and does not submit the form. During text composition (IME keyboards such as Japanese), Enter does not submit.
+
+Methods: `setFocus()`, `removeFocus()`, `getInputElement()`, `isValid()`, and `clear()`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Teclado e eventos
 
@@ -70,7 +232,81 @@ Enter dentro de um formulário envia o formulário, como num input nativo. Para 
 
 Métodos: `setFocus()`, `removeFocus()`, `getInputElement()`, `isValid()` e `clear()`.
 
+</Localized>
+
+<Localized locale="es">
+
+### Teclado y eventos
+
+| React | Custom element | Cuándo | `detail` |
+| --- | --- | --- | --- |
+| `onUaiChange` | `uaiChange` | El valor cambia, escribiendo o por código | `{ value }` |
+| `onUaiInput` | `uaiInput` | Con cada tecla | `InputEvent` nativo |
+| `onUaiFocus` / `onUaiOnBlur` | `uaiFocus` / `uaiOnBlur` | El campo gana o pierde el foco | — |
+| `onUaiSubmit` | `uaiSubmit` | Enter | `{ event, value }` |
+| `onUaiKeyDownBackspace` | `uaiKeyDownBackspace` | Backspace o Delete | `{ event, value }` |
+| `onUaiPatternValidation` | `uaiPatternValidation` | Al salir del campo con `pattern` | `true` si el valor cumple el patrón |
+
+Enter dentro de un formulario envía el formulario, como en un input nativo. Para impedirlo, llame a `event.detail.event.preventDefault()` en `onUaiSubmit`. Con `isSubmit`, Enter emite `uaiSubmit`, limpia el campo y no envía el formulario. Durante la composición de texto (teclados de idiomas como japonés), Enter no envía.
+
+Métodos: `setFocus()`, `removeFocus()`, `getInputElement()`, `isValid()` y `clear()`.
+
+</Localized>
+
 <Canvas of={UaiInputStories.Events} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- The label is a `<label>` associated with the native input: clicking it focuses the field.
+- Message and counter are linked to the field via `aria-describedby`; error sets `aria-invalid`.
+- Without a visible label, provide `aria-label`. Without either, the component warns in the console.
+- Focus appears on the field border (`:focus-within`), with `border/ring` border and `opacity/focus-ring` halo. In high-contrast mode, it becomes a system outline.
+- Actions in the `input-right` slot require an accessible name.
+- Placeholder contrast in the light theme is below 4.5:1 (pending on the `content/placeholder` token). Do not rely on the placeholder for essential information.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Size and shape | `control-height-short`, `control-height-medium`, `radius-lg`, `border-width-default` |
+| Spacing | `spacing-2xs` (label, field, and message), `spacing-xs` (padding, gap, and message indent) |
+| Rest and hover | `surface-paper`, `border-input`, `content-secondary` |
+| Focus | `border-ring`, `border-width-thick`, `opacity-focus-ring` |
+| Error and success | `feedback-error`, `feedback-success`; counter warning: `feedback-warning` |
+| Disabled | `surface-muted`, `border-default`, `content-disabled` |
+| Text | `body-base` (value), `caption` semibold (label), `caption` (message and counter), `content-primary`, `content-placeholder` |
+| Motion | `duration-fast`, `easing-standard`; no transition with reduced motion |
+
+## Migration from `bds-input`
+
+The API matches `BdsInput`, with these differences:
+
+| `BdsInput` | `UaiInput` |
+| --- | --- |
+| `onBdsChange`, `onBdsInput`, `onBdsOnBlur`, `onBdsFocus`, `onBdsSubmit`, `onBdsPatternValidation`, `onBdsKeyDownBackspace` | Same name with `Uai` instead of `Bds`, same `detail` |
+| Label inside the field | Label above the field |
+| Counter showing remaining characters | Counter `characters/maxlength`; `counterLengthRule` thresholds still apply to remaining characters |
+| Validation message only without `helperMessage` | Validation message replaces helper text while the field is invalid |
+| No message when the error prop is missing | Browser message |
+| Field outside native `<form>` | Participates in the form: `FormData`, reset, validation, and Enter |
+| `encode` also altered the displayed text | `encode` only escapes the value emitted in `uaiChange` |
+| `type` `password`, `phonenumber`, `date` | Work, but are deprecated (console warning): use the specialized UAI inputs |
+| `isTextarea`, `rows`, `cols`, `autoResize`, `resizable`, `minHeight`, `maxHeight`, `debounceDelay` | Deprecated, no effect: use the UAI textarea |
+| `chips` | Deprecated, no effect: use UAI input chips |
+| `iconSize` | Deprecated, no effect: icon follows the field |
+| — | `name`, `size` (`short` \| `medium`), `type="search"`, `aria-label` |
+
+Slots (`input-left`, `inside-input-left`, `input-right`), parts (`input-container`, `input`, `input__message`), and methods remain the same.
+
+## Design
+
+[UaiInput in Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2226-7)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
@@ -118,3 +354,56 @@ Slots (`input-left`, `inside-input-left`, `input-right`), parts (`input-containe
 ## Design
 
 [UaiInput no Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2226-7)
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- La etiqueta es un `<label>` asociado al input nativo: hacer clic en ella enfoca el campo.
+- El mensaje y el contador se vinculan al campo mediante `aria-describedby`; el error define `aria-invalid`.
+- Sin etiqueta visible, informe `aria-label`. Sin ninguno de los dos, el componente avisa en la consola.
+- El foco aparece en el contorno del campo (`:focus-within`), con borde `border/ring` y halo `opacity/focus-ring`. En modo de alto contraste, se convierte en un contorno del sistema.
+- Las acciones en el slot `input-right` requieren un nombre accesible.
+- El contraste del placeholder en el tema claro está por debajo de 4,5:1 (pendiente en el token `content/placeholder`). No use el placeholder para información esencial.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Tamaño y forma | `control-height-short`, `control-height-medium`, `radius-lg`, `border-width-default` |
+| Espacios | `spacing-2xs` (etiqueta, campo y mensaje), `spacing-xs` (padding, gap y sangría del mensaje) |
+| Reposo y hover | `surface-paper`, `border-input`, `content-secondary` |
+| Foco | `border-ring`, `border-width-thick`, `opacity-focus-ring` |
+| Error y éxito | `feedback-error`, `feedback-success`; contador en alerta: `feedback-warning` |
+| Deshabilitado | `surface-muted`, `border-default`, `content-disabled` |
+| Texto | `body-base` (valor), `caption` semibold (etiqueta), `caption` (mensaje y contador), `content-primary`, `content-placeholder` |
+| Movimiento | `duration-fast`, `easing-standard`; sin transición con movimiento reducido |
+
+## Migración desde `bds-input`
+
+La API es la de `BdsInput`, con estas diferencias:
+
+| `BdsInput` | `UaiInput` |
+| --- | --- |
+| `onBdsChange`, `onBdsInput`, `onBdsOnBlur`, `onBdsFocus`, `onBdsSubmit`, `onBdsPatternValidation`, `onBdsKeyDownBackspace` | Mismo nombre con `Uai` en lugar de `Bds`, mismo `detail` |
+| Etiqueta dentro del campo | Etiqueta arriba del campo |
+| Contador con caracteres restantes | Contador `caracteres/maxlength`; los rangos de `counterLengthRule` siguen aplicando sobre los restantes |
+| Mensaje de validación solo sin `helperMessage` | El mensaje de validación aparece en lugar de la ayuda mientras el campo es inválido |
+| Sin mensaje cuando falta la prop de error | Mensaje del navegador |
+| Campo fuera del `<form>` nativo | Participa en el formulario: `FormData`, reset, validación y Enter |
+| `encode` también alteraba el texto mostrado | `encode` solo escapa el valor emitido en `uaiChange` |
+| `type` `password`, `phonenumber`, `date` | Funcionan, pero están deprecados (advertencia en consola): use los inputs especializados UAI |
+| `isTextarea`, `rows`, `cols`, `autoResize`, `resizable`, `minHeight`, `maxHeight`, `debounceDelay` | Deprecados, sin efecto: use el textarea UAI |
+| `chips` | Deprecado, sin efecto: use el input de chips UAI |
+| `iconSize` | Deprecado, sin efecto: el icono sigue al campo |
+| — | `name`, `size` (`short` \| `medium`), `type="search"`, `aria-label` |
+
+Los slots (`input-left`, `inside-input-left`, `input-right`), parts (`input-container`, `input`, `input__message`) y métodos son los mismos.
+
+## Diseño
+
+[UaiInput en Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2226-7)
+
+</Localized>

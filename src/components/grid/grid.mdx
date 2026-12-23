@@ -1,12 +1,28 @@
 import { Canvas, Meta, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as GridStories from './grid.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 # Grid
+
+<Localized locale="en">
+
+> **Deprecated:** use `<uai-grid>` in new UAI interfaces. `bds-grid` remains available; when migrating, check container widths, which use UAI tokens in the new component.
+
+[Design and Accessibility](https://www.figma.com/design/EkSnl6iMfe5FvjYJKmxatM/%5BDS%5D-1.24.2--Tokens?m=auto&node-id=6576-10706&t=jxyfkgsfiGXG1Cnn-1)
+
+<br></br>
+
+## Structure
+
+Blip DS's responsive UI adapts to screen size and orientation, ensuring consistency across layouts.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Deprecado:** use `<uai-grid>` em novas interfaces UAI. O `bds-grid` continua disponível; ao migrar, confira as larguras do container, que usam tokens UAI no novo componente.
 
 [Design e Acessibilidade](https://www.figma.com/design/EkSnl6iMfe5FvjYJKmxatM/%5BDS%5D-1.24.2--Tokens?m=auto&node-id=6576-10706&t=jxyfkgsfiGXG1Cnn-1)
-
 
 <br></br>
 
@@ -14,16 +30,64 @@ import * as GridStories from './grid.stories';
 
 A UI responsiva do Blip DS adapta-se ao tamanho e orientação da tela, garantindo a consistência entre layouts.
 
+</Localized>
+
+<Localized locale="es">
+
+> **Deprecado:** usa `<uai-grid>` en nuevas interfaces UAI. `bds-grid` sigue disponible; al migrar, revisa los anchos del contenedor, que usan tokens UAI en el nuevo componente.
+
+[Diseño y Accesibilidad](https://www.figma.com/design/EkSnl6iMfe5FvjYJKmxatM/%5BDS%5D-1.24.2--Tokens?m=auto&node-id=6576-10706&t=jxyfkgsfiGXG1Cnn-1)
+
+<br></br>
+
+## Estructura
+
+La UI responsiva de Blip DS se adapta al tamaño y la orientación de la pantalla, garantizando la consistencia entre layouts.
+
+</Localized>
+
 <Canvas of={GridStories.Properties}></Canvas>
 
 <Meta isTemplate />
 
+<Localized locale="en">
+
+The following properties are shared by Grid.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As seguintes propriedades são compartilhadas pelo Grid.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por Grid.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={GridStories.FrameworkReact} />

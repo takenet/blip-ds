@@ -1,6 +1,43 @@
 import React, { useState } from 'react';
 import { UaiCheckbox, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-checkbox.mdx';
+
+const COPY = {
+  en: {
+    unchecked: 'Unchecked',
+    checked: 'Checked',
+    indeterminate: 'Partial selection',
+    disabled: 'Disabled',
+    checkedDisabled: 'Checked and disabled',
+    indeterminateDisabled: 'Partial and disabled',
+    acceptUpdates: 'I agree to receive updates',
+    submit: 'Submit',
+    reset: 'Reset',
+  },
+  'pt-BR': {
+    unchecked: 'Desmarcado',
+    checked: 'Marcado',
+    indeterminate: 'Seleção parcial',
+    disabled: 'Desabilitado',
+    checkedDisabled: 'Marcado e desabilitado',
+    indeterminateDisabled: 'Parcial e desabilitado',
+    acceptUpdates: 'Aceito receber atualizações',
+    submit: 'Enviar',
+    reset: 'Limpar',
+  },
+  es: {
+    unchecked: 'Desmarcado',
+    checked: 'Marcado',
+    indeterminate: 'Selección parcial',
+    disabled: 'Deshabilitado',
+    checkedDisabled: 'Marcado y deshabilitado',
+    indeterminateDisabled: 'Parcial y deshabilitado',
+    acceptUpdates: 'Acepto recibir actualizaciones',
+    submit: 'Enviar',
+    reset: 'Limpiar',
+  },
+};
 
 export default {
   id: 'uai-components-checkbox',
@@ -30,7 +67,7 @@ const column = {
 export const Playground = (args) => <UaiCheckbox {...args} />;
 
 Playground.args = {
-  label: 'Receber novidades',
+  label: 'Receive updates',
   size: 'standard',
   name: 'updates',
   value: 'email',
@@ -42,25 +79,28 @@ Playground.args = {
 
 Playground.argTypes = {
   size: { control: 'select', options: ['short', 'standard', 'tall'] },
-  label: { description: 'Rótulo visível e nome acessível.', control: 'text' },
-  name: { description: 'Nome usado no FormData quando marcado.', control: 'text' },
-  value: { description: 'Valor enviado quando marcado.', control: 'text' },
-  checked: { description: 'Estado marcado.', control: 'boolean' },
-  indeterminate: { description: 'Seleção parcial de um conjunto de opções.', control: 'boolean' },
-  required: { description: 'Exige que o checkbox esteja marcado no envio.', control: 'boolean' },
-  disabled: { description: 'Impede a interação e remove o valor do formulário.', control: 'boolean' },
+  label: { description: 'Visible label and accessible name.', control: 'text' },
+  name: { description: 'Field name submitted in FormData when checked.', control: 'text' },
+  value: { description: 'Value submitted when checked.', control: 'text' },
+  checked: { description: 'Checked state.', control: 'boolean' },
+  indeterminate: { description: 'Partial selection state for a group of options.', control: 'boolean' },
+  required: { description: 'Requires the checkbox to be checked on form submission.', control: 'boolean' },
+  disabled: { description: 'Prevents interaction and excludes the value from form submission.', control: 'boolean' },
 };
 
-export const States = () => (
-  <div style={column}>
-    <UaiCheckbox label="Desmarcado" />
-    <UaiCheckbox label="Marcado" checked />
-    <UaiCheckbox label="Seleção parcial" indeterminate />
-    <UaiCheckbox label="Desabilitado" disabled />
-    <UaiCheckbox label="Marcado e desabilitado" checked disabled />
-    <UaiCheckbox label="Parcial e desabilitado" indeterminate disabled />
-  </div>
-);
+export const States = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={column}>
+      <UaiCheckbox label={translate(COPY, 'unchecked', locale)} />
+      <UaiCheckbox label={translate(COPY, 'checked', locale)} checked />
+      <UaiCheckbox label={translate(COPY, 'indeterminate', locale)} indeterminate />
+      <UaiCheckbox label={translate(COPY, 'disabled', locale)} disabled />
+      <UaiCheckbox label={translate(COPY, 'checkedDisabled', locale)} checked disabled />
+      <UaiCheckbox label={translate(COPY, 'indeterminateDisabled', locale)} indeterminate disabled />
+    </div>
+  );
+};
 
 export const Sizes = () => (
   <div style={column}>
@@ -75,6 +115,7 @@ export const Sizes = () => (
 );
 
 export const Form = () => {
+  const locale = useStorybookLocale();
   const [submitted, setSubmitted] = useState('');
   return (
     <form
@@ -84,9 +125,9 @@ export const Form = () => {
         setSubmitted(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
       }}
     >
-      <UaiCheckbox label="Aceito receber atualizações" name="updates" value="email" required />
-      <button type="submit">Enviar</button>
-      <button type="reset">Limpar</button>
+      <UaiCheckbox label={translate(COPY, 'acceptUpdates', locale)} name="updates" value="email" required />
+      <button type="submit">{translate(COPY, 'submit', locale)}</button>
+      <button type="reset">{translate(COPY, 'reset', locale)}</button>
       <output>{submitted}</output>
     </form>
   );

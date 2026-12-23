@@ -1,17 +1,50 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiButtonStories from './uai-button.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Button
 
+<Localized locale="en">
+
+Triggers an action. Use a `solid` button for the primary action on a screen and `outline` or `text` for secondary actions. To navigate to another page, use a link.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Dispara uma ação. Use um botão `solid` para a ação principal da tela e `outline` ou `text` para as demais. Para navegar para outra página, use um link.
+
+</Localized>
+
+<Localized locale="es">
+
+Dispara una acción. Usa un botón `solid` para la acción principal de la pantalla y `outline` o `text` para las demás. Para navegar a otra página, usa un enlace.
+
+</Localized>
 
 <Canvas of={UaiButtonStories.Playground} />
 
 <Controls of={UaiButtonStories.Playground} />
 
+<Localized locale="en">
+
+## How to use
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
+
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+</Localized>
 
 ```jsx
 import { UaiButton, UaiThemeProvider } from 'blip-ds-react/dist/components';
@@ -24,6 +57,20 @@ import 'blip-tokens/uai-icons/css';
 </UaiThemeProvider>;
 ```
 
+<Localized locale="en">
+
+- Wrap the screen in a `UaiThemeProvider`. Without a theme, the button falls back to light theme values and logs a console warning.
+- Load the **Figtree** font and the UAI icons CSS (`blip-tokens/uai-icons/css`) once in the application.
+- Outside React, use the `<uai-button>` custom element, with the same properties in kebab-case (`icon-left`) and the `uaiClick` event.
+
+## Variants and colors
+
+`outline` and `text` apply the chosen color to the text and border. `content` is neutral.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 - Envolva a tela em um `UaiThemeProvider`. Sem tema, o botão usa os valores do tema claro e avisa no console.
 - Carregue a fonte **Figtree** e o CSS dos ícones UAI (`blip-tokens/uai-icons/css`) uma vez na aplicação.
 - Fora do React, use o custom element `<uai-button>`, com as mesmas propriedades em kebab-case (`icon-left`) e o evento `uaiClick`.
@@ -32,7 +79,36 @@ import 'blip-tokens/uai-icons/css';
 
 `outline` e `text` usam a cor escolhida no texto e na borda. `content` é neutra.
 
+</Localized>
+
+<Localized locale="es">
+
+- Envuelve la pantalla en un `UaiThemeProvider`. Sin tema, el botón usa los valores del tema claro y advierte en consola.
+- Carga la fuente **Figtree** y el CSS de los íconos UAI (`blip-tokens/uai-icons/css`) una vez en la aplicación.
+- Fuera de React, usa el custom element `<uai-button>`, con las mismas propiedades en kebab-case (`icon-left`) y el evento `uaiClick`.
+
+## Variantes y colores
+
+`outline` y `text` aplican el color elegido al texto y al borde. `content` es neutra.
+
+</Localized>
+
 <Canvas of={UaiButtonStories.VariantsAndColors} />
+
+<Localized locale="en">
+
+## Sizes
+
+| Size | Height | Horizontal padding | Radius | Text | Icon |
+| --- | --- | --- | --- | --- | --- |
+| `compact` | 24px | 8px | 8px | caption, medium | 16px |
+| `short` | 32px | 12px | 12px | body-base, medium | 20px |
+| `medium` (default) | 40px | 12px | 12px | body-base, medium | 24px |
+| `large` | 56px | 16px | 12px | body-base, medium | 24px |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Tamanhos
 
@@ -43,13 +119,60 @@ import 'blip-tokens/uai-icons/css';
 | `medium` (padrão) | 40px | 12px | 12px | body-base, medium | 24px |
 | `large` | 56px | 16px | 12px | body-base, medium | 24px |
 
+</Localized>
+
+<Localized locale="es">
+
+## Tamaños
+
+| Tamaño | Altura | Padding horizontal | Radio | Texto | Ícono |
+| --- | --- | --- | --- | --- | --- |
+| `compact` | 24px | 8px | 8px | caption, medium | 16px |
+| `short` | 32px | 12px | 12px | body-base, medium | 20px |
+| `medium` (predeterminado) | 40px | 12px | 12px | body-base, medium | 24px |
+| `large` | 56px | 16px | 12px | body-base, medium | 24px |
+
+</Localized>
+
 <Canvas of={UaiButtonStories.Sizes} />
+
+<Localized locale="en">
+
+## States
+
+In `loading`, the spinner (a ring `uai-spinner`, matching the button text color) takes the place of the left icon, the button remains focusable, and `onUaiClick` does not fire. With `prefers-reduced-motion: reduce`, the spinner rotates four times slower.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estados
 
 Em `loading`, o spinner (`uai-spinner` em anel, na cor do texto do botão) ocupa o lugar do ícone da esquerda, o botão continua focável e `onUaiClick` não roda. Com `prefers-reduced-motion: reduce`, o spinner gira quatro vezes mais devagar.
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+En `loading`, el spinner (`uai-spinner` en anillo, del color del texto del botón) ocupa el lugar del ícono izquierdo, el botón sigue siendo enfocable y `onUaiClick` no se ejecuta. Con `prefers-reduced-motion: reduce`, el spinner gira cuatro veces más lento.
+
+</Localized>
+
 <Canvas of={UaiButtonStories.States} />
+
+<Localized locale="en">
+
+## Icons
+
+Icons are `UaiIcon` from the UAI icon font. Pass the name in `icon`, `iconLeft`, or `iconRight` and the style in `iconTheme` (`outline` or `solid`). Size and color follow the button.
+
+Names not present in the UAI font, as well as `typeIcon` `logo` or `emoji`, fall back to the legacy `bds-icon` and log a console warning.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Ícones
 
@@ -57,7 +180,33 @@ Os ícones são `UaiIcon`, da fonte de ícones UAI. Informe o nome em `icon`, `i
 
 Nomes que não existem na fonte UAI, e `typeIcon` `logo` ou `emoji`, usam o `bds-icon` antigo e avisam no console.
 
+</Localized>
+
+<Localized locale="es">
+
+## Íconos
+
+Los íconos son `UaiIcon`, de la fuente de íconos UAI. Indica el nombre en `icon`, `iconLeft` o `iconRight` y el estilo en `iconTheme` (`outline` o `solid`). El tamaño y el color siguen al botón.
+
+Los nombres que no existen en la fuente UAI, así como `typeIcon` `logo` o `emoji`, usan el `bds-icon` antiguo y advierten en consola.
+
+</Localized>
+
 <Canvas of={UaiButtonStories.Icons} />
+
+<Localized locale="en">
+
+## Link (`href`)
+
+With `href`, the button renders an anchor (`a`) with the same appearance: variant, color, size, icons, and `block`. The link supports native browser gestures for opening in a new tab (right-click, Ctrl+click, middle click). Use for navigating to another page; for actions, keep it a button.
+
+- `target` controls where the link opens (`_blank` for a new tab); with `_blank`, `rel` automatically includes `noopener`.
+- When disabled or in `loading`, the link has no `href` and sets `aria-disabled`.
+- `onUaiClick` still runs with the native click event. An SPA router can call `event.detail.preventDefault()` on regular clicks and handle navigation itself; new-tab gestures continue to work natively.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Link (`href`)
 
@@ -67,7 +216,33 @@ Com `href`, o botão desenha um link (`a`) com a mesma aparência: variante, cor
 - Desabilitado ou em `loading`, o link fica sem endereço e com `aria-disabled`.
 - `onUaiClick` continua rodando, com o clique nativo. Um roteador de SPA pode chamar `event.detail.preventDefault()` no clique comum e navegar por conta própria; os gestos de abrir em outra aba continuam com o navegador.
 
+</Localized>
+
+<Localized locale="es">
+
+## Enlace (`href`)
+
+Con `href`, el botón renderiza un enlace (`a`) con la misma apariencia: variante, color, tamaño, íconos y `block`. El enlace abre en otra pestaña de forma nativa en el navegador (clic derecho, Ctrl+clic, botón central). Úsalo para navegar a otra página; para acciones, mantenlo como botón.
+
+- `target` indica dónde se abre el enlace (`_blank` para otra pestaña); con `_blank`, `rel` añade `noopener`.
+- Deshabilitado o en `loading`, el enlace queda sin dirección y con `aria-disabled`.
+- `onUaiClick` sigue ejecutándose con el evento de clic nativo. Un enrutador SPA puede llamar a `event.detail.preventDefault()` en el clic normal y navegar por su cuenta; los gestos para abrir en otra pestaña siguen gestionándose por el navegador.
+
+</Localized>
+
 <Canvas of={UaiButtonStories.Link} />
+
+<Localized locale="en">
+
+## Events
+
+| React | Custom element | When | `detail` |
+| --- | --- | --- | --- |
+| `onUaiClick` | `uaiClick` | Click, Enter, or Space; does not fire when `disabled` or `loading` | Native click event |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Eventos
 
@@ -75,7 +250,83 @@ Com `href`, o botão desenha um link (`a`) com a mesma aparência: variante, cor
 | --- | --- | --- | --- |
 | `onUaiClick` | `uaiClick` | Clique, Enter ou Space; não roda com `disabled` ou `loading` | Evento de clique nativo |
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+| React | Custom element | Cuándo | `detail` |
+| --- | --- | --- | --- |
+| `onUaiClick` | `uaiClick` | Clic, Enter o Espacio; no se ejecuta con `disabled` o `loading` | Evento de clic nativo |
+
+</Localized>
+
 <Canvas of={UaiButtonStories.Events} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- Renders a native `<button>`: Tab focuses, Enter and Space activate.
+- `type="submit"` and `type="reset"` act on the enclosing `<form>`.
+- In `loading`, the button sets `aria-busy` and `aria-disabled`.
+- Icon-only buttons require `aria-label`.
+- Actions that open panels can pass `ariaExpanded="true"` or `"false"`; the state is forwarded to the native button.
+- `ariaControls` (`aria-controls`) receives the `id`s of elements controlled by the button, such as a `uai-datepicker` it opens. Because the native button lives in the Shadow DOM, the link uses ARIA element reflection, looking up the element in the button's document or shadow root.
+- Use the public `setFocus()` method to return focus to the button after closing a panel without accessing its Shadow DOM.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Background and text | `action-primary-*`, `action-positive`, `action-positive-foreground`, `action-destructive-*`, `content-primary`, `surface-background` |
+| Text and border for positive outline/text actions | `feedback-success` |
+| Border and focus | `border-default`, `border-width-default`, `border-width-thick`, `border-ring` |
+| Hover and pressed | `overlay-hover`, `overlay-pressed`, `action-outline-*` |
+| Size and shape | `spacing-*`, `sizing-*`, `radius-md`, `radius-lg` |
+| Text | `body-base` and `caption` with `font-weight-medium` (via `UaiTypo`) |
+
+Positive `solid` buttons use the `action-positive` / `action-positive-foreground` pair,
+not the feedback token as a background with white text. In Dark mode, positive and
+destructive pairs use dark text over the light colored background. Do not replace their
+foregrounds with `fixed-bright`.
+
+The new positive tokens are optional for compatibility with the currently installed
+`blip-tokens` version: without them, the component keeps the previous recipe.
+The complete fix depends on publishing and adopting the new token library in
+[blip-ai/blip-tokens#209](https://github.com/blip-ai/blip-tokens/pull/209).
+Button props, events, dimensions, and behavior do not change.
+
+## Migration from `bds-button`
+
+The API matches `BdsButton`, with these differences:
+
+| `BdsButton` | `UaiButton` |
+| --- | --- |
+| `onBdsClick` | `onUaiClick` (`detail` carries the native click event) |
+| `bdsLoading` | `loading` (`bdsLoading` remains accepted as a deprecated alias with a console warning) |
+| `variant="primary"` | `variant="solid" color="primary"` |
+| `variant="secondary"`, `secondary--white`, or `dashed` | `variant="outline" color="content"` |
+| `variant="tertiary"` or `ghost` | `variant="text" color="content"` |
+| `variant="delete"` | `variant="solid" color="negative"` |
+| `variant="facebook"` | `variant="outline"` |
+| `size="tall"`, `standard`, `short` | `size="large"`, `medium`, `short` |
+| — | `size="compact"` (24px) |
+| `bdsLoadingVariant`, `bdsLoadingColor`, `groupIcon` | Accepted, but deprecated (console warning) |
+
+Legacy `variant` and `size` values remain accepted as deprecated: the button renders the equivalent from the table and logs
+a one-time console warning showing what to use instead. Without `color`, the legacy `variant` sets the color; with `color`
+as an attribute or property (React, Angular), it wins (`variant="delete" color="primary"` renders solid and `primary`). Migrate to the current values. Unknown values fall back to the
+default (`solid`, `primary`, `medium`) and also warn.
+
+## Design
+
+[UaiButton in Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2050-1815)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
@@ -134,3 +385,67 @@ padrão (`solid`, `primary`, `medium`) e também avisam.
 ## Design
 
 [UaiButton no Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2050-1815)
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- Renderiza un `<button>` nativo: Tab enfoca, Enter y Espacio activan.
+- `type="submit"` y `type="reset"` actúan sobre el `<form>` que envuelve al botón.
+- En `loading`, el botón recibe `aria-busy` y `aria-disabled`.
+- Los botones con solo ícono necesitan `aria-label`.
+- Las acciones que abren paneles pueden informar `ariaExpanded="true"` o `"false"`; el estado llega al botón nativo.
+- `ariaControls` (`aria-controls`) recibe los `id` de los elementos que controla el botón, como el `uai-datepicker` que abre. Como el botón nativo vive en el Shadow DOM, la vinculación se hace mediante ARIA element reflection, buscándolo en el documento o shadow root del botón.
+- Usa el método público `setFocus()` para devolver el foco al botón al cerrar un panel sin acceder a su Shadow DOM.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Fondo y texto | `action-primary-*`, `action-positive`, `action-positive-foreground`, `action-destructive-*`, `content-primary`, `surface-background` |
+| Texto y borde de acciones positivas outline/text | `feedback-success` |
+| Borde y foco | `border-default`, `border-width-default`, `border-width-thick`, `border-ring` |
+| Hover y pressed | `overlay-hover`, `overlay-pressed`, `action-outline-*` |
+| Tamaño y forma | `spacing-*`, `sizing-*`, `radius-md`, `radius-lg` |
+| Texto | `body-base` y `caption` con `font-weight-medium` (vía `UaiTypo`) |
+
+Los botones positivos `solid` usan el par `action-positive` / `action-positive-foreground`,
+no el token de feedback como fondo con texto blanco. En modo Dark, los pares positivo y
+destructivo usan texto oscuro sobre el fondo de color claro. No sustituyas sus
+foregrounds por `fixed-bright`.
+
+Los nuevos tokens positivos son opcionales para compatibilidad con la versión de
+`blip-tokens` instalada actualmente: sin ellos, el componente mantiene la receta
+anterior. La corrección completa depende de la publicación y adopción de la nueva biblioteca
+de tokens en [blip-ai/blip-tokens#209](https://github.com/blip-ai/blip-tokens/pull/209).
+Las props, eventos, dimensiones y comportamiento del botón no cambian.
+
+## Migración desde `bds-button`
+
+La API es la misma que `BdsButton`, con estas diferencias:
+
+| `BdsButton` | `UaiButton` |
+| --- | --- |
+| `onBdsClick` | `onUaiClick` (`detail` trae el evento de clic nativo) |
+| `bdsLoading` | `loading` (`bdsLoading` sigue aceptándose como alias deprecado, con advertencia en consola) |
+| `variant="primary"` | `variant="solid" color="primary"` |
+| `variant="secondary"`, `secondary--white` o `dashed` | `variant="outline" color="content"` |
+| `variant="tertiary"` o `ghost` | `variant="text" color="content"` |
+| `variant="delete"` | `variant="solid" color="negative"` |
+| `variant="facebook"` | `variant="outline"` |
+| `size="tall"`, `standard`, `short` | `size="large"`, `medium`, `short` |
+| — | `size="compact"` (24px) |
+| `bdsLoadingVariant`, `bdsLoadingColor`, `groupIcon` | Aceptados, pero deprecados (advertencia en consola) |
+
+Los valores legados de `variant` y `size` siguen aceptándose como deprecados: el botón renderiza el equivalente de la tabla y advierte
+una vez en consola qué valor usar en su lugar. Sin `color`, el valor legado de `variant` define el color; con `color` como
+atributo o propiedad (React, Angular), este prevalece (`variant="delete" color="primary"` queda sólido y `primary`). Migra a los valores actuales. Los valores desconocidos vuelven al
+predeterminado (`solid`, `primary`, `medium`) y también advierten.
+
+## Diseño
+
+[UaiButton en Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2050-1815)
+
+</Localized>

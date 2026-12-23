@@ -1,8 +1,21 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import * as UploadStories from './upload.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
 
 # Upload
+
+<Localized locale="en">
+
+> **UAI Migration:** use `uai-upload` in new developments. The legacy component remains available with no runtime changes. See [Components/Actions/Upload](?path=/docs/uai-components-upload--vis%C3%A3o-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=3389-178053&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets Form](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-form--vis%C3%A3o-geral)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Migração UAI:** use `uai-upload` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Actions/Upload](?path=/docs/uai-components-upload--vis%C3%A3o-geral).
 
@@ -10,11 +23,43 @@ import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source 
 &nbsp;|&nbsp;
 [Snippets Form](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-form--vis%C3%A3o-geral)
 
+</Localized>
+
+<Localized locale="es">
+
+> **Migración UAI:** usa `uai-upload` en nuevos desarrollos. El componente heredado sigue disponible sin cambios en tiempo de ejecución. Consulta [Components/Actions/Upload](?path=/docs/uai-components-upload--vis%C3%A3o-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=3389-178053&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets Form](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-form--vis%C3%A3o-geral)
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Overview
+
+The Upload component allows users to select a single file or multiple files to upload.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão Geral
 
 O componente Upload permite que os usuários selecionem um arquivo ou vários arquivos para upload.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+El componente Upload permite a los usuarios seleccionar uno o varios archivos para subir.
+
+</Localized>
 
 <Canvas of={UploadStories.Properties}></Canvas>
 
@@ -22,15 +67,64 @@ O componente Upload permite que os usuários selecionem um arquivo ou vários ar
 
 <br></br>
 
+<Localized locale="en">
+
+The following properties are shared by the Upload component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As propriedades a seguir são compartilhadas pelo componente Upload.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por el componente Upload.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Events
+
+Some examples of events available on the Upload component.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsUploadChange</td>
+      <td>Event emitted when the value changes.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsUploadDelete</td>
+      <td>Event emitted when an item is removed from the list.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de eventos disponíveis no componente Upload.
+
 <table border="1">
   <thead>
     <tr>
@@ -53,10 +147,58 @@ Alguns exemplos de eventos disponíveis no componente Upload.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos disponibles en el componente Upload.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsUploadChange</td>
+      <td>Evento emitido cuando cambia el valor.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsUploadDelete</td>
+      <td>Evento emitido cuando se elimina un elemento de la lista.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
 
 <Source of={UploadStories.Events} />
 
 <br></br>
+
+<Localized locale="en">
+
+File types
+You can specify file types using MIME types (Multipurpose Internet Mail Extensions). Here are some examples:
+
+<ul>
+  <li>PNG and JPEG files only: <code>data-accept=['.png', '.jpg', 'jpeg']</code></li>
+  <li>MP4 and WebM video files: <code>data-accept=['.mp4', '.webm']</code></li>
+  <li>MP3 and WAV audio files: <code>data-accept=['.mp3', '.wav']</code></li>
+  <li>PDF files, Word documents, and Word Open XML documents: <code>data-accept=['.pdf', '.doc', '.docx']</code></li>
+  <li>CSV files: <code>data-accept=['.csv']</code></li>
+</ul>
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Tipos de arquivo
 Você pode especificar tipos de arquivo usando os MIME types (Multipurpose Internet Mail Extensions). Aqui estão alguns exemplos:
@@ -69,8 +211,41 @@ Você pode especificar tipos de arquivo usando os MIME types (Multipurpose Inter
   <li>Arquivos CSV: <code>data-accept=['.csv']</code></li>
 </ul>
 
+</Localized>
+
+<Localized locale="es">
+
+Tipos de archivo
+Puedes especificar tipos de archivo usando los tipos MIME (Multipurpose Internet Mail Extensions). Aquí tienes algunos ejemplos:
+
+<ul>
+  <li>Solo archivos PNG y JPEG: <code>data-accept=['.png', '.jpg', 'jpeg']</code></li>
+  <li>Archivos de video MP4 y WebM: <code>data-accept=['.mp4', '.webm']</code></li>
+  <li>Archivos de audio MP3 y WAV: <code>data-accept=['.mp3', '.wav']</code></li>
+  <li>Archivos PDF, documentos de Word y documentos de Word Open XML: <code>data-accept=['.pdf', '.doc', '.docx']</code></li>
+  <li>Archivos CSV: <code>data-accept=['.csv']</code></li>
+</ul>
+
+</Localized>
 
 <br></br>
+
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando no React
+
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
 
 <Source of={UploadStories.FrameworkReact} />

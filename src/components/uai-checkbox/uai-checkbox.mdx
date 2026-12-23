@@ -1,21 +1,70 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiCheckboxStories from './uai-checkbox.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Checkbox
 
+<Localized locale="en">
+
+Allows selecting one or more options. Use `indeterminate` to represent partial selection of child items; upon interaction, that state switches to checked.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Permite selecionar uma ou mais opções. Use `indeterminate` para representar a seleção parcial dos itens filhos; ao interagir, esse estado passa a marcado.
+
+</Localized>
+
+<Localized locale="es">
+
+Permite seleccionar una o más opciones. Usa `indeterminate` para representar la selección parcial de elementos secundarios; al interactuar, ese estado pasa a marcado.
+
+</Localized>
 
 <Canvas of={UaiCheckboxStories.Playground} />
 
 <Controls of={UaiCheckboxStories.Playground} />
 
+<Localized locale="en">
+
+## States
+
+The control has unchecked, checked, and indeterminate states, each enabled or disabled. Hover and focus use the component's styles.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Estados
 
 O controle tem estados desmarcado, marcado e indeterminado, cada um habilitado ou desabilitado. Hover e foco usam os estilos do componente.
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+El control tiene estados desmarcado, marcado e indeterminado, cada uno habilitado o deshabilitado. Hover y foco usan los estilos del componente.
+
+</Localized>
+
 <Canvas of={UaiCheckboxStories.States} />
+
+<Localized locale="en">
+
+## Sizes
+
+`size` accepts `short`, `standard` (default), and `tall`: 16, 20, and 24 px controls using tokens `sizing-sm`, `sizing-md`, and `sizing-lg`. Checkmarks scale with the size; label typography stays the same. The circular halo uses `overlay-hover` when hovering the control or label and on keyboard focus, and does not appear when disabled.
+
+The halo fades in with a subtle expansion and fades out with contraction using `duration-fast` and `easing-standard`. The transition smoothly reverses if interaction changes; `prefers-reduced-motion: reduce` makes the change immediate.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Tamanhos
 
@@ -23,13 +72,96 @@ O controle tem estados desmarcado, marcado e indeterminado, cada um habilitado o
 
 O halo entra com fade e expansão sutil, e sai com fade e contração usando `duration-fast` e `easing-standard`. A transição pode inverter suavemente se a interação mudar; `prefers-reduced-motion: reduce` torna a mudança imediata.
 
+</Localized>
+
+<Localized locale="es">
+
+## Tamaños
+
+`size` acepta `short`, `standard` (predeterminado) y `tall`: controles de 16, 20 y 24 px con tokens `sizing-sm`, `sizing-md` y `sizing-lg`. Las marcas acompañan el tamaño; la tipografía de la etiqueta permanece igual. El halo circular usa `overlay-hover` al pasar el cursor sobre el control o la etiqueta y en foco por teclado, pero no aparece cuando está deshabilitado.
+
+El halo aparece con desvanecimiento y expansión sutil, y desaparece con desvanecimiento y contracción usando `duration-fast` y `easing-standard`. La transición se invierte suavemente si cambia la interacción; `prefers-reduced-motion: reduce` hace el cambio inmediato.
+
+</Localized>
+
 <Canvas of={UaiCheckboxStories.Sizes} />
+
+<Localized locale="en">
+
+## Forms
+
+`name` and `value` participate in `FormData` only when the checkbox is checked. Without `name`, the value is not submitted. `required` blocks submission when unchecked; `requiredErrorMessage` overrides the native browser message. Reset restores initial values and the component follows `fieldset disabled`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Formulários
 
 `name` e `value` participam do `FormData` somente quando o checkbox está marcado. Sem `name`, o valor não é enviado. `required` bloqueia o envio quando desmarcado; `requiredErrorMessage` substitui a mensagem nativa do navegador. Reset restaura os valores iniciais e o componente acompanha `fieldset disabled`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Formularios
+
+`name` y `value` participan en `FormData` únicamente cuando la casilla está marcada. Sin `name`, el valor no se envía. `required` bloquea el envío cuando está desmarcada; `requiredErrorMessage` reemplaza el mensaje nativo del navegador. Reset restaura los valores iniciales y el componente respeta `fieldset disabled`.
+
+</Localized>
+
 <Canvas of={UaiCheckboxStories.Form} />
+
+<Localized locale="en">
+
+## API and events
+
+| Property or method | Description |
+| --- | --- |
+| `label` | Visible label associated with the native input. |
+| `size` | `short`, `standard` (default), or `tall`; additive extension to the BDS contract. |
+| `aria-label` | Accessible name when there is no visible label. |
+| `name`, `value` | Name and value submitted when checked. |
+| `checked`, `indeterminate`, `disabled`, `required` | Control state and validation rules. |
+| `requiredErrorMessage` | Message displayed by the browser when `required` fails. |
+| `getInputElement()`, `getValue()`, `toggle()` | Access to the native input, state reading, and programmatic toggling. |
+| `uaiChange` | Emitted once after user interaction; `detail` contains `{ checked, indeterminate }`. |
+
+`uaiInput` is deprecated and is not emitted. To control state programmatically, update the properties instead of relying on an input event.
+
+`toggle()` emits `uaiChange`, just like in BDS. For safety, in UAI the method does not alter a disabled control; legacy allowed that programmatic change. Assigning `checked` directly remains available and does not emit `uaiChange`.
+
+## Accessibility
+
+- The label wraps the native checkbox, preserving click, focus, and keyboard semantics.
+- `indeterminate` is exposed as `aria-checked="mixed"`.
+- Without a visible label, provide `aria-label`; the component logs a console warning when both are missing.
+- The appearance preserves the native indicator in forced-colors mode.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Control and label | `sizing-sm`, `sizing-md`, `sizing-lg`, `control-height-short`, `spacing-xs`, `body-base`, `font-weight-regular` |
+| Shape and border | `radius-sm` on short, `radius-md` on others, `border-width-default`, `border-width-thick`, `border-input`, `border-ring` |
+| Selection | `action-primary-default`, `action-primary-hover`, `action-primary-foreground` |
+| Disabled | `content-disabled`, `surface-muted`, `border-input` |
+| Hover and focus halo | `overlay-hover`, `radius-full`, expansion `spacing-xs - spacing-3xs` |
+| Motion | `duration-fast`, `easing-standard`; no transition under reduced motion |
+
+## Migration from `bds-checkbox`
+
+Use `uai-checkbox` in new development. The API preserves `label`, `name`, `value`, `checked`, `indeterminate`, `disabled`, `dataTest`, `getInputElement()`, `getValue()`, and `toggle()`. The event changes from `bdsChange` to `uaiChange`; the UAI component also participates in native forms and supports `required`.
+
+## Design
+
+[Checkbox in Figma (DS Intelligence)](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=3261-7957)
+
+[Tokenized Checkbox in UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5?node-id=4168-14647). The indicator uses a visual element separate from the input to prevent checkmark collapse in native control pseudo-elements.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## API e eventos
 
@@ -75,3 +207,54 @@ Use `uai-checkbox` em novos desenvolvimentos. A API preserva `label`, `name`, `v
 [Checkbox no Figma (DS Intelligence)](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=3261-7957)
 
 [Checkbox tokenizado no UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5?node-id=4168-14647). O indicador usa um elemento visual separado do input para evitar o colapso do check em pseudoelementos de controles nativos.
+
+</Localized>
+
+<Localized locale="es">
+
+## API y eventos
+
+| Propiedad o método | Descripción |
+| --- | --- |
+| `label` | Etiqueta visible asociada al input nativo. |
+| `size` | `short`, `standard` (predeterminado) o `tall`; extensión aditiva al contrato BDS. |
+| `aria-label` | Nombre accesible cuando no hay etiqueta visible. |
+| `name`, `value` | Nombre y valor enviados cuando está marcada. |
+| `checked`, `indeterminate`, `disabled`, `required` | Estado y reglas del control. |
+| `requiredErrorMessage` | Mensaje mostrado por el navegador cuando falla la regla `required`. |
+| `getInputElement()`, `getValue()`, `toggle()` | Acceso al input nativo, lectura del estado y alternancia programática. |
+| `uaiChange` | Emitido una vez tras la interacción del usuario; `detail` contiene `{ checked, indeterminate }`. |
+
+`uaiInput` está deprecado y no se emite. Para controlar el estado por código, modifica las propiedades en lugar de depender de un evento de input.
+
+`toggle()` emite `uaiChange`, al igual que en BDS. Por seguridad, en UAI el método no modifica un control deshabilitado; el legado permitía ese cambio programático. Asignar `checked` directamente sigue disponible y no emite `uaiChange`.
+
+## Accesibilidad
+
+- La etiqueta envuelve el checkbox nativo, preservando clic, foco y semántica de teclado.
+- `indeterminate` se expone como `aria-checked="mixed"`.
+- Sin etiqueta visible, indica `aria-label`; el componente advierte en consola cuando faltan ambos.
+- La apariencia preserva el indicador nativo en modo de colores forzados.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Control y etiqueta | `sizing-sm`, `sizing-md`, `sizing-lg`, `control-height-short`, `spacing-xs`, `body-base`, `font-weight-regular` |
+| Forma y borde | `radius-sm` en short, `radius-md` en los demás, `border-width-default`, `border-width-thick`, `border-input`, `border-ring` |
+| Selección | `action-primary-default`, `action-primary-hover`, `action-primary-foreground` |
+| Deshabilitado | `content-disabled`, `surface-muted`, `border-input` |
+| Halo de hover y foco | `overlay-hover`, `radius-full`, expansión `spacing-xs - spacing-3xs` |
+| Movimiento | `duration-fast`, `easing-standard`; sin transición con movimiento reducido |
+
+## Migración desde `bds-checkbox`
+
+Usa `uai-checkbox` en nuevos desarrollos. La API preserva `label`, `name`, `value`, `checked`, `indeterminate`, `disabled`, `dataTest`, `getInputElement()`, `getValue()` y `toggle()`. El evento cambia de `bdsChange` a `uaiChange`; el componente UAI también participa en formularios nativos y admite `required`.
+
+## Diseño
+
+[Checkbox en Figma (DS Intelligence)](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=3261-7957)
+
+[Checkbox tokenizado en UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5?node-id=4168-14647). El indicador usa un elemento visual separado del input para evitar el colapso de la marca en pseudoelementos de controles nativos.
+
+</Localized>

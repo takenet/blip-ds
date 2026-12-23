@@ -1,0 +1,18 @@
+{
+  "en": {
+    "uai-duration-fast": "Motion duration, 150ms. Control state changes (hover, focus, pressed, checked, selected) and chevron rotation. Combine with easing-standard. Respect prefers-reduced-motion.",
+    "uai-duration-instant": "Motion duration, 65ms. Feedback that must not delay reading, such as a tooltip appearing or disappearing. Combine with easing-standard. Respect prefers-reduced-motion.",
+    "uai-duration-loop": "Motion duration, 800ms. One continuous animation cycle, such as spinner rotation. Combine with easing-linear. With prefers-reduced-motion, slow down or stop.",
+    "uai-duration-moderate": "Motion duration, 200ms. Overlays entering and exiting, such as dropdowns, listboxes, popovers, and toasts. Combine with easing-standard. Respect prefers-reduced-motion.",
+    "uai-easing-linear": "Linear motion curve for continuous animations at a constant speed, such as spinners. Combine with duration-loop. Do not use for state changes; use easing-standard.",
+    "uai-easing-standard": "Standard motion curve (ease) for state changes and overlays. Combine with duration-instant, duration-fast, or duration-moderate."
+  },
+  "es": {
+    "uai-duration-fast": "Duración de movimiento, 150ms. Cambios de estado de controles (hover, foco, presionado, marcado, seleccionado) y rotación del chevron. Combina con easing-standard. Respeta prefers-reduced-motion.",
+    "uai-duration-instant": "Duración de movimiento, 65ms. Respuestas que no deben retrasar la lectura, como la aparición y desaparición de un tooltip. Combina con easing-standard. Respeta prefers-reduced-motion.",
+    "uai-duration-loop": "Duración de movimiento, 800ms. Un ciclo de animación continua, como la rotación de un spinner. Combina con easing-linear. Con prefers-reduced-motion, reduce la velocidad o detén la animación.",
+    "uai-duration-moderate": "Duración de movimiento, 200ms. Entrada y salida de overlays, como dropdowns, listboxes, popovers y toasts. Combina con easing-standard. Respeta prefers-reduced-motion.",
+    "uai-easing-linear": "Curva de movimiento lineal para animaciones continuas a velocidad constante, como spinners. Combina con duration-loop. No la uses para cambios de estado; usa easing-standard.",
+    "uai-easing-standard": "Curva de movimiento estándar (ease) para cambios de estado y overlays. Combina con duration-instant, duration-fast o duration-moderate."
+  }
+}

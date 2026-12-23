@@ -1,6 +1,118 @@
 import React, { useRef, useState } from 'react';
 import { UaiButton, UaiInputDate, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-input-date.mdx';
+
+const COPY = {
+  en: {
+    defaultLabel: 'Default',
+    filledLabel: 'Filled',
+    errorLabel: 'Error',
+    successLabel: 'Success',
+    disabledLabel: 'Disabled',
+    readonlyLabel: 'Read-only',
+    helperMessage: 'Helper message',
+    chooseBusinessDay: 'Choose a business day.',
+    dateConfirmed: 'Date confirmed.',
+    focusLabel: 'Focus',
+    focusField: 'Focus field',
+    blurField: 'Remove focus',
+    dateLabel: 'Date',
+    checkIn2026: 'Check-in in 2026',
+    rangeHelper: 'Between 2026-01-01 and 2026-12-31.',
+    customMessages: 'With custom messages',
+    checkInStarts: 'Check-in starts on 2026-01-01.',
+    checkInEnds: 'Check-in ends on 2026-12-31.',
+    birthDate: 'Date of birth',
+    birthRequired: 'Enter your date of birth.',
+    invalidDate: 'This date does not exist.',
+    birthMax: 'The date must be before 2026-01-01.',
+    submit: 'Submit',
+    reset: 'Reset',
+    submitted: 'Submitted:',
+    nothingSent: 'Nothing submitted yet.',
+    noEvents: 'No events yet.',
+    visitDate: 'Visit date',
+    visitHelper: 'We operate from January to June 2026.',
+    visitRequired: 'Enter the visit date.',
+    visitMin: 'Choose a date starting from 2026-01-01.',
+    visitMax: 'Choose a date up to 2026-06-30.',
+    schedule: 'Schedule',
+    scheduledFor: 'Scheduled for:',
+  },
+  'pt-BR': {
+    defaultLabel: 'Padrão',
+    filledLabel: 'Preenchido',
+    errorLabel: 'Erro',
+    successLabel: 'Sucesso',
+    disabledLabel: 'Desabilitado',
+    readonlyLabel: 'Somente leitura',
+    helperMessage: 'Mensagem de ajuda',
+    chooseBusinessDay: 'Escolha um dia útil.',
+    dateConfirmed: 'Data confirmada.',
+    focusLabel: 'Foco',
+    focusField: 'Focar o campo',
+    blurField: 'Tirar o foco',
+    dateLabel: 'Data',
+    checkIn2026: 'Check-in em 2026',
+    rangeHelper: 'Entre 01/01/2026 e 31/12/2026.',
+    customMessages: 'Com mensagens próprias',
+    checkInStarts: 'O check-in começa em 01/01/2026.',
+    checkInEnds: 'O check-in termina em 31/12/2026.',
+    birthDate: 'Data de nascimento',
+    birthRequired: 'Informe a data de nascimento.',
+    invalidDate: 'Essa data não existe.',
+    birthMax: 'A data precisa ser anterior a 01/01/2026.',
+    submit: 'Enviar',
+    reset: 'Restaurar',
+    submitted: 'Enviado:',
+    nothingSent: 'Nada enviado ainda.',
+    noEvents: 'Nenhum evento ainda.',
+    visitDate: 'Data da visita',
+    visitHelper: 'Atendemos de janeiro a junho de 2026.',
+    visitRequired: 'Informe a data da visita.',
+    visitMin: 'Escolha uma data a partir de 01/01/2026.',
+    visitMax: 'Escolha uma data até 30/06/2026.',
+    schedule: 'Agendar',
+    scheduledFor: 'Agendado para:',
+  },
+  es: {
+    defaultLabel: 'Predeterminado',
+    filledLabel: 'Completado',
+    errorLabel: 'Error',
+    successLabel: 'Éxito',
+    disabledLabel: 'Deshabilitado',
+    readonlyLabel: 'Solo lectura',
+    helperMessage: 'Mensaje de ayuda',
+    chooseBusinessDay: 'Elige un día hábil.',
+    dateConfirmed: 'Fecha confirmada.',
+    focusLabel: 'Foco',
+    focusField: 'Enfocar el campo',
+    blurField: 'Quitar el foco',
+    dateLabel: 'Fecha',
+    checkIn2026: 'Check-in en 2026',
+    rangeHelper: 'Entre 01/01/2026 y 31/12/2026.',
+    customMessages: 'Con mensajes propios',
+    checkInStarts: 'El check-in comienza el 01/01/2026.',
+    checkInEnds: 'El check-in termina el 31/12/2026.',
+    birthDate: 'Fecha de nacimiento',
+    birthRequired: 'Ingresa la fecha de nacimiento.',
+    invalidDate: 'Esa fecha no existe.',
+    birthMax: 'La fecha debe ser anterior al 01/01/2026.',
+    submit: 'Enviar',
+    reset: 'Restablecer',
+    submitted: 'Enviado:',
+    nothingSent: 'Nada enviado aún.',
+    noEvents: 'Ningún evento aún.',
+    visitDate: 'Fecha de la visita',
+    visitHelper: 'Atendemos de enero a junio de 2026.',
+    visitRequired: 'Ingresa la fecha de la visita.',
+    visitMin: 'Elige una fecha a partir del 01/01/2026.',
+    visitMax: 'Elige una fecha hasta el 30/06/2026.',
+    schedule: 'Agendar',
+    scheduledFor: 'Agendado para:',
+  },
+};
 
 export default {
   id: 'uai-components-input-date',
@@ -41,7 +153,7 @@ const caption = {
 };
 
 /**
- * Teste todas as propriedades.
+ * Test all properties.
  */
 export const Playground = (args) => <UaiInputDate {...args} />;
 
@@ -50,14 +162,14 @@ Playground.args = {
   value: '',
   min: '',
   max: '',
-  language: 'pt_BR',
+  language: 'en_US',
   placeholder: '',
   size: 'medium',
-  helperMessage: 'Digite só os números; os separadores entram sozinhas.',
-  errorMessage: 'Informe uma data válida.',
-  successMessage: 'Data confirmada.',
-  requiredErrorMessage: 'Informe a data.',
-  dateErrorMessage: 'Essa data não existe.',
+  helperMessage: 'Type digits only; separators are added automatically.',
+  errorMessage: 'Enter a valid date.',
+  successMessage: 'Date confirmed.',
+  requiredErrorMessage: 'Enter the date.',
+  dateErrorMessage: 'This date does not exist.',
   minErrorMessage: '',
   maxErrorMessage: '',
   icon: '',
@@ -70,81 +182,114 @@ Playground.args = {
 
 Playground.argTypes = {
   label: {
-    description: 'Rótulo acima do campo. Sem valor, usa o texto padrão do idioma ("Data", "Date" ou "Fecha").',
+    description: 'Label above the field. When omitted, uses the default localized label ("Date", "Data", or "Fecha").',
     control: 'text',
   },
   value: {
-    description: 'Data em ISO `YYYY-MM-DD`. A exibição segue a região do navegador; o envio usa ISO.',
+    description: 'Date in ISO `YYYY-MM-DD`. Display follows the browser locale; form submission uses ISO.',
     control: 'text',
   },
-  min: { description: 'Data mínima aceita, em ISO `YYYY-MM-DD`. Também limita o calendário.', control: 'text' },
-  max: { description: 'Data máxima aceita, em ISO `YYYY-MM-DD`. Também limita o calendário.', control: 'text' },
+  min: { description: 'Minimum accepted date in ISO `YYYY-MM-DD`. Also constrains the calendar.', control: 'text' },
+  max: { description: 'Maximum accepted date in ISO `YYYY-MM-DD`. Also constrains the calendar.', control: 'text' },
   language: {
     table: { defaultValue: { summary: 'pt_BR' } },
-    description: 'Idioma dos textos padrão. O formato da data segue a região do navegador, não esta prop.',
+    description: 'Language of default texts. The date format follows the browser locale, not this prop.',
     options: ['pt_BR', 'en_US', 'es_ES'],
     control: { type: 'select' },
   },
   placeholder: {
-    description: 'Texto de exemplo. Sem valor, mostra o formato regional do navegador.',
+    description: 'Placeholder text. When omitted, displays the browser regional format.',
     control: 'text',
   },
   size: {
     table: { defaultValue: { summary: 'medium' } },
-    description: 'Altura do campo.',
+    description: 'Field height.',
     options: ['short', 'medium'],
     control: { type: 'select' },
   },
-  helperMessage: { description: 'Mensagem de ajuda abaixo do campo.', control: 'text' },
-  errorMessage: { description: 'Mensagem exibida com `danger`.', control: 'text' },
-  successMessage: { description: 'Mensagem exibida com `success`.', control: 'text' },
-  requiredErrorMessage: { description: 'Mensagem quando `required` e vazio.', control: 'text' },
-  dateErrorMessage: { description: 'Mensagem quando a data está incompleta ou não existe.', control: 'text' },
-  minErrorMessage: { description: 'Mensagem quando a data é anterior a `min`.', control: 'text' },
-  maxErrorMessage: { description: 'Mensagem quando a data é posterior a `max`.', control: 'text' },
-  icon: { description: 'Nome de um UaiIcon exibido antes do texto.', control: 'text' },
-  danger: { description: 'Estado de erro. Tem prioridade sobre `success`.', control: 'boolean' },
-  success: { description: 'Estado de sucesso.', control: 'boolean' },
+  helperMessage: { description: 'Helper message below the field.', control: 'text' },
+  errorMessage: { description: 'Message shown with `danger`.', control: 'text' },
+  successMessage: { description: 'Message shown with `success`.', control: 'text' },
+  requiredErrorMessage: { description: 'Message when `required` and empty.', control: 'text' },
+  dateErrorMessage: { description: 'Message when the date is incomplete or invalid.', control: 'text' },
+  minErrorMessage: { description: 'Message when the date is earlier than `min`.', control: 'text' },
+  maxErrorMessage: { description: 'Message when the date is later than `max`.', control: 'text' },
+  icon: { description: 'Name of a UaiIcon displayed before the text.', control: 'text' },
+  danger: { description: 'Error state. Takes precedence over `success`.', control: 'boolean' },
+  success: { description: 'Success state.', control: 'boolean' },
   disabled: {
-    description: 'Desabilita o campo e o botão de calendário e remove o valor do formulário.',
+    description: 'Disables the field and calendar button and excludes the value from form submission.',
     control: 'boolean',
   },
   readonly: {
-    description: 'Permite selecionar e copiar, sem editar. Esconde o botão de calendário.',
+    description: 'Allows selecting and copying without editing. Hides the calendar button.',
     control: 'boolean',
   },
-  required: { description: 'Bloqueia o envio do formulário sem uma data.', control: 'boolean' },
+  required: { description: 'Blocks form submission without a date.', control: 'boolean' },
 };
 
 /**
- * Estados do campo, nos dois temas.
+ * Field states in both themes.
  */
-export const States = () => (
-  <div style={grid}>
-    <UaiInputDate label="Padrão" helperMessage="Mensagem de ajuda" />
-    <UaiInputDate label="Preenchido" value="2026-12-25" helperMessage="Mensagem de ajuda" />
-    <UaiInputDate label="Erro" value="2026-12-25" danger errorMessage="Escolha um dia útil." />
-    <UaiInputDate label="Sucesso" value="2026-12-25" success successMessage="Data confirmada." />
-    <UaiInputDate label="Desabilitado" value="2026-12-25" disabled helperMessage="Mensagem de ajuda" />
-    <UaiInputDate label="Somente leitura" value="2026-12-25" readonly helperMessage="Mensagem de ajuda" />
-  </div>
-);
+export const States = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={grid}>
+      <UaiInputDate label={translate(COPY, 'defaultLabel', locale)} helperMessage={translate(COPY, 'helperMessage', locale)} />
+      <UaiInputDate
+        label={translate(COPY, 'filledLabel', locale)}
+        value="2026-12-25"
+        helperMessage={translate(COPY, 'helperMessage', locale)}
+      />
+      <UaiInputDate
+        label={translate(COPY, 'errorLabel', locale)}
+        value="2026-12-25"
+        danger
+        errorMessage={translate(COPY, 'chooseBusinessDay', locale)}
+      />
+      <UaiInputDate
+        label={translate(COPY, 'successLabel', locale)}
+        value="2026-12-25"
+        success
+        successMessage={translate(COPY, 'dateConfirmed', locale)}
+      />
+      <UaiInputDate
+        label={translate(COPY, 'disabledLabel', locale)}
+        value="2026-12-25"
+        disabled
+        helperMessage={translate(COPY, 'helperMessage', locale)}
+      />
+      <UaiInputDate
+        label={translate(COPY, 'readonlyLabel', locale)}
+        value="2026-12-25"
+        readonly
+        helperMessage={translate(COPY, 'helperMessage', locale)}
+      />
+    </div>
+  );
+};
 
 /**
- * O foco aparece no contorno do campo e, no botão de calendário, como anel próprio.
- * Use os botões para focar e tirar o foco por código (`setFocus()` e `removeFocus()`).
+ * Focus appears on the field outline and as its own ring on the calendar button.
+ * Use the buttons to focus and blur programmatically (`setFocus()` and `removeFocus()`).
  */
 export const Focus = () => {
+  const locale = useStorybookLocale();
   const field = useRef(null);
   return (
     <div style={column}>
-      <UaiInputDate ref={field} label="Foco" value="2026-12-25" helperMessage="Mensagem de ajuda" />
+      <UaiInputDate
+        ref={field}
+        label={translate(COPY, 'focusLabel', locale)}
+        value="2026-12-25"
+        helperMessage={translate(COPY, 'helperMessage', locale)}
+      />
       <div style={row}>
         <UaiButton variant="outline" color="content" onUaiClick={() => field.current.setFocus()}>
-          Focar o campo
+          {translate(COPY, 'focusField', locale)}
         </UaiButton>
         <UaiButton variant="text" color="content" onUaiClick={() => field.current.removeFocus()}>
-          Tirar o foco
+          {translate(COPY, 'blurField', locale)}
         </UaiButton>
       </div>
     </div>
@@ -152,21 +297,24 @@ export const Focus = () => {
 };
 
 /**
- * Tamanhos `short` e `medium` (padrão).
+ * `short` and `medium` (default) sizes.
  */
-export const Sizes = () => (
-  <div style={column}>
-    {['short', 'medium'].map((size) => (
-      <div key={size}>
-        <div style={caption}>size="{size}"</div>
-        <UaiInputDate size={size} label="Data" />
-      </div>
-    ))}
-  </div>
-);
+export const Sizes = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={column}>
+      {['short', 'medium'].map((size) => (
+        <div key={size}>
+          <div style={caption}>size="{size}"</div>
+          <UaiInputDate size={size} label={translate(COPY, 'dateLabel', locale)} />
+        </div>
+      ))}
+    </div>
+  );
+};
 
 /**
- * O mesmo `value` ISO nos três idiomas: muda os textos padrão, mantendo a região do navegador.
+ * The same ISO `value` across all three languages: changes default texts while keeping the browser locale format.
  */
 export const Languages = () => (
   <div style={grid}>
@@ -181,33 +329,38 @@ export const Languages = () => (
 );
 
 /**
- * `min` e `max` limitam a digitação válida e o calendário. Saia do campo com uma data fora do intervalo para ver a
- * mensagem; sem `minErrorMessage` ou `maxErrorMessage`, aparece o texto padrão com o limite.
+ * `min` and `max` constrain valid input and the calendar. Blur the field with an out-of-range date to see the message;
+ * without `minErrorMessage` or `maxErrorMessage`, the default message with the bound is shown.
  */
-export const Range = () => (
-  <div style={grid}>
-    <UaiInputDate
-      label="Check-in em 2026"
-      min="2026-01-01"
-      max="2026-12-31"
-      value="2025-12-31"
-      helperMessage="Entre 01/01/2026 e 31/12/2026."
-    />
-    <UaiInputDate
-      label="Com mensagens próprias"
-      min="2026-01-01"
-      max="2026-12-31"
-      value="2027-01-15"
-      minErrorMessage="O check-in começa em 01/01/2026."
-      maxErrorMessage="O check-in termina em 31/12/2026."
-    />
-  </div>
-);
+export const Range = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={grid}>
+      <UaiInputDate
+        label={translate(COPY, 'checkIn2026', locale)}
+        min="2026-01-01"
+        max="2026-12-31"
+        value="2025-12-31"
+        helperMessage={translate(COPY, 'rangeHelper', locale)}
+      />
+      <UaiInputDate
+        label={translate(COPY, 'customMessages', locale)}
+        min="2026-01-01"
+        max="2026-12-31"
+        value="2027-01-15"
+        minErrorMessage={translate(COPY, 'checkInStarts', locale)}
+        maxErrorMessage={translate(COPY, 'checkInEnds', locale)}
+      />
+    </div>
+  );
+};
 
 /**
- * Formulário nativo: com `name`, envia a data em ISO. Sem data válida, nada é enviado. O reset volta à data inicial.
+ * Native form: with `name`, submits the date in ISO format. Without a valid date, nothing is submitted. Reset restores
+ * the initial date.
  */
 export const Form = () => {
+  const locale = useStorybookLocale();
   const [sent, setSent] = useState(null);
   return (
     <form
@@ -219,29 +372,32 @@ export const Form = () => {
     >
       <UaiInputDate
         name="birth"
-        label="Data de nascimento"
+        label={translate(COPY, 'birthDate', locale)}
         value="1990-05-20"
         max="2026-01-01"
         required
-        requiredErrorMessage="Informe a data de nascimento."
-        dateErrorMessage="Essa data não existe."
-        maxErrorMessage="A data precisa ser anterior a 01/01/2026."
+        requiredErrorMessage={translate(COPY, 'birthRequired', locale)}
+        dateErrorMessage={translate(COPY, 'invalidDate', locale)}
+        maxErrorMessage={translate(COPY, 'birthMax', locale)}
       />
       <div style={row}>
-        <UaiButton type="submit">Enviar</UaiButton>
+        <UaiButton type="submit">{translate(COPY, 'submit', locale)}</UaiButton>
         <UaiButton type="reset" variant="outline" color="content">
-          Restaurar
+          {translate(COPY, 'reset', locale)}
         </UaiButton>
       </div>
-      <div style={caption}>{sent ? `Enviado: ${sent}` : 'Nada enviado ainda.'}</div>
+      <div style={caption}>
+        {sent ? `${translate(COPY, 'submitted', locale)} ${sent}` : translate(COPY, 'nothingSent', locale)}
+      </div>
     </form>
   );
 };
 
 /**
- * Eventos emitidos ao digitar, escolher no calendário, focar e sair. `uaiChange` traz a data em ISO.
+ * Events emitted when typing, picking from the calendar, focusing, and blurring. `uaiChange` carries the ISO date.
  */
 export const Events = () => {
+  const locale = useStorybookLocale();
   const [log, setLog] = useState([]);
   const add = (name) => (event) => {
     const detail = event.detail && event.detail.value !== undefined ? `: "${event.detail.value}"` : '';
@@ -250,14 +406,14 @@ export const Events = () => {
   return (
     <div style={column}>
       <UaiInputDate
-        label="Data"
+        label={translate(COPY, 'dateLabel', locale)}
         onUaiChange={add('uaiChange')}
         onUaiInput={add('uaiInput')}
         onUaiFocus={add('uaiFocus')}
         onUaiOnBlur={add('uaiOnBlur')}
       />
       <div style={caption}>
-        {log.length ? log.map((item, index) => <div key={index}>{item}</div>) : 'Nenhum evento ainda.'}
+        {log.length ? log.map((item, index) => <div key={index}>{item}</div>) : translate(COPY, 'noEvents', locale)}
       </div>
     </div>
   );
@@ -281,28 +437,29 @@ export function ScheduleForm() {
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)' }}>
         <UaiInputDate
           name="visit"
-          label="Data da visita"
-          helperMessage="Atendemos de janeiro a junho de 2026."
+          label="Visit date"
+          helperMessage="We operate from January to June 2026."
           value={date}
           min="2026-01-01"
           max="2026-06-30"
           required
-          requiredErrorMessage="Informe a data da visita."
-          minErrorMessage="Escolha uma data a partir de 01/01/2026."
-          maxErrorMessage="Escolha uma data até 30/06/2026."
+          requiredErrorMessage="Enter the visit date."
+          minErrorMessage="Choose a date starting from 2026-01-01."
+          maxErrorMessage="Choose a date up to 2026-06-30."
           onUaiChange={(event) => setDate(event.detail.value)}
         />
-        <UaiButton type="submit">Agendar</UaiButton>
-        {sent && <span>Agendado para: {sent}</span>}
+        <UaiButton type="submit">Schedule</UaiButton>
+        {sent && <span>Scheduled for: {sent}</span>}
       </form>
     </UaiThemeProvider>
   );
 }`;
 
 /**
- * Formulário de agendamento com a data controlada por estado e limitada por `min` e `max`. O valor enviado é ISO.
+ * Scheduling form with state-controlled date bounded by `min` and `max`. The submitted value is ISO.
  */
 export const Usage = () => {
+  const locale = useStorybookLocale();
   const [date, setDate] = useState('');
   const [sent, setSent] = useState('');
 
@@ -315,19 +472,23 @@ export const Usage = () => {
     <form onSubmit={handleSubmit} style={column}>
       <UaiInputDate
         name="visit"
-        label="Data da visita"
-        helperMessage="Atendemos de janeiro a junho de 2026."
+        label={translate(COPY, 'visitDate', locale)}
+        helperMessage={translate(COPY, 'visitHelper', locale)}
         value={date}
         min="2026-01-01"
         max="2026-06-30"
         required
-        requiredErrorMessage="Informe a data da visita."
-        minErrorMessage="Escolha uma data a partir de 01/01/2026."
-        maxErrorMessage="Escolha uma data até 30/06/2026."
+        requiredErrorMessage={translate(COPY, 'visitRequired', locale)}
+        minErrorMessage={translate(COPY, 'visitMin', locale)}
+        maxErrorMessage={translate(COPY, 'visitMax', locale)}
         onUaiChange={(event) => setDate(event.detail.value)}
       />
-      <UaiButton type="submit">Agendar</UaiButton>
-      {sent && <span style={caption}>Agendado para: {sent}</span>}
+      <UaiButton type="submit">{translate(COPY, 'schedule', locale)}</UaiButton>
+      {sent && (
+        <span style={caption}>
+          {translate(COPY, 'scheduledFor', locale)} {sent}
+        </span>
+      )}
     </form>
   );
 };

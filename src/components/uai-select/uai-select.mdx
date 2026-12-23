@@ -1,45 +1,184 @@
 import { Meta, Controls, Canvas, Source } from '@storybook/addon-docs/blocks';
 import * as SelectStories from './uai-select.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta of={SelectStories} />
 
 # Select
 
+<Localized locale="en">
+
+Field for choosing an option from a list. Shows the label of the chosen option and opens a `listbox` below or above the field, with full keyboard support (arrows, Home, End, Enter, Space, Esc, and first-letter typeahead) and ARIA `combobox` and `listbox` roles. Participates in native forms: with `name`, submits the chosen value.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Campo para escolher uma opção de uma lista. Mostra o rótulo da opção escolhida e abre um `listbox` abaixo ou acima do campo, com teclado completo (setas, Home, End, Enter, Espaço, Esc e digitação da primeira letra) e papéis ARIA `combobox` e `listbox`. Participa de formulários nativos: com `name`, envia o valor escolhido.
+
+</Localized>
+
+<Localized locale="es">
+
+Campo para elegir una opción de una lista. Muestra la etiqueta de la opción elegida y abre un `listbox` debajo o encima del campo, con soporte completo de teclado (flechas, Home, End, Enter, Espacio, Esc y escritura de la primera letra) y roles ARIA `combobox` y `listbox`. Participa en formularios nativos: con `name`, envía el valor elegido.
+
+</Localized>
 
 <Canvas of={SelectStories.Playground} />
 
 <Controls of={SelectStories.Playground} />
 
+<Localized locale="en">
+
+## Options
+
+Pass `options` as an array of `{ value, label, icon?, disabled? }`, or write `uai-select-option` elements as children. If both are provided, `options` takes precedence. In HTML, `options` also accepts a JSON array, just like `bds-select`, `uai-select-chips`, and `uai-autocomplete`:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Opções
 
 Passe `options` como array de `{ value, label, icon?, disabled? }`, ou escreva `uai-select-option` como filhos. Se houver os dois, vale `options`. Em HTML, `options` também aceita um array em JSON, como no `bds-select`, no `uai-select-chips` e no `uai-autocomplete`:
+
+</Localized>
+
+<Localized locale="es">
+
+## Opciones
+
+Pasa `options` como un array de `{ value, label, icon?, disabled? }`, o escribe `uai-select-option` como hijos. Si se proporcionan ambos, prevalece `options`. En HTML, `options` también acepta un array en JSON, como en `bds-select`, `uai-select-chips` y `uai-autocomplete`:
+
+</Localized>
 
 ```html
 <uai-select label="Número" options='[{"value":"1","label":"Um"},{"value":"2","label":"Dois"}]'></uai-select>
 ```
 
+<Localized locale="en">
+
+Invalid JSON logs a console warning (`[uai-select] options must be an array or a JSON array…`) and the field falls back to `uai-select-option` children, if any.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Um JSON inválido avisa no console (`[uai-select] options must be an array or a JSON array…`) e o campo usa os filhos `uai-select-option`, se houver.
 
+</Localized>
+
+<Localized locale="es">
+
+Un JSON inválido muestra una advertencia en consola (`[uai-select] options must be an array or a JSON array…`) y el campo usa los hijos `uai-select-option`, si existen.
+
+</Localized>
+
 <Canvas of={SelectStories.DeclarativeOptions} />
+
+<Localized locale="en">
+
+## Controlled value
+
+`value` sets the chosen option and `uaiChange` (`detail: { value, label }`) fires only on user action, never on initial load.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Valor controlado
 
 `value` define a opção escolhida e `uaiChange` (`detail: { value, label }`) dispara só por ação da pessoa, nunca ao carregar.
 
+</Localized>
+
+<Localized locale="es">
+
+## Valor controlado
+
+`value` define la opción elegida y `uaiChange` (`detail: { value, label }`) se dispara solo por acción de la persona, nunca al cargar.
+
+</Localized>
+
 <Canvas of={SelectStories.Controlled} />
+
+<Localized locale="en">
+
+## States
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estados
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+</Localized>
+
 <Canvas of={SelectStories.States} />
+
+<Localized locale="en">
+
+## Icon and disabled option
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Ícone e opção desabilitada
 
+</Localized>
+
+<Localized locale="es">
+
+## Ícono y opción deshabilitada
+
+</Localized>
+
 <Canvas of={SelectStories.WithIconAndDisabledOption} />
+
+<Localized locale="en">
+
+## Form
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Formulário
 
+</Localized>
+
+<Localized locale="es">
+
+## Formulario
+
+</Localized>
+
 <Canvas of={SelectStories.InsideForm} />
+
+<Localized locale="en">
+
+## Migration from `bds-select`
+
+| `bds-select` | `uai-select` |
+| --- | --- |
+| `options` (JSON string or array) | `options` (JSON string or array), or `uai-select-option` children |
+| `bdsChange` | `uaiChange` with `{ value, label }` |
+| `bdsCancel`, `bdsFocus`, `bdsBlur` | `uaiCancel`, `uaiFocus`, `uaiBlur` |
+| `optionsPosition` | automatic: opens toward the side with available space |
+| `bds-select-option` with `typeOption`, `bulkOption`, `status` | out of scope (for multi-select with chips, use `uai-select-chips`) |
+
+Out of scope: multi-select with chips (use `uai-select-chips`) and searching in long lists (use `uai-autocomplete`).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Migração de `bds-select`
 
@@ -52,3 +191,21 @@ Um JSON inválido avisa no console (`[uai-select] options must be an array or a 
 | `bds-select-option` com `typeOption`, `bulkOption`, `status` | fora de escopo (para multisseleção com chips, use `uai-select-chips`) |
 
 Fora de escopo: multisseleção com chips (use `uai-select-chips`) e busca em listas longas (use `uai-autocomplete`).
+
+</Localized>
+
+<Localized locale="es">
+
+## Migración desde `bds-select`
+
+| `bds-select` | `uai-select` |
+| --- | --- |
+| `options` (string JSON o array) | `options` (string JSON o array), o hijos `uai-select-option` |
+| `bdsChange` | `uaiChange` con `{ value, label }` |
+| `bdsCancel`, `bdsFocus`, `bdsBlur` | `uaiCancel`, `uaiFocus`, `uaiBlur` |
+| `optionsPosition` | automático: abre hacia el lado con espacio disponible |
+| `bds-select-option` con `typeOption`, `bulkOption`, `status` | fuera de alcance (para multiselección con chips, usa `uai-select-chips`) |
+
+Fuera de alcance: multiselección con chips (usa `uai-select-chips`) y búsqueda en listas largas (usa `uai-autocomplete`).
+
+</Localized>

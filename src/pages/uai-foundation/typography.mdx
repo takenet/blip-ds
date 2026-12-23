@@ -1,11 +1,32 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import { FontTokens, TextStyles } from './foundation-blocks';
 
 <Meta id="uai-foundation-typography" title="Foundations/Typography" />
 
-# Typography
+<Localized locale="en">
+
+<h1 id="typography">Typography</h1>
+
+UAI uses the **Figtree** font across the entire interface. Text follows Figma text styles, and each style is a combination of `variant` and `bold` on `UaiTypo`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h1 id="typography">Tipografia</h1>
 
 O UAI usa a fonte **Figtree** em toda a interface. Os textos seguem os estilos de texto do Figma, e cada estilo é uma combinação de `variant` e `bold` do `UaiTypo`.
+
+</Localized>
+
+<Localized locale="es">
+
+<h1 id="typography">Tipografía</h1>
+
+UAI usa la fuente **Figtree** en toda la interfaz. Los textos siguen los estilos de texto de Figma, y cada estilo es una combinación de `variant` y `bold` en `UaiTypo`.
+
+</Localized>
 
 ```jsx
 import { UaiTypo } from 'blip-ds-react/dist/components';
@@ -15,14 +36,54 @@ import { UaiTypo } from 'blip-ds-react/dist/components';
 </UaiTypo>;
 ```
 
+<Localized locale="en">
+
+Load Figtree once in your application (weights 400, 500, 600, and 700). Without it, text falls back to the current `blip-ds` font.
+
+<h2 id="estilos-de-texto">Text styles</h2>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Carregue a Figtree uma vez na aplicação (pesos 400, 500, 600 e 700). Sem ela, o texto usa a fonte atual do blip-ds.
 
-## Estilos de texto
+<h2 id="estilos-de-texto">Estilos de texto</h2>
+
+</Localized>
+
+<Localized locale="es">
+
+Carga Figtree una vez en la aplicación (pesos 400, 500, 600 y 700). Sin ella, el texto usa la fuente actual de `blip-ds`.
+
+<h2 id="estilos-de-texto">Estilos de texto</h2>
+
+</Localized>
 
 <TextStyles />
 
+<Localized locale="en">
+
+`UaiTypo` also includes `title-lg` (18/24), `title-md` (16/24), `title-sm` (14/20), `body-lg` (16/24), and `body-sm` (12/20), with their own tokens and all four weights. `title` is equivalent to `title-md`. Figma text styles for these variants will appear in this table once `blip-tokens` publishes them.
+
+<h2 id="fontes-pesos-e-espaçamento-entre-letras">Fonts, weights, and letter spacing</h2>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 O `UaiTypo` também tem `title-lg` (18/24), `title-md` (16/24), `title-sm` (14/20), `body-lg` (16/24) e `body-sm` (12/20), com tokens próprios e os quatro pesos. `title` é o mesmo que `title-md`. Os estilos de texto do Figma dessas variantes entram nesta tabela quando o `blip-tokens` publicá-los.
 
-## Fontes, pesos e espaçamento entre letras
+<h2 id="fontes-pesos-e-espaçamento-entre-letras">Fontes, pesos e espaçamento entre letras</h2>
+
+</Localized>
+
+<Localized locale="es">
+
+`UaiTypo` también incluye `title-lg` (18/24), `title-md` (16/24), `title-sm` (14/20), `body-lg` (16/24) y `body-sm` (12/20), con sus propios tokens y los cuatro pesos. `title` equivale a `title-md`. Los estilos de texto de Figma de estas variantes aparecerán en esta tabla cuando `blip-tokens` los publique.
+
+<h2 id="fontes-pesos-e-espaçamento-entre-letras">Fuentes, pesos y espaciado entre letras</h2>
+
+</Localized>
 
 <FontTokens />

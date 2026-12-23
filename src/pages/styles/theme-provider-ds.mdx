@@ -1,31 +1,87 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
 import * as ThemeProviderStories from '../../components/theme-provider/theme-provider.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Unstyled } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta id="vamos-começar-usar-temas-do-uai-design-system" title="Foundations/Theme Provider" />
 
+<Localized locale="en">
 
-# Utilizar temas do Uai Design System
+<h1 id="utilizar-temas-do-uai-design-system">Using UAI Design System themes</h1>
+
+The Theme Provider component simplifies theme management in projects, allowing developers to easily define and control the global application theme. By encapsulating the theme in a single component, it simplifies maintenance and supports dynamic themes such as light, dark, and high-contrast, resulting in consistent, flexible, and accessible interfaces.
+
+This tutorial is divided into two parts: first, importing and using the theme component in an outer screen file; second, using the other components inside screens wrapped by the theme component.
+
+<h2 id="parte-1-importar-e-utilizar-o-componente-de-tema-em-um-arquivo-de-tela-externo">Part 1: Import and use the Theme Provider in an outer screen file</h2>
+
+<h3 id="importação-do-componente-de-tema">Import the Theme Provider</h3>
+
+In the outer screen file, import the theme component from `blip-ds`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h1 id="utilizar-temas-do-uai-design-system">Utilizar temas do Uai Design System</h1>
 
 O componente Theme Provider simplifica a gestão de temas em projetos, permitindo aos desenvolvedores definir e controlar facilmente o tema global da aplicação. Ao encapsular o tema em um único componente, facilita a manutenção do código e oferece suporte a temas dinâmicos, como claros, escuros e de alto contraste. Isso resulta em interfaces consistentes, flexíveis e acessíveis, proporcionando uma experiência de usuário excepcional.
 
 Vamos dividir o tutorial em duas partes: a primeira parte será sobre a importação e utilização do componente de tema em um arquivo de tela externo, e a segunda parte será sobre a utilização dos demais componentes dentro de outras telas, englobados pelo componente de tema.
 
+<h2 id="parte-1-importar-e-utilizar-o-componente-de-tema-em-um-arquivo-de-tela-externo">Parte 1: Importar e Utilizar o Componente de Tema em um Arquivo de Tela Externo</h2>
 
-<br></br>
+<h3 id="importação-do-componente-de-tema">Importação do Componente de Tema:</h3>
 
-## Parte 1: Importar e Utilizar o Componente de Tema em um Arquivo de Tela Externo
-
-### Importação do Componente de Tema:
 No arquivo de tela externo, importe o componente de tema da biblioteca "blip-ds".
+
+</Localized>
+
+<Localized locale="es">
+
+<h1 id="utilizar-temas-do-uai-design-system">Usar temas de UAI Design System</h1>
+
+El componente Theme Provider simplifica la gestión de temas en los proyectos, permitiendo definir y controlar fácilmente el tema global de la aplicación. Al encapsular el tema en un único componente, facilita el mantenimiento y ofrece soporte para temas dinámicos como claro, oscuro y alto contraste, logrando interfaces consistentes, flexibles y accesibles.
+
+Este tutorial se divide en dos partes: la primera cubre cómo importar y usar el componente de tema en un archivo de pantalla externo, y la segunda muestra cómo usar el resto de los componentes dentro de otras pantallas envueltas por el componente de tema.
+
+<h2 id="parte-1-importar-e-utilizar-o-componente-de-tema-em-um-arquivo-de-tela-externo">Parte 1: Importar y usar el componente de tema en un archivo de pantalla externo</h2>
+
+<h3 id="importação-do-componente-de-tema">Importar el componente de tema</h3>
+
+En el archivo de pantalla externo, importa el componente de tema desde la biblioteca `blip-ds`.
+
+</Localized>
 
 ```jsx
 
 import React from 'react';
 import { BdsThemeProvider } from 'blip-ds';
 ```
-### Definição do Componente de Tela:
+
+<Localized locale="en">
+
+<h3 id="definição-do-componente-de-tela">Define the screen component</h3>
+
+Create the outer screen component and wrap the desired content with the theme component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h3 id="definição-do-componente-de-tela">Definição do Componente de Tela:</h3>
+
 Crie o componente de tela externo e envolva o conteúdo desejado com o componente de tema.
+
+</Localized>
+
+<Localized locale="es">
+
+<h3 id="definição-do-componente-de-tela">Definir el componente de pantalla</h3>
+
+Crea el componente de pantalla externo y envuelve el contenido deseado con el componente de tema.
+
+</Localized>
 
 ```jsx
 
@@ -39,24 +95,84 @@ const TelaExterna = () => {
 
 export default TelaExterna;
 ```
-Os temas hoje disponíveis são:
-<ol>
-  <li>Light</li>
-  <li>Dark</li>
-  <li>High-contrast</li>
-</ol>
 
-## Parte 2: Utilizar os Demais Componentes Dentro de Outras Telas, Englobados pelo Componente de Tema
-### Importação dos Demais Componentes:
+<Localized locale="en">
+
+Available themes:
+
+1. `light`
+2. `dark`
+3. `high-contrast`
+
+<h2 id="parte-2-utilizar-os-demais-componentes-dentro-de-outras-telas-englobados-pelo-componente-de-tema">Part 2: Use other components inside screens wrapped by the Theme Provider</h2>
+
+<h3 id="importação-dos-demais-componentes">Import the other components</h3>
+
+In other screens where you want to use components from `blip-ds`, import them normally.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+Os temas hoje disponíveis são:
+
+1. Light
+2. Dark
+3. High-contrast
+
+<h2 id="parte-2-utilizar-os-demais-componentes-dentro-de-outras-telas-englobados-pelo-componente-de-tema">Parte 2: Utilizar os Demais Componentes Dentro de Outras Telas, Englobados pelo Componente de Tema</h2>
+
+<h3 id="importação-dos-demais-componentes">Importação dos Demais Componentes:</h3>
+
 Em outras telas onde você deseja utilizar os componentes da biblioteca "blip-ds", importe-os normalmente.
+
+</Localized>
+
+<Localized locale="es">
+
+Los temas disponibles actualmente son:
+
+1. `light`
+2. `dark`
+3. `high-contrast`
+
+<h2 id="parte-2-utilizar-os-demais-componentes-dentro-de-outras-telas-englobados-pelo-componente-de-tema">Parte 2: Usar los demás componentes dentro de otras pantallas envueltas por el componente de tema</h2>
+
+<h3 id="importação-dos-demais-componentes">Importar los demás componentes</h3>
+
+En otras pantallas donde quieras usar los componentes de la biblioteca `blip-ds`, impórtalos normalmente.
+
+</Localized>
+
 ```jsx
 
 import React from 'react';
 import { BdsGrid, BdsPaper, BdsTypo, BdsInputChips, BdsAvatar, BdsBanner } from 'blip-ds';
 ```
 
-## Criação do Componente de Tela:
+<Localized locale="en">
+
+<h2 id="criação-do-componente-de-tela">Create the screen component</h2>
+
+In each screen where you want to use the components, create the screen component and render the `blip-ds` components inside the theme provider.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h2 id="criação-do-componente-de-tela">Criação do Componente de Tela:</h2>
+
 Em cada tela onde você deseja utilizar os componentes, crie o componente de tela e utilize os componentes da biblioteca "blip-ds" dentro do componente de tema.
+
+</Localized>
+
+<Localized locale="es">
+
+<h2 id="criação-do-componente-de-tela">Crear el componente de pantalla</h2>
+
+En cada pantalla donde quieras usar los componentes, crea el componente de pantalla y utiliza los componentes de la biblioteca `blip-ds` dentro del componente de tema.
+
+</Localized>
 
 ```jsx
 
@@ -99,4 +215,20 @@ export default MinhaTela;
 ```
 <Canvas of={ThemeProviderStories.Properties}></Canvas>
 
+<Localized locale="en">
+
+With these steps, you imported and used the Theme Provider in an outer screen file and used other `blip-ds` components inside it across screens, ensuring visual consistency and easier maintenance throughout the project.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Com esses passos, você importou e utilizou o componente de tema em um arquivo de tela externo, e utilizou os demais componentes da biblioteca "blip-ds" em outras telas, englobados pelo componente de tema. Isso garante consistência visual e facilita a manutenção do código em todo o projeto.
+
+</Localized>
+
+<Localized locale="es">
+
+Con estos pasos, importaste y usaste el componente de tema en un archivo de pantalla externo, y utilizaste los demás componentes de la biblioteca `blip-ds` en otras pantallas envueltas por él, garantizando consistencia visual y un mantenimiento más sencillo en todo el proyecto.
+
+</Localized>

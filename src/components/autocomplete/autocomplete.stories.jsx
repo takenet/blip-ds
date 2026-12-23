@@ -55,30 +55,30 @@ export const Properties = (args) => {
 Properties.argTypes = {
   label: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Coloque o texto que será exibido como rótulo do componente.',
+    description: 'Set the text displayed as the component label.',
     control: 'text',
   },
   icon: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Defina o ícone que será utilizado no botão (Apenas ícones no estilo outline).',
+    description: 'Set the icon used in the field (outline icons only).',
     control: 'text',
   },
   disabled: {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Defina se o componente estará desabilitado (não interativo).',
+    description: 'Set whether the component is disabled (non-interactive).',
     control: 'boolean',
   },
   selectionType: {
     table: {
       defaultValue: { summary: 'single' },
     },
-    description: 'Defina o tipo de seleção dos itens. "single" permite selecionar um item por vez, "multiple" permite múltiplas seleções.',
+    description: 'Set the item selection mode. "single" allows one item at a time, "multiple" allows multiple selections.',
     options: ['single', 'multiple'],
     control: 'select',
   },
@@ -86,98 +86,98 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Define se aparece a opção de selecionar todos.',
+    description: 'Set whether the select-all option is displayed.',
     control: 'boolean',
   },
   selectionTitle: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Texto do título exibido ao selecionar múltiplos itens.',
+    description: 'Title text displayed when selecting multiple items.',
     control: 'text',
   },
   placeholder: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Texto exibido como uma dica no campo de entrada quando não há valor.',
+    description: 'Hint text displayed inside the input field when empty.',
     control: 'text',
   },
   errorMessage: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Mensagem de erro exibida quando o valor não é válido.',
+    description: 'Error message displayed when the value is invalid.',
     control: 'text',
   },
   helperMessage: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Mensagem de ajuda exibida abaixo do campo, explicando o que o usuário deve fazer.',
+    description: 'Helper message displayed below the field guiding the user.',
     control: 'text',
   },
   successMessage: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Mensagem exibida quando a ação no campo é bem-sucedida.',
+    description: 'Message displayed when the field action succeeds.',
     control: 'text',
   },
   success: {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Define se o estado do componente é de sucesso.',
+    description: 'Set whether the component is in the success state.',
     control: 'boolean',
   },
   danger: {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Define se o componente deve exibir um estilo de alerta (perigo).',
+    description: 'Set whether the component displays an error/danger style.',
     control: 'boolean',
   },
   options: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'As opções de seleção para o autocomplete, podem ser passadas como um array de objetos JSON ou como componentes filhos `bds-select-option`.',
+    description: 'Selection options for the autocomplete, passed as a JSON array of objects or as `bds-select-option` child components.',
     control: 'object',
   },
   searchOnlyTitle: {
     table: {
       defaultValue: { summary: 'true' },
     },
-    description: 'Define se a busca deve ser realizada apenas pelo título das opções.',
+    description: 'Set whether search matches only the option titles.',
     control: 'boolean',
   },
   clearIconOnFocus: {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Se verdadeiro, o ícone de limpeza aparecerá apenas quando o campo estiver focado.',
+    description: 'When true, the clear icon appears only while the field is focused.',
     control: 'boolean',
   },
   dataTest: {
     table: {
       defaultValue: { summary: 'null' },
     },
-    description: 'Atributo para fins de teste automatizado do componente.',
+    description: 'Attribute used for automated testing of the component.',
     control: 'text',
   },
   loading: {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Define se o componente está em estado de carregamento.',
+    description: 'Set whether the component is in a loading state.',
     control: 'boolean',
   },
   language: {
     table: {
       defaultValue: { summary: 'pt_BR' },
     },
-    description: 'Define o idioma do componente, afetando mensagens e formatação.',
+    description: 'Set the component language, affecting messages and formatting.',
     options: ['pt_BR', 'en_US', 'es_ES'],
     control: 'select',
   },
@@ -187,7 +187,7 @@ Properties.args = {
   label: 'Label',
   icon: '',
   disabled: false,
-  placeholder: 'Selecione uma opção',
+  placeholder: 'Select an option',
   selectionType: 'single',
   selectedAll: true,
   selectionTitle: 'Selection Title',

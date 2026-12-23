@@ -1,7 +1,24 @@
 import { Canvas, Meta, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as DatepickerStories from './datepicker.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 # Datepicker
+
+<Localized locale="en">
+
+> **UAI Migration:** use `uai-datepicker` in new developments (or `uai-input-date` for a typed date in a form). The legacy component remains available with no runtime changes. See [Components/Selection/Datepicker](?path=/docs/uai-components-datepicker--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=3491-177636&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+
+## Structure
+
+Datepicker allows users to select a date or a date range.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Migração UAI:** use `uai-datepicker` em novos desenvolvimentos (ou `uai-input-date` para uma data digitada num formulário). O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Selection/Datepicker](?path=/docs/uai-components-datepicker--visão-geral).
 
@@ -13,19 +30,94 @@ import * as DatepickerStories from './datepicker.stories';
 
 O Datepicker permite que os usuários selecionem uma data ou um intervalo de datas.
 
+</Localized>
+
+<Localized locale="es">
+
+> **Migración UAI:** usa `uai-datepicker` en nuevos desarrollos (o `uai-input-date` para una fecha escrita en un formulario). El componente legado sigue disponible sin cambios de runtime. Consulta [Components/Selection/Datepicker](?path=/docs/uai-components-datepicker--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=3491-177636&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+
+## Estructura
+
+Datepicker permite a los usuarios seleccionar una fecha o un intervalo de fechas.
+
+</Localized>
+
 <Canvas of={DatepickerStories.Properties}></Canvas>
 
 <Meta isTemplate />
 
+<Localized locale="en">
+
+The following properties are shared by Datepicker.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As seguintes propriedades são compartilhadas pelo Datepicker.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por Datepicker.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Events
+
+Some examples of Datepicker events.
+
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsEndDate</td>
+      <td>Event that returns the selected end date value.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsStartDate</td>
+      <td>Event that returns the selected start date value.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>concludeDatepicker</td>
+      <td>Event that returns the start and end date values when selection is completed in the component.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>emptyConcludeDatepicker</td>
+      <td>Event emitted when the component is closed without any date selected.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de Eventos do Datepicker.
+
 <table>
   <thead>
     <tr>
@@ -58,11 +150,68 @@ Alguns exemplos de Eventos do Datepicker.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos de Datepicker.
+
+<table>
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsEndDate</td>
+      <td>Evento que devuelve el valor de la fecha de finalización seleccionada.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsStartDate</td>
+      <td>Evento que devuelve el valor de la fecha de inicio seleccionada.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>concludeDatepicker</td>
+      <td>Evento que devuelve los valores de fecha de inicio y finalización al concluir la selección en el componente.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>emptyConcludeDatepicker</td>
+      <td>Evento que se dispara cuando el componente se cierra sin ninguna fecha seleccionada.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
 
 <Source of={DatepickerStories.Events} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={DatepickerStories.FrameworkReact} />

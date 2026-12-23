@@ -1,7 +1,24 @@
 import { Canvas, Meta, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as CarouselStories from './carousel.stories.jsx';
+import { Localized } from '../../../.storybook/Localization';
 
 # Carousel Single
+
+<Localized locale="en">
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=19938-2&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-carousel--vis%C3%A3o-geral)
+
+<br></br>
+
+## Structure
+
+A Carousel Single is a vertically stacked list of titles that reveal or hide associated content.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 [Design e Acessibilidade](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=19938-2&t=TyXNmrAZbhl7DmWw-1)
 &nbsp;|&nbsp;
@@ -13,23 +30,87 @@ import * as CarouselStories from './carousel.stories.jsx';
 
 Um Carousel Single é uma lista de títulos empilhados verticalmente que revelam ou ocultam o conteúdo associado.
 
+</Localized>
+
+<Localized locale="es">
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=19938-2&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-carousel--vis%C3%A3o-geral)
+
+<br></br>
+
+## Estructura
+
+Un Carousel Single es una lista de títulos apilados verticalmente que revelan u ocultan el contenido asociado.
+
+</Localized>
+
 <Canvas of={CarouselStories.Properties}></Canvas>
 
 <Meta isTemplate />
 
 <br></br>
 
+<Localized locale="en">
+
+## Properties
+
+The following properties are shared by Carousel Single.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Propriedades
 
 As seguintes propriedades são compartilhadas pelo Carousel Single.
+
+</Localized>
+
+<Localized locale="es">
+
+## Propiedades
+
+Las siguientes propiedades son compartidas por Carousel Single.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Events
+
+Some examples of **Carousel** events.
+
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsChangeCarousel</td>
+      <td>Emits an event when the selected item value changes.</td>
+      <td>CustomEvent</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de Eventos do **Carousel**.
+
 <table>
   <thead>
     <tr>
@@ -47,11 +128,80 @@ Alguns exemplos de Eventos do **Carousel**.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos de **Carousel**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsChangeCarousel</td>
+      <td>Emite un evento cuando cambia el valor del elemento seleccionado.</td>
+      <td>CustomEvent</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <Source of={CarouselStories.Events} />
+
+<Localized locale="en">
+
+## Methods
+
+The following methods are shared by **Carousel**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>nextSlide</td>
+      <td>Function to advance one item in the slide.</td>
+    </tr>
+    <tr>
+      <td>prevSlide</td>
+      <td>Function to go back one item in the slide.</td>
+    </tr>
+    <tr>
+      <td>setActivated</td>
+      <td>Function to select a specific item in the slide. Pass the value (number) to select.</td>
+    </tr>
+    <tr>
+      <td>pauseAutoplay</td>
+      <td>Function to pause autoplay when the autoplay property is true.</td>
+    </tr>
+    <tr>
+      <td>runAutoplay</td>
+      <td>Function to run autoplay when the autoplay property is true.</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Métodos
 
 Os seguintes métodos que são compartilhados por **Carousel**.
+
 <table>
   <thead>
     <tr>
@@ -83,10 +233,67 @@ Os seguintes métodos que são compartilhados por **Carousel**.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Métodos
+
+Los siguientes métodos son compartidos por **Carousel**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>nextSlide</td>
+      <td>Función para avanzar un elemento en el slide.</td>
+    </tr>
+    <tr>
+      <td>prevSlide</td>
+      <td>Función para retroceder un elemento en el slide.</td>
+    </tr>
+    <tr>
+      <td>setActivated</td>
+      <td>Función para seleccionar un elemento específico en el slide. Pasa el valor (number) para seleccionar.</td>
+    </tr>
+    <tr>
+      <td>pauseAutoplay</td>
+      <td>Función para pausar el autoplay cuando la propiedad autoplay es verdadera.</td>
+    </tr>
+    <tr>
+      <td>runAutoplay</td>
+      <td>Función para ejecutar el autoplay cuando la propiedad autoplay es verdadera.</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <Source of={CarouselStories.Methods} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={CarouselStories.FrameworkReact} />
