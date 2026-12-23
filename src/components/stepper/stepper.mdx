@@ -1,18 +1,59 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import * as StepperStories from './stepper.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
 
 # Stepper
 
+<Localized locale="en">
+
+> **UAI Migration:** use `uai-stepper` and `uai-step` in new developments. The legacy component remains available with no runtime changes. See [Components/Navigation/Stepper](?path=/docs/uai-components-stepper--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=797-8992&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 > **Migração UAI:** use `uai-stepper` e `uai-step` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Navigation/Stepper](?path=/docs/uai-components-stepper--visão-geral).
 
 [Design e Acessibilidade](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=797-8992&t=TyXNmrAZbhl7DmWw-1)
 
+</Localized>
+
+<Localized locale="es">
+
+> **Migración UAI:** usa `uai-stepper` y `uai-step` en nuevos desarrollos. El componente heredado sigue disponible sin cambios en tiempo de ejecución. Consulta [Components/Navigation/Stepper](?path=/docs/uai-components-stepper--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=797-8992&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Overview
+
+The Stepper component allows users to navigate through sequential steps or processes.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão Geral
 
 O componente Stepper permite que os usuários naveguem por etapas ou processos sequenciais.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+El componente Stepper permite a los usuarios navegar por etapas o procesos secuenciales.
+
+</Localized>
 
 <Canvas of={StepperStories.Properties}></Canvas>
 
@@ -20,15 +61,79 @@ O componente Stepper permite que os usuários naveguem por etapas ou processos s
 
 <br></br>
 
+<Localized locale="en">
+
+The following properties are shared by the Stepper component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As propriedades a seguir são compartilhadas pelo componente Stepper.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por el componente Stepper.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Methods
+
+Some examples of Stepper component methods.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>getActiveStep()</td>
+      <td>Returns the active step.</td>
+      <td>Promise&lt;number&gt;</td>
+    </tr>
+    <tr>
+      <td>resetActiveSteps()</td>
+      <td>Resets all active steps.</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>resetCompletedSteps()</td>
+      <td>Resets all completed steps.</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>setActiveStep(index: number)</td>
+      <td>Sets the active step.</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>setCompletedStep(index: number)</td>
+      <td>Sets the completed step.</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Métodos
 
 Alguns exemplos de métodos do componente Stepper.
+
 <table border="1">
   <thead>
     <tr>
@@ -66,11 +171,73 @@ Alguns exemplos de métodos do componente Stepper.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Métodos
+
+Algunos ejemplos de métodos del componente Stepper.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>getActiveStep()</td>
+      <td>Devuelve el paso activo.</td>
+      <td>Promise&lt;number&gt;</td>
+    </tr>
+    <tr>
+      <td>resetActiveSteps()</td>
+      <td>Restablece todos los pasos activos.</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>resetCompletedSteps()</td>
+      <td>Restablece todos los pasos completados.</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>setActiveStep(index: number)</td>
+      <td>Configura el paso activo.</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>setCompletedStep(index: number)</td>
+      <td>Configura el paso completado.</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
 
 <Source of={StepperStories.Methods} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando no React
+
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
 
 <Source of={StepperStories.FrameworkReact} />

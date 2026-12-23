@@ -1,8 +1,24 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
 import * as AvatarGroupStories from './avatar-group.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 # Avatar Group
+
+<Localized locale="en">
+
+> **UAI Migration:** use `uai-avatar-group` in new developments. The legacy component remains available with no runtime changes. See [Components/Visual Elements/AvatarGroup](?path=/docs/uai-components-avatargroup--vis%C3%A3o-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=1439-13354&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+## Structure
+
+These are circular images to represent the user.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Migração UAI:** use `uai-avatar-group` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Visual Elements/AvatarGroup](?path=/docs/uai-components-avatargroup--vis%C3%A3o-geral).
 
@@ -11,23 +27,88 @@ import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source 
 <br></br>
 ## Estrutura
 
-These are circular images to represent the user.
+Imagens circulares usadas para representar o usuário.
+
+</Localized>
+
+<Localized locale="es">
+
+> **Migración UAI:** usa `uai-avatar-group` en nuevos desarrollos. El componente legado sigue disponible sin cambios de runtime. Consulta [Components/Visual Elements/AvatarGroup](?path=/docs/uai-components-avatargroup--vis%C3%A3o-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=1439-13354&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+## Estructura
+
+Imágenes circulares utilizadas para representar al usuario.
+
+</Localized>
 
 <Canvas of={AvatarGroupStories.Properties}></Canvas>
 
 <Meta isTemplate />
 
 <br></br>
-## Propriedades
+
+<Localized locale="en">
+
+## Properties
 
 The following properties are shared by Avatar Group.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+## Propriedades
+
+As seguintes propriedades são compartilhadas por Avatar Group.
+
+</Localized>
+
+<Localized locale="es">
+
+## Propiedades
+
+Las siguientes propiedades son compartidas por Avatar Group.
+
+</Localized>
 
 <Controls />
 
 <br></br>
+
+<Localized locale="en">
+
+## Events
+
+Some examples of Avatar Group events.
+
+<table>
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Description</th>
+            <th>Type</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>bdsClickAvatarGroup</td>
+            <td>Emits an event when the avatar group is clicked.</td>
+            <td>CustomEvent&lt;void&gt;</td>
+        </tr>
+    </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
-Some examples of Avatar Group Events.
+Alguns exemplos de eventos do Avatar Group.
+
 <table>
     <thead>
         <tr>
@@ -45,9 +126,53 @@ Some examples of Avatar Group Events.
     </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos de Avatar Group.
+
+<table>
+    <thead>
+        <tr>
+            <th>Evento</th>
+            <th>Descripción</th>
+            <th>Tipo</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>bdsClickAvatarGroup</td>
+            <td>Emite un evento cuando se hace clic en el grupo de avatares.</td>
+            <td>CustomEvent&lt;void&gt;</td>
+        </tr>
+    </tbody>
+</table>
+
+</Localized>
+
 <Source of={AvatarGroupStories.Events} />
 
 <br></br>
+
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={AvatarGroupStories.FrameworkReact} />

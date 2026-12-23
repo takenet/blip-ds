@@ -1,7 +1,38 @@
 import { Canvas, Meta, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as cardStories from './card.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 # Card
+
+<Localized locale="en">
+
+> **Deprecated:** use `<uai-card>` in new UAI interfaces. The legacy component remains available with no runtime changes.
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=756-8771&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-cards--vis%C3%A3o-geral)
+&nbsp;|&nbsp;
+[Snippets Pagination](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-pagination--vis%C3%A3o-geral)
+
+<br></br>
+
+## Structure
+
+Card is a component used to provide information about updates and notifications.
+
+To build the Card component, there are required tags and optional tags to compose the layout. They are:
+
+<ul>
+  <li>bds-card-header</li>
+  <li>bds-card-body</li>
+  <li>bds-card-footer</li>
+  <li>bds-card-title</li>
+  <li>bds-card-subtitle</li>
+</ul>
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Deprecado:** use `<uai-card>` em novas interfaces UAI. O componente legado permanece disponível sem mudança de runtime.
 
@@ -27,20 +58,178 @@ Para a construção do componente Card você terá tags obrigatórias e outras o
   <li>bds-card-subtitle</li>
 </ul>
 
+</Localized>
+
+<Localized locale="es">
+
+> **Deprecado:** usa `<uai-card>` en nuevas interfaces UAI. El componente legado sigue disponible sin cambios de runtime.
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=756-8771&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-cards--vis%C3%A3o-geral)
+&nbsp;|&nbsp;
+[Snippets Pagination](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-pagination--vis%C3%A3o-geral)
+
+<br></br>
+
+## Estructura
+
+Card es un componente utilizado para proporcionar información sobre actualizaciones y notificaciones.
+
+Para construir el componente Card tendrás etiquetas obligatorias y otras opcionales para componer el layout. Estas son:
+
+<ul>
+  <li>bds-card-header</li>
+  <li>bds-card-body</li>
+  <li>bds-card-footer</li>
+  <li>bds-card-title</li>
+  <li>bds-card-subtitle</li>
+</ul>
+
+</Localized>
+
 <Canvas of={cardStories.Properties}></Canvas>
 
 <Meta isTemplate />
 
 <br></br>
 
+<Localized locale="en">
+
+## Properties
+
+The properties below are available for the Card component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Propriedades
 
 As propriedades abaixo estão disponíveis para o componente Card.
 
+</Localized>
+
+<Localized locale="es">
+
+## Propiedades
+
+Las propiedades a continuación están disponibles para el componente Card.
+
+</Localized>
+
 <Controls />
 
 <br></br>
+
+<Localized locale="en">
+
+The following properties are shared by **bds-card**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Description</th>
+      <th>Type</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>clickable</td>
+      <td>If true, the component will be clickable.</td>
+      <td>"true" | "false"</td>
+      <td>"false"</td>
+    </tr>
+    <tr>
+      <td>width</td>
+      <td>Sets the width of the component.</td>
+      <td>"string"</td>
+      <td>empty</td>
+    </tr>
+    <tr>
+      <td>height</td>
+      <td>Sets the height of the component.</td>
+      <td>"string"</td>
+      <td>empty</td>
+    </tr>
+  </tbody>
+</table>
+
+<br></br>
+The following properties are shared by **bds-card-header**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Description</th>
+      <th>Type</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>align</td>
+      <td>Sets the alignment of elements inside the header.</td>
+      <td>'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly'</td>
+      <td>"space-between"</td>
+    </tr>
+  </tbody>
+</table>
+
+<br></br>
+The following properties are shared by **bds-card-footer**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Description</th>
+      <th>Type</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>align</td>
+      <td>Sets the alignment of elements inside the footer.</td>
+      <td>'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly'</td>
+      <td>"space-between"</td>
+    </tr>
+  </tbody>
+</table>
+
+<br></br>
+
+## Events
+
+Examples of events available in Card.
+
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsClick</td>
+      <td>Event triggered when the component is clicked.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As seguintes propriedades que são compartilhadas por **bds-card**.
+
 <table>
   <thead>
     <tr>
@@ -74,6 +263,7 @@ As seguintes propriedades que são compartilhadas por **bds-card**.
 
 <br></br>
 As seguintes propriedades que são compartilhadas por **bds-card-header**.
+
 <table>
   <thead>
     <tr>
@@ -95,6 +285,7 @@ As seguintes propriedades que são compartilhadas por **bds-card-header**.
 
 <br></br>
 As seguintes propriedades que são compartilhadas por **bds-card-footer**.
+
 <table>
   <thead>
     <tr>
@@ -114,12 +305,12 @@ As seguintes propriedades que são compartilhadas por **bds-card-footer**.
   </tbody>
 </table>
 
-
 <br></br>
 
 ## Eventos
 
 Exemplos de eventos disponíveis no Card.
+
 <table>
   <thead>
     <tr>
@@ -137,10 +328,132 @@ Exemplos de eventos disponíveis no Card.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por **bds-card**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Propiedad</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+      <th>Predeterminado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>clickable</td>
+      <td>Si es verdadero, el componente será clicable.</td>
+      <td>"true" | "false"</td>
+      <td>"false"</td>
+    </tr>
+    <tr>
+      <td>width</td>
+      <td>Define el ancho del componente.</td>
+      <td>"string"</td>
+      <td>vacío</td>
+    </tr>
+    <tr>
+      <td>height</td>
+      <td>Define la altura del componente.</td>
+      <td>"string"</td>
+      <td>vacío</td>
+    </tr>
+  </tbody>
+</table>
+
+<br></br>
+Las siguientes propiedades son compartidas por **bds-card-header**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Propiedad</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+      <th>Predeterminado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>align</td>
+      <td>Define la alineación de los elementos dentro del header.</td>
+      <td>'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly'</td>
+      <td>"space-between"</td>
+    </tr>
+  </tbody>
+</table>
+
+<br></br>
+Las siguientes propiedades son compartidas por **bds-card-footer**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Propiedad</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+      <th>Predeterminado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>align</td>
+      <td>Define la alineación de los elementos dentro del footer.</td>
+      <td>'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly'</td>
+      <td>"space-between"</td>
+    </tr>
+  </tbody>
+</table>
+
+<br></br>
+
+## Eventos
+
+Ejemplos de eventos disponibles en Card.
+
+<table>
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsClick</td>
+      <td>Evento disparado cuando se hace clic en el componente.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <Source of={cardStories.Events} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={cardStories.FrameworkReact} />

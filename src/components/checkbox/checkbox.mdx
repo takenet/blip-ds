@@ -1,7 +1,23 @@
 import { Canvas, Meta, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as CheckboxStories from './checkbox.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 # Checkbox
+
+<Localized locale="en">
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=142-4193&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets Form](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-form--vis%C3%A3o-geral)
+
+<br></br>
+## Structure
+
+The checkbox allows the user to select one or more items from a set. It can be used to turn an option on or off.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 [Design e Acessibilidade](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=142-4193&t=TyXNmrAZbhl7DmWw-1)
 &nbsp;|&nbsp;
@@ -12,33 +28,133 @@ import * as CheckboxStories from './checkbox.stories';
 
 O checkbox permite que o usuário selecione um ou mais itens de um conjunto. Pode ser usado para ativar ou desativar uma opção.
 
+</Localized>
+
+<Localized locale="es">
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=142-4193&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets Form](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-form--vis%C3%A3o-geral)
+
+<br></br>
+## Estructura
+
+El checkbox permite al usuario seleccionar uno o más elementos de un conjunto. Puede utilizarse para activar o desactivar una opción.
+
+</Localized>
+
 <Canvas of={CheckboxStories.Properties}></Canvas>
 
 <Meta isTemplate />
 
+<Localized locale="en">
+
+The following properties are shared by Checkbox.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As seguintes propriedades são compartilhadas pelo Checkbox.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por Checkbox.
+
+</Localized>
 
 <Controls />
 <br></br>
+
+<Localized locale="en">
+
+## All States
+
+Checkbox has three visual states: unchecked, checked, and indeterminate. Each can be combined with the enabled or disabled state.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Todos os Estados
 
 O Checkbox possui três estados visuais: desmarcado (unchecked), marcado (checked) e indeterminado (indeterminate). Cada um pode ser combinado com o estado habilitado ou desabilitado.
 
+</Localized>
+
+<Localized locale="es">
+
+## Todos los Estados
+
+Checkbox tiene tres estados visuales: desmarcado (unchecked), marcado (checked) e indeterminado (indeterminate). Cada uno puede combinarse con el estado habilitado o deshabilitado.
+
+</Localized>
+
 <Canvas of={CheckboxStories.AllStates}></Canvas>
 
 <br></br>
+
+<Localized locale="en">
+
+## Indeterminate State
+
+The indeterminate state is used when the checkbox is a parent control for a list of child checkboxes and some (but not all) sub-items are selected. Clicking the checkbox in the indeterminate state transitions it to the checked state (selecting all items).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estado Indeterminado
 
 O estado indeterminado é utilizado quando o checkbox é um controle pai de uma lista de checkboxes filhos e alguns (mas não todos) dos sub-itens estão selecionados. Ao clicar no checkbox em estado indeterminado, ele transiciona para o estado marcado (selecionando todos os itens).
 
+</Localized>
+
+<Localized locale="es">
+
+## Estado Indeterminado
+
+El estado indeterminado se utiliza cuando el checkbox es un control padre de una lista de checkboxes hijos y algunos (pero no todos) de los subelementos están seleccionados. Al hacer clic en el checkbox en estado indeterminado, pasa al estado marcado (seleccionando todos los elementos).
+
+</Localized>
+
 <Canvas of={CheckboxStories.IndeterminateExample}></Canvas>
 
 <br></br>
+
+<Localized locale="en">
+
+## Events
+
+Some examples of Checkbox events.
+
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsChange</td>
+      <td>Emits an event when the value changes. Includes the <code>checked</code> and <code>indeterminate</code> properties.</td>
+      <td>CustomEvent&lt;&#123; checked: boolean, indeterminate: boolean &#125;&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de Eventos do Checkbox.
+
 <table>
   <thead>
     <tr>
@@ -56,13 +172,76 @@ Alguns exemplos de Eventos do Checkbox.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos de Checkbox.
+
+<table>
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsChange</td>
+      <td>Emite un evento cuando cambia el valor. Incluye las propiedades <code>checked</code> e <code>indeterminate</code>.</td>
+      <td>CustomEvent&lt;&#123; checked: boolean, indeterminate: boolean &#125;&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
 
 <Source of={CheckboxStories.Events} />
 <br></br>
+
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
 
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
+
 <Source of={CheckboxStories.FrameworkReact} />
+
+<Localized locale="en">
+
+## Migration to UAI
+
+`bds-checkbox` remains available for compatibility, but is deprecated for new developments. Prefer [`uai-checkbox`](../uai-checkbox/uai-checkbox.mdx), which uses UAI tokens, participates in native forms, and emits `uaiChange`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Migração para UAI
 
 `bds-checkbox` continua disponível para compatibilidade, mas é deprecated para novos desenvolvimentos. Prefira [`uai-checkbox`](../uai-checkbox/uai-checkbox.mdx), que usa os tokens UAI, participa de formulários nativos e emite `uaiChange`.
+
+</Localized>
+
+<Localized locale="es">
+
+## Migración a UAI
+
+`bds-checkbox` sigue disponible por compatibilidad, pero está deprecado para nuevos desarrollos. Prefiere [`uai-checkbox`](../uai-checkbox/uai-checkbox.mdx), que utiliza los tokens UAI, participa en formularios nativos y emite `uaiChange`.
+
+</Localized>

@@ -1,18 +1,59 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import * as ProgressBarStories from './progress-bar.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
 
-# Barra de Progresso
+# Progress Bar
+
+<Localized locale="en">
+
+> **Deprecated:** use `<uai-progress-bar>` in new UAI interfaces. The legacy component remains available with no runtime changes.
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=3512-199924&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Deprecado:** use `<uai-progress-bar>` em novas interfaces UAI. O componente legado permanece disponível sem mudança de runtime.
 
 [Design e Acessibilidade](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=3512-199924&t=TyXNmrAZbhl7DmWw-1)
 
+</Localized>
+
+<Localized locale="es">
+
+> **Obsoleto:** usa `<uai-progress-bar>` en nuevas interfaces UAI. El componente heredado sigue disponible sin cambios en tiempo de ejecución.
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=3512-199924&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Overview
+
+The Progress Bar component allows displaying the progress of a task or process.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão Geral
 
 O componente Barra de Progresso permite exibir o progresso de uma tarefa ou processo.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+El componente Progress Bar permite mostrar el progreso de una tarea o proceso.
+
+</Localized>
 
 <Canvas of={ProgressBarStories.Properties}></Canvas>
 
@@ -20,12 +61,44 @@ O componente Barra de Progresso permite exibir o progresso de uma tarefa ou proc
 
 <br></br>
 
+<Localized locale="en">
+
+The following properties are shared by the Progress Bar component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As propriedades a seguir são compartilhadas pelo componente Barra de Progresso.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por el componente Progress Bar.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando no React
+
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
 
 <Source of={ProgressBarStories.FrameworkReact} />

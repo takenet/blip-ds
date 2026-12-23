@@ -1,6 +1,19 @@
 import React from 'react';
 import DocumentationTemplate from './typo.mdx';
 import { BdsTypo } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    sampleText: 'Sample typography text.',
+  },
+  'pt-BR': {
+    sampleText: 'Texto para teste do typo.',
+  },
+  es: {
+    sampleText: 'Texto de prueba de tipografía.',
+  },
+};
 
 export default {
   title: 'BDS Components/[deprecated] Typo',
@@ -12,6 +25,7 @@ export default {
 };
 
 export const Properties = (args) => {
+  const locale = useStorybookLocale();
   return (
     <bds-typo
       variant={args.variant}
@@ -22,7 +36,7 @@ export const Properties = (args) => {
       paragraph={args.paragraph}
       margin={args.margin}
     >
-      Texto para teste do typo.
+      {translate(COPY, 'sampleText', locale)}
     </bds-typo>
   );
 };

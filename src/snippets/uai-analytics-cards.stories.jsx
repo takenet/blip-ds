@@ -13,6 +13,7 @@ import {
   UaiLineChart,
   UaiTypo,
 } from '../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../.storybook/Localization';
 
 export default {
   id: 'uai-snippets-cards-e-analytics',
@@ -22,40 +23,232 @@ export default {
   },
 };
 
-const LINE_SERIES = [
-  { key: 'investido', label: 'Valor investido', color: 'ai-start' },
-  { key: 'conversas', label: 'Conversas iniciadas', color: 'ai-middle' },
-  { key: 'receita', label: 'Receita', color: 'ai-end' },
+const COPY = {
+  en: {
+    seriesInvested: 'Amount invested',
+    seriesConversations: 'Started conversations',
+    seriesRevenue: 'Revenue',
+    today: 'Today',
+    barCartReactivation: 'Cart reactivation',
+    barLaunch2026: '2026 Launch',
+    barPostSaleRepurchase: 'Post-sale repurchase',
+    barLoyaltyCoupon: 'Loyalty coupon',
+    filterCampaign: 'Campaign',
+    filterChannel: 'Channel',
+    goalCartsHeading: 'Recover abandoned carts',
+    goalCartsMoreAria: 'More options for cart recovery goal',
+    goalCartsProgressAria: 'Recovered carts progress',
+    goalCartsTarget: 'Goal: 1,000',
+    goalPeriod: 'Period: 07/01/2026 to 07/31/2026',
+    goalLeadsHeading: 'New leads',
+    goalLeadsMoreAria: 'More options for new leads goal',
+    goalLeadsProgressAria: 'New leads progress',
+    goalLeadsTarget: 'Goal: 18,000',
+    kpiInvestmentsTitle: 'Investments',
+    kpiInvestmentsContext: 'in investments',
+    kpiLeadsTitle: 'Engaged Leads (ROI)',
+    kpiLeadsContext: 'leads reached',
+    kpiRoasTitle: 'ROAS',
+    kpiRoasContext: 'ad ROAS',
+    kpiCacTitle: 'CAC',
+    kpiCacContext: 'in CAC',
+    moreOptionsOfPrefix: 'More options for',
+    sparkRevenueHeading: 'Estimated revenue',
+    sparkRevenueMoreAria: 'Estimated revenue options',
+    sparkRevenueLabel: 'Positive estimated revenue trend',
+    sparkRevenueContext: 'in estimated revenue',
+    sparkEntryHeading: 'Entry rate',
+    sparkEntryMoreAria: 'Entry rate options',
+    sparkEntryLabel: 'Stable entry rate trend',
+    sparkEntryFooter: '0% growth',
+    sparkUsageHeading: 'System usage time',
+    sparkUsageMoreAria: 'System usage time options',
+    sparkUsageLabel: 'Fluctuation in system usage time',
+    sparkUsageContext: 'in system usage rate',
+    lineChartHeading: 'Time evolution',
+    lineChartDescription: 'Weekly message volume',
+    lineChartTooltip: 'Evolution',
+    chartMoreAria: 'More chart options',
+    barChartHeading: 'Top campaigns by ROI',
+    barChartDescription: 'Campaigns with the highest return on investment in the period',
+    helpDesc: 'Get answers about agent settings, integrations, and behaviors.',
+    academyDesc: 'Learn to build high-performing journeys with practical, guided courses.',
+    communityDesc: 'Exchange experiences with other Blippers and discover how to improve your results.',
+    dragLeadsTitle: 'Engaged Leads',
+    dragAdsTitle: 'Ads',
+    dragConversationsTitle: 'Started conversations',
+    dragNotePeriod: '+13% in period',
+    dragNoteGoalProgress: 'Goal in progress',
+    dragNoteAds: '+13% in ads',
+    dragNoteWhatsapp: 'Official WhatsApp',
+    dragIndicatorPrefix: 'Metric',
+    dragAddedByPlus: 'Added via +',
+    demandGenHeading: 'Demand generation',
+    demandGenDescription: 'Understand how users interact and identify opportunities for demand generation.',
+    lineChartMoreAria: 'More options for Time evolution',
+  },
+  'pt-BR': {
+    seriesInvested: 'Valor investido',
+    seriesConversations: 'Conversas iniciadas',
+    seriesRevenue: 'Receita',
+    today: 'Hoje',
+    barCartReactivation: 'Reativação de carrinho',
+    barLaunch2026: 'Lançamento 2026',
+    barPostSaleRepurchase: 'Recompra pós-venda',
+    barLoyaltyCoupon: 'Cupom fidelização',
+    filterCampaign: 'Campanha',
+    filterChannel: 'Canal',
+    goalCartsHeading: 'Recuperar carrinhos abandonados',
+    goalCartsMoreAria: 'Mais opções da meta de carrinhos',
+    goalCartsProgressAria: 'Progresso de carrinhos recuperados',
+    goalCartsTarget: 'Meta: 1.000',
+    goalPeriod: 'Período: 01/07/2026 a 31/07/2026',
+    goalLeadsHeading: 'Novos leads',
+    goalLeadsMoreAria: 'Mais opções da meta de novos leads',
+    goalLeadsProgressAria: 'Progresso de novos leads',
+    goalLeadsTarget: 'Meta: 18.000',
+    kpiInvestmentsTitle: 'Investimentos',
+    kpiInvestmentsContext: 'de investimentos',
+    kpiLeadsTitle: 'Leads Engajados (ROI)',
+    kpiLeadsContext: 'leads atingidos',
+    kpiRoasTitle: 'ROAS',
+    kpiRoasContext: 'ROAS de anúncios',
+    kpiCacTitle: 'CAC',
+    kpiCacContext: 'no CAC',
+    moreOptionsOfPrefix: 'Mais opções de',
+    sparkRevenueHeading: 'Receita estimada',
+    sparkRevenueMoreAria: 'Opções de Receita estimada',
+    sparkRevenueLabel: 'Tendência positiva de receita estimada',
+    sparkRevenueContext: 'de receita estimada',
+    sparkEntryHeading: 'Taxa de entradas',
+    sparkEntryMoreAria: 'Opções de Taxa de entradas',
+    sparkEntryLabel: 'Tendência estável de taxa de entradas',
+    sparkEntryFooter: '0% de crescimento',
+    sparkUsageHeading: 'Tempo de uso do sistema',
+    sparkUsageMoreAria: 'Opções de Tempo de uso',
+    sparkUsageLabel: 'Oscilação em tempo de uso do sistema',
+    sparkUsageContext: 'de taxa de uso do sistema',
+    lineChartHeading: 'Evolução temporal',
+    lineChartDescription: 'Volume semanal de mensagens',
+    lineChartTooltip: 'Evolução',
+    chartMoreAria: 'Mais opções do gráfico',
+    barChartHeading: 'Top campanhas por ROI',
+    barChartDescription: 'Campanhas com melhor retorno sobre investimento no período',
+    helpDesc: 'Obtenha respostas sobre configurações de agentes, integrações e comportamentos.',
+    academyDesc: 'Aprenda a criar jornadas de alto desempenho com cursos práticos e guiados.',
+    communityDesc: 'Troque experiência com outros Blippers e descubra como melhorar seus resultados.',
+    dragLeadsTitle: 'Leads Engajados',
+    dragAdsTitle: 'Anúncios',
+    dragConversationsTitle: 'Conversas iniciadas',
+    dragNotePeriod: '+13% no período',
+    dragNoteGoalProgress: 'Meta em andamento',
+    dragNoteAds: '+13% em anúncios',
+    dragNoteWhatsapp: 'WhatsApp oficial',
+    dragIndicatorPrefix: 'Indicador',
+    dragAddedByPlus: 'Adicionado pelo +',
+    demandGenHeading: 'Geração de demanda',
+    demandGenDescription: 'Entenda como os usuários interagem e identifique oportunidades para geração de demanda.',
+    lineChartMoreAria: 'Mais opções de Evolução temporal',
+  },
+  es: {
+    seriesInvested: 'Monto invertido',
+    seriesConversations: 'Conversaciones iniciadas',
+    seriesRevenue: 'Ingresos',
+    today: 'Hoy',
+    barCartReactivation: 'Reactivación de carrito',
+    barLaunch2026: 'Lanzamiento 2026',
+    barPostSaleRepurchase: 'Recompra posventa',
+    barLoyaltyCoupon: 'Cupón de fidelización',
+    filterCampaign: 'Campaña',
+    filterChannel: 'Canal',
+    goalCartsHeading: 'Recuperar carritos abandonados',
+    goalCartsMoreAria: 'Más opciones de la meta de carritos',
+    goalCartsProgressAria: 'Progreso de carritos recuperados',
+    goalCartsTarget: 'Meta: 1.000',
+    goalPeriod: 'Período: 01/07/2026 a 31/07/2026',
+    goalLeadsHeading: 'Nuevos leads',
+    goalLeadsMoreAria: 'Más opciones de la meta de nuevos leads',
+    goalLeadsProgressAria: 'Progreso de nuevos leads',
+    goalLeadsTarget: 'Meta: 18.000',
+    kpiInvestmentsTitle: 'Inversiones',
+    kpiInvestmentsContext: 'de inversiones',
+    kpiLeadsTitle: 'Leads comprometidos (ROI)',
+    kpiLeadsContext: 'leads alcanzados',
+    kpiRoasTitle: 'ROAS',
+    kpiRoasContext: 'ROAS de anuncios',
+    kpiCacTitle: 'CAC',
+    kpiCacContext: 'en el CAC',
+    moreOptionsOfPrefix: 'Más opciones de',
+    sparkRevenueHeading: 'Ingresos estimados',
+    sparkRevenueMoreAria: 'Opciones de Ingresos estimados',
+    sparkRevenueLabel: 'Tendencia positiva de ingresos estimados',
+    sparkRevenueContext: 'de ingresos estimados',
+    sparkEntryHeading: 'Tasa de entradas',
+    sparkEntryMoreAria: 'Opciones de Tasa de entradas',
+    sparkEntryLabel: 'Tendencia estable de tasa de entradas',
+    sparkEntryFooter: '0% de crecimiento',
+    sparkUsageHeading: 'Tiempo de uso del sistema',
+    sparkUsageMoreAria: 'Opciones de Tiempo de uso',
+    sparkUsageLabel: 'Oscilación en el tiempo de uso del sistema',
+    sparkUsageContext: 'de tasa de uso del sistema',
+    lineChartHeading: 'Evolución temporal',
+    lineChartDescription: 'Volumen semanal de mensajes',
+    lineChartTooltip: 'Evolución',
+    chartMoreAria: 'Más opciones del gráfico',
+    barChartHeading: 'Principales campañas por ROI',
+    barChartDescription: 'Campañas con mejor retorno sobre la inversión en el período',
+    helpDesc: 'Obtén respuestas sobre configuraciones de agentes, integraciones y comportamientos.',
+    academyDesc: 'Aprende a crear recorridos de alto rendimiento con cursos prácticos y guiados.',
+    communityDesc: 'Intercambia experiencias con otros Blippers y descubre cómo mejorar tus resultados.',
+    dragLeadsTitle: 'Leads comprometidos',
+    dragAdsTitle: 'Anuncios',
+    dragConversationsTitle: 'Conversaciones iniciadas',
+    dragNotePeriod: '+13% en el período',
+    dragNoteGoalProgress: 'Meta en curso',
+    dragNoteAds: '+13% en anuncios',
+    dragNoteWhatsapp: 'WhatsApp oficial',
+    dragIndicatorPrefix: 'Indicador',
+    dragAddedByPlus: 'Agregado con +',
+    demandGenHeading: 'Generación de demanda',
+    demandGenDescription: 'Comprende cómo interactúan los usuarios e identifica oportunidades para generar demanda.',
+    lineChartMoreAria: 'Más opciones de Evolución temporal',
+  },
+};
+
+const getLineSeries = (t) => [
+  { key: 'investido', label: t('seriesInvested'), color: 'ai-start' },
+  { key: 'conversas', label: t('seriesConversations'), color: 'ai-middle' },
+  { key: 'receita', label: t('seriesRevenue'), color: 'ai-end' },
 ];
 
-const LINE_DATA = [
+const getLineData = (t) => [
   { key: '20/07', investido: 275000, conversas: 285000, receita: 120000 },
   { key: '27/07', investido: 282000, conversas: 294000, receita: 138000 },
   { key: '01/08', investido: 280000, conversas: 292000, receita: 140000 },
   { key: '05/08', investido: 256000, conversas: 305000, receita: 182000 },
   { key: '10/08', investido: 270000, conversas: 318000, receita: 96000 },
   { key: '15/08', investido: 185000, conversas: 350000, receita: 52000 },
-  { key: 'Hoje', investido: 192000, conversas: 350000, receita: 68000 },
+  { key: t('today'), investido: 192000, conversas: 350000, receita: 68000 },
 ];
 
-const BAR_DATA = [
+const getBarData = (t) => [
   { label: 'Black Friday Wpp', value: 100000 },
-  { label: 'Reativação de carrinho', value: 75000 },
-  { label: 'Lançamento 2026', value: 59000 },
-  { label: 'Recompra pós-venda', value: 50000 },
-  { label: 'Cupom fidelização', value: 44000 },
+  { label: t('barCartReactivation'), value: 75000 },
+  { label: t('barLaunch2026'), value: 59000 },
+  { label: t('barPostSaleRepurchase'), value: 50000 },
+  { label: t('barLoyaltyCoupon'), value: 44000 },
 ];
 
-const FILTER_CATEGORIES = [
+const getFilterCategories = (t) => [
   {
     id: 'campanha',
-    label: 'Campanha',
+    label: t('filterCampaign'),
     search: true,
-    options: ['Black Friday Wpp', 'Reativação de carrinho', 'Lançamento 2026'],
+    options: ['Black Friday Wpp', t('barCartReactivation'), t('barLaunch2026')],
   },
   {
     id: 'canal',
-    label: 'Canal',
+    label: t('filterChannel'),
     options: ['WhatsApp', 'Instagram', 'Webchat'],
   },
 ];
@@ -81,52 +274,60 @@ const trendFooterStyle = {
   gap: 'var(--uai-spacing-2xs)',
 };
 
-export const GoalProgressCards = () => (
-  <UaiThemeProvider theme="light">
-    <UaiGrid type="default" gap="2">
-      <UaiCard size="sm" heading="Recuperar carrinhos abandonados">
-        <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="medium" aria-label="Mais opções da meta de carrinhos" />
-        <div style={metricRowStyle}>
-          <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
-            680
-          </UaiTypo>
-          <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
-            68%
-          </UaiTypo>
-        </div>
-        <UaiProgressBar percent={68} aria-label="Progresso de carrinhos recuperados" />
-        <div slot="footer" style={footerMetaStyle}>
-          <span>Meta: 1.000</span>
-          <span>Período: 01/07/2026 a 31/07/2026</span>
-        </div>
-      </UaiCard>
+export const GoalProgressCards = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
 
-      <UaiCard size="sm" heading="Novos leads">
-        <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="medium" aria-label="Mais opções da meta de novos leads" />
-        <div style={metricRowStyle}>
-          <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
-            13.578
-          </UaiTypo>
-          <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
-            61%
-          </UaiTypo>
-        </div>
-        <UaiProgressBar percent={61} aria-label="Progresso de novos leads" />
-        <div slot="footer" style={footerMetaStyle}>
-          <span>Meta: 18.000</span>
-          <span>Período: 01/07/2026 a 31/07/2026</span>
-        </div>
-      </UaiCard>
-    </UaiGrid>
-  </UaiThemeProvider>
-);
+  return (
+    <UaiThemeProvider theme="light">
+      <UaiGrid type="default" gap="2">
+        <UaiCard size="sm" heading={t('goalCartsHeading')}>
+          <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="medium" aria-label={t('goalCartsMoreAria')} />
+          <div style={metricRowStyle}>
+            <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
+              680
+            </UaiTypo>
+            <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
+              68%
+            </UaiTypo>
+          </div>
+          <UaiProgressBar percent={68} aria-label={t('goalCartsProgressAria')} />
+          <div slot="footer" style={footerMetaStyle}>
+            <span>{t('goalCartsTarget')}</span>
+            <span>{t('goalPeriod')}</span>
+          </div>
+        </UaiCard>
+
+        <UaiCard size="sm" heading={t('goalLeadsHeading')}>
+          <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="medium" aria-label={t('goalLeadsMoreAria')} />
+          <div style={metricRowStyle}>
+            <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
+              13.578
+            </UaiTypo>
+            <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
+              61%
+            </UaiTypo>
+          </div>
+          <UaiProgressBar percent={61} aria-label={t('goalLeadsProgressAria')} />
+          <div slot="footer" style={footerMetaStyle}>
+            <span>{t('goalLeadsTarget')}</span>
+            <span>{t('goalPeriod')}</span>
+          </div>
+        </UaiCard>
+      </UaiGrid>
+    </UaiThemeProvider>
+  );
+};
 
 export const KpiIndicatorRow = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   const kpis = [
-    { title: 'Investimentos', value: 'R$ 184.420', delta: '+13%', context: 'de investimentos', positive: true },
-    { title: 'Leads Engajados (ROI)', value: '1.240', delta: '-13%', context: 'leads atingidos', positive: false },
-    { title: 'ROAS', value: '87,4%', delta: '+13%', context: 'ROAS de anúncios', positive: true },
-    { title: 'CAC', value: '12,41', delta: '-17,7s', context: 'no CAC', positive: false },
+    { title: t('kpiInvestmentsTitle'), value: 'R$ 184.420', delta: '+13%', context: t('kpiInvestmentsContext'), positive: true },
+    { title: t('kpiLeadsTitle'), value: '1.240', delta: '-13%', context: t('kpiLeadsContext'), positive: false },
+    { title: t('kpiRoasTitle'), value: '87,4%', delta: '+13%', context: t('kpiRoasContext'), positive: true },
+    { title: t('kpiCacTitle'), value: '12,41', delta: '-17,7s', context: t('kpiCacContext'), positive: false },
   ];
 
   return (
@@ -139,7 +340,7 @@ export const KpiIndicatorRow = () => {
               icon="more-options-vertical"
               variant="ghost"
               size="short"
-              aria-label={`Mais opções de ${item.title}`}
+              aria-label={`${t('moreOptionsOfPrefix')} ${item.title}`}
             />
             <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
               {item.value}
@@ -162,88 +363,106 @@ export const KpiIndicatorRow = () => {
   );
 };
 
-export const SparklineTrendRow = () => (
-  <UaiThemeProvider theme="light">
-    <UaiGrid type="default" gap="2">
-      <UaiCard size="sm" heading="Receita estimada">
-        <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="short" aria-label="Opções de Receita estimada" />
-        <UaiSparkline variant="positive" data={[32, 38, 28, 56, 48, 54]} label="Tendência positiva de receita estimada" />
-        <div slot="footer" style={trendFooterStyle}>
-          <span style={{ color: 'var(--uai-feedback-success)', fontWeight: 'var(--uai-font-weight-medium)' }}>+13%</span>
-          <span>de receita estimada</span>
-        </div>
-      </UaiCard>
+export const SparklineTrendRow = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
 
-      <UaiCard size="sm" heading="Taxa de entradas">
-        <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="short" aria-label="Opções de Taxa de entradas" />
-        <UaiSparkline variant="neutral" data={[50, 50, 50, 50, 50]} label="Tendência estável de taxa de entradas" />
-        <div slot="footer" style={trendFooterStyle}>
-          <span>0% de crescimento</span>
-        </div>
-      </UaiCard>
+  return (
+    <UaiThemeProvider theme="light">
+      <UaiGrid type="default" gap="2">
+        <UaiCard size="sm" heading={t('sparkRevenueHeading')}>
+          <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="short" aria-label={t('sparkRevenueMoreAria')} />
+          <UaiSparkline variant="positive" data={[32, 38, 28, 56, 48, 54]} label={t('sparkRevenueLabel')} />
+          <div slot="footer" style={trendFooterStyle}>
+            <span style={{ color: 'var(--uai-feedback-success)', fontWeight: 'var(--uai-font-weight-medium)' }}>+13%</span>
+            <span>{t('sparkRevenueContext')}</span>
+          </div>
+        </UaiCard>
 
-      <UaiCard size="sm" heading="Tempo de uso do sistema">
-        <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="short" aria-label="Opções de Tempo de uso" />
-        <UaiSparkline variant="negative" data={[54, 46, 58, 30, 42, 34]} label="Oscilação em tempo de uso do sistema" />
-        <div slot="footer" style={trendFooterStyle}>
-          <span style={{ color: 'var(--uai-feedback-error)', fontWeight: 'var(--uai-font-weight-medium)' }}>+13%</span>
-          <span>de taxa de uso do sistema</span>
-        </div>
-      </UaiCard>
-    </UaiGrid>
-  </UaiThemeProvider>
-);
+        <UaiCard size="sm" heading={t('sparkEntryHeading')}>
+          <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="short" aria-label={t('sparkEntryMoreAria')} />
+          <UaiSparkline variant="neutral" data={[50, 50, 50, 50, 50]} label={t('sparkEntryLabel')} />
+          <div slot="footer" style={trendFooterStyle}>
+            <span>{t('sparkEntryFooter')}</span>
+          </div>
+        </UaiCard>
 
-export const LineChartEvolutionCard = () => (
-  <UaiThemeProvider theme="light">
-    <UaiGrid type="default" gap="2">
-      <UaiCard size="md" heading="Evolução temporal" description="Volume semanal de mensagens">
-        <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="medium" aria-label="Mais opções do gráfico" />
-        <UaiLineChart
-          series={LINE_SERIES}
-          data={LINE_DATA}
-          tooltipTitle="Evolução"
-        />
-      </UaiCard>
-    </UaiGrid>
-  </UaiThemeProvider>
-);
+        <UaiCard size="sm" heading={t('sparkUsageHeading')}>
+          <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="short" aria-label={t('sparkUsageMoreAria')} />
+          <UaiSparkline variant="negative" data={[54, 46, 58, 30, 42, 34]} label={t('sparkUsageLabel')} />
+          <div slot="footer" style={trendFooterStyle}>
+            <span style={{ color: 'var(--uai-feedback-error)', fontWeight: 'var(--uai-font-weight-medium)' }}>+13%</span>
+            <span>{t('sparkUsageContext')}</span>
+          </div>
+        </UaiCard>
+      </UaiGrid>
+    </UaiThemeProvider>
+  );
+};
 
-export const BarChartRankingCard = () => (
-  <UaiThemeProvider theme="light">
-    <UaiGrid type="default" gap="2">
-      <UaiCard
-        size="md"
-        heading="Top campanhas por ROI"
-        description="Campanhas com melhor retorno sobre investimento no período"
-      >
-        <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="medium" aria-label="Mais opções do gráfico" />
-        <UaiBarChart
-          data={BAR_DATA}
-          seriesLabel="ROI"
-          format="currency"
-        />
-      </UaiCard>
-    </UaiGrid>
-  </UaiThemeProvider>
-);
+export const LineChartEvolutionCard = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
+  return (
+    <UaiThemeProvider theme="light">
+      <UaiGrid type="default" gap="2">
+        <UaiCard size="md" heading={t('lineChartHeading')} description={t('lineChartDescription')}>
+          <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="medium" aria-label={t('chartMoreAria')} />
+          <UaiLineChart
+            series={getLineSeries(t)}
+            data={getLineData(t)}
+            tooltipTitle={t('lineChartTooltip')}
+          />
+        </UaiCard>
+      </UaiGrid>
+    </UaiThemeProvider>
+  );
+};
+
+export const BarChartRankingCard = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
+  return (
+    <UaiThemeProvider theme="light">
+      <UaiGrid type="default" gap="2">
+        <UaiCard
+          size="md"
+          heading={t('barChartHeading')}
+          description={t('barChartDescription')}
+        >
+          <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="medium" aria-label={t('chartMoreAria')} />
+          <UaiBarChart
+            data={getBarData(t)}
+            seriesLabel="ROI"
+            format="currency"
+          />
+        </UaiCard>
+      </UaiGrid>
+    </UaiThemeProvider>
+  );
+};
 
 export const ResourceActionRow = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   const resources = [
     {
       icon: 'question',
       title: 'Blip Help',
-      description: 'Obtenha respostas sobre configurações de agentes, integrações e comportamentos.',
+      description: t('helpDesc'),
     },
     {
       icon: 'book',
       title: 'Blip Academy',
-      description: 'Aprenda a criar jornadas de alto desempenho com cursos práticos e guiados.',
+      description: t('academyDesc'),
     },
     {
       icon: 'team',
       title: 'Blip Community',
-      description: 'Troque experiência com outros Blippers e descubra como melhorar seus resultados.',
+      description: t('communityDesc'),
     },
   ];
 
@@ -258,7 +477,7 @@ export const ResourceActionRow = () => {
               icon="more-options-vertical"
               variant="ghost"
               size="short"
-              aria-label={`Mais opções de ${res.title}`}
+              aria-label={`${t('moreOptionsOfPrefix')} ${res.title}`}
             />
             <UaiTypo variant="title" bold="medium" margin={false}>
               {res.title}
@@ -274,20 +493,23 @@ export const ResourceActionRow = () => {
 };
 
 export const DraggableDashboardBuilder = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   const [sections, setSections] = useState([
     {
       id: 'sec-demand',
       cards: [
-        { id: 'c1', title: 'Investimentos', value: 'R$ 184.420', note: '+13% no período' },
-        { id: 'c2', title: 'Leads Engajados', value: '1.240', note: 'Meta em andamento' },
-        { id: 'c3', title: 'ROAS', value: '87,4%', note: '+13% em anúncios' },
+        { id: 'c1', titleKey: 'kpiInvestmentsTitle', value: 'R$ 184.420', noteKey: 'dragNotePeriod' },
+        { id: 'c2', titleKey: 'dragLeadsTitle', value: '1.240', noteKey: 'dragNoteGoalProgress' },
+        { id: 'c3', titleKey: 'kpiRoasTitle', value: '87,4%', noteKey: 'dragNoteAds' },
       ],
     },
     {
       id: 'sec-channels',
       cards: [
-        { id: 'c4', title: 'Anúncios', value: '13.290', note: '+13% em anúncios' },
-        { id: 'c5', title: 'Conversas iniciadas', value: '8.412', note: 'WhatsApp oficial' },
+        { id: 'c4', titleKey: 'dragAdsTitle', value: '13.290', noteKey: 'dragNoteAds' },
+        { id: 'c5', titleKey: 'dragConversationsTitle', value: '8.412', noteKey: 'dragNoteWhatsapp' },
       ],
     },
   ]);
@@ -311,7 +533,7 @@ export const DraggableDashboardBuilder = () => {
           ...sec,
           cards: [
             ...sec.cards,
-            { id: `${sectionId}-${nextNum}`, title: `Indicador ${nextNum}`, value: '1.000', note: 'Adicionado pelo +' },
+            { id: `${sectionId}-${nextNum}`, addedNum: nextNum, value: '1.000', noteKey: 'dragAddedByPlus' },
           ],
         };
       }),
@@ -335,21 +557,26 @@ export const DraggableDashboardBuilder = () => {
               maxItems={4}
               onUaiAddClick={() => handleAddCard(section.id)}
             >
-              {section.cards.map((card) => (
-                <UaiCard key={card.id} size="sm" heading={card.title}>
-                  <UaiIconButton
-                    slot="actions"
-                    icon="more-options-vertical"
-                    variant="ghost"
-                    size="short"
-                    aria-label={`Mais opções de ${card.title}`}
-                  />
-                  <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
-                    {card.value}
-                  </UaiTypo>
-                  <div slot="footer">{card.note}</div>
-                </UaiCard>
-              ))}
+              {section.cards.map((card) => {
+                const cardTitle = card.addedNum
+                  ? `${t('dragIndicatorPrefix')} ${card.addedNum}`
+                  : t(card.titleKey);
+                return (
+                  <UaiCard key={card.id} size="sm" heading={cardTitle}>
+                    <UaiIconButton
+                      slot="actions"
+                      icon="more-options-vertical"
+                      variant="ghost"
+                      size="short"
+                      aria-label={`${t('moreOptionsOfPrefix')} ${cardTitle}`}
+                    />
+                    <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
+                      {card.value}
+                    </UaiTypo>
+                    <div slot="footer">{t(card.noteKey)}</div>
+                  </UaiCard>
+                );
+              })}
             </UaiGrid>
           ))}
         </UaiGrid>
@@ -359,6 +586,8 @@ export const DraggableDashboardBuilder = () => {
 };
 
 export const FullAnalyticsSection = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
   const [period, setPeriod] = useState('7d');
   const [filters, setFilters] = useState({});
 
@@ -375,7 +604,7 @@ export const FullAnalyticsSection = () => {
       >
         <UaiFilterBar
           selectedPeriod={period}
-          categories={FILTER_CATEGORIES}
+          categories={getFilterCategories(t)}
           appliedFilters={filters}
           onUaiPeriodChange={(ev) => setPeriod(ev.detail.id)}
           onUaiFilterChange={(ev) => setFilters(ev.detail.filters)}
@@ -383,14 +612,14 @@ export const FullAnalyticsSection = () => {
         <UaiGrid direction="column" gap="2" alignItems="center">
           <UaiGrid type="default" gap="2">
             <UaiSectionTitle
-              heading="Geração de demanda"
-              description="Entenda como os usuários interagem e identifique oportunidades para geração de demanda."
+              heading={t('demandGenHeading')}
+              description={t('demandGenDescription')}
             />
           </UaiGrid>
           <UaiGrid type="default" gap="2">
-            <UaiCard size="md" heading="Evolução temporal" description="Volume semanal de mensagens">
-              <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="medium" aria-label="Mais opções de Evolução temporal" />
-              <UaiLineChart series={LINE_SERIES} data={LINE_DATA} tooltipTitle="Evolução" />
+            <UaiCard size="md" heading={t('lineChartHeading')} description={t('lineChartDescription')}>
+              <UaiIconButton slot="actions" icon="more-options-vertical" variant="ghost" size="medium" aria-label={t('lineChartMoreAria')} />
+              <UaiLineChart series={getLineSeries(t)} data={getLineData(t)} tooltipTitle={t('lineChartTooltip')} />
             </UaiCard>
           </UaiGrid>
         </UaiGrid>

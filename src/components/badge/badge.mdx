@@ -1,8 +1,24 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
 import * as BadgeStories from './badge.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 # Badge
+
+<Localized locale="en">
+
+> **[DEPRECATED]** Use `uai-badge` in new developments. The legacy component remains available with no runtime changes. See [Components/Feedback/Badge](?path=/docs/uai-components-badge--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=9564-165403&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+## Structure
+
+Badge is a component used to provide information about new updates and notifications.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **[DEPRECATED]** Use `uai-badge` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Feedback/Badge](?path=/docs/uai-components-badge--visão-geral).
 
@@ -13,18 +29,71 @@ import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source 
 
 O Badge é um componente usado para fornecer informações sobre novas atualizações e notificações.
 
+</Localized>
+
+<Localized locale="es">
+
+> **[DEPRECATED]** Usa `uai-badge` en nuevos desarrollos. El componente legado sigue disponible sin cambios de runtime. Consulta [Components/Feedback/Badge](?path=/docs/uai-components-badge--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=9564-165403&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+## Estructura
+
+Badge es un componente utilizado para proporcionar información sobre nuevas actualizaciones y notificaciones.
+
+</Localized>
+
 <Canvas of={BadgeStories.Properties} />
 
 <Meta isTemplate />
 
 <br></br>
+
+<Localized locale="en">
+
+## Properties
+
+The following properties are shared by **Badge**.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Propriedades
 
 As seguintes propriedades são compartilhadas pelo **Badge**.
 
+</Localized>
+
+<Localized locale="es">
+
+## Propiedades
+
+Las siguientes propiedades son compartidas por **Badge**.
+
+</Localized>
+
 <Controls />
 
 <br></br>
+
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={BadgeStories.FrameworkReact} />

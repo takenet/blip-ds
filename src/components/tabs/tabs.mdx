@@ -1,18 +1,59 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import * as TabsStories from './tab-group.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
 
 # Tabs
 
+<Localized locale="en">
+
+> **Deprecated:** use [Components/Navigation/Tab Group](?path=/docs/uai-components-tab-group--vis%C3%A3o-geral) (`uai-tab-group` and `uai-tab-item`). The five legacy tags remain available with no behavior changes. The guide distinguishes the migration of the current pair from the string events of the older trio.
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=88-4015&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 > **Deprecated:** use [Components/Navigation/Tab Group](?path=/docs/uai-components-tab-group--vis%C3%A3o-geral) (`uai-tab-group` e `uai-tab-item`). As cinco tags legadas continuam disponíveis sem mudança de comportamento. O guia distingue a migração do par atual dos eventos string do trio antigo.
 
 [Design e Acessibilidade](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=88-4015&t=TyXNmrAZbhl7DmWw-1)
 
+</Localized>
+
+<Localized locale="es">
+
+> **Deprecated:** usa [Components/Navigation/Tab Group](?path=/docs/uai-components-tab-group--vis%C3%A3o-geral) (`uai-tab-group` y `uai-tab-item`). Las cinco etiquetas heredadas siguen disponibles sin cambios de comportamiento. La guía distingue la migración del par actual de los eventos string del trío anterior.
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=88-4015&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Overview
+
+The Tabs component allows organizing content into different navigation tabs.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão Geral
 
 O componente Tabs permite organizar conteúdo em diferentes abas de navegação.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+El componente Tabs permite organizar el contenido en diferentes pestañas de navegación.
+
+</Localized>
 
 <Canvas of={TabsStories.Properties}></Canvas>
 
@@ -20,15 +61,64 @@ O componente Tabs permite organizar conteúdo em diferentes abas de navegação.
 
 <br></br>
 
+<Localized locale="en">
+
+The following properties are shared by the Tabs component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As propriedades a seguir são compartilhadas pelo componente Tabs.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por el componente Tabs.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Events
+
+Some examples of Tabs component events.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsTabChange</td>
+      <td>Event returns the value of the tab that changed.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsTabDisabled</td>
+      <td>Event returns the value of the tab that was disabled.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de eventos do componente Tabs.
+
 <table border="1">
   <thead>
     <tr>
@@ -51,11 +141,58 @@ Alguns exemplos de eventos do componente Tabs.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos del componente Tabs.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsTabChange</td>
+      <td>El evento devuelve el valor de la pestaña que cambió.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsTabDisabled</td>
+      <td>El evento devuelve el valor de la pestaña que fue deshabilitada.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
 
 <Source of={TabsStories.Events} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando no React
+
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
 
 <Source of={TabsStories.FrameworkReact} />

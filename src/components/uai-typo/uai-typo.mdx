@@ -1,17 +1,50 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiTypoStories from './uai-typo.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Typo
 
+<Localized locale="en">
+
+Interface text using the UAI typographic scale. `variant` and `bold` names match the Figma text styles. Values come from `--uai-*` tokens in `blip-tokens`; newer roles have compatibility fallbacks until the package version publishing them is installed.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Texto da interface com a escala tipográfica UAI. Os nomes de `variant` e `bold` correspondem aos estilos de texto do Figma. Os valores usam os tokens `--uai-*` do `blip-tokens`; os novos papéis têm valores de compatibilidade até a instalação da versão do pacote que os publica.
+
+</Localized>
+
+<Localized locale="es">
+
+Texto de interfaz con la escala tipográfica UAI. Los nombres de `variant` y `bold` corresponden a los estilos de texto de Figma. Los valores usan los tokens `--uai-*` de `blip-tokens`; los roles nuevos cuentan con valores de compatibilidad hasta que se instale la versión del paquete que los publica.
+
+</Localized>
 
 <Canvas of={UaiTypoStories.Playground} />
 
 <Controls of={UaiTypoStories.Playground} />
 
+<Localized locale="en">
+
+## How to use
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
+
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+</Localized>
 
 ```jsx
 import { UaiThemeProvider, UaiTypo } from 'blip-ds-react/dist/components';
@@ -23,6 +56,41 @@ import { UaiThemeProvider, UaiTypo } from 'blip-ds-react/dist/components';
   <UaiTypo variant="body-base">Texto padrão da aplicação.</UaiTypo>
 </UaiThemeProvider>;
 ```
+
+<Localized locale="en">
+
+- Wrap the screen in a `UaiThemeProvider`. It sets typography tokens and text color. Without a theme, text falls back to light theme values and logs a console warning.
+- Load the **Figtree** font once in the application. Without it, text falls back to the current blip-ds font.
+- Outside React, use the custom element `<uai-typo>`, with the same properties in kebab-case (`letter-spacing`).
+
+## Text styles
+
+Each Figma style is `variant` + `bold`. For example, `heading/lg/semibold` is `variant="heading-lg" bold="semibold"`.
+
+| `variant` | Size / line height | Weights in Figma | Usage |
+| --- | --- | --- | --- |
+| `display` | 40 / 48 | regular, semibold, bold | Hero, landing pages |
+| `heading-xl` | 32 / 40 | regular, semibold, bold | Main page title |
+| `heading-lg` | 24 / 32 | regular, semibold, bold | Content sections |
+| `heading-md` | 20 / 28 | regular, semibold, bold | Subsections |
+| `title-lg` | 18 / 24 | regular, medium, semibold, bold | Highlighted titles |
+| `title-md` | 16 / 24 | regular, medium, semibold, bold | Card titles, strong labels, navigation |
+| `title-sm` | 14 / 20 | regular, medium, semibold, bold | Compact titles |
+| `body-lg` | 16 / 24 | regular, medium, semibold, bold | Large body text |
+| `body-base` (default) | 14 / 22 | regular, medium, semibold, bold | Default application text |
+| `body-sm` | 12 / 20 | regular, medium, semibold, bold | Small body text |
+| `caption` | 12 / 20 | regular, medium, semibold, bold | Supporting text, badges |
+| `overline` | 10 / 16 | regular, medium, semibold | Tags, restricted usage |
+| `code-caption` | 12 / 20 | regular | JSON, log lines, code snippets |
+| `code-body-sm` | 12 / 20 | regular, semibold | IDs, keys, and variable names |
+
+`display` uses `font-family-display`; `code-caption` and `code-body-sm` use `font-family-mono`; all others use `font-family-sans`. `title` remains available as a compatibility alias for `title-md`. `body-lg` and `body-sm` use their own semantic tokens.
+
+The component accepts any combination of `variant` and `bold`, but stick to those defined in Figma.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - Envolva a tela em um `UaiThemeProvider`. Ele define os tokens de tipografia e a cor do texto. Sem tema, o texto usa os valores do tema claro e avisa no console.
 - Carregue a fonte **Figtree** uma vez na aplicação. Sem ela, o texto usa a fonte atual do blip-ds.
@@ -53,7 +121,57 @@ Cada estilo do Figma é `variant` + `bold`. Por exemplo, `heading/lg/semibold` �
 
 O componente aceita qualquer combinação de `variant` e `bold`, mas use as do Figma.
 
+</Localized>
+
+<Localized locale="es">
+
+- Envuelve la pantalla en un `UaiThemeProvider`. Define los tokens de tipografía y el color del texto. Sin tema, el texto usa los valores del tema claro y advierte en consola.
+- Carga la fuente **Figtree** una sola vez en la aplicación. Sin ella, el texto usa la fuente actual de blip-ds.
+- Fuera de React, usa el custom element `<uai-typo>`, con las mismas propiedades en kebab-case (`letter-spacing`).
+
+## Estilos de texto
+
+Cada estilo de Figma es `variant` + `bold`. Por ejemplo, `heading/lg/semibold` es `variant="heading-lg" bold="semibold"`.
+
+| `variant` | Tamaño / altura de línea | Pesos en Figma | Uso |
+| --- | --- | --- | --- |
+| `display` | 40 / 48 | regular, semibold, bold | Hero, landing pages |
+| `heading-xl` | 32 / 40 | regular, semibold, bold | Título principal de la página |
+| `heading-lg` | 24 / 32 | regular, semibold, bold | Secciones de contenido |
+| `heading-md` | 20 / 28 | regular, semibold, bold | Subsecciones |
+| `title-lg` | 18 / 24 | regular, medium, semibold, bold | Títulos destacados |
+| `title-md` | 16 / 24 | regular, medium, semibold, bold | Títulos de tarjeta, etiquetas fuertes, navegación |
+| `title-sm` | 14 / 20 | regular, medium, semibold, bold | Títulos compactos |
+| `body-lg` | 16 / 24 | regular, medium, semibold, bold | Cuerpo de texto grande |
+| `body-base` (predeterminado) | 14 / 22 | regular, medium, semibold, bold | Texto estándar de la aplicación |
+| `body-sm` | 12 / 20 | regular, medium, semibold, bold | Cuerpo de texto pequeño |
+| `caption` | 12 / 20 | regular, medium, semibold, bold | Apoyo, badges |
+| `overline` | 10 / 16 | regular, medium, semibold | Etiquetas, uso restringido |
+| `code-caption` | 12 / 20 | regular | JSON, líneas de log, fragmentos de código |
+| `code-body-sm` | 12 / 20 | regular, semibold | IDs, claves y nombres de variable |
+
+`display` usa la fuente de `font-family-display`; `code-caption` y `code-body-sm` usan `font-family-mono`; los demás usan `font-family-sans`. `title` sigue disponible como alias de compatibilidad para `title-md`. `body-lg` y `body-sm` usan sus propios tokens semánticos.
+
+El componente acepta cualquier combinación de `variant` y `bold`, pero utiliza las definidas en Figma.
+
+</Localized>
+
 <Canvas of={UaiTypoStories.TextStyles} />
+
+<Localized locale="en">
+
+## Code
+
+`code-caption` and `code-body-sm` correspond to Figma's `code/*` styles: `code/caption/regular` is `variant="code-caption"`, `code/body-sm/regular` is `variant="code-body-sm"`, and `code/body-sm/semibold` is `variant="code-body-sm" bold="semibold"`. They use the monospace font (Geist Mono) with ligatures disabled (`font-feature-settings: 'liga' 0, 'calt' 0`), so `->` and `!=` appear exactly as typed. Size and line height come from the `caption` and `body-sm` tokens.
+
+Use only for machine-readable text: JSON, IDs, log lines, and code snippets. UI copy stays in `font-family-sans`.
+
+- The font comes from the `--uai-font-family-mono` token (`'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace`).
+- Load the **Geist Mono** font in the application. Without it, text falls back to the system monospace font.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Código
 
@@ -64,19 +182,133 @@ Use só para texto de máquina: JSON, ids, linhas de log e trechos de código. T
 - A fonte vem do token `--uai-font-family-mono` (`'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace`).
 - Carregue a fonte **Geist Mono** na aplicação. Sem ela, o texto usa a fonte mono do sistema.
 
+</Localized>
+
+<Localized locale="es">
+
+## Código
+
+`code-caption` y `code-body-sm` son los estilos `code/*` de Figma: `code/caption/regular` es `variant="code-caption"`, `code/body-sm/regular` es `variant="code-body-sm"` y `code/body-sm/semibold` es `variant="code-body-sm" bold="semibold"`. Usan la fuente monoespaciada (Geist Mono) con ligaduras desactivadas (`font-feature-settings: 'liga' 0, 'calt' 0`), por lo que `->` y `!=` aparecen tal como se escriben. El tamaño y la altura de línea provienen de los tokens de `caption` y `body-sm`.
+
+Úsalo solo para texto técnico: JSON, IDs, líneas de log y fragmentos de código. El texto de interfaz continúa en `font-family-sans`.
+
+- La fuente proviene del token `--uai-font-family-mono` (`'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace`).
+- Carga la fuente **Geist Mono** en la aplicación. Sin ella, el texto usa la fuente monoespaciada del sistema.
+
+</Localized>
+
 <Canvas of={UaiTypoStories.Code} />
+
+<Localized locale="en">
+
+## Letter spacing
+
+`letterSpacing="expanded"` corresponds to the `body/base/regular-space` style.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Espaçamento entre letras
 
 `letterSpacing="expanded"` corresponde ao estilo `body/base/regular-space`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Espaciado entre letras
+
+`letterSpacing="expanded"` corresponde al estilo `body/base/regular-space`.
+
+</Localized>
+
 <Canvas of={UaiTypoStories.LetterSpacing} />
+
+<Localized locale="en">
+
+## Semantics
+
+`variant` controls visual appearance and `tag` defines the HTML element (`p`, `h1` to `h6`, or `span`). Choose the tag based on page structure, not font size.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Semântica
 
 `variant` define a aparência e `tag` define o elemento HTML (`p`, `h1` a `h6` ou `span`). Escolha a tag pela estrutura da página, não pelo tamanho.
 
+</Localized>
+
+<Localized locale="es">
+
+## Semántica
+
+`variant` define la apariencia y `tag` define el elemento HTML (`p`, `h1` a `h6` o `span`). Elige la etiqueta según la estructura de la página, no por el tamaño.
+
+</Localized>
+
 <Canvas of={UaiTypoStories.Semantics} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- Use heading `tag` values (`h1` to `h6`) for titles in page order. Screen readers navigate by them.
+- `noWrap` truncates text with an ellipsis; avoid it on text that users must read in full.
+- The default color is `content-primary`, providing readable contrast in both themes.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Size and line height | `<role>-font-size` and `<role>-line-height` (for example, `title-lg-font-size` or `body-base-font-size`) |
+| Weight | `font-weight-regular`, `font-weight-medium`, `font-weight-semibold`, `font-weight-bold` |
+| Font | `font-family-sans`, `font-family-display`, `font-family-mono` (code) |
+| Letter spacing | `letter-spacing-normal`, `letter-spacing-expanded` |
+| Color | `content-primary` |
+| Margins | `spacing-lg` (headings), `spacing-md` (paragraph) |
+
+Components that use `UaiTypo` internally, such as `UaiButton`, override the color via the `--uai-typo-color` CSS variable.
+
+## Migration from `bds-typo`
+
+| `BdsTypo` | `UaiTypo` |
+| --- | --- |
+| `variant="fs-10"` | `variant="overline"` |
+| `variant="fs-12"` | `variant="caption"` or `variant="body-sm"` |
+| `variant="fs-14"` | `variant="body-base"` |
+| `variant="fs-16"` (default) | `variant="title-md"` or `variant="body-lg"` |
+| `variant="fs-20"` | `variant="heading-md"` |
+| `variant="fs-24"` | `variant="heading-lg"` |
+| `variant="fs-32"` | `variant="heading-xl"` |
+| `variant="fs-40"` | `variant="display"` |
+| `bold="semi-bold"` | `bold="semibold"` |
+| `bold="extra-bold"` | No equivalent: use `bold="bold"` |
+| — | `bold="medium"` |
+| — | `letterSpacing="expanded"` |
+| `lineHeight` | Accepted, but deprecated and has no effect (console warning). Line height comes from `variant`. |
+
+`variant="title"` remains as a compatible alias for `variant="title-md"`.
+
+Unsupported values, including `fs-*`, `semi-bold`, and `extra-bold`, fall back to defaults (`body-base` and `regular`) and log a console warning.
+
+Other differences:
+
+- The default `variant` changed from `fs-16` to `body-base` (14px).
+- Line heights follow tokens instead of 150% or 100%.
+- `margin` applies 24px on `display` and headings (previously 22px or 20px). `paragraph` remains 16px.
+- Text color is `content-primary`.
+- The CSS part is named `uai-typo__text`.
+
+## Design
+
+[Text styles in Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
@@ -130,3 +362,62 @@ Outras diferenças:
 ## Design
 
 [Estilos de texto no Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components)
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- Usa `tag` de encabezado (`h1` a `h6`) para títulos, siguiendo el orden de la página. Los lectores de pantalla navegan por ellos.
+- `noWrap` recorta el texto con puntos suspensivos; no lo uses en textos que la persona necesite leer completos.
+- El color por defecto es `content-primary`, con contraste adecuado para texto en ambos temas.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Tamaño y altura de línea | `<rol>-font-size` y `<rol>-line-height` (por ejemplo, `title-lg-font-size` o `body-base-font-size`) |
+| Peso | `font-weight-regular`, `font-weight-medium`, `font-weight-semibold`, `font-weight-bold` |
+| Fuente | `font-family-sans`, `font-family-display`, `font-family-mono` (código) |
+| Espaciado entre letras | `letter-spacing-normal`, `letter-spacing-expanded` |
+| Color | `content-primary` |
+| Márgenes | `spacing-lg` (encabezados), `spacing-md` (párrafo) |
+
+Los componentes que usan `UaiTypo` internamente, como `UaiButton`, cambian el color mediante la variable CSS `--uai-typo-color`.
+
+## Migración desde `bds-typo`
+
+| `BdsTypo` | `UaiTypo` |
+| --- | --- |
+| `variant="fs-10"` | `variant="overline"` |
+| `variant="fs-12"` | `variant="caption"` o `variant="body-sm"` |
+| `variant="fs-14"` | `variant="body-base"` |
+| `variant="fs-16"` (predeterminado) | `variant="title-md"` o `variant="body-lg"` |
+| `variant="fs-20"` | `variant="heading-md"` |
+| `variant="fs-24"` | `variant="heading-lg"` |
+| `variant="fs-32"` | `variant="heading-xl"` |
+| `variant="fs-40"` | `variant="display"` |
+| `bold="semi-bold"` | `bold="semibold"` |
+| `bold="extra-bold"` | Sin equivalente: usa `bold="bold"` |
+| — | `bold="medium"` |
+| — | `letterSpacing="expanded"` |
+| `lineHeight` | Aceptado, pero deprecado y sin efecto (advertencia en consola). La altura de línea proviene de `variant`. |
+
+`variant="title"` permanece como alias compatible de `variant="title-md"`.
+
+Los valores no aceptados, incluidos `fs-*`, `semi-bold` y `extra-bold`, vuelven al valor por defecto (`body-base` y `regular`) y muestran una advertencia en consola.
+
+Otras diferencias:
+
+- El valor por defecto de `variant` pasó de `fs-16` a `body-base` (14px).
+- Las alturas de línea siguen los tokens, en lugar de 150% o 100%.
+- `margin` aplica 24px en `display` y encabezados (antes: 22px o 20px). `paragraph` sigue con 16px.
+- El color del texto es `content-primary`.
+- La parte CSS se llama `uai-typo__text`.
+
+## Diseño
+
+[Estilos de texto en Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components)
+
+</Localized>

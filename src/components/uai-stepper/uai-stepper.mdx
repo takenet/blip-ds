@@ -1,21 +1,73 @@
 import { Meta, Controls, Canvas } from '@storybook/addon-docs/blocks';
 import * as StepperStories from './uai-stepper.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta of={StepperStories} />
 
 # Stepper
 
+<Localized locale="en">
+
+Indicates which step of a sequential process the user is on. `uai-stepper` groups `uai-step` items: it numbers the steps, marks the last one, and passes down the orientation. Each `uai-step` has a numbered marker, title (`heading`), and description (`description`), exposes `role="listitem"` and `aria-current="step"` when active, and the stepper itself is a `list`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Indica em que etapa de um processo sequencial a pessoa está. O `uai-stepper` agrupa itens `uai-step`: ele numera os passos, marca o último e repassa a orientação. Cada `uai-step` tem marcador numerado, título (`heading`) e descrição (`description`), expõe `role="listitem"` e `aria-current="step"` quando ativo, e o stepper é uma `list`.
+
+</Localized>
+
+<Localized locale="es">
+
+Indica en qué etapa de un proceso secuencial se encuentra la persona. `uai-stepper` agrupa elementos `uai-step`: numera los pasos, marca el último y transmite la orientación. Cada `uai-step` tiene marcador numerado, título (`heading`) y descripción (`description`), expone `role="listitem"` y `aria-current="step"` cuando está activo, y el stepper es una `list`.
+
+</Localized>
 
 <Canvas of={StepperStories.Playground} />
 
 <Controls of={StepperStories.Playground} />
 
+<Localized locale="en">
+
+## Orientation
+
+`orientation="horizontal"` (default) displays steps in a row with a status bar underneath each one; the description is clamped to two lines. `orientation="vertical"` stacks the steps and connects the markers with a line that reflects each step's state.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Orientação
 
 `orientation="horizontal"` (padrão) mostra os passos em linha, com uma barra de estado embaixo de cada um; a descrição é cortada em duas linhas. `orientation="vertical"` empilha os passos e liga os marcadores por uma linha, que acompanha o estado do passo.
 
+</Localized>
+
+<Localized locale="es">
+
+## Orientación
+
+`orientation="horizontal"` (predeterminado) muestra los pasos en línea, con una barra de estado debajo de cada uno; la descripción se recorta a dos líneas. `orientation="vertical"` apila los pasos y conecta los marcadores con una línea que refleja el estado de cada paso.
+
+</Localized>
+
 <Canvas of={StepperStories.Vertical} />
+
+<Localized locale="en">
+
+## Density (`size`)
+
+`size="standard"` (default) displays the marker, title, and description. `size="short"` provides a compact version without a description — ideal for narrow headers or straightforward wizards where the step title alone is enough:
+
+- In `orientation="horizontal"`, removes the bottom border and draws an inline linear connector to the right of each title up to the last step.
+- In `orientation="vertical"`, keeps only the marker, title, and vertical connector with reduced spacing.
+
+Do not mix `standard` and `short` steps in the same flow; the `size` prop on `uai-stepper` automatically synchronizes all child `uai-step` elements.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Densidade (`size`)
 
@@ -26,9 +78,44 @@ Indica em que etapa de um processo sequencial a pessoa está. O `uai-stepper` ag
 
 Não misture etapas `standard` e `short` no mesmo fluxo; a prop `size` no `uai-stepper` sincroniza todos os `uai-step` filhos automaticamente.
 
+</Localized>
+
+<Localized locale="es">
+
+## Densidad (`size`)
+
+`size="standard"` (predeterminado) muestra marcador, título y descripción. `size="short"` ofrece una versión compacta sin descripción — ideal para encabezados estrechos o asistentes directos donde basta el título del paso:
+
+- En `orientation="horizontal"`, elimina el borde inferior y dibuja un conector lineal en línea a la derecha de cada título hasta el último paso.
+- En `orientation="vertical"`, mantiene solo marcador, título y conector vertical con espaciado reducido.
+
+No mezcles pasos `standard` y `short` en el mismo flujo; la prop `size` en `uai-stepper` sincroniza automáticamente todos los `uai-step` hijos.
+
+</Localized>
+
 <Canvas of={StepperStories.ShortHorizontal} />
 
 <Canvas of={StepperStories.ShortVertical} />
+
+<Localized locale="en">
+
+## When to use and when to avoid
+
+- **Use `uai-stepper`** for sequential flows with ordered steps (e.g., onboarding, channel creation, multi-step configuration).
+- **Prefer `uai-tab-group`** when users can switch freely between independent views with no required order.
+- **Prefer `uai-progress-bar`** when you want to indicate continuous or percentage progress without named steps.
+
+## Title and description
+
+Use the `heading` and `description` props for plain text, or the `heading` and `description` slots for richer content. Both slots fall back to their corresponding props. In `size="short"` mode, the description block is not rendered.
+
+## States
+
+`completed` replaces the number with a check icon, `active` highlights the current step (and takes precedence over `completed` if both are enabled), and `disabled` indicates a step that is not yet reachable. `pointer` makes a step clickable and focusable (use `navigable` on the stepper to apply this to all steps).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Quando usar e quando evitar
 
@@ -44,7 +131,39 @@ Use as props `heading` e `description` para texto simples ou os slots `heading` 
 
 `completed` troca o número por um check, `active` destaca a etapa atual (e vence `completed` se os dois estiverem ligados) e `disabled` indica uma etapa ainda inacessível. `pointer` torna um passo clicável e focável (use `navigable` no stepper para aplicar a todos).
 
+</Localized>
+
+<Localized locale="es">
+
+## Cuándo usar y cuándo evitar
+
+- **Usa `uai-stepper`** para flujos secuenciales con pasos ordenados (por ejemplo: onboarding, creación de canal, configuración por pasos).
+- **Prefiere `uai-tab-group`** cuando la persona pueda alternar libremente entre vistas independientes sin un orden obligatorio.
+- **Prefiere `uai-progress-bar`** cuando quieras indicar progreso continuo o porcentual sin etapas nombradas.
+
+## Título y descripción
+
+Usa las props `heading` y `description` para texto simple o los slots `heading` y `description` para contenido más rico. Ambos slots usan las props como contenido por defecto. En el modo `size="short"`, el bloque de descripción no se renderiza.
+
+## Estados
+
+`completed` reemplaza el número por un check, `active` resalta el paso actual (y prevalece sobre `completed` si ambos están activos) y `disabled` indica un paso aún inaccesible. `pointer` hace que un paso sea clicable y enfocable (usa `navigable` en el stepper para aplicarlo a todos).
+
+</Localized>
+
 <Canvas of={StepperStories.States} />
+
+<Localized locale="en">
+
+## Returning to a step
+
+With `navigable`, any enabled step becomes a button (click, Enter, or Space), including already completed steps. The stepper fires `uaiStepChange` (`detail`: `{ index, previousIndex }`) and activates the chosen step; completed steps remain completed, so going back does not lose progress. Call `event.preventDefault()` to block the switch — for example, if the current step is invalid — and set `disabled` on steps that cannot yet be accessed.
+
+The stepper only indicates the current step: each step's data lives in your screen's state. Keep it outside the step content (or keep panels mounted and only hidden) so entered values remain intact when going back. In the example below, returning to step 1 preserves what was typed in step 2.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Voltar para uma etapa
 
@@ -52,7 +171,39 @@ Com `navigable`, qualquer passo habilitado vira um botão (clique, Enter ou Espa
 
 O stepper só indica a etapa: os dados de cada etapa ficam no estado da sua tela. Mantenha-os fora do conteúdo do passo (ou deixe os painéis montados e apenas escondidos) para que continuem preenchidos ao voltar. No exemplo, voltar ao passo 1 mantém o que foi digitado no passo 2.
 
+</Localized>
+
+<Localized locale="es">
+
+## Volver a un paso
+
+Con `navigable`, cualquier paso habilitado se convierte en un botón (clic, Enter o Espacio), incluidos los ya completados. El stepper dispara `uaiStepChange` (`detail`: `{ index, previousIndex }`) y activa el paso elegido; los pasos completados siguen completados, por lo que volver atrás no pierde el progreso. Llama a `event.preventDefault()` para impedir el cambio — por ejemplo, si el paso actual es inválido — y marca `disabled` en los pasos que aún no pueden accederse.
+
+El stepper solo indica la etapa: los datos de cada etapa residen en el estado de tu pantalla. Mantenlos fuera del contenido del paso (o deja los paneles montados y solo ocultos) para que sigan completos al regresar. En el ejemplo, volver al paso 1 conserva lo escrito en el paso 2.
+
+</Localized>
+
 <Canvas of={StepperStories.Navigable} />
+
+<Localized locale="en">
+
+## Controlling steps
+
+The stepper does not advance on its own. In plain HTML, use its methods to reflect your flow's state; in React, prefer props derived from state (see below).
+
+| Method | Description |
+| --- | --- |
+| `setActiveStep(index)` | Activates the step (and deactivates others). Invalid indices are ignored. |
+| `setCompletedStep(index)` | Marks the step as completed. |
+| `getActiveStep()` | Index of the active step, or `-1` if none is active. |
+| `resetActiveSteps()` | Removes the active state from all steps. |
+| `resetCompletedSteps()` | Removes the completed state from all steps. |
+
+In React (and in any wrapper that reapplies props on every render), derive `active` and `completed` from state instead of mixing fixed props with methods: a prop like `active={index === 0}` is reapplied on every render and overwrites `setActiveStep`. The example below drives steps purely from state.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Controlando as etapas
 
@@ -68,7 +219,51 @@ O stepper não avança sozinho. Em HTML puro, use os métodos para refletir o es
 
 Em React (e em qualquer wrapper que reaplica as props a cada render), derive `active` e `completed` do estado em vez de misturar props fixas com os métodos: uma prop como `active={index === 0}` é regravada a cada render e desfaz o `setActiveStep`. O exemplo abaixo guia os passos só pelo estado.
 
+</Localized>
+
+<Localized locale="es">
+
+## Controlando los pasos
+
+El stepper no avanza por sí solo. En HTML puro, usa los métodos para reflejar el estado de tu flujo; en React, prefiere props derivadas del estado (ver abajo).
+
+| Método | Descripción |
+| --- | --- |
+| `setActiveStep(index)` | Activa el paso (y desactiva los demás). Los índices inválidos se ignoran. |
+| `setCompletedStep(index)` | Marca el paso como completado. |
+| `getActiveStep()` | Índice del paso activo, o `-1` si ninguno está activo. |
+| `resetActiveSteps()` | Elimina el estado activo de todos los pasos. |
+| `resetCompletedSteps()` | Elimina el estado completado de todos los pasos. |
+
+En React (y en cualquier wrapper que reaplica las props en cada renderizado), deriva `active` y `completed` del estado en lugar de mezclar props fijas con los métodos: una prop como `active={index === 0}` se sobrescribe en cada renderizado y deshace `setActiveStep`. El ejemplo siguiente controla los pasos únicamente mediante el estado.
+
+</Localized>
+
 <Canvas of={StepperStories.Controlled} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- `uai-stepper` exposes `role="list"` and each `uai-step` exposes `role="listitem"`.
+- The current step sets `aria-current="step"` and unavailable steps set `aria-disabled="true"`.
+- When `navigable` (or `pointer`) is active on an enabled step, the inner element receives `role="button"`, `tabindex="0"`, and responds to click, `Enter`, and `Space`, with a visible focus ring (`--uai-border-ring`).
+- State never relies on color alone: completed steps replace the number with a check icon (`check`), and the marker changes fill, border, and contrast.
+
+## Migration from `bds-stepper` / `bds-step`
+
+| `bds-stepper` / `bds-step` | `uai-stepper` / `uai-step` |
+| --- | --- |
+| `bds-stepper`, `bds-step` | `uai-stepper`, `uai-step` |
+| Label in `bds-step` inner content | `heading` and `description` (props or slots) |
+| Horizontal only, with DOM-injected connectors | Horizontal or vertical `orientation`, drawn by `uai-step` itself |
+| `getActiveStep()` failed when no step was active | Returns `-1` |
+| Out-of-range index threw an error | Ignored |
+| Props `active`, `completed`, `disabled`, `pointer`, `index`, `last`, `dataTest` | Unchanged |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
@@ -87,3 +282,27 @@ Em React (e em qualquer wrapper que reaplica as props a cada render), derive `ac
 | `getActiveStep()` falhava sem passo ativo | Retorna `-1` |
 | Índice fora do intervalo gerava erro | É ignorado |
 | Props `active`, `completed`, `disabled`, `pointer`, `index`, `last`, `dataTest` | As mesmas |
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- `uai-stepper` expone `role="list"` y cada `uai-step` expone `role="listitem"`.
+- El paso actual declara `aria-current="step"` y los pasos no disponibles declaran `aria-disabled="true"`.
+- Cuando `navigable` (o `pointer`) está activo en un paso habilitado, el elemento interno recibe `role="button"`, `tabindex="0"` y responde a clic, `Enter` y `Espacio`, con un anillo de foco visible (`--uai-border-ring`).
+- El estado nunca depende solo del color: los pasos completados reemplazan el número por un ícono de check (`check`) y el marcador cambia relleno, borde y contraste.
+
+## Migración desde `bds-stepper` / `bds-step`
+
+| `bds-stepper` / `bds-step` | `uai-stepper` / `uai-step` |
+| --- | --- |
+| `bds-stepper`, `bds-step` | `uai-stepper`, `uai-step` |
+| Etiqueta en el contenido interno de `bds-step` | `heading` y `description` (props o slots) |
+| Solo horizontal, con conectores inyectados en el DOM | `orientation` horizontal o vertical, dibujada por el propio `uai-step` |
+| `getActiveStep()` fallaba sin paso activo | Devuelve `-1` |
+| Un índice fuera de rango generaba error | Se ignora |
+| Props `active`, `completed`, `disabled`, `pointer`, `index`, `last`, `dataTest` | Las mismas |
+
+</Localized>

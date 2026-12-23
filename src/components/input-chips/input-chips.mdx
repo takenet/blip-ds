@@ -1,7 +1,24 @@
 import { Canvas, Meta, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as InputChipsStories from './input-chips.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 # InputChips
+
+<Localized locale="en">
+
+> **Deprecated:** use `<uai-input-chips>` in new UAI experiences. `bds-input-chips` and its props and events remain supported for existing consumers.
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=12313-424554&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+
+## Structure
+
+Component that allows users to enter text information that turns into a chip.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Deprecado:** use `<uai-input-chips>` em novas experiências UAI. `bds-input-chips` e seus props e eventos continuam suportados para consumidores existentes.
 
@@ -13,19 +30,94 @@ import * as InputChipsStories from './input-chips.stories';
 
 O componente que permite o usuário inserir uma informação de texto que se transforma em um chip.
 
+</Localized>
+
+<Localized locale="es">
+
+> **Deprecado:** usa `<uai-input-chips>` en nuevas experiencias UAI. `bds-input-chips` y sus props y eventos siguen siendo compatibles para los consumidores existentes.
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=12313-424554&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+
+## Estructura
+
+Componente que permite al usuario ingresar información de texto que se transforma en un chip.
+
+</Localized>
+
 <Canvas of={InputChipsStories.Properties}></Canvas>
 
 <Meta isTemplate />
 
+<Localized locale="en">
+
+The following properties are shared by **InputChips**.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As seguintes propriedades são compartilhadas pelo **InputChips**.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por **InputChips**.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Events
+
+Some examples of **InputChips** events.
+
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsBlur</td>
+      <td>Event emitted when the input loses focus.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsChange</td>
+      <td>Event emitted when the value changes.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsChangeChips</td>
+      <td>Event emitted when the selected chips change.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsSubmit</td>
+      <td>Event emitted when the Enter key is pressed.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de Eventos do **InputChips**.
+
 <table>
   <thead>
     <tr>
@@ -58,12 +150,113 @@ Alguns exemplos de Eventos do **InputChips**.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos de **InputChips**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsBlur</td>
+      <td>Evento emitido cuando el input pierde el foco.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsChange</td>
+      <td>Evento emitido cuando cambia el valor.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsChangeChips</td>
+      <td>Evento emitido cuando cambia el chip seleccionado.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsSubmit</td>
+      <td>Evento emitido cuando se presiona la tecla Enter.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <Source of={InputChipsStories.Events} />
 
+<Localized locale="en">
+
+## Methods
+
+Some examples of **InputChips** methods.
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+      <th>Returns</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>add(value: string) =&gt; Promise&lt;void&gt;</td>
+      <td>Adds a value to the component.</td>
+      <td>Returns</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>clear() =&gt; Promise&lt;void&gt;</td>
+      <td>Clears all chips.</td>
+      <td>Returns</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>get() =&gt; Promise&lt;string[]&gt;</td>
+      <td>Returns the chips.</td>
+      <td>Returns</td>
+      <td>Promise&lt;string[]&gt;</td>
+    </tr>
+    <tr>
+      <td>isValid() =&gt; Promise&lt;boolean&gt;</td>
+      <td>Returns the validation state of the chips in the input.</td>
+      <td>Returns</td>
+      <td>Promise&lt;boolean&gt;</td>
+    </tr>
+    <tr>
+      <td>removeFocus() =&gt; Promise&lt;void&gt;</td>
+      <td>Removes focus from the component.</td>
+      <td>Returns</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>setFocus() =&gt; Promise&lt;void&gt;</td>
+      <td>Sets focus on the component.</td>
+      <td>Returns</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Métodos
 
 Alguns exemplos de Métodos do **InputChips**.
+
 <table>
   <thead>
     <tr>
@@ -112,10 +305,86 @@ Alguns exemplos de Métodos do **InputChips**.
     </tr>
   </tbody>
 </table>
+
+</Localized>
+
+<Localized locale="es">
+
+## Métodos
+
+Algunos ejemplos de métodos de **InputChips**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Descripción</th>
+      <th>Devuelve</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>add(value: string) =&gt; Promise&lt;void&gt;</td>
+      <td>Agrega un valor al componente.</td>
+      <td>Devuelve</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>clear() =&gt; Promise&lt;void&gt;</td>
+      <td>Limpia todos los chips.</td>
+      <td>Devuelve</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>get() =&gt; Promise&lt;string[]&gt;</td>
+      <td>Devuelve los chips.</td>
+      <td>Devuelve</td>
+      <td>Promise&lt;string[]&gt;</td>
+    </tr>
+    <tr>
+      <td>isValid() =&gt; Promise&lt;boolean&gt;</td>
+      <td>Devuelve la validación de los chips en el input.</td>
+      <td>Devuelve</td>
+      <td>Promise&lt;boolean&gt;</td>
+    </tr>
+    <tr>
+      <td>removeFocus() =&gt; Promise&lt;void&gt;</td>
+      <td>Quita el foco del componente.</td>
+      <td>Devuelve</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>setFocus() =&gt; Promise&lt;void&gt;</td>
+      <td>Establece el foco en el componente.</td>
+      <td>Devuelve</td>
+      <td>Promise&lt;void&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <Source of={InputChipsStories.Methods} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={InputChipsStories.FrameworkReact} />

@@ -1,13 +1,34 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiUploadStories from './uai-upload.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Upload
 
+<Localized locale="en">
+
+Field for attaching files: selected files appear above a drop zone that supports drag-and-drop or opens the native file picker. By default, files render in a horizontally scrollable row of cards, each showing an icon or thumbnail, name, type and size, status, and a remove action. Validates type, size, and file count, participates in native forms, and displays per-file progress when the app uploads immediately. To change a person's photo, use the avatar upload.
+
+## Overview
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Campo para anexar arquivos: os arquivos escolhidos aparecem acima de uma área de soltar, que aceita arrastar e soltar ou abre o seletor nativo. Por padrão, os arquivos ficam numa linha de cartões com rolagem lateral, cada um com ícone ou miniatura, nome, tipo e tamanho, estado e a ação de remover. Valida tipo, tamanho e quantidade, participa de formulários nativos e mostra o progresso de cada arquivo quando o app envia na hora. Para trocar a foto de uma pessoa, use o upload do avatar.
 
 ## Visão geral
+
+</Localized>
+
+<Localized locale="es">
+
+Campo para adjuntar archivos: los archivos seleccionados aparecen encima de un área para soltar que admite arrastrar y soltar o abre el selector nativo. Por defecto, los archivos se muestran en una fila de tarjetas con desplazamiento horizontal, cada una con ícono o miniatura, nombre, tipo y tamaño, estado y acción de eliminar. Valida tipo, tamaño y cantidad, participa en formularios nativos y muestra el progreso de cada archivo cuando la aplicación lo sube de inmediato. Para cambiar la foto de una persona, usa la carga de avatar.
+
+## Visión general
+
+</Localized>
 
 ```jsx
 import { UaiThemeProvider, UaiUpload } from 'blip-ds-react/dist/components';
@@ -17,7 +38,23 @@ import { UaiThemeProvider, UaiUpload } from 'blip-ds-react/dist/components';
 </UaiThemeProvider>;
 ```
 
+<Localized locale="en">
+
+As a custom element: `<uai-upload name="anexos" title-name="Anexos" accept=".pdf"></uai-upload>`, with events `uaiUploadChange` and `uaiUploadDelete`. Load the **Figtree** font and UAI icons CSS once in the application.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Como custom element: `<uai-upload name="anexos" title-name="Anexos" accept=".pdf"></uai-upload>`, com os eventos `uaiUploadChange` e `uaiUploadDelete`. Carregue a fonte **Figtree** e o CSS dos ícones UAI uma vez na aplicação.
+
+</Localized>
+
+<Localized locale="es">
+
+Como custom element: `<uai-upload name="anexos" title-name="Anexos" accept=".pdf"></uai-upload>`, con los eventos `uaiUploadChange` y `uaiUploadDelete`. Carga la fuente **Figtree** y el CSS de los íconos UAI una sola vez en la aplicación.
+
+</Localized>
 
 ## Playground
 
@@ -25,17 +62,70 @@ Como custom element: `<uai-upload name="anexos" title-name="Anexos" accept=".pdf
 
 <Controls of={UaiUploadStories.Playground} />
 
+<Localized locale="en">
+
+## How to use
+
+A receipts form: the submit button tracks the list via `onUaiUploadChange`, and files are submitted in `FormData` under `name`. The code below can be copied as a starting point.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
 
 Um formulário de comprovantes: o botão de envio acompanha a lista por `onUaiUploadChange`, e os arquivos chegam ao `FormData` pelo `name`. O código abaixo pode ser copiado como ponto de partida.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Un formulario de comprobantes: el botón de envío sigue la lista mediante `onUaiUploadChange`, y los archivos llegan a `FormData` bajo `name`. El código siguiente puede copiarse como punto de partida.
+
+</Localized>
+
 <Canvas of={UaiUploadStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+- The field fills its container's width. To set a fixed width, use `--uai-upload-width`.
+- State accepted types and limits in `subtitle`: they are included in the field's description for screen readers.
+- To upload each file as soon as it is chosen, call `setFileState(index, state, progress?, message?)` at each upload step:
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - O campo ocupa a largura do contêiner. Para fixar a largura, use `--uai-upload-width`.
 - Diga os tipos e limites em `subtitle`: eles fazem parte da descrição do campo para leitores de tela.
 - Para enviar cada arquivo assim que ele é escolhido, chame `setFileState(index, state, progress?, message?)` a cada etapa do envio:
 
+</Localized>
+
+<Localized locale="es">
+
+- El campo ocupa el ancho del contenedor. Para fijar un ancho específico, usa `--uai-upload-width`.
+- Indica los tipos permitidos y límites en `subtitle`: forman parte de la descripción del campo para lectores de pantalla.
+- Para subir cada archivo en cuanto se elige, llama a `setFileState(index, state, progress?, message?)` en cada etapa de la carga:
+
+</Localized>
+
 <Canvas of={UaiUploadStories.ImmediateUpload} sourceState="shown" />
+
+<Localized locale="en">
+
+### Attachment row
+
+Files sit above the drop zone, like attachments on a message field, side by side in a row. When they overflow, the row scrolls horizontally, snaps to each attachment, and fades the edge that still hides attachments, like shadcn/ui's `AttachmentGroup`.
+
+- `list-layout="list"` (default): compact attachment, like shadcn's horizontal `Attachment`: `sizing/2xl` thumbnail or icon next to the name and size, content width between 160px and `width/panel` (long names truncate with ellipsis). The maximum changes via `--uai-upload-item-width`.
+- `list-layout="image"`: 120px card with a square thumbnail on top and the remove button over the image corner, like the vertical `Attachment`. Use when files are mostly images. Width changes via `--uai-upload-card-width`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Linha de anexos
 
@@ -44,7 +134,41 @@ Os arquivos ficam acima da área de soltar, como anexos de um campo de mensagem,
 - `list-layout="list"` (padrão): anexo compacto, como o `Attachment` horizontal do shadcn: miniatura ou ícone de `sizing/2xl` ao lado do nome e do tamanho, largura do conteúdo entre 160px e `width/panel` (o nome longo é cortado com reticências). O máximo muda com `--uai-upload-item-width`.
 - `list-layout="image"`: cartão de 120px com a miniatura quadrada em cima e o remover sobre o canto da imagem, como o `Attachment` vertical. Use quando os arquivos são quase todos imagens. A largura muda com `--uai-upload-card-width`.
 
+</Localized>
+
+<Localized locale="es">
+
+### Fila de adjuntos
+
+Los archivos aparecen encima del área para soltar, como adjuntos en un campo de mensaje, uno al lado del otro en una fila. Cuando no caben, la fila se desplaza horizontalmente, se ajusta a cada adjunto y difumina el borde que aún oculta archivos, como `AttachmentGroup` de shadcn/ui.
+
+- `list-layout="list"` (predeterminado): adjunto compacto, como el `Attachment` horizontal de shadcn: miniatura o ícono de `sizing/2xl` junto al nombre y tamaño, ancho de contenido entre 160px y `width/panel` (los nombres largos se recortan con puntos suspensivos). El máximo cambia con `--uai-upload-item-width`.
+- `list-layout="image"`: tarjeta de 120px con miniatura cuadrada arriba y el botón de eliminar sobre la esquina de la imagen, como el `Attachment` vertical. Úsalo cuando la mayoría de los archivos son imágenes. El ancho cambia con `--uai-upload-card-width`.
+
+</Localized>
+
 <Canvas of={UaiUploadStories.RowLayout} sourceState="shown" />
+
+<Localized locale="en">
+
+## States
+
+| State                              | Non-color cue                                                                    |
+| ---------------------------------- | -------------------------------------------------------------------------------- |
+| Default                            | Dashed border, upload icon, and instruction                                      |
+| Hover                              | `overlay-hover` background and `content-secondary` border                        |
+| Dragging files                     | Solid border and "Solte aqui para anexar o arquivo" text                         |
+| Focus (keyboard)                   | `border-ring` around the drop zone                                               |
+| Field error                        | Error icon and text message below the drop zone                                  |
+| Disabled                           | Entire field at `opacity-disabled`; picker, drop, and remove have no effect      |
+| File `idle`                        | Type and size ("PDF · 2,4 MB")                                                   |
+| File `uploading` / `processing`    | "Enviando 45%" or "Processando" text and progress bar when `progress` is set     |
+| File `error`                       | Error icon, error border, and reason text                                        |
+| File `done`                        | Done icon and "Concluído" text                                                   |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estados
 
@@ -61,7 +185,72 @@ Os arquivos ficam acima da área de soltar, como anexos de um campo de mensagem,
 | Arquivo `error`                    | Ícone de erro, borda de erro e o motivo em texto                                |
 | Arquivo `done`                     | Ícone de concluído e texto "Concluído"                                          |
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+| Estado                             | Señal además del color                                                             |
+| ---------------------------------- | ---------------------------------------------------------------------------------- |
+| Por defecto                        | Borde discontinuo, ícono de carga e instrucción                                    |
+| Hover                              | Fondo `overlay-hover` y borde `content-secondary`                                  |
+| Arrastrando archivos               | Borde continuo y texto "Solte aqui para anexar o arquivo"                          |
+| Foco (teclado)                     | Anillo `border-ring` alrededor del área para soltar                                |
+| Error del campo                    | Ícono de error y mensaje de texto debajo del área                                  |
+| Deshabilitado                      | Todo el campo con `opacity-disabled`; selector, soltar y eliminar sin efecto       |
+| Archivo `idle`                     | Tipo y tamaño ("PDF · 2,4 MB")                                                     |
+| Archivo `uploading` / `processing` | Texto "Enviando 45%" o "Processando" y barra de progreso cuando hay `progress`     |
+| Archivo `error`                    | Ícono de error, borde de error y motivo en texto                                   |
+| Archivo `done`                     | Ícono de completado y texto "Concluído"                                            |
+
+</Localized>
+
 <Canvas of={UaiUploadStories.States} />
+
+<Localized locale="en">
+
+## Behavior
+
+### Selection and validation
+
+| Rule                                                                                                               | Test                                                |
+| ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| Click, Enter, or Space on the drop zone opens the native file picker                                               | `uai-upload.e2e.ts` › keyboard                      |
+| Dragging shows the drop state; dropping adds the files                                                             | `uai-upload.e2e.ts` › drag and drop                 |
+| Without `multiple`, a new file replaces the current one; with `multiple`, it is appended                           | `uai-upload.spec.tsx`, `uai-upload.e2e.ts`          |
+| Types outside `accept` (extensions, MIME, and `image/*`) or `dataAccept` are rejected with the reason              | `uai-upload.spec.tsx` › validation                  |
+| Files larger than `maxFileSize` or exceeding `maxFiles` are rejected with the reason                               | `uai-upload.spec.tsx`, `uai-upload.e2e.ts` › limits |
+| A rejected file does not enter the list or emit an event; the message stays until the next valid selection or removal | `uai-upload.spec.tsx` › validation               |
+| Removing via button moves focus to the next remove button or back to the field                                     | `uai-upload.e2e.ts` › remove                        |
+
+### Form
+
+- Each file is submitted in `FormData` under the name set in `name`. Without `name`, files are not submitted.
+- Form reset clears the list and emits `uaiUploadChange` with `[]`.
+- With `required`, a form with no files is not submitted and the field shows `requiredErrorMessage`.
+- Inside a disabled `fieldset`, the field becomes disabled and does not submit files.
+
+### Events and methods
+
+| React               | Custom element    | When                                              | `detail`                               |
+| ------------------- | ----------------- | ------------------------------------------------- | -------------------------------------- |
+| `onUaiUploadChange` | `uaiUploadChange` | Files added, removed, or cleared by form reset    | `{ value: File[] }` with the full list |
+| `onUaiUploadDelete` | `uaiUploadDelete` | Files removed, emitted before `uaiUploadChange`   | `{ value: File[] }` with removed files |
+
+| Method                                            | Usage                                                                                                                        |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `deleteFile(index)`                               | Removes the file at the given index                                                                                          |
+| `deleteAllFiles()`                                | Removes all files                                                                                                            |
+| `setFileState(index, state, progress?, message?)` | Sets `idle`, `uploading`, `processing`, `error`, or `done`; `progress` from 0 to 100 shows the bar; `message` is the error reason |
+
+### Text strings
+
+Default strings are available in `pt_BR` (default), `en_US`, and `es_ES` via the `language` prop. Each string can be overridden by prop: `dropOrClickText`, `dropHereText`, `uploadedText`, `formatErrorMessage` (`{name}`), `sizeErrorMessage` (`{name}`, `{max}`), `maxFilesErrorMessage` (`{max}`), `requiredErrorMessage`, `removeLabel` (`{name}`), `addedText` and `removedText` (`{names}`), `uploadingText`, `processingText`, `doneText`, and `failedText`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -101,7 +290,111 @@ Os arquivos ficam acima da área de soltar, como anexos de um campo de mensagem,
 
 Os textos padrão existem em `pt_BR` (padrão), `en_US` e `es_ES`, pela prop `language`. Cada um pode ser trocado por prop: `dropOrClickText`, `dropHereText`, `uploadedText`, `formatErrorMessage` (`{name}`), `sizeErrorMessage` (`{name}`, `{max}`), `maxFilesErrorMessage` (`{max}`), `requiredErrorMessage`, `removeLabel` (`{name}`), `addedText` e `removedText` (`{names}`), `uploadingText`, `processingText`, `doneText` e `failedText`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+### Selección y validación
+
+| Regla                                                                                                                | Prueba                                              |
+| -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Clic, Enter o Espacio en el área abren el selector nativo                                                            | `uai-upload.e2e.ts` › keyboard                      |
+| Arrastrar muestra el estado para soltar; soltar agrega los archivos                                                  | `uai-upload.e2e.ts` › drag and drop                 |
+| Sin `multiple`, el nuevo archivo reemplaza al actual; con `multiple`, se agrega                                      | `uai-upload.spec.tsx`, `uai-upload.e2e.ts`          |
+| Los tipos fuera de `accept` (extensiones, MIME e `image/*`) o de `dataAccept` se rechazan con el motivo              | `uai-upload.spec.tsx` › validation                  |
+| Los archivos mayores que `maxFileSize` o que superan `maxFiles` se rechazan con el motivo                            | `uai-upload.spec.tsx`, `uai-upload.e2e.ts` › limits |
+| Un archivo rechazado no entra en la lista ni emite evento; el mensaje permanece hasta la siguiente selección válida o eliminación | `uai-upload.spec.tsx` › validation       |
+| Eliminar mediante el botón mueve el foco al siguiente botón de eliminar o al campo                                   | `uai-upload.e2e.ts` › remove                        |
+
+### Formulario
+
+- Cada archivo se envía en `FormData` bajo el nombre definido en `name`. Sin `name`, los archivos no se envían.
+- El reinicio del formulario limpia la lista y emite `uaiUploadChange` con `[]`.
+- Con `required`, el formulario sin archivos no se envía y el campo muestra `requiredErrorMessage`.
+- Dentro de un `fieldset` deshabilitado, el campo queda deshabilitado y no envía archivos.
+
+### Eventos y métodos
+
+| React               | Custom element    | Cuándo                                                  | `detail`                                  |
+| ------------------- | ----------------- | ------------------------------------------------------- | ----------------------------------------- |
+| `onUaiUploadChange` | `uaiUploadChange` | Archivos agregados, eliminados o limpiados al reiniciar | `{ value: File[] }` con la lista completa |
+| `onUaiUploadDelete` | `uaiUploadDelete` | Archivos eliminados, antes de `uaiUploadChange`         | `{ value: File[] }` con los eliminados    |
+
+| Método                                            | Uso                                                                                                                                   |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `deleteFile(index)`                               | Elimina el archivo en la posición indicada                                                                                            |
+| `deleteAllFiles()`                                | Elimina todos los archivos                                                                                                            |
+| `setFileState(index, state, progress?, message?)` | Define `idle`, `uploading`, `processing`, `error` o `done`; `progress` de 0 a 100 muestra la barra; `message` es el motivo del error |
+
+### Textos
+
+Los textos por defecto están disponibles en `pt_BR` (predeterminado), `en_US` y `es_ES` mediante la prop `language`. Cada uno puede reemplazarse por prop: `dropOrClickText`, `dropHereText`, `uploadedText`, `formatErrorMessage` (`{name}`), `sizeErrorMessage` (`{name}`, `{max}`), `maxFilesErrorMessage` (`{max}`), `requiredErrorMessage`, `removeLabel` (`{name}`), `addedText` y `removedText` (`{names}`), `uploadingText`, `processingText`, `doneText` y `failedText`.
+
+</Localized>
+
 <Canvas of={UaiUploadStories.Languages} />
+
+<Localized locale="en">
+
+### Motion
+
+The drop zone border and background and the file border transition with `duration-fast` and `easing-standard`. Under `prefers-reduced-motion: reduce`, they change without transition (`uai-upload.e2e.ts` › motion).
+
+## Accessibility
+
+- The focusable element is the native `input type="file"`, which covers the drop zone. Its accessible name combines the title and instruction (`aria-labelledby`). Its description (`aria-describedby`) includes `subtitle`, the file name or file count, and the error message, even when the list is hidden.
+- Enter and Space open the file picker. The focus ring appears only for keyboard navigation (`:focus-visible`).
+- Field error marks the input with `aria-invalid="true"` and displays an icon and text, not color alone.
+- A `role="status"` (`aria-live="polite"`) region announces added, removed, and rejected files, as well as each upload result.
+- Each remove button is a `uai-icon-button` with the file name in `aria-label` ("Remover relatorio.pdf"). Icon and thumbnail are decorative (`aria-hidden`).
+- The progress bar is a `progressbar` with the status and file name as its accessible name.
+- The list precedes the drop zone in Tab order as well: remove buttons first, then the file picker.
+- In the attachment row, Tab moves through remove buttons and scrolls the attachment into view clear of the faded edge (`scroll-padding-inline`). The fade is purely visual and follows text direction (RTL).
+
+## Tokens
+
+| Part               | Tokens                                                                                                                                                                                                                                                                                                                      |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Drop zone          | `border-width-default`, `border-input` (dashed), `radius-lg`, `surface-paper`, `spacing-lg`, `spacing-md`, `spacing-xs`, `spacing-2xs`                                                                                                                                                                                      |
+| Hover and dragging | `content-secondary`, `overlay-hover`; `border-ring`, `overlay-selected`                                                                                                                                                                                                                                                     |
+| Focus              | `border-ring`, `border-width-thick`, `spacing-3xs` (`uai-focus-ring` mixin)                                                                                                                                                                                                                                                 |
+| Error              | `feedback-error`                                                                                                                                                                                                                                                                                                            |
+| Disabled           | `border-default`, `opacity-disabled`                                                                                                                                                                                                                                                                                        |
+| File               | `border-default`, `radius-lg`, `surface-paper`, `spacing-sm`, `spacing-xs`, `spacing-3xs`                                                                                                                                                                                                                                   |
+| Media              | `sizing-2xl`, `radius-md`, `surface-muted`, `content-secondary`                                                                                                                                                                                                                                                             |
+| Attachment row     | `spacing-sm` (between attachments), `spacing-xl` (fade and scroll padding), `spacing-2xs`; item: `sizing-4xl` (160px min), `width-panel` (max), `radius-lg`, `spacing-xs`; `image` card: `sizing-3xl` (120px), `radius-md`, `surface-paper` behind remove button; uploading or error thumbnail with `opacity-disabled`         |
+| File states        | `feedback-error`, `feedback-success`; `uai-progress-bar` bar                                                                                                                                                                                                                                                                |
+| Text               | `uai-typo` `body-base` semibold (title), `body-sm` (subtitle, instruction, and name), `caption` (metadata, error, and counter)                                                                                                                                                                                              |
+| Motion             | `duration-fast`, `easing-standard`; no transition under reduced motion                                                                                                                                                                                                                                                      |
+
+## Migration from `bds-upload`
+
+The API matches `BdsUpload`, with these differences:
+
+| `BdsUpload`                                                                                             | `UaiUpload`                                                                                                                |
+| ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `onBdsUploadChange`, `onBdsUploadDelete`                                                                | `onUaiUploadChange`, `onUaiUploadDelete`, same `detail` (`{ value }`)                                                      |
+| `dataAccept` only validated dropped files; `accept` only filtered the picker                            | Both `dataAccept` and `accept` (extensions, MIME, `image/*`) validate selection and drops                                  |
+| Rejected file entered the list, emitted `bdsUploadChange`, and was then removed with `bdsUploadDelete`  | Rejected file does not enter the list and does not emit an event                                                           |
+| Format error written to `error` and cleared after a few seconds                                         | Validation message stays until the next valid selection or removal; `error` remains solely for consumer-provided messages  |
+| Error rendered in `bds-banner`                                                                          | Icon and text below the drop zone, linked to the input via `aria-describedby`                                              |
+| No visible focus on drop zone                                                                           | Keyboard focus ring; Enter and Space open the file picker                                                                  |
+| Button `data-test` always `<dtButtonDelete>-<index>` (including `null-0`)                               | Only set when `dtButtonDelete` is provided                                                                                 |
+| Outside native `<form>`                                                                                 | `name`, `disabled`, `required`, reset, and disabled `fieldset`                                                             |
+| List below the drop zone, one file per row                                                              | Files above the drop zone, side by side in a horizontally scrollable row; `list-layout="image"` for large-thumbnail cards  |
+| —                                                                                                       | `maxFileSize`, `maxFiles`, `setFileState`, customizable text props (`*Text`, `removeLabel`), `--uai-upload-width`          |
+
+Inherited props, defaults, and methods (`language`, `titleName`, `subtitle`, `error`, `multiple`, `accept`, `dataAccept`, `dtInputFiles`, `dtLabelAddFile`, `dtButtonDelete`, `showListPreview`, `deleteFile`, `deleteAllFiles`) remain the same.
+
+## Design
+
+[UaiUpload in Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5648-1234). The composition follows UAI tokens and uses `uai-icon`, `uai-typo`, `uai-icon-button`, and `uai-progress-bar`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Movimento
 
@@ -156,3 +449,63 @@ Props, valores padrão e métodos herdados (`language`, `titleName`, `subtitle`,
 ## Design
 
 [UaiUpload no Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5648-1234). A composição segue os tokens UAI e os componentes `uai-icon`, `uai-typo`, `uai-icon-button` e `uai-progress-bar`.
+
+</Localized>
+
+<Localized locale="es">
+
+### Movimiento
+
+El borde y el fondo del área para soltar y el borde del archivo cambian con `duration-fast` y `easing-standard`. Con `prefers-reduced-motion: reduce`, cambian sin transición (`uai-upload.e2e.ts` › motion).
+
+## Accesibilidad
+
+- El elemento enfocable es el `input type="file"` nativo, que cubre el área para soltar. Su nombre accesible combina el título y la instrucción (`aria-labelledby`). La descripción (`aria-describedby`) incluye `subtitle`, el nombre o la cantidad de archivos y el mensaje de error, incluso cuando la lista está oculta.
+- Enter y Espacio abren el selector. El anillo de foco aparece solo con teclado (`:focus-visible`).
+- El error del campo marca el input con `aria-invalid="true"` y muestra un ícono y texto, no solo color.
+- Una región `role="status"` (`aria-live="polite"`) anuncia los archivos agregados, eliminados y rechazados, así como el resultado de cada carga.
+- Cada botón de eliminar es un `uai-icon-button` con el nombre del archivo en `aria-label` ("Remover relatorio.pdf"). El ícono y la miniatura son decorativos (`aria-hidden`).
+- La barra de progreso es un `progressbar` con el estado y el nombre del archivo como nombre accesible.
+- La lista precede al área para soltar también en el orden de Tab: primero los botones de eliminar y luego el selector.
+- En la fila de adjuntos, Tab recorre los botones de eliminar y desplaza el adjunto para que quede fuera del borde difuminado (`scroll-padding-inline`). El difuminado es puramente visual y sigue la dirección del texto (RTL).
+
+## Tokens
+
+| Parte                | Tokens                                                                                                                                                                                                                                                                                                                       |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Área para soltar     | `border-width-default`, `border-input` (discontinuo), `radius-lg`, `surface-paper`, `spacing-lg`, `spacing-md`, `spacing-xs`, `spacing-2xs`                                                                                                                                                                                  |
+| Hover y arrastrando  | `content-secondary`, `overlay-hover`; `border-ring`, `overlay-selected`                                                                                                                                                                                                                                                      |
+| Foco                 | `border-ring`, `border-width-thick`, `spacing-3xs` (mixin `uai-focus-ring`)                                                                                                                                                                                                                                                  |
+| Error                | `feedback-error`                                                                                                                                                                                                                                                                                                             |
+| Deshabilitado        | `border-default`, `opacity-disabled`                                                                                                                                                                                                                                                                                         |
+| Archivo              | `border-default`, `radius-lg`, `surface-paper`, `spacing-sm`, `spacing-xs`, `spacing-3xs`                                                                                                                                                                                                                                    |
+| Multimedia           | `sizing-2xl`, `radius-md`, `surface-muted`, `content-secondary`                                                                                                                                                                                                                                                              |
+| Fila de adjuntos     | `spacing-sm` (entre adjuntos), `spacing-xl` (difuminado y margen de desplazamiento), `spacing-2xs`; adjunto: `sizing-4xl` (mínimo de 160px), `width-panel` (máximo), `radius-lg`, `spacing-xs`; tarjeta `image`: `sizing-3xl` (120px), `radius-md`, `surface-paper` detrás del botón eliminar; miniatura en carga o error con `opacity-disabled` |
+| Estados del archivo  | `feedback-error`, `feedback-success`; barra de `uai-progress-bar`                                                                                                                                                                                                                                                            |
+| Texto                | `uai-typo` `body-base` semibold (título), `body-sm` (subtítulo, instrucción y nombre), `caption` (metadatos, error y contador)                                                                                                                                                                                               |
+| Movimiento           | `duration-fast`, `easing-standard`; sin transición con movimiento reducido                                                                                                                                                                                                                                                   |
+
+## Migración desde `bds-upload`
+
+La API coincide con `BdsUpload`, con estas diferencias:
+
+| `BdsUpload`                                                                                               | `UaiUpload`                                                                                                                   |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `onBdsUploadChange`, `onBdsUploadDelete`                                                                  | `onUaiUploadChange`, `onUaiUploadDelete`, mismo `detail` (`{ value }`)                                                        |
+| `dataAccept` solo validaba archivos soltados; `accept` solo filtraba el selector                          | `dataAccept` y `accept` (extensiones, MIME, `image/*`) validan tanto la selección como el arrastre                            |
+| Un archivo rechazado entraba en la lista, emitía `bdsUploadChange` y luego se eliminaba con `bdsUploadDelete` | Un archivo rechazado no entra en la lista ni emite evento                                                                  |
+| Error de formato escrito en `error` y borrado tras unos segundos                                          | El mensaje de validación permanece hasta la siguiente selección válida o eliminación; `error` sigue siendo solo para el consumidor |
+| Error en `bds-banner`                                                                                     | Ícono y texto debajo del área, vinculados al input mediante `aria-describedby`                                                |
+| Sin foco visible en el área                                                                               | Anillo de foco con teclado; Enter y Espacio abren el selector                                                                 |
+| `data-test` de los botones siempre `<dtButtonDelete>-<index>` (incluso `null-0`)                          | Solo cuando `dtButtonDelete` está definido                                                                                    |
+| Fuera de `<form>` nativo                                                                                  | `name`, `disabled`, `required`, reinicio y `fieldset` deshabilitado                                                           |
+| Lista debajo del área, un archivo por fila                                                                | Archivos encima del área, uno al lado del otro en una fila con desplazamiento horizontal; `list-layout="image"` para tarjetas con miniatura grande |
+| —                                                                                                         | `maxFileSize`, `maxFiles`, `setFileState`, textos personalizables por prop (`*Text`, `removeLabel`), `--uai-upload-width`     |
+
+Las props, valores por defecto y métodos heredados (`language`, `titleName`, `subtitle`, `error`, `multiple`, `accept`, `dataAccept`, `dtInputFiles`, `dtLabelAddFile`, `dtButtonDelete`, `showListPreview`, `deleteFile`, `deleteAllFiles`) siguen siendo los mismos.
+
+## Diseño
+
+[UaiUpload en Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5648-1234). La composición sigue los tokens UAI y usa `uai-icon`, `uai-typo`, `uai-icon-button` y `uai-progress-bar`.
+
+</Localized>

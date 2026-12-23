@@ -49,7 +49,7 @@ Properties.argTypes = {
   },
   label: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
 
     control: 'text',
@@ -63,14 +63,14 @@ Properties.argTypes = {
   },
   errorMessage: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
 
     control: 'text',
   },
   chips: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
 
     control: 'text',

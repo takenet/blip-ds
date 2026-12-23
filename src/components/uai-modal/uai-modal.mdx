@@ -1,9 +1,24 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as ModalStories from './uai-modal.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Modal
+
+<Localized locale="en">
+
+## Overview
+
+Dialog that blocks the page with a dimmed backdrop to request a decision or display focused content. Use for confirmations and short tasks; for passive notices, use a banner.
+
+## Usage
+
+In React, import `UaiModal`, `UaiModalAction`, and `UaiThemeProvider` from `blip-ds-react/dist/components`. Wrap the screen in a `UaiThemeProvider` and load the **Figtree** font and the UAI icon CSS (`blip-tokens/uai-icons/css`) once in the application.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
@@ -13,14 +28,70 @@ Diálogo que bloqueia a página com um fundo escurecido para pedir uma decisão 
 
 No React, importe `UaiModal`, `UaiModalAction` e `UaiThemeProvider` de `blip-ds-react/dist/components`. Envolva a tela em um `UaiThemeProvider` e carregue a fonte **Figtree** e o CSS dos ícones UAI (`blip-tokens/uai-icons/css`) uma vez na aplicação.
 
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+Diálogo que bloquea la página con un fondo oscurecido para solicitar una decisión o mostrar contenido enfocado. Úselo para confirmaciones y tareas cortas; para avisos pasivos, use un banner.
+
+## Cómo usar
+
+En React, importe `UaiModal`, `UaiModalAction` y `UaiThemeProvider` desde `blip-ds-react/dist/components`. Envuelva la pantalla en un `UaiThemeProvider` y cargue la fuente **Figtree** y el CSS de los iconos UAI (`blip-tokens/uai-icons/css`) una sola vez en la aplicación.
+
+</Localized>
+
 <Canvas of={ModalStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+Control `open` through state and listen to `uaiModalChanged` to reflect dismissal via the close button, backdrop, or keyboard. Outside React, use the `<uai-modal>` custom element with the same properties in kebab-case (`close-button`) and the `uaiModalChanged` event.
+
+## Playground
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Controle `open` pelo estado e ouça `uaiModalChanged` para refletir o fechamento feito pelo botão de fechar, pelo fundo ou pelo teclado. Fora do React, use o custom element `<uai-modal>`, com as mesmas propriedades em kebab-case (`close-button`) e o evento `uaiModalChanged`.
 
 ## Playground
 
+</Localized>
+
+<Localized locale="es">
+
+Controle `open` mediante el estado y escuche `uaiModalChanged` para reflejar el cierre desde el botón de cerrar, el fondo o el teclado. Fuera de React, use el custom element `<uai-modal>`, con las mismas propiedades en kebab-case (`close-button`) y el evento `uaiModalChanged`.
+
+## Playground
+
+</Localized>
+
 <Canvas of={ModalStories.Playground} />
 <Controls of={ModalStories.Playground} />
+
+<Localized locale="en">
+
+## Structure
+
+The panel has three areas, matching UAI Core:
+
+- **Header:** `heading` (title) on the left and the close button on the right, separated from the content by a divider.
+- **Content:** the default slot, with its own scroll when it exceeds the viewport height.
+- **Footer:** the `footer` slot, with right-aligned actions. Use `UaiModalAction slot="footer"` with an `outline` button (Cancel) and a solid button (Save). When empty, the footer is not rendered.
+
+## Sizes
+
+`fixed` (default) has a width of 41rem and content with a minimum height of 16rem; `dynamic` grows with its content up to the same maximum width.
+
+## Width
+
+`width` sets the panel width in rem (`width={30}` = 30rem). In `fixed`, it sets the width; in `dynamic`, it sets the maximum width. Missing, zero, or negative values fall back to 41. The panel never exceeds the viewport width.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estrutura
 
@@ -38,19 +109,128 @@ O painel tem três áreas, como no UAI Core:
 
 `width` define a largura do painel em rem (`width={30}` = 30rem). No `fixed` é a largura; no `dynamic` é a largura máxima. Valores ausentes, zero ou negativos voltam para 41. O painel nunca passa da largura da tela.
 
+</Localized>
+
+<Localized locale="es">
+
+## Estructura
+
+El panel tiene tres áreas, como en UAI Core:
+
+- **Encabezado:** `heading` (título) a la izquierda y el botón de cerrar a la derecha, separados del contenido por una línea.
+- **Contenido:** el slot predeterminado, con desplazamiento propio cuando supera la altura de la pantalla.
+- **Pie:** el slot `footer`, con acciones alineadas a la derecha. Use `UaiModalAction slot="footer"` con un botón `outline` (Cancelar) y uno sólido (Guardar). Sin contenido en el slot, el pie no aparece.
+
+## Tamaños
+
+`fixed` (predeterminado) tiene un ancho de 41rem y contenido con una altura mínima de 16rem; `dynamic` crece con el contenido, hasta el mismo ancho máximo.
+
+## Ancho
+
+`width` define el ancho del panel en rem (`width={30}` = 30rem). En `fixed` es el ancho; en `dynamic` es el ancho máximo. Los valores ausentes, cero o negativos vuelven a 41. El panel nunca supera el ancho de la pantalla.
+
+</Localized>
+
 <Canvas of={ModalStories.Sizes} />
+
+<Localized locale="en">
+
+## Events
+
+`uaiModalChanged` is emitted on open or close, with `{ modalStatus: 'opened' | 'closed' }`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Eventos
 
 `uaiModalChanged` é emitido ao abrir ou fechar, com `{ modalStatus: 'opened' | 'closed' }`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+`uaiModalChanged` se emite al abrir o cerrar, con `{ modalStatus: 'opened' | 'closed' }`.
+
+</Localized>
+
 <Canvas of={ModalStories.Events} sourceState="shown" />
+
+<Localized locale="en">
+
+## Methods
+
+`toggle()` opens a closed modal and closes an open one.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Métodos
 
 `toggle()` abre o modal fechado e fecha o aberto.
 
+</Localized>
+
+<Localized locale="es">
+
+## Métodos
+
+`toggle()` abre el modal cerrado y cierra el abierto.
+
+</Localized>
+
 <Canvas of={ModalStories.Methods} sourceState="shown" />
+
+<Localized locale="en">
+
+## Animation
+
+Opening and closing use UAI motion tokens (`duration-moderate` with `easing-standard`): the backdrop fades and the panel smoothly slides up on enter and down on exit. The modal is only removed from the screen after the exit animation finishes. With `prefers-reduced-motion`, animation is disabled.
+
+## Dismissal
+
+The modal closes via the close button (`closeButton`), clicking the backdrop (`outzoneClose`), pressing Escape (`escapeClose`), or pressing Enter (`enterClose`).
+
+Enter only closes the modal when no interactive control has focus. On buttons, links, inputs, and elements with interactive roles, Enter performs the control's native action: activates the button, submits the form, or inserts a newline. This ensures it never closes the modal while activating a button, and keyboard activation never reopens the modal via `toggle()`. A `keydown` with `preventDefault()` is also respected.
+
+`enterClose` and `escapeClose` are independent: disable only `enterClose` in forms and Escape will still dismiss the dialog. To require an explicit choice, disable `escapeClose` and `outzoneClose`.
+
+With stacked modals (such as a confirmation over a form), keyboard dismissal applies only to the topmost modal: pressing Escape closes one modal at a time.
+
+## Page scroll
+
+While any modal is open, `uai-modal` locks document scrolling (`overflow: hidden` on `body`) and restores the previous value when the last open modal closes. If your application scrolls inside another container, lock it yourself.
+
+## Accessibility
+
+The panel is a native `<dialog>` opened in modal mode, providing out of the box:
+
+- Focus moves inside the modal on open, Tab is trapped within it, and background content becomes inert (no focus, clicks, or screen-reader access).
+- On close, focus returns to the previously focused element.
+- The browser top layer keeps the modal above any stacking context.
+
+`heading` names the dialog (`aria-labelledby`); `label` serves as the accessible name when there is no heading. The close button is a native `<button>` with `aria-label` (`closeLabel`) and visible focus. `UaiModalCloseButton` is also a native `<button>` (`label` sets the name); listen to `click` on it to close the modal.
+
+## Migration from `bds-modal`
+
+Replace `BdsModal` with `UaiModal`, `BdsModalAction` with `UaiModalAction`, `BdsModalCloseButton` with `UaiModalCloseButton`, `onBdsModalChanged` with `onUaiModalChanged`, and wrap the application in `UaiThemeProvider`. `open`, `closeButton`, `size`, `outzoneClose`, `enterClose`, `dtOutzone`, `dtButtonClose`, and the `toggle()` method are preserved. Differences:
+
+- The close button is a `<button>` with `aria-label`, and the panel has `role="dialog"`.
+- Keyboard handling also works when the modal starts open (in legacy, only after the first `open` change). Enter no longer closes the modal when focused on a button, link, or input.
+- Document scrolling is locked while the modal is open.
+- Focus is trapped inside the modal and the background is inert; focus returns to the previous element on close.
+- `UaiModalCloseButton` is a native `<button>` with `label` (in legacy it was a non-focusable icon).
+- `heading`, the `footer` slot, `escapeClose`, `width`, `closeLabel`, and `label` are new additions. In legacy, Escape depended on `enterClose`; it now has its own prop. The layout follows UAI Core: header with title and close button, scrollable content, and action footer, without the legacy 32px outer spacing.
+
+Tokens: `overlay-default`, `border-default`, `surface-paper`, `content-primary`, `elevation-dialog`, `overlay-hover`, `border-ring`, `border-width-thick`, `radius-xl`, `radius-lg`, `spacing-md`, `spacing-xs`, `spacing-lg`, `spacing-2xl`, `spacing-2xs`, `sizing-lg`, `sizing-xl`, `sizing-2xl`, `sizing-4xl`, `sizing-5xl`, `title-md`, `width-dialog`, `width-content`, `control-height-medium`, `duration-fast`, `duration-moderate`, and `easing-standard`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Animação
 
@@ -80,7 +260,7 @@ O painel é um `<dialog>` nativo aberto em modo modal, o que dá, sem código ex
 
 O `heading` nomeia o diálogo (`aria-labelledby`); `label` serve de nome acessível quando não há título. O botão de fechar é um `<button>` nativo com `aria-label` (`closeLabel`) e foco visível. `UaiModalCloseButton` também é um `<button>` nativo (`label` define o nome); ouça o `click` nele para fechar o modal.
 
-## Migração do bds-modal
+## Migração do `bds-modal`
 
 Troque `BdsModal` por `UaiModal`, `BdsModalAction` por `UaiModalAction`, `BdsModalCloseButton` por `UaiModalCloseButton`, `onBdsModalChanged` por `onUaiModalChanged` e envolva a aplicação em `UaiThemeProvider`. `open`, `closeButton`, `size`, `outzoneClose`, `enterClose`, `dtOutzone`, `dtButtonClose` e o método `toggle()` são preservados. Diferenças:
 
@@ -92,3 +272,50 @@ Troque `BdsModal` por `UaiModal`, `BdsModalAction` por `UaiModalAction`, `BdsMod
 - `heading`, o slot `footer`, `escapeClose`, `width`, `closeLabel` e `label` são adições. No legado o Escape dependia de `enterClose`; agora tem prop própria. O layout segue o UAI Core: cabeçalho com título e fechar, conteúdo rolável e rodapé de ações, sem o espaçamento externo de 32px do legado.
 
 Tokens: `overlay-default`, `border-default`, `surface-paper`, `content-primary`, `elevation-dialog`, `overlay-hover`, `border-ring`, `border-width-thick`, `radius-xl`, `radius-lg`, `spacing-md`, `spacing-xs`, `spacing-lg`, `spacing-2xl`, `spacing-2xs`, `sizing-lg`, `sizing-xl`, `sizing-2xl`, `sizing-4xl`, `sizing-5xl`, `title-md`, `width-dialog`, `width-content`, `control-height-medium`, `duration-fast`, `duration-moderate` e `easing-standard`.
+
+</Localized>
+
+<Localized locale="es">
+
+## Animación
+
+Al abrir y cerrar se utilizan los tokens de motion de UAI (`duration-moderate` con `easing-standard`): el fondo se desvanece y el panel sube suavemente al entrar y baja al salir. El modal solo desaparece de la pantalla después de la animación de salida. Con `prefers-reduced-motion`, la animación se desactiva.
+
+## Cierre
+
+El modal se cierra mediante el botón de cerrar (`closeButton`), haciendo clic en el fondo (`outzoneClose`), con Escape (`escapeClose`) y con Enter (`enterClose`).
+
+Enter solo cierra cuando ningún control tiene el foco. En botones, enlaces, campos y elementos con rol interactivo, Enter realiza la acción propia del control: activa el botón, envía el formulario o inserta un salto de línea. Así, nunca cierra el modal mientras alguien acciona un botón, y una activación por teclado no vuelve a abrir el modal mediante `toggle()`. También se respeta un `keydown` con `preventDefault()`.
+
+`enterClose` y `escapeClose` son independientes: desactive solo `enterClose` en formularios y Escape seguirá cerrando el diálogo. Para exigir una elección explícita, desactive `escapeClose` y `outzoneClose`.
+
+Con modales apilados (una confirmación sobre un formulario, por ejemplo), el teclado aplica solo al modal superior: un Escape cierra un modal a la vez.
+
+## Desplazamiento de la página
+
+Mientras haya un modal abierto, `uai-modal` bloquea el desplazamiento del documento (`overflow: hidden` en `body`) y restaura el valor anterior al cerrarse el último modal abierto. Si la aplicación desplaza otro contenedor, bloquéelo por su cuenta.
+
+## Accesibilidad
+
+El panel es un `<dialog>` nativo abierto en modo modal, lo que ofrece sin código adicional:
+
+- El foco entra al modal al abrirse, Tab queda atrapado dentro y el contenido de fondo queda inerte (sin foco, clics ni lectura por tecnologías de asistencia).
+- Al cerrarse, el foco vuelve al elemento que lo tenía antes.
+- La capa superior del navegador mantiene el modal por encima de cualquier contexto de apilamiento.
+
+`heading` nombra el diálogo (`aria-labelledby`); `label` sirve como nombre accesible cuando no hay título. El botón de cerrar es un `<button>` nativo con `aria-label` (`closeLabel`) y foco visible. `UaiModalCloseButton` también es un `<button>` nativo (`label` define el nombre); escuche `click` en él para cerrar el modal.
+
+## Migración desde `bds-modal`
+
+Reemplace `BdsModal` por `UaiModal`, `BdsModalAction` por `UaiModalAction`, `BdsModalCloseButton` por `UaiModalCloseButton`, `onBdsModalChanged` por `onUaiModalChanged` y envuelva la aplicación en `UaiThemeProvider`. `open`, `closeButton`, `size`, `outzoneClose`, `enterClose`, `dtOutzone`, `dtButtonClose` y el método `toggle()` se mantienen. Diferencias:
+
+- El botón de cerrar es un `<button>` con `aria-label`, y el panel tiene `role="dialog"`.
+- El teclado también funciona cuando el modal nace abierto (en el legado solo tras el primer cambio de `open`). Enter ya no cierra el modal cuando está sobre un botón, enlace o campo.
+- El desplazamiento del documento se bloquea mientras el modal está abierto.
+- El foco queda atrapado en el modal y el fondo queda inerte; el foco vuelve al elemento anterior al cerrar.
+- `UaiModalCloseButton` es un `<button>` nativo con `label` (en el legado era un icono sin foco).
+- `heading`, el slot `footer`, `escapeClose`, `width`, `closeLabel` y `label` son adiciones. En el legado Escape dependía de `enterClose`; ahora tiene su propia prop. El diseño sigue a UAI Core: encabezado con título y cierre, contenido desplazable y pie de acciones, sin el espaciado externo de 32px del legado.
+
+Tokens: `overlay-default`, `border-default`, `surface-paper`, `content-primary`, `elevation-dialog`, `overlay-hover`, `border-ring`, `border-width-thick`, `radius-xl`, `radius-lg`, `spacing-md`, `spacing-xs`, `spacing-lg`, `spacing-2xl`, `spacing-2xs`, `sizing-lg`, `sizing-xl`, `sizing-2xl`, `sizing-4xl`, `sizing-5xl`, `title-md`, `width-dialog`, `width-content`, `control-height-medium`, `duration-fast`, `duration-moderate` y `easing-standard`.
+
+</Localized>

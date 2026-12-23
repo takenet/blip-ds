@@ -1,23 +1,82 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiInputTimeStories from './uai-input-time.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Input Time
 
+<Localized locale="en">
+
+Field for a time of day, typed with digits only or picked from the hours and minutes panel that opens on click. Use for opening hours, callbacks, and dispatch schedules. For a date, use input date; for both, place them side by side.
+
+## Playground
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Campo para um horário do dia, digitado só com números ou escolhido no painel de horas e minutos que abre ao clicar. Use para horários de abertura, de retorno e de envio. Para data, use o input date; para os dois, coloque um ao lado do outro.
 
 ## Playground
+
+</Localized>
+
+<Localized locale="es">
+
+Campo para una hora del día, escrita solo con números o elegida en el panel de horas y minutos que se abre al hacer clic. Úselo para horarios de apertura, devolución y envío. Para fecha, use input date; para ambos, colóquelos uno al lado del otro.
+
+## Playground
+
+</Localized>
 
 <Canvas of={UaiInputTimeStories.Playground} />
 
 <Controls of={UaiInputTimeStories.Playground} />
 
+<Localized locale="en">
+
+## Usage
+
+An opening time controlled by state, constrained by `min` and `max`, with native validation and submission. The code below can be copied as a starting point.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
 
 Um horário de abertura controlado por estado, limitado por `min` e `max`, com validação nativa e envio. O código abaixo pode ser copiado como ponto de partida.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Un horario de apertura controlado por estado, limitado por `min` y `max`, con validación nativa y envío. El código siguiente puede copiarse como punto de partida.
+
+</Localized>
+
 <Canvas of={UaiInputTimeStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+- Wrap the screen in a `UaiThemeProvider` and load the **Figtree** font and the UAI icon CSS once in the application.
+- `value`, `min`, `max`, and the value submitted in the form are always `HH:mm`, from `00:00` to `23:59`, in 24-hour format.
+- The user types only digits and the colon is inserted automatically. Digits that cannot form a valid time are rejected: a first digit above 2, an hour above 23, or minutes starting above 5.
+- Clicking the field (or the clock button) opens the panel with two columns, hours and minutes. Picking the hour fills the field immediately and moves to minutes; picking the minute closes the panel. Focus stays in the field, so typing works while the panel is open.
+- The panel lists minutes in 5-minute steps; `minuteStep` changes the interval (from 1 to 30). When typing, any minute is accepted.
+- Without `label`, the label defaults to "Horário" (`pt_BR`), "Time" (`en_US`), or "Hora" (`es_ES`). Without `placeholder`, `hh:mm` is shown.
+- Outside React, use the `<uai-input-time>` custom element with kebab-case properties (`helper-message`, `min-error-message`) and events `uaiChange`, `uaiInput`, etc.
+
+## States
+
+`danger` takes precedence over `success`. Error and success display an icon in addition to color, before the clock button. In `readonly`, the button is hidden; in `disabled`, it is disabled along with the rest of the field, which is excluded from form submission.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - Envolva a tela em um `UaiThemeProvider` e carregue a fonte **Figtree** e o CSS dos ícones UAI uma vez na aplicação.
 - `value`, `min`, `max` e o valor enviado no formulário são sempre `HH:mm`, de `00:00` a `23:59`, em 24 horas.
@@ -31,14 +90,94 @@ Um horário de abertura controlado por estado, limitado por `min` e `max`, com v
 
 `danger` tem prioridade sobre `success`. Erro e sucesso mostram um ícone além da cor, antes do botão de relógio. Em `readonly` o botão some; em `disabled` ele fica desabilitado como o resto do campo, que sai do formulário.
 
+</Localized>
+
+<Localized locale="es">
+
+- Envuelva la pantalla en un `UaiThemeProvider` y cargue la fuente **Figtree** y el CSS de los iconos UAI una sola vez en la aplicación.
+- `value`, `min`, `max` y el valor enviado en el formulario son siempre `HH:mm`, de `00:00` a `23:59`, en formato de 24 horas.
+- La persona escribe solo los números y los dos puntos se insertan automáticamente. Se rechazan los dígitos que no forman una hora válida: un primer dígito mayor que 2, una hora mayor que 23 o minutos que empiecen por encima de 5.
+- Hacer clic en el campo (o en el botón de reloj) abre el panel con dos columnas, horas y minutos. Elegir la hora rellena el campo de inmediato y pasa a los minutos; elegir el minuto cierra el panel. El foco permanece en el campo, por lo que se puede escribir con el panel abierto.
+- El panel ofrece los minutos de 5 en 5; `minuteStep` cambia el intervalo (de 1 a 30). Al escribir, se acepta cualquier minuto.
+- Sin `label`, la etiqueta es "Horário" (`pt_BR`), "Time" (`en_US`) o "Hora" (`es_ES`). Sin `placeholder`, aparece `hh:mm`.
+- Fuera de React, use el custom element `<uai-input-time>`, con las propiedades en kebab-case (`helper-message`, `min-error-message`) y los eventos `uaiChange`, `uaiInput`, etc.
+
+## Estados
+
+`danger` tiene prioridad sobre `success`. Error y éxito muestran un icono además del color, antes del botón de reloj. En `readonly`, el botón desaparece; en `disabled`, queda deshabilitado como el resto del campo, que sale del formulario.
+
+</Localized>
+
 <Canvas of={UaiInputTimeStories.States} />
+
+<Localized locale="en">
+
+| Size | Height |
+| --- | --- |
+| `short` | `control-height/short` |
+| `medium` (default) | `control-height/medium` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 | Tamanho | Altura |
 | --- | --- |
 | `short` | `control-height/short` |
 | `medium` (padrão) | `control-height/medium` |
 
+</Localized>
+
+<Localized locale="es">
+
+| Tamaño | Altura |
+| --- | --- |
+| `short` | `control-height/short` |
+| `medium` (predeterminado) | `control-height/medium` |
+
+</Localized>
+
 <Canvas of={UaiInputTimeStories.Sizes} />
+
+<Localized locale="en">
+
+## Behavior
+
+### Typing and format
+
+| Rule | Test |
+| --- | --- |
+| Only digits are accepted and the colon is inserted automatically: typing `0930` displays `09:30` and `value` becomes `09:30` | `test/uai-input-time.spec.tsx` |
+| A digit that cannot form a valid time is rejected and the field remains unchanged | `test/uai-input-time.spec.tsx` |
+| An incomplete time (`09:3`) stays visible with an empty `value` | `test/uai-input-time.spec.tsx` |
+| A `value` that is not a valid `HH:mm` is not displayed in the field | `test/uai-input-time.spec.tsx` |
+| Unknown `language` falls back to `pt_BR` and unknown `size` to `medium`, with a single warning | `test/uai-input-time.spec.tsx` |
+
+### Hours and minutes panel
+
+| Rule | Test |
+| --- | --- |
+| Clicking the field opens the panel; the clock button opens and closes it; Alt+Down Arrow opens it via keyboard | `test/uai-input-time.spec.tsx` |
+| The panel starts at the hour and minute of `value`, marked as selected | `test/uai-input-time.spec.tsx` |
+| Picking the hour fills the field immediately and moves to minutes; picking the minute completes `value`, emits `uaiChange`, and closes | `test/uai-input-time.spec.tsx` |
+| Up and Down arrows move within the active column, Left and Right switch columns, Enter selects, Esc and outside click close | `test/uai-input-time.spec.tsx` |
+| With the panel open, Enter confirms the typed time and closes (incomplete time shows the error); the highlighted option only appears, is announced, and applies after navigating the panel with arrow keys, until the user types again; with a complete typed time, the panel tracks the hour and nearest `minuteStep` minute | `test/uai-input-time.spec.tsx` / `test/uai-input-time.e2e.ts` |
+| Hours and minutes outside `min` and `max` appear disabled | `test/uai-input-time.spec.tsx` |
+| `minuteStep` defines the minute interval (default 5) | `test/uai-input-time.spec.tsx` |
+| In `readonly`, the panel does not open and the button is hidden; in `disabled`, nothing opens | `test/uai-input-time.spec.tsx` |
+
+### Form and validation
+
+| Rule | Test |
+| --- | --- |
+| With `name` (or `inputName`), submits the time as `HH:mm`; without a name or complete time, nothing is submitted | — |
+| Empty `required` shows `requiredErrorMessage` on blur or submit | `test/uai-input-time.spec.tsx` |
+| Incomplete time shows `timeErrorMessage` and `isValid()` returns `false` | `test/uai-input-time.spec.tsx` |
+| Time before `min` or after `max` shows `minErrorMessage` or `maxErrorMessage`; without the prop, the default localized text with the limit | `test/uai-input-time.spec.tsx` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -74,11 +213,101 @@ Um horário de abertura controlado por estado, limitado por `min` e `max`, com v
 | Horário incompleto mostra `timeErrorMessage` e `isValid()` retorna `false` | `test/uai-input-time.spec.tsx` |
 | Horário antes de `min` ou depois de `max` mostra `minErrorMessage` ou `maxErrorMessage`; sem a prop, o texto padrão do idioma com o limite | `test/uai-input-time.spec.tsx` |
 
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+### Escritura y formato
+
+| Regla | Prueba |
+| --- | --- |
+| Solo se aceptan dígitos y los dos puntos se insertan automáticamente: escribir `0930` muestra `09:30` y `value` pasa a ser `09:30` | `test/uai-input-time.spec.tsx` |
+| Un dígito que no forma una hora válida es rechazado y el campo permanece igual | `test/uai-input-time.spec.tsx` |
+| Una hora incompleta (`09:3`) queda visible con `value` vacío | `test/uai-input-time.spec.tsx` |
+| Un `value` que no es un `HH:mm` válido no aparece en el campo | `test/uai-input-time.spec.tsx` |
+| Un `language` desconocido vuelve a `pt_BR` y un `size` desconocido a `medium`, con una sola advertencia | `test/uai-input-time.spec.tsx` |
+
+### Panel de horas y minutos
+
+| Regla | Prueba |
+| --- | --- |
+| Hacer clic en el campo abre el panel; el botón de reloj lo abre y cierra; Alt+Flecha abajo lo abre con el teclado | `test/uai-input-time.spec.tsx` |
+| El panel comienza en la hora y el minuto de `value`, marcados como seleccionados | `test/uai-input-time.spec.tsx` |
+| La hora rellena el campo de inmediato y pasa a los minutos; el minuto completa `value`, emite `uaiChange` y cierra | `test/uai-input-time.spec.tsx` |
+| Las flechas arriba y abajo recorren la columna activa, izquierda y derecha cambian de columna, Enter elige, Esc y clic fuera cierran | `test/uai-input-time.spec.tsx` |
+| Con el panel abierto, Enter confirma la hora escrita y cierra (una hora incompleta muestra el error); la opción destacada solo aparece, se anuncia y aplica después de recorrer el panel con las flechas, hasta que la persona vuelva a escribir; con la hora completa escrita, el panel acompaña la hora y el minuto más cercano a `minuteStep` | `test/uai-input-time.spec.tsx` / `test/uai-input-time.e2e.ts` |
+| Las horas y minutos fuera de `min` y `max` aparecen deshabilitados | `test/uai-input-time.spec.tsx` |
+| `minuteStep` define el intervalo de los minutos (predeterminado 5) | `test/uai-input-time.spec.tsx` |
+| En `readonly` el panel no se abre y el botón no aparece; en `disabled` nada se abre | `test/uai-input-time.spec.tsx` |
+
+### Formulario y validación
+
+| Regla | Prueba |
+| --- | --- |
+| Con `name` (o `inputName`), envía la hora como `HH:mm`; sin nombre o sin hora completa, no se envía nada | — |
+| `required` vacío muestra `requiredErrorMessage` al salir del campo o al enviar | `test/uai-input-time.spec.tsx` |
+| Una hora incompleta muestra `timeErrorMessage` e `isValid()` devuelve `false` | `test/uai-input-time.spec.tsx` |
+| Una hora anterior a `min` o posterior a `max` muestra `minErrorMessage` o `maxErrorMessage`; sin la prop, el texto predeterminado del idioma con el límite | `test/uai-input-time.spec.tsx` |
+
+</Localized>
+
 <Canvas of={UaiInputTimeStories.Range} />
 
 <Canvas of={UaiInputTimeStories.DateAndTime} />
 
 <Canvas of={UaiInputTimeStories.Form} />
+
+<Localized locale="en">
+
+### Events and methods
+
+| React | Custom element | When | `detail` |
+| --- | --- | --- | --- |
+| `onUaiChange` | `uaiChange` | Time changes, by typing, via panel, or programmatically | `{ value }` in `HH:mm` (empty while incomplete) |
+| `onUaiInput` | `uaiInput` | On each keystroke | Native `InputEvent` |
+| `onUaiFocus` / `onUaiOnBlur` | `uaiFocus` / `uaiOnBlur` | Field gains or loses focus | — |
+
+Methods: `setFocus()`, `removeFocus()`, `isValid()`, `clear()`, `open()`, and `close()`.
+
+### Motion
+
+Field hover and focus, and clock-button hover, use `duration/fast` and `easing/standard`. With `prefers-reduced-motion: reduce`, everything happens without transition.
+
+## Accessibility
+
+- The label is a `<label>` associated with the native input. Without `label`, the default localized text ensures an accessible name; `aria-label` overrides it when context requires more specific wording.
+- The input uses `inputmode="numeric"`, opening the numeric keypad on mobile devices.
+- The field is a `combobox`: `aria-expanded` indicates whether the panel is open and `aria-activedescendant` points to the active hour or minute only after navigating the panel with arrow keys (the first arrow key on an empty field reveals the initial option), while focus stays in the field.
+- The panel is a group with a localized name ("Choose time"), containing two `listbox` elements ("Hours" and "Minutes"); the selected hour and minute have `aria-selected`, and out-of-range values have `aria-disabled`.
+- The clock button is a native `<button>` with a localized name ("Escolher horário", "Choose time", "Elegir hora") and `aria-expanded`.
+- Messages are linked to the field via `aria-describedby`; error sets `aria-invalid` and displays an icon and text in addition to color.
+
+## Tokens
+
+Same as input date, with the `clock` icon on the button and a panel styled like select.
+
+| Part | Tokens |
+| --- | --- |
+| Size and shape | `control-height-short`, `control-height-medium`, `radius-lg`, `border-width-default` |
+| Spacing | `spacing-xs` (padding and gap), `spacing-2xs` (label and message) |
+| Rest and hover | `surface-paper`, `border-input`, `content-secondary` |
+| Focus | `border-ring`, `border-width-thick`, `opacity-focus-ring` |
+| Error and success | `feedback-error`, `feedback-success` |
+| Disabled | `surface-muted`, `border-default`, `content-disabled` |
+| Clock button | `spacing-2xs`, `radius-md`, `sizing-lg` (`clock` icon), `overlay-hover` |
+| Panel | `surface-paper`, `border-default`, `radius-lg`, `elevation-2`, `spacing-xs` and `spacing-2xs`, `control-height-medium` (item height and width) |
+| Panel items | `overlay-hover`, `overlay-selected`, `border-ring` (keyboard-active item), `content-disabled`, `radius-md` |
+| Text | `body-base` (time and items), `caption` semibold (label), `caption` (message), `content-primary`, `content-placeholder` |
+
+## Origin
+
+There is no `bds-*` equivalent: the legacy library did not have a time input. The contract follows `uai-input-date` (same state, message, form, event, and method props), with `timeErrorMessage` instead of `dateErrorMessage`, the `picker-button` part instead of `calendar-button`, the UAI panel (parts `picker` and `picker-option`) instead of the native picker, `minuteStep`, and the `open()` and `close()` methods.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Eventos e métodos
 
@@ -123,3 +352,53 @@ Os mesmos do input date, com o ícone `clock` no botão e o painel como o do sel
 ## Origem
 
 Não há `bds-*` equivalente: o legado não tinha campo de horário. O contrato segue o `uai-input-date` (mesmas props de estado, mensagens, formulário, eventos e métodos), com `timeErrorMessage` no lugar de `dateErrorMessage`, a part `picker-button` no lugar de `calendar-button`, o painel UAI (parts `picker` e `picker-option`) no lugar do seletor nativo, `minuteStep` e os métodos `open()` e `close()`.
+
+</Localized>
+
+<Localized locale="es">
+
+### Eventos y métodos
+
+| React | Custom element | Cuándo | `detail` |
+| --- | --- | --- | --- |
+| `onUaiChange` | `uaiChange` | La hora cambia, escribiendo, por el panel o por código | `{ value }` en `HH:mm` (vacío mientras esté incompleta) |
+| `onUaiInput` | `uaiInput` | Con cada tecla | `InputEvent` nativo |
+| `onUaiFocus` / `onUaiOnBlur` | `uaiFocus` / `uaiOnBlur` | El campo gana o pierde el foco | — |
+
+Métodos: `setFocus()`, `removeFocus()`, `isValid()`, `clear()`, `open()` y `close()`.
+
+### Movimiento
+
+Hover y foco del campo y hover del botón de reloj usan `duration/fast` y `easing/standard`. Con `prefers-reduced-motion: reduce`, todo ocurre sin transición.
+
+## Accesibilidad
+
+- La etiqueta es un `<label>` asociado al input nativo. Sin `label`, el texto predeterminado del idioma garantiza el nombre; `aria-label` sustituye el nombre accesible cuando el contexto pide un texto más específico.
+- El input usa `inputmode="numeric"`, que abre el teclado numérico en dispositivos móviles.
+- El campo es un `combobox`: `aria-expanded` indica si el panel está abierto y `aria-activedescendant` señala la hora o el minuto activo solo después de que la persona recorra el panel con las flechas (la primera flecha en un campo vacío revela la opción inicial), mientras el foco sigue en el campo.
+- El panel es un grupo con el nombre del idioma ("Elegir hora"), con dos `listbox` ("Horas" y "Minutos"); la hora y el minuto elegidos tienen `aria-selected`, y los que están fuera del rango, `aria-disabled`.
+- El botón de reloj es un `<button>` nativo con nombre del idioma ("Escolher horário", "Choose time", "Elegir hora") y `aria-expanded`.
+- Los mensajes se vinculan al campo mediante `aria-describedby`; el error define `aria-invalid` y muestra icono y texto además del color.
+
+## Tokens
+
+Los mismos de input date, con el icono `clock` en el botón y el panel como el de select.
+
+| Parte | Tokens |
+| --- | --- |
+| Tamaño y forma | `control-height-short`, `control-height-medium`, `radius-lg`, `border-width-default` |
+| Espacios | `spacing-xs` (padding y gap), `spacing-2xs` (etiqueta y mensaje) |
+| Reposo y hover | `surface-paper`, `border-input`, `content-secondary` |
+| Foco | `border-ring`, `border-width-thick`, `opacity-focus-ring` |
+| Error y éxito | `feedback-error`, `feedback-success` |
+| Deshabilitado | `surface-muted`, `border-default`, `content-disabled` |
+| Botón de reloj | `spacing-2xs`, `radius-md`, `sizing-lg` (icono `clock`), `overlay-hover` |
+| Panel | `surface-paper`, `border-default`, `radius-lg`, `elevation-2`, `spacing-xs` y `spacing-2xs`, `control-height-medium` (altura y ancho de los elementos) |
+| Elementos del panel | `overlay-hover`, `overlay-selected`, `border-ring` (elemento activo por teclado), `content-disabled`, `radius-md` |
+| Texto | `body-base` (hora y elementos), `caption` semibold (etiqueta), `caption` (mensaje), `content-primary`, `content-placeholder` |
+
+## Origen
+
+No hay equivalente `bds-*`: el legado no tenía campo de hora. El contrato sigue a `uai-input-date` (las mismas props de estado, mensajes, formulario, eventos y métodos), con `timeErrorMessage` en lugar de `dateErrorMessage`, el part `picker-button` en lugar de `calendar-button`, el panel UAI (parts `picker` y `picker-option`) en lugar del selector nativo, `minuteStep` y los métodos `open()` y `close()`.
+
+</Localized>

@@ -53,6 +53,7 @@
     "test:watch": "stencil test --spec --e2e --screenshot --watch",
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build",
+    "storybook:check-localization": "node scripts/check_storybook_localization.mjs",
     "test:playwright": "npx playwright test",
     "test:playwright:visual": "npx playwright test tests/playwright/visual/",
     "test:playwright:functional": "npx playwright test tests/playwright/functional/",

@@ -1,6 +1,43 @@
 import React from 'react';
 import { UaiBanner, UaiButton, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-banner.mdx';
+
+const COPY = {
+  en: {
+    shortBody: 'Short copy, preferably 1 line.',
+    linkText: 'Link text',
+    heading: 'Short, objective heading without a period',
+    instability: 'Platform instability? Do not worry, we are already working on it!',
+    savedSuccess: 'Changes saved successfully.',
+    outsideBanner: 'Full-width banner without rounded corners.',
+    insideBanner: 'Banner inside a container with rounded corners.',
+    toggleCopy: 'Use toggle() to show or hide the banner.',
+    toggleButton: 'Toggle banner',
+  },
+  'pt-BR': {
+    shortBody: 'Texto curto, preferencialmente 1 linha.',
+    linkText: 'Texto do link',
+    heading: 'Título curto e objetivo, sem ponto final',
+    instability: 'Instabilidade na plataforma? Não se preocupe, já estamos resolvendo!',
+    savedSuccess: 'Alterações salvas com sucesso.',
+    outsideBanner: 'Banner de largura total, sem cantos arredondados.',
+    insideBanner: 'Banner dentro de um contêiner, com cantos arredondados.',
+    toggleCopy: 'Use toggle() para mostrar ou ocultar o banner.',
+    toggleButton: 'Alternar banner',
+  },
+  es: {
+    shortBody: 'Texto corto, preferiblemente de 1 línea.',
+    linkText: 'Texto del enlace',
+    heading: 'Título corto y objetivo, sin punto final',
+    instability: '¿Inestabilidad en la plataforma? No te preocupes, ¡ya lo estamos resolviendo!',
+    savedSuccess: 'Cambios guardados con éxito.',
+    outsideBanner: 'Banner de ancho completo, sin esquinas redondeadas.',
+    insideBanner: 'Banner dentro de un contenedor, con esquinas redondeadas.',
+    toggleCopy: 'Usa toggle() para mostrar u ocultar el banner.',
+    toggleButton: 'Alternar banner',
+  },
+};
 
 export default {
   id: 'uai-components-banner',
@@ -20,20 +57,23 @@ export default {
 const column = { display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)' };
 const VARIANTS = ['system', 'info', 'success', 'warning', 'error'];
 
-export const Playground = (args) => (
-  <UaiBanner {...args}>
-    Texto curto, preferencialmente 1 linha.
-    <a slot="link" href="https://www.blip.ai/" target="_blank" rel="noreferrer">
-      Texto do link
-    </a>
-  </UaiBanner>
-);
+export const Playground = (args) => {
+  const locale = useStorybookLocale();
+  return (
+    <UaiBanner {...args}>
+      {translate(COPY, 'shortBody', locale)}
+      <a slot="link" href="https://www.blip.ai/" target="_blank" rel="noreferrer">
+        {translate(COPY, 'linkText', locale)}
+      </a>
+    </UaiBanner>
+  );
+};
 Playground.args = {
   variant: 'system',
   context: 'inside',
   buttonClose: 'true',
-  heading: 'Título curto e objetivo, sem ponto final',
-  closeLabel: 'Fechar',
+  heading: 'Short, objective heading without a period',
+  closeLabel: 'Close',
 };
 Playground.argTypes = {
   variant: { control: 'select', options: VARIANTS },
@@ -43,55 +83,65 @@ Playground.argTypes = {
   closeLabel: { control: 'text' },
 };
 
-export const Variants = () => (
-  <div style={column}>
-    {VARIANTS.map((variant) => (
-      <UaiBanner
-        key={variant}
-        variant={variant}
-        context="inside"
-        buttonClose="true"
-        heading="Título curto e objetivo, sem ponto final"
-      >
-        Texto curto, preferencialmente 1 linha.
-        <a slot="link" href="#variants">
-          Texto do link
-        </a>
+export const Variants = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={column}>
+      {VARIANTS.map((variant) => (
+        <UaiBanner
+          key={variant}
+          variant={variant}
+          context="inside"
+          buttonClose="true"
+          heading={translate(COPY, 'heading', locale)}
+        >
+          {translate(COPY, 'shortBody', locale)}
+          <a slot="link" href="#variants">
+            {translate(COPY, 'linkText', locale)}
+          </a>
+        </UaiBanner>
+      ))}
+    </div>
+  );
+};
+
+export const WithoutHeading = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={column}>
+      <UaiBanner variant="warning" context="inside">
+        {translate(COPY, 'instability', locale)}
       </UaiBanner>
-    ))}
-  </div>
-);
+      <UaiBanner variant="success" context="inside" buttonClose="true">
+        {translate(COPY, 'savedSuccess', locale)}
+      </UaiBanner>
+    </div>
+  );
+};
 
-export const WithoutHeading = () => (
-  <div style={column}>
-    <UaiBanner variant="warning" context="inside">
-      Instabilidade na plataforma? Não se preocupe, já estamos resolvendo!
-    </UaiBanner>
-    <UaiBanner variant="success" context="inside" buttonClose="true">
-      Alterações salvas com sucesso.
-    </UaiBanner>
-  </div>
-);
-
-export const Contexts = () => (
-  <div style={column}>
-    <UaiBanner variant="info" context="outside">
-      Banner de largura total, sem cantos arredondados.
-    </UaiBanner>
-    <UaiBanner variant="info" context="inside">
-      Banner dentro de um contêiner, com cantos arredondados.
-    </UaiBanner>
-  </div>
-);
+export const Contexts = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={column}>
+      <UaiBanner variant="info" context="outside">
+        {translate(COPY, 'outsideBanner', locale)}
+      </UaiBanner>
+      <UaiBanner variant="info" context="inside">
+        {translate(COPY, 'insideBanner', locale)}
+      </UaiBanner>
+    </div>
+  );
+};
 
 export const Methods = () => {
+  const locale = useStorybookLocale();
   const ref = React.useRef(null);
   return (
     <div style={column}>
       <UaiBanner ref={ref} variant="info" context="inside">
-        Use toggle() para mostrar ou ocultar o banner.
+        {translate(COPY, 'toggleCopy', locale)}
       </UaiBanner>
-      <UaiButton onClick={() => ref.current?.toggle()}>Alternar banner</UaiButton>
+      <UaiButton onClick={() => ref.current?.toggle()}>{translate(COPY, 'toggleButton', locale)}</UaiButton>
     </div>
   );
 };

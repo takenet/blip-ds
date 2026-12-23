@@ -1,6 +1,28 @@
 import React from 'react';
 import { UaiButton, UaiSectionTitle, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-section-title.mdx';
+
+const COPY = {
+  en: {
+    operationalSummary: 'Operational summary',
+    exportableReports: 'Exportable reports',
+    realtimeData: 'Data updated in real time.',
+    export: 'Export',
+  },
+  'pt-BR': {
+    operationalSummary: 'Resumo operacional',
+    exportableReports: 'Relatórios exportáveis',
+    realtimeData: 'Dados atualizados em tempo real.',
+    export: 'Exportar',
+  },
+  es: {
+    operationalSummary: 'Resumen operativo',
+    exportableReports: 'Informes exportables',
+    realtimeData: 'Datos actualizados en tiempo real.',
+    export: 'Exportar',
+  },
+};
 
 export default {
   id: 'uai-components-section-title',
@@ -20,29 +42,36 @@ export default {
     ),
   ],
   argTypes: {
-    heading: { control: 'text', description: 'Texto principal do título da seção.' },
-    description: { control: 'text', description: 'Descrição complementar opcional abaixo do título.' },
+    heading: { control: 'text', description: 'Main heading text for the section.' },
+    description: { control: 'text', description: 'Optional complementary description below the heading.' },
     headingTag: {
       options: ['h2', 'h3', 'h4'],
       control: 'select',
-      description: 'Nível semântico do heading na hierarquia da página.',
+      description: 'Semantic heading level in the page hierarchy.',
     },
   },
 };
 
 export const Playground = (args) => <UaiSectionTitle {...args} />;
 Playground.args = {
-  heading: 'Indicadores de atendimento',
-  description: 'Acompanhe o volume e a resolução das conversas no período selecionado.',
+  heading: 'Support metrics',
+  description: 'Track conversation volume and resolution during the selected period.',
   headingTag: 'h2',
 };
 
-export const WithoutDescription = () => <UaiSectionTitle heading="Resumo operacional" />;
+export const WithoutDescription = () => {
+  const locale = useStorybookLocale();
+  return <UaiSectionTitle heading={translate(COPY, 'operationalSummary', locale)} />;
+};
 
-export const WithActions = () => (
-  <UaiSectionTitle heading="Relatórios exportáveis" description="Dados atualizados em tempo real.">
-    <UaiButton slot="actions" variant="outline" size="short" iconLeft="info">
-      Exportar
-    </UaiButton>
-  </UaiSectionTitle>
-);
+export const WithActions = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  return (
+    <UaiSectionTitle heading={t('exportableReports')} description={t('realtimeData')}>
+      <UaiButton slot="actions" variant="outline" size="short" iconLeft="info">
+        {t('export')}
+      </UaiButton>
+    </UaiSectionTitle>
+  );
+};

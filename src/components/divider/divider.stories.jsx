@@ -33,7 +33,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'solid' },
     },
-    description: 'Define o estilo da linha do divider.',
+    description: 'Set the divider line style.',
     options: ['solid', 'dotted', 'dashed'],
     control: { type: 'select' },
   },
@@ -41,7 +41,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'horizontal' },
     },
-    description: 'Define a orientação do divider.',
+    description: 'Set the divider orientation.',
     options: ['horizontal', 'vertical'],
     control: { type: 'select' },
   },
@@ -49,7 +49,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'divider-1' },
     },
-    description: 'Define a cor da linha do divider.',
+    description: 'Set the divider line color.',
     options: ['divider-1', 'divider-2', 'divider-3'],
     control: { type: 'select' },
   },

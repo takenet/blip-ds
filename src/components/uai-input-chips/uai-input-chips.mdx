@@ -1,9 +1,24 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiInputChipsStories from './uai-input-chips.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Input Chips
+
+<Localized locale="en">
+
+Field that turns typed text into removable chips. Use for short lists of free-form values, such as guest emails or tags. To choose from a closed list, use select; for a single value, use input.
+
+## Overview
+
+In React, import `UaiInputChips` from `blip-ds-react/dist/components` and pass `label` (or `aria-label`), `chips`, and `name`. Wrap the screen in a `UaiThemeProvider` and load the **Figtree** font and the UAI icon CSS once in the application. Outside React, use the `<uai-input-chips>` custom element with kebab-case properties (`helper-message`, `max-chips-length`) and events `uaiChange`, `uaiChangeChips`, etc.
+
+## Playground
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Campo que transforma o texto digitado em chips removíveis. Use para listas curtas de valores livres, como e-mails de convidados ou tags. Para escolher de uma lista fechada, use o select; para um único valor, use o input.
 
@@ -13,15 +28,64 @@ No React, importe `UaiInputChips` de `blip-ds-react/dist/components` e passe `la
 
 ## Playground
 
+</Localized>
+
+<Localized locale="es">
+
+Campo que transforma el texto escrito en chips removibles. Úselo para listas cortas de valores libres, como correos de invitados o etiquetas. Para elegir de una lista cerrada, use select; para un único valor, use input.
+
+## Descripción general
+
+En React, importe `UaiInputChips` desde `blip-ds-react/dist/components` y pase `label` (o `aria-label`), `chips` y `name`. Envuelva la pantalla en un `UaiThemeProvider` y cargue la fuente **Figtree** y el CSS de los iconos UAI una sola vez en la aplicación. Fuera de React, use el custom element `<uai-input-chips>`, con las propiedades en kebab-case (`helper-message`, `max-chips-length`) y los eventos `uaiChange`, `uaiChangeChips`, etc.
+
+## Playground
+
+</Localized>
+
 <Canvas of={UaiInputChipsStories.Playground} />
 
 <Controls of={UaiInputChipsStories.Playground} />
+
+<Localized locale="en">
+
+## Usage
+
+A people-invite form by email, with chips controlled by state, email validation, and submission. The code below can be copied as a starting point.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Como usar
 
 Um convite de pessoas por e-mail, com os chips controlados por estado, validação de e-mail e envio. O código abaixo pode ser copiado como ponto de partida.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Una invitación de personas por correo electrónico, con los chips controlados por estado, validación de correo y envío. El código siguiente puede copiarse como punto de partida.
+
+</Localized>
+
 <Canvas of={UaiInputChipsStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+- `chips` accepts an array or a JSON array string. To control via state, update `chips` with `event.detail.data` from `onUaiChangeChips`.
+- Enter, `,`, and `;` create chips; `delimiters` changes the separators. Pasting `ana@blip.ai; bia@blip.ai` creates two chips.
+- With `name`, each chip is a form entry: `new FormData(form).getAll('emails')` returns the list.
+- There is no default label. Without `label`, provide `aria-label`; without either, the component warns in the console.
+
+## States
+
+`danger` takes precedence over `success`. Error and success display an icon in addition to color. Focus appears on the field border and, on remove buttons, as its own ring. In `disabled` and `readonly`, remove buttons are hidden; in `disabled`, chips get a border, the field is dimmed, and it is excluded from form submission.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - `chips` aceita um array ou um JSON de array. Para controlar por estado, atualize `chips` com `event.detail.data` de `onUaiChangeChips`.
 - Enter, `,` e `;` criam chips; `delimiters` troca os separadores. Colar `ana@blip.ai; bia@blip.ai` cria dois chips.
@@ -32,7 +96,35 @@ Um convite de pessoas por e-mail, com os chips controlados por estado, validaç�
 
 `danger` tem prioridade sobre `success`. Erro e sucesso mostram um ícone além da cor. O foco aparece no contorno do campo e, nos botões de remover, como anel próprio. Em `disabled` e `readonly` os botões de remover somem; em `disabled` os chips ganham borda, o campo fica esmaecido e sai do formulário.
 
+</Localized>
+
+<Localized locale="es">
+
+- `chips` acepta un array o un JSON de array. Para controlar por estado, actualice `chips` con `event.detail.data` de `onUaiChangeChips`.
+- Enter, `,` y `;` crean chips; `delimiters` cambia los separadores. Pegar `ana@blip.ai; bia@blip.ai` crea dos chips.
+- Con `name`, cada chip es una entrada del formulario: `new FormData(form).getAll('emails')` devuelve la lista.
+- No hay etiqueta predeterminada. Sin `label`, informe `aria-label`; sin ambos, el componente avisa en la consola.
+
+## Estados
+
+`danger` tiene prioridad sobre `success`. Error y éxito muestran un icono además del color. El foco aparece en el contorno del campo y, en los botones de eliminar, como un anillo propio. En `disabled` y `readonly`, los botones de eliminar desaparecen; en `disabled`, los chips adquieren borde, el campo se atenúa y sale del formulario.
+
+</Localized>
+
 <Canvas of={UaiInputChipsStories.States} />
+
+<Localized locale="en">
+
+Size defines the minimum height. Chips wrap onto new lines and the field grows; the surrounding layout should accept variable height.
+
+| Size | Minimum height |
+| --- | --- |
+| `short` | `control-height/short` |
+| `medium` (default) | `control-height/medium` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 O tamanho define a altura mínima. Os chips quebram linha e o campo cresce; o layout ao redor deve aceitar altura variável.
 
@@ -41,7 +133,52 @@ O tamanho define a altura mínima. Os chips quebram linha e o campo cresce; o la
 | `short` | `control-height/short` |
 | `medium` (padrão) | `control-height/medium` |
 
+</Localized>
+
+<Localized locale="es">
+
+El tamaño define la altura mínima. Los chips saltan de línea y el campo crece; el diseño alrededor debe admitir altura variable.
+
+| Tamaño | Altura mínima |
+| --- | --- |
+| `short` | `control-height/short` |
+| `medium` (predeterminado) | `control-height/medium` |
+
+</Localized>
+
 <Canvas of={UaiInputChipsStories.Sizes} />
+
+<Localized locale="en">
+
+## Behavior
+
+Rules are covered by `src/components/uai-input-chips/test/uai-input-chips.spec.tsx` (unit) and `src/components/uai-input-chips/test/uai-input-chips.e2e.ts` (integration).
+
+### Creation and removal
+
+| Rule | Test |
+| --- | --- |
+| `chips='["ana@blip.ai", "bia@blip.ai"]'` displays two chips and `get()` returns both values | `test/uai-input-chips.spec.tsx` |
+| Enter with text creates a trimmed chip, clears the input, emits `uaiChange` and `uaiChangeChips`, and does not submit the form; Enter with an empty input submits | `test/uai-input-chips.e2e.ts` |
+| Text with delimiters (`,` and `;`, or `delimiters`) creates one chip per part: `ana, bia; carla` becomes three chips | `test/uai-input-chips.e2e.ts` |
+| Empty values are ignored; duplicates (case-insensitive) are also ignored unless `duplicated` is set | `test/uai-input-chips.spec.tsx` |
+| With `blurCreation`, leaving the field creates a chip with the typed text | `test/uai-input-chips.e2e.ts` |
+| `add('carla')` creates the `carla` chip; `clear()` removes all chips | `test/uai-input-chips.spec.tsx` |
+| The "Remove ana" button removes the chip, emits `uaiChange` and `uaiChangeChips`, and moves focus to the input | `test/uai-input-chips.e2e.ts` |
+| Backspace or Delete with an empty input removes the last chip | `test/uai-input-chips.e2e.ts` |
+| In `disabled` or `readonly`, there are no remove buttons | `test/uai-input-chips.spec.tsx` |
+| A long chip truncates with ellipsis at the field width; the full value remains in `title` and in the button name | `test/uai-input-chips.spec.tsx` |
+
+### Limit
+
+| Rule | Test |
+| --- | --- |
+| With `maxChipsLength`, reaching the limit hides the text input and emits `uaiExtendedQuantityInput` with `{ value: true }` | `test/uai-input-chips.e2e.ts` |
+| With `counterLength`, the field displays the `chips/max` count | `test/uai-input-chips.spec.tsx` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -69,7 +206,56 @@ As regras são cobertas por `src/components/uai-input-chips/test/uai-input-chips
 | Com `maxChipsLength`, ao atingir o limite o campo de digitação some e `uaiExtendedQuantityInput` é emitido com `{ value: true }` | `test/uai-input-chips.e2e.ts` |
 | Com `counterLength`, o campo mostra a contagem `chips/máximo` | `test/uai-input-chips.spec.tsx` |
 
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+Las reglas están cubiertas por `src/components/uai-input-chips/test/uai-input-chips.spec.tsx` (unitario) y `src/components/uai-input-chips/test/uai-input-chips.e2e.ts` (integración).
+
+### Creación y eliminación
+
+| Regla | Prueba |
+| --- | --- |
+| `chips='["ana@blip.ai", "bia@blip.ai"]'` muestra dos chips y `get()` devuelve ambos valores | `test/uai-input-chips.spec.tsx` |
+| Enter con texto crea un chip sin espacios en los extremos, limpia el campo, emite `uaiChange` y `uaiChangeChips` y no envía el formulario; Enter con el campo vacío lo envía | `test/uai-input-chips.e2e.ts` |
+| Texto con delimitadores (`,` y `;`, o `delimiters`) crea un chip por parte: `ana, bia; carla` se convierte en tres chips | `test/uai-input-chips.e2e.ts` |
+| Los valores vacíos se ignoran; los repetidos (sin distinguir mayúsculas) también, salvo con `duplicated` | `test/uai-input-chips.spec.tsx` |
+| Con `blurCreation`, salir del campo crea el chip con el texto escrito | `test/uai-input-chips.e2e.ts` |
+| `add('carla')` crea el chip `carla`; `clear()` elimina todos | `test/uai-input-chips.spec.tsx` |
+| El botón "Quitar ana" elimina el chip, emite `uaiChange` y `uaiChangeChips` y mueve el foco al campo | `test/uai-input-chips.e2e.ts` |
+| Backspace o Delete con el campo vacío elimina el último chip | `test/uai-input-chips.e2e.ts` |
+| En `disabled` o `readonly`, no hay botones de eliminar | `test/uai-input-chips.spec.tsx` |
+| Un chip largo termina con puntos suspensivos al ancho del campo; el valor completo permanece en `title` y en el nombre del botón | `test/uai-input-chips.spec.tsx` |
+
+### Límite
+
+| Regla | Prueba |
+| --- | --- |
+| Con `maxChipsLength`, al alcanzar el límite el campo de escritura desaparece y se emite `uaiExtendedQuantityInput` con `{ value: true }` | `test/uai-input-chips.e2e.ts` |
+| Con `counterLength`, el campo muestra el conteo `chips/máximo` | `test/uai-input-chips.spec.tsx` |
+
+</Localized>
+
 <Canvas of={UaiInputChipsStories.Limit} />
+
+<Localized locale="en">
+
+### Form and validation
+
+| Rule | Test |
+| --- | --- |
+| With `name` (or `inputName`), each chip is an entry: `FormData.getAll('emails')` is `['ana', 'bia']`; without chips, nothing is sent | `test/uai-input-chips.e2e.ts` |
+| Resetting the form restores the initial chips and clears validation | `test/uai-input-chips.e2e.ts` |
+| Inside a disabled `fieldset`, the field is disabled and chips are not submitted | `test/uai-input-chips.e2e.ts` |
+| With `type="email"`, non-email chips show error styling, the field displays `emailErrorMessage` (or the default localized text), and `isValid()` returns `false` | `test/uai-input-chips.e2e.ts` |
+| With `required` and no chips, the field shows `requiredErrorMessage` (or the default localized text) on blur or submit | `test/uai-input-chips.e2e.ts` |
+| Unknown `size` falls back to `medium` and unknown `language` to `pt_BR`, with a single warning; `height`, `maxHeight`, and `disableSubmit` warn once and have no effect | `test/uai-input-chips.spec.tsx` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Formulário e validação
 
@@ -82,9 +268,47 @@ As regras são cobertas por `src/components/uai-input-chips/test/uai-input-chips
 | Com `required` e sem chips, o campo mostra `requiredErrorMessage` (ou o texto padrão do idioma) ao sair do campo ou no envio | `test/uai-input-chips.e2e.ts` |
 | `size` desconhecido cai em `medium` e `language` desconhecido em `pt_BR`, com aviso único; `height`, `maxHeight` e `disableSubmit` avisam uma vez e não têm efeito | `test/uai-input-chips.spec.tsx` |
 
+</Localized>
+
+<Localized locale="es">
+
+### Formulario y validación
+
+| Regla | Prueba |
+| --- | --- |
+| Con `name` (o `inputName`), cada chip es una entrada: `FormData.getAll('emails')` es `['ana', 'bia']`; sin chips, no se envía nada | `test/uai-input-chips.e2e.ts` |
+| Restablecer el formulario vuelve a los chips iniciales y limpia la validación | `test/uai-input-chips.e2e.ts` |
+| Dentro de un `fieldset` deshabilitado, el campo queda deshabilitado y los chips no se envían | `test/uai-input-chips.e2e.ts` |
+| Con `type="email"`, los chips que no son correos muestran estilo de error, el campo muestra `emailErrorMessage` (o el texto predeterminado del idioma) e `isValid()` devuelve `false` | `test/uai-input-chips.e2e.ts` |
+| Con `required` y sin chips, el campo muestra `requiredErrorMessage` (o el texto predeterminado del idioma) al salir del campo o al enviar | `test/uai-input-chips.e2e.ts` |
+| Un `size` desconocido vuelve a `medium` y un `language` desconocido a `pt_BR`, con una sola advertencia; `height`, `maxHeight` y `disableSubmit` avisan una vez y no tienen efecto | `test/uai-input-chips.spec.tsx` |
+
+</Localized>
+
 <Canvas of={UaiInputChipsStories.Email} />
 
 <Canvas of={UaiInputChipsStories.Form} />
+
+<Localized locale="en">
+
+### Events and methods
+
+| React | Custom element | When | `detail` |
+| --- | --- | --- | --- |
+| `onUaiChange` / `onUaiChangeChips` | `uaiChange` / `uaiChangeChips` | A chip is created or removed | `{ data, value }`: the list and the last chip |
+| `onUaiInputChipsFocus` | `uaiInputChipsFocus` | The field receives focus | — |
+| `onUaiBlur` | `uaiBlur` | The field loses focus | The chip list |
+| `onUaiInputChipsInput` | `uaiInputChipsInput` | On each keystroke in the text input | Native `InputEvent` |
+| `onUaiExtendedQuantityInput` | `uaiExtendedQuantityInput` | The `maxChipsLength` limit is reached | `{ value: true }` |
+| `onUaiSubmit` | `uaiSubmit` | The field loses focus with chips | `{ value }`: the chip list |
+
+Covered by `test/uai-input-chips.spec.tsx` (payload and methods) and `test/uai-input-chips.e2e.ts` (keyboard and focus).
+
+Methods: `add(value)`, `get()`, `clear()`, `isValid()`, `setFocus()`, and `removeFocus()`. Slot `input-right` for content to the right of the field. Parts: `input-container`, `chips`, `chip`, `chip-remove`, `input`, and `input__message`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Eventos e métodos
 
@@ -101,7 +325,83 @@ Cobertos por `test/uai-input-chips.spec.tsx` (payload e métodos) e `test/uai-in
 
 Métodos: `add(value)`, `get()`, `clear()`, `isValid()`, `setFocus()` e `removeFocus()`. Slot `input-right` para um conteúdo à direita do campo. Parts: `input-container`, `chips`, `chip`, `chip-remove`, `input` e `input__message`.
 
+</Localized>
+
+<Localized locale="es">
+
+### Eventos y métodos
+
+| React | Custom element | Cuándo | `detail` |
+| --- | --- | --- | --- |
+| `onUaiChange` / `onUaiChangeChips` | `uaiChange` / `uaiChangeChips` | Se crea o elimina un chip | `{ data, value }`: la lista y el último chip |
+| `onUaiInputChipsFocus` | `uaiInputChipsFocus` | El campo recibe el foco | — |
+| `onUaiBlur` | `uaiBlur` | El campo pierde el foco | La lista de chips |
+| `onUaiInputChipsInput` | `uaiInputChipsInput` | Con cada tecla en el campo de escritura | `InputEvent` nativo |
+| `onUaiExtendedQuantityInput` | `uaiExtendedQuantityInput` | Se alcanza el límite de `maxChipsLength` | `{ value: true }` |
+| `onUaiSubmit` | `uaiSubmit` | El campo pierde el foco con chips | `{ value }`: la lista de chips |
+
+Cubiertos por `test/uai-input-chips.spec.tsx` (payload y métodos) y `test/uai-input-chips.e2e.ts` (teclado y foco).
+
+Métodos: `add(value)`, `get()`, `clear()`, `isValid()`, `setFocus()` y `removeFocus()`. Slot `input-right` para contenido a la derecha del campo. Parts: `input-container`, `chips`, `chip`, `chip-remove`, `input` e `input__message`.
+
+</Localized>
+
 <Canvas of={UaiInputChipsStories.Events} />
+
+<Localized locale="en">
+
+### Motion
+
+Field hover and focus, and remove-button hover, use `duration/fast` and `easing/standard`. With `prefers-reduced-motion: reduce`, everything happens without transition (`test/uai-input-chips.e2e.ts`).
+
+## Accessibility
+
+- The label is a `<label>` associated with the native input: clicking it focuses the field. There is no default label; without `label`, use `aria-label`. Without either, the component warns in the console.
+- Chips are rendered in a list (`role="list"` and `role="listitem"`), announced with the item count.
+- Each chip has a native remove `<button>` with the value in its name, per language: "Remover ana" (`pt_BR`), "Remove ana" (`en_US`), "Quitar ana" (`es_ES`). Truncated chips retain the full value in the name and in `title`.
+- Tab order is: remove buttons, in chip order, followed by the text input. After removing a chip, focus moves to the input. Backspace or Delete with an empty input removes the last chip without leaving the keyboard.
+- Messages are linked to the field via `aria-describedby`; error sets `aria-invalid` and displays an icon and text in addition to color. Chips with invalid emails show error border and text.
+- Focus appears on the field border (`:focus-within`) and on buttons (`:focus-visible`), using `border/ring`. In high-contrast mode, it becomes a system outline.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Size and shape | `control-height-short`, `control-height-medium` (minimum height), `radius-lg`, `border-width-default` |
+| Spacing | `spacing-xs` (padding), `spacing-2xs` (gap, label, and message) |
+| Rest and hover | `surface-paper`, `border-input`, `content-secondary` |
+| Focus | `border-ring`, `border-width-thick`, `opacity-focus-ring` |
+| Error and success | `feedback-error`, `feedback-success` |
+| Disabled | `surface-muted`, `border-default`, `content-disabled` |
+| Chip | `surface-muted`, `radius-full`, `spacing-3xs` and `spacing-xs` (padding), `spacing-2xs` (gap), `caption`, `content-secondary` |
+| Disabled and invalid chip | `border-width-default`, `border-input`; `feedback-error` with `type="email"` |
+| Remove button | `caption` semibold, `overlay-hover`, `border-ring` ring |
+| Counter | `caption`, `content-secondary` |
+| Motion | `duration-fast`, `easing-standard`; no transition with reduced motion |
+
+## Migration from `bds-input-chips`
+
+Props, values, and methods keep the same names as `BdsInputChips`. Differences:
+
+| `BdsInputChips` | `UaiInputChips` |
+| --- | --- |
+| `onBdsChange`, `onBdsChangeChips`, `onBdsInputChipsFocus`, `onBdsBlur`, `onBdsInputChipsInput`, `onBdsExtendedQuantityInput`, `onBdsSubmit` | `onUaiChange`, `onUaiChangeChips`, `onUaiInputChipsFocus`, `onUaiBlur`, `onUaiInputChipsInput`, `onUaiExtendedQuantityInput`, `onUaiSubmit`, with the same payload |
+| Long chip truncated at 20 characters, with tooltip | Full chip, with ellipsis only when it does not fit the field width; full value stays in `title` and in the button name |
+| `height` and `maxHeight` fix the height, with scrolling | Deprecated, no effect, with a single warning: the field grows starting from `size` |
+| `disableSubmit` | Deprecated, no effect (as in legacy), with a single warning |
+| Removal via clickable icon | Native `<button>` `"Remover <value>"`; `dtButtonClose` is placed on each button |
+| Field outside native `<form>` | Participates in the form: one entry per chip under `name`, reset, validation, and `fieldset` |
+| — | `size` (`short` \| `medium`), `name`, `required`, `readonly`, `language`, `emailErrorMessage`, `requiredErrorMessage`, `aria-label` |
+
+Parts `input-container`, `input`, and `input__message` remain; `chips`, `chip`, and `chip-remove` are new.
+
+## Design
+
+[UaiInputChips in Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2410-4540)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Movimento
 
@@ -151,3 +451,58 @@ Parts `input-container`, `input` e `input__message` continuam; `chips`, `chip` e
 ## Design
 
 [UaiInputChips no Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2410-4540)
+
+</Localized>
+
+<Localized locale="es">
+
+### Movimiento
+
+Hover y foco del campo y hover del botón de eliminar usan `duration/fast` y `easing/standard`. Con `prefers-reduced-motion: reduce`, todo ocurre sin transición (`test/uai-input-chips.e2e.ts`).
+
+## Accesibilidad
+
+- La etiqueta es un `<label>` asociado al input nativo: hacer clic en ella enfoca el campo. No hay etiqueta predeterminada; sin `label`, use `aria-label`. Sin ambos, el componente avisa en la consola.
+- Los chips se muestran en una lista (`role="list"` y `role="listitem"`), anunciada con la cantidad de elementos.
+- Cada chip tiene un `<button>` nativo de eliminar con el valor en el nombre, según el idioma: "Remover ana" (`pt_BR`), "Remove ana" (`en_US`), "Quitar ana" (`es_ES`). Los chips truncados mantienen el valor completo en el nombre y en `title`.
+- El orden de Tab es: botones de eliminar, en el orden de los chips, y el campo de escritura. Después de eliminar, el foco pasa al campo. Backspace o Delete con el campo vacío eliminan el último chip sin salir del teclado.
+- Los mensajes se vinculan al campo mediante `aria-describedby`; el error define `aria-invalid` y muestra icono y texto además del color. Los chips con correo inválido tienen borde y texto de error.
+- El foco aparece en el contorno del campo (`:focus-within`) y en los botones (`:focus-visible`), con `border/ring`. En modo de alto contraste, se convierte en un contorno del sistema.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Tamaño y forma | `control-height-short`, `control-height-medium` (altura mínima), `radius-lg`, `border-width-default` |
+| Espacios | `spacing-xs` (padding), `spacing-2xs` (gap, etiqueta y mensaje) |
+| Reposo y hover | `surface-paper`, `border-input`, `content-secondary` |
+| Foco | `border-ring`, `border-width-thick`, `opacity-focus-ring` |
+| Error y éxito | `feedback-error`, `feedback-success` |
+| Deshabilitado | `surface-muted`, `border-default`, `content-disabled` |
+| Chip | `surface-muted`, `radius-full`, `spacing-3xs` y `spacing-xs` (padding), `spacing-2xs` (gap), `caption`, `content-secondary` |
+| Chip deshabilitado e inválido | `border-width-default`, `border-input`; `feedback-error` con `type="email"` |
+| Botón de eliminar | `caption` semibold, `overlay-hover`, anillo `border-ring` |
+| Contador | `caption`, `content-secondary` |
+| Movimiento | `duration-fast`, `easing-standard`; sin transición con movimiento reducido |
+
+## Migración desde `bds-input-chips`
+
+Props, valores y métodos mantienen los mismos nombres que `BdsInputChips`. Diferencias:
+
+| `BdsInputChips` | `UaiInputChips` |
+| --- | --- |
+| `onBdsChange`, `onBdsChangeChips`, `onBdsInputChipsFocus`, `onBdsBlur`, `onBdsInputChipsInput`, `onBdsExtendedQuantityInput`, `onBdsSubmit` | `onUaiChange`, `onUaiChangeChips`, `onUaiInputChipsFocus`, `onUaiBlur`, `onUaiInputChipsInput`, `onUaiExtendedQuantityInput`, `onUaiSubmit`, con el mismo payload |
+| Chip largo cortado en 20 caracteres, con tooltip | Chip completo, con puntos suspensivos solo cuando no cabe en el ancho del campo; el valor completo queda en `title` y en el nombre del botón |
+| `height` y `maxHeight` fijan la altura, con desplazamiento | Deprecated, sin efecto y con advertencia única: el campo crece a partir de `size` |
+| `disableSubmit` | Deprecated, sin efecto (como en el legado) y con advertencia única |
+| Eliminación por icono clicable | `<button>` nativo `"Quitar <valor>"`; `dtButtonClose` va en cada botón |
+| Campo fuera del `<form>` nativo | Participa en el formulario: una entrada por chip bajo `name`, reset, validación y `fieldset` |
+| — | `size` (`short` \| `medium`), `name`, `required`, `readonly`, `language`, `emailErrorMessage`, `requiredErrorMessage`, `aria-label` |
+
+Los parts `input-container`, `input` e `input__message` continúan; `chips`, `chip` y `chip-remove` son nuevos.
+
+## Diseño
+
+[UaiInputChips en Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2410-4540)
+
+</Localized>

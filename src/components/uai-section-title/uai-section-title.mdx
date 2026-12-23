@@ -1,13 +1,34 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiSectionTitleStories from './uai-section-title.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Section Title
 
+<Localized locale="en">
+
+## Overview
+
+Semantic header for opening content blocks and analytical panels below `UaiPageHeader`. Combines a heading in `heading/md` (`semibold`), an optional description in `body/base` (`regular`), and a `slot="actions"` area aligned to the trailing end.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Visão geral
 
 Cabeçalho semântico para abrir blocos de conteúdo e painéis analíticos abaixo do `UaiPageHeader`. Combina título em `heading/md` (`semibold`), descrição opcional em `body/base` (`regular`) e área `slot="actions"` alinhada à extremidade final.
+
+</Localized>
+
+<Localized locale="es">
+
+## Visión general
+
+Encabezado semántico para abrir bloques de contenido y paneles analíticos debajo de `UaiPageHeader`. Combina un título en `heading/md` (`semibold`), una descripción opcional en `body/base` (`regular`) y un área `slot="actions"` alineada al extremo final.
+
+</Localized>
 
 ```jsx
 import { UaiButton, UaiSectionTitle, UaiThemeProvider } from 'blip-ds-react/dist/components';
@@ -26,20 +47,84 @@ import { UaiButton, UaiSectionTitle, UaiThemeProvider } from 'blip-ds-react/dist
 <Canvas of={UaiSectionTitleStories.Playground} />
 <Controls of={UaiSectionTitleStories.Playground} />
 
+<Localized locale="en">
+
+## Without description
+
+When `description` is empty or omitted, the secondary paragraph is not rendered in the DOM.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Sem descrição
 
 Quando `description` está vazio ou omitido, o parágrafo secundário não é renderizado no DOM.
 
+</Localized>
+
+<Localized locale="es">
+
+## Sin descripción
+
+Cuando `description` está vacío o se omite, el párrafo secundario no se renderiza en el DOM.
+
+</Localized>
+
 <Canvas of={UaiSectionTitleStories.WithoutDescription} />
+
+<Localized locale="en">
+
+## With contextual actions
+
+Use `slot="actions"` to place secondary section actions at the end of the row without overlapping the title.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Com ações contextuais
 
 Use `slot="actions"` para posicionar ações secundárias da seção ao final da linha sem sobrepor o título.
 
+</Localized>
+
+<Localized locale="es">
+
+## Con acciones contextuales
+
+Usa `slot="actions"` para posicionar acciones secundarias de la sección al final de la fila sin superponer el título.
+
+</Localized>
+
 <Canvas of={UaiSectionTitleStories.WithActions} />
+
+<Localized locale="en">
+
+## Accessibility and tokens
+
+- Uses `<h2>` by default (`headingTag="h2" | "h3" | "h4"`), reserving `<h1>` exclusively for the main page title.
+- Fixed Figma padding: `spacing/xs` (vertical) and `spacing/md` (horizontal).
+- Typography: `heading-md` + `font-weight-semibold` + `content-primary` for the heading; `body-base` + `font-weight-regular` + `content-secondary` for the description.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade e tokens
 
 - Usa `<h2>` por padrão (`headingTag="h2" | "h3" | "h4"`), preservando `<h1>` exclusivamente para o título principal da página.
 - Padding fixo do Figma: `spacing/xs` (vertical) e `spacing/md` (horizontal).
 - Tipografia: `heading-md` + `font-weight-semibold` + `content-primary` no título; `body-base` + `font-weight-regular` + `content-secondary` na descrição.
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad y tokens
+
+- Usa `<h2>` por defecto (`headingTag="h2" | "h3" | "h4"`), reservando `<h1>` exclusivamente para el título principal de la página.
+- Padding fijo de Figma: `spacing/xs` (vertical) y `spacing/md` (horizontal).
+- Tipografía: `heading-md` + `font-weight-semibold` + `content-primary` en el título; `body-base` + `font-weight-regular` + `content-secondary` en la descripción.
+
+</Localized>

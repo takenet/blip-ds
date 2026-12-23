@@ -12,8 +12,24 @@ import {
   Source,
 } from '@storybook/addon-docs/blocks';
 import * as BreadcrumbStories from './breadcrumb.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 # Breadcrumb
+
+<Localized locale="en">
+
+> **Deprecated:** use `uai-breadcrumb` for new projects. The legacy component remains available with no behavior changes. The `breadcrumbItemClick` event mentioned below is not emitted by the legacy implementation; `uai-breadcrumb` provides `uaiBreadcrumbItemClick`.
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=20578-15237&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+## Structure
+
+Breadcrumbs provide a navigation aid to help users understand their location within a website or application hierarchy and easily move up to higher levels of that hierarchy.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Deprecated:** use `uai-breadcrumb` para novos projetos. O legado continua disponível, sem alteração de comportamento. O evento `breadcrumbItemClick` citado abaixo não é emitido pela implementação legada; `uai-breadcrumb` oferece `uaiBreadcrumbItemClick`.
 
@@ -24,21 +40,86 @@ import * as BreadcrumbStories from './breadcrumb.stories';
 
 Os breadcrumbs fornecem uma ajuda de navegação para ajudar os usuários a entenderem sua localização dentro da hierarquia de um site ou aplicativo e se moverem facilmente para níveis superiores dessa hierarquia.
 
+</Localized>
+
+<Localized locale="es">
+
+> **Deprecated:** usa `uai-breadcrumb` para nuevos proyectos. El componente legado sigue disponible sin cambios de comportamiento. El evento `breadcrumbItemClick` mencionado abajo no es emitido por la implementación legada; `uai-breadcrumb` ofrece `uaiBreadcrumbItemClick`.
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=20578-15237&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+## Estructura
+
+Los breadcrumbs proporcionan una ayuda de navegación para que los usuarios comprendan su ubicación dentro de la jerarquía de un sitio web o aplicación y puedan moverse fácilmente a niveles superiores de esa jerarquía.
+
+</Localized>
+
 <Canvas of={BreadcrumbStories.Properties} />
 
 <Meta isTemplate />
 
 <br></br>
+
+<Localized locale="en">
+
+## Properties
+
+The following properties are available for the Breadcrumb component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Propriedades
 
 As seguintes propriedades estão disponíveis para o componente Breadcrumb.
 
+</Localized>
+
+<Localized locale="es">
+
+## Propiedades
+
+Las siguientes propiedades están disponibles para el componente Breadcrumb.
+
+</Localized>
+
 <Controls />
 
 <br></br>
+
+<Localized locale="en">
+
+## Events
+
+Some examples of Breadcrumb events.
+
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>breadcrumbItemClick</td>
+      <td>Event emitted when a breadcrumb item is clicked.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de eventos do Breadcrumb.
+
 <table>
   <thead>
     <tr>
@@ -56,9 +137,53 @@ Alguns exemplos de eventos do Breadcrumb.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos de Breadcrumb.
+
+<table>
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>breadcrumbItemClick</td>
+      <td>Evento emitido cuando se hace clic en un elemento del breadcrumb.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <Source of={BreadcrumbStories.Events} />
 
 <br></br>
+
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={BreadcrumbStories.FrameworkReact} />

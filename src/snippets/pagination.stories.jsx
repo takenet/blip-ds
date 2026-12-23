@@ -18,334 +18,230 @@ import {
   BdsList,
   BdsListItem,
 } from '../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../.storybook/Localization';
 
 export default {
   title: 'BDS Snippets/Pagination',
 };
 
-export const TableWithPagination = () => {
-  const data = [
-    {
-      id: 1,
-      produto: 'Celular',
-      valor: '1500,00',
-      disponibilidade: 'disponível',
-      marca: 'Samsung',
-      estoque: 10,
-      categoria: 'Eletrônicos',
-    },
-    {
-      id: 2,
-      produto: 'Notebook',
-      valor: '4000,00',
-      disponibilidade: 'indisponível',
-      marca: 'Dell',
-      estoque: 5,
-      categoria: 'Computadores',
-    },
-    {
-      id: 3,
-      produto: 'Livros',
-      valor: '60,00',
-      disponibilidade: 'disponível',
-      marca: 'Penguin',
-      estoque: 20,
-      categoria: 'Livros',
-    },
-    {
-      id: 4,
-      produto: 'Tablet',
-      valor: '1200,00',
-      disponibilidade: 'disponível',
-      marca: 'Apple',
-      estoque: 15,
-      categoria: 'Eletrônicos',
-    },
-    {
-      id: 5,
-      produto: 'Headphones',
-      valor: '350,00',
-      disponibilidade: 'indisponível',
-      marca: 'Sony',
-      estoque: 8,
-      categoria: 'Acessórios',
-    },
-    {
-      id: 6,
-      produto: 'Monitor',
-      valor: '800,00',
-      disponibilidade: 'disponível',
-      marca: 'LG',
-      estoque: 12,
-      categoria: 'Computadores',
-    },
-    {
-      id: 7,
-      produto: 'Câmera',
-      valor: '2500,00',
-      disponibilidade: 'disponível',
-      marca: 'Canon',
-      estoque: 7,
-      categoria: 'Eletrônicos',
-    },
-    {
-      id: 8,
-      produto: 'Teclado',
-      valor: '150,00',
-      disponibilidade: 'disponível',
-      marca: 'Microsoft',
-      estoque: 25,
-      categoria: 'Acessórios',
-    },
-    {
-      id: 9,
-      produto: 'Mouse',
-      valor: '80,00',
-      disponibilidade: 'disponível',
-      marca: 'Logitech',
-      estoque: 30,
-      categoria: 'Acessórios',
-    },
-    {
-      id: 10,
-      produto: 'Impressora',
-      valor: '600,00',
-      disponibilidade: 'indisponível',
-      marca: 'HP',
-      estoque: 4,
-      categoria: 'Computadores',
-    },
-    {
-      id: 11,
-      produto: 'Micro-ondas',
-      valor: '400,00',
-      disponibilidade: 'disponível',
-      marca: 'Electrolux',
-      estoque: 14,
-      categoria: 'Eletrodomésticos',
-    },
-    {
-      id: 12,
-      produto: 'Geladeira',
-      valor: '2000,00',
-      disponibilidade: 'disponível',
-      marca: 'Brastemp',
-      estoque: 6,
-      categoria: 'Eletrodomésticos',
-    },
-    {
-      id: 13,
-      produto: 'Fogão',
-      valor: '900,00',
-      disponibilidade: 'disponível',
-      marca: 'Consul',
-      estoque: 9,
-      categoria: 'Eletrodomésticos',
-    },
-    {
-      id: 14,
-      produto: 'Aspirador de pó',
-      valor: '350,00',
-      disponibilidade: 'disponível',
-      marca: 'Philips',
-      estoque: 11,
-      categoria: 'Eletrodomésticos',
-    },
-    {
-      id: 15,
-      produto: 'Batedeira',
-      valor: '200,00',
-      disponibilidade: 'indisponível',
-      marca: 'Mondial',
-      estoque: 3,
-      categoria: 'Eletrodomésticos',
-    },
-    {
-      id: 16,
-      produto: 'Fritadeira',
-      valor: '300,00',
-      disponibilidade: 'disponível',
-      marca: 'Arno',
-      estoque: 13,
-      categoria: 'Eletrodomésticos',
-    },
-    {
-      id: 17,
-      produto: 'Cafeteira',
-      valor: '120,00',
-      disponibilidade: 'disponível',
-      marca: 'Nespresso',
-      estoque: 18,
-      categoria: 'Eletrodomésticos',
-    },
-    {
-      id: 18,
-      produto: 'Sandwich Maker',
-      valor: '100,00',
-      disponibilidade: 'indisponível',
-      marca: 'Black+Decker',
-      estoque: 6,
-      categoria: 'Eletrodomésticos',
-    },
-    {
-      id: 19,
-      produto: 'Torradeira',
-      valor: '80,00',
-      disponibilidade: 'disponível',
-      marca: 'Cadence',
-      estoque: 20,
-      categoria: 'Eletrodomésticos',
-    },
-    {
-      id: 20,
-      produto: 'Liquidificador',
-      valor: '180,00',
-      disponibilidade: 'disponível',
-      marca: 'Arno',
-      estoque: 15,
-      categoria: 'Eletrodomésticos',
-    },
-    {
-      id: 21,
-      produto: 'Máquina de costura',
-      valor: '700,00',
-      disponibilidade: 'disponível',
-      marca: 'Singer',
-      estoque: 8,
-      categoria: 'Eletrodomésticos',
-    },
-    {
-      id: 22,
-      produto: 'Escova de cabelo',
-      valor: '60,00',
-      disponibilidade: 'disponível',
-      marca: 'Philips',
-      estoque: 22,
-      categoria: 'Beleza',
-    },
-    {
-      id: 23,
-      produto: 'Secador de cabelo',
-      valor: '150,00',
-      disponibilidade: 'disponível',
-      marca: 'Taiff',
-      estoque: 12,
-      categoria: 'Beleza',
-    },
-    {
-      id: 24,
-      produto: 'Chapinha',
-      valor: '100,00',
-      disponibilidade: 'disponível',
-      marca: 'Gama',
-      estoque: 16,
-      categoria: 'Beleza',
-    },
-    {
-      id: 25,
-      produto: 'Kit de maquiagem',
-      valor: '250,00',
-      disponibilidade: 'disponível',
-      marca: 'Maybelline',
-      estoque: 10,
-      categoria: 'Beleza',
-    },
-    {
-      id: 26,
-      produto: 'Perfume',
-      valor: '180,00',
-      disponibilidade: 'indisponível',
-      marca: 'Dior',
-      estoque: 5,
-      categoria: 'Beleza',
-    },
-    {
-      id: 27,
-      produto: 'Creme para o rosto',
-      valor: '80,00',
-      disponibilidade: 'disponível',
-      marca: "L'Oréal",
-      estoque: 25,
-      categoria: 'Beleza',
-    },
-    {
-      id: 28,
-      produto: 'Desodorante',
-      valor: '30,00',
-      disponibilidade: 'disponível',
-      marca: 'Nivea',
-      estoque: 40,
-      categoria: 'Beleza',
-    },
-    {
-      id: 29,
-      produto: 'Shampoo',
-      valor: '50,00',
-      disponibilidade: 'disponível',
-      marca: 'Pantene',
-      estoque: 30,
-      categoria: 'Beleza',
-    },
-    {
-      id: 30,
-      produto: 'Condicionador',
-      valor: '50,00',
-      disponibilidade: 'disponível',
-      marca: 'Elseve',
-      estoque: 28,
-      categoria: 'Beleza',
-    },
-    {
-      id: 31,
-      produto: 'Sabonete',
-      valor: '20,00',
-      disponibilidade: 'disponível',
-      marca: 'Dove',
-      estoque: 50,
-      categoria: 'Beleza',
-    },
-    {
-      id: 32,
-      produto: 'Creme para as mãos',
-      valor: '35,00',
-      disponibilidade: 'disponível',
-      marca: 'Avon',
-      estoque: 20,
-      categoria: 'Beleza',
-    },
-    {
-      id: 33,
-      produto: 'Base',
-      valor: '120,00',
-      disponibilidade: 'disponível',
-      marca: 'MAC',
-      estoque: 18,
-      categoria: 'Beleza',
-    },
-    {
-      id: 34,
-      produto: 'Corretivo',
-      valor: '90,00',
-      disponibilidade: 'disponível',
-      marca: 'Clinique',
-      estoque: 22,
-      categoria: 'Beleza',
-    },
-  ];
+const COPY = {
+  en: {
+    colId: 'Id',
+    colProducts: 'Products',
+    colPrice: 'Price',
+    colBrand: 'Brand',
+    colStock: 'Stock',
+    colCategory: 'Category',
+    colAvailability: 'Availability',
+    available: 'available',
+    unavailable: 'unavailable',
+    catElectronics: 'Electronics',
+    catComputers: 'Computers',
+    catBooks: 'Books',
+    catAccessories: 'Accessories',
+    catAppliances: 'Appliances',
+    catBeauty: 'Beauty',
+    prodPhone: 'Smartphone',
+    prodLaptop: 'Laptop',
+    prodBooks: 'Books',
+    prodTablet: 'Tablet',
+    prodHeadphones: 'Headphones',
+    prodMonitor: 'Monitor',
+    prodCamera: 'Camera',
+    prodKeyboard: 'Keyboard',
+    prodMouse: 'Mouse',
+    prodPrinter: 'Printer',
+    prodMicrowave: 'Microwave',
+    prodFridge: 'Refrigerator',
+    prodStove: 'Stove',
+    prodVacuum: 'Vacuum Cleaner',
+    prodMixer: 'Mixer',
+    prodFryer: 'Air Fryer',
+    prodCoffeeMaker: 'Coffee Maker',
+    prodSandwichMaker: 'Sandwich Maker',
+    prodToaster: 'Toaster',
+    prodBlender: 'Blender',
+    prodSewingMachine: 'Sewing Machine',
+    prodHairBrush: 'Hair Brush',
+    prodHairDryer: 'Hair Dryer',
+    prodFlatIron: 'Hair Straightener',
+    prodMakeupKit: 'Makeup Kit',
+    prodPerfume: 'Perfume',
+    prodFaceCream: 'Face Cream',
+    prodDeodorant: 'Deodorant',
+    prodShampoo: 'Shampoo',
+    prodConditioner: 'Conditioner',
+    prodSoap: 'Soap',
+    prodHandCream: 'Hand Cream',
+    prodFoundation: 'Foundation',
+    prodConcealer: 'Concealer',
+  },
+  'pt-BR': {
+    colId: 'Id',
+    colProducts: 'Produtos',
+    colPrice: 'Valor',
+    colBrand: 'Marca',
+    colStock: 'Estoque',
+    colCategory: 'Categoria',
+    colAvailability: 'Disponibilidade',
+    available: 'disponível',
+    unavailable: 'indisponível',
+    catElectronics: 'Eletrônicos',
+    catComputers: 'Computadores',
+    catBooks: 'Livros',
+    catAccessories: 'Acessórios',
+    catAppliances: 'Eletrodomésticos',
+    catBeauty: 'Beleza',
+    prodPhone: 'Celular',
+    prodLaptop: 'Notebook',
+    prodBooks: 'Livros',
+    prodTablet: 'Tablet',
+    prodHeadphones: 'Headphones',
+    prodMonitor: 'Monitor',
+    prodCamera: 'Câmera',
+    prodKeyboard: 'Teclado',
+    prodMouse: 'Mouse',
+    prodPrinter: 'Impressora',
+    prodMicrowave: 'Micro-ondas',
+    prodFridge: 'Geladeira',
+    prodStove: 'Fogão',
+    prodVacuum: 'Aspirador de pó',
+    prodMixer: 'Batedeira',
+    prodFryer: 'Fritadeira',
+    prodCoffeeMaker: 'Cafeteira',
+    prodSandwichMaker: 'Sanduicheira',
+    prodToaster: 'Torradeira',
+    prodBlender: 'Liquidificador',
+    prodSewingMachine: 'Máquina de costura',
+    prodHairBrush: 'Escova de cabelo',
+    prodHairDryer: 'Secador de cabelo',
+    prodFlatIron: 'Chapinha',
+    prodMakeupKit: 'Kit de maquiagem',
+    prodPerfume: 'Perfume',
+    prodFaceCream: 'Creme para o rosto',
+    prodDeodorant: 'Desodorante',
+    prodShampoo: 'Shampoo',
+    prodConditioner: 'Condicionador',
+    prodSoap: 'Sabonete',
+    prodHandCream: 'Creme para as mãos',
+    prodFoundation: 'Base',
+    prodConcealer: 'Corretivo',
+  },
+  es: {
+    colId: 'Id',
+    colProducts: 'Productos',
+    colPrice: 'Precio',
+    colBrand: 'Marca',
+    colStock: 'Inventario',
+    colCategory: 'Categoría',
+    colAvailability: 'Disponibilidad',
+    available: 'disponible',
+    unavailable: 'no disponible',
+    catElectronics: 'Electrónica',
+    catComputers: 'Computadoras',
+    catBooks: 'Libros',
+    catAccessories: 'Accesorios',
+    catAppliances: 'Electrodomésticos',
+    catBeauty: 'Belleza',
+    prodPhone: 'Teléfono móvil',
+    prodLaptop: 'Portátil',
+    prodBooks: 'Libros',
+    prodTablet: 'Tableta',
+    prodHeadphones: 'Auriculares',
+    prodMonitor: 'Monitor',
+    prodCamera: 'Cámara',
+    prodKeyboard: 'Teclado',
+    prodMouse: 'Ratón',
+    prodPrinter: 'Impresora',
+    prodMicrowave: 'Microondas',
+    prodFridge: 'Refrigerador',
+    prodStove: 'Estufa',
+    prodVacuum: 'Aspiradora',
+    prodMixer: 'Batidora',
+    prodFryer: 'Freidora',
+    prodCoffeeMaker: 'Cafetera',
+    prodSandwichMaker: 'Sandwichera',
+    prodToaster: 'Tostadora',
+    prodBlender: 'Licuadora',
+    prodSewingMachine: 'Máquina de coser',
+    prodHairBrush: 'Cepillo de cabello',
+    prodHairDryer: 'Secador de cabello',
+    prodFlatIron: 'Plancha de cabello',
+    prodMakeupKit: 'Kit de maquillaje',
+    prodPerfume: 'Perfume',
+    prodFaceCream: 'Crema facial',
+    prodDeodorant: 'Desodorante',
+    prodShampoo: 'Champú',
+    prodConditioner: 'Acondicionador',
+    prodSoap: 'Jabón',
+    prodHandCream: 'Crema para manos',
+    prodFoundation: 'Base de maquillaje',
+    prodConcealer: 'Corrector',
+  },
+};
 
-  const heading = ['Id', 'Produtos', 'Valor', 'Marca', 'Estoque', 'Categoria', 'Disponibilidade'];
+const PRODUCT_ROWS = [
+  { id: 1, prodKey: 'prodPhone', valor: '1500,00', available: true, marca: 'Samsung', estoque: 10, catKey: 'catElectronics' },
+  { id: 2, prodKey: 'prodLaptop', valor: '4000,00', available: false, marca: 'Dell', estoque: 5, catKey: 'catComputers' },
+  { id: 3, prodKey: 'prodBooks', valor: '60,00', available: true, marca: 'Penguin', estoque: 20, catKey: 'catBooks' },
+  { id: 4, prodKey: 'prodTablet', valor: '1200,00', available: true, marca: 'Apple', estoque: 15, catKey: 'catElectronics' },
+  { id: 5, prodKey: 'prodHeadphones', valor: '350,00', available: false, marca: 'Sony', estoque: 8, catKey: 'catAccessories' },
+  { id: 6, prodKey: 'prodMonitor', valor: '800,00', available: true, marca: 'LG', estoque: 12, catKey: 'catComputers' },
+  { id: 7, prodKey: 'prodCamera', valor: '2500,00', available: true, marca: 'Canon', estoque: 7, catKey: 'catElectronics' },
+  { id: 8, prodKey: 'prodKeyboard', valor: '150,00', available: true, marca: 'Microsoft', estoque: 25, catKey: 'catAccessories' },
+  { id: 9, prodKey: 'prodMouse', valor: '80,00', available: true, marca: 'Logitech', estoque: 30, catKey: 'catAccessories' },
+  { id: 10, prodKey: 'prodPrinter', valor: '600,00', available: false, marca: 'HP', estoque: 4, catKey: 'catComputers' },
+  { id: 11, prodKey: 'prodMicrowave', valor: '400,00', available: true, marca: 'Electrolux', estoque: 14, catKey: 'catAppliances' },
+  { id: 12, prodKey: 'prodFridge', valor: '2000,00', available: true, marca: 'Brastemp', estoque: 6, catKey: 'catAppliances' },
+  { id: 13, prodKey: 'prodStove', valor: '900,00', available: true, marca: 'Consul', estoque: 9, catKey: 'catAppliances' },
+  { id: 14, prodKey: 'prodVacuum', valor: '350,00', available: true, marca: 'Philips', estoque: 11, catKey: 'catAppliances' },
+  { id: 15, prodKey: 'prodMixer', valor: '200,00', available: false, marca: 'Mondial', estoque: 3, catKey: 'catAppliances' },
+  { id: 16, prodKey: 'prodFryer', valor: '300,00', available: true, marca: 'Arno', estoque: 13, catKey: 'catAppliances' },
+  { id: 17, prodKey: 'prodCoffeeMaker', valor: '120,00', available: true, marca: 'Nespresso', estoque: 18, catKey: 'catAppliances' },
+  { id: 18, prodKey: 'prodSandwichMaker', valor: '100,00', available: false, marca: 'Black+Decker', estoque: 6, catKey: 'catAppliances' },
+  { id: 19, prodKey: 'prodToaster', valor: '80,00', available: true, marca: 'Cadence', estoque: 20, catKey: 'catAppliances' },
+  { id: 20, prodKey: 'prodBlender', valor: '180,00', available: true, marca: 'Arno', estoque: 15, catKey: 'catAppliances' },
+  { id: 21, prodKey: 'prodSewingMachine', valor: '700,00', available: true, marca: 'Singer', estoque: 8, catKey: 'catAppliances' },
+  { id: 22, prodKey: 'prodHairBrush', valor: '60,00', available: true, marca: 'Philips', estoque: 22, catKey: 'catBeauty' },
+  { id: 23, prodKey: 'prodHairDryer', valor: '150,00', available: true, marca: 'Taiff', estoque: 12, catKey: 'catBeauty' },
+  { id: 24, prodKey: 'prodFlatIron', valor: '100,00', available: true, marca: 'Gama', estoque: 16, catKey: 'catBeauty' },
+  { id: 25, prodKey: 'prodMakeupKit', valor: '250,00', available: true, marca: 'Maybelline', estoque: 10, catKey: 'catBeauty' },
+  { id: 26, prodKey: 'prodPerfume', valor: '180,00', available: false, marca: 'Dior', estoque: 5, catKey: 'catBeauty' },
+  { id: 27, prodKey: 'prodFaceCream', valor: '80,00', available: true, marca: "L'Oréal", estoque: 25, catKey: 'catBeauty' },
+  { id: 28, prodKey: 'prodDeodorant', valor: '30,00', available: true, marca: 'Nivea', estoque: 40, catKey: 'catBeauty' },
+  { id: 29, prodKey: 'prodShampoo', valor: '50,00', available: true, marca: 'Pantene', estoque: 30, catKey: 'catBeauty' },
+  { id: 30, prodKey: 'prodConditioner', valor: '50,00', available: true, marca: 'Elseve', estoque: 28, catKey: 'catBeauty' },
+  { id: 31, prodKey: 'prodSoap', valor: '20,00', available: true, marca: 'Dove', estoque: 50, catKey: 'catBeauty' },
+  { id: 32, prodKey: 'prodHandCream', valor: '35,00', available: true, marca: 'Avon', estoque: 20, catKey: 'catBeauty' },
+  { id: 33, prodKey: 'prodFoundation', valor: '120,00', available: true, marca: 'MAC', estoque: 18, catKey: 'catBeauty' },
+  { id: 34, prodKey: 'prodConcealer', valor: '90,00', available: true, marca: 'Clinique', estoque: 22, catKey: 'catBeauty' },
+];
+
+export const TableWithPagination = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
+  const heading = [
+    t('colId'),
+    t('colProducts'),
+    t('colPrice'),
+    t('colBrand'),
+    t('colStock'),
+    t('colCategory'),
+    t('colAvailability'),
+  ];
 
   const numberPerPage = [5, 10, 20];
 
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(numberPerPage[0]);
 
-  const [paginatedData, setPaginatedData] = useState(data);
+  const [paginatedData, setPaginatedData] = useState(PRODUCT_ROWS);
 
   useEffect(() => {
     const startIndex = (currentPage - 1) * itemsPerPage;
     const endIndex = startIndex + itemsPerPage;
-    setPaginatedData(data.slice(startIndex, endIndex));
+    setPaginatedData(PRODUCT_ROWS.slice(startIndex, endIndex));
   }, [currentPage, itemsPerPage]);
 
   const handlePaginationChange = (event) => {
@@ -374,7 +270,7 @@ export const TableWithPagination = () => {
                 <BdsTypo variant="fs-14">{row.id}</BdsTypo>
               </BdsTableCell>
               <BdsTableCell>
-                <BdsTypo variant="fs-14">{row.produto}</BdsTypo>
+                <BdsTypo variant="fs-14">{t(row.prodKey)}</BdsTypo>
               </BdsTableCell>
               <BdsTableCell>
                 <BdsTypo variant="fs-14">{row.valor}</BdsTypo>
@@ -386,16 +282,16 @@ export const TableWithPagination = () => {
                 <BdsTypo variant="fs-14">{row.estoque}</BdsTypo>
               </BdsTableCell>
               <BdsTableCell>
-                <BdsTypo variant="fs-14">{row.categoria}</BdsTypo>
+                <BdsTypo variant="fs-14">{t(row.catKey)}</BdsTypo>
               </BdsTableCell>
               <BdsTableCell>
-                {row.disponibilidade === 'disponível' ? (
-                  <BdsChipTag key={row.index} color="success">
-                    {row.disponibilidade}
+                {row.available ? (
+                  <BdsChipTag key={row.id} color="success">
+                    {t('available')}
                   </BdsChipTag>
                 ) : (
-                  <BdsChipTag key={row.index} color="danger">
-                    {row.disponibilidade}
+                  <BdsChipTag key={row.id} color="danger">
+                    {t('unavailable')}
                   </BdsChipTag>
                 )}
               </BdsTableCell>
@@ -404,7 +300,7 @@ export const TableWithPagination = () => {
         </BdsTableBody>
       </BdsTable>
       <BdsPagination
-        numberItems={data.length}
+        numberItems={PRODUCT_ROWS.length}
         itemsPage={numberPerPage}
         startedPage={1}
         pageCounter={true}
@@ -416,54 +312,20 @@ export const TableWithPagination = () => {
 };
 
 export const CardsWithPagination = () => {
-  const data = [
-    { title: 'Celular', subtitle: 'Samsung', text: 'R$1500,00', disponibilidade: 'disponível' },
-    { title: 'Notebook', subtitle: 'Dell', text: 'R$4000,00', disponibilidade: 'indisponível' },
-    { title: 'Livros', subtitle: 'Penguin', text: 'R$60,00', disponibilidade: 'disponível' },
-    { title: 'Tablet', subtitle: 'Apple', text: 'R$1200,00', disponibilidade: 'disponível' },
-    { title: 'Headphones', subtitle: 'Sony', text: 'R$350,00', disponibilidade: 'indisponível' },
-    { title: 'Monitor', subtitle: 'LG', text: 'R$800,00', disponibilidade: 'disponível' },
-    { title: 'Câmera', subtitle: 'Canon', text: 'R$2500,00', disponibilidade: 'disponível' },
-    { title: 'Teclado', subtitle: 'Microsoft', text: 'R$150,00', disponibilidade: 'disponível' },
-    { title: 'Mouse', subtitle: 'Logitech', text: 'R$80,00', disponibilidade: 'disponível' },
-    { title: 'Impressora', subtitle: 'HP', text: 'R$600,00', disponibilidade: 'indisponível' },
-    { title: 'Micro-ondas', subtitle: 'Electrolux', text: 'R$400,00', disponibilidade: 'disponível' },
-    { title: 'Geladeira', subtitle: 'Brastemp', text: 'R$2000,00', disponibilidade: 'disponível' },
-    { title: 'Fogão', subtitle: 'Consul', text: 'R$900,00', disponibilidade: 'disponível' },
-    { title: 'Aspirador de pó', subtitle: 'Philips', text: 'R$350,00', disponibilidade: 'disponível' },
-    { title: 'Batedeira', subtitle: 'Mondial', text: 'R$200,00', disponibilidade: 'indisponível' },
-    { title: 'Fritadeira', subtitle: 'Arno', text: 'R$300,00', disponibilidade: 'disponível' },
-    { title: 'Cafeteira', subtitle: 'Nespresso', text: 'R$120,00', disponibilidade: 'disponível' },
-    { title: 'Sandwich Maker', subtitle: 'Black+Decker', text: 'R$100,00', disponibilidade: 'indisponível' },
-    { title: 'Torradeira', subtitle: 'Cadence', text: 'R$80,00', disponibilidade: 'disponível' },
-    { title: 'Liquidificador', subtitle: 'Arno', text: 'R$180,00', disponibilidade: 'disponível' },
-    { title: 'Máquina de costura', subtitle: 'Singer', text: 'R$700,00', disponibilidade: 'disponível' },
-    { title: 'Escova de cabelo', subtitle: 'Philips', text: 'R$60,00', disponibilidade: 'disponível' },
-    { title: 'Secador de cabelo', subtitle: 'Taiff', text: 'R$150,00', disponibilidade: 'disponível' },
-    { title: 'Chapinha', subtitle: 'Gama', text: 'R$100,00', disponibilidade: 'disponível' },
-    { title: 'Kit de maquiagem', subtitle: 'Maybelline', text: 'R$250,00', disponibilidade: 'disponível' },
-    { title: 'Perfume', subtitle: 'Dior', text: 'R$180,00', disponibilidade: 'indisponível' },
-    { title: 'Creme para o rosto', subtitle: "L'Oréal", text: 'R$80,00', disponibilidade: 'disponível' },
-    { title: 'Desodorante', subtitle: 'Nivea', text: 'R$30,00', disponibilidade: 'disponível' },
-    { title: 'Shampoo', subtitle: 'Pantene', text: 'R$50,00', disponibilidade: 'disponível' },
-    { title: 'Condicionador', subtitle: 'Elseve', text: 'R$50,00', disponibilidade: 'disponível' },
-    { title: 'Sabonete', subtitle: 'Dove', text: 'R$20,00', disponibilidade: 'disponível' },
-    { title: 'Creme para as mãos', subtitle: 'Avon', text: 'R$35,00', disponibilidade: 'disponível' },
-    { title: 'Base', subtitle: 'MAC', text: 'R$120,00', disponibilidade: 'disponível' },
-    { title: 'Corretivo', subtitle: 'Clinique', text: 'R$90,00', disponibilidade: 'disponível' },
-  ];
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
 
   const numberPerPage = [5, 10, 20];
 
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(numberPerPage[0]);
 
-  const [paginatedData, setPaginatedData] = useState(data);
+  const [paginatedData, setPaginatedData] = useState(PRODUCT_ROWS);
 
   useEffect(() => {
     const startIndex = (currentPage - 1) * itemsPerPage;
     const endIndex = startIndex + itemsPerPage;
-    setPaginatedData(data.slice(startIndex, endIndex));
+    setPaginatedData(PRODUCT_ROWS.slice(startIndex, endIndex));
   }, [currentPage, itemsPerPage]);
 
   const handlePaginationChange = (event) => {
@@ -483,19 +345,19 @@ export const CardsWithPagination = () => {
             <BdsCard width="100%">
               <BdsCardHeader>
                 <BdsGrid direction="column">
-                  <BdsCardTitle text={obj.title} />
-                  <BdsCardSubtitle text={obj.subtitle} />
+                  <BdsCardTitle text={t(obj.prodKey)} />
+                  <BdsCardSubtitle text={obj.marca} />
                 </BdsGrid>
               </BdsCardHeader>
               <BdsCardBody>
-                <BdsTypo>{obj.text}</BdsTypo>
+                <BdsTypo>{`R$${obj.valor}`}</BdsTypo>
               </BdsCardBody>
             </BdsCard>
           </BdsGrid>
         ))}
       </BdsGrid>
       <BdsPagination
-        numberItems={data.length}
+        numberItems={PRODUCT_ROWS.length}
         itemsPage={numberPerPage}
         startedPage={1}
         pageCounter={true}
@@ -507,54 +369,20 @@ export const CardsWithPagination = () => {
 };
 
 export const ListWithPagination = () => {
-  const data = [
-    { title: 'Celular', subtitle: 'Samsung', text: 'R$1500,00', disponibilidade: 'disponível' },
-    { title: 'Notebook', subtitle: 'Dell', text: 'R$4000,00', disponibilidade: 'indisponível' },
-    { title: 'Livros', subtitle: 'Penguin', text: 'R$60,00', disponibilidade: 'disponível' },
-    { title: 'Tablet', subtitle: 'Apple', text: 'R$1200,00', disponibilidade: 'disponível' },
-    { title: 'Headphones', subtitle: 'Sony', text: 'R$350,00', disponibilidade: 'indisponível' },
-    { title: 'Monitor', subtitle: 'LG', text: 'R$800,00', disponibilidade: 'disponível' },
-    { title: 'Câmera', subtitle: 'Canon', text: 'R$2500,00', disponibilidade: 'disponível' },
-    { title: 'Teclado', subtitle: 'Microsoft', text: 'R$150,00', disponibilidade: 'disponível' },
-    { title: 'Mouse', subtitle: 'Logitech', text: 'R$80,00', disponibilidade: 'disponível' },
-    { title: 'Impressora', subtitle: 'HP', text: 'R$600,00', disponibilidade: 'indisponível' },
-    { title: 'Micro-ondas', subtitle: 'Electrolux', text: 'R$400,00', disponibilidade: 'disponível' },
-    { title: 'Geladeira', subtitle: 'Brastemp', text: 'R$2000,00', disponibilidade: 'disponível' },
-    { title: 'Fogão', subtitle: 'Consul', text: 'R$900,00', disponibilidade: 'disponível' },
-    { title: 'Aspirador de pó', subtitle: 'Philips', text: 'R$350,00', disponibilidade: 'disponível' },
-    { title: 'Batedeira', subtitle: 'Mondial', text: 'R$200,00', disponibilidade: 'indisponível' },
-    { title: 'Fritadeira', subtitle: 'Arno', text: 'R$300,00', disponibilidade: 'disponível' },
-    { title: 'Cafeteira', subtitle: 'Nespresso', text: 'R$120,00', disponibilidade: 'disponível' },
-    { title: 'Sandwich Maker', subtitle: 'Black+Decker', text: 'R$100,00', disponibilidade: 'indisponível' },
-    { title: 'Torradeira', subtitle: 'Cadence', text: 'R$80,00', disponibilidade: 'disponível' },
-    { title: 'Liquidificador', subtitle: 'Arno', text: 'R$180,00', disponibilidade: 'disponível' },
-    { title: 'Máquina de costura', subtitle: 'Singer', text: 'R$700,00', disponibilidade: 'disponível' },
-    { title: 'Escova de cabelo', subtitle: 'Philips', text: 'R$60,00', disponibilidade: 'disponível' },
-    { title: 'Secador de cabelo', subtitle: 'Taiff', text: 'R$150,00', disponibilidade: 'disponível' },
-    { title: 'Chapinha', subtitle: 'Gama', text: 'R$100,00', disponibilidade: 'disponível' },
-    { title: 'Kit de maquiagem', subtitle: 'Maybelline', text: 'R$250,00', disponibilidade: 'disponível' },
-    { title: 'Perfume', subtitle: 'Dior', text: 'R$180,00', disponibilidade: 'indisponível' },
-    { title: 'Creme para o rosto', subtitle: "L'Oréal", text: 'R$80,00', disponibilidade: 'disponível' },
-    { title: 'Desodorante', subtitle: 'Nivea', text: 'R$30,00', disponibilidade: 'disponível' },
-    { title: 'Shampoo', subtitle: 'Pantene', text: 'R$50,00', disponibilidade: 'disponível' },
-    { title: 'Condicionador', subtitle: 'Elseve', text: 'R$50,00', disponibilidade: 'disponível' },
-    { title: 'Sabonete', subtitle: 'Dove', text: 'R$20,00', disponibilidade: 'disponível' },
-    { title: 'Creme para as mãos', subtitle: 'Avon', text: 'R$35,00', disponibilidade: 'disponível' },
-    { title: 'Base', subtitle: 'MAC', text: 'R$120,00', disponibilidade: 'disponível' },
-    { title: 'Corretivo', subtitle: 'Clinique', text: 'R$90,00', disponibilidade: 'disponível' },
-  ];
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
 
   const numberPerPage = [5, 10, 20];
 
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(numberPerPage[0]);
 
-  const [paginatedData, setPaginatedData] = useState(data);
+  const [paginatedData, setPaginatedData] = useState(PRODUCT_ROWS);
 
   useEffect(() => {
     const startIndex = (currentPage - 1) * itemsPerPage;
     const endIndex = startIndex + itemsPerPage;
-    setPaginatedData(data.slice(startIndex, endIndex));
+    setPaginatedData(PRODUCT_ROWS.slice(startIndex, endIndex));
   }, [currentPage, itemsPerPage]);
 
   const handlePaginationChange = (event) => {
@@ -571,16 +399,16 @@ export const ListWithPagination = () => {
       <BdsGrid direction="row" gap="3" justifyContent="flex-start" flexWrap="wrap">
         <BdsList typeList="default">
           {paginatedData.map((obj, index) => (
-            <BdsListItem value={index}>
-              <BdsTypo variant="fs-16">{obj.text}</BdsTypo>
-              <BdsTypo variant="fs-14">{obj.subtitle}</BdsTypo>
-              {obj.disponibilidade === 'disponível' ? (
+            <BdsListItem key={obj.id} value={index}>
+              <BdsTypo variant="fs-16">{`R$${obj.valor}`}</BdsTypo>
+              <BdsTypo variant="fs-14">{obj.marca}</BdsTypo>
+              {obj.available ? (
                 <BdsChipTag key={index} color="success">
-                  {obj.disponibilidade}
+                  {t('available')}
                 </BdsChipTag>
               ) : (
                 <BdsChipTag key={index} color="danger">
-                  {obj.disponibilidade}
+                  {t('unavailable')}
                 </BdsChipTag>
               )}
             </BdsListItem>
@@ -588,7 +416,7 @@ export const ListWithPagination = () => {
         </BdsList>
       </BdsGrid>
       <BdsPagination
-        numberItems={data.length}
+        numberItems={PRODUCT_ROWS.length}
         itemsPage={numberPerPage}
         startedPage={1}
         pageCounter={true}

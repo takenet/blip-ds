@@ -1,13 +1,34 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiIconBoxStories from './uai-icon-box.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Icon Box
 
+<Localized locale="en">
+
+## Overview
+
+Passive container with `surface/background` surface, `spacing/xs` internal padding, and `radius/md` corner radius to frame icons beside card titles, indicators, and informational blocks. It is not an interactive control: for actions, use `UaiIconButton`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Visão geral
 
 Contêiner passivo com superfície `surface/background`, espaçamento interno `spacing/xs` e raio `radius/md` para enquadrar ícones ao lado de títulos de cards, indicadores e blocos informativos. Não é um controle interativo: para ações use `UaiIconButton`.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+Contenedor pasivo con superficie `surface/background`, espaciado interno `spacing/xs` y radio `radius/md` para enmarcar iconos junto a títulos de tarjetas, indicadores y bloques informativos. No es un control interactivo: para acciones use `UaiIconButton`.
+
+</Localized>
 
 ```jsx
 import { UaiIconBox, UaiThemeProvider } from 'blip-ds-react/dist/components';
@@ -18,10 +39,40 @@ import 'blip-tokens/uai-icons/css';
 </UaiThemeProvider>;
 ```
 
+<Localized locale="en">
+
 ## Playground
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+## Playground
+
+</Localized>
+
+<Localized locale="es">
+
+## Playground
+
+</Localized>
 
 <Canvas of={UaiIconBoxStories.Playground} />
 <Controls of={UaiIconBoxStories.Playground} />
+
+<Localized locale="en">
+
+## Sizes
+
+| Size | Inner icon | Padding | Radius |
+| --- | --- | --- | --- |
+| `sm` | `sizing/md` | `spacing/xs` | `radius/md` |
+| `md` (default) | `sizing/lg` | `spacing/xs` | `radius/md` |
+| `lg` | `sizing/xl` | `spacing/xs` | `radius/md` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Tamanhos
 
@@ -31,15 +82,71 @@ import 'blip-tokens/uai-icons/css';
 | `md` (padrão) | `sizing/lg` | `spacing/xs` | `radius/md` |
 | `lg` | `sizing/xl` | `spacing/xs` | `radius/md` |
 
+</Localized>
+
+<Localized locale="es">
+
+## Tamaños
+
+| Tamaño | Icono interno | Padding | Radio |
+| --- | --- | --- | --- |
+| `sm` | `sizing/md` | `spacing/xs` | `radius/md` |
+| `md` (predeterminado) | `sizing/lg` | `spacing/xs` | `radius/md` |
+| `lg` | `sizing/xl` | `spacing/xs` | `radius/md` |
+
+</Localized>
+
 <Canvas of={UaiIconBoxStories.Sizes} />
+
+<Localized locale="en">
+
+## Slot projection
+
+When `icon` is not provided, any graphic element projected into the default slot inherits the container framing.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Projeção via slot
 
 Quando `icon` não é informado, qualquer elemento gráfico projetado no slot padrão herda o enquadramento do contêiner.
 
+</Localized>
+
+<Localized locale="es">
+
+## Proyección mediante slot
+
+Cuando no se informa `icon`, cualquier elemento gráfico proyectado en el slot predeterminado hereda el encuadre del contenedor.
+
+</Localized>
+
 <Canvas of={UaiIconBoxStories.CustomSlot} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- Treated as decorative by default (`aria-hidden="true"`), avoiding redundant announcements when paired with a visible title.
+- When `aria-label` is provided on the host, exposes `role="img"` with the corresponding accessible name.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
 - Por padrão é tratado como decorativo (`aria-hidden="true"`), evitando leitura redundante quando acompanha um título visível.
 - Quando `aria-label` é informado no host, expõe `role="img"` com o nome acessível correspondente.
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- De forma predeterminada se trata como decorativo (`aria-hidden="true"`), evitando lectura redundante cuando acompaña a un título visible.
+- Cuando se informa `aria-label` en el host, expone `role="img"` con el nombre accesible correspondiente.
+
+</Localized>

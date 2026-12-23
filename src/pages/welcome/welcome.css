@@ -2,6 +2,7 @@
 
 .welcome__container {
   background-color: #0e72f6;
+  background-image: url('./welcome-bg.jpg'), radial-gradient(circle at 92% 18%, #a6dbff 0%, #3799ff 38%, #0a68ef 82%, #0657d8 100%);
   background-repeat: no-repeat;
   background-position: center center;
   background-attachment: fixed;
@@ -16,6 +17,41 @@
   box-sizing: border-box;
   padding-bottom: 48px;
   font-family: 'Figtree', sans-serif;
+}
+
+html[data-storybook-theme='dark'] .welcome__container {
+  background-color: #181a1b;
+  background-image: none;
+}
+
+html[data-storybook-theme='dark'] .welcome__pulse-svg stop {
+  stop-color: var(--uai-content-secondary);
+}
+
+html[data-storybook-theme='dark'] .welcome__package-card {
+  background-color: #2f3437;
+}
+
+html[data-storybook-theme='dark'] .welcome__package-card:hover {
+  background-color: #41494e;
+}
+
+html[data-storybook-theme='dark'] .welcome__repo-card {
+  background-color: #2f3437;
+  color: #f2f3f3;
+}
+
+html[data-storybook-theme='dark'] .welcome__repo-card:hover {
+  background-color: #41494e;
+}
+
+html[data-storybook-theme='dark'] .welcome__repo-footer,
+html[data-storybook-theme='dark'] .welcome__repo-arrow {
+  color: #f2f3f3;
+}
+
+html[data-storybook-theme='dark'] .welcome__repo-icon svg[fill='#181717'] {
+  fill: #f2f3f3;
 }
 
 .welcome__pulse-layer {

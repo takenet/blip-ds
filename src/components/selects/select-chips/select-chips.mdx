@@ -1,18 +1,59 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../../.storybook/Localization';
 import * as SelectChipsStories from './select.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
 
 # SelectChips
 
+<Localized locale="en">
+
+> **UAI Migration:** use `uai-select-chips` in new developments. The legacy component remains available with no runtime changes. See [Components/Selection/Select Chips](?path=/docs/uai-components-select-chips--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=11809-359665&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 > **Migração UAI:** use `uai-select-chips` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Selection/Select Chips](?path=/docs/uai-components-select-chips--visão-geral).
 
 [Design e Acessibilidade](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=11809-359665&t=TyXNmrAZbhl7DmWw-1)
 
+</Localized>
+
+<Localized locale="es">
+
+> **Migración UAI:** usa `uai-select-chips` en nuevos desarrollos. El componente heredado sigue disponible sin cambios en tiempo de ejecución. Consulta [Components/Selection/Select Chips](?path=/docs/uai-components-select-chips--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=11809-359665&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Overview
+
+The SelectChips component allows users to make selections from a set of options.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão Geral
 
 O componente SelectChips permite que os usuários façam seleções em um conjunto de opções.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+El componente SelectChips permite a los usuarios realizar selecciones de un conjunto de opciones.
+
+</Localized>
 
 <Canvas of={SelectChipsStories.Properties}></Canvas>
 
@@ -20,15 +61,84 @@ O componente SelectChips permite que os usuários façam seleções em um conjun
 
 <br></br>
 
+<Localized locale="en">
+
+The following properties are shared by the SelectChips component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As propriedades a seguir são compartilhadas pelo componente SelectChips.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por el componente SelectChips.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Events
+
+Some examples of SelectChips events.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsBlur</td>
+      <td>Emits an event when the select loses focus.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsCancel</td>
+      <td>Emits an event when the selection is canceled.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsChange</td>
+      <td>Emits an event when the value changes.</td>
+      <td>CustomEvent&lt;SelectChangeEventDetail&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsFocus</td>
+      <td>Emits an event when the select receives focus.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsChangeChips</td>
+      <td>Emits an event when the selected chips change.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsSelectChipsInput</td>
+      <td>Emits an event when a chip is selected.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de eventos do SelectChips.
+
 <table border="1">
   <thead>
     <tr>
@@ -71,13 +181,111 @@ Alguns exemplos de eventos do SelectChips.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos de SelectChips.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsBlur</td>
+      <td>Emite un evento cuando el select pierde el foco.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsCancel</td>
+      <td>Emite un evento cuando se cancela la selección.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsChange</td>
+      <td>Emite un evento cuando cambia el valor.</td>
+      <td>CustomEvent&lt;SelectChangeEventDetail&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsFocus</td>
+      <td>Emite un evento cuando el select recibe el foco.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsChangeChips</td>
+      <td>Emite un evento cuando cambian los chips seleccionados.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+    <tr>
+      <td>bdsSelectChipsInput</td>
+      <td>Emite un evento cuando se selecciona un chip.</td>
+      <td>CustomEvent&lt;void&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
 
 <Source of={SelectChipsStories.Events} />
 
 <br></br>
+
+<Localized locale="en">
+
+## Methods
+
+Some examples of SelectChips methods.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>isValid()</td>
+      <td>Used to validate the select chips field</td>
+    </tr>
+    <tr>
+      <td>getChips()</td>
+      <td>Used to retrieve the selected chips</td>
+    </tr>
+    <tr>
+      <td>clear()</td>
+      <td>Used to clear the field</td>
+    </tr>
+    <tr>
+      <td>add(value: string)</td>
+      <td>Used to add a chip</td>
+    </tr>
+    <tr>
+      <td>setFocus()</td>
+      <td>Used to set focus on the component</td>
+    </tr>
+    <tr>
+      <td>removeFocus()</td>
+      <td>Used to remove focus from the component</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Métodos
 
 Alguns exemplos de métodos do SelectChips.
+
 <table border="1">
   <thead>
     <tr>
@@ -113,7 +321,69 @@ Alguns exemplos de métodos do SelectChips.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Métodos
+
+Algunos ejemplos de métodos de SelectChips.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>isValid()</td>
+      <td>Se utiliza para validar el campo de select chips</td>
+    </tr>
+    <tr>
+      <td>getChips()</td>
+      <td>Se utiliza para obtener los chips seleccionados</td>
+    </tr>
+    <tr>
+      <td>clear()</td>
+      <td>Se utiliza para limpiar el campo</td>
+    </tr>
+    <tr>
+      <td>add(value: string)</td>
+      <td>Se utiliza para agregar un chip</td>
+    </tr>
+    <tr>
+      <td>setFocus()</td>
+      <td>Se utiliza para aplicar foco al componente</td>
+    </tr>
+    <tr>
+      <td>removeFocus()</td>
+      <td>Se utiliza para quitar el foco del componente</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando no React
+
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
 
 <Source of={SelectChipsStories.FrameworkReact} />

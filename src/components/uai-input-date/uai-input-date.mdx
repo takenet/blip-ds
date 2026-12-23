@@ -1,23 +1,82 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiInputDateStories from './uai-input-date.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Input Date
 
+<Localized locale="en">
+
+Field for a single date, typed with digits only or picked from the UAI calendar that opens on click. Use for birth dates, schedules, and deadlines. For a date range (start and end), use `uai-datepicker`; for a time, use `uai-input-time`; for free text, use input.
+
+## Playground
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Campo para uma data única, digitada só com números ou escolhida no calendário UAI que abre ao clicar. Use para datas de nascimento, agendamentos e prazos. Para um período (início e fim), use o `uai-datepicker`; para um horário, o `uai-input-time`; para texto livre, use o input.
 
 ## Playground
+
+</Localized>
+
+<Localized locale="es">
+
+Campo para una fecha única, escrita solo con números o elegida en el calendario UAI que se abre al hacer clic. Úselo para fechas de nacimiento, citas y plazos. Para un período (inicio y fin), use `uai-datepicker`; para una hora, `uai-input-time`; para texto libre, use input.
+
+## Playground
+
+</Localized>
 
 <Canvas of={UaiInputDateStories.Playground} />
 
 <Controls of={UaiInputDateStories.Playground} />
 
+<Localized locale="en">
+
+## Usage
+
+A scheduling form with the date controlled by state, constrained by `min` and `max`, with native validation and submission. The code below can be copied as a starting point.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
 
 Um formulário de agendamento com a data controlada por estado, limitada por `min` e `max`, com validação nativa e envio. O código abaixo pode ser copiado como ponto de partida.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Un formulario de programación con la fecha controlada por estado, limitada por `min` y `max`, con validación nativa y envío. El código siguiente puede copiarse como punto de partida.
+
+</Localized>
+
 <Canvas of={UaiInputDateStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+- Wrap the screen in a `UaiThemeProvider` and load the **Figtree** font and the UAI icon CSS once in the application.
+- `value`, `min`, `max`, and the value submitted in the form are always ISO `YYYY-MM-DD`. Display and typing follow the browser locale: for example, `DD/MM/YYYY` in Brazil and `MM/DD/YYYY` in the United States. The `language` prop translates labels and messages without changing the date format.
+- The user types only digits; separators are inserted automatically. Clicking the field opens the UAI calendar while keeping focus in the input, so typing works while it is open; a complete typed date navigates the calendar to its month.
+- The calendar button (or Alt+Down Arrow) opens the calendar with focus on the day: selected, today, or the closest valid day within `min` and `max`. Picking a day fills the field, closes the calendar, and returns focus to the field.
+- In the header, arrows switch months, and the month and year open lists to jump directly. Days outside `min` and `max` appear disabled.
+- Without `label`, the label defaults to "Data" (`pt_BR`), "Date" (`en_US`), or "Fecha" (`es_ES`). Without `placeholder`, the browser's regional format is shown.
+- Outside React, use the `<uai-input-date>` custom element with kebab-case properties (`helper-message`, `min-error-message`) and events `uaiChange`, `uaiInput`, etc.
+
+## States
+
+`danger` takes precedence over `success`. Error and success display an icon in addition to color, before the calendar button. Focus appears on the field border and, on the calendar button, as its own ring. In `readonly`, the calendar button is hidden; in `disabled`, it is disabled along with the rest of the field, which is excluded from form submission.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - Envolva a tela em um `UaiThemeProvider` e carregue a fonte **Figtree** e o CSS dos ícones UAI uma vez na aplicação.
 - `value`, `min`, `max` e o valor enviado no formulário são sempre ISO `YYYY-MM-DD`. A exibição e a digitação seguem a região do navegador: por exemplo, `DD/MM/YYYY` no Brasil e `MM/DD/YYYY` nos Estados Unidos. A prop `language` traduz os textos, sem definir o formato da data.
@@ -31,16 +90,73 @@ Um formulário de agendamento com a data controlada por estado, limitada por `mi
 
 `danger` tem prioridade sobre `success`. Erro e sucesso mostram um ícone além da cor, antes do botão de calendário. O foco aparece no contorno do campo e, no botão de calendário, como anel próprio. Em `readonly` o botão de calendário some; em `disabled` ele fica desabilitado como o resto do campo, que sai do formulário.
 
+</Localized>
+
+<Localized locale="es">
+
+- Envuelva la pantalla en un `UaiThemeProvider` y cargue la fuente **Figtree** y el CSS de los iconos UAI una sola vez en la aplicación.
+- `value`, `min`, `max` y el valor enviado en el formulario son siempre ISO `YYYY-MM-DD`. La visualización y la escritura siguen la región del navegador: por ejemplo, `DD/MM/YYYY` en Brasil y `MM/DD/YYYY` en Estados Unidos. La prop `language` traduce los textos, sin definir el formato de la fecha.
+- La persona escribe solo los números; los separadores se insertan automáticamente. Hacer clic en el campo abre el calendario UAI manteniendo el foco en el campo, por lo que se puede escribir con él abierto; una fecha completa escrita lleva el calendario a su mes.
+- El botón de calendario (o Alt+Flecha abajo) abre el calendario con el foco en el día: elegido, hoy o el más cercano dentro de `min` y `max`. Elegir un día rellena el campo, cierra el calendario y devuelve el foco al campo.
+- En el encabezado, las flechas cambian el mes, y el mes y el año abren listas para saltar directamente. Los días fuera de `min` y `max` aparecen deshabilitados.
+- Sin `label`, la etiqueta es "Data" (`pt_BR`), "Date" (`en_US`) o "Fecha" (`es_ES`). Sin `placeholder`, aparece el formato regional del navegador.
+- Fuera de React, use el custom element `<uai-input-date>`, con las propiedades en kebab-case (`helper-message`, `min-error-message`) y los eventos `uaiChange`, `uaiInput`, etc.
+
+## Estados
+
+`danger` tiene prioridad sobre `success`. Error y éxito muestran un icono además del color, antes del botón de calendario. El foco aparece en el contorno del campo y, en el botón de calendario, como un anillo propio. En `readonly`, el botón de calendario desaparece; en `disabled`, queda deshabilitado como el resto del campo, que sale del formulario.
+
+</Localized>
+
 <Canvas of={UaiInputDateStories.States} />
 
 <Canvas of={UaiInputDateStories.Focus} />
+
+<Localized locale="en">
+
+| Size | Height |
+| --- | --- |
+| `short` | `control-height/short` |
+| `medium` (default) | `control-height/medium` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 | Tamanho | Altura |
 | --- | --- |
 | `short` | `control-height/short` |
 | `medium` (padrão) | `control-height/medium` |
 
+</Localized>
+
+<Localized locale="es">
+
+| Tamaño | Altura |
+| --- | --- |
+| `short` | `control-height/short` |
+| `medium` (predeterminado) | `control-height/medium` |
+
+</Localized>
+
 <Canvas of={UaiInputDateStories.Sizes} />
+
+<Localized locale="en">
+
+## Behavior
+
+### Typing and format
+
+| Rule | Test |
+| --- | --- |
+| Only digits are accepted and separators are inserted automatically: typing `25122026` in `pt_BR` displays `25/12/2026` and `value` becomes `2026-12-25` | `test/uai-input-date.e2e.ts` |
+| An ISO `value` follows the browser locale: `2026-12-25` displays as `25/12/2026` in `pt-BR` or `12/25/2026` in `en-US`, regardless of `language` | `test/uai-input-date.spec.tsx` |
+| Without `placeholder`, the regional format is shown; without `label`, the default localized text | `test/uai-input-date.spec.tsx` |
+| Unknown `language` falls back to `pt_BR` and unknown `size` to `medium`, with a single warning | `test/uai-input-date.spec.tsx` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -53,7 +169,54 @@ Um formulário de agendamento com a data controlada por estado, limitada por `mi
 | Sem `placeholder`, aparece o formato regional; sem `label`, o texto padrão do idioma | `test/uai-input-date.spec.tsx` |
 | `language` desconhecido cai em `pt_BR` e `size` desconhecido em `medium`, com aviso único | `test/uai-input-date.spec.tsx` |
 
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+### Escritura y formato
+
+| Regla | Prueba |
+| --- | --- |
+| Solo se aceptan dígitos y los separadores se insertan automáticamente: escribir `25122026` en `pt_BR` muestra `25/12/2026` y `value` pasa a ser `2026-12-25` | `test/uai-input-date.e2e.ts` |
+| Un `value` ISO sigue la región del navegador: `2026-12-25` se muestra como `25/12/2026` en `pt-BR` o `12/25/2026` en `en-US`, independientemente de `language` | `test/uai-input-date.spec.tsx` |
+| Sin `placeholder`, aparece el formato regional; sin `label`, el texto predeterminado del idioma | `test/uai-input-date.spec.tsx` |
+| Un `language` desconocido vuelve a `pt_BR` y un `size` desconocido a `medium`, con una sola advertencia | `test/uai-input-date.spec.tsx` |
+
+</Localized>
+
 <Canvas of={UaiInputDateStories.Languages} />
+
+<Localized locale="en">
+
+### Calendar
+
+| Rule | Test |
+| --- | --- |
+| Clicking the field opens the calendar on the month of `value` (or today, within `min` and `max`), keeping focus in the field | `test/uai-input-date.e2e.ts` |
+| The calendar button is a native `<button>` with a localized name ("Open calendar") and opens/closes the calendar, focusing the day | `test/uai-input-date.e2e.ts` |
+| The picked day becomes `value`, appears formatted, emits `uaiChange`, closes the calendar, and returns focus to the field | `test/uai-input-date.e2e.ts` |
+| On days: arrow keys move by day and week, Home and End go to the start and end of the week, PageUp and PageDown switch months (with Shift, years), Enter selects, Esc closes | `test/uai-input-date.e2e.ts`, `src/utils/test/uai-calendar.spec.ts` |
+| Header arrows switch months; month and year open lists to jump directly | `test/uai-input-date.spec.tsx` |
+| Days outside `min` and `max` are disabled and arrows stop at the boundary months | `test/uai-input-date.spec.tsx` |
+| Clicking outside and tabbing out close the calendar; validation waits until the calendar closes | `test/uai-input-date.e2e.ts` |
+| In `readonly`, the calendar does not open and the button is hidden; in `disabled`, nothing opens | `test/uai-input-date.spec.tsx` |
+
+### Form and validation
+
+| Rule | Test |
+| --- | --- |
+| With `name` (or `inputName`), submits the date in ISO, such as `birth=2026-12-25`; without a name or valid date, nothing is submitted | `test/uai-input-date.e2e.ts` |
+| Resetting the form restores the initial date and clears validation | `test/uai-input-date.e2e.ts` |
+| Inside a disabled `fieldset`, field and button are disabled and the value is not submitted | `test/uai-input-date.e2e.ts` |
+| Empty `required` shows `requiredErrorMessage` on blur or submit | `test/uai-input-date.e2e.ts` |
+| An incomplete or non-existent date (`31/02/2026`) leaves `value` empty, shows `dateErrorMessage`, and `isValid()` returns `false` | `test/uai-input-date.e2e.ts` |
+| A date before `min` or after `max` shows `minErrorMessage` or `maxErrorMessage`; without the prop, the default localized text with the limit | `test/uai-input-date.e2e.ts` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Calendário
 
@@ -79,9 +242,57 @@ Um formulário de agendamento com a data controlada por estado, limitada por `mi
 | Data incompleta ou inexistente (`31/02/2026`) deixa `value` vazio, mostra `dateErrorMessage` e `isValid()` retorna `false` | `test/uai-input-date.e2e.ts` |
 | Data antes de `min` ou depois de `max` mostra `minErrorMessage` ou `maxErrorMessage`; sem a prop, o texto padrão do idioma com o limite | `test/uai-input-date.e2e.ts` |
 
+</Localized>
+
+<Localized locale="es">
+
+### Calendario
+
+| Regla | Prueba |
+| --- | --- |
+| Hacer clic en el campo abre el calendario en el mes de `value` (o de hoy, dentro de `min` y `max`), manteniendo el foco en el campo | `test/uai-input-date.e2e.ts` |
+| El botón de calendario es un `<button>` nativo con nombre en el idioma ("Abrir calendario") y abre y cierra el calendario, enfocando el día | `test/uai-input-date.e2e.ts` |
+| El día elegido pasa a ser `value`, aparece formateado, emite `uaiChange`, cierra el calendario y devuelve el foco al campo | `test/uai-input-date.e2e.ts` |
+| En los días: las flechas avanzan por día y semana, Home y End van al inicio y fin de la semana, PageUp y PageDown cambian el mes (con Shift, el año), Enter elige, Esc cierra | `test/uai-input-date.e2e.ts`, `src/utils/test/uai-calendar.spec.ts` |
+| Las flechas del encabezado cambian el mes; el mes y el año abren listas para saltar directamente | `test/uai-input-date.spec.tsx` |
+| Los días fuera de `min` y `max` quedan deshabilitados y las flechas se detienen en el mes de los límites | `test/uai-input-date.spec.tsx` |
+| Hacer clic fuera o salir con Tab cierra el calendario; la validación espera a que el calendario se cierre | `test/uai-input-date.e2e.ts` |
+| En `readonly` el calendario no se abre y el botón no aparece; en `disabled` nada se abre | `test/uai-input-date.spec.tsx` |
+
+### Formulario y validación
+
+| Regla | Prueba |
+| --- | --- |
+| Con `name` (o `inputName`), envía la fecha en ISO, como `birth=2026-12-25`; sin nombre o sin fecha válida, no se envía nada | `test/uai-input-date.e2e.ts` |
+| Restablecer el formulario vuelve a la fecha inicial y limpia la validación | `test/uai-input-date.e2e.ts` |
+| Dentro de un `fieldset` deshabilitado, el campo y el botón quedan deshabilitados y el valor no se envía | `test/uai-input-date.e2e.ts` |
+| `required` vacío muestra `requiredErrorMessage` al salir del campo o al enviar | `test/uai-input-date.e2e.ts` |
+| Una fecha incompleta o inexistente (`31/02/2026`) deja `value` vacío, muestra `dateErrorMessage` e `isValid()` devuelve `false` | `test/uai-input-date.e2e.ts` |
+| Una fecha anterior a `min` o posterior a `max` muestra `minErrorMessage` o `maxErrorMessage`; sin la prop, el texto predeterminado del idioma con el límite | `test/uai-input-date.e2e.ts` |
+
+</Localized>
+
 <Canvas of={UaiInputDateStories.Range} />
 
 <Canvas of={UaiInputDateStories.Form} />
+
+<Localized locale="en">
+
+### Events and methods
+
+| React | Custom element | When | `detail` |
+| --- | --- | --- | --- |
+| `onUaiChange` | `uaiChange` | The date changes, by typing, via calendar, or programmatically | `{ value }` in ISO `YYYY-MM-DD` (empty without a valid date) |
+| `onUaiInput` | `uaiInput` | On each keystroke | Native `InputEvent` |
+| `onUaiFocus` / `onUaiOnBlur` | `uaiFocus` / `uaiOnBlur` | The field gains or loses focus | — |
+
+Covered by `test/uai-input-date.spec.tsx` (payload and methods) and `test/uai-input-date.e2e.ts` (typing, calendar, and focus).
+
+Methods: `setFocus()`, `removeFocus()`, `isValid()`, and `clear()`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Eventos e métodos
 
@@ -95,7 +306,81 @@ Cobertos por `test/uai-input-date.spec.tsx` (payload e métodos) e `test/uai-inp
 
 Métodos: `setFocus()`, `removeFocus()`, `isValid()` e `clear()`.
 
+</Localized>
+
+<Localized locale="es">
+
+### Eventos y métodos
+
+| React | Custom element | Cuándo | `detail` |
+| --- | --- | --- | --- |
+| `onUaiChange` | `uaiChange` | La fecha cambia, escribiendo, por calendario o por código | `{ value }` en ISO `YYYY-MM-DD` (vacío sin fecha válida) |
+| `onUaiInput` | `uaiInput` | Con cada tecla | `InputEvent` nativo |
+| `onUaiFocus` / `onUaiOnBlur` | `uaiFocus` / `uaiOnBlur` | El campo gana o pierde el foco | — |
+
+Cubiertos por `test/uai-input-date.spec.tsx` (payload y métodos) y `test/uai-input-date.e2e.ts` (escritura, calendario y foco).
+
+Métodos: `setFocus()`, `removeFocus()`, `isValid()` y `clear()`.
+
+</Localized>
+
 <Canvas of={UaiInputDateStories.Events} />
+
+<Localized locale="en">
+
+### Motion
+
+Field hover and focus, and calendar-button hover, use `duration/fast` and `easing/standard`. With `prefers-reduced-motion: reduce`, everything happens without transition (`test/uai-input-date.e2e.ts`).
+
+## Accessibility
+
+- The label is a `<label>` associated with the native input: clicking it focuses the field. Without `label`, the default localized text ensures an accessible name; `aria-label` overrides it when context requires more specific wording.
+- The input uses `inputmode="numeric"`, opening the numeric keypad on mobile devices.
+- The calendar button is a native `<button>` with a localized name ("Abrir calendário", "Open calendar", "Abrir calendario") and `aria-expanded`.
+- The calendar is a `dialog` following the WAI-ARIA date picker pattern: days form a `grid` named after the month, each day is a button with the full date ("Thursday, January 15, 2026"), the selected day has `aria-selected`, today has `aria-current="date"`, and only one day is in the Tab order.
+- Tab order is: input, calendar button. Alt+Down Arrow (or Down Arrow while the calendar is open) moves focus to the days; Esc returns focus to the field.
+- Messages are linked to the field via `aria-describedby`; error sets `aria-invalid` and displays an icon and text in addition to color.
+- Focus appears on the field border (`:focus-within`) and on the button (`:focus-visible`), using `border/ring`. In high-contrast mode, it becomes a system outline.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Size and shape | `control-height-short`, `control-height-medium`, `radius-lg`, `border-width-default` |
+| Spacing | `spacing-xs` (padding and gap), `spacing-2xs` (label and message) |
+| Rest and hover | `surface-paper`, `border-input`, `content-secondary` |
+| Focus | `border-ring`, `border-width-thick`, `opacity-focus-ring` |
+| Error and success | `feedback-error`, `feedback-success` |
+| Disabled | `surface-muted`, `border-default`, `content-disabled` |
+| Calendar button | `spacing-2xs`, `radius-md`, `sizing-lg` (`calendar` icon), `overlay-hover` |
+| Calendar | `surface-paper`, `border-default`, `radius-xl`, `elevation-2`, `spacing-md` (header and body) |
+| Days | `sizing-xl` (32px), `radius-lg`, `content-secondary` (weekdays), `overlay-hover`, `action-primary-default` and `action-primary-foreground` (selected), `border-input` (today outline), `content-disabled` |
+| Text | `body-base` (date), `caption` semibold (label), `caption` (message), `content-primary`, `content-placeholder` |
+| Motion | `duration-fast`, `easing-standard`; no transition with reduced motion |
+
+## Migration from `bds-input` with `type="date"`
+
+Props and methods keep the same names as `BdsInput`. Differences:
+
+| `BdsInput type="date"` | `UaiInputDate` |
+| --- | --- |
+| `<BdsInput type="date" />` | `<UaiInputDate />`, standalone component |
+| `onBdsChange`, `onBdsInput`, `onBdsFocus`, `onBdsOnBlur` | `onUaiChange`, `onUaiInput`, `onUaiFocus`, `onUaiOnBlur`; `uaiChange` carries `{ value }` in ISO |
+| `value`, `min`, `max` in ISO `YYYY-MM-DD` | Same, in ISO; display follows browser locale |
+| Native browser `input type="date"` appearance and picker | Typable UAI field (digits only, automatic separators) and UAI calendar, consistent across browsers |
+| `pattern`, `minlength`, `maxlength`, `counterLength`, `type` | Do not apply to date |
+| Field outside native `<form>` | Participates in the form: ISO `FormData`, reset, validation, and `fieldset` |
+| — | `size` (`short` \| `medium`), `name`, `language`, `dateErrorMessage`, `aria-label` |
+
+Parts `input-container`, `input`, and `input__message` remain; `calendar-button`, `calendar`, `calendar-arrow`, `calendar-picker`, `calendar-day`, and `calendar-option` are new, as are the `open()` and `close()` methods.
+
+## Design
+
+[UaiInputDate in Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2294-86)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Movimento
 
@@ -146,3 +431,59 @@ Parts `input-container`, `input` e `input__message` continuam; `calendar-button`
 ## Design
 
 [UaiInputDate no Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2294-86)
+
+</Localized>
+
+<Localized locale="es">
+
+### Movimiento
+
+Hover y foco del campo y hover del botón de calendario usan `duration/fast` y `easing/standard`. Con `prefers-reduced-motion: reduce`, todo ocurre sin transición (`test/uai-input-date.e2e.ts`).
+
+## Accesibilidad
+
+- La etiqueta es un `<label>` asociado al input nativo: hacer clic en ella enfoca el campo. Sin `label`, el texto predeterminado del idioma garantiza el nombre; `aria-label` sustituye el nombre accesible cuando el contexto pide un texto más específico.
+- El input usa `inputmode="numeric"`, que abre el teclado numérico en dispositivos móviles.
+- El botón de calendario es un `<button>` nativo con nombre del idioma ("Abrir calendário", "Open calendar", "Abrir calendario"), con `aria-expanded`.
+- El calendario es un `dialog` con el patrón de date picker de WAI-ARIA: los días forman un `grid` con el nombre del mes, cada día es un botón con la fecha completa ("jueves, 15 de enero de 2026"), el elegido tiene `aria-selected`, hoy tiene `aria-current="date"` y solo un día queda en el orden de Tab.
+- El orden de Tab es: campo, botón de calendario. Alt+Flecha abajo (o Flecha abajo con el calendario abierto) lleva el foco a los días; Esc lo devuelve al campo.
+- Los mensajes se vinculan al campo mediante `aria-describedby`; el error define `aria-invalid` y muestra icono y texto además del color.
+- El foco aparece en el contorno del campo (`:focus-within`) y en el botón (`:focus-visible`), con `border/ring`. En modo de alto contraste, se convierte en un contorno del sistema.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Tamaño y forma | `control-height-short`, `control-height-medium`, `radius-lg`, `border-width-default` |
+| Espacios | `spacing-xs` (padding y gap), `spacing-2xs` (etiqueta y mensaje) |
+| Reposo y hover | `surface-paper`, `border-input`, `content-secondary` |
+| Foco | `border-ring`, `border-width-thick`, `opacity-focus-ring` |
+| Error y éxito | `feedback-error`, `feedback-success` |
+| Deshabilitado | `surface-muted`, `border-default`, `content-disabled` |
+| Botón de calendario | `spacing-2xs`, `radius-md`, `sizing-lg` (icono `calendar`), `overlay-hover` |
+| Calendario | `surface-paper`, `border-default`, `radius-xl`, `elevation-2`, `spacing-md` (encabezado y cuerpo) |
+| Días | `sizing-xl` (32px), `radius-lg`, `content-secondary` (días de la semana), `overlay-hover`, `action-primary-default` y `action-primary-foreground` (elegido), `border-input` (contorno de hoy), `content-disabled` |
+| Texto | `body-base` (fecha), `caption` semibold (etiqueta), `caption` (mensaje), `content-primary`, `content-placeholder` |
+| Movimiento | `duration-fast`, `easing-standard`; sin transición con movimiento reducido |
+
+## Migración desde `bds-input` con `type="date"`
+
+Props y métodos mantienen los mismos nombres que `BdsInput`. Diferencias:
+
+| `BdsInput type="date"` | `UaiInputDate` |
+| --- | --- |
+| `<BdsInput type="date" />` | `<UaiInputDate />`, componente propio |
+| `onBdsChange`, `onBdsInput`, `onBdsFocus`, `onBdsOnBlur` | `onUaiChange`, `onUaiInput`, `onUaiFocus`, `onUaiOnBlur`; `uaiChange` trae `{ value }` en ISO |
+| `value`, `min`, `max` en ISO `YYYY-MM-DD` | Iguales, en ISO; la visualización sigue la región del navegador |
+| Apariencia y selector del `input type="date"` del navegador | Campo UAI editable (solo números, separadores automáticos) y calendario UAI, igual en todos los navegadores |
+| `pattern`, `minlength`, `maxlength`, `counterLength`, `type` | No aplican a fecha |
+| Campo fuera del `<form>` nativo | Participa en el formulario: `FormData` en ISO, reset, validación y `fieldset` |
+| — | `size` (`short` \| `medium`), `name`, `language`, `dateErrorMessage`, `aria-label` |
+
+Los parts `input-container`, `input` e `input__message` continúan; `calendar-button`, `calendar`, `calendar-arrow`, `calendar-picker`, `calendar-day` y `calendar-option` son nuevos, así como los métodos `open()` y `close()`.
+
+## Diseño
+
+[UaiInputDate en Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2294-86)
+
+</Localized>

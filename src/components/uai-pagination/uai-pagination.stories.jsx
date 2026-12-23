@@ -1,6 +1,27 @@
 import React, { useState } from 'react';
 import { UaiPagination, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-pagination.mdx';
+
+const COPY = {
+  en: {
+    currentPage: 'Current page:',
+    page: 'Page',
+    itemsPerPage: 'items per page',
+  },
+  'pt-BR': {
+    currentPage: 'Página atual:',
+    page: 'Página',
+    itemsPerPage: 'itens por página',
+  },
+  es: {
+    currentPage: 'Página actual:',
+    page: 'Página',
+    itemsPerPage: 'elementos por página',
+  },
+};
+
+const toComponentLanguage = (locale) => (locale === 'pt-BR' ? 'pt_BR' : locale === 'es' ? 'es_MX' : 'en_US');
 
 export default {
   id: 'uai-components-pagination',
@@ -24,23 +45,33 @@ Playground.args = {
   page: 1,
   pages: 10,
   pageCounter: true,
-  language: 'pt_BR',
+  language: 'en_US',
 };
 Playground.argTypes = {
   language: { control: 'select', options: ['pt_BR', 'en_US', 'es_MX'] },
 };
 
 export const Controlled = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
   const [page, setPage] = useState(3);
   return (
     <>
-      <UaiPagination page={page} pages={12} pageCounter onUaiPaginationChange={(event) => setPage(event.detail)} />
-      <p>Página atual: {page}</p>
+      <UaiPagination
+        page={page}
+        pages={12}
+        pageCounter
+        language={toComponentLanguage(locale)}
+        onUaiPaginationChange={(event) => setPage(event.detail)}
+      />
+      <p>{`${t('currentPage')} ${page}`}</p>
     </>
   );
 };
 
 export const WithItemsPerPage = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   return (
@@ -51,17 +82,19 @@ export const WithItemsPerPage = () => {
         pageSize={pageSize}
         pageSizeOptions={[10, 20, 50]}
         pageCounter
+        language={toComponentLanguage(locale)}
         onUaiPaginationChange={(event) => setPage(event.detail)}
         onUaiPageSizeChange={(event) => setPageSize(event.detail)}
       />
-      <p>
-        Página {page}, {pageSize} itens por página
-      </p>
+      <p>{`${t('page')} ${page}, ${pageSize} ${t('itemsPerPage')}`}</p>
     </>
   );
 };
 
-export const SinglePage = () => <UaiPagination pages={1} pageCounter />;
+export const SinglePage = () => {
+  const locale = useStorybookLocale();
+  return <UaiPagination pages={1} pageCounter language={toComponentLanguage(locale)} />;
+};
 
 export const Languages = () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)' }}>

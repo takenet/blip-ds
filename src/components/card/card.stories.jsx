@@ -1,6 +1,19 @@
 import React, {useEffect} from 'react';
 import DocumentationTemplate from './card.mdx';
 import { BdsButton, BdsCard, BdsCardBody, BdsCardFooter, BdsCardHeader, BdsCardTitle, BdsGrid, BdsIcon } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    subtitle: '10/10/21 11:20 | updated 10 min ago',
+  },
+  'pt-BR': {
+    subtitle: '10/10/21 11:20 | atualizado há 10 min',
+  },
+  es: {
+    subtitle: '10/10/21 11:20 | actualizado hace 10 min',
+  },
+};
 
 export default {
   title: 'BDS Components/[deprecated] Card',
@@ -12,6 +25,7 @@ export default {
 };
 
 export const Properties = (args) => {
+  const locale = useStorybookLocale();
   const el = document.getElementsByClassName('sb-story');
   if (el.length !== 0) {
     el[0].style.width = '820px';
@@ -23,7 +37,7 @@ export const Properties = (args) => {
       <bds-avatar name="Blip" size="small"></bds-avatar>
       <bds-grid direction="column">
         <bds-card-title text="@TakeBlip"></bds-card-title>
-        <bds-card-subtitle text="10/10/21 11:20 | atualizado há 10 min"></bds-card-subtitle>
+        <bds-card-subtitle text={translate(COPY, 'subtitle', locale)}></bds-card-subtitle>
       </bds-grid>
       <bds-button-icon size="small" variant="secondary" icon="more-options-vertical"></bds-button-icon>
     </bds-card-header>
@@ -63,13 +77,13 @@ Properties.argTypes = {
   },
   height: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
   width: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },

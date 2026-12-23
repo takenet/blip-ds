@@ -1,17 +1,51 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiActionBarStories from './uai-action-bar.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # ActionBar
 
+<Localized locale="en">
+
+Adaptive action bar for long forms and multi-step flows: stays fixed at the bottom (`floating`) while scrolling and automatically docks (`docked`) into the reserved footer when reaching the end of the container.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Barra de ações adaptativa para formulários longos e fluxos em etapas: flutua fixa na base (`floating`) durante a rolagem e encaixa automaticamente (`docked`) no rodapé reservado ao atingir o fim do container.
+
+</Localized>
+
+<Localized locale="es">
+
+Barra de acciones adaptativa para formularios largos y flujos por pasos: flota fija en la base (`floating`) durante el desplazamiento y se acopla automáticamente (`docked`) en el pie reservado al llegar al final del contenedor.
+
+</Localized>
 
 ## Playground
 
 <Canvas of={UaiActionBarStories.Playground} />
 
 <Controls of={UaiActionBarStories.Playground} />
+
+<Localized locale="en">
+
+## Validation feedback (shake)
+
+When the user tries to advance without meeting required conditions, `UaiActionBar` combines immediate visual feedback with the pending message (`requirementText`):
+
+- **Automatic when `requirementText` appears**: when transitioning from empty to populated, the bar runs a brief horizontal shake (`shake`) to draw attention to the `feedback/error` notice.
+- **Automatic on repeated clicks**: if `requirementText` is already visible and the user clicks the primary button again, the shake triggers again.
+- **Programmatic via `shake()`**: consumers validating the form on `uaiPrimaryAction` (or using the `status` slot) can trigger the shake directly via `actionBarRef.current?.shake()`.
+- **Accessibility**: the requirement message uses `role="status"` with `aria-live="polite"`, and under `prefers-reduced-motion: reduce` the shake animation is disabled while preserving the error text.
+
+Click **Avançar** below with the checkbox unchecked to test the behavior:
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Feedback de validação (vibração / shake)
 
@@ -24,15 +58,74 @@ Quando o usuário tenta avançar sem cumprir requisitos obrigatórios, o `UaiAct
 
 Clique em **Avançar** abaixo com o checkbox desmarcado para testar o comportamento:
 
+</Localized>
+
+<Localized locale="es">
+
+## Retroalimentación de validación (vibración / shake)
+
+Cuando el usuario intenta avanzar sin cumplir requisitos obligatorios, `UaiActionBar` combina retroalimentación visual inmediata con el mensaje pendiente (`requirementText`):
+
+- **Automático al aparecer `requirementText`**: al pasar de vacío a con texto, la barra ejecuta una breve vibración horizontal (`shake`) para llamar la atención hacia el aviso en `feedback/error`.
+- **Automático en clics repetidos**: si `requirementText` ya está visible y el usuario vuelve a hacer clic en el botón primario, la vibración se dispara nuevamente.
+- **Programático mediante el método `shake()`**: los consumidores que validan el formulario en el evento `uaiPrimaryAction` (o usan el slot `status`) pueden activar la vibración directamente con `actionBarRef.current?.shake()`.
+- **Accesibilidad**: el mensaje de requisitos usa `role="status"` con `aria-live="polite"`, y bajo `prefers-reduced-motion: reduce` la animación de vibración se desactiva preservando el texto de error.
+
+Haz clic en **Avançar** abajo con la casilla desmarcada para probar el comportamiento:
+
+</Localized>
+
 <Canvas of={UaiActionBarStories.ValidationShake} sourceState="shown" />
+
+<Localized locale="en">
+
+## States and optional metadata
+
+`updatedText` (last update) and `saving` are **optional** — omit them when the screen does not need to display save metadata.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estados e metadados opcionais
 
 `updatedText` (última atualização) e `saving` são **opcionais** — omita-os quando a tela não precisar exibir metadados de salvamento.
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados y metadatos opcionales
+
+`updatedText` (última actualización) y `saving` son **opcionales** — omítelos cuando la pantalla no necesite mostrar metadatos de guardado.
+
+</Localized>
+
 <Canvas of={UaiActionBarStories.States} />
+
+<Localized locale="en">
+
+## Design
+
+- **Official component (`UAI Core - Components`)**: [UaiActionBar (5203:130)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5203-130)
+- **Bento Usage Guide**: [❖ Guia de Uso (5204:28)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5204-28)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Design
 
 - **Componente oficial (`UAI Core - Components`)**: [UaiActionBar (5203:130)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5203-130)
 - **Guia de Uso Bento**: [❖ Guia de Uso (5204:28)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5204-28)
+
+</Localized>
+
+<Localized locale="es">
+
+## Diseño
+
+- **Componente oficial (`UAI Core - Components`)**: [UaiActionBar (5203:130)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5203-130)
+- **Guía de Uso Bento**: [❖ Guia de Uso (5204:28)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5204-28)
+
+</Localized>

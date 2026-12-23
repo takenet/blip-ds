@@ -1,11 +1,32 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import { TokenTable } from './foundation-blocks';
 
 <Meta id="uai-foundation-motion" title="Foundations/Motion" />
 
-# Motion
+<Localized locale="en">
+
+<h1 id="motion">Motion</h1>
+
+Duration and easing for transitions and animations are the same in both themes. Every UAI component transition uses a duration token and an easing token:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h1 id="motion">Movimento</h1>
 
 Duração e curva de transições e animações. São iguais nos dois temas. Toda transição de um componente UAI usa um token de duração e um de curva:
+
+</Localized>
+
+<Localized locale="es">
+
+<h1 id="motion">Movimiento</h1>
+
+La duración y la curva de las transiciones y animaciones son iguales en ambos temas. Cada transición de un componente UAI usa un token de duración y uno de curva:
+
+</Localized>
 
 ```scss
 transition: background-color var(--uai-duration-fast) var(--uai-easing-standard);
@@ -15,16 +36,72 @@ transition: background-color var(--uai-duration-fast) var(--uai-easing-standard)
 }
 ```
 
+<Localized locale="en">
+
+- **State change** (hover, focus, pressed, checked): `duration-fast` with `easing-standard`.
+- **Overlay entering and exiting** (dropdown, popover, toast): `duration-moderate` with `easing-standard`.
+- **Immediate feedback** (tooltip): `duration-instant`.
+- **Continuous animation** (spinner): `duration-loop` with `easing-linear`.
+- With `prefers-reduced-motion: reduce`, state transitions happen without animation, and continuous animations slow down or stop.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 - **Mudança de estado** (hover, foco, pressionado, marcado): `duration-fast` com `easing-standard`.
 - **Overlay entrando e saindo** (dropdown, popover, toast): `duration-moderate` com `easing-standard`.
 - **Retorno imediato** (tooltip): `duration-instant`.
 - **Animação contínua** (spinner): `duration-loop` com `easing-linear`.
 - Com `prefers-reduced-motion: reduce`, as transições de estado acontecem sem animação e as contínuas desaceleram ou param.
 
-## Duration
+</Localized>
+
+<Localized locale="es">
+
+- **Cambio de estado** (hover, foco, presionado, marcado): `duration-fast` con `easing-standard`.
+- **Entrada y salida de overlays** (dropdown, popover, toast): `duration-moderate` con `easing-standard`.
+- **Respuesta inmediata** (tooltip): `duration-instant`.
+- **Animación continua** (spinner): `duration-loop` con `easing-linear`.
+- Con `prefers-reduced-motion: reduce`, las transiciones de estado ocurren sin animación y las animaciones continuas se ralentizan o se detienen.
+
+</Localized>
+
+<Localized locale="en">
+
+<h2 id="duration">Duration</h2>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h2 id="duration">Duração</h2>
+
+</Localized>
+
+<Localized locale="es">
+
+<h2 id="duration">Duración</h2>
+
+</Localized>
 
 <TokenTable category="motion" group="duration" />
 
-## Easing
+<Localized locale="en">
+
+<h2 id="easing">Easing</h2>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h2 id="easing">Curva</h2>
+
+</Localized>
+
+<Localized locale="es">
+
+<h2 id="easing">Curva</h2>
+
+</Localized>
 
 <TokenTable category="motion" group="easing" />

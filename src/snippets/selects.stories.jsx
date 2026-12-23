@@ -1,12 +1,31 @@
 import React from 'react';
+import { translate, useStorybookLocale } from '../../.storybook/Localization';
 
 export default {
   title: 'BDS Snippets/Selects',
 };
 
+const COPY = {
+  en: {
+    fullName: 'Full name',
+    clickToSelectPrefix: 'Click here to select',
+  },
+  'pt-BR': {
+    fullName: 'Nome completo',
+    clickToSelectPrefix: 'Clique aqui para selecionar',
+  },
+  es: {
+    fullName: 'Nombre completo',
+    clickToSelectPrefix: 'Haz clic aquí para seleccionar a',
+  },
+};
+
 export const BasicSelect = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   return (
-    <bds-select placeholder="nome completo">
+    <bds-select placeholder={t('fullName')}>
       <bds-select-option value="1">Millie Bobby</bds-select-option>
       <bds-select-option value="2">Finn Wolfhard</bds-select-option>
       <bds-select-option value="3">David Harbour</bds-select-option>
@@ -18,33 +37,39 @@ export const BasicSelect = () => {
 };
 
 export const SelectDescription = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   return (
-    <bds-select placeholder="nome completo">
+    <bds-select placeholder={t('fullName')}>
       <bds-select-option title-text="Millie Bobby" value="1">
-        Clique aqui para selecionar Millie Bobby
+        {`${t('clickToSelectPrefix')} Millie Bobby`}
       </bds-select-option>
       <bds-select-option title-text="Finn Wolfhard" value="2">
-        Clique aqui para selecionar Finn Wolfhard
+        {`${t('clickToSelectPrefix')} Finn Wolfhard`}
       </bds-select-option>
       <bds-select-option title-text="David Harbour" value="3">
-        Clique aqui para selecionar David Harbour
+        {`${t('clickToSelectPrefix')} David Harbour`}
       </bds-select-option>
       <bds-select-option title-text="Gaten Matarazzo" value="4">
-        Clique aqui para selecionar Gaten Matarazzo
+        {`${t('clickToSelectPrefix')} Gaten Matarazzo`}
       </bds-select-option>
       <bds-select-option title-text="Caleb McLaughlin" value="5">
-        Clique aqui para selecionar Caleb McLaughlin
+        {`${t('clickToSelectPrefix')} Caleb McLaughlin`}
       </bds-select-option>
       <bds-select-option title-text="Noah Schnapp" value="6">
-        Clique aqui para selecionar Noah Schnapp
+        {`${t('clickToSelectPrefix')} Noah Schnapp`}
       </bds-select-option>
     </bds-select>
   );
 };
 
 export const SelectWithIcon = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   return (
-    <bds-select placeholder="nome completo">
+    <bds-select placeholder={t('fullName')}>
       <bds-select-option value="1">
         <bds-icon slot="input-left" theme="outline" name="blip-ideas" size="xxx-small"></bds-icon>
         Millie Bobby
@@ -74,8 +99,11 @@ export const SelectWithIcon = () => {
 };
 
 export const SelectStatus = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   return (
-    <bds-select placeholder="nome completo">
+    <bds-select placeholder={t('fullName')}>
       <bds-select-option value="1" status="online">
         Millie Bobby
       </bds-select-option>
@@ -99,31 +127,34 @@ export const SelectStatus = () => {
 };
 
 export const CompleteSelectOption = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+
   return (
-    <bds-select placeholder="nome completo">
+    <bds-select placeholder={t('fullName')}>
       <bds-select-option title-text="Millie Bobby" value="1" status="online">
         <bds-icon slot="input-left" theme="outline" name="blip-ideas" size="medium"></bds-icon>
-        Clique aqui para selecionar Millie Bobby
+        {`${t('clickToSelectPrefix')} Millie Bobby`}
       </bds-select-option>
       <bds-select-option title-text="Finn Wolfhard" value="2" status="online">
         <bds-icon slot="input-left" theme="outline" name="camera" size="medium"></bds-icon>
-        Clique aqui para selecionar Finn Wolfhard
+        {`${t('clickToSelectPrefix')} Finn Wolfhard`}
       </bds-select-option>
       <bds-select-option title-text="David Harbour" value="3" status="offline">
         <bds-icon slot="input-left" theme="outline" name="cart-shop" size="medium"></bds-icon>
-        Clique aqui para selecionar David Harbour
+        {`${t('clickToSelectPrefix')} David Harbour`}
       </bds-select-option>
       <bds-select-option title-text="Gaten Matarazzo" value="4" status="online">
         <bds-icon slot="input-left" theme="outline" name="builder-test-bot" size="medium"></bds-icon>
-        Clique aqui para selecionar Gaten Matarazzo
+        {`${t('clickToSelectPrefix')} Gaten Matarazzo`}
       </bds-select-option>
       <bds-select-option title-text="Caleb McLaughlin" value="5" status="offline">
         <bds-icon slot="input-left" theme="outline" name="audio" size="medium"></bds-icon>
-        Clique aqui para selecionar Caleb McLaughlin
+        {`${t('clickToSelectPrefix')} Caleb McLaughlin`}
       </bds-select-option>
       <bds-select-option title-text="Noah Schnapp" value="6" status="offline">
         <bds-icon slot="input-left" theme="outline" name="eye-open" size="medium"></bds-icon>
-        Clique aqui para selecionar Noah Schnapp
+        {`${t('clickToSelectPrefix')} Noah Schnapp`}
       </bds-select-option>
     </bds-select>
   );

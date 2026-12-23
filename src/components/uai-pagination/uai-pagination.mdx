@@ -1,35 +1,134 @@
 import { Meta, Controls, Canvas } from '@storybook/addon-docs/blocks';
 import * as PaginationStories from './uai-pagination.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta of={PaginationStories} />
 
 # Pagination
 
+<Localized locale="en">
+
+Navigation between pages of a list or table: first, previous, next, and last page buttons, current page selector, and optionally items per page with range (`1-10 of 100`). Rendered as a `nav` with an accessible name, and icon buttons have localized `aria-label` values. Uses `uai-button` and `uai-select`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Navegação entre páginas de uma lista ou tabela: botões de primeira, anterior, próxima e última página, seletor da página atual e, opcionalmente, itens por página com o intervalo (`1-10 de 100`). É um `nav` com nome acessível, e os botões de ícone têm `aria-label` no idioma escolhido. Usa `uai-button` e `uai-select`.
+
+</Localized>
+
+<Localized locale="es">
+
+Navegación entre páginas de una lista o tabla: botones de primera, anterior, siguiente y última página, selector de la página actual y, opcionalmente, elementos por página con el intervalo (`1-10 de 100`). Es un `nav` con nombre accesible y los botones de icono tienen `aria-label` en el idioma elegido. Usa `uai-button` y `uai-select`.
+
+</Localized>
 
 <Canvas of={PaginationStories.Playground} />
 
 <Controls of={PaginationStories.Playground} />
 
+<Localized locale="en">
+
+## Controlled page
+
+`page` defines the current page, starting at 1, and values outside `1..pages` are clamped. `uaiPaginationChange` (`detail`: the page number) fires only on user interaction, never on load or when `page` changes externally.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Página controlada
 
 `page` define a página atual, começando em 1, e valores fora de `1..pages` são ajustados. `uaiPaginationChange` (`detail`: o número da página) dispara só por ação da pessoa, nunca ao carregar nem quando `page` muda por fora.
 
+</Localized>
+
+<Localized locale="es">
+
+## Página controlada
+
+`page` define la página actual, comenzando en 1, y los valores fuera de `1..pages` se ajustan. `uaiPaginationChange` (`detail`: el número de página) se dispara solo por acción de la persona, nunca al cargar ni cuando `page` cambia desde afuera.
+
+</Localized>
+
 <Canvas of={PaginationStories.Controlled} />
+
+<Localized locale="en">
+
+## Items per page
+
+Pass `total`, `pageSize`, and `pageSizeOptions`. The number of pages is computed (`ceil(total / pageSize)`) and `pages` is ignored. Changing the page size fires `uaiPageSizeChange` and resets the page to 1. Without `pageSizeOptions`, the selector and range are not shown.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Itens por página
 
 Passe `total`, `pageSize` e `pageSizeOptions`. O número de páginas é calculado (`ceil(total / pageSize)`) e `pages` é ignorado. Ao trocar o tamanho, `uaiPageSizeChange` dispara e a página volta para 1. Sem `pageSizeOptions` o seletor e o intervalo não aparecem.
 
+</Localized>
+
+<Localized locale="es">
+
+## Elementos por página
+
+Pase `total`, `pageSize` y `pageSizeOptions`. La cantidad de páginas se calcula (`ceil(total / pageSize)`) y `pages` se ignora. Al cambiar el tamaño, se dispara `uaiPageSizeChange` y la página vuelve a 1. Sin `pageSizeOptions`, el selector y el intervalo no aparecen.
+
+</Localized>
+
 <Canvas of={PaginationStories.WithItemsPerPage} />
+
+<Localized locale="en">
+
+## Single page and languages
+
+With one page or fewer, the buttons are disabled.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Página única e idiomas
 
 Com uma página ou menos, os botões ficam desabilitados.
 
+</Localized>
+
+<Localized locale="es">
+
+## Página única e idiomas
+
+Con una página o menos, los botones quedan deshabilitados.
+
+</Localized>
+
 <Canvas of={PaginationStories.SinglePage} />
 
 <Canvas of={PaginationStories.Languages} />
+
+<Localized locale="en">
+
+## Migration from `bds-pagination`
+
+| `bds-pagination` | `uai-pagination` |
+| --- | --- |
+| `startedPage` (on load only) | `page` (controlled) |
+| `pages` | `pages`, or computed from `total` and `pageSize` |
+| `numberItems` | `total` |
+| `itemsPage` (array or JSON string) | `pageSizeOptions` (array only) |
+| `pageCounter` (also changed items logic) | `pageCounter` only displays "of N pages" |
+| `bdsPaginationChange` | `uaiPaginationChange` |
+| `bdsItemsPerPageChange` (fired on load) | `uaiPageSizeChange` (user action only) |
+| `optionsPosition` | automatic |
+| `dtButtonInitial`, `dtButtonPrev`, `dtSelectNumber`, `dtButtonNext`, `dtButtonEnd` | same, plus `dtSelectSize` |
+
+On narrow screens, blocks wrap onto new lines instead of hiding items per page.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Migração de `bds-pagination`
 
@@ -46,3 +145,25 @@ Com uma página ou menos, os botões ficam desabilitados.
 | `dtButtonInitial`, `dtButtonPrev`, `dtSelectNumber`, `dtButtonNext`, `dtButtonEnd` | os mesmos, mais `dtSelectSize` |
 
 Em telas estreitas os blocos quebram de linha em vez de esconder os itens por página.
+
+</Localized>
+
+<Localized locale="es">
+
+## Migración desde `bds-pagination`
+
+| `bds-pagination` | `uai-pagination` |
+| --- | --- |
+| `startedPage` (solo al cargar) | `page` (controlada) |
+| `pages` | `pages`, o calculado a partir de `total` y `pageSize` |
+| `numberItems` | `total` |
+| `itemsPage` (array o cadena JSON) | `pageSizeOptions` (solo array) |
+| `pageCounter` (también cambiaba la lógica de elementos) | `pageCounter` solo muestra "de N páginas" |
+| `bdsPaginationChange` | `uaiPaginationChange` |
+| `bdsItemsPerPageChange` (se disparaba al cargar) | `uaiPageSizeChange` (solo por acción de la persona) |
+| `optionsPosition` | automático |
+| `dtButtonInitial`, `dtButtonPrev`, `dtSelectNumber`, `dtButtonNext`, `dtButtonEnd` | los mismos, más `dtSelectSize` |
+
+En pantallas estrechas, los bloques saltan de línea en lugar de ocultar los elementos por página.
+
+</Localized>

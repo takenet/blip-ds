@@ -1,15 +1,40 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as BarChartStories from './uai-bar-chart.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Bar Chart
+
+<Localized locale="en">
+
+## Overview
+
+`uai-bar-chart` renders a tokenized horizontal bar chart for comparing ordered categories across a shared numeric domain. Each bar is keyboard-accessible (`Tab`, `ArrowUp`, `ArrowDown`, `Enter`, `Escape`) and shows a tooltip with the formatted value.
+
+In React, import `UaiBarChart` and `UaiThemeProvider` from `blip-ds-react/dist/components`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
 `uai-bar-chart` renderiza um gráfico de barras horizontais tokenizado para comparar categorias ordenadas em um mesmo domínio numérico. Cada barra é acessível por teclado (`Tab`, `ArrowUp`, `ArrowDown`, `Enter`, `Escape`) e apresenta tooltip com o valor formatado.
 
 No React, importe `UaiBarChart` e `UaiThemeProvider` de `blip-ds-react/dist/components`.
+
+</Localized>
+
+<Localized locale="es">
+
+## Visión general
+
+`uai-bar-chart` renderiza un gráfico de barras horizontales tokenizado para comparar categorías ordenadas en un mismo dominio numérico. Cada barra es accesible por teclado (`Tab`, `ArrowUp`, `ArrowDown`, `Enter`, `Escape`) y muestra un tooltip con el valor formateado.
+
+En React, importa `UaiBarChart` y `UaiThemeProvider` de `blip-ds-react/dist/components`.
+
+</Localized>
 
 ```jsx
 <UaiBarChart
@@ -29,10 +54,42 @@ No React, importe `UaiBarChart` e `UaiThemeProvider` de `blip-ds-react/dist/comp
 <Canvas of={BarChartStories.Playground} />
 <Controls of={BarChartStories.Playground} />
 
+<Localized locale="en">
+
+## Percentage with fixed domain
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Percentual com domínio fixo
+
+</Localized>
+
+<Localized locale="es">
+
+## Porcentaje con dominio fijo
+
+</Localized>
 
 <Canvas of={BarChartStories.PercentRanking} />
 
+<Localized locale="en">
+
+## Empty state
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Estado vazio
+
+</Localized>
+
+<Localized locale="es">
+
+## Estado vacío
+
+</Localized>
 
 <Canvas of={BarChartStories.EmptyState} />

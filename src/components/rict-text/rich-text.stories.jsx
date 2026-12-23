@@ -104,7 +104,7 @@ Properties.argTypes = {
   },
   height: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },

@@ -35,22 +35,22 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'circle' },
     },
-    description: 'Define o formato do badge.',
+    description: 'Set the badge shape.',
     options: ['circle', 'triangle', 'triangle-reverse', 'polygon', 'square'],
     control: 'select',
   },
   icon: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Define o ícone a ser exibido no badge.',
+    description: 'Set the icon displayed in the badge.',
     control: 'text',
   },
   color: {
     table: {
       defaultValue: { summary: 'system' },
     },
-    description: 'Define a cor do badge.',
+    description: 'Set the badge color.',
     options: ['system', 'danger', 'warning', 'success', 'neutral'],
     control: 'select',
   },
@@ -58,14 +58,14 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Ativa a animação do badge.',
+    description: 'Enable badge animation.',
     control: 'boolean',
   },
   number: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Define o número a ser exibido no badge.',
+    description: 'Set the number displayed in the badge.',
     control: 'number',
   },
 };

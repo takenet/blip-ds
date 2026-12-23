@@ -1,27 +1,96 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiRadioStories from './uai-radio.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Radio
 
+<Localized locale="en">
+
+Allows selecting a single option. Use `uai-radio-group` to coordinate options, keyboard navigation, accessible naming, validation, and form submission.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Permite escolher uma única opção. Use `uai-radio-group` para coordenar opções, navegação por teclado, nome acessível, validação e envio de formulários.
+
+</Localized>
+
+<Localized locale="es">
+
+Permite elegir una única opción. Usa `uai-radio-group` para coordinar opciones, navegación por teclado, nombre accesible, validación y envío de formularios.
+
+</Localized>
 
 <Canvas of={UaiRadioStories.Playground} />
 
 <Controls of={UaiRadioStories.Playground} />
 
+<Localized locale="en">
+
+## States
+
+The hover and keyboard-focus halo fades in with subtle expansion and fades out with contraction. Both directions use `duration-fast` and `easing-standard`; under `prefers-reduced-motion: reduce`, the change is immediate. The focus outline remains independent of the animation.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Estados
 
 O halo de hover e foco por teclado entra com fade e expansão sutil e sai com fade e contração. As duas direções usam `duration-fast` e `easing-standard`; com `prefers-reduced-motion: reduce`, a mudança é imediata. O contorno de foco permanece independente da animação.
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+El halo de hover y foco por teclado entra con desvanecimiento y expansión sutil y sale con desvanecimiento y contracción. Ambas direcciones usan `duration-fast` y `easing-standard`; con `prefers-reduced-motion: reduce`, el cambio es inmediato. El contorno de foco permanece independiente de la animación.
+
+</Localized>
+
 <Canvas of={UaiRadioStories.States} />
+
+<Localized locale="en">
+
+## Sizes
+
+`size` accepts `short`, `standard` (default), and `tall`: 16, 20, and 24 px controls using tokens `sizing-sm`, `sizing-md`, and `sizing-lg`. The dot occupies half the control; the halo matches the size and label typography stays the same. Set `size` on each option in the group.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Tamanhos
 
 `size` aceita `short`, `standard` (padrão) e `tall`: controles de 16, 20 e 24 px com tokens `sizing-sm`, `sizing-md` e `sizing-lg`. O ponto ocupa metade do controle; o halo acompanha o tamanho e a tipografia do rótulo permanece igual. Defina `size` em cada opção do grupo.
 
+</Localized>
+
+<Localized locale="es">
+
+## Tamaños
+
+`size` acepta `short`, `standard` (predeterminado) y `tall`: controles de 16, 20 y 24 px con los tokens `sizing-sm`, `sizing-md` y `sizing-lg`. El punto ocupa la mitad del control; el halo acompaña el tamaño y la tipografía de la etiqueta permanece igual. Define `size` en cada opción del grupo.
+
+</Localized>
+
 <Canvas of={UaiRadioStories.Sizes} />
+
+<Localized locale="en">
+
+## Group and form
+
+In a group, set `name` and the initial value on `uai-radio-group`; the group submits a single form entry and child options should not declare `name`. Options can be wrapped in layout elements, as in the DS form template. Outside a group, radios sharing the same `name` and form owner maintain mutually exclusive selection; use `uai-radio-group` when you need an accessible group name and arrow-key navigation.
+
+Up/down and left/right arrow keys select the next enabled option and cycle through the group. Space selects the focused option. The group keeps only one option in the Tab sequence.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Grupo e formulário
 
@@ -29,7 +98,71 @@ No grupo, defina `name` e o valor inicial em `uai-radio-group`; o grupo envia um
 
 As setas para cima/baixo e esquerda/direita selecionam a próxima opção habilitada e percorrem o grupo em ciclo. Space seleciona a opção focada. O grupo mantém apenas uma opção na sequência de Tab.
 
+</Localized>
+
+<Localized locale="es">
+
+## Grupo y formulario
+
+En un grupo, define `name` y el valor inicial en `uai-radio-group`; el grupo envía una única entrada de formulario y los hijos no deben declarar `name`. Las opciones pueden estar envueltas por elementos de diseño, como en la plantilla de formulario del DS. Fuera del grupo, los radios con el mismo `name` y formulario propietario mantienen selección exclusiva; usa `uai-radio-group` cuando necesites un nombre accesible y navegación con flechas.
+
+Las flechas arriba/abajo e izquierda/derecha seleccionan la siguiente opción habilitada y recorren el grupo en ciclo. Space selecciona la opción enfocada. El grupo mantiene solo una opción en la secuencia de Tab.
+
+</Localized>
+
 <Canvas of={UaiRadioStories.Group} />
+
+<Localized locale="en">
+
+## API and events
+
+| Property or method | Description |
+| --- | --- |
+| `label` | Visible label associated with the native input. |
+| `size` | `short`, `standard` (default), or `tall`; additive extension to the BDS contract. |
+| `aria-label` | Accessible name of the option when there is no visible content. |
+| `value`, `name` | Value and name submitted when selected outside a group. |
+| `checked`, `disabled` | Option state and availability. |
+| `getInputElement()`, `getValue()`, `setFocus()` | Access to the input, reading state, and focusing. |
+| `uaiChange` | Emitted when the `checked` property changes; `detail` contains `{ checked }`. |
+| `uaiClickChange` | Emitted once per activation, including when clicking the already selected option; `detail` contains `{ checked }`. |
+
+### `uai-radio-group`
+
+The group accepts `value`, `name`, `required`, `requiredErrorMessage`, `disabled`, `aria-label`, and `aria-labelledby`. `uaiRadioGroupChange` emits `{ value }` when the selection changes. The group requires an accessible name and logs a console warning when both `aria-label` and `aria-labelledby` are missing.
+
+`required` blocks submission without a selection and `requiredErrorMessage` sets the native message. Reset restores the initial value; the group also follows `fieldset disabled`.
+
+## Accessibility
+
+- Provide an accessible name for the group and a label for each option.
+- The group exposes `role="radiogroup"` and each option uses a native radio input.
+- Arrow-key navigation skips disabled options; Tab enters the group at the selected option or the first enabled option.
+- Appearance preserves system indicators in forced-colors mode.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Control and label | `sizing-sm`, `sizing-md`, `sizing-lg`, half the control for the dot, `control-height-short`, `spacing-xs`, `body-base`, `font-weight-regular` |
+| Shape and border | `border-width-default`, `border-width-thick`, `border-input`, `border-ring` |
+| Selection and hover | `action-primary-default`, `overlay-hover` |
+| Disabled | `content-disabled`, `surface-paper` |
+| Motion | `duration-fast`, `easing-standard`; no transition under reduced motion |
+
+## Migration from `bds-radio` and `bds-radio-group`
+
+Use `uai-radio` and `uai-radio-group` in new development. The properties `label`, `value`, `name`, `checked`, `disabled`, `dataTest`, `getInputElement()`, and `getValue()` remain available. Events change from `bdsChange`, `bdsClickChange`, and `bdsRadioGroupChange` to `uaiChange`, `uaiClickChange`, and `uaiRadioGroupChange`. The UAI group coordinates form participation, keyboard navigation, and accessibility.
+
+UAI keeps a single native focus point and fixes the duplicate keyboard event emission from BDS Radio: each activation emits only one `uaiClickChange`. Standalone radios with the same name and form now coordinate mutually exclusive selection across shadow roots. The group ignores options from nested groups and clears values with no matching enabled option.
+
+## Design
+
+[Radio in Figma (DS Intelligence)](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=3261-7479)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## API e eventos
 
@@ -76,3 +209,55 @@ O UAI mantém um único ponto de foco nativo e corrige a emissão duplicada do e
 ## Design
 
 [Radio no Figma (DS Intelligence)](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=3261-7479)
+
+</Localized>
+
+<Localized locale="es">
+
+## API y eventos
+
+| Propiedad o método | Descripción |
+| --- | --- |
+| `label` | Etiqueta visible asociada al input nativo. |
+| `size` | `short`, `standard` (predeterminado) o `tall`; extensión aditiva al contrato BDS. |
+| `aria-label` | Nombre accesible de la opción cuando no hay contenido visible. |
+| `value`, `name` | Valor y nombre enviados cuando se selecciona fuera del grupo. |
+| `checked`, `disabled` | Estado y disponibilidad de la opción. |
+| `getInputElement()`, `getValue()`, `setFocus()` | Acceso al input, lectura del estado y enfoque. |
+| `uaiChange` | Emitido cuando cambia la propiedad `checked`; `detail` contiene `{ checked }`. |
+| `uaiClickChange` | Emitido una vez por activación, incluso al hacer clic en la opción ya seleccionada; `detail` contiene `{ checked }`. |
+
+### `uai-radio-group`
+
+El grupo acepta `value`, `name`, `required`, `requiredErrorMessage`, `disabled`, `aria-label` y `aria-labelledby`. `uaiRadioGroupChange` emite `{ value }` cuando cambia la selección. El grupo requiere un nombre accesible y advierte en la consola cuando faltan `aria-label` y `aria-labelledby`.
+
+`required` bloquea el envío sin selección y `requiredErrorMessage` define el mensaje nativo. Reset restaura el valor inicial; el grupo también responde a `fieldset disabled`.
+
+## Accesibilidad
+
+- Usa un nombre accesible para el grupo y una etiqueta para cada opción.
+- El grupo expone `role="radiogroup"` y cada opción utiliza un input radio nativo.
+- La navegación con flechas omite opciones deshabilitadas; Tab entra al grupo por la opción seleccionada o la primera habilitada.
+- La apariencia preserva los indicadores del sistema en modo de colores forzados.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Control y etiqueta | `sizing-sm`, `sizing-md`, `sizing-lg`, mitad del control para el punto, `control-height-short`, `spacing-xs`, `body-base`, `font-weight-regular` |
+| Forma y borde | `border-width-default`, `border-width-thick`, `border-input`, `border-ring` |
+| Selección y hover | `action-primary-default`, `overlay-hover` |
+| Deshabilitado | `content-disabled`, `surface-paper` |
+| Movimiento | `duration-fast`, `easing-standard`; sin transición con movimiento reducido |
+
+## Migración desde `bds-radio` y `bds-radio-group`
+
+Usa `uai-radio` y `uai-radio-group` en nuevos desarrollos. Las propiedades `label`, `value`, `name`, `checked`, `disabled`, `dataTest`, `getInputElement()` y `getValue()` siguen disponibles. Los eventos cambian de `bdsChange`, `bdsClickChange` y `bdsRadioGroupChange` a `uaiChange`, `uaiClickChange` y `uaiRadioGroupChange`. El grupo UAI coordina formulario, navegación por teclado y accesibilidad.
+
+UAI mantiene un único punto de foco nativo y corrige la emisión duplicada del evento por teclado en el Radio BDS: cada activación emite solo un `uaiClickChange`. Los radios independientes con el mismo nombre y formulario ahora coordinan la selección exclusiva entre shadow roots. El grupo ignora opciones de grupos anidados y limpia valores sin opción habilitada correspondiente.
+
+## Diseño
+
+[Radio en Figma (DS Intelligence)](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=3261-7479)
+
+</Localized>

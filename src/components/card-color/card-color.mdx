@@ -1,10 +1,39 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
 import * as CardColor from './card-color.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source, Unstyled } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 <br></br>
+
+<Localized locale="en">
+
+# Colors
+
+Uai Design System recently updated the default color palettes for blip-ds components to follow Blip's new color palette. This means greater accessibility and usability across the color variants provided by the library.
+
+<br></br>
+## Using the default Blip color palette
+
+To use the default colors from Uai Design System, simply import the color variables into a SASS file and use them directly in your styles. This approach significantly simplifies implementation, ensuring visual consistency and making design maintenance easier across the entire application.
+
+<br></br>
+## Styling a Component via Sass
+
+Color tokens were defined in the Design System through variables using Sass.
+
+To make these variables available, import them from the path shown below.
+
+<br></br>
+### Create an SCSS File for the Page
+
+Check whether the project has the Sass library installed. If not, install it by running the following command:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 # Cores
 
 O Uai Design System recentemente atualizou as paletas de cores padrão para os componentes blip-ds para seguir a nova paleta de cores da Blip. Isso significa mais acessibilidade e usabilidade em termos das variantes de cores fornecidas pela biblioteca.
@@ -12,7 +41,7 @@ O Uai Design System recentemente atualizou as paletas de cores padrão para os c
 <br></br>
 ## Usando a paleta de cores padrão Blip
 
-Para utilizar as cores padrões do Uai Design System, basta importar as variáveis de cores em um arquivo SASS e utilizá-las diretamente em seus estilos. Essa abordagem simplifica significativamente o processo de implementação, garantindo consistência visual e facilitando a manutenção do design em toda a aplicação. 
+Para utilizar as cores padrões do Uai Design System, basta importar as variáveis de cores em um arquivo SASS e utilizá-las diretamente em seus estilos. Essa abordagem simplifica significativamente o processo de implementação, garantindo consistência visual e facilitando a manutenção do design em toda a aplicação.
 
 <br></br>
 ## Estilizar um Componente via Sass
@@ -26,9 +55,49 @@ Para disponibilizar essas variáveis é necessário importar pelo destino indica
 
 Verifique se o projeto possui a biblioteca Sass instalada. Caso não possua, instale rodando o seguinte comando:
 
+</Localized>
+
+<Localized locale="es">
+
+# Colores
+
+Uai Design System actualizó recientemente las paletas de colores predeterminadas para los componentes blip-ds para seguir la nueva paleta de colores de Blip. Esto significa mayor accesibilidad y usabilidad en las variantes de colores proporcionadas por la biblioteca.
+
+<br></br>
+## Usando la paleta de colores predeterminada de Blip
+
+Para utilizar los colores predeterminados de Uai Design System, basta con importar las variables de colores en un archivo SASS y utilizarlas directamente en tus estilos. Este enfoque simplifica significativamente la implementación, garantizando consistencia visual y facilitando el mantenimiento del diseño en toda la aplicación.
+
+<br></br>
+## Estilizar un Componente mediante Sass
+
+Los tokens de colores se definieron en el Design System mediante variables usando Sass.
+
+Para disponer de estas variables es necesario importarlas desde la ruta indicada a continuación.
+
+<br></br>
+### Crear un archivo SCSS para la Página
+
+Verifica si el proyecto tiene instalada la biblioteca Sass. Si no la tiene, instálala ejecutando el siguiente comando:
+
+</Localized>
+
 ```bash
 npm install sass
 ```
+
+<Localized locale="en">
+
+In the folder where the HTML file to be updated is located, add an SCSS file if one does not already exist.
+
+<br></br>
+### Import Color Variables in SCSS
+
+In the SCSS file, import the variables:
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Na pasta onde se encontra o arquivo HTML do que será alterado, adicione um arquivo SCSS, caso não exista.
 
@@ -37,14 +106,49 @@ Na pasta onde se encontra o arquivo HTML do que será alterado, adicione um arqu
 
 No arquivo SCSS, realize a importação das variáveis:
 
+</Localized>
+
+<Localized locale="es">
+
+En la carpeta donde se encuentra el archivo HTML que se modificará, agrega un archivo SCSS si no existe.
+
+<br></br>
+### Importar las Variables de Colores en el SCSS
+
+En el archivo SCSS, realiza la importación de las variables:
+
+</Localized>
+
 ```css
 @use "~blip-ds/dist/collection/styles/_colors.scss" as *;
 ```
+
+<Localized locale="en">
+
+<br></br>
+### Reference Element Classes in SCSS
+
+Using the `class` or `className` property (in React projects), reference the class value that will be used to style the element:
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 <br></br>
 ### Referenciar as Classes dos Elementos no SCSS
 
 Através da propriedade `class` ou `className` (em projetos React), referencie com um valor que será usado para estilizar o elemento:
+
+</Localized>
+
+<Localized locale="es">
+
+<br></br>
+### Referenciar las Clases de los Elementos en el SCSS
+
+Mediante la propiedad `class` o `className` (en proyectos React), referencia el valor que se utilizará para estilizar el elemento:
+
+</Localized>
 
 ```html
 <bds-grid>
@@ -54,10 +158,32 @@ Através da propriedade `class` ou `className` (em projetos React), referencie c
 </bds-grid>
 ```
 
+<Localized locale="en">
+
+<br></br>
+### Apply the Variable to the Property
+
+In the SCSS file, with the variables imported, use the desired color property and apply the corresponding color variable:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 <br></br>
 ### Aplicar a Variável na Propriedade
 
 No arquivo SCSS, com a importação das variáveis realizadas, utilize a propriedade de cor desejada e aplique a variável referente à cor definida:
+
+</Localized>
+
+<Localized locale="es">
+
+<br></br>
+### Aplicar la Variable en la Propiedad
+
+En el archivo SCSS, una vez importadas las variables, utiliza la propiedad de color deseada y aplica la variable correspondiente al color definido:
+
+</Localized>
 
 ```css
 @use "~blip-ds/dist/collection/styles/_colors.scss" as *;
@@ -75,6 +201,23 @@ No arquivo SCSS, com a importação das variáveis realizadas, utilize a proprie
 }
 ```
 
+<Localized locale="en">
+
+<br></br>
+## Customizing Design System Colors
+
+It is possible to customize or override colors locally. By applying them in a global CSS file, you can change variable values or import a new CSS file.
+
+<br></br>
+### Global CSS/SCSS File in the Project
+
+<br></br>
+#### Colors
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 <br></br>
 ## Customizando Cores do Design System
 
@@ -86,6 +229,23 @@ No arquivo SCSS, com a importação das variáveis realizadas, utilize a proprie
 <br></br>
 #### Cores
 
+</Localized>
+
+<Localized locale="es">
+
+<br></br>
+## Personalizando Colores del Design System
+
+Es posible personalizar o sobrescribir localmente los colores. Aplicándolos en un CSS global, cambiamos los valores de las variables o importamos un nuevo archivo al CSS.
+
+<br></br>
+### Archivo Global CSS/SCSS en el Proyecto
+
+<br></br>
+#### Colores
+
+</Localized>
+
 ```css
 :root {
   --color-brand: indique a cor escolhida;
@@ -93,6 +253,22 @@ No arquivo SCSS, com a importação das variáveis realizadas, utilize a proprie
   --color-secondary: indique a cor escolhida;
 }
 ```
+
+<Localized locale="en">
+
+<br></br>
+#### Fonts
+
+Specify the font in the project's global CSS to override the Design System font (`Nunito Sans`).
+
+<br></br>
+### Attention!
+
+Be careful when applying global selectors such as `*`. These rules can apply styles to component tags. Applying the example below is not recommended:
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 <br></br>
 #### Fontes
@@ -104,6 +280,22 @@ Indique a fonte no CSS global do projeto para substituir a fonte do Design Syste
 
 É preciso tomar cuidado com a aplicação de classes globais como `*`. Essas definições conseguem aplicar estilos nas tags dos componentes. Não é recomendado a aplicação do exemplo abaixo:
 
+</Localized>
+
+<Localized locale="es">
+
+<br></br>
+#### Fuentes
+
+Indica la fuente en el CSS global del proyecto para reemplazar la fuente del Design System (`Nunito Sans`).
+
+<br></br>
+### ¡Atención!
+
+Es necesario tener cuidado con la aplicación de selectores globales como `*`. Estas definiciones pueden aplicar estilos en las etiquetas de los componentes. No se recomienda aplicar el siguiente ejemplo:
+
+</Localized>
+
 ```css
 * {
   padding: 0;
@@ -111,9 +303,35 @@ Indique a fonte no CSS global do projeto para substituir a fonte do Design Syste
 }
 ```
 
+<Localized locale="en">
+
+<br></br>
+## Using the theme component to apply colors
+
+The Theme Provider component simplifies theme management in projects, allowing developers to easily define and control the application's global theme. By encapsulating the theme in a single component, it simplifies code maintenance and supports dynamic themes such as light, dark, and high contrast. This results in consistent, flexible, and accessible interfaces, delivering an exceptional user experience.
+
+[See how to implement the theme component here.](https://design.blip.ai/d/UbKsV1JhXTK4/instalacao#/comece-a-usar/utilizar-temas-do-uai-design-system)
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 <br></br>
 ## Usando o componente de tema para aplicar cores
 
 O componente Theme Provider simplifica a gestão de temas em projetos, permitindo aos desenvolvedores definir e controlar facilmente o tema global da aplicação. Ao encapsular o tema em um único componente, facilita a manutenção do código e oferece suporte a temas dinâmicos, como claros, escuros e de alto contraste. Isso resulta em interfaces consistentes, flexíveis e acessíveis, proporcionando uma experiência de usuário excepcional.
 
 [Veja como implementar o componente de tema aqui.](https://design.blip.ai/d/UbKsV1JhXTK4/instalacao#/comece-a-usar/utilizar-temas-do-uai-design-system)
+
+</Localized>
+
+<Localized locale="es">
+
+<br></br>
+## Usando el componente de tema para aplicar colores
+
+El componente Theme Provider simplifica la gestión de temas en proyectos, permitiendo a los desarrolladores definir y controlar fácilmente el tema global de la aplicación. Al encapsular el tema en un único componente, facilita el mantenimiento del código y ofrece soporte para temas dinámicos, como claro, oscuro y de alto contraste. Esto da como resultado interfaces consistentes, flexibles y accesibles, brindando una experiencia de usuario excepcional.
+
+[Consulta aquí cómo implementar el componente de tema.](https://design.blip.ai/d/UbKsV1JhXTK4/instalacao#/comece-a-usar/utilizar-temas-do-uai-design-system)
+
+</Localized>

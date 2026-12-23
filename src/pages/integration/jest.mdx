@@ -1,33 +1,76 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Unstyled } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta id="integrações-jest" title="Integrations/Jest" />
 
+<Localized locale="en">
 
-# Jest
+<h1 id="jest">Jest</h1>
 
-<br></br>
+Jest is a widely used JavaScript testing framework developed by Facebook. It is designed to be fast, easy to configure, and provides a complete testing experience for JavaScript applications in both browser and Node.js environments.
+
+Key features of Jest include:
+
+1. **Simple syntax:** Jest provides a clear, intuitive testing syntax that makes tests easier to write and read.
+2. **Built-in test runner:** It includes a test runner that executes tests efficiently and gives immediate feedback on passes and failures.
+3. **Built-in assertions:** Jest comes with an assertion library that simplifies verifying expected code behavior.
+4. **Automatic mocking:** It simplifies mocking to isolate specific parts of code during tests, helping ensure consistency and reliability.
+5. **Zero-config defaults:** Jest is preconfigured for many common use cases, reducing manual setup.
+6. **Snapshot support:** It supports snapshots, which capture a component's state or a function's output at a point in time to detect regressions.
+7. **Extensibility:** Jest can be extended with plugins and customizations to fit project-specific needs.
+
+Overall, Jest is a capable and developer-friendly tool for testing JavaScript code, widely adopted for its ease of use and comprehensive feature set.
+
+To help test events emitted by UAI Design System components in Jest, we provide a helper function called `CustomEventMock`:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h1 id="jest">Jest</h1>
+
 O Jest é um framework de teste de JavaScript amplamente utilizado, desenvolvido pelo Facebook. Ele é projetado para ser rápido, fácil de configurar e fornece uma experiência de teste completa para aplicativos JavaScript, seja no ambiente do navegador ou em ambientes Node.js.
 
 Algumas características-chave do Jest incluem:
 
-<ol>
-  <li><strong>Sintaxe Simples:</strong> O Jest fornece uma sintaxe de teste simples e intuitiva, facilitando a escrita e leitura dos testes.</li>
-  <li><strong>Test Runner Integrado:</strong> Ele possui um test runner integrado que executa os testes de forma eficiente, fornecendo feedback instantâneo sobre o sucesso ou falha dos testes.</li>
-  <li><strong>Asserções Integradas:</strong> O Jest inclui uma biblioteca de asserções integrada que simplifica a verificação do comportamento do código em relação ao esperado.</li>
-  <li><strong>Mocking Automático:</strong> Facilita o uso de mocks (simulações) para isolar partes específicas do código durante os testes, o que ajuda a garantir a consistência e confiabilidade dos testes.</li>
-  <li><strong>Configuração Automática:</strong> O Jest é configurado automaticamente para muitos casos de uso comuns, reduzindo a necessidade de configuração manual.</li>
-  <li><strong>Suporte para Snapshots:</strong> Ele oferece suporte para snapshots, que são capturas do estado de um componente ou saída de uma função em um determinado momento. Isso ajuda a detectar regressões no código ao longo do tempo.</li>
-  <li><strong>Extensibilidade:</strong> É possível estender o Jest com plugins e personalizações para atender às necessidades específicas de um projeto.</li>
-</ol>
+1. **Sintaxe Simples:** O Jest fornece uma sintaxe de teste simples e intuitiva, facilitando a escrita e leitura dos testes.
+2. **Test Runner Integrado:** Ele possui um test runner integrado que executa os testes de forma eficiente, fornecendo feedback instantâneo sobre o sucesso ou falha dos testes.
+3. **Asserções Integradas:** O Jest inclui uma biblioteca de asserções integrada que simplifica a verificação do comportamento do código em relação ao esperado.
+4. **Mocking Automático:** Facilita o uso de mocks (simulações) para isolar partes específicas do código durante os testes, o que ajuda a garantir a consistência e confiabilidade dos testes.
+5. **Configuração Automática:** O Jest é configurado automaticamente para muitos casos de uso comuns, reduzindo a necessidade de configuração manual.
+6. **Suporte para Snapshots:** Ele oferece suporte para snapshots, que são capturas do estado de um componente ou saída de uma função em um determinado momento. Isso ajuda a detectar regressões no código ao longo do tempo.
+7. **Extensibilidade:** É possível estender o Jest com plugins e personalizações para atender às necessidades específicas de um projeto.
 
 No geral, o Jest é uma ferramenta poderosa e amigável para testar código JavaScript, e é amplamente adotado pela comunidade de desenvolvedores devido à sua facilidade de uso e recursos abrangentes.
 
 Pensando em todos o funcionamento do Jest pela comunidade montamos uma Doc para servir de auxilio para ultilizar os Eventos dos componentes do nosso UAI Design System para auxiliar na aplicação dos teste em Jest.
 
-<br></br>
-
 Sendo assim criamos uma função chamada CustomEventMock para auxiliar na aplicação dos eventos quando forem necessários, segue abaixo o exemplo:
+
+</Localized>
+
+<Localized locale="es">
+
+<h1 id="jest">Jest</h1>
+
+Jest es un framework de pruebas de JavaScript ampliamente utilizado, desarrollado por Facebook. Está diseñado para ser rápido y fácil de configurar, y ofrece una experiencia completa de pruebas para aplicaciones JavaScript tanto en el navegador como en Node.js.
+
+Algunas características clave de Jest incluyen:
+
+1. **Sintaxis simple:** Jest ofrece una sintaxis clara e intuitiva que facilita la escritura y lectura de las pruebas.
+2. **Test runner integrado:** Incluye un ejecutor de pruebas eficiente que proporciona comentarios inmediatos sobre los resultados.
+3. **Aserciones integradas:** Incorpora una biblioteca de aserciones que simplifica verificar el comportamiento esperado del código.
+4. **Mocking automático:** Facilita la simulación de dependencias para aislar partes específicas del código y asegurar pruebas confiables.
+5. **Configuración automática:** Viene preconfigurado para los casos de uso más comunes, reduciendo la configuración manual.
+6. **Soporte para snapshots:** Permite capturar el estado de un componente o la salida de una función en un momento dado para detectar regresiones.
+7. **Extensibilidad:** Se puede ampliar con complementos y configuraciones personalizadas según las necesidades de cada proyecto.
+
+En general, Jest es una herramienta sólida y práctica para probar código JavaScript, ampliamente adoptada por su facilidad de uso y sus capacidades.
+
+Para facilitar las pruebas de eventos de los componentes de UAI Design System en Jest, creamos la función auxiliar `CustomEventMock`:
+
+</Localized>
 
 ```jsx
 export const CustomEventMock = (type: string, expect: any) => {
@@ -41,7 +84,24 @@ export const CustomEventMock = (type: string, expect: any) => {
   return customEvent;
 }
 ```
+
+<Localized locale="en">
+
+You can place this function in a utility file (in our example we name it `scripts`, but you can export it from any JavaScript or TypeScript file). Below is an example of using it to trigger a change event on the `BdsInput` component:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Essa função você pode inserir ela dentro do um arquivo util, no nosso exemplo colocamos em um arquivo com o nome scripts mas você pode inserir em qualquer arquivo javasccript para exportação. Abaixo segue um exemplo de como ficaria aplicada essa função para monitorar um evento de change como no componente BdsInput:
+
+</Localized>
+
+<Localized locale="es">
+
+Puedes colocar esta función en un archivo de utilidades (en nuestro ejemplo la guardamos en `scripts`, pero puedes exportarla desde cualquier archivo JavaScript o TypeScript). A continuación se muestra cómo usarla para disparar un evento de cambio en el componente `BdsInput`:
+
+</Localized>
 
 ```jsx
 import { render, fireEvent, screen } from '@testing-library/react';

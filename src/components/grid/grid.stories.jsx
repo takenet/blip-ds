@@ -1,6 +1,19 @@
 import React from 'react';
 import DocumentationTemplate from './grid.mdx';
 import { BdsGrid } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    containerText: 'Container text',
+  },
+  'pt-BR': {
+    containerText: 'Texto do Container',
+  },
+  es: {
+    containerText: 'Texto del contenedor',
+  },
+};
 
 export default {
   title: 'BDS Components/[deprecated] Grid',
@@ -24,11 +37,15 @@ const paperSize = {
 };
 
 
-export const Properties = (args) => (
-  <bds-grid style={gridStyle} container={args.container} align-items={args.alignItems} container-fluid={args.containerFluid} direction={args.direction} flex-wrap={args.flexWrap} gap={args.gap} height={args.height} justify-content={args.justifyContent} margin={args.margin} padding={args.padding} xxs={args.xxs} xs={args.xs} sm={args.sm} md={args.md} lg={args.lg} xg={args.xg} xxs-off-set={args.xxsOffset} xs-off-set={args.xsOffset} sm-off-set={args.smOffset} md-off-set={args.mdOffset} lg-off-set={args.lgOffset}>
-    <bds-typo bold="semi-bold" style={{color: '#fff'}}>Texto do Container</bds-typo>
-  </bds-grid>
-);
+export const Properties = (args) => {
+  const locale = useStorybookLocale();
+
+  return (
+    <bds-grid style={gridStyle} container={args.container} align-items={args.alignItems} container-fluid={args.containerFluid} direction={args.direction} flex-wrap={args.flexWrap} gap={args.gap} height={args.height} justify-content={args.justifyContent} margin={args.margin} padding={args.padding} xxs={args.xxs} xs={args.xs} sm={args.sm} md={args.md} lg={args.lg} xg={args.xg} xxs-off-set={args.xxsOffset} xs-off-set={args.xsOffset} sm-off-set={args.smOffset} md-off-set={args.mdOffset} lg-off-set={args.lgOffset}>
+      <bds-typo bold="semi-bold" style={{color: '#fff'}}>{translate(COPY, 'containerText', locale)}</bds-typo>
+    </bds-grid>
+  );
+};
 
 Properties.args = {
   alignItems: '',
@@ -58,144 +75,144 @@ Properties.args = {
 Properties.argTypes = {
   alignItems: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ["baseline", "center", "flex-end", "flex-start", "stretch"],
     control: 'select',
   },
   container: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'boolean',
   },
   containerFluid: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'boolean',
   },
   direction: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ["column", "column-reverse", "row", "row-reverse"],
     control: 'select',
   },
   flexWrap: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ["wrap", "wrap-reverse"],
     control: 'select',
   },
   gap: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ["1", "12", "2", "3", "4", "8", "half", "none"],
     control: 'select',
   },
   height: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },
   justifyContent: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ["center", "flex-end", "flex-start", "space-around", "space-between", "space-evenly", "stretch"],
     control: 'select',
   },
   margin: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ["none", "1", "2", "3", "4", "5", "6", "half", "l-none", "l-half", "l-1", "l-2", "l-3", "l-4", "l-5", "l-6", "b-none", "b-half", "b-1", "b-2", "b-3", "b-4", "b-5", "b-6", "r-none", "r-half", "r-1", "r-2", "r-3", "r-4", "r-5", "r-6", "t-none", "t-half", "t-1", "t-2", "t-3", "t-4", "t-5", "t-6", "y-none", "y-half", "y-1", "y-2", "y-3", "y-4", "y-5", "y-6", "x-none", "x-half", "x-1", "x-2", "x-3", "x-4", "x-5", "x-6"],
     control: 'select',
   },
   padding: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ['vazio', 'hover'],
     control: 'select',
   },
   xxs: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ['vazio', 'hover'],
     control: 'select',
   },
   xs: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ['vazio', 'hover'],
     control: 'select',
   },
   sm: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ['vazio', 'hover'],
     control: 'select',
   },
   md: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ['vazio', 'hover'],
     control: 'select',
   },
   lg: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ['vazio', 'hover'],
     control: 'select',
   },
   xg: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ['vazio', 'hover'],
     control: 'select',
   },
   xxsOffset: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ['vazio', 'hover'],
     control: 'select',
   },
   xsOffset: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ['vazio', 'hover'],
     control: 'select',
   },
   smOffset: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ['vazio', 'hover'],
     control: 'select',
   },
   mdOffset: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ['vazio', 'hover'],
     control: 'select',
   },
   lgOffset: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     options: ['vazio', 'hover'],
@@ -203,7 +220,7 @@ Properties.argTypes = {
   },
   xgOffset: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     options: ['vazio', 'hover'],

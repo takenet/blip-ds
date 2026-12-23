@@ -1,16 +1,49 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta id="integrações-tags-com-prefixo-micro-frontends" title="Integrations/Tags com prefixo (micro frontends)" />
 
-# Tags com prefixo (micro frontends)
+<Localized locale="en">
+
+<h1 id="tags-com-prefixo-micro-frontends">Prefixed tags (micro frontends)</h1>
+
+Custom elements share a single global registry per page: the first `customElements.define('uai-button')` wins. When a micro frontend (MFE) runs inside a host application that has already registered `blip-ds` (such as Portal), the MFE renders with the host's version rather than its own. A new component or bug fix would only reach the MFE after the host updates `blip-ds`.
+
+With prefixed tags, the MFE registers its own version under a different tag name (for example, `ds-1a2b3c4d-uai-button`). Both versions coexist on the same page, each with its own tag name. Applications that do not enable prefixing are unaffected.
+
+<h2 id="como-ligar-no-react">How to enable in React</h2>
+
+Import **all** components from `blip-ds-react/dist/scoped` instead of `blip-ds-react` or `blip-ds-react/dist/components`:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h1 id="tags-com-prefixo-micro-frontends">Tags com prefixo (micro frontends)</h1>
 
 Os custom elements usam um registro global por página: o primeiro `customElements.define('uai-button')` vence. Quando um micro frontend (MFE) roda dentro de uma aplicação que já registrou o blip-ds (como o Portal), o MFE renderiza com a versão da aplicação, e não com a dele. Um componente novo ou uma correção só chegariam ao MFE depois de a aplicação atualizar o blip-ds.
 
 Com as tags com prefixo, o MFE registra os componentes da versão dele com outro nome (por exemplo, `ds-1a2b3c4d-uai-button`). As duas versões convivem na mesma página, cada uma com o seu nome. Quem não liga o prefixo não muda nada.
 
-## Como ligar no React
+<h2 id="como-ligar-no-react">Como ligar no React</h2>
 
 Importe **todos** os componentes de `blip-ds-react/dist/scoped`, no lugar de `blip-ds-react` ou `blip-ds-react/dist/components`:
+
+</Localized>
+
+<Localized locale="es">
+
+<h1 id="tags-com-prefixo-micro-frontends">Etiquetas con prefijo (micro frontends)</h1>
+
+Los custom elements comparten un registro global por página: el primer `customElements.define('uai-button')` gana. Cuando un micro frontend (MFE) se ejecuta dentro de una aplicación anfitriona que ya registró `blip-ds` (como Portal), el MFE se renderiza con la versión de la aplicación anfitriona y no con la suya. Un componente nuevo o una corrección solo llegarían al MFE después de que la aplicación anfitriona actualizara `blip-ds`.
+
+Con las etiquetas con prefijo, el MFE registra los componentes de su versión con otro nombre (por ejemplo, `ds-1a2b3c4d-uai-button`). Ambas versiones conviven en la misma página, cada una con su propio nombre. Quien no active el prefijo no cambia nada.
+
+<h2 id="como-ligar-no-react">Cómo activarlo en React</h2>
+
+Importa **todos** los componentes desde `blip-ds-react/dist/scoped`, en lugar de `blip-ds-react` o `blip-ds-react/dist/components`:
+
+</Localized>
 
 ```tsx
 import { UaiButton, UaiSelect, UaiSelectOption, TAG_PREFIX, scopedTag } from 'blip-ds-react/dist/scoped';
@@ -18,14 +51,44 @@ import { UaiButton, UaiSelect, UaiSelectOption, TAG_PREFIX, scopedTag } from 'bl
 <UaiButton onClick={save}>Salvar</UaiButton>;
 ```
 
+<Localized locale="en">
+
+This entry point enables the prefix before creating the wrappers. Components, props, and events (`uaiChange`, `uaiClick`...) stay the same; only the DOM tag name changes.
+
+- **Do not import** `blip-ds-react` or `blip-ds-react/dist/components` anywhere in the MFE. If either is loaded before `scoped`, the wrappers are created without the prefix and render the host page's version.
+- **Do not call** `defineCustomElements` from the loader (`blip-ds/loader`) in the MFE. The `scoped` wrappers already register the components they use. In local development without Portal, it is also unnecessary: `scoped` works standalone.
+
+<h2 id="como-ligar-sem-react">How to enable without React</h2>
+
+Call `scopeTags()` once before registering any component from `blip-ds/dist/components`:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Esse entry liga o prefixo antes de criar os wrappers. Os componentes, as props e os eventos (`uaiChange`, `uaiClick`...) são os mesmos; só o nome da tag no DOM muda.
 
 - **Não importe** `blip-ds-react` nem `blip-ds-react/dist/components` em nenhum lugar do MFE. Se um desses imports for carregado antes do `scoped`, os wrappers são criados sem o prefixo e renderizam a versão da página.
 - **Não chame** `defineCustomElements` do loader (`blip-ds/loader`) no MFE. Os wrappers do `scoped` já registram os componentes que usam. Em desenvolvimento, sem o Portal em volta, também não é preciso: o `scoped` funciona sozinho.
 
-## Como ligar sem React
+<h2 id="como-ligar-sem-react">Como ligar sem React</h2>
 
 Chame `scopeTags()` uma vez, antes de registrar qualquer componente de `blip-ds/dist/components`:
+
+</Localized>
+
+<Localized locale="es">
+
+Este punto de entrada activa el prefijo antes de crear los wrappers. Los componentes, las props y los eventos (`uaiChange`, `uaiClick`...) son los mismos; solo cambia el nombre de la etiqueta en el DOM.
+
+- **No importes** `blip-ds-react` ni `blip-ds-react/dist/components` en ningún lugar del MFE. Si alguno se carga antes de `scoped`, los wrappers se crean sin prefijo y renderizan la versión de la página anfitriona.
+- **No llames** a `defineCustomElements` del loader (`blip-ds/loader`) en el MFE. Los wrappers de `scoped` ya registran los componentes que usan. En desarrollo, sin Portal alrededor, tampoco hace falta: `scoped` funciona por sí solo.
+
+<h2 id="como-ligar-sem-react">Cómo activarlo sin React</h2>
+
+Llama a `scopeTags()` una vez antes de registrar cualquier componente de `blip-ds/dist/components`:
+
+</Localized>
 
 ```js
 import { scopeTags } from 'blip-ds/dist/components/index.js';
@@ -36,16 +99,50 @@ defineUaiButton();
 document.body.insertAdjacentHTML('beforeend', `<${prefix}-uai-button>Salvar</${prefix}-uai-button>`);
 ```
 
-## O prefixo
+<Localized locale="en">
+
+<h2 id="o-prefixo">The prefix</h2>
+
+- The default is the `blip-ds` release prefix: `ds-` followed by a hash of the component code. It is the same for all apps on the same release (so they share the registered components) and different across releases (so they never collide). The number of `blip-ds` copies on a page equals the number of distinct releases in use, not the number of MFEs.
+- A custom prefix is also accepted: `scopeTags('meu-app')`. Use only lowercase letters, numbers, and internal hyphens, starting with a letter.
+- Only `uai-*` and `bds-*` tags receive the prefix.
+- The prefix is enabled once per page: calling it again with the same prefix is a no-op, and calling it with a different prefix throws an error because already-registered components would keep the old name.
+
+<h2 id="seletores-css-e-testes-do-mfe">Selectors, CSS, and MFE tests</h2>
+
+Selectors written with the unprefixed tag name will no longer match the MFE's components. Use the registered name:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h2 id="o-prefixo">O prefixo</h2>
 
 - O padrão é o prefixo da release do blip-ds, `ds-` seguido de um hash do código dos componentes. É o mesmo para todos os apps na mesma release, que então compartilham os mesmos componentes registrados, e é diferente entre releases, que então nunca colidem. O número de cópias do blip-ds na página é o número de releases diferentes em uso, não o número de MFEs.
 - Um prefixo próprio também é aceito: `scopeTags('meu-app')`. Use só letras minúsculas, números e hífens internos, começando por letra.
 - Só as tags `uai-*` e `bds-*` recebem o prefixo.
 - O prefixo é ligado uma vez por página: chamar de novo com o mesmo prefixo não faz nada, e com outro prefixo lança um erro, porque os componentes já registrados manteriam o nome antigo.
 
-## Seletores, CSS e testes do MFE
+<h2 id="seletores-css-e-testes-do-mfe">Seletores, CSS e testes do MFE</h2>
 
 Seletores escritos com o nome da tag deixam de achar os componentes do MFE. Use o nome registrado:
+
+</Localized>
+
+<Localized locale="es">
+
+<h2 id="o-prefixo">El prefijo</h2>
+
+- El valor predeterminado es el prefijo de la release de `blip-ds`: `ds-` seguido de un hash del código de los componentes. Es igual para todas las aplicaciones de la misma release (que comparten los componentes registrados) y diferente entre releases (para no colisionar nunca). El número de copias de `blip-ds` en la página es el número de releases distintas en uso, no el número de MFEs.
+- También se acepta un prefijo propio: `scopeTags('meu-app')`. Usa solo letras minúsculas, números y guiones internos, empezando por una letra.
+- Solo las etiquetas `uai-*` y `bds-*` reciben el prefijo.
+- El prefijo se activa una vez por página: volver a llamarlo con el mismo prefijo no hace nada, y llamarlo con otro prefijo lanza un error porque los componentes ya registrados conservarían el nombre anterior.
+
+<h2 id="seletores-css-e-testes-do-mfe">Selectores, CSS y pruebas del MFE</h2>
+
+Los selectores escritos con el nombre de etiqueta sin prefijo dejan de encontrar los componentes del MFE. Usa el nombre registrado:
+
+</Localized>
 
 ```ts
 import { scopedTag, TAG_PREFIX } from 'blip-ds-react/dist/scoped';
@@ -53,15 +150,53 @@ import { scopedTag, TAG_PREFIX } from 'blip-ds-react/dist/scoped';
 document.querySelector(scopedTag('uai-select')); // "ds-1a2b3c4d-uai-select"
 ```
 
+<Localized locale="en">
+
+This applies to `querySelector`, `closest`, MFE CSS targeting tag names (`uai-button { ... }`), and tests (Testing Library queries by `role` keep working; tag selectors need `scopedTag`).
+
+<h2 id="ícones">Icons</h2>
+
+UAI icons are delivered as a font, and each `blip-tokens` release assigns glyph codepoints in alphabetical order: adding an icon shifts the codepoints of icons that follow it. For this reason, `uai-icon` registers its own release's font under a versioned family name (for example, `uai-icon-2-5-0`) directly from the CDN, without relying on the global `blip-tokens/uai-icons/css` stylesheet. New icons therefore appear in the MFE without requiring the host app to update, and the two versions never swap glyphs. This works with or without tag prefixing.
+
+The global CSS continues to work as a fallback for browsers without the `FontFace` API.
+
+<h2 id="limites">Limitations</h2>
+
+- Isolation covers tag names and the icon font. Global CSS custom properties defined by the host application (`--uai-*`) remain visible; the MFE's `UaiThemeProvider` defines its own values for the subtree it wraps.
+- Prefixed and unprefixed components cannot be mixed: an unprefixed `uai-select` on the host page will not recognize a `ds-…-uai-select-option` from the MFE, and vice versa. Build each composite component completely from one version.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Isso vale para `querySelector`, `closest`, CSS do MFE que mire a tag (`uai-button { ... }`) e testes (Testing Library por `role` continua funcionando; seletores de tag precisam de `scopedTag`).
 
-## Ícones
+<h2 id="ícones">Ícones</h2>
 
 Os ícones UAI são uma fonte, e cada release do `blip-tokens` atribui os códigos dos glifos em ordem alfabética: adicionar um ícone desloca o código dos que vêm depois dele. Por isso o `uai-icon` registra a fonte da própria release com um nome versionado (por exemplo, `uai-icon-2-5-0`), direto da CDN, sem depender do CSS global `blip-tokens/uai-icons/css`. Assim um ícone novo aparece no MFE sem que a aplicação em volta precise atualizar, e as duas versões nunca trocam glifos entre si. Isso vale com ou sem o prefixo.
 
 O CSS global continua funcionando como reserva para navegadores sem a API `FontFace`.
 
-## Limites
+<h2 id="limites">Limites</h2>
 
 - O isolamento é dos nomes das tags e da fonte de ícones. Variáveis CSS globais definidas pela aplicação em volta (`--uai-*`) continuam visíveis; o `UaiThemeProvider` do MFE define as dele no trecho que envolve.
 - Componentes com o prefixo e sem o prefixo não se combinam: um `uai-select` da página não reconhece um `ds-…-uai-select-option` do MFE, e vice-versa. Monte cada componente composto inteiro com uma versão só.
+
+</Localized>
+
+<Localized locale="es">
+
+Esto aplica a `querySelector`, `closest`, CSS del MFE que apunte a la etiqueta (`uai-button { ... }`) y pruebas (las consultas de Testing Library por `role` siguen funcionando; los selectores de etiqueta requieren `scopedTag`).
+
+<h2 id="ícones">Íconos</h2>
+
+Los íconos UAI son una fuente y cada release de `blip-tokens` asigna los códigos de glifo en orden alfabético: agregar un ícono desplaza los códigos de los siguientes. Por eso `uai-icon` registra la fuente de su propia release con un nombre versionado (por ejemplo, `uai-icon-2-5-0`), directamente desde la CDN, sin depender del CSS global `blip-tokens/uai-icons/css`. Así, un ícono nuevo aparece en el MFE sin que la aplicación anfitriona tenga que actualizarse, y ambas versiones nunca intercambian glifos. Esto aplica con o sin prefijo.
+
+El CSS global sigue funcionando como respaldo para navegadores sin la API `FontFace`.
+
+<h2 id="limites">Límites</h2>
+
+- El aislamiento cubre los nombres de etiqueta y la fuente de íconos. Las variables CSS globales definidas por la aplicación anfitriona (`--uai-*`) siguen visibles; el `UaiThemeProvider` del MFE define sus propios valores en el subárbol que envuelve.
+- Los componentes con prefijo y sin prefijo no se combinan: un `uai-select` de la página no reconoce un `ds-…-uai-select-option` del MFE, y viceversa. Construye cada componente compuesto por completo con una sola versión.
+
+</Localized>

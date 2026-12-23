@@ -1,10 +1,24 @@
 import { Canvas, Meta, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as InputEditableStories from './input-editable.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 # InputEditable
 
-> **Deprecado:** use `<uai-input-editable>` em novas experiências UAI. `bds-input-editable` e seus props e eventos continuam suportados para consumidores existentes.
+<Localized locale="en">
 
+> **Deprecated:** use `<uai-input-editable>` in new UAI experiences. `bds-input-editable` and its props and events remain supported for existing consumers.
+
+<br></br>
+
+## Structure
+
+Inputs are used for users to enter and edit text.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+> **Deprecado:** use `<uai-input-editable>` em novas experiências UAI. `bds-input-editable` e seus props e eventos continuam suportados para consumidores existentes.
 
 <br></br>
 
@@ -12,19 +26,77 @@ import * as InputEditableStories from './input-editable.stories';
 
 Os inputs são usados para que os usuários insiram e editem textos.
 
+</Localized>
+
+<Localized locale="es">
+
+> **Deprecado:** usa `<uai-input-editable>` en nuevas experiencias UAI. `bds-input-editable` y sus props y eventos siguen siendo compatibles para los consumidores existentes.
+
+<br></br>
+
+## Estructura
+
+Los inputs se utilizan para que los usuarios ingresen y editen textos.
+
+</Localized>
+
 <Canvas of={InputEditableStories.Properties}></Canvas>
 
 <Meta isTemplate />
 
+<Localized locale="en">
+
+The following properties are shared by InputEditable.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As seguintes propriedades são compartilhadas pelo InputEditable.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por InputEditable.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Events
+
+Some examples of InputEditable events.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsInputEditableSave</td>
+      <td>Emits when the input text is confirmed.</td>
+      <td>CustomEvent&lt;InputEditableDetail&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de Eventos do InputEditable.
+
 <table border="1">
   <thead>
     <tr>
@@ -42,11 +114,53 @@ Alguns exemplos de Eventos do InputEditable.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos de InputEditable.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bdsInputEditableSave</td>
+      <td>Se emite cuando se confirma el texto del input.</td>
+      <td>CustomEvent&lt;InputEditableDetail&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
 
 <Source of={InputEditableStories.Events} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={InputEditableStories.FrameworkReact} />

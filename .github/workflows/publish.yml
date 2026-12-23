@@ -19,6 +19,7 @@ jobs:
     outputs:
       published: ${{ steps.semantic.outputs.new_release_published }}
       version: ${{ steps.semantic.outputs.new_release_version }}
+      storybook_localization_ready: ${{ steps.localization.outcome == 'success' }}
 
     steps:
       - name: Checkout
@@ -67,8 +68,19 @@ jobs:
           node storybook-server/prepare-manifest.mjs
           node storybook-server/smoke.mjs
 
+      - name: Check Storybook localization readiness
+        id: localization
+        continue-on-error: true
+        run: npm run storybook:check-localization
+
+      - name: Report blocked Storybook publication
+        if: steps.localization.outcome != 'success'
+        run: |
+          echo '::warning::Storybook publication is blocked until localization review is complete.'
+          echo 'Storybook publication is blocked until localization review is complete. Package releases can continue.' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Save tested v2 Storybook
-        if: github.ref == 'refs/heads/v2'
+        if: github.ref == 'refs/heads/v2' && steps.localization.outcome == 'success'
         uses: actions/upload-artifact@v7.0.2
         with:
           name: storybook-v2
@@ -76,6 +88,7 @@ jobs:
           retention-days: 2
 
       - name: Deploy Storybook to Root (preserving previews)
+        if: steps.localization.outcome == 'success'
         uses: JamesIves/github-pages-deploy-action@v4.9.0
         env:
           CI: true
@@ -105,7 +118,7 @@ jobs:
 
   publish-storybook:
     needs: build
-    if: always() && github.ref == 'refs/heads/v2' && needs.build.outputs.published == 'true'
+    if: always() && github.ref == 'refs/heads/v2' && needs.build.outputs.published == 'true' && needs.build.outputs.storybook_localization_ready == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write

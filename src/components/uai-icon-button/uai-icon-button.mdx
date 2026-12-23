@@ -1,13 +1,34 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiIconButtonStories from './uai-icon-button.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Icon Button
 
+<Localized locale="en">
+
+## Overview
+
+Square quick-action button represented solely by an icon, suitable for card headers, toolbars, and auxiliary controls. Always provide `aria-label` or `aria-labelledby` to announce the action to screen readers.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Visão geral
 
 Botão quadrado de ação rápida representado apenas por ícone, indicado para cabeçalhos de cards, barras de ferramentas e controles auxiliares. Sempre forneça `aria-label` ou `aria-labelledby` para anunciar a ação em leitores de tela.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+Botón cuadrado de acción rápida representado únicamente por un icono, indicado para encabezados de tarjetas, barras de herramientas y controles auxiliares. Proporcione siempre `aria-label` o `aria-labelledby` para anunciar la acción en lectores de pantalla.
+
+</Localized>
 
 ```jsx
 import { UaiIconButton, UaiThemeProvider } from 'blip-ds-react/dist/components';
@@ -18,16 +39,67 @@ import 'blip-tokens/uai-icons/css';
 </UaiThemeProvider>;
 ```
 
+<Localized locale="en">
+
 ## Playground
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+## Playground
+
+</Localized>
+
+<Localized locale="es">
+
+## Playground
+
+</Localized>
 
 <Canvas of={UaiIconButtonStories.Playground} />
 <Controls of={UaiIconButtonStories.Playground} />
+
+<Localized locale="en">
+
+## Variants and colors
+
+Use `solid` for higher-emphasis triggers, `outline` for secondary bordered actions, and `ghost` for subtle actions on cards and headers.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Variantes e cores
 
 Use `solid` para gatilhos de maior destaque, `outline` para ações secundárias com contorno e `ghost` para ações sutis sobre cards e cabeçalhos.
 
+</Localized>
+
+<Localized locale="es">
+
+## Variantes y colores
+
+Use `solid` para disparadores de mayor énfasis, `outline` para acciones secundarias con contorno y `ghost` para acciones sutiles sobre tarjetas y encabezados.
+
+</Localized>
+
 <Canvas of={UaiIconButtonStories.VariantsAndColors} />
+
+<Localized locale="en">
+
+## Sizes
+
+| Size | Dimensions (`width` and `height`) | Radius | Inner icon |
+| --- | --- | --- | --- |
+| `compact` | `control-height/compact` | `radius/md` | `sizing/sm` (`x-small`) |
+| `short` | `control-height/short` | `radius/lg` | `sizing/md` (`small`) |
+| `medium` (default) | `control-height/medium` | `radius/lg` | `sizing/lg` (`medium`) |
+| `large` | `control-height/large` | `radius/lg` | `sizing/lg` (`medium`) |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Tamanhos
 
@@ -38,13 +110,74 @@ Use `solid` para gatilhos de maior destaque, `outline` para ações secundárias
 | `medium` (padrão) | `control-height/medium` | `radius/lg` | `sizing/lg` (`medium`) |
 | `large` | `control-height/large` | `radius/lg` | `sizing/lg` (`medium`) |
 
+</Localized>
+
+<Localized locale="es">
+
+## Tamaños
+
+| Tamaño | Dimensión (`width` y `height`) | Radio | Icono interno |
+| --- | --- | --- | --- |
+| `compact` | `control-height/compact` | `radius/md` | `sizing/sm` (`x-small`) |
+| `short` | `control-height/short` | `radius/lg` | `sizing/md` (`small`) |
+| `medium` (predeterminado) | `control-height/medium` | `radius/lg` | `sizing/lg` (`medium`) |
+| `large` | `control-height/large` | `radius/lg` | `sizing/lg` (`medium`) |
+
+</Localized>
+
 <Canvas of={UaiIconButtonStories.Sizes} />
+
+<Localized locale="en">
+
+## States
+
+In `loading` or `disabled`, firing `uaiClick` is blocked. The programmatic active state can be controlled via the `isActive(boolean)` method.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estados
 
 Em `loading` ou `disabled`, o disparo de `uaiClick` é bloqueado. O estado ativo programático pode ser controlado via método `isActive(boolean)`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+En `loading` o `disabled`, se bloquea el disparo de `uaiClick`. El estado activo programático se puede controlar mediante el método `isActive(boolean)`.
+
+</Localized>
+
 <Canvas of={UaiIconButtonStories.States} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- Forwards `aria-label` and `aria-labelledby` to the native `<button>` and logs a console warning if no accessible name is provided.
+- Displays the `border/ring` focus ring on `:focus-visible`.
+- Disables transitions under `prefers-reduced-motion: reduce`. The spinner (`uai-spinner`) rotates four times slower without stopping, as it is the only indication that the action is still in progress.
+
+## Migration from `bds-button-icon`
+
+| `bds-button-icon` | `uai-icon-button` |
+| --- | --- |
+| `onBdsClick` / `bdsClick` | `onUaiClick` / `uaiClick` |
+| `variant="primary"` | `variant="solid"` |
+| `variant="secondary" \| "secondary--white" \| "tertiary"` | `variant="outline"` |
+| `variant="ghost" \| "text"` | `variant="ghost"` |
+| `variant="delete"` | `variant="solid" color="negative"` |
+| `size="standard"` | `size="medium"` |
+| `size="tall"` | `size="large"` |
+
+Legacy values for `variant` and `size` are automatically converted with a single warning via `warnLegacyValue`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
@@ -65,3 +198,29 @@ Em `loading` ou `disabled`, o disparo de `uaiClick` é bloqueado. O estado ativo
 | `size="tall"` | `size="large"` |
 
 Valores legados em `variant` e `size` são convertidos automaticamente com um único aviso via `warnLegacyValue`.
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- Transfiere `aria-label` y `aria-labelledby` al `<button>` nativo y registra una advertencia en la consola si no se proporciona ningún nombre accesible.
+- Muestra el anillo de foco `border/ring` en `:focus-visible`.
+- Desactiva transiciones bajo `prefers-reduced-motion: reduce`. El spinner (`uai-spinner`) gira cuatro veces más lento, sin detenerse, porque es la única señal de que la acción continúa.
+
+## Migración desde `bds-button-icon`
+
+| `bds-button-icon` | `uai-icon-button` |
+| --- | --- |
+| `onBdsClick` / `bdsClick` | `onUaiClick` / `uaiClick` |
+| `variant="primary"` | `variant="solid"` |
+| `variant="secondary" \| "secondary--white" \| "tertiary"` | `variant="outline"` |
+| `variant="ghost" \| "text"` | `variant="ghost"` |
+| `variant="delete"` | `variant="solid" color="negative"` |
+| `size="standard"` | `size="medium"` |
+| `size="tall"` | `size="large"` |
+
+Los valores heredados en `variant` y `size` se convierten automáticamente con una única advertencia mediante `warnLegacyValue`.
+
+</Localized>

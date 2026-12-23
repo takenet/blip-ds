@@ -12,8 +12,26 @@ import {
   Source 
 } from '@storybook/addon-docs/blocks';
 import * as ButtonGroupStories from './button-group.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 # Button Group
+
+<Localized locale="en">
+
+> **UAI Migration:** use `uai-button-group` with `uai-button` in new developments. The legacy component remains available with no runtime changes. See [Components/Actions/Button Group](?path=/docs/uai-components-button-group--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=20378-3755&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-button-group--vis%C3%A3o-geral)
+
+<br></br>
+## Structure
+
+Button Group allows users to take actions and make choices with a single tap.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **Migração UAI:** use `uai-button-group` com `uai-button` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Actions/Button Group](?path=/docs/uai-components-button-group--visão-geral).
 
@@ -21,27 +39,93 @@ import * as ButtonGroupStories from './button-group.stories';
 &nbsp;|&nbsp;
 [Snippets](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-button-group--vis%C3%A3o-geral)
 
-
 <br></br>
 ## Estrutura
 
 O Button Group permite que os usuários realizem ações e façam escolhas com um único toque.
+
+</Localized>
+
+<Localized locale="es">
+
+> **Migración UAI:** usa `uai-button-group` con `uai-button` en nuevos desarrollos. El componente legado sigue disponible sin cambios de runtime. Consulta [Components/Actions/Button Group](?path=/docs/uai-components-button-group--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=20378-3755&t=TyXNmrAZbhl7DmWw-1)
+&nbsp;|&nbsp;
+[Snippets](https://takenet.github.io/blip-ds/?path=/docs/bds-snippets-button-group--vis%C3%A3o-geral)
+
+<br></br>
+## Estructura
+
+Button Group permite a los usuarios realizar acciones y tomar decisiones con un solo toque.
+
+</Localized>
 
 <Canvas of={ButtonGroupStories.Properties} />
 
 <Meta isTemplate />
 
 <br></br>
+
+<Localized locale="en">
+
+## Properties
+
+The following properties are shared by Button Group.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Propriedades
 
 As seguintes propriedades são compartilhadas pelo Button Group.
 
+</Localized>
+
+<Localized locale="es">
+
+## Propiedades
+
+Las siguientes propiedades son compartidas por Button Group.
+
+</Localized>
+
 <Controls />
 
 <br></br>
+
+<Localized locale="en">
+
+## Methods
+
+Some examples of Button Group methods.
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>activateButton</td>
+      <td>Activates a specific button by index.</td>
+      <td>(index: number) =&gt; Promise&lt;void&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Métodos
 
 Alguns exemplos de métodos do Button Group.
+
 <table>
   <thead>
     <tr>
@@ -59,12 +143,68 @@ Alguns exemplos de métodos do Button Group.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Métodos
+
+Algunos ejemplos de métodos de Button Group.
+
+<table>
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>activateButton</td>
+      <td>Activa un botón específico por índice.</td>
+      <td>(index: number) =&gt; Promise&lt;void&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <Source of={ButtonGroupStories.Methods} />
 
 <br></br>
+
+<Localized locale="en">
+
+## Events
+
+Some examples of Button Group events.
+
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>buttonSelected</td>
+      <td>Event emitted when the component is clicked.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de eventos do Button Group.
+
 <table>
   <thead>
     <tr>
@@ -82,9 +222,53 @@ Alguns exemplos de eventos do Button Group.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos de Button Group.
+
+<table>
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Descripción</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>buttonSelected</td>
+      <td>Evento emitido cuando se hace clic en el componente.</td>
+      <td>CustomEvent&lt;any&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <Source of={ButtonGroupStories.Events} />
 
 <br></br>
+
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={ButtonGroupStories.FrameworkReact} />

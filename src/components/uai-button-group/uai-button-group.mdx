@@ -1,9 +1,24 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as ButtonGroupStories from './uai-button-group.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Button Group
+
+<Localized locale="en">
+
+## Overview
+
+A set of joined outlined `UaiButton` elements, matching `uaiButtonGroup` in UAI Core: the group shares a single `border-default` border with `radius-lg` corners (individual buttons have no radius or border of their own) and a 1px divider between buttons. Clicking an item selects it (or multiple items with `multiple`): selected items take the pressed state of `UaiButton` (Pressed in UAI Core). Use for a small set of related options such as view modes, periods, or filters; for actions that do not keep a selected state, use separate buttons.
+
+## How to use
+
+In React, import `UaiButtonGroup`, `UaiButton`, and `UaiThemeProvider` from `blip-ds-react/dist/components`. Wrap the screen in a `UaiThemeProvider` and load the **Figtree** font and the UAI icons CSS (`blip-tokens/uai-icons/css`) once in the application.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
@@ -13,42 +28,182 @@ Conjunto de `UaiButton` com contorno unidos, como o `uaiButtonGroup` do UAI Core
 
 No React, importe `UaiButtonGroup`, `UaiButton` e `UaiThemeProvider` de `blip-ds-react/dist/components`. Envolva a tela em um `UaiThemeProvider` e carregue a fonte **Figtree** e o CSS dos ícones UAI (`blip-tokens/uai-icons/css`) uma vez na aplicação.
 
+</Localized>
+
+<Localized locale="es">
+
+## Visión general
+
+Conjunto de `UaiButton` con contorno unidos, como `uaiButtonGroup` en UAI Core: el grupo tiene un único borde `border-default` con esquinas `radius-lg` (los botones no tienen radio ni borde propio) y una divisoria de 1px entre botones. Hacer clic en un elemento lo selecciona (o varios con `multiple`): el seleccionado queda en el estado presionado de `UaiButton` (Pressed en UAI Core). Úsalo para pocas opciones relacionadas, como modos de vista, períodos o filtros; para acciones que no mantienen un estado seleccionado, usa botones separados.
+
+## Cómo usar
+
+En React, importa `UaiButtonGroup`, `UaiButton` y `UaiThemeProvider` de `blip-ds-react/dist/components`. Envuelve la pantalla en un `UaiThemeProvider` y carga la fuente **Figtree** y el CSS de los íconos UAI (`blip-tokens/uai-icons/css`) una vez en la aplicación.
+
+</Localized>
+
 <Canvas of={ButtonGroupStories.Usage} sourceState="shown" />
 
+<Localized locale="en">
+
+Place `UaiButton` elements directly inside the group. The group sets each button's position, direction, size, color, and variant, so do not set `variant`, `size`, or `color` on individual buttons. Outside React, use the `<uai-button-group>` custom element with the same properties and the `uaiButtonSelected` event.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Coloque os `UaiButton` direto dentro do grupo. O grupo define posição, direção, tamanho, cor e variante de cada botão, então não defina `variant`, `size` nem `color` nos botões. Fora do React, use o custom element `<uai-button-group>` com as mesmas propriedades e o evento `uaiButtonSelected`.
+
+</Localized>
+
+<Localized locale="es">
+
+Coloca los `UaiButton` directamente dentro del grupo. El grupo define la posición, dirección, tamaño, color y variante de cada botón, así que no definas `variant`, `size` ni `color` en los botones. Fuera de React, usa el custom element `<uai-button-group>` con las mismas propiedades y el evento `uaiButtonSelected`.
+
+</Localized>
 
 ## Playground
 
 <Canvas of={ButtonGroupStories.Playground} />
 <Controls of={ButtonGroupStories.Playground} />
 
+<Localized locale="en">
+
+## With text
+
+Buttons can have text, with or without an icon.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Com texto
 
 Os botões podem ter texto, com ou sem ícone.
 
+</Localized>
+
+<Localized locale="es">
+
+## Con texto
+
+Los botones pueden tener texto, con o sin ícono.
+
+</Localized>
+
 <Canvas of={ButtonGroupStories.WithLabels} />
+
+<Localized locale="en">
+
+For actions that open a menu, use `iconRight="arrow-down"`, as in UAI Core.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Para ações que abrem um menu, use `iconRight="arrow-down"`, como no UAI Core.
 
+</Localized>
+
+<Localized locale="es">
+
+Para acciones que abren un menú, usa `iconRight="arrow-down"`, como en UAI Core.
+
+</Localized>
+
 <Canvas of={ButtonGroupStories.WithMenuIcons} />
+
+<Localized locale="en">
+
+## Direction
+
+`direction="row"` (default) joins buttons side by side; `column` stacks them vertically.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Direção
 
 `direction="row"` (padrão) une os botões lado a lado; `column`, um embaixo do outro.
 
+</Localized>
+
+<Localized locale="es">
+
+## Dirección
+
+`direction="row"` (predeterminado) une los botones lado a lado; `column`, uno debajo del otro.
+
+</Localized>
+
 <Canvas of={ButtonGroupStories.Directions} />
+
+<Localized locale="en">
+
+## Sizes and colors
+
+`size` (`compact`, `short`, `medium`, and `large`) and `color` apply to all buttons in the group. `primary` (default) is the UAI Core group; `content`, `positive`, and `negative` change the button text and icon color for another tone or emphasis.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Tamanhos e cores
 
 `size` (`compact`, `short`, `medium` e `large`) e `color` valem para todos os botões do grupo. `primary` (padrão) é o grupo do UAI Core; `content`, `positive` e `negative` mudam a cor do texto e dos ícones dos botões, para outro tom ou para destacar um acento.
 
+</Localized>
+
+<Localized locale="es">
+
+## Tamaños y colores
+
+`size` (`compact`, `short`, `medium` y `large`) y `color` aplican a todos los botones del grupo. `primary` (predeterminado) es el grupo de UAI Core; `content`, `positive` y `negative` cambian el color del texto y de los íconos de los botones para otro tono o énfasis.
+
+</Localized>
+
 <Canvas of={ButtonGroupStories.SizesAndColors} />
+
+<Localized locale="en">
+
+## Multiple selection
+
+With `multiple`, each button toggles independently. Without it, selecting a button deselects the previous one, and clicking the selected button deselects it. When switching back from `multiple` to single selection, only the first selected button stays selected.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Seleção múltipla
 
 Com `multiple`, cada botão liga e desliga sozinho. Sem ele, selecionar um botão desmarca o anterior, e clicar no selecionado o desmarca. Ao voltar de `multiple` para seleção única, só o primeiro selecionado continua.
 
+</Localized>
+
+<Localized locale="es">
+
+## Selección múltiple
+
+Con `multiple`, cada botón se activa y desactiva de forma independiente. Sin él, seleccionar un botón desmarca el anterior, y hacer clic en el seleccionado lo desmarca. Al volver de `multiple` a selección única, solo permanece seleccionado el primero.
+
+</Localized>
+
 <Canvas of={ButtonGroupStories.Multiple} />
+
+<Localized locale="en">
+
+## Events
+
+`uaiButtonSelected` is emitted on every click with `{ id, index, active, selected }`: the clicked button's `id` and index, whether it became selected, and the indices of all selected buttons in order.
+
+## Methods
+
+`activateButton(index)` selects or deselects the button at the given index, just like a click. Out-of-range indices are ignored.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Eventos
 
@@ -58,13 +213,50 @@ Com `multiple`, cada botão liga e desliga sozinho. Sem ele, selecionar um botã
 
 `activateButton(index)` seleciona ou desmarca o botão do índice, como um clique. Índices fora do grupo são ignorados.
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+`uaiButtonSelected` se emite en cada clic con `{ id, index, active, selected }`: el `id` y el índice del botón pulsado, si quedó seleccionado y los índices de todos los seleccionados, en orden.
+
+## Métodos
+
+`activateButton(index)` selecciona o desmarca el botón en ese índice, igual que un clic. Los índices fuera del grupo se ignoran.
+
+</Localized>
+
 <Canvas of={ButtonGroupStories.Methods} sourceState="shown" />
+
+<Localized locale="en">
+
+## Accessibility
+
+The group has `role="group"`, and `label` defines its accessible name: use a short phrase stating what the buttons choose. Each button exposes `aria-pressed` with its state. Icon-only buttons require `aria-label`. Each button is focusable via Tab and activated with Enter or Space.
+
+## Migration from `bds-button-group`
+
+Replace `BdsButtonGroup` with `UaiButtonGroup`, `BdsButton` with `UaiButton`, and `onButtonSelected` with `onUaiButtonSelected`, and wrap the application in `UaiThemeProvider`. `size`, `direction`, `color`, `multiple`, and the `activateButton()` method are preserved. Differences:
+
+- **Event:** `buttonSelected` only emitted the button `id`; `uaiButtonSelected` emits `{ id, index, active, selected }`.
+- **Visual:** matches `uaiButtonGroup` in UAI Core: a single border and radius for the entire group, buttons with no radius or border, and a divider between them. Selected buttons use the pressed state instead of solid.
+- **Sizes:** in addition to `medium` and `large`, `compact` and `short` are supported, matching `UaiButton`.
+- **Fixes:** each click counts once (legacy added a new listener on every prop update), dynamically added buttons are configured, and the group has `role="group"` with `label`.
+
+Tokens: `border-default`, `border-width-default`, and `radius-lg` on the group and dividers, plus those of outlined `UaiButton` (including `action-outline-pressed` when selected).
+
+[Component in UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4498-9484).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
 O grupo tem `role="group"`, e `label` define o nome acessível dele: use uma frase curta que diga o que os botões escolhem. Cada botão expõe `aria-pressed` com o seu estado. Botões só com ícone precisam de `aria-label`. Cada botão recebe foco pelo Tab e é acionado com Enter ou Espaço.
 
-## Migração do bds-button-group
+## Migração do `bds-button-group`
 
 Troque `BdsButtonGroup` por `UaiButtonGroup`, `BdsButton` por `UaiButton` e `onButtonSelected` por `onUaiButtonSelected`, e envolva a aplicação em `UaiThemeProvider`. `size`, `direction`, `color`, `multiple` e o método `activateButton()` são preservados. Diferenças:
 
@@ -76,3 +268,26 @@ Troque `BdsButtonGroup` por `UaiButtonGroup`, `BdsButton` por `UaiButton` e `onB
 Tokens: `border-default`, `border-width-default` e `radius-lg` no grupo e nas divisórias, além dos do `UaiButton` com contorno (incluindo `action-outline-pressed` no selecionado).
 
 [Componente no UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4498-9484).
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+El grupo tiene `role="group"`, y `label` define su nombre accesible: usa una frase breve que indique qué eligen los botones. Cada botón expone `aria-pressed` con su estado. Los botones con solo ícono necesitan `aria-label`. Cada botón recibe foco con Tab y se activa con Enter o Espacio.
+
+## Migración desde `bds-button-group`
+
+Reemplaza `BdsButtonGroup` por `UaiButtonGroup`, `BdsButton` por `UaiButton` y `onButtonSelected` por `onUaiButtonSelected`, y envuelve la aplicación en `UaiThemeProvider`. Se preservan `size`, `direction`, `color`, `multiple` y el método `activateButton()`. Diferencias:
+
+- **Evento:** `buttonSelected` solo emitía el `id` del botón; `uaiButtonSelected` emite `{ id, index, active, selected }`.
+- **Visual:** como `uaiButtonGroup` de UAI Core: un único borde y radio para todo el grupo, botones sin radio ni borde y una divisoria entre ellos. El seleccionado queda en estado presionado, ya no sólido.
+- **Tamaños:** además de `medium` y `large`, se admiten `compact` y `short`, como en `UaiButton`.
+- **Correcciones:** cada clic cuenta una vez (el legado sumaba un nuevo listener en cada actualización de props), los botones añadidos después se configuran y el grupo tiene `role="group"` con `label`.
+
+Tokens: `border-default`, `border-width-default` y `radius-lg` en el grupo y en las divisorias, además de los de `UaiButton` con contorno (incluido `action-outline-pressed` al estar seleccionado).
+
+[Componente en UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4498-9484).
+
+</Localized>

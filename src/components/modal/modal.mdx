@@ -1,18 +1,59 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import * as ModalStories from './modal.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
 
 # Modal
 
+<Localized locale="en">
+
+> **UAI Migration:** use `uai-modal` in new developments. The legacy component remains available with no runtime changes. See [Components/Overlays/Modal](?path=/docs/uai-components-modal--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=2361-143299&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 > **Migração UAI:** use `uai-modal` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Overlays/Modal](?path=/docs/uai-components-modal--visão-geral).
 
 [Design e Acessibilidade](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=2361-143299&t=TyXNmrAZbhl7DmWw-1)
 
+</Localized>
+
+<Localized locale="es">
+
+> **Migración UAI:** usa `uai-modal` en nuevos desarrollos. El componente heredado sigue disponible sin cambios en tiempo de ejecución. Consulta [Components/Overlays/Modal](?path=/docs/uai-components-modal--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=2361-143299&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Overview
+
+Modal allows users to select a date or a date range.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão Geral
 
 Modal permite aos usuários selecionar uma data ou um intervalo de datas.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+Modal permite a los usuarios seleccionar una fecha o un rango de fechas.
+
+</Localized>
 
 <Canvas of={ModalStories.Properties}></Canvas>
 
@@ -20,28 +61,100 @@ Modal permite aos usuários selecionar uma data ou um intervalo de datas.
 
 <br></br>
 
+<Localized locale="en">
+
+The following properties are shared by Modal.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As seguintes propriedades são compartilhadas pelo Modal.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por Modal.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Events
+
+Some examples of Modal events.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de eventos do Modal.
+
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos de Modal.
+
+</Localized>
 
 <Source of={ModalStories.Events} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Methods
+
+Some examples of Modal methods.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Métodos
 
 Alguns exemplos de métodos do Modal.
+
+</Localized>
+
+<Localized locale="es">
+
+## Métodos
+
+Algunos ejemplos de métodos de Modal.
+
+</Localized>
 
 <Source of={ModalStories.Methods} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando no React
+
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
 
 <Source of={ModalStories.FrameworkReact} />

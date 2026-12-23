@@ -1,0 +1,2675 @@
+{
+  "version": 1,
+  "reviewed": {
+    ".storybook/DocsTheme.jsx": {
+      "sha256": "17050cb58e2af7da73f19064750c4819de014f04307087447e34e0426a4bf52b",
+      "kind": "neutral",
+      "reason": "Storybook docs theme and locale provider infrastructure"
+    },
+    ".storybook/Localization.jsx": {
+      "sha256": "378c29810c137b128d55076d0013be21783ec293468f6512832d9d9e9f721ed0",
+      "kind": "neutral",
+      "reason": "Storybook React locale context and Localized helper"
+    },
+    ".storybook/YourTheme.js": {
+      "sha256": "6adef2d1a635cfacb0c345dc239cc4d34de506b113c0cff46aa3ce4ff8940427",
+      "kind": "neutral",
+      "reason": "Storybook light and dark manager theme configuration"
+    },
+    ".storybook/locale-catalog.mjs": {
+      "sha256": "f487a3b34f634ef6f41d323c99d58da10f5acc5f877380b9576f1fa90b71b400",
+      "kind": "neutral",
+      "reason": "Locale constants and strict translation lookup helper"
+    },
+    ".storybook/main.js": {
+      "sha256": "881ff8a7ce798820fce84dd68007b5b6740ea38860a489e22dbc1da09a0d4ed6",
+      "kind": "neutral",
+      "reason": "Storybook webpack and addon configuration"
+    },
+    ".storybook/manager-head.html": {
+      "sha256": "0ff0df73086723c45ab000a1e6609b6cf7514014d15f7d95db90eb02c8e73d3c",
+      "kind": "neutral",
+      "reason": "Storybook manager HTML head links (favicon and fonts)"
+    },
+    ".storybook/manager.js": {
+      "sha256": "ac83c97ee1e823fa048bb400eb632677d77c3b894c7feb35ee6757e908a40d6c",
+      "kind": "neutral",
+      "reason": "Storybook manager setup delegating sidebar labels to sidebar-labels.mjs"
+    },
+    ".storybook/preferences.js": {
+      "sha256": "1c972bdc39350a25530cd83a021418992741ab858e64b6f29478b957cfd77a14",
+      "kind": "neutral",
+      "reason": "Browser localStorage persistence for theme and locale preferences"
+    },
+    ".storybook/preview-body.html": {
+      "sha256": "6e6c418e61f761a7467d2f7d68987c30f3cc2bef374ab84e94b4e1ae4ac634e8",
+      "kind": "neutral",
+      "reason": "Storybook preview body markup"
+    },
+    ".storybook/preview-head.html": {
+      "sha256": "28c62305b211debf88a03ddd38f5292375652facd584f347a127d779e86ad23a",
+      "kind": "neutral",
+      "reason": "Storybook preview head markup"
+    },
+    ".storybook/preview.css": {
+      "sha256": "1b63e16a0b3af37cc5119dd285ac4d5cb60d3e20776932c66138957fb6a81900",
+      "kind": "neutral",
+      "reason": "Storybook preview theme stylesheet"
+    },
+    ".storybook/preview.js": {
+      "sha256": "54cb9cda72f4e64f66ed85f6e9373d5a80064abde09fb0e00511195969a45be9",
+      "kind": "neutral",
+      "reason": "Storybook preview globals, toolbar, sorting, and decorators"
+    },
+    ".storybook/public/blip-logo-dark.svg": {
+      "sha256": "7a7d74bdbefa1215e6f84347bffe3c36515b83001a1c39c4530a5b89f0347790",
+      "kind": "neutral",
+      "reason": "Static Storybook brand/favicon asset"
+    },
+    ".storybook/public/blip-logo.svg": {
+      "sha256": "5c28242680f09481ee8535150c7f70280a0b8a16f459c1358c19f12ae3905525",
+      "kind": "neutral",
+      "reason": "Static Storybook brand/favicon asset"
+    },
+    ".storybook/public/favicon.svg": {
+      "sha256": "7b0ac60975d8b8e1dd487aa145fd58bc06fd193833f18ae2cdf1280f6b5dad5c",
+      "kind": "neutral",
+      "reason": "Static Storybook brand/favicon asset"
+    },
+    ".storybook/sidebar-labels.mjs": {
+      "sha256": "d8c4a25b775d79d916fdb9530f066fe49991ee055ca4207a350629a656b8e91b",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/accordion/accordion-group.mdx": {
+      "sha256": "bfc0fd7afbd1d145e969b50deb34133734cf298cfe1c1e6ed82d52b084034c21",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/accordion/accordion-group.stories.jsx": {
+      "sha256": "e33a8ab19d8afa9e9bfa845a2dc08f5b7289f5ed008b2eed757b7626704988f9",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/accordion/accordion.mdx": {
+      "sha256": "84197806aa137918953ccb1a8a315a53bf03563fb4990d50e07ae5d7ca84454d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/accordion/accordion.stories.jsx": {
+      "sha256": "4a3bdb4a064edb25dc0b651d18d2463dc27f82e969939fb05564faf75e216b7d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/alert/alert.mdx": {
+      "sha256": "74d88fdfa9e1e9dc5f2816e42a7179f300567ee1a9d28ebb81eda800d765adfe",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/alert/alert.stories.jsx": {
+      "sha256": "ed814e0d4b633c377e4b5652b27bdb73e3425e34309d8e538082adb74fd65067",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/autocomplete/autocomplete.mdx": {
+      "sha256": "7f8963f1490a8988c6ca2da298396dd6964a44826db3378cfa2f1d5298d58395",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/autocomplete/autocomplete.stories.jsx": {
+      "sha256": "8f5a588e08925b5b811264ac6e352d13c1f6c28281d31e96f3edffb5be6e9c58",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/avatar/avatar-group.mdx": {
+      "sha256": "f3eebcdaf3828181c0522c1ab437aa482b5d0025ebd485ea3ebd9433afcb25e1",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/avatar/avatar-group.stories.jsx": {
+      "sha256": "437018ce667b14538e6b8be536537423585891a0d137b92f4047b37f8e35a3f9",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/avatar/avatar.mdx": {
+      "sha256": "ad6fee263e4a24c7f374a69ecbe5d92eedceab5f14aeb4f43bc27a08a81ca203",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/avatar/avatar.stories.jsx": {
+      "sha256": "1ca877d33198b08942280131138a269b009cc2d8371d861a0113bdc8e310db41",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/badge/badge.mdx": {
+      "sha256": "5ef3c525af40fde01b75fa04b2722695e7b2efdd8e6f67e7cb2ab7c4ecb4701c",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/badge/badge.stories.jsx": {
+      "sha256": "c8ea4a14aa27dce536fb6742cb00aa7a4bca8b0f452b51026faa8524c55dee52",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/banner/banner.mdx": {
+      "sha256": "f7af08b73f4533354d12bfac888e357388c525ddf1582dfbb1650548ce8780e2",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/banner/banner.stories.jsx": {
+      "sha256": "ecea5f247909d3f06af9be432cc1ce3b7563e9e6fc61dfe0fe291ff33c6b8e84",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/breadcrumb/breadcrumb.mdx": {
+      "sha256": "d7ba8f08531927a3bc67006b24fca15efba4747a658b5985e1439161a2ee849a",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/breadcrumb/breadcrumb.stories.jsx": {
+      "sha256": "088ab9255d08f0f484c6868c435c6b2ab515e48e1208eafde97773f2da47d66a",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/button/button-group.mdx": {
+      "sha256": "b03ac04d5d1f2fe2b81f82b7ed8f75ea9cb05913e494215ed4c76535494b8413",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/button/button-group.stories.jsx": {
+      "sha256": "685eea113e518c66477407e6b84f9ec4613d5cbc11fdcf093ea88ed74ed61ca6",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/button/button.mdx": {
+      "sha256": "0fa7ebcee6dcdd082bd6a4f3f8f012c8c27bee8be881c0c586adb2f52eef2de1",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/button/button.stories.jsx": {
+      "sha256": "9fe5c8eb71973d3b2f9c34f7fd432ed95a261615cdd0210c48889513f4a63e27",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/card-color/card-color.mdx": {
+      "sha256": "dac2214d565bc322892fddb9f63515337c71c2ecf7a53b68d4c5578f46386b15",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/card-color/card-color.stories.jsx": {
+      "sha256": "d07249be191eb84fa0baa0ea6ce84854c2ad7c6d53d5e95b2eea51cadb000eed",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/card/card.mdx": {
+      "sha256": "15e33d45a137a59a42e9cc54527108a0f4a31ef7f6ef2621a18d95231d96803c",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/card/card.stories.jsx": {
+      "sha256": "d7da3872173d34b9871799fc7f6d76c4ce48ffacd5daf5a5b3a0d0b3fcc3da27",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/carousel/carousel.mdx": {
+      "sha256": "a0b0296acc2371287acae7cfac538164a49c6d2cf5032c95bcaa189c6f922ed4",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/carousel/carousel.stories.jsx": {
+      "sha256": "1509f2c6006f61fb725fa4420e3cbd6a1175de621d4549492020ecff0bbf7988",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/checkbox/checkbox.mdx": {
+      "sha256": "f7a3fb5f2e0583a5ba44fc9d2abd0780acdb74291bbc9635b5f366194da4ba02",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/checkbox/checkbox.stories.jsx": {
+      "sha256": "e8364036cc04c03541448b6ca883b00d777fab648014a8ae4e3bb9d1c64dc44d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/chip-clickable/chip-clickable.mdx": {
+      "sha256": "561ea67050b9df4fd0a051b5cbbbc45eb8e5e15c3a39944a07c3031e8f8ae31a",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/chip-clickable/chip-clickable.stories.jsx": {
+      "sha256": "591303beec777d013b911f343ce043b58ed3776188f85dc4eb2550b4246e39fc",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/chip-selected/chip-selected.mdx": {
+      "sha256": "23c3f0476d9ac36ded14fa04c066a3bddc823cf18a3b04347102566c63daa4c0",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/chip-selected/chip-selected.stories.jsx": {
+      "sha256": "4396244f278aa2b22893928ef0cd8197a6a025323ec508299d7fc7f238105fe7",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/chip-tag/chip-tag.mdx": {
+      "sha256": "9ab136aab969d07b070771770063e2a8335c3f54fe7cbaf406f395369d1175d3",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/chip-tag/chip-tag.stories.jsx": {
+      "sha256": "4b1c9480f26a6a135793805b3660544ea7419ff82b27d4d67f5f9c643e619601",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/datepicker/datepicker.mdx": {
+      "sha256": "827ad9a4d90d1c013445677f3a1d35ef220fd7bef41b9a750271edd1441e35de",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/datepicker/datepicker.stories.jsx": {
+      "sha256": "3375c86fdc5056df7e129779f1693064b6297dfccf7be2e8de732f3a3e16be0f",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/divider/divider.mdx": {
+      "sha256": "7c3c74095096e74f3b74e7a51c8897f1dbafc7367635fd008230c4adccfd5957",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/divider/divider.stories.jsx": {
+      "sha256": "70bad8d721b6c345f06de8096c33addbd97ff631731d7e636a0ac3bc79326ff8",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/dropdown/dropdown.mdx": {
+      "sha256": "14391440173ea0bc6872a2a36b08367780fdd7703c43d5292ca6dae09271cca9",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/dropdown/dropdown.stories.jsx": {
+      "sha256": "b3c6517b11515aea49e0c0e22ad16ddbac2a4c410c0e849c42e36984fa3576e8",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/grid/grid.mdx": {
+      "sha256": "2a6905c836faa36373aaec8dd355649ea70a7960a99646ae70fb21c09ecec348",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/grid/grid.stories.jsx": {
+      "sha256": "97c89ae0237b1a5bc5f7fa3731e412b5537498d8e43bfa878eb8a203677d5231",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/icon/icon.mdx": {
+      "sha256": "39c34cd9782f0359fe599319b06cb998c69cd186c837f7e6544d530eac6faef8",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/icon/icon.stories.jsx": {
+      "sha256": "998b7dc8bc41c69ce2da043fac732c4ced808b28ac7486439f0fb1e4c00106de",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/illustration/illustration.mdx": {
+      "sha256": "a0a0d01dedaf3acc472911efe8fae53ec8f95fed284193ee727586b2928109c8",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/illustration/illustration.stories.jsx": {
+      "sha256": "fa1faa83cb8771c244bc891d5054689a89d5a0ce370ac3832f8c456fc9c3b0a9",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/image/image.mdx": {
+      "sha256": "289e5c6cbfcaa21f3a30183741f952b9cfed291f0dc611dcf5920c01d8a80111",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/image/image.stories.jsx": {
+      "sha256": "462655f0db2b4807c5e5e6e00a4e717b6f71a2927c00e338b732fdafa486a335",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/input-chips/input-chips.mdx": {
+      "sha256": "5e3cb4f1bd6e162f6f5337bbfb605301a94bf57261086acae26ec6ca1e6bebb4",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/input-chips/input-chips.stories.jsx": {
+      "sha256": "d3ba519e1b0fb024ef870134e8e9b2ef556b830b59adf89c9fabdc5678277fba",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/input-editable/input-editable.mdx": {
+      "sha256": "2293ee39b82865ceebb9a1bf3984fcc4227216ded9b2643b90e65e0b2febff5c",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/input-editable/input-editable.stories.jsx": {
+      "sha256": "b964965de29bd97b829e12787ad2cd40626f903c81760a82508c9e11f7034ad4",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/input-password/input-password.mdx": {
+      "sha256": "15ea730c8fea44fbed29302b6716a01235683289d3006486066b9b672cec8d6a",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/input-password/input-password.stories.jsx": {
+      "sha256": "6e8653ff1a460f68c6e785ebd5addac7e8d04cba01a2bbfa032b8366a793a875",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/input-phone-number/input-phone-number.mdx": {
+      "sha256": "d0c23c8d408c90d13e49086cfd3ea8cbe9ea8bb2d2ae7c6724b3af5500c09d2a",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/input-phone-number/input-phone-number.stories.jsx": {
+      "sha256": "9845fcce84bf462048bf1197ef249d1d1c7d124d1456aba4af8159674eb86b33",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/input/input.mdx": {
+      "sha256": "9149cbf5ae539e516e0a1378cc8baba9096ccb86c11562527666d883007a29b5",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/input/input.stories.jsx": {
+      "sha256": "76b01477163a348ba8caaeba09b0197b0eadffc358543b01c21746bdc32b4497",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/list/list.mdx": {
+      "sha256": "c3827e56155dad6b0bfb747325790333a57827a01571c5b706202afc6ccf371e",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/list/list.stories.jsx": {
+      "sha256": "1d1542972624a4cf0c3380f65c9fb064480920818ac65fe81946f64fa6e862c8",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/loading-bar/loading-bar.mdx": {
+      "sha256": "ac52a8b62f2082aa141606af30cd474059766bdcbebc631d671dabd638934f9f",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/loading-bar/loading-bar.stories.jsx": {
+      "sha256": "d7d9d0a04cad33389225c3fc3cebeb324661418220fb048de90b72c20451badb",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/loading-page/loading-page.mdx": {
+      "sha256": "5af473e55ac11175c1e4721b0d20bc641d74f402286d66f5722abbfcf3857fa2",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/loading-page/loading-page.stories.jsx": {
+      "sha256": "54ad5dffd7ce94bde82c3a664950c79762603b66e912535db11931efc71bdb96",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/loading-spinner/loading-spinner.mdx": {
+      "sha256": "4ff888dfc7aecd3d6ae102e305d7448035f61a51b152835cc13e5c0188c8fafe",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/loading-spinner/loading-spinner.stories.jsx": {
+      "sha256": "0f858bd10fc5719495cced4889041a40ec72e2f5b0a57f4f0a95c15be0306152",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/modal/modal.mdx": {
+      "sha256": "eff5c2d94a52fe213a8eac6937f18049e554d112f55e58b33044f79fdc7eee90",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/modal/modal.stories.jsx": {
+      "sha256": "1197fd9b4dd48af4618b81957c779b9081b6f093b9f61d848e5ac490afe5efa2",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/nav-tree/nav-tree-group.mdx": {
+      "sha256": "db1bc4518990e0984ce28847ee3e1d7df6d2a95df146d0ece85366728c17f9dd",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/nav-tree/nav-tree-group.stories.jsx": {
+      "sha256": "6577311bad7b28efaedad1d48d7f2f04be8a093c76e4446fe68af0bef57e260a",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/nav-tree/nav-tree.mdx": {
+      "sha256": "d383adac7647c668f4074f78c3bdf4f4621b0dc7276f442594e15f4b56840eb7",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/nav-tree/nav-tree.stories.jsx": {
+      "sha256": "7adb198eff9caba51f9600c9bffbaec3d639d45832702786d4643d4a1d2bbe8f",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/navbar/navbar.mdx": {
+      "sha256": "9c9951b3ac6e36eb2a854fac02acbc3d8c9c969278f77c4855691a0044b6db01",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/navbar/navbar.stories.jsx": {
+      "sha256": "9c7b3c0ff21c1461d04c01b3c365db6f4a8b7b9a0ad42a268049ab8f3824f4ce",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/pagination/pagination.mdx": {
+      "sha256": "0e1fbee412ad1e744351c3fa03fde0789975ccccbbbdadea53f96014bbf8ca27",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/pagination/pagination.stories.jsx": {
+      "sha256": "1c551b788ca143d38cb01f7df3a26efadcb5dce888ee65d61359281ad52d7e4f",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/paper/paper.mdx": {
+      "sha256": "79d2b2444af3845f2d9e444f0d143b6446b8dff48bd1cbf0ef7c944b6aa9e35c",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/paper/paper.stories.jsx": {
+      "sha256": "d61495adec7d1805447b9201f26c989bdf6532a3a42f17b73c1b61484c7f6131",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/progress-bar/progress-bar.mdx": {
+      "sha256": "218e014906029471e89135d84f9eb42447581e77bb1578c94d4cea754e2a43ae",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/progress-bar/progress-bar.stories.jsx": {
+      "sha256": "abb1edd7f1de98e89959feea8b5c17459497352fd280d786c9cfc309f6afb6b3",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/radio-button/radio-button.mdx": {
+      "sha256": "853f01af0320c62f0aeaf154a164c32cdc39e39ad1c820fc6f463ac81fdae17e",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/radio-button/radio-button.stories.jsx": {
+      "sha256": "68ca0ac17dba192e46d8d43a507a1ab346c1b8204589c5990b56c8476c28efd7",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/rict-text/rich-text.mdx": {
+      "sha256": "0de12560566db648f80a01281eed444a5781ac1282ff544881a33fd47ed5e103",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/rict-text/rich-text.stories.jsx": {
+      "sha256": "655f3b51bf57eddd20ee461e1e73e4b36baeea52fae9d16db236ea4c016c6500",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/selects/select-chips/select-chips.mdx": {
+      "sha256": "73acba07e8f43e1c571a6c4bc7b17659bcdf298b17577949df36d82f8ad17070",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/selects/select-chips/select.stories.jsx": {
+      "sha256": "73088e8dd8d47224d502a545abe37f638de551d1c92e829635c0fc54a08533ef",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/selects/select/select.mdx": {
+      "sha256": "d1d13306d8558ed5683d039187de52cd5c7c4b72b8f387bf3f578e532e9fbec9",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/selects/select/select.stories.jsx": {
+      "sha256": "ede854430d548b875e690b8a7b2269ffba1af95dcfed60aa7135654c841f8f85",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/sidebar/sidebar.mdx": {
+      "sha256": "26909325c57ebb2895bc8de3f4cea033db3743d75fb9848ada54347a6b003115",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/sidebar/sidebar.stories.jsx": {
+      "sha256": "43368bb9ecf1617b04812a8161950236cdd2abd69b08e5dd1b8f0aeaacf708cb",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/skeleton/skeleton.mdx": {
+      "sha256": "94a71145fb4dfdd3d5f49ff6abde22330f4368815a44fe591f8d75c9dc48b75a",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/skeleton/skeleton.stories.jsx": {
+      "sha256": "5f01bf0f7c9c99348fabbdbc834ffcfe9699821a8bb5e2ddc816d4085fdd2879",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/slider/slider.mdx": {
+      "sha256": "7376ddedff25070ff8c54c1912136d2ad5d5d6da6e17bb5d63fb0df3ee27f11e",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/slider/slider.stories.jsx": {
+      "sha256": "d858a1aac9c3c49886bd8f163785c9ee3284c2c5f3324fb4a2a666833574bc0d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/stepper/stepper.mdx": {
+      "sha256": "7f0ac6ca02c688359299db452ff23c387597f954977319f9054c45e56fb34547",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/stepper/stepper.stories.jsx": {
+      "sha256": "55f0f614cd4c6de4482ca5586499dc061315fd9c28dd8bc56cc18b509b847b88",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/switch/switch.mdx": {
+      "sha256": "0f9aaa30818725a5f07e8080a7089074f5d8b9e5d7eaebe9d13cc8c5fa348669",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/switch/switch.stories.jsx": {
+      "sha256": "2d7c9f45cb629fe738c2ef6555749113deed1d69b1f8baea40624565afe891c6",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/table/data-table.mdx": {
+      "sha256": "f0960090e753168c9fd6d057cdc0845a9b3528e875f80450d34b689371bc3d05",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/table/data-table.stories.jsx": {
+      "sha256": "c66ff1f6cf284e3ae3902b10061712c500957d3a98072cf6e66904e859620efa",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/table/table/table.mdx": {
+      "sha256": "d007f86294e256fd3b70ef272a6a812dde46095086479dcc2544b1105abe61ad",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/table/table/table.stories.jsx": {
+      "sha256": "699d4e2a6e4bd4dba0e6cb33937c923f4115eb7c39c2eddc2e28c90e96e851c5",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/tabs/tab-group.stories.jsx": {
+      "sha256": "10168809517f7f96bfcb0c4d50e9d6379a5c10597c178f222faeb70fd7af99de",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/tabs/tabs.mdx": {
+      "sha256": "9f2986b3f8ef2b644e3bdc175246e48ed3d5643d17f64acaa7aeb3931b484518",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/theme-provider/theme-provider.mdx": {
+      "sha256": "624a8cf0b5dd36a354636cc61ab853c98e4feeecd02687c37a56ca1776357292",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/theme-provider/theme-provider.stories.jsx": {
+      "sha256": "cce77c55b6ff83b74695c7730f34eda0b4f15f990ebc7676ba97eaf647e7e9be",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/toast/toast.mdx": {
+      "sha256": "7c5e12cfe56f317b8943593cd68c156937758a40b65a16177ac9d3231ccacce8",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/toast/toast.stories.jsx": {
+      "sha256": "f127cb4d113b0953339ee26a847c51cd83fa085a8ef56a1907d79ed44848b28b",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/tooltip/tooltip.mdx": {
+      "sha256": "2fa6f4cb5530521f20dba793d8b48a76fe350fd53248f752cf396755043baee5",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/tooltip/tooltip.stories.jsx": {
+      "sha256": "71f8fec9c1ab1cb9eedd059b3b68439d542da277ccf1347d146fa863c691dc66",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/typo/typo.mdx": {
+      "sha256": "7b7001c8e49a71faa90f36874140d1de362ded0bb57aa17d2ed97a13ed804a5d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/typo/typo.stories.jsx": {
+      "sha256": "f1a81b5c412b2687ccabe282a39a35a0486921da6f823ac5282a6c55069a72b6",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-accordion/uai-accordion.mdx": {
+      "sha256": "9166804f7039e641e43a73c790067ca2c56924ea83b23c7fda2d367e1b1ca73f",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-accordion/uai-accordion.stories.jsx": {
+      "sha256": "652690df99ca54e00b717aa7c5a86347f4852a3df68a952d652f5d38f89584c9",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-action-bar/uai-action-bar.mdx": {
+      "sha256": "44f51d8e1455ebda333950511d23c97177aad497187db5e5f2a646055f7195a0",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-action-bar/uai-action-bar.stories.jsx": {
+      "sha256": "a34ced47615c480fca77c59c5b7e3b9f0eb1cf469239ee3a1e877e231f22aa92",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-autocomplete/uai-autocomplete.mdx": {
+      "sha256": "cda3c890e6cd2e9ecb4e657cf3decc8d98e9e9e1125af023e416a73248926e98",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-autocomplete/uai-autocomplete.stories.jsx": {
+      "sha256": "5ea0d41948c967ee18a7e95b9ed06083d06cd93deb868b7bce2eaf7ad7059a37",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-avatar-group/uai-avatar-group.mdx": {
+      "sha256": "f402bb108666902d610c9566e31a8bec13abfc80184f596748345c107f853c66",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-avatar-group/uai-avatar-group.stories.jsx": {
+      "sha256": "62e05106709349ca9e65c2f2aadca7850d96ff31000ef57413edc94ef19d34e0",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-avatar/uai-avatar.mdx": {
+      "sha256": "3c3f5aff6db6876827c14b850577feff9896390b327c851f40741a4319be56b0",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-avatar/uai-avatar.stories.jsx": {
+      "sha256": "f1a6c00e2843856350949089791dca57ff9ddd7964d6bd545e97bab26846f99d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-badge/uai-badge.mdx": {
+      "sha256": "009e6e42da306c0bca0d790ddd1acf1229bbd01adae2f24628dda67820a1e4d8",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-badge/uai-badge.stories.jsx": {
+      "sha256": "8ec4514f212f7b720cc13f82b9fffbbc784f44bec4d755bdf8bd1ffa1a01720a",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-banner/uai-banner.mdx": {
+      "sha256": "093aa25a56a520beada52183d922344cdc45e758addd18a1a3ff0c98f4694881",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-banner/uai-banner.stories.jsx": {
+      "sha256": "b6dee68677019d42189443e03eb7a2051609a447efb1395f00b4c3d457ad83aa",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-bar-chart/uai-bar-chart.mdx": {
+      "sha256": "b56bb89e7677a32db370e9a2b318b704c3ec8c628570bae3b48c2d857aae3011",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-bar-chart/uai-bar-chart.stories.jsx": {
+      "sha256": "4b725fdbb540dbc2f9acd5800a2463a9dcb26c747e44137345ecdb03ecd8f989",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-breadcrumb/uai-breadcrumb.mdx": {
+      "sha256": "2c40c8db079a7a9452d8f74f4147098bd1955ce8630aca8c6011cc61e265d24d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-breadcrumb/uai-breadcrumb.stories.jsx": {
+      "sha256": "726ee675a6dcbef8afe12eb373bf739b9b734c670dc6d6e54080762f1bb3bdb8",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-button-group/uai-button-group.mdx": {
+      "sha256": "4faf2bcd983d878e59e7b83abc8ec3b442894c7f93b2456142d26ff388f33c1e",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-button-group/uai-button-group.stories.jsx": {
+      "sha256": "b4366d26fb034bce7d0ebb7c5ebe353cda2b0b1e25ba27a5d79d04ac526a28bd",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-button/uai-button.mdx": {
+      "sha256": "6dd34e62688b7761e06c20572357a8fd31c3ebfb5280958fcbb3b3350af4ab70",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-button/uai-button.stories.jsx": {
+      "sha256": "a67ba9c8880bcedac0a739a3dbadf55e6648305f5e94ad535e60977efa60da70",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-card/uai-card.mdx": {
+      "sha256": "ce3230b6a8e42b76ebbc516d5f12b4fe9a38b01f16d78bc218880e47b0bd54d9",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-card/uai-card.stories.jsx": {
+      "sha256": "8bdb5e6366990d1767265af8980db70f4f5fb8b3cfdfb67cd48033fa18250dfb",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-checkbox/uai-checkbox.mdx": {
+      "sha256": "bdc5de9819b1c804372c3919e1759b48834cf8839eca72492ab901c1bcee0258",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-checkbox/uai-checkbox.stories.jsx": {
+      "sha256": "040d495524604ad3d433edac7f4a400b2519f8308a105ebbf046a17cf8726eee",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-chip-tag/uai-chip-tag.mdx": {
+      "sha256": "53b131a2f36b1d1ce624e41b15041002ab8c194964f35e77854ef792a6169443",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-chip-tag/uai-chip-tag.stories.jsx": {
+      "sha256": "aea6e01ddc7b748b32e42070660cff8421dff298014224e2c9b00cf95d1d82f8",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-datepicker/uai-datepicker.mdx": {
+      "sha256": "9ad3341a9aaa806be1e5f4fae82f0e9695850cf987eecf7f2f180fea885fae4a",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-datepicker/uai-datepicker.stories.jsx": {
+      "sha256": "134c2b988d4ab75fac7fbb26b7237361792e487781083e76073c83b34ca8e294",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-dialog/uai-dialog.mdx": {
+      "sha256": "85914197af01cf2c68ce968bc993cc521576b5f34060feaa0315556f0313c795",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-dialog/uai-dialog.stories.jsx": {
+      "sha256": "8dd1316bbdc4962edba0bac69dca7dd751d76427377257409929a0a37d53c39d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-divider/uai-divider.mdx": {
+      "sha256": "3e72bba0295b955fa18230ec8a91b4b8d3160f02ea0c6412f7b7cce7a5c97411",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-divider/uai-divider.stories.jsx": {
+      "sha256": "aa56d1b69b7c14d34307eca13f754bab1f2dc00562f84ad668a1724e56985268",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-dropdown/uai-dropdown.mdx": {
+      "sha256": "84ce9acee335de0fa8622f202f1966c171a8d2107d57453db3a8f32bd31c7374",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-dropdown/uai-dropdown.stories.jsx": {
+      "sha256": "c405b9c75bbe0dc5520f4189b47ffd5d70080d4acc4b00d9090aeb5d12d9eea3",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-emoji/uai-emoji.mdx": {
+      "sha256": "d97dfab7c856616daeeabc17c64932fc1110bd7804201d0a9d6dfbf41bcd7923",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-emoji/uai-emoji.stories.jsx": {
+      "sha256": "2923d10c8bc784795f10b505ef6a8aa9a727bc8b016d416e050fe4887e9652f4",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-empty-state/uai-empty-state.mdx": {
+      "sha256": "25b704f0902fc0c2d07b61584346e7bbf53e195ccc465b1fed9cef548c87c7f0",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-empty-state/uai-empty-state.stories.jsx": {
+      "sha256": "400c559b33272221ff625b58ea296bc8e4ff2701d2300d6a49c2a9d6e86b15aa",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-filter-bar/uai-filter-bar.mdx": {
+      "sha256": "4c3739801e987ac360a47f78aa89756377d154e6e80462477edc117d0dd32e4f",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-filter-bar/uai-filter-bar.stories.jsx": {
+      "sha256": "a5dbea4756e9a4920eb89599c02c2c73c23e75fbd224c7c940b1a2f41c676221",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-grid/uai-grid.mdx": {
+      "sha256": "d95230a08d9a573e729f64c3568a9075528a6f0cdf865229d34bc52fd8c35ddd",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-grid/uai-grid.stories.jsx": {
+      "sha256": "1835dee4f28cfa0b4f14ae95a2194229d32df0fd5559be0c64bebe45bdabb16d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-icon-box/uai-icon-box.mdx": {
+      "sha256": "aa6d3faf137b6330bd4e1df12c70625e3af6b6ef59cff15c23c96b6cea6d9cc7",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-icon-box/uai-icon-box.stories.jsx": {
+      "sha256": "d05b0bcbda30eaf0f4cd68294aa919a8a3282c1b060214652a6767d02f8d05b4",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-icon-button/uai-icon-button.mdx": {
+      "sha256": "db185a3ea2e03d1bbcd849911dc598194c4e994afb1e82faf1ebe2469e70f3fa",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-icon-button/uai-icon-button.stories.jsx": {
+      "sha256": "e369ac3d77f368b09752e14e050f28cf5dd87b16b7a946d51060ff01fb8cdf09",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-icon/uai-icon.mdx": {
+      "sha256": "84a8ce7259857ed39ae8c5606687e223bb2e1add00b7ea80f73938e0754b9056",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-icon/uai-icon.stories.jsx": {
+      "sha256": "2ab7cb62aac455af25c056cac2163849cad9297c3a49e76022bfd630d4cc6838",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-input-chips/uai-input-chips.mdx": {
+      "sha256": "4e9eaa9faee8e45425114c5638368a1ac0ac15874f720ecf83666b33db63dc08",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-input-chips/uai-input-chips.stories.jsx": {
+      "sha256": "60d47e86fc206992e43fbaee5c1fd2f07d784358ac8d98ed8684efc546f7c34e",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-input-date/uai-input-date.mdx": {
+      "sha256": "6b6d718a775ec7a9b77a9e76e12a48c5d0af558a7f83e42c22c586d734293d1a",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-input-date/uai-input-date.stories.jsx": {
+      "sha256": "d9f328fba34bb437a2aa8991ed2a132e4a3f9a0362ba5ddb421d3a6eb8f9ee82",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-input-editable/uai-input-editable.mdx": {
+      "sha256": "f8976099deb854170f21eb5e8d7a6d5acb070167bfd5ad8c5eda4f91a433e221",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-input-editable/uai-input-editable.stories.jsx": {
+      "sha256": "e04301a5403ac7a533c02ae9734a390559736730050265db56e0b4d887fab9f2",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-input-password/uai-input-password.mdx": {
+      "sha256": "324f672d464b1c44f8f000d9cf4afe0903f6bf648db004bc01f5c957280a17c2",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-input-password/uai-input-password.stories.jsx": {
+      "sha256": "3f141823486b04a4b1833f76c780f8351e89abee9fe54fbd7e286d724c958fc3",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-input-phone/uai-input-phone.mdx": {
+      "sha256": "846b5e0842f37319d0525a25764c256bdcac396b6854eeb39916c07ae620fee8",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-input-phone/uai-input-phone.stories.jsx": {
+      "sha256": "8fe1ddfd17249670e42b9cfec85edabf92f2c773699d6b782282fcb099879b04",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-input-time/uai-input-time.mdx": {
+      "sha256": "2c6b971f0c124b31c501cf078143defa13f2e6306c10aa1ba295602cea61c966",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-input-time/uai-input-time.stories.jsx": {
+      "sha256": "04a09153edb8ac6d7bf71ba90f13965c05a7984a7d73d21a4bae7e03284fced1",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-input/uai-input.mdx": {
+      "sha256": "f948fa56bb5809ee796d281999298b641689c15612506a727a466ee0271217a7",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-input/uai-input.stories.jsx": {
+      "sha256": "a06e24ebbee844e0ce1f37daabe19ba0b9abe5c14fa947f4b3bcd78f5693cb71",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-line-chart/uai-line-chart.mdx": {
+      "sha256": "4c328539a0df9b1e6475c779c41cb75515bcbe0c27b0e2aa9502f53e175ad688",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-line-chart/uai-line-chart.stories.jsx": {
+      "sha256": "51ec2ca032016edb22badca6099c039ca1f2789c0586533d47eac9f781ed5031",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-list/uai-list.mdx": {
+      "sha256": "ff59ff25980f4a059d2e4b8f266e35ca986bdc4f48ad61eb5cbdd5a5b51e678b",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-list/uai-list.stories.jsx": {
+      "sha256": "66c2f29ba4cf8dabbfa72bfabf85a0d24ba15ed2afc9f83a8a134799896e0926",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-logo/uai-logo.mdx": {
+      "sha256": "92fada33f18b3f29f296069cd3a097ef7a27e3c59bb374c9465d8aac4f023e6e",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-logo/uai-logo.stories.jsx": {
+      "sha256": "d7ea101cb6f7460d8018f8abd9a9926b19d66f1a2afc47391089865ec99a5a95",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-modal/uai-modal.mdx": {
+      "sha256": "6734bc810e164135a4f7e46be0aa58d581cf0eec154f09cd0ec21b6ad99ac47e",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-modal/uai-modal.stories.jsx": {
+      "sha256": "9be2d1cdf1e58dad56d5286717f257eeb1492c8821fc9fe4676e7ff1b3966940",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-nav-tree/uai-nav-tree.mdx": {
+      "sha256": "c37596d0d8f296987240249ef252860f2f9eb40afd5f2583334d96ec873c0bd0",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-nav-tree/uai-nav-tree.stories.jsx": {
+      "sha256": "eb144967e146c19d60528916e1373302b33c56d77b8c80936a7b1c01ec5cd773",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-navbar/uai-navbar.mdx": {
+      "sha256": "8dcf8b61ef88c1259c10e2bfb7fbf3cc8abcadba7cc5c141b86b5b8ecb35ea5d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-navbar/uai-navbar.stories.jsx": {
+      "sha256": "70ec4e1bf51c71b9b730de3f42520db6e2756081767cf828544b9de9dc665e1c",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-page-header/uai-page-header.mdx": {
+      "sha256": "a8f8824a872819568be244b513edb791ceeec1a31740974245317ba40a7273a4",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-page-header/uai-page-header.stories.jsx": {
+      "sha256": "d0d80468b17a6aac6f5acb8b31100258695365c5ab5baf3b17c520aac54ff43a",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-pagination/uai-pagination.mdx": {
+      "sha256": "d62bb81768cd48a698b3ca271e5a4f4955d4fb123c7820387ec57fda430f6e7d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-pagination/uai-pagination.stories.jsx": {
+      "sha256": "512600f6b13682de82cde0093b15a7952a7c23b90908a297cd2580d1d794a7b5",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-paper/uai-paper.mdx": {
+      "sha256": "c930d1ff9c016d872d57f7dc9e06b57bc327b0a8bb1c530d339e1ce2b0fa0f19",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-paper/uai-paper.stories.jsx": {
+      "sha256": "1c99827b0c82882d551537a53dcaf4d89acd25c5663d2deec915aa921c56b848",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-progress-bar/uai-progress-bar.mdx": {
+      "sha256": "1aa5a8784e138257d3958be261e40a2127252d10dbf9f694b3b029b4b9e34001",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-progress-bar/uai-progress-bar.stories.jsx": {
+      "sha256": "b30b32af642ff984abd826648610ad5e60bb715bbb6aac8b0c6720a0aa43063b",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-radio/uai-radio.mdx": {
+      "sha256": "1cfced422ec09b9017bc72e84841a526bbf8644531a9302666f8b1e78726c53c",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-radio/uai-radio.stories.jsx": {
+      "sha256": "3ceaef6cf670b1ab2f4b618acd5cb7643e2cf450fa1e31d11e50f0335f852978",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-rich-text/uai-rich-text.mdx": {
+      "sha256": "ab5136cd3349d91a6e743ece36d42a32431cb7d319eef68371b7126019d4840c",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-rich-text/uai-rich-text.stories.jsx": {
+      "sha256": "b71a0c91f149cb6c2bfd4eb62685b60cc541ce4939f71e5a59567098045b1285",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-section-title/uai-section-title.mdx": {
+      "sha256": "40480ab382495b1a40b1574c560507809c5dc8868225086f5e0034b8cd2ba217",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-section-title/uai-section-title.stories.jsx": {
+      "sha256": "fd5e8fc28535621411fd0ff7c83acadc8ac910408541f0ac06a3a4b85baeda3d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-select-chips/uai-select-chips.mdx": {
+      "sha256": "510aa0bb7475615480dc86a1de986d781059f9abce63954a83c7eaf4b2fe6bb8",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-select-chips/uai-select-chips.stories.jsx": {
+      "sha256": "40ca6c4b13f3baa16acbab62ba1db8409f6f18036b134484307542c7f31e4c52",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-select/uai-select.mdx": {
+      "sha256": "ccdb1adf427a8a11003def2c3075f897eff8a010f379882c0ac4f3926b6a066c",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-select/uai-select.stories.jsx": {
+      "sha256": "e912ee01fa98ed7ac03f8173f1d75025443bd498a9a70200960c3fcfcb0cd1db",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-skeleton/uai-skeleton.mdx": {
+      "sha256": "d8a43bae9fc10eedb2718d1ef59ddc4c3db5324bc0581d4cf07624708307ac9f",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-skeleton/uai-skeleton.stories.jsx": {
+      "sha256": "82c0a48e872d59cb3915fcb6405e4e5ab64782764afb358eeb91c7a0df6da619",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-slider/uai-slider.mdx": {
+      "sha256": "e390f8813bc6cecdad6b03d8f98c6faef91146e89f33a0d16f33bb7e204e8441",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-slider/uai-slider.stories.jsx": {
+      "sha256": "8c5e9172cecff48496f2c5550a24fa467134627322d67f88541db5fde464a029",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-sparkline/uai-sparkline.mdx": {
+      "sha256": "482d26e54122fc0b6a232b52e0a041a55b17387ec814d6887c679903e3529d85",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-sparkline/uai-sparkline.stories.jsx": {
+      "sha256": "b9db700e5e8f62299d3e2e1ff828ad9e1c842288bd0d264cfd0a1363a5b11917",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-spinner/uai-spinner.mdx": {
+      "sha256": "dde083635083fdfebfc7907f621f91346c7177721c31e00ebbb334ddde3ad88f",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-spinner/uai-spinner.stories.jsx": {
+      "sha256": "6330ddd2b1780a70e0a0d4e0dfcc35d152b329c378017aeda3bb2c280c0e9155",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-stepper/uai-stepper.mdx": {
+      "sha256": "b4c65eb5d6227dd13b53833d723a6db4812cf492015cfd9e616f56ec59e9c0ce",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-stepper/uai-stepper.stories.jsx": {
+      "sha256": "74567d1b51d87662cd4a9a5f9e2375a1c8e5b1624cb7b6e80601517eba1122bd",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-switch/uai-switch.mdx": {
+      "sha256": "1b6b6bb62e5b3f60ea5aaf96818f45336ac7732520bcc6e4c38c3887cf9bc8c0",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-switch/uai-switch.stories.jsx": {
+      "sha256": "7367e9aaac5b47290619ca6e4a95c74f824caf19bbbe8bc0b0571ad232d1c5d3",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-tab-group/uai-tab-group.mdx": {
+      "sha256": "6773ea254ca44f3f0dfd83c2b23fe9761e4585903cd278c22bde7acd1366f5a5",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-tab-group/uai-tab-group.stories.jsx": {
+      "sha256": "cf9d583f51e574645bd910cdf8b462f17206be800aa40263b57a5b8014f4e7a4",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-table/uai-table.mdx": {
+      "sha256": "02a6844265e494c6afb6926289926711d9306629baf8c58ddded336bcb1c0c3c",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-table/uai-table.stories.jsx": {
+      "sha256": "301d0c28cacd4bd7ca229c9d1b4a823cc29877afcf9770d324001587c47754c3",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-textarea-ai/uai-textarea-ai.mdx": {
+      "sha256": "d56f694db2ccc4f92c3496b8910e62bd37742fa3168857b1a69dc022bbc4bdfb",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-textarea-ai/uai-textarea-ai.stories.jsx": {
+      "sha256": "604fe312a6180e704522491a80223e506227e8ba87d52b43b232c4def748e5d7",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-textarea/uai-textarea.mdx": {
+      "sha256": "d29054faee9e8b729131c413b702a5395abd89a57fb4ffc9d6580da5b531cdb2",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-textarea/uai-textarea.stories.jsx": {
+      "sha256": "6fc94864c5d9758ae093a0a3378a49dbc1269715c439d1b4bd014ca08491378e",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-theme-provider/uai-theme-provider.stories.jsx": {
+      "sha256": "5af2cd62fd6961178c70d4a8ae62b7d14125e97bf4a669cf6684d5c2e0345d01",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-toast/uai-toast.mdx": {
+      "sha256": "537b0956f5532c311d01626ad01cfc4b9b7750ca9147ce11686458d4882d8aa3",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-toast/uai-toast.stories.jsx": {
+      "sha256": "0b47fa106e96bfbf0df82de98075be17c4bf9ed7340b16d6d472f372a2d4c14f",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-tooltip/uai-tooltip.mdx": {
+      "sha256": "56439693cd724f4afcca3d736f170eca42fa7978b3fb91bc8487786c14eaabf3",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-tooltip/uai-tooltip.stories.jsx": {
+      "sha256": "d68faa83412a9cbb8edf9448c9230292f294b49841744d71b301060ec6f22d92",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-typo/uai-typo.mdx": {
+      "sha256": "2c93c4734795f4cab5f809e5202f438b2eeb0a70cf8bcecbb68beebb5fdf0ba2",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-typo/uai-typo.stories.jsx": {
+      "sha256": "48d477c4547244ca42b7c3f973718cbfabdb596493cae480cc51d0db684c05e7",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-upload/uai-upload.mdx": {
+      "sha256": "173773b77a70aa5822bac0fac9d82464e2f84f53d4edb85e25582eb0fdae854a",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-upload/uai-upload.stories.jsx": {
+      "sha256": "e7464318bb7ce51b5699316b4220c4645cc2f74940b3e79b0f2230a69109baa0",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/upload/upload.mdx": {
+      "sha256": "7629cc371518294808a23bd0661e463451bc14ad8b8367a41fce3f8c4eb43bad",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/upload/upload.stories.jsx": {
+      "sha256": "97ee5560e46911906967c35b8959583a9548bf3486873fa1a8ac3a6a5129b14d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/ds-angular/ds-angular.mdx": {
+      "sha256": "39f7597718d205610b53148537c141851a61aa40a9586d996d5f5ffd22d77370",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/ds-react/ds-react.mdx": {
+      "sha256": "75a0e740e48f34c5488f5290a2ce1220a415a3a0aa12ad6184cd5e20dc846728",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/ds-react/styling-project.mdx": {
+      "sha256": "7805d729459b219713c040e19fcdfbe7fed980d20a8b228987b4e175148d7703",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/ds-vue/ds-vue.mdx": {
+      "sha256": "9a46f5c34d898a141d37f9296743955b0969d1224f1da53267d836d3ed09377a",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/installation/installation.mdx": {
+      "sha256": "3ba35ba49e74ba9b4dac74596013a59961d3328a1c1e579397dbd8b37a55f906",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/integration/cypress.mdx": {
+      "sha256": "19574b7ee6274cb0a83d26b346ca4bda9f1d40a3b74abecb1438dbe8ec75880d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/integration/jest.mdx": {
+      "sha256": "9e14d284d51b60d7ac4d18961d0f83b623e34fde2af53021b93b6bb4f398300d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/integration/lokalise.mdx": {
+      "sha256": "25c12895b37d67f01fedde430610d9315c3afcfe2ddd73d00ac6eb60a4c3aadd",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/integration/scoped-tags.mdx": {
+      "sha256": "1aabb63369bfb8a527178cc0f6eb3cc157b1a05dacc3fbd842902406a7496126",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/releases/releases.js": {
+      "sha256": "a2a3d6e26c58651d7c6198c3330be4f679fb865cf42ba42548e6b20f81028489",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/releases/releases.mdx": {
+      "sha256": "3278eac9b9b90d30aac53cd6f814feb43b89e4b8b96bf9274e1afc2387b15430",
+      "kind": "neutral",
+      "reason": "Wrapper MDX for localized Releases component with no prose"
+    },
+    "src/pages/releases/v2-rc20-sync.mdx": {
+      "sha256": "728532d02151ce02c2f48bd753fe2c1b5bab6ffb90b523d8ca083d3b30ef8661",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/releases/v2-rc63-uai-analytics.mdx": {
+      "sha256": "a51e0ffe728f2f76fa31cda298d1182b804e7a0cc9319fad4a2d71508db03585",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/styles/config-styles.mdx": {
+      "sha256": "525f66f5d457422ff5bc7a43dc9528401bfd39d7760d88045b3a7fed7fbb052e",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/styles/ds-figma.mdx": {
+      "sha256": "5a62c598d6a8322e03dc5c5d3330a6b58b091316492caf6a6c0a986bbbd96831",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/styles/theme-provider-ds.mdx": {
+      "sha256": "4a1813c0f33dca7e52526df1b2bb683241a79d3fd6a3e45ef155a9924dfa2b78",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/authoring-guide.mdx": {
+      "sha256": "4c67f93bfaa4143e3b661d395b80df8525d9bb942133371802ea9efcef5e6342",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/color-usage.locales.json": {
+      "sha256": "1c114d4a0d6f179ac0401fe2444266e90989bbd26deb71995fe42ece920ba6ad",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/colors.mdx": {
+      "sha256": "0582aa257d9824ef3674354acd1cd47e9f0430a01568ae639828fa84524391ad",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/component-doc-template.mdx": {
+      "sha256": "480e2779277ac820bcb7cabb728227cb8cb13eda01a59da0ccab288f3f3c1bd0",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/elevation-usage.locales.json": {
+      "sha256": "4627a1f64ae6bb447214be78a69dadaf85cad288335c8ed009937eb8bfa846dc",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/elevation.mdx": {
+      "sha256": "471ba5ca956881060cc4dcc1f76cd0dd5130011825ba940ce08dc4c2f7c79d62",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/foundation-blocks.jsx": {
+      "sha256": "3b68bf130cd1d483966889ed79806a84f596dfe9d31fb91ad07cab15a854a8cb",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/icons.mdx": {
+      "sha256": "9a8c6acb2facf3f5fd4ba3a67075e8a03e7863cc000e1e5bef2627046a65ec7a",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/layout-usage.locales.json": {
+      "sha256": "d9eaa512e1d94a6fac0488eb4661dd2c45accb5a2aec49291e6a26930552a7fe",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/layout.mdx": {
+      "sha256": "436073682a1f7014d1375fe3fcf8267778892e1edc19e163bfb06b7f4932e658",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/migration-guide.mdx": {
+      "sha256": "9e2b9a340b4336ab491c74282c07a3d22a4c3a563db8c4b0c9f9ff663a17a188",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/motion-usage.locales.json": {
+      "sha256": "919fcce6a6c075c90a32efeae317076633f0fe5ea08c9ff3c0c757f01e37f9f2",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/motion.mdx": {
+      "sha256": "169cc9fc0e3b993ea237f39983565a12a2f195c215f69c8b7b5c1a8bae839618",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/tokens.mdx": {
+      "sha256": "e78a490a54d409dbcf15ba6c5cf2eb9e69c2d7f3475e6d2a2ac20b225ba14041",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/typography-usage.locales.json": {
+      "sha256": "e18ee1aa6ac95eb937317eb48fb3e989befed534a9bac196951c4cd51410d4ed",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/typography.mdx": {
+      "sha256": "efb488e627954d6ba8083f948d01ebc244516c83fd0b7ba6ec157c1052cbfeab",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/uai-foundation/uai-token-usage.pt-BR.json": {
+      "sha256": "cf1366a341e15f80209a63ecf5907c09c0f570ccb360233f7ecf7d578fb0305c",
+      "kind": "neutral",
+      "reason": "Portuguese token usage catalog paired with *.locales.json catalogs for en and es"
+    },
+    "src/pages/uai-foundation/uai-tokens.mjs": {
+      "sha256": "056a160631c9968d1c009493242dbc7913ecca59aa6fa42104f374268e137d0f",
+      "kind": "neutral",
+      "reason": "Token extraction utility; no user-facing prose"
+    },
+    "src/pages/welcome/welcome-bg.jpg": {
+      "sha256": "8dc6b7bb700e29fbf071a3e360b5511c90070f1d878d693ef13d92797a07a718",
+      "kind": "neutral",
+      "reason": "Static image or media asset; no translatable text"
+    },
+    "src/pages/welcome/welcome.css": {
+      "sha256": "d13152c416ef11c66dada0a1f3ad8d98d6bc3a03edec2e4bb9863b8a9763bdf0",
+      "kind": "neutral",
+      "reason": "Stylesheet; no translatable documentation prose"
+    },
+    "src/pages/welcome/welcome.js": {
+      "sha256": "f9f69d7db48a93766b5342f91007e1dcd4a457e964970dba2e3bef18875128a4",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/pages/welcome/welcome.mdx": {
+      "sha256": "591e42f1817461fddb3de0de156379baaa4e6898db6454b4fdf22537a0b4402d",
+      "kind": "neutral",
+      "reason": "Wrapper MDX for localized Welcome component with no prose"
+    },
+    "src/snippets/button-group.stories.jsx": {
+      "sha256": "6308f9c4c922972288b024e352adfd4727f9654d7fd0fafbfedb068d7161ea5d",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/snippets/buttons.stories.jsx": {
+      "sha256": "dc3c044c2eb9276eae7615295e87c6194678823c30eb7eb8153fd2dedce146d0",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/snippets/cards.stories.jsx": {
+      "sha256": "98a64aa42cb42602e681eb395ee8ef2c855c4b129de67d71bb6051e48ad527be",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/snippets/carousel.stories.jsx": {
+      "sha256": "3e068112c14c05592c2cdc5559a4a9b69e8febf695d3fceda6e629a538f0ed65",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/snippets/form-snippet.stories.jsx": {
+      "sha256": "93bef3fa2a0d3a74a260e729f3b62a8f5ad564c3456ca642a06f1f3b017a01f7",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/snippets/pagination.stories.jsx": {
+      "sha256": "8fcba1ffb814ac9aa1d19ab252c1bf8c0722718b168583c26fe4d9f7d5e2273b",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/snippets/search.stories.jsx": {
+      "sha256": "c6f58c173b87de4967af11f0d098bda8ae644d4624eddf246c57a97a746cefd9",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/snippets/selects.stories.jsx": {
+      "sha256": "73994dd2ad128ae349bd77e2cf885ac63de10490b57c508fb18033446ccb6f40",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/snippets/tables.stories.jsx": {
+      "sha256": "4d78c945e4f457b95ae870e37a08d3dd94a8f25612842dc387c3ac8150828bb2",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/snippets/uai-analytics-cards.stories.jsx": {
+      "sha256": "db491a2f89ca7929c8d6bc1142a2eb7972cb58f6cccf7f33148463bcbf02ceff",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/snippets/uai-control-border.stories.jsx": {
+      "sha256": "ccddb6ffc79ca9af85871c4e4103c73aa1b44b184e0171c05a16ce9163cc8293",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/templates/mfe/uai-analytics-page.stories.jsx": {
+      "sha256": "f3d0232c54fc2a33d78441e23912be82c2108d79912b1ed9eb3a1a8acad88530",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/templates/portal/sidebar+content.stories.jsx": {
+      "sha256": "e09189624dc5914eeec294131aea87e5c0d583695ef2222e767c0f776772d5d3",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    }
+  }
+}

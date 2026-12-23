@@ -1,6 +1,19 @@
 import React from 'react';
 import { UaiSkeleton, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-skeleton.mdx';
+
+const COPY = {
+  en: {
+    loadingContacts: 'Loading contacts',
+  },
+  'pt-BR': {
+    loadingContacts: 'Carregando contatos',
+  },
+  es: {
+    loadingContacts: 'Cargando contactos',
+  },
+};
 
 export default {
   id: 'uai-components-skeleton',
@@ -37,24 +50,32 @@ export const Shapes = () => (
   </div>
 );
 
-export const Usage = () => (
-  <div role="status" aria-busy="true" aria-label="Carregando contatos" style={{ ...column, maxWidth: 'var(--uai-width-panel)' }}>
-    {[1, 2, 3].map((item) => (
-      <div key={item} style={row}>
-        <UaiSkeleton shape="circle" width="var(--uai-sizing-2xl)" height="var(--uai-sizing-2xl)" />
-        <div style={column}>
-          <UaiSkeleton width="60%" height="var(--uai-sizing-md)" />
-          <UaiSkeleton width="40%" height="var(--uai-sizing-sm)" />
+export const Usage = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      aria-label={translate(COPY, 'loadingContacts', locale)}
+      style={{ ...column, maxWidth: 'var(--uai-width-panel)' }}
+    >
+      {[1, 2, 3].map((item) => (
+        <div key={item} style={row}>
+          <UaiSkeleton shape="circle" width="var(--uai-sizing-2xl)" height="var(--uai-sizing-2xl)" />
+          <div style={column}>
+            <UaiSkeleton width="60%" height="var(--uai-sizing-md)" />
+            <UaiSkeleton width="40%" height="var(--uai-sizing-sm)" />
+          </div>
         </div>
-      </div>
-    ))}
-  </div>
-);
+      ))}
+    </div>
+  );
+};
 Usage.parameters = {
   docs: {
     source: {
       code: `<UaiThemeProvider theme="light">
-  <div role="status" aria-busy="true" aria-label="Carregando contatos">
+  <div role="status" aria-busy="true" aria-label="Loading contacts">
     <UaiSkeleton shape="circle" width="var(--uai-sizing-2xl)" height="var(--uai-sizing-2xl)" />
     <UaiSkeleton width="60%" height="var(--uai-sizing-md)" />
     <UaiSkeleton width="40%" height="var(--uai-sizing-sm)" />

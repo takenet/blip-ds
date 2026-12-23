@@ -10,7 +10,95 @@ import {
   BdsTypo,
   BdsTableTh,
 } from '../../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../../.storybook/Localization';
 import DocumentationTemplate from './table.mdx';
+
+const COPY = {
+  en: {
+    id: 'ID',
+    identifier: 'Identifier',
+    products: 'Products',
+    price: 'Price',
+    availability: 'Availability',
+    brand: 'Brand',
+    stock: 'Stock',
+    category: 'Category',
+    phone: 'Phone',
+    laptop: 'Laptop',
+    books: 'Books',
+    available: 'available',
+    unavailable: 'unavailable',
+    electronics: 'Electronics',
+    computers: 'Computers',
+  },
+  'pt-BR': {
+    id: 'id',
+    identifier: 'Identificador',
+    products: 'Produtos',
+    price: 'Valor',
+    availability: 'Disponibilidade',
+    brand: 'Marca',
+    stock: 'Estoque',
+    category: 'Categoria',
+    phone: 'Celular',
+    laptop: 'Notebook',
+    books: 'Livros',
+    available: 'disponivel',
+    unavailable: 'indisponivel',
+    electronics: 'Eletrônicos',
+    computers: 'Computadores',
+  },
+  es: {
+    id: 'ID',
+    identifier: 'Identificador',
+    products: 'Productos',
+    price: 'Precio',
+    availability: 'Disponibilidad',
+    brand: 'Marca',
+    stock: 'Inventario',
+    category: 'Categoría',
+    phone: 'Teléfono',
+    laptop: 'Portátil',
+    books: 'Libros',
+    available: 'disponible',
+    unavailable: 'no disponible',
+    electronics: 'Electrónica',
+    computers: 'Computadoras',
+  },
+};
+
+const getLocalizedData = (locale) => [
+  {
+    id: 1,
+    produto: translate(COPY, 'phone', locale),
+    valor: '1500,00',
+    disponibilidade: 'disponivel',
+    disponibilidadeLabel: translate(COPY, 'available', locale),
+    marca: 'Samsung',
+    estoque: 10,
+    categoria: translate(COPY, 'electronics', locale),
+  },
+  {
+    id: 2,
+    produto: translate(COPY, 'laptop', locale),
+    valor: '4000,00',
+    disponibilidade: 'indisponivel',
+    disponibilidadeLabel: translate(COPY, 'unavailable', locale),
+    marca: 'Dell',
+    estoque: 5,
+    categoria: translate(COPY, 'computers', locale),
+  },
+  {
+    id: 3,
+    produto: translate(COPY, 'books', locale),
+    valor: '60,00',
+    disponibilidade: 'disponivel',
+    disponibilidadeLabel: translate(COPY, 'available', locale),
+    marca: 'Penguin',
+    estoque: 20,
+    categoria: translate(COPY, 'books', locale),
+  },
+];
 
 export default {
   title: 'BDS Components/[deprecated] Table',
@@ -54,6 +142,8 @@ const DATA = [
 const heading = ['id', 'Produtos', 'Valor', 'Disponibilidade', 'Marca', 'Estoque', 'Categoria'];
 
 export const Properties = (args) => {
+  const locale = useStorybookLocale();
+  const rows = getLocalizedData(locale);
   const el = document.getElementsByClassName('sb-story');
   if (el.length !== 0) {
     el[0].style.height = '300px';
@@ -63,17 +153,17 @@ export const Properties = (args) => {
     <bds-table id="table-default" scrollable={args.scrollable} dense-table={args.denseTable}>
       <bds-table-header>
         <bds-table-row>
-          <bds-table-th justify-content="center">Identificador</bds-table-th>
-          <bds-table-th>Produtos</bds-table-th>
-          <bds-table-th>Valor</bds-table-th>
-          <bds-table-th>Disponibilidade</bds-table-th>
-          <bds-table-th>Marca</bds-table-th>
-          <bds-table-th justify-content="right">Estoque</bds-table-th>
-          <bds-table-th>Categoria</bds-table-th>
+          <bds-table-th justify-content="center">{translate(COPY, 'identifier', locale)}</bds-table-th>
+          <bds-table-th>{translate(COPY, 'products', locale)}</bds-table-th>
+          <bds-table-th>{translate(COPY, 'price', locale)}</bds-table-th>
+          <bds-table-th>{translate(COPY, 'availability', locale)}</bds-table-th>
+          <bds-table-th>{translate(COPY, 'brand', locale)}</bds-table-th>
+          <bds-table-th justify-content="right">{translate(COPY, 'stock', locale)}</bds-table-th>
+          <bds-table-th>{translate(COPY, 'category', locale)}</bds-table-th>
         </bds-table-row>
       </bds-table-header>
       <bds-table-body>
-        {DATA.map((row, index) => {
+        {rows.map((row, index) => {
           return (
             <bds-table-row key={index}>
               <bds-table-cell justify-content="center">
@@ -87,9 +177,9 @@ export const Properties = (args) => {
               </bds-table-cell>
               <bds-table-cell type={args.type}>
                 {row.disponibilidade === 'disponivel' ? (
-                  <bds-chip-tag color="success">{row.disponibilidade}</bds-chip-tag>
+                  <bds-chip-tag color="success">{row.disponibilidadeLabel}</bds-chip-tag>
                 ) : (
-                  <bds-chip-tag color="danger">{row.disponibilidade}</bds-chip-tag>
+                  <bds-chip-tag color="danger">{row.disponibilidadeLabel}</bds-chip-tag>
                 )}
               </bds-table-cell>
               <bds-table-cell>
@@ -130,7 +220,7 @@ Properties.argTypes = {
   },
   type: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ['text', 'custom', 'action'],
     control: 'select',
@@ -138,25 +228,27 @@ Properties.argTypes = {
 };
 
 export const WebComponent = () => {
-  const DATA = [
-    { id: 1, produto: 'Celular', valor: '1500,00', disponibilidade: 'disponivel' },
-    { id: 2, produto: 'Notebook', valor: '4000,00', disponibilidade: 'indisponivel' },
-    { id: 3, produto: 'Livros', valor: '60,00', disponibilidade: 'disponivel' },
-  ];
+  const locale = useStorybookLocale();
+  const rows = getLocalizedData(locale);
 
-  const heading = ['id', 'Produtos', 'Valor', 'Disponibilidade'];
+  const webHeading = [
+    translate(COPY, 'id', locale),
+    translate(COPY, 'products', locale),
+    translate(COPY, 'price', locale),
+    translate(COPY, 'availability', locale),
+  ];
 
   return (
     <bds-table>
       <bds-table-header>
         <bds-table-row>
-          {heading.map((item, index) => {
+          {webHeading.map((item, index) => {
             return <bds-table-th key={index}>{item}</bds-table-th>;
           })}
         </bds-table-row>
       </bds-table-header>
       <bds-table-body>
-        {DATA.map((row, index) => {
+        {rows.map((row, index) => {
           return (
             <bds-table-row key={index}>
               <bds-table-cell>
@@ -170,9 +262,9 @@ export const WebComponent = () => {
               </bds-table-cell>
               <bds-table-cell type="custom">
                 {row.disponibilidade === 'disponivel' ? (
-                  <bds-chip-tag color="success">{row.disponibilidade}</bds-chip-tag>
+                  <bds-chip-tag color="success">{row.disponibilidadeLabel}</bds-chip-tag>
                 ) : (
-                  <bds-chip-tag color="danger">{row.disponibilidade}</bds-chip-tag>
+                  <bds-chip-tag color="danger">{row.disponibilidadeLabel}</bds-chip-tag>
                 )}
               </bds-table-cell>
             </bds-table-row>
@@ -222,6 +314,18 @@ export const FrameworkReact = () => {
 };
 
 export const TableSorting = () => {
+  const locale = useStorybookLocale();
+  const rows = getLocalizedData(locale);
+  const sortHeading = [
+    translate(COPY, 'id', locale),
+    translate(COPY, 'products', locale),
+    translate(COPY, 'price', locale),
+    translate(COPY, 'availability', locale),
+    translate(COPY, 'brand', locale),
+    translate(COPY, 'stock', locale),
+    translate(COPY, 'category', locale),
+  ];
+  const sortKeys = ['id', 'produto', 'valor', 'disponibilidade', 'marca', 'estoque', 'categoria'];
   const [arrow, setArrow] = useState('');
   const [sortedColumn, setSortedColumn] = useState(null);
   const [sortDirection, setSortDirection] = useState(1);
@@ -247,9 +351,9 @@ export const TableSorting = () => {
 
   const sortedData =
     sortedColumn !== null
-      ? [...DATA].sort((a, b) => {
-          const valA = a[heading[sortedColumn]];
-          const valB = b[heading[sortedColumn]];
+      ? [...rows].sort((a, b) => {
+          const valA = a[sortKeys[sortedColumn]];
+          const valB = b[sortKeys[sortedColumn]];
 
           console.log(sortedColumn);
 
@@ -257,13 +361,13 @@ export const TableSorting = () => {
           if (valA > valB) return sortDirection;
           return 0;
         })
-      : DATA;
+      : rows;
 
   return (
     <bds-table>
       <bds-table-header>
         <bds-table-row>
-          {heading.map((item, index) => {
+          {sortHeading.map((item, index) => {
             return (
               <bds-table-th
                 onClick={() => toggleSort(index)}
@@ -299,9 +403,9 @@ export const TableSorting = () => {
               </bds-table-cell>
               <bds-table-cell type="custom">
                 {row.disponibilidade === 'disponivel' ? (
-                  <bds-chip-tag color="success">{row.disponibilidade}</bds-chip-tag>
+                  <bds-chip-tag color="success">{row.disponibilidadeLabel}</bds-chip-tag>
                 ) : (
-                  <bds-chip-tag color="danger">{row.disponibilidade}</bds-chip-tag>
+                  <bds-chip-tag color="danger">{row.disponibilidadeLabel}</bds-chip-tag>
                 )}
               </bds-table-cell>
             </bds-table-row>

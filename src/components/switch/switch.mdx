@@ -1,18 +1,59 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import * as SwitchStories from './switch.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
 
 # Switch
 
+<Localized locale="en">
+
+> **UAI Migration:** use `uai-switch` in new developments. The legacy component remains available with no runtime changes. See [Components/Controls/Switch](?path=/docs/uai-components-switch--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=673-8525&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 > **Migração UAI:** use `uai-switch` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Controls/Switch](?path=/docs/uai-components-switch--visão-geral).
 
 [Design e Acessibilidade](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=673-8525&t=TyXNmrAZbhl7DmWw-1)
 
+</Localized>
+
+<Localized locale="es">
+
+> **Migración UAI:** usa `uai-switch` en nuevos desarrollos. El componente heredado sigue disponible sin cambios en tiempo de ejecución. Consulta [Components/Controls/Switch](?path=/docs/uai-components-switch--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=673-8525&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Overview
+
+The Switch component allows toggling between two states, such as enabled or disabled.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão Geral
 
 O componente Switch permite alternar entre dois estados, como ativado ou desativado.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+El componente Switch permite alternar entre dos estados, como activado o desactivado.
+
+</Localized>
 
 <Canvas of={SwitchStories.Properties}></Canvas>
 
@@ -20,15 +61,67 @@ O componente Switch permite alternar entre dois estados, como ativado ou desativ
 
 <br></br>
 
+<Localized locale="en">
+
+The following properties are shared by the Switch component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As propriedades a seguir são compartilhadas pelo componente Switch.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por el componente Switch.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Events
+
+Some examples of Switch component events.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+      <th>Return</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>getInputElement()</td>
+      <td>Returns</td>
+      <td>Returns</td>
+      <td>Promise&lt;HTMLInputElement&gt;</td>
+    </tr>
+    <tr>
+      <td>getValue()</td>
+      <td>Returns</td>
+      <td>Returns</td>
+      <td>Promise&lt;boolean&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Alguns exemplos de eventos do componente Switch.
+
 <table border="1">
   <thead>
     <tr>
@@ -54,11 +147,61 @@ Alguns exemplos de eventos do componente Switch.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Algunos ejemplos de eventos del componente Switch.
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Descripción</th>
+      <th>Retorno</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>getInputElement()</td>
+      <td>Devuelve</td>
+      <td>Devuelve</td>
+      <td>Promise&lt;HTMLInputElement&gt;</td>
+    </tr>
+    <tr>
+      <td>getValue()</td>
+      <td>Devuelve</td>
+      <td>Devuelve</td>
+      <td>Promise&lt;boolean&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
 
 <Source of={SwitchStories.Events} />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando no React
+
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
 
 <Source of={SwitchStories.FrameworkReact} />

@@ -1,10 +1,23 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Unstyled } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 import image from '../../assets/doc/config-styles-1.jpg';
 
 <Meta id="vamos-começar-configuração-de-estilo" title="Getting Started/Configuração de Estilo" />
 
+
+<Localized locale="en">
+
+# Configure project styles
+
+The Design System color tokens are defined as Sass variables.
+
+Import them from the path shown below to make them available.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 # Configurar estilo no projeto
 
@@ -12,15 +25,65 @@ Os tokens de cores foram definidas no Design System atráves de variáveis utili
 
 Para disponibilizar essas variáveis é necessário importar pelo destino indicado a seguir.
 
+</Localized>
+
+<Localized locale="es">
+
+# Configurar estilos del proyecto
+
+Los tokens de color del Design System están definidos como variables de Sass.
+
+Para utilizarlos, impórtalos desde la ruta indicada a continuación.
+
+</Localized>
+
 <br></br>
+<Localized locale="en">
+
+## Style a component with Sass
+
+### Create an SCSS file for the page
+
+Check whether Sass is installed in the project. If not, install it with the following command:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Estilizar um componente via sass
 
 ### Criar um scss para a página
 Verifique se o projeto possuí a biblioteca sass instalada. Caso não possua, instale rodando o seguinte comando:
 
+</Localized>
+
+<Localized locale="es">
+
+## Estilizar un componente con Sass
+
+### Crear un archivo SCSS para la página
+
+Comprueba si Sass está instalado en el proyecto. Si no lo está, instálalo con el siguiente comando:
+
+</Localized>
+
 ```
 npm install sass
 ```
+
+<Localized locale="en">
+
+In the folder containing the HTML file to be changed, add an SCSS file if one does not already exist.
+
+<img src={image} alt="Example image" />
+
+### Import color variables into SCSS
+
+Import the variables in the SCSS file:
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Na pasta onde se encontra o arquivo html do que será alterado, adicionar um arquivo scss, caso não exista.
 
@@ -28,12 +91,47 @@ Na pasta onde se encontra o arquivo html do que será alterado, adicionar um arq
 
 ### Importar as variáveis de cores no scss
 No arquivo scss, realizar a importação das variáveis:
+
+</Localized>
+
+<Localized locale="es">
+
+En la carpeta que contiene el archivo HTML que se modificará, agrega un archivo SCSS si aún no existe.
+
+<img src={image} alt="Imagen de ejemplo" />
+
+### Importar las variables de color en SCSS
+
+Importa las variables en el archivo SCSS:
+
+</Localized>
+
 ```
 @import "~blip-ds/dist/collection/styles/_colors.scss"
 ```
 
+<Localized locale="en">
+
+### Reference element classes in SCSS
+
+Use the `class` property, or `className` in React projects, to specify the value used to style the element.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ### Referenciar as classes dos elementos no scss
 Atraves da propiedade class ou className (em projetos React), referenciar com um valor que será usado para estilizar o elemento.
+
+</Localized>
+
+<Localized locale="es">
+
+### Referenciar las clases de los elementos en SCSS
+
+Usa la propiedad `class`, o `className` en proyectos React, para indicar el valor que se usará para estilizar el elemento.
+
+</Localized>
 
 ```html
 <bds-grid>
@@ -42,8 +140,28 @@ Atraves da propiedade class ou className (em projetos React), referenciar com um
   <bds-typo class="text3">Success</bds-typo>
 </bds-grid>
 ```
+<Localized locale="en">
+
+### Apply the variable to the property
+
+After importing the variables in the SCSS file, use the desired color property and apply the variable for the selected color.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ### Aplicar a variável na propriedade
 No arquivo SCSS, com a importação das variáveis realizadas, utilizar a propriedade de cor desejada e aplicar a variável referente a cor definida. 
+
+</Localized>
+
+<Localized locale="es">
+
+### Aplicar la variable a la propiedad
+
+Después de importar las variables en el archivo SCSS, usa la propiedad de color deseada y aplica la variable correspondiente al color elegido.
+
+</Localized>
 
 ```sass
 @import "~blip-ds/dist/collection/styles/_colors.scss"
@@ -58,11 +176,39 @@ No arquivo SCSS, com a importação das variáveis realizadas, utilizar a propri
   color: $color-success;
 }
 ```
+<Localized locale="en">
+
+## Customize Design System colors
+
+Colors can be replaced locally. Apply a global CSS file to change variable values, or import another CSS file.
+
+### Global CSS/SCSS file in the project
+
+**Colors**
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Customizando cores do Design System
 É possível customizar remos substituir localmente as cores. Aplicando em um css global, trocamos os valores das variáveis ou importando um novo arquivo ao css.
 
 ### Arquivo global css/scss no projeto
 **Cores**
+
+</Localized>
+
+<Localized locale="es">
+
+## Personalizar los colores del Design System
+
+Es posible sustituir los colores localmente. Usa un archivo CSS global para cambiar los valores de las variables o importa otro archivo CSS.
+
+### Archivo CSS/SCSS global en el proyecto
+
+**Colores**
+
+</Localized>
 
 ```sass
 :root {
@@ -71,10 +217,35 @@ No arquivo SCSS, com a importação das variáveis realizadas, utilizar a propri
     --color-secondary: indique a cor escolhida;
 }
 ```
+<Localized locale="en">
+
+**Fonts**
+
+Specify the font in the package's global CSS to replace the Design System font (Nunito Sans).
+
+Take care with global selectors such as `*`: these rules can style component tags. The following example is not recommended:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 **Fontes**
 Indique a fonte no css global do pack para substituir a fonte do Design System (Nunito Sans).
 
 Atenção! É preciso tomar cuidado com a aplicação de classes globais como "*", essas definições conseguem aplicar estilos nas tags dos componentes. Não é recomendado a aplicação do exemplo abaixo:
+
+</Localized>
+
+<Localized locale="es">
+
+**Fuentes**
+
+Indica la fuente en el CSS global del paquete para sustituir la fuente del Design System (Nunito Sans).
+
+Ten cuidado con los selectores globales como `*`: estas reglas pueden aplicar estilos a las etiquetas de los componentes. No se recomienda el siguiente ejemplo:
+
+</Localized>
+
 ```css
 * {
   padding: 0;

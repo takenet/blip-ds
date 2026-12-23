@@ -1,7 +1,26 @@
 import React from 'react';
 import { UaiLogo, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import assetConfig from '../../utils/asset-config.json';
 import DocumentationTemplate from './uai-logo.mdx';
+
+const COPY = {
+  en: {
+    searchLogo: 'Search logo',
+    placeholder: 'e.g. whatsapp',
+    logos: 'logos',
+  },
+  'pt-BR': {
+    searchLogo: 'Buscar logo',
+    placeholder: 'Ex.: whatsapp',
+    logos: 'logos',
+  },
+  es: {
+    searchLogo: 'Buscar logo',
+    placeholder: 'Ej.: whatsapp',
+    logos: 'logos',
+  },
+};
 
 export default {
   id: 'uai-components-logo',
@@ -42,7 +61,7 @@ const caption = {
   color: 'var(--uai-content-secondary)',
 };
 
-/** Testa as propriedades disponíveis. A largura é definida pelo estilo do host, não por uma prop `size`. */
+/** Test available properties. Width is controlled by host styles rather than a `size` prop. */
 export const Playground = (args) => <UaiLogo {...args} />;
 
 Playground.args = {
@@ -51,20 +70,20 @@ Playground.args = {
 
 Playground.argTypes = {
   name: {
-    description: 'Nome do logo no manifesto de `blip-tokens`, sem o prefixo `asset-logo-`.',
+    description: 'Logo name in the `blip-tokens` manifest, without the `asset-logo-` prefix.',
     control: 'text',
   },
   ariaLabel: {
-    description: 'Nome acessível do logo. Sem ele, o logo é decorativo e oculto de tecnologias assistivas.',
+    description: 'Accessible name for the logo. Without it, the logo is decorative and hidden from assistive technologies.',
     control: 'text',
   },
   dataTest: {
-    description: 'Valor de `data-test` encaminhado para o SVG.',
+    description: '`data-test` value forwarded to the SVG.',
     control: 'text',
   },
 };
 
-/** A largura aplicada ao host redimensiona o SVG sem alterar a proporção do seu viewBox. */
+/** Width applied to the host resizes the SVG without altering its viewBox aspect ratio. */
 export const Dimensions = () => (
   <div style={row}>
     {[
@@ -79,7 +98,7 @@ export const Dimensions = () => (
   </div>
 );
 
-/** Use ariaLabel quando o logo comunicar uma marca relevante; logos repetidos junto ao nome da marca podem ser decorativos. */
+/** Use ariaLabel when the logo communicates a meaningful brand; repeated logos next to the brand name can be decorative. */
 export const Accessibility = () => (
   <div style={row}>
     <UaiLogo name="whatsapp" ariaLabel="WhatsApp" />
@@ -90,8 +109,10 @@ export const Accessibility = () => (
   </div>
 );
 
-/** Catálogo completo derivado das chaves asset-logo-* do manifesto instalado. */
+/** Full catalog derived from the `asset-logo-*` keys in the installed manifest. */
 export const Catalog = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
   const [query, setQuery] = React.useState('');
   const all = React.useMemo(logoNames, []);
   const normalizedQuery = query.trim().toLowerCase();
@@ -100,11 +121,11 @@ export const Catalog = () => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)', width: '100%' }}>
       <label style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-xs)' }}>
-        <span>Buscar logo</span>
+        <span>{t('searchLogo')}</span>
         <input
           type="search"
-          aria-label="Buscar logo"
-          placeholder="Ex.: whatsapp"
+          aria-label={t('searchLogo')}
+          placeholder={t('placeholder')}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           style={{
@@ -114,7 +135,7 @@ export const Catalog = () => {
           }}
         />
       </label>
-      <span style={caption}>{names.length} logos</span>
+      <span style={caption}>{`${names.length} ${t('logos')}`}</span>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--uai-spacing-md)' }}>
         {names.map((name) => (
           <div key={name} style={{ ...cell, color: 'var(--uai-content-primary)' }}>

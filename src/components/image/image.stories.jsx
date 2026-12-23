@@ -42,28 +42,28 @@ Properties.args = {
 Properties.argTypes = {
   src: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
 
     control: 'text',
   },
   alt: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
 
     control: 'text',
   },
   width: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
 
     control: 'text',
   },
   height: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
 
     control: 'text',
@@ -77,7 +77,7 @@ Properties.argTypes = {
   },
   brightness: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'number',
   },

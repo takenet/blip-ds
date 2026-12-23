@@ -1,9 +1,24 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiPageHeaderStories from './uai-page-header.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Page Header
+
+<Localized locale="en">
+
+## Overview
+
+Page header with a title or breadcrumb and configurable actions. Use `primary` at page entry and `secondary` for hierarchical context; the visual level does not limit depth. For navigation without page actions or title, use only `UaiBreadcrumb`; for global navigation, use navbar.
+
+### Usage
+
+Controlled React: the header receives `items`, lets breadcrumb events bubble/compose through, and the consumer updates the label. Actions keep working while editing.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
@@ -13,9 +28,39 @@ Cabeçalho de página com título ou breadcrumb e ações configuráveis. Use `p
 
 React controlado: o header recebe `items`, deixa os eventos do breadcrumb atravessarem por bubbling/composed e o consumidor atualiza o rótulo. As ações continuam funcionando durante a edição.
 
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+Encabezado de página con título o breadcrumb y acciones configurables. Use `primary` al inicio de la página y `secondary` para contexto jerárquico; el nivel visual no limita la profundidad. Para navegación sin acciones ni título de página, use solo `UaiBreadcrumb`; para navegación global, use navbar.
+
+### Cómo usar
+
+React controlado: el header recibe `items`, deja pasar los eventos del breadcrumb por bubbling/composed y el consumidor actualiza la etiqueta. Las acciones siguen funcionando durante la edición.
+
+</Localized>
+
 <Canvas of={UaiPageHeaderStories.Usage} sourceState="shown" />
 
+<Localized locale="en">
+
+Wrap the application in `UaiThemeProvider` and load **Figtree** and `blip-tokens/uai-icons/css` once. With custom elements:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Envolva a aplicação em `UaiThemeProvider` e carregue **Figtree** e `blip-tokens/uai-icons/css` uma vez. Em custom elements:
+
+</Localized>
+
+<Localized locale="es">
+
+Envuelva la aplicación en `UaiThemeProvider` y cargue **Figtree** y `blip-tokens/uai-icons/css` una sola vez. En custom elements:
+
+</Localized>
 
 ```html
 <uai-theme-provider theme="light">
@@ -31,12 +76,55 @@ Envolva a aplicação em `UaiThemeProvider` e carregue **Figtree** e `blip-token
 </uai-theme-provider>
 ```
 
+<Localized locale="en">
+
+Use element properties for arrays/`labels`, and `addEventListener('uaiBreadcrumbItemEdit', handler)` to receive `detail`. Actions use `uaiClick` (`onUaiClick` in React).
+
+## Playground
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Use propriedades do elemento para arrays/`labels`, e `addEventListener('uaiBreadcrumbItemEdit', handler)` para receber `detail`. Ações usam `uaiClick` (`onUaiClick` em React).
 
 ## Playground
 
+</Localized>
+
+<Localized locale="es">
+
+Use propiedades del elemento para arrays/`labels`, y `addEventListener('uaiBreadcrumbItemEdit', handler)` para recibir `detail`. Las acciones usan `uaiClick` (`onUaiClick` en React).
+
+## Playground
+
+</Localized>
+
 <Canvas of={UaiPageHeaderStories.Playground} />
 <Controls of={UaiPageHeaderStories.Playground} />
+
+<Localized locale="en">
+
+| Prop / slot | Contract |
+| --- | --- |
+| `level` | `'primary'` (default) or `'secondary'` |
+| `heading` | `string`, default `''`; used only in primary |
+| `items` | JSON `string` or `Array<{ label: string; href?: string }>`, default `[]` |
+| `wrapItems` | `boolean`, default `true`; forwarded to breadcrumb |
+| `editable` | `boolean`, default `false`; current secondary item only |
+| `language` | `'pt_BR'` (default), `'en_US'`, `'es_ES'`; forwarded |
+| `labels` | `Partial<UaiBreadcrumbLabels>`; partial overrides forwarded |
+| `actions` | Slot for consumer-provided actions using `UaiButton` |
+
+Primary uses `heading` even when `items` is provided; secondary uses `items` even when `heading` is provided. An empty secondary does not fall back to a heading. There is no public `state` prop or editing of the primary title.
+
+### Optional editing in secondary
+
+Editing is optional and off by default (`editable={false}`). Without `editable`, secondary displays navigation and actions without an edit trigger. With `editable`, only the current item can be renamed; the application handles `uaiBreadcrumbItemEdit` and updates `items`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 | Prop / slot | Contrato |
 | --- | --- |
@@ -55,6 +143,29 @@ Primary usa `heading` mesmo com `items`; secondary usa `items` mesmo com `headin
 
 A edição é opcional e fica desligada por padrão (`editable={false}`). Sem `editable`, o secondary mostra navegação e ações, sem gatilho de edição. Com `editable`, somente o item atual pode ser renomeado; a aplicação trata `uaiBreadcrumbItemEdit` e atualiza `items`.
 
+</Localized>
+
+<Localized locale="es">
+
+| Prop / slot | Contrato |
+| --- | --- |
+| `level` | `'primary'` (predeterminado) o `'secondary'` |
+| `heading` | `string`, predeterminado `''`; usado solo en primary |
+| `items` | `string` JSON o `Array<{ label: string; href?: string }>`, predeterminado `[]` |
+| `wrapItems` | `boolean`, predeterminado `true`; reenviado al breadcrumb |
+| `editable` | `boolean`, predeterminado `false`; solo el elemento actual de secondary |
+| `language` | `'pt_BR'` (predeterminado), `'en_US'`, `'es_ES'`; reenviado |
+| `labels` | `Partial<UaiBreadcrumbLabels>`; sobrescrituras parciales reenviadas |
+| `actions` | Slot de acciones proporcionadas por el consumidor con `UaiButton` |
+
+Primary usa `heading` incluso con `items`; secondary usa `items` incluso con `heading`. Un secondary vacío no usa título como respaldo. No existe una prop pública `state` ni edición del título primary.
+
+### Edición opcional en secondary
+
+La edición es opcional y viene desactivada por defecto (`editable={false}`). Sin `editable`, secondary muestra navegación y acciones, sin disparador de edición. Con `editable`, solo se puede renombrar el elemento actual; la aplicación maneja `uaiBreadcrumbItemEdit` y actualiza `items`.
+
+</Localized>
+
 ```jsx
 <UaiPageHeader level="secondary" items={items} />
 <UaiPageHeader level="secondary" items={items} editable onUaiBreadcrumbItemEdit={handleEdit} />
@@ -62,16 +173,66 @@ A edição é opcional e fica desligada por padrão (`editable={false}`). Sem `e
 
 <Canvas of={UaiPageHeaderStories.EditingOptional} />
 
+<Localized locale="en">
+
+## States
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Estados
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+</Localized>
+
 <Canvas of={UaiPageHeaderStories.States} />
+
+<Localized locale="en">
+
+Primary without actions does not render empty buttons. Secondary can be in read mode, open panel, edit mode, required error, or empty state. Use the trigger to edit; confirm empty/whitespace-only text to see validation feedback, Enter to confirm, and Escape to cancel. Use Tab to inspect focus and pointer for hover.
+
+`disabled` and `loading` belong to the action buttons, not the header. Those buttons' contracts and listeners are preserved while the breadcrumb is being edited.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Primary sem ações não cria botões vazios. Secondary pode estar em leitura, painel aberto, edição, erro de obrigatório ou vazio. Use o gatilho para editar; confirme vazio/só espaços para ver o feedback, Enter para confirmar e Escape para cancelar. Use Tab para inspecionar foco e ponteiro para hover.
 
 `disabled` e `loading` pertencem aos botões das ações, não ao header. Os contratos/listeners desses botões são preservados enquanto o breadcrumb está em edição.
 
+</Localized>
+
+<Localized locale="es">
+
+Primary sin acciones no crea botones vacíos. Secondary puede estar en lectura, panel abierto, edición, error de obligatorio o vacío. Use el disparador para editar; confirme texto vacío o solo espacios para ver el feedback, Enter para confirmar y Escape para cancelar. Use Tab para inspeccionar el foco y el puntero para hover.
+
+`disabled` y `loading` pertenecen a los botones de las acciones, no al header. Los contratos y listeners de esos botones se preservan mientras el breadcrumb está en edición.
+
+</Localized>
+
 <Canvas of={UaiPageHeaderStories.Hierarchy} />
 <Canvas of={UaiPageHeaderStories.Themes} />
+
+<Localized locale="en">
+
+More than three items collapse only when `wrapItems=true`. Without collapsing, all items remain accessible even on narrow widths; the layout wraps onto new lines without hiding actions or changing the prop.
+
+## Behavior
+
+### Composition and split actions
+
+The header composes `UaiBreadcrumb` without duplicating parsing, panel, or editor logic. It does not discover heroes, control scrollers/sticky behavior, or perform persistence or routing calls.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Mais de três itens recolhem somente com `wrapItems=true`. Sem recolhimento, todos continuam acessíveis inclusive em largura estreita; o layout quebra linhas sem ocultar ações nem mudar a prop.
 
@@ -81,7 +242,48 @@ Mais de três itens recolhem somente com `wrapItems=true`. Sem recolhimento, tod
 
 O header compõe `UaiBreadcrumb`, sem duplicar parsing, painel ou editor. Não descobre hero, não controla scroller/sticky e não faz chamadas de persistência nem roteamento.
 
+</Localized>
+
+<Localized locale="es">
+
+Más de tres elementos se contraen solo con `wrapItems=true`. Sin contracción, todos siguen siendo accesibles incluso en anchos estrechos; el diseño salta de línea sin ocultar acciones ni cambiar la prop.
+
+## Comportamiento
+
+### Composición y acciones divididas
+
+El header compone `UaiBreadcrumb`, sin duplicar parsing, panel ni editor. No detecta hero, no controla scroller/sticky y no realiza llamadas de persistencia ni enrutamiento.
+
+</Localized>
+
 <Canvas of={UaiPageHeaderStories.SplitActions} sourceState="shown" />
+
+<Localized locale="en">
+
+For split actions, use **two separate UAI buttons in an accessible group**, each with its own listener and name. The example executes two distinct real actions rather than simulating a menu. It is not a new split-button/dropdown. Do not copy native controls, button styles, parts, or Shadow DOM to join buttons together. If a menu is needed, its composition and state belong to the consumer.
+
+### Navigation, editing, and events
+
+| React on header | Custom element | When | `detail` |
+| --- | --- | --- | --- |
+| `onUaiBreadcrumbItemClick` | `uaiBreadcrumbItemClick` | A visible or collapsed link is activated | `{ label: string; href?: string }` |
+| `onUaiBreadcrumbItemEdit` | `uaiBreadcrumbItemEdit` | Current item is renamed with a valid value | `{ index: number; oldValue: string; value: string }` |
+
+These are the original child events bubbling/composed through: the header does not re-emit or duplicate them. The index is the original index in `items`, not the collapsed presentation index. Click is a notification without a DOM event in the payload: it does not offer cancellation for SPA routers; `href` navigates natively. Only items with `href` are links and have hover (`overlay-hover` background, no underline); items without `href`, including the current item, are context text without hover so they do not look clickable and do not emit click. Editing is a separate optional action (`editable`), never clicking the label.
+
+Editing is opt-in, on the last item only, with a trigger separate from the link. The short `UaiInput` field receives focus, has no `name`, and does not submit drafts in an outer form. Enter/Confirm closes and emits once; IME composition does not confirm. Escape/Cancel discards and returns focus to the trigger when present. Blur neither saves nor cancels.
+
+Empty/whitespace-only input keeps the editor open with `danger`/`errorMessage`; valid values preserve spaces. Confirming an identical value closes without emitting. Changing `items` during editing cancels the draft. The component does not mutate the array; the application persists changes, handles errors, and updates `items`.
+
+The panel closes on Escape/outside click via `UaiOverlay`; hierarchy or collapse changes remove stale panels. These rules are the contract tested in `test/uai-page-header.spec.tsx` (composition, precedence, and events) and `test/uai-page-header.e2e.ts` (actions during editing, semantics, keyboard, responsiveness, and themes), alongside the breadcrumb tests; run them to verify the implementation.
+
+### Language
+
+`language` and `labels` are forwarded to the breadcrumb. Keys of `Partial<UaiBreadcrumbLabels>` are `navigation`, `hiddenItems`, `edit`, `input`, `confirm`, `cancel`, `required`, and `empty`: respectively navigation, collapsed items, edit, input, confirm, cancel, validation, and empty. Overrides preserve the remaining strings of the selected language. The header does not translate `title`, item labels, or consumer actions.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Para ações divididas, use **dois botões UAI separados em grupo acessível**, cada um com listener e nome próprio. O exemplo executa duas ações reais distintas; não finge abrir um menu. Não é um novo split-button/dropdown. Não copie controles nativos, estilos de botão, parts ou Shadow DOM para unir os botões. Se precisar de um menu, a composição e seu estado pertencem ao consumidor.
 
@@ -104,7 +306,81 @@ Painel fecha com Escape/clique fora por `UaiOverlay`; alterações de hierarquia
 
 `language` e `labels` são repassados ao breadcrumb. As chaves de `Partial<UaiBreadcrumbLabels>` são `navigation`, `hiddenItems`, `edit`, `input`, `confirm`, `cancel`, `required` e `empty`: respectivamente navegação, intermediários, editar, campo, confirmar, cancelar, validação e vazio. Sobrescritas preservam os outros textos do idioma escolhido. O header não traduz `title`, rótulos dos itens ou ações do consumidor.
 
+</Localized>
+
+<Localized locale="es">
+
+Para acciones divididas, use **dos botones UAI separados en un grupo accesible**, cada uno con su propio listener y nombre. El ejemplo ejecuta dos acciones reales distintas; no simula abrir un menú. No es un nuevo split-button/dropdown. No copie controles nativos, estilos de botón, parts ni Shadow DOM para unir los botones. Si necesita un menú, su composición y estado pertenecen al consumidor.
+
+### Navegación, edición y eventos
+
+| React en el header | Custom element | Cuándo | `detail` |
+| --- | --- | --- | --- |
+| `onUaiBreadcrumbItemClick` | `uaiBreadcrumbItemClick` | Se activa un enlace visible o contraído | `{ label: string; href?: string }` |
+| `onUaiBreadcrumbItemEdit` | `uaiBreadcrumbItemEdit` | Se renombra el actual con un valor válido | `{ index: number; oldValue: string; value: string }` |
+
+Son los eventos originales del hijo, con bubbling/composed: el header no los reemite ni los duplica. El índice es el original en `items`, no el de la presentación contraída. El clic es una notificación sin evento DOM en el payload: no ofrece cancelación para enrutadores SPA; `href` navega nativamente. Solo los elementos con `href` son enlaces y tienen hover (fondo `overlay-hover`, sin subrayado); los elementos sin `href`, incluido el actual, son texto de contexto sin hover para no simular clic y no emiten clic. Editar es una acción separada y opcional (`editable`), nunca un clic en la etiqueta.
+
+La edición es opt-in, solo en el último elemento, con un disparador separado del enlace. El campo `UaiInput` short recibe foco, no tiene `name` y no envía borradores en un formulario externo. Enter/Confirmar cierra y emite una sola vez; la composición IME no confirma. Escape/Cancelar descarta y devuelve el foco al disparador cuando existe. Blur no guarda ni cancela.
+
+Vacío o solo espacios mantiene el editor abierto con `danger`/`errorMessage`; los valores válidos preservan espacios. Confirmar un valor idéntico cierra sin evento. Cambiar `items` durante la edición cancela el borrador. El componente no muta el array; la aplicación persiste, maneja errores y actualiza `items`.
+
+El panel se cierra con Escape/clic fuera mediante `UaiOverlay`; los cambios de jerarquía o contracción eliminan paneles obsoletos. Las reglas son el contrato de las pruebas `test/uai-page-header.spec.tsx` (composición, precedencia y eventos) y `test/uai-page-header.e2e.ts` (acciones durante edición, semántica, teclado, responsividad y temas), junto a las pruebas del breadcrumb; ejecútelas para verificar la implementación.
+
+### Idioma
+
+`language` y `labels` se reenvían al breadcrumb. Las claves de `Partial<UaiBreadcrumbLabels>` son `navigation`, `hiddenItems`, `edit`, `input`, `confirm`, `cancel`, `required` y `empty`: respectivamente navegación, intermedios, editar, campo, confirmar, cancelar, validación y vacío. Las sobrescrituras preservan los demás textos del idioma elegido. El header no traduce `title`, etiquetas de los elementos ni acciones del consumidor.
+
+</Localized>
+
 <Canvas of={UaiPageHeaderStories.Localization} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- Primary uses `UaiTypo variant="title-md" bold="semibold" tag="h1"`. Secondary forwards `currentHeadingLevel={1}` to the breadcrumb: `role="heading"`/`aria-level="1"` sits on the current text, not on the entire navigation or ancestors.
+- Ensure a meaningful page heading. Multiple headers in galleries are comparisons, not a recommendation for multiple `h1` elements on the same page.
+- Breadcrumb uses named navigation, a list, and `aria-current="page"` only on the current item. Separators are decorative. The panel is a plain list, not an ARIA menu.
+- Tab moves through links, triggers, editor, and actions; Enter activates links, Enter/Space activate buttons. Focus returns via the public `UaiButton.setFocus()` API without inspecting child controls.
+- Icon-only actions require `aria-label`. Action groups need an accessible name; preserve reading/focus order.
+- Errors have text linked to the field and an invalid flag. Focus uses `border/ring`; `prefers-reduced-motion: reduce` removes transitions.
+
+### Tokens
+
+| Part | Tokens / composition |
+| --- | --- |
+| Surface and bottom border | `surface-paper`, `border-default`, `border-width-default` |
+| Layout | `spacing-md` for padding and groups; `spacing-xs` between actions; height derived from content |
+| Primary title | `UaiTypo title-md`, semibold, `content-primary` |
+| Secondary | `UaiTypo body-base`, `content-primary`, `content-secondary`, `UaiIcon` x-small |
+| Editor / actions | UAI short / medium controls; `control-height-short`, `control-height-medium` |
+| Panel, hover, and focus | `radius-lg`, `overlay-hover`, `border-ring` |
+| Motion | `duration-fast`, `easing-standard`, no transition with reduced motion |
+
+Use only public contracts and tokens; do not use spacing as a fixed height or override internals of composed components.
+
+## Migration
+
+New component, with no direct `bds-*` equivalent. Replace legacy title, `bds-breadcrumb`, and button compositions with:
+
+| Previous composition | UAI |
+| --- | --- |
+| Manual title | `UaiPageHeader level="primary" heading="…"` |
+| `BdsBreadcrumb` with side actions | `level="secondary"`, `items`, `actions` slot |
+| Breadcrumb `items` / `wrapItems` | Same formats/defaults, no depth limit |
+| Legacy buttons | `UaiButton` in `actions`; `solid`, `outline`, `text` variants |
+| Screen persistence/routing | Remains in the consumer; `uaiBreadcrumbItemClick` / `uaiBreadcrumbItemEdit` events |
+
+There are no deprecated props or public navigation/persistence methods on the header.
+
+### Design and copy origin
+
+Delegated visual adaptation without claiming parity with UAI Core. No suitable UAI Core target was identified: Code Connect is pending, without mapping a context selector or another component. Content UAI MCP was unavailable; no official copy compliance is claimed.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
@@ -146,3 +422,50 @@ Não há props deprecated ou métodos públicos de navegação/persistência no 
 ### Design e origem dos textos
 
 Adaptação visual delegada, sem alegar paridade com UAI Core. Não foi identificado alvo UAI Core adequado: Code Connect está pendente, sem mapear seletor de contexto ou outro componente. Content UAI MCP estava indisponível; não há alegação de conformidade oficial dos textos.
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- Primary usa `UaiTypo variant="title-md" bold="semibold" tag="h1"`. Secondary reenvía `currentHeadingLevel={1}` al breadcrumb: `role="heading"`/`aria-level="1"` queda en el texto actual, no en toda la navegación ni en los ancestros.
+- Garantice un título de página significativo. Los distintos headers en las galerías son comparaciones, no una recomendación de tener varios `h1` en la misma página.
+- Breadcrumb usa navegación nombrada, lista y `aria-current="page"` solo en el actual. Los separadores son decorativos. El panel es una lista común, no un menú ARIA.
+- Tab recorre enlaces, disparadores, editor y acciones; Enter activa enlaces, Enter/Espacio activan botones. El foco regresa mediante la API pública `UaiButton.setFocus()`, sin inspeccionar controles hijos.
+- Las acciones solo con icono exigen `aria-label`. Los grupos de acciones necesitan un nombre accesible; mantenga el orden de lectura y foco.
+- El error tiene texto asociado al campo y señal de inválido. El foco usa `border/ring`; `prefers-reduced-motion: reduce` elimina las transiciones.
+
+### Tokens
+
+| Parte | Tokens / composición |
+| --- | --- |
+| Superficie y borde inferior | `surface-paper`, `border-default`, `border-width-default` |
+| Layout | `spacing-md` en padding y grupos; `spacing-xs` entre acciones; altura derivada del contenido |
+| Título primary | `UaiTypo title-md`, semibold, `content-primary` |
+| Secondary | `UaiTypo body-base`, `content-primary`, `content-secondary`, `UaiIcon` x-small |
+| Editor / acciones | Controles UAI short / medium; `control-height-short`, `control-height-medium` |
+| Panel, hover y foco | `radius-lg`, `overlay-hover`, `border-ring` |
+| Movimiento | `duration-fast`, `easing-standard`, sin transición con movimiento reducido |
+
+Use únicamente contratos públicos y tokens; no use el espaciado como altura fija ni sobrescriba elementos internos de los componentes compuestos.
+
+## Migración
+
+Componente nuevo, sin equivalente `bds-*` directo. Reemplace las composiciones de título, `bds-breadcrumb` y botones heredados por:
+
+| Composición anterior | UAI |
+| --- | --- |
+| Título manual | `UaiPageHeader level="primary" heading="…"` |
+| `BdsBreadcrumb` con acciones al lado | `level="secondary"`, `items`, slot `actions` |
+| `items` / `wrapItems` del breadcrumb | Mismos formatos y valores predeterminados, sin límite de profundidad |
+| Botones heredados | `UaiButton` en `actions`; variantes `solid`, `outline`, `text` |
+| Persistencia/enrutamiento de la pantalla | Continúa en el consumidor; eventos `uaiBreadcrumbItemClick` / `uaiBreadcrumbItemEdit` |
+
+No hay props deprecadas ni métodos públicos de navegación o persistencia en el header.
+
+### Diseño y origen de los textos
+
+Adaptación visual delegada, sin afirmar paridad con UAI Core. No se identificó un objetivo adecuado en UAI Core: Code Connect está pendiente, sin mapear un selector de contexto u otro componente. Content UAI MCP no estaba disponible; no se afirma conformidad oficial de los textos.
+
+</Localized>

@@ -1,6 +1,31 @@
 import React from 'react';
 import DocumentationTemplate from './uai-grid.mdx';
 import { UaiGrid, UaiCard, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    investments: 'Investments',
+    engagedLeads: 'Engaged Leads',
+    ads: 'Ads',
+    broadcasts: 'Broadcasts',
+    newBlock: 'New block',
+  },
+  'pt-BR': {
+    investments: 'Investimentos',
+    engagedLeads: 'Leads Engajados',
+    ads: 'Anúncios',
+    broadcasts: 'Disparos',
+    newBlock: 'Novo bloco',
+  },
+  es: {
+    investments: 'Inversiones',
+    engagedLeads: 'Leads comprometidos',
+    ads: 'Anuncios',
+    broadcasts: 'Envíos',
+    newBlock: 'Nuevo bloque',
+  },
+};
 
 export default {
   id: 'uai-components-grid',
@@ -44,12 +69,12 @@ const columnControl = (description) => ({
   type: { name: 'string', required: false },
   options: spans,
   mapping: { unset: undefined },
-  control: { type: 'select', labels: { unset: 'Não definido' } },
-  table: { category: 'Itens' },
+  control: { type: 'select', labels: { unset: 'Unset' } },
+  table: { category: 'Items' },
 });
 
 /**
- * Ajuste o contêiner e os itens. Os spans e offsets são aplicados a cada item de exemplo.
+ * Adjust the container and items. Spans and offsets are applied to each sample item.
  */
 export const Playground = ({
   itemCount,
@@ -103,88 +128,88 @@ Playground.args = {
 
 Playground.argTypes = {
   itemCount: {
-    description: 'Quantidade de itens neste exemplo. Não é uma propriedade do componente.',
+    description: 'Number of items in this example. Not a component property.',
     control: { type: 'number', min: 1, max: 12, step: 1 },
-    table: { category: 'Exemplo' },
+    table: { category: 'Example' },
   },
   container: {
-    description: 'Centraliza e limita a largura ao token width/content. Desative para testar containerFluid.',
+    description: 'Centers and constrains width to the width/content token. Turn off to test containerFluid.',
     control: 'boolean',
-    table: { category: 'Contêiner' },
+    table: { category: 'Container' },
   },
   containerFluid: {
-    description: 'Usa o contêiner fluido. Desative container ao usar esta opção.',
+    description: 'Uses the fluid container. Turn off container when using this option.',
     control: 'boolean',
-    table: { category: 'Contêiner' },
+    table: { category: 'Container' },
   },
   direction: {
-    description: 'Direção do eixo principal.',
+    description: 'Main axis direction.',
     options: ['row', 'row-reverse', 'column', 'column-reverse'],
     control: 'select',
-    table: { category: 'Contêiner' },
+    table: { category: 'Container' },
   },
   flexWrap: {
-    description: 'Quebra dos itens quando não cabem na linha.',
+    description: 'Wrapping behavior when items overflow a row.',
     options: ['unset', 'wrap', 'wrap-reverse'],
     mapping: { unset: undefined },
-    control: { type: 'select', labels: { unset: 'Não definido' } },
-    table: { category: 'Contêiner' },
+    control: { type: 'select', labels: { unset: 'Unset' } },
+    table: { category: 'Container' },
   },
   justifyContent: {
-    description: 'Distribuição dos itens no eixo principal.',
+    description: 'Distribution of items along the main axis.',
     options: ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly', 'stretch'],
     control: 'select',
-    table: { category: 'Contêiner' },
+    table: { category: 'Container' },
   },
   alignItems: {
-    description: 'Alinhamento dos itens no eixo transversal.',
+    description: 'Alignment of items along the cross axis.',
     options: ['flex-start', 'center', 'flex-end', 'stretch', 'baseline'],
     control: 'select',
-    table: { category: 'Contêiner' },
+    table: { category: 'Container' },
   },
   height: {
-    description: 'Altura CSS do contêiner. Defina uma altura para observar o alinhamento vertical.',
+    description: 'CSS height of the container. Set a height to observe vertical alignment.',
     type: { name: 'string', required: false },
     control: 'text',
-    table: { category: 'Contêiner' },
+    table: { category: 'Container' },
   },
   gap: {
-    description: 'Espaçamento adicional entre os itens. Pode causar quebra mesmo quando os spans somam 12.',
+    description: 'Additional spacing between items. May cause wrapping even when spans sum to 12.',
     options: spacing,
     control: 'select',
-    table: { category: 'Contêiner' },
+    table: { category: 'Container' },
   },
   padding: {
-    description: 'Espaçamento interno do contêiner. Aceita um valor ou uma lista separada por espaço, como `t-2 x-3`. Em caso de conflito, o lado vence o eixo, e o eixo vence todos os lados.',
+    description: 'Internal padding of the container. Accepts a single value or space-separated list such as `t-2 x-3`. On conflict, side overrides axis, and axis overrides all sides.',
     options: directionalSpacing,
     control: 'text',
-    table: { category: 'Contêiner' },
+    table: { category: 'Container' },
   },
   margin: {
-    description: 'Margem externa do contêiner. Aceita um valor ou uma lista separada por espaço, como `t-2 x-auto`. Em caso de conflito, o lado vence o eixo, e o eixo vence todos os lados.',
+    description: 'External margin of the container. Accepts a single value or space-separated list such as `t-2 x-auto`. On conflict, side overrides axis, and axis overrides all sides.',
     options: directionalSpacing.filter((value) => value !== 'b-12'),
     control: 'text',
-    table: { category: 'Contêiner' },
+    table: { category: 'Container' },
   },
   bgColor: {
-    description: 'Nome de cor compatível com BDS, mapeado para um token UAI.',
+    description: 'BDS-compatible color name mapped to a UAI token.',
     options: backgrounds,
     mapping: { unset: undefined },
-    control: { type: 'select', labels: { unset: 'Sem cor' } },
-    table: { category: 'Contêiner' },
+    control: { type: 'select', labels: { unset: 'No color' } },
+    table: { category: 'Container' },
   },
-  xxs: columnControl('Span base de cada item, em uma grade de 12 colunas.'),
-  xs: columnControl('Span de cada item a partir do breakpoint xs.'),
-  sm: columnControl('Span de cada item a partir do breakpoint sm.'),
-  md: columnControl('Span de cada item a partir do breakpoint md.'),
-  lg: columnControl('Span de cada item a partir do breakpoint lg.'),
-  xg: columnControl('Span de cada item a partir do breakpoint xg.'),
-  xxsOffset: columnControl('Deslocamento base à esquerda de cada item.'),
-  xsOffset: columnControl('Deslocamento à esquerda a partir do breakpoint xs.'),
-  smOffset: columnControl('Deslocamento à esquerda a partir do breakpoint sm.'),
-  mdOffset: columnControl('Deslocamento à esquerda a partir do breakpoint md.'),
-  lgOffset: columnControl('Deslocamento à esquerda a partir do breakpoint lg.'),
-  xgOffset: columnControl('Deslocamento à esquerda a partir do breakpoint xg.'),
+  xxs: columnControl('Base column span for each item in a 12-column grid.'),
+  xs: columnControl('Column span for each item from breakpoint xs upwards.'),
+  sm: columnControl('Column span for each item from breakpoint sm upwards.'),
+  md: columnControl('Column span for each item from breakpoint md upwards.'),
+  lg: columnControl('Column span for each item from breakpoint lg upwards.'),
+  xg: columnControl('Column span for each item from breakpoint xg upwards.'),
+  xxsOffset: columnControl('Base left offset for each item.'),
+  xsOffset: columnControl('Left offset from breakpoint xs upwards.'),
+  smOffset: columnControl('Left offset from breakpoint sm upwards.'),
+  mdOffset: columnControl('Left offset from breakpoint md upwards.'),
+  lgOffset: columnControl('Left offset from breakpoint lg upwards.'),
+  xgOffset: columnControl('Left offset from breakpoint xg upwards.'),
 };
 
 export const EqualColumns = () => (
@@ -246,9 +271,10 @@ export const FluidContainer = () => (
 );
 
 export const DraggableRows = () => {
+  const locale = useStorybookLocale();
   const [rows, setRows] = React.useState([
-    { id: 'row-1', items: ['Investimentos', 'Leads Engajados', 'ROAS'] },
-    { id: 'row-2', items: ['Anúncios', 'Disparos'] },
+    { id: 'row-1', items: [{ key: 'investments' }, { key: 'engagedLeads' }, { text: 'ROAS' }] },
+    { id: 'row-2', items: [{ key: 'ads' }, { key: 'broadcasts' }] },
   ]);
 
   const handleReorder = (ev) => {
@@ -265,7 +291,7 @@ export const DraggableRows = () => {
     setRows((prev) =>
       prev.map((row) =>
         row.id === rowId && row.items.length < 4
-          ? { ...row, items: [...row.items, `Novo bloco ${row.items.length + 1}`] }
+          ? { ...row, items: [...row.items, { key: 'newBlock', num: row.items.length + 1 }] }
           : row,
       ),
     );
@@ -282,13 +308,16 @@ export const DraggableRows = () => {
             maxItems={4}
             onUaiAddClick={() => handleAdd(row.id)}
           >
-            {row.items.map((label) => (
-              <UaiCard key={label} heading={label} clickable>
-                <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
-                  1.284
-                </UaiTypo>
-              </UaiCard>
-            ))}
+            {row.items.map((item, idx) => {
+              const label = item.text || (item.num ? `${translate(COPY, item.key, locale)} ${item.num}` : translate(COPY, item.key, locale));
+              return (
+                <UaiCard key={`${row.id}-${idx}`} heading={label} clickable>
+                  <UaiTypo variant="heading-xl" bold="semibold" margin={false}>
+                    1.284
+                  </UaiTypo>
+                </UaiCard>
+              );
+            })}
           </UaiGrid>
         ))}
       </UaiGrid>

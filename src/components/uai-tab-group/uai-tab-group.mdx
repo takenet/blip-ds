@@ -1,9 +1,24 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiTabGroupStories from './uai-tab-group.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Tab Group
+
+<Localized locale="en">
+
+Tabs organize related panels within the same context. Use `UaiTabGroup` with `UaiTabItem` to switch local content; to navigate between pages, prefer links or product navigation.
+
+## Overview
+
+In React, import `UaiTabGroup`, `UaiTabItem`, `UaiThemeProvider`, and `UaiTypo` from `blip-ds-react/dist/components`. Declare the theme at the root, load the **Figtree** font, and import `blip-tokens/uai-icons/css` once in the application.
+
+The group's default slot receives items; each item's default slot holds its panel. The visual style is a floating pill, with no additional variants or sizes. Page header composition is not part of this delivery.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Abas organizam painéis relacionados no mesmo contexto. Use `UaiTabGroup` com `UaiTabItem` para alternar conteúdo local; para navegar entre páginas, prefira links ou a navegação do produto.
 
@@ -12,6 +27,20 @@ Abas organizam painéis relacionados no mesmo contexto. Use `UaiTabGroup` com `U
 No React, importe `UaiTabGroup`, `UaiTabItem`, `UaiThemeProvider` e `UaiTypo` de `blip-ds-react/dist/components`. Declare o tema na raiz, carregue a fonte **Figtree** e importe `blip-tokens/uai-icons/css` uma vez na aplicação.
 
 O slot default do grupo recebe itens; o slot default de cada item contém seu painel. O visual é uma pílula flutuante, sem variantes ou tamanhos adicionais. Não há composição com page header nesta entrega.
+
+</Localized>
+
+<Localized locale="es">
+
+Las pestañas organizan paneles relacionados en el mismo contexto. Usa `UaiTabGroup` con `UaiTabItem` para alternar contenido local; para navegar entre páginas, prefiere enlaces o la navegación del producto.
+
+## Visión general
+
+En React, importa `UaiTabGroup`, `UaiTabItem`, `UaiThemeProvider` y `UaiTypo` desde `blip-ds-react/dist/components`. Declara el tema en la raíz, carga la fuente **Figtree** e importa `blip-tokens/uai-icons/css` una sola vez en la aplicación.
+
+El slot por defecto del grupo recibe elementos; el slot por defecto de cada elemento contiene su panel. El aspecto visual es una píldora flotante, sin variantes ni tamaños adicionales. No se incluye composición con page header en esta entrega.
+
+</Localized>
 
 ```html
 <uai-theme-provider theme="light">
@@ -26,26 +55,125 @@ O slot default do grupo recebe itens; o slot default de cada item contém seu pa
 </uai-theme-provider>
 ```
 
+<Localized locale="en">
+
+### Stateful usage in React
+
+The example keeps the selected tab in state and updates the text after interaction. `event.detail` is the **item element** itself; read `label` or `numberElement` from that element, not `detail.value`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ### Uso com estado em React
 
 O exemplo mantém a aba selecionada no estado e atualiza o texto após a interação. `event.detail` é o **elemento item**; leia `label` ou `numberElement` nesse elemento, não `detail.value`.
+
+</Localized>
+
+<Localized locale="es">
+
+### Uso con estado en React
+
+El ejemplo mantiene la pestaña seleccionada en el estado y actualiza el texto tras la interacción. `event.detail` es el **elemento item** en sí; lee `label` o `numberElement` en ese elemento, no `detail.value`.
+
+</Localized>
 
 <Canvas of={UaiTabGroupStories.Usage} sourceState="shown" />
 
 ## Playground
 
+<Localized locale="en">
+
+Group controls preserve `align="center"`, `contentScrollable=true`, `dtButtonPrev=null`, and `dtButtonNext=null`. `ariaLabel` and `ariaLabelledBy` are additive props for naming the tab list; `language="pt_BR"` also accepts `en_US` and `es_ES`, changing only the scroll button labels. In HTML, use `aria-label`, `aria-labelledby`, `content-scrollable`, `dt-button-prev`, and `dt-button-next`.
+
+Item controls affect the first item, except `disable`, which controls “Configurações”. `iconOnly=false` and `ariaLabel` are additive; everything else preserves the legacy item contract. Optional `badge*` props compose the public `UaiBadge` component without changing item prop names, types, or defaults; `badgePosition` remains the group's responsibility.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Os controles do grupo preservam `align="center"`, `contentScrollable=true`, `dtButtonPrev=null` e `dtButtonNext=null`. `ariaLabel` e `ariaLabelledBy` são aditivos para nomear o conjunto; `language="pt_BR"` também aceita `en_US` e `es_ES`, alterando somente os nomes dos controles de rolagem. No HTML, use `aria-label`, `aria-labelledby`, `content-scrollable`, `dt-button-prev` e `dt-button-next`.
 
 Os controles de item atuam no primeiro item, exceto `disable`, que controla “Configurações”. `iconOnly=false` e `ariaLabel` são aditivos; o restante preserva o contrato do item legado. As props opcionais `badge*` compõem o componente público `UaiBadge`, sem alteração dos nomes, tipos ou defaults do item; `badgePosition` continua responsabilidade do grupo.
 
+</Localized>
+
+<Localized locale="es">
+
+Los controles del grupo preservan `align="center"`, `contentScrollable=true`, `dtButtonPrev=null` y `dtButtonNext=null`. `ariaLabel` y `ariaLabelledBy` son aditivos para nombrar el conjunto; `language="pt_BR"` también acepta `en_US` y `es_ES`, cambiando solo las etiquetas de los botones de desplazamiento. En HTML, usa `aria-label`, `aria-labelledby`, `content-scrollable`, `dt-button-prev` y `dt-button-next`.
+
+Los controles de elemento actúan sobre el primer elemento, excepto `disable`, que controla “Configurações”. `iconOnly=false` y `ariaLabel` son aditivos; el resto preserva el contrato del elemento legado. Las props opcionales `badge*` componen el componente público `UaiBadge`, sin modificar nombres, tipos ni valores por defecto del elemento; `badgePosition` sigue siendo responsabilidad del grupo.
+
+</Localized>
+
 <Canvas of={UaiTabGroupStories.Playground} />
 <Controls of={UaiTabGroupStories.Playground} />
+
+<Localized locale="en">
+
+## States
+
+Selected uses a pill, elevation, and `aria-selected`, in addition to color. Keyboard focus uses a focus ring; hover and pressed do not select on their own. Disabled is announced via `aria-disabled` and does not open its panel. Error adds accessible and visual cues beyond color. There is no built-in loading state.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estados
 
 Selecionado usa pílula, elevação e `aria-selected`, além da cor. O foco por teclado usa anel; hover e pressed não selecionam por si só. Desabilitado é anunciado por `aria-disabled` e não abre painel. Erro adiciona sinal acessível e visual à cor. Não há estado de carregamento próprio.
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+El estado seleccionado usa píldora, elevación y `aria-selected`, además del color. El foco por teclado usa un anillo; hover y pressed no seleccionan por sí solos. Deshabilitado se anuncia mediante `aria-disabled` y no abre su panel. Error agrega señales accesibles y visuales además del color. No existe un estado de carga propio.
+
+</Localized>
+
 <Canvas of={UaiTabGroupStories.States} />
+
+<Localized locale="en">
+
+The example includes icon-only tabs without visible labels, accessible names, and indicators with zero and overflow counts (`999+`). Use Tab to enter and arrow keys to inspect focus; click and hold to inspect pressed. Toggle Light/Dark in the Storybook toolbar.
+
+## Behavior
+
+The contract is validated by the tab test suites: `src/components/uai-tab-group/test/uai-tab-group.spec.tsx`, `src/components/uai-tab-group/test/uai-tab-group.e2e.ts`, and `src/components/uai-tab-item/test/uai-tab-item.spec.tsx`. The visual reference uses `tests/playwright/visual/uai-tab-group.visual.spec.ts`; having a reference does not replace running and approving visual tests.
+
+| Rule | Test reference |
+| --- | --- |
+| Click, Enter, or Space activates an enabled tab; reactivating the open tab also emits once | Group: unit and e2e |
+| Arrow keys cycle through enabled tabs; Home/End jump to first/last; they do not select or emit change | Group: e2e |
+| Without `open`, opens the first enabled tab; multiple open tabs normalize to the first open enabled one | Group: unit |
+| Removing or disabling the active tab selects the first remaining enabled tab; empty or all-disabled groups show no invalid panel | Group: unit and e2e |
+| Adding, removing, or changing items updates headers, indices, and panels without affecting other groups | Group: unit and e2e |
+| Overflow and resize update controls and keep focus visible, without polling or leaked listeners | Group: e2e |
+| Each arrow appears only when scrollable in its direction and never covers tabs or markers; if a focused arrow disappears at the edge, focus moves to the other | Group: e2e |
+| `reciveNumber(number)` updates `numberElement`; preserve this spelling | Item: unit |
+| `headerStyle`/`contentStyle` follow the open item; accepted, but deprecated | Group: unit |
+| Reduced motion removes transitions, smooth scrolling, and continuous indicator animations | Group: e2e and visual |
+
+### Events
+
+| React | Custom element | When | `detail` |
+| --- | --- | --- | --- |
+| `onUaiTabChange` | `uaiTabChange` | Activation of an enabled tab, including reactivation | The `HTMLUaiTabItemElement` itself |
+| `onUaiTabDisabled` | `uaiTabDisabled` | Attempt to activate a disabled tab via click | The disabled `HTMLUaiTabItemElement` itself |
+| `onUaiDisabled` on item | `uaiDisabled` | The item's `disable` prop changes after initialization | `{ item: numberElement, disable: boolean }` |
+
+Events are bubbling, composed, and cancelable, matching legacy Stencil defaults. `uaiDisabled` is not a selection attempt and is not equivalent to the group event. Initialization and normalization do not fabricate activation events.
+
+### Overflow and motion
+
+Each control (previous/next) appears only when there is scrollable content on its side: at the start only next, at the end only previous, in the middle both, and with no overflow neither. The scrollable area ends before the arrow, so no tab or badge sits underneath it. `dtButtonPrev`/`dtButtonNext` preserve legacy test markers; prefer accessible names and roles in tests.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 O exemplo inclui ícones sem rótulo visual, nomes acessíveis e indicadores com zero e contagem acima do limite (`999+`). Use Tab para entrar e as setas para inspecionar o foco; clique e mantenha pressionado para inspecionar pressed. Alterne Light/Dark na barra do Storybook.
 
@@ -80,7 +208,111 @@ Os eventos são bubbling, composed e cancelable, como os defaults Stencil do leg
 
 Cada controle (anterior/próximo) aparece só quando há conteúdo para rolar no seu lado: no início só o próximo, no fim só o anterior, no meio os dois e, sem overflow, nenhum. A área de rolagem termina antes da seta, então nenhuma aba ou marcador fica por baixo dela. `dtButtonPrev`/`dtButtonNext` preservam os marcadores legados; prefira nomes e roles nos testes.
 
+</Localized>
+
+<Localized locale="es">
+
+El ejemplo incluye pestañas solo con ícono sin etiqueta visible, nombres accesibles e indicadores con cero y conteos por encima del límite (`999+`). Usa Tab para entrar y las flechas para inspeccionar el foco; haz clic y mantén presionado para inspeccionar pressed. Alterna Light/Dark en la barra de Storybook.
+
+## Comportamiento
+
+El contrato se valida mediante las suites de pestañas: `src/components/uai-tab-group/test/uai-tab-group.spec.tsx`, `src/components/uai-tab-group/test/uai-tab-group.e2e.ts` y `src/components/uai-tab-item/test/uai-tab-item.spec.tsx`. La referencia visual usa `tests/playwright/visual/uai-tab-group.visual.spec.ts`; contar con una referencia no reemplaza la ejecución ni la aprobación visual.
+
+| Regla | Referencia de prueba |
+| --- | --- |
+| Clic, Enter o Espacio activan una pestaña habilitada; reactivar la abierta también emite una vez | Grupo: unitaria y e2e |
+| Las flechas recorren las habilitadas; Home/End van a la primera/última; no seleccionan ni emiten cambio | Grupo: e2e |
+| Sin `open`, abre la primera habilitada; múltiples abiertas se normalizan a la primera abierta habilitada | Grupo: unitaria |
+| Eliminar o deshabilitar la activa elige la primera habilitada restante; un grupo vacío o totalmente deshabilitado no muestra panel inválido | Grupo: unitaria y e2e |
+| Agregar, eliminar o modificar elementos actualiza encabezados, índices y paneles sin interferir con otros grupos | Grupo: unitaria y e2e |
+| Overflow y resize actualizan controles y mantienen el foco visible, sin polling ni listeners acumulados | Grupo: e2e |
+| Cada flecha aparece solo cuando hay desplazamiento hacia su lado y nunca cubre pestañas ni marcadores; si la flecha enfocada desaparece en el límite, el foco pasa a la otra | Grupo: e2e |
+| `reciveNumber(number)` actualiza `numberElement`; conservar esta grafía | Elemento: unitaria |
+| `headerStyle`/`contentStyle` siguen al elemento abierto; aceptados, pero deprecados | Grupo: unitaria |
+| El movimiento reducido elimina transiciones, desplazamiento suave y animación continua del indicador | Grupo: e2e y visual |
+
+### Eventos
+
+| React | Custom element | Cuándo | `detail` |
+| --- | --- | --- | --- |
+| `onUaiTabChange` | `uaiTabChange` | Activación de una pestaña habilitada, incluida la reactivación | El propio `HTMLUaiTabItemElement` |
+| `onUaiTabDisabled` | `uaiTabDisabled` | Intento de activar una pestaña deshabilitada por clic | El propio `HTMLUaiTabItemElement` deshabilitado |
+| `onUaiDisabled` en el elemento | `uaiDisabled` | La prop `disable` del elemento cambia después de la inicialización | `{ item: numberElement, disable: boolean }` |
+
+Los eventos son bubbling, composed y cancelable, como los valores por defecto de Stencil en el legado. `uaiDisabled` no es un intento de selección ni equivale al evento del grupo. La inicialización y normalización no fabrican eventos de activación.
+
+### Overflow y movimiento
+
+Cada control (anterior/siguiente) aparece solo cuando hay contenido para desplazar hacia su lado: al inicio solo siguiente, al final solo anterior, en el medio ambos y, sin overflow, ninguno. El área desplazable termina antes de la flecha, por lo que ninguna pestaña ni badge queda debajo de ella. `dtButtonPrev`/`dtButtonNext` preservan los marcadores legados; prefiere nombres y roles en las pruebas.
+
+</Localized>
+
 <Canvas of={UaiTabGroupStories.Overflow} />
+
+<Localized locale="en">
+
+Transitions use `duration/fast` and `easing/standard`. `prefers-reduced-motion: reduce` removes smooth scrolling and transitions and stops continuous animations, including `badgeAnimation`.
+
+## Accessibility
+
+- The group exposes `tablist`, headers use buttons with `role="tab"`, and each `uai-tab-item` host is a `tabpanel`.
+- The group uses scoped/light DOM to keep `aria-controls`/`aria-labelledby` between tab and panel in the same scope. The item keeps shadow DOM, with the panel role on the host.
+- Name the tab list with `ariaLabel` or `ariaLabelledBy` pointing to a visible heading. In React, these are camelCase props; in HTML, standard ARIA attributes.
+- `label` names the tab. Item `ariaLabel` allows a custom name; `iconOnly` hides only the visual text and keeps `label` as fallback. Never leave an icon-only tab unnamed.
+- Only one enabled tab enters the Tab order. Arrow keys and Home/End move focus, Enter/Space select, and Tab exits the group: **manual** activation.
+- Inactive panels stay hidden. Disabled is announced and skipped during arrow traversal; error does not rely on color alone. Focus uses `border/ring` with `:focus-visible`, with no persistent ring after mouse click.
+- In tests, query `getByRole('tablist', { name })`, `getByRole('tab', { name })`, and `getByRole('tabpanel', { name })`, without reaching into shadow roots or internal classes.
+
+## Tokens
+
+| Part | UAI tokens |
+| --- | --- |
+| Group and item | `control-height/medium`, `control-height/short`, `radius/xl`, `radius/lg` |
+| Spacing | `spacing/2xs`, `spacing/xs`, `spacing/sm` |
+| Background and selection | `surface/contrast`, `action/outline/default`, `elevation/tab-active` |
+| Text and disabled | `content/primary`, `content/secondary`, `content/disabled` |
+| Error and focus | `feedback/error`, `border/ring`, `border-width/thick` |
+| Typography and icon | `body/base`, `font-weight/medium`, `font-family/sans`, `sizing/md` |
+| Motion | `duration/fast`, `easing/standard` |
+
+Do not override internals, `::part`, or shadow DOM. Compose content with UAI components and published tokens.
+
+The group background uses `surface/contrast`, matching the component and its usage in Intelligence. The selected tab keeps `action/outline/default` and `elevation/tab-active`. The viewport reserves space for the shadow and focus ring, including at scrollable edges, without increasing the visual pill height.
+
+## Migration from the five `bds-*` tags
+
+No legacy tag is removed or has its behavior changed. The current pair has direct replacements; the older trio requires reorganizing content and events rather than a blind prefix swap.
+
+| Legacy | Target / action |
+| --- | --- |
+| `bds-tab-group` / `BdsTabGroup` | `uai-tab-group` / `UaiTabGroup`: same alignment, scrolling, and marker props and defaults; default slot preserved |
+| `bds-tab-item` / `BdsTabItem` | `uai-tab-item` / `UaiTabItem`: preserve `label`, `icon`, `iconPosition`, `iconTheme`, `badge*`, `disable`, `error`, `open`, `numberElement`, `dataTest`, default slot, and `reciveNumber` |
+| `bds-tabs` | Replace the container with `uai-tab-group`; `align` keeps its meaning. `bdsTabInit: string` and `scrollButtonClick: { direction?, distance? }` have no direct alias |
+| `bds-tab` | Convert each header into a `uai-tab-item`; `active` becomes `open`. String `group` is not `numberElement`; let the group assign indices |
+| `bds-tab-panel` | Move its content into the corresponding item's default slot; remove global `group` association |
+
+| Legacy event | UAI event | Payload |
+| --- | --- | --- |
+| `bdsTabChange` from **current pair** | `uaiTabChange` | Item element, not string |
+| `bdsTabDisabled` from current group | `uaiTabDisabled` | Disabled item element |
+| `tabDisabled` from current item | `uaiDisabled` | `{ item: numberElement, disable }` |
+| `bdsTabInit` / `bdsTabChange` from **older trio** | Rebuild association with items and `uaiTabChange` | Previously: string `group` and global body communication; now: item element inside the group |
+
+`disable` does not become `disabled`, `open` does not become `selected`, and `reciveNumber` is not renamed. `headerStyle`/`contentStyle` still apply according to the open item, but are deprecated and log a console warning guiding composition with tokens; do not add new internal overrides.
+
+The item preserves its defaults: `numberElement`, `label`, `icon`, `badgeIcon`, `badgeNumber`, `headerStyle`, `contentStyle`, and `dataTest` are null; `iconPosition`/`badgePosition="left"`, `iconTheme="outline"`, `badgeShape="circle"`, `badgeColor="system"`; `badge`, `badgeAnimation`, `disable`, `error`, and `open` are false. Additive props are `iconOnly=false` and `ariaLabel`.
+
+There are explicit accessibility improvements: manual keyboard activation, opening the first enabled tab on initialization, normalizing multiple open tabs, and recovering after removing or disabling the active tab. These are not behavioral aliases of the older trio. Icons use UAI when available and preserve legacy name/theme fallback compatibility; indicators compose `UaiBadge` without depending on `bds-badge`. The default `system` color follows the neutral button pair in both themes; other colors keep their feedback pairs. The tab's accessible name remains defined by `ariaLabel` or `label`, without automatic live badge announcements.
+
+## Design
+
+Approved provisional reference: [group in Intelligence](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=3184-7197) and [items in Intelligence](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=3173-7191), adapted to UAI tokens.
+
+The target in UAI Core was not located. **There is no Core parity declaration or Code Connect in this delivery.** The floating pill uses published `radius/xl` and `elevation/tab-active`; the active shadow differs from the mockup, there is no literal inactive shadow, and disabled follows `content/disabled`. Core comparison and mappings remain pending an actual target.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 As transições usam `duration/fast` e `easing/standard`. `prefers-reduced-motion: reduce` elimina a rolagem suave e as transições e interrompe animações contínuas, inclusive `badgeAnimation`.
 
@@ -140,3 +372,68 @@ Há melhorias explícitas de acessibilidade: ativação manual por teclado, prim
 Referência provisória aprovada: [grupo no Intelligence](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=3184-7197) e [itens no Intelligence](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=3173-7191), adaptados aos tokens UAI.
 
 O alvo no UAI Core não foi localizado. **Não há declaração de paridade Core nem Code Connect nesta entrega.** A pílula flutuante usa `radius/xl` e `elevation/tab-active` publicados; a sombra ativa difere do desenho, não há sombra inativa literal e desabilitado segue `content/disabled`. Comparação Core e mapeamentos permanecem pendentes de um alvo real.
+
+</Localized>
+
+<Localized locale="es">
+
+Las transiciones usan `duration/fast` y `easing/standard`. `prefers-reduced-motion: reduce` elimina el desplazamiento suave y las transiciones, y detiene las animaciones continuas, incluida `badgeAnimation`.
+
+## Accesibilidad
+
+- El grupo expone `tablist`, los encabezados usan botones con `role="tab"` y cada host `uai-tab-item` es un `tabpanel`.
+- El grupo usa scoped/light DOM para mantener `aria-controls`/`aria-labelledby` entre pestaña y panel en el mismo ámbito. El elemento conserva shadow DOM, con el rol de panel en el host.
+- Nombra el conjunto con `ariaLabel` o `ariaLabelledBy` apuntando a un título visible. En React son props camelCase; en HTML, atributos ARIA estándar.
+- `label` nombra la pestaña. `ariaLabel` del elemento permite un nombre específico; `iconOnly` oculta solo el texto visual y mantiene `label` como respaldo. Nunca dejes una pestaña solo con ícono sin nombre.
+- Solo una pestaña habilitada entra en el orden de Tab. Las flechas y Home/End mueven el foco, Enter/Espacio seleccionan y Tab sale del conjunto: activación **manual**.
+- Los paneles inactivos permanecen ocultos. Deshabilitado se anuncia y se omite al navegar con flechas; error no depende solo del color. El foco usa `border/ring` con `:focus-visible`, sin anillo persistente tras hacer clic.
+- En pruebas, consulta `getByRole('tablist', { name })`, `getByRole('tab', { name })` y `getByRole('tabpanel', { name })`, sin acceder a shadow roots ni clases internas.
+
+## Tokens
+
+| Parte | Tokens UAI |
+| --- | --- |
+| Grupo y elemento | `control-height/medium`, `control-height/short`, `radius/xl`, `radius/lg` |
+| Espaciado | `spacing/2xs`, `spacing/xs`, `spacing/sm` |
+| Fondo y selección | `surface/contrast`, `action/outline/default`, `elevation/tab-active` |
+| Texto y deshabilitado | `content/primary`, `content/secondary`, `content/disabled` |
+| Error y foco | `feedback/error`, `border/ring`, `border-width/thick` |
+| Tipografía e ícono | `body/base`, `font-weight/medium`, `font-family/sans`, `sizing/md` |
+| Movimiento | `duration/fast`, `easing/standard` |
+
+No sobrescribas internals, `::part` ni shadow DOM. Compón contenido con componentes UAI y tokens publicados.
+
+El fondo del grupo usa `surface/contrast`, acorde al componente y su uso en Intelligence. La pestaña seleccionada mantiene `action/outline/default` y `elevation/tab-active`. El viewport reserva espacio para la sombra y el anillo de foco, incluso en los extremos con desplazamiento, sin aumentar la altura visual de la píldora.
+
+## Migración de las cinco etiquetas `bds-*`
+
+Ninguna etiqueta legada se elimina ni cambia su comportamiento. El par actual tiene reemplazos directos; el trío más antiguo requiere reorganizar contenido y eventos, no un intercambio ciego de prefijo.
+
+| Legado | Destino / acción |
+| --- | --- |
+| `bds-tab-group` / `BdsTabGroup` | `uai-tab-group` / `UaiTabGroup`: mismas props y valores por defecto de alineación, desplazamiento y marcadores; slot por defecto preservado |
+| `bds-tab-item` / `BdsTabItem` | `uai-tab-item` / `UaiTabItem`: conserva `label`, `icon`, `iconPosition`, `iconTheme`, `badge*`, `disable`, `error`, `open`, `numberElement`, `dataTest`, slot por defecto y `reciveNumber` |
+| `bds-tabs` | Reemplaza el contenedor por `uai-tab-group`; `align` mantiene su significado. `bdsTabInit: string` y `scrollButtonClick: { direction?, distance? }` no tienen alias directo |
+| `bds-tab` | Convierte cada encabezado en `uai-tab-item`; `active` pasa a ser `open`. La cadena `group` no es `numberElement`; deja que el grupo asigne índices |
+| `bds-tab-panel` | Mueve su contenido al slot por defecto del elemento correspondiente; elimina la asociación global por `group` |
+
+| Evento legado | Evento UAI | Payload |
+| --- | --- | --- |
+| `bdsTabChange` del **par actual** | `uaiTabChange` | Elemento item, no cadena |
+| `bdsTabDisabled` del grupo actual | `uaiTabDisabled` | Elemento item deshabilitado |
+| `tabDisabled` del elemento actual | `uaiDisabled` | `{ item: numberElement, disable }` |
+| `bdsTabInit` / `bdsTabChange` del **trío antiguo** | Rehace la asociación con elementos y `uaiTabChange` | Antes: cadena `group` y comunicación global en body; ahora: elemento item dentro del grupo |
+
+`disable` no pasa a ser `disabled`, `open` no pasa a ser `selected`, y `reciveNumber` no se renombra. `headerStyle`/`contentStyle` siguen aplicándose según el elemento abierto, pero están deprecados y muestran una advertencia en consola recomendando composición con tokens; no agregues nuevos overrides internos.
+
+El elemento conserva sus valores por defecto: `numberElement`, `label`, `icon`, `badgeIcon`, `badgeNumber`, `headerStyle`, `contentStyle` y `dataTest` son nulos; `iconPosition`/`badgePosition="left"`, `iconTheme="outline"`, `badgeShape="circle"`, `badgeColor="system"`; `badge`, `badgeAnimation`, `disable`, `error` y `open` son falsos. Los aditivos son `iconOnly=false` y `ariaLabel`.
+
+Existen mejoras explícitas de accesibilidad: activación manual por teclado, apertura de la primera pestaña habilitada al inicializar, normalización de múltiples pestañas abiertas y recuperación tras eliminar o deshabilitar la pestaña activa. No son alias de comportamiento del trío antiguo. Los íconos usan UAI cuando están disponibles y conservan el respaldo de compatibilidad de nombres/temas legados; los indicadores componen `UaiBadge` sin depender de `bds-badge`. El valor por defecto `system` sigue el par neutro del botón en ambos temas; los demás colores conservan sus pares de retroalimentación. El nombre accesible de la pestaña sigue definido por `ariaLabel` o `label`, sin anuncios en vivo automáticos del badge.
+
+## Diseño
+
+Referencia provisional aprobada: [grupo en Intelligence](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=3184-7197) y [elementos en Intelligence](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=3173-7191), adaptados a tokens UAI.
+
+No se localizó el objetivo en UAI Core. **No hay declaración de paridad Core ni Code Connect en esta entrega.** La píldora flotante usa `radius/xl` y `elevation/tab-active` publicados; la sombra activa difiere del boceto, no existe sombra inactiva literal y deshabilitado sigue `content/disabled`. La comparación Core y los mapeos quedan pendientes de un objetivo real.
+
+</Localized>

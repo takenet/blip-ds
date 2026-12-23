@@ -1,21 +1,73 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiTextareaStories from './uai-textarea.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Text Area
 
+<Localized locale="en">
+
+Multiline text field. Includes an optional label above, helper, error, or success message below, and participates in native forms. For short single-line text, use `uai-input`; to choose from a list, use a selection component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Campo para texto em várias linhas. Tem rótulo opcional acima, mensagem de ajuda, erro ou sucesso abaixo e participa de formulários nativos. Para texto curto em uma linha, use o `uai-input`; para escolher de uma lista, use um componente de seleção.
+
+</Localized>
+
+<Localized locale="es">
+
+Campo para texto de varias líneas. Cuenta con una etiqueta opcional arriba, mensaje de ayuda, error o éxito abajo y participa en formularios nativos. Para texto corto en una línea, usa `uai-input`; para elegir de una lista, usa un componente de selección.
+
+</Localized>
 
 <Canvas of={UaiTextareaStories.Playground} />
 
 <Controls of={UaiTextareaStories.Playground} />
 
+<Localized locale="en">
+
+## How to use
+
+A comment form with a state-controlled field, character counter, and native validation. The code below can be copied as a starting point.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
 
 Um formulário de comentário com o campo controlado por estado, contador e validação nativa. O código abaixo pode ser copiado como ponto de partida.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Un formulario de comentario con el campo controlado por estado, contador y validación nativa. El código a continuación puede copiarse como punto de partida.
+
+</Localized>
+
 <Canvas of={UaiTextareaStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+- Wrap the screen in a `UaiThemeProvider` and load the **Figtree** font and UAI icons CSS once in the application.
+- `size="medium"` is the default: starts with three rows. `size="short"` starts with one row. An explicit `rows` value overrides this default; both sizes maintain their tokenized minimum height. With `autoResize`, the field grows with its content; `minHeight` and `maxHeight` are optional pixel limits.
+- For manual resizing, set `autoResize={false}` and `resizable`.
+- Outside React, use the custom element `<uai-textarea>`, with kebab-case properties (`helper-message`) and events such as `uaiChange` and `uaiSubmit`.
+
+## States
+
+`danger` takes precedence over `success`. Error and success display an icon in addition to color. `readonly` keeps the default state appearance; `disabled` changes colors and excludes the field from form submission.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - Envolva a tela em um `UaiThemeProvider` e carregue a fonte **Figtree** e o CSS dos ícones UAI uma vez na aplicação.
 - `size="medium"` é o padrão: inicia com três linhas. `size="short"` inicia com uma linha. `rows` explícito prevalece sobre esse padrão; ambos os tamanhos mantêm sua altura mínima tokenizada. Com `autoResize`, o campo cresce com o conteúdo; `minHeight` e `maxHeight` são limites opcionais em pixels.
@@ -26,13 +78,64 @@ Um formulário de comentário com o campo controlado por estado, contador e vali
 
 `danger` tem prioridade sobre `success`. Erro e sucesso mostram um ícone além da cor. `readonly` mantém a aparência do estado padrão; `disabled` muda as cores e tira o campo do formulário.
 
+</Localized>
+
+<Localized locale="es">
+
+- Envuelve la pantalla en un `UaiThemeProvider` y carga la fuente **Figtree** y el CSS de los íconos UAI una sola vez en la aplicación.
+- `size="medium"` es el valor por defecto: comienza con tres filas. `size="short"` comienza con una fila. Un `rows` explícito prevalece sobre ese valor por defecto; ambos tamaños mantienen su altura mínima tokenizada. Con `autoResize`, el campo crece con el contenido; `minHeight` y `maxHeight` son límites opcionales en píxeles.
+- Para redimensionamiento manual, define `autoResize={false}` y `resizable`.
+- Fuera de React, usa el custom element `<uai-textarea>`, con las propiedades en kebab-case (`helper-message`) y eventos como `uaiChange` y `uaiSubmit`.
+
+## Estados
+
+`danger` tiene prioridad sobre `success`. Error y éxito muestran un ícono además del color. `readonly` mantiene la apariencia del estado por defecto; `disabled` cambia los colores y excluye el campo del formulario.
+
+</Localized>
+
 <Canvas of={UaiTextareaStories.States} />
+
+<Localized locale="en">
+
+## Size and height
+
+The shared size defines the minimum height: `short` uses `control-height/short` and starts with one row; `medium` uses `control-height/medium` and starts with three. An explicit `rows` sets the initial number of rows and overrides the size default. The default behavior fits height to content with no upper limit. `minHeight` and `maxHeight` are optional; once `maxHeight` is reached, the field scrolls internally. `resizable` enables manual vertical resizing when `autoResize` is turned off.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Tamanho e altura
 
 O tamanho compartilhado define a altura mínima: `short` usa `control-height/short` e começa com uma linha; `medium` usa `control-height/medium` e começa com três. Um `rows` explícito define a quantidade inicial de linhas e prevalece sobre o default do tamanho. O comportamento padrão ajusta a altura ao conteúdo sem um limite máximo. `minHeight` e `maxHeight` são opcionais; ao atingir `maxHeight`, o campo pode rolar internamente. `resizable` habilita o redimensionamento vertical manual quando `autoResize` está desativado.
 
+</Localized>
+
+<Localized locale="es">
+
+## Tamaño y altura
+
+El tamaño compartido define la altura mínima: `short` usa `control-height/short` y comienza con una fila; `medium` usa `control-height/medium` y comienza con tres. Un `rows` explícito define la cantidad inicial de filas y prevalece sobre el valor por defecto del tamaño. El comportamiento por defecto ajusta la altura al contenido sin un límite máximo. `minHeight` y `maxHeight` son opcionales; al alcanzar `maxHeight`, el campo se desplaza internamente. `resizable` habilita el redimensionamiento vertical manual cuando `autoResize` está desactivado.
+
+</Localized>
+
 <Canvas of={UaiTextareaStories.Heights} />
+
+<Localized locale="en">
+
+## Behavior
+
+### Form
+
+- The value is submitted under the name set in `name` (or `inputName`). Without a name, the field is not submitted.
+- Form reset restores the initial value and emits `uaiChange`.
+- `required`, `minlength`, `maxlength`, and `pattern` block submission when not satisfied. Use `requiredErrorMessage`, `minlengthErrorMessage`, and `patternErrorMessage` to customize messages; without a specific message, the browser provides the text for native validations.
+- Inside a disabled `fieldset`, the field becomes disabled.
+- Enter inserts a new line and does not submit the form. With `isSubmit`, Enter emits `uaiSubmit`, clears the field, and cancels the new line. During IME text composition, Enter neither clears nor submits.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -44,7 +147,42 @@ O tamanho compartilhado define a altura mínima: `short` usa `control-height/sho
 - Dentro de um `fieldset` desabilitado, o campo fica desabilitado.
 - Enter insere uma nova linha e não envia o formulário. Com `isSubmit`, Enter emite `uaiSubmit`, limpa o campo e cancela a nova linha. Durante composição de texto, Enter não limpa nem envia.
 
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+### Formulario
+
+- El valor se envía con el nombre definido en `name` (o `inputName`). Sin nombre, el campo no se envía.
+- El reinicio del formulario restaura el valor inicial y emite `uaiChange`.
+- `required`, `minlength`, `maxlength` y `pattern` bloquean el envío cuando no se cumplen. Usa `requiredErrorMessage`, `minlengthErrorMessage` y `patternErrorMessage` para personalizar los mensajes; sin un mensaje específico, el navegador proporciona el texto de las validaciones nativas.
+- Dentro de un `fieldset` deshabilitado, el campo queda deshabilitado.
+- Enter inserta una nueva línea y no envía el formulario. Con `isSubmit`, Enter emite `uaiSubmit`, limpia el campo y cancela el salto de línea. Durante la composición de texto, Enter no limpia ni envía.
+
+</Localized>
+
 <Canvas of={UaiTextareaStories.Form} />
+
+<Localized locale="en">
+
+### Events and methods
+
+| React | Custom element | When | `detail` |
+| --- | --- | --- | --- |
+| `onUaiChange` | `uaiChange` | Value changes, via typing or code | `{ value }` |
+| `onUaiInput` | `uaiInput` | On every native input event | `InputEvent` |
+| `onUaiFocus` / `onUaiOnBlur` | `uaiFocus` / `uaiOnBlur` | Field gains or loses focus | — |
+| `onUaiSubmit` | `uaiSubmit` | Enter, except during composition | `{ event, value }` |
+| `onUaiKeyDownBackspace` | `uaiKeyDownBackspace` | Backspace or Delete | `{ event, value }` |
+| `onUaiPatternValidation` | `uaiPatternValidation` | Leaving the field with `pattern` | `true` if value matches the pattern |
+
+Methods: `setFocus()`, `removeFocus()`, `getInputElement()`, `isValid()`, and `clear()`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Eventos e métodos
 
@@ -59,7 +197,71 @@ O tamanho compartilhado define a altura mínima: `short` usa `control-height/sho
 
 Métodos: `setFocus()`, `removeFocus()`, `getInputElement()`, `isValid()` e `clear()`.
 
+</Localized>
+
+<Localized locale="es">
+
+### Eventos y métodos
+
+| React | Custom element | Cuándo | `detail` |
+| --- | --- | --- | --- |
+| `onUaiChange` | `uaiChange` | El valor cambia, al escribir o por código | `{ value }` |
+| `onUaiInput` | `uaiInput` | En cada entrada nativa | `InputEvent` |
+| `onUaiFocus` / `onUaiOnBlur` | `uaiFocus` / `uaiOnBlur` | El campo gana o pierde el foco | — |
+| `onUaiSubmit` | `uaiSubmit` | Enter, excepto durante la composición | `{ event, value }` |
+| `onUaiKeyDownBackspace` | `uaiKeyDownBackspace` | Backspace o Delete | `{ event, value }` |
+| `onUaiPatternValidation` | `uaiPatternValidation` | Al salir del campo con `pattern` | `true` si el valor cumple el patrón |
+
+Métodos: `setFocus()`, `removeFocus()`, `getInputElement()`, `isValid()` y `clear()`.
+
+</Localized>
+
 <Canvas of={UaiTextareaStories.Events} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- The label is a `<label>` associated with the native textarea; clicking it focuses the field.
+- Message and counter are linked to the field via `aria-describedby`; error sets `aria-invalid`.
+- Without a visible label, provide `aria-label`. Without either, the component logs a console warning.
+- Focus appears on the field outline (`:focus-within`), with `border/ring` border and `opacity/focus-ring` halo. In high-contrast mode, it uses a system outline.
+- Actions inside slots must have accessible names.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Shape | `radius-lg`, `border-width-default` |
+| Height | `control-height-short`, `control-height-medium` |
+| Spacing | `spacing-2xs` (label and message gap), `spacing-xs` (medium padding and adornments), `spacing-3xs` (short vertical padding) |
+| Rest and hover | `surface-paper`, `border-input`, `content-secondary` |
+| Focus | `border-ring`, `border-width-thick`, `opacity-focus-ring` |
+| Error and success | `feedback-error`, `feedback-success`; warning counter: `feedback-warning` |
+| Disabled | `surface-muted`, `border-default`, `content-disabled` |
+| Text | `body-base` (value), `caption` semibold (label), `caption` (message and counter), `content-primary`, `content-placeholder` |
+| Motion | `duration-fast`, `easing-standard`; no transition under reduced motion |
+
+## Migration from `bds-input`
+
+| `BdsInput` | `UaiTextarea` |
+| --- | --- |
+| `isTextarea` | Dedicated `uai-textarea` tag; the legacy prop is accepted and deprecated |
+| `rows`, `cols`, `autoResize`, `resizable`, `minHeight`, `maxHeight`, `debounceDelay` | Keep their names; initial height is fluid and does not inherit fixed limits |
+| `inputName` | Still accepted; `name` also participates in forms |
+| `bds*` events | Equivalent events with `uai` prefix, keeping the same payload |
+| Enter | Inserts a new line; `isSubmit` preserves legacy submit/clear behavior |
+| Single-line text | Use `uai-input` |
+
+The slots `input-left`, `inside-input-left`, and `input-right`, parts `input-container`, `input`, and `input__message`, and methods follow the UAI field contract.
+
+## Design
+
+[UaiTextarea in Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2291-8)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
@@ -99,3 +301,48 @@ Os slots `input-left`, `inside-input-left` e `input-right`, as parts `input-cont
 ## Design
 
 [UaiTextarea no Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2291-8)
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- La etiqueta es un `<label>` asociado al textarea nativo; hacer clic en ella enfoca el campo.
+- El mensaje y el contador están vinculados al campo mediante `aria-describedby`; el error establece `aria-invalid`.
+- Sin etiqueta visible, proporciona `aria-label`. Sin ninguno de los dos, el componente advierte en consola.
+- El foco aparece en el contorno del campo (`:focus-within`), con borde `border/ring` y halo `opacity/focus-ring`. En modo de alto contraste, se convierte en un contorno del sistema.
+- Las acciones en los slots deben tener nombre accesible.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Forma | `radius-lg`, `border-width-default` |
+| Altura | `control-height-short`, `control-height-medium` |
+| Espaciado | `spacing-2xs` (separación de etiqueta y mensaje), `spacing-xs` (padding mediano y adornos), `spacing-3xs` (padding vertical corto) |
+| Reposo y hover | `surface-paper`, `border-input`, `content-secondary` |
+| Foco | `border-ring`, `border-width-thick`, `opacity-focus-ring` |
+| Error y éxito | `feedback-error`, `feedback-success`; contador en alerta: `feedback-warning` |
+| Deshabilitado | `surface-muted`, `border-default`, `content-disabled` |
+| Texto | `body-base` (valor), `caption` semibold (etiqueta), `caption` (mensaje y contador), `content-primary`, `content-placeholder` |
+| Movimiento | `duration-fast`, `easing-standard`; sin transición con movimiento reducido |
+
+## Migración desde `bds-input`
+
+| `BdsInput` | `UaiTextarea` |
+| --- | --- |
+| `isTextarea` | Etiqueta propia `uai-textarea`; la prop legada se acepta y está deprecada |
+| `rows`, `cols`, `autoResize`, `resizable`, `minHeight`, `maxHeight`, `debounceDelay` | Mantienen sus nombres; la altura inicial es fluida y no hereda límites fijos |
+| `inputName` | Sigue siendo aceptado; `name` también participa en formularios |
+| Eventos `bds*` | Eventos equivalentes con prefijo `uai`, manteniendo el mismo payload |
+| Enter | Inserta una nueva línea; `isSubmit` preserva el comportamiento legado de envío/limpieza |
+| Texto en una línea | Usa `uai-input` |
+
+Los slots `input-left`, `inside-input-left` e `input-right`, las parts `input-container`, `input` e `input__message` y los métodos siguen el contrato UAI del campo.
+
+## Diseño
+
+[UaiTextarea en Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2291-8)
+
+</Localized>

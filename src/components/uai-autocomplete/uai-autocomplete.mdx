@@ -1,11 +1,28 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiAutocompleteStories from './uai-autocomplete.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Autocomplete
 
+<Localized locale="en">
+
+Field for picking from a long list by typing to search. Use for lists too long to scan visually, such as people, teams, or cities. For a short list without search, use select; for free text with suggestions, use input with `suggestions`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Campo para escolher em uma lista longa digitando para buscar. Use para listas que não dá para percorrer de olho, como pessoas, times ou cidades. Para uma lista curta sem busca, use o select; para texto livre com sugestões, use o input com `suggestions`.
+
+</Localized>
+
+<Localized locale="es">
+
+Campo para elegir en una lista larga escribiendo para buscar. Úsalo para listas que no se pueden recorrer a simple vista, como personas, equipos o ciudades. Para una lista corta sin búsqueda, usa select; para texto libre con sugerencias, usa input con `suggestions`.
+
+</Localized>
 
 ## Playground
 
@@ -13,11 +30,49 @@ Campo para escolher em uma lista longa digitando para buscar. Use para listas qu
 
 <Controls of={UaiAutocompleteStories.Playground} />
 
+<Localized locale="en">
+
+## How to use
+
+A state-controlled city field, required and submitted in the form via `name`. The code below can be copied as a starting point.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
 
 Uma cidade controlada por estado, obrigatória e enviada no formulário pelo `name`. O código abaixo pode ser copiado como ponto de partida.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Una ciudad controlada por estado, obligatoria y enviada en el formulario mediante `name`. El código siguiente puede copiarse como punto de partida.
+
+</Localized>
+
 <Canvas of={UaiAutocompleteStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+- Wrap the screen in a `UaiThemeProvider` and load the **Figtree** font and the UAI icons CSS once in the application.
+- Pass options in `options` as `{ value, label, icon?, disabled? }`. In HTML, pass a JSON string.
+- Clicking the field opens the list; typing filters by label, accent- and case-insensitively.
+- Typing only searches: `value` changes when the user selects an option or clears the field. Clearing the text and blurring also clears the selection.
+- With `selectionType="multiple"`, options become checkboxes and the list stays open while the user selects. Selection comes from `checked` on the options: to control it, update `options` with what `uaiMultiselectedChange` reports.
+- To search on a server, listen to `uaiInput`, set `loading` while fetching, and replace `options` with the result.
+- Outside React, use the `<uai-autocomplete>` custom element, with kebab-case attributes (`selection-type`, `helper-message`) and events `uaiChange`, `uaiMultiselectedChange`, etc.
+
+## States
+
+`danger` takes precedence over `success`. Error and success display an icon in addition to color. When an item is selected, the clear button appears; with `clearIconOnFocus`, only while the field is focused.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - Envolva a tela em um `UaiThemeProvider` e carregue a fonte **Figtree** e o CSS dos ícones UAI uma vez na aplicação.
 - Passe as opções em `options` como `{ value, label, icon?, disabled? }`. Em HTML, use um JSON.
@@ -31,16 +86,86 @@ Uma cidade controlada por estado, obrigatória e enviada no formulário pelo `na
 
 `danger` tem prioridade sobre `success`. Erro e sucesso mostram um ícone além da cor. Com uma escolha, aparece o botão de limpar; com `clearIconOnFocus`, só enquanto o campo tem o foco.
 
+</Localized>
+
+<Localized locale="es">
+
+- Envuelve la pantalla en un `UaiThemeProvider` y carga la fuente **Figtree** y el CSS de los íconos UAI una vez en la aplicación.
+- Pasa las opciones en `options` como `{ value, label, icon?, disabled? }`. En HTML, usa un JSON.
+- Hacer clic en el campo abre la lista; escribir filtra por la etiqueta, sin distinguir acentos ni mayúsculas.
+- Escribir solo busca: `value` cambia cuando la persona elige una opción o limpia el campo. Borrar el texto y salir del campo también limpia la selección.
+- Con `selectionType="multiple"`, las opciones se convierten en casillas de verificación y la lista permanece abierta mientras se marca. La selección proviene de `checked` en las opciones: para controlarla, actualiza `options` con lo que informa `uaiMultiselectedChange`.
+- Para buscar en un servidor, escucha `uaiInput`, usa `loading` durante la búsqueda y reemplaza `options` con el resultado.
+- Fuera de React, usa el custom element `<uai-autocomplete>`, con propiedades en kebab-case (`selection-type`, `helper-message`) y los eventos `uaiChange`, `uaiMultiselectedChange`, etc.
+
+## Estados
+
+`danger` tiene prioridad sobre `success`. Error y éxito muestran un ícono además del color. Con una selección, aparece el botón de limpiar; con `clearIconOnFocus`, solo mientras el campo tiene el foco.
+
+</Localized>
+
 <Canvas of={UaiAutocompleteStories.States} />
 
 <Canvas of={UaiAutocompleteStories.ListStates} />
+
+<Localized locale="en">
+
+| Size | Height |
+| --- | --- |
+| `short` | `control-height/short` |
+| `medium` (default) | `control-height/medium` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 | Tamanho | Altura |
 | --- | --- |
 | `short` | `control-height/short` |
 | `medium` (padrão) | `control-height/medium` |
 
+</Localized>
+
+<Localized locale="es">
+
+| Tamaño | Altura |
+| --- | --- |
+| `short` | `control-height/short` |
+| `medium` (predeterminado) | `control-height/medium` |
+
+</Localized>
+
 <Canvas of={UaiAutocompleteStories.Sizes} />
+
+<Localized locale="en">
+
+## Behavior
+
+### Single selection
+
+| Rule | Test |
+| --- | --- |
+| Clicking the field opens the list with all options | `test/uai-autocomplete.spec.tsx` |
+| Typing filters without accents and without changing `value` | `test/uai-autocomplete.spec.tsx` |
+| Arrow keys move through options, skipping disabled ones; Enter or click selects, shows the label, and closes | `test/uai-autocomplete.spec.tsx` |
+| The selected option has `aria-selected` | `test/uai-autocomplete.spec.tsx` |
+| The clear button resets `value` and emits `uaiChange` and `uaiCancel` | `test/uai-autocomplete.spec.tsx` |
+| Blurring after searching restores the selected label; blurring with cleared text clears the selection | `test/uai-autocomplete.spec.tsx` |
+
+### Multiple selection
+
+| Rule | Test |
+| --- | --- |
+| The list is `aria-multiselectable`, with "Select all" at the top and `selectionTitle` above | `test/uai-autocomplete.spec.tsx` |
+| Checking and unchecking keeps the list open and emits `uaiMultiselectedChange` with the checked options | `test/uai-autocomplete.spec.tsx` |
+| "Select all" checks all enabled options and, clicked again, unchecks all | `test/uai-autocomplete.spec.tsx` |
+| While searching, "Select all" is hidden from the list | `test/uai-autocomplete.spec.tsx` |
+| When unfocused, the field shows the checked option label or the count ("2 selected") | `test/uai-autocomplete.spec.tsx` |
+| `cleanMultipleSelection()` unchecks all options | `test/uai-autocomplete.spec.tsx` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -66,7 +191,94 @@ Uma cidade controlada por estado, obrigatória e enviada no formulário pelo `na
 | Fora do foco, o campo mostra o rótulo da marcada ou quantas estão marcadas ("2 selecionados") | `test/uai-autocomplete.spec.tsx` |
 | `cleanMultipleSelection()` desmarca todas | `test/uai-autocomplete.spec.tsx` |
 
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+### Selección única
+
+| Regla | Prueba |
+| --- | --- |
+| Hacer clic en el campo abre la lista con todas las opciones | `test/uai-autocomplete.spec.tsx` |
+| Escribir filtra sin acentos y sin cambiar `value` | `test/uai-autocomplete.spec.tsx` |
+| Las flechas recorren las opciones saltando las deshabilitadas; Enter o clic selecciona, muestra la etiqueta y cierra | `test/uai-autocomplete.spec.tsx` |
+| La opción seleccionada tiene `aria-selected` | `test/uai-autocomplete.spec.tsx` |
+| El botón de limpiar reinicia `value` y emite `uaiChange` y `uaiCancel` | `test/uai-autocomplete.spec.tsx` |
+| Salir del campo después de buscar vuelve a la etiqueta seleccionada; salir con el texto borrado limpia la selección | `test/uai-autocomplete.spec.tsx` |
+
+### Selección múltiple
+
+| Regla | Prueba |
+| --- | --- |
+| La lista es `aria-multiselectable`, con "Seleccionar todos" arriba y `selectionTitle` encima | `test/uai-autocomplete.spec.tsx` |
+| Marcar y desmarcar mantiene la lista abierta y emite `uaiMultiselectedChange` con las marcadas | `test/uai-autocomplete.spec.tsx` |
+| "Seleccionar todos" marca las habilitadas y, nuevamente, desmarca todas | `test/uai-autocomplete.spec.tsx` |
+| Durante la búsqueda, "Seleccionar todos" se oculta de la lista | `test/uai-autocomplete.spec.tsx` |
+| Fuera del foco, el campo muestra la etiqueta de la marcada o cuántas están marcadas ("2 seleccionados") | `test/uai-autocomplete.spec.tsx` |
+| `cleanMultipleSelection()` desmarca todas | `test/uai-autocomplete.spec.tsx` |
+
+</Localized>
+
 <Canvas of={UaiAutocompleteStories.Multiple} />
+
+<Localized locale="en">
+
+### Form and validation
+
+| Rule | Test |
+| --- | --- |
+| With `name`, submits `value`; in multiple selection, submits each checked value under the same name | — |
+| `required` with no selection shows `requiredErrorMessage` (or the default localized text) on blur | `test/uai-autocomplete.spec.tsx` |
+| Unknown `selectionType`, `size`, and `language` fall back to defaults, with a single warning | `test/uai-autocomplete.spec.tsx` |
+
+### Events and methods
+
+| React | Custom element | When | `detail` |
+| --- | --- | --- | --- |
+| `onUaiChange` | `uaiChange` | Single selection changes, by picking or clearing | `{ value }` (`null` when cleared) |
+| `onUaiSelectedChange` | `uaiSelectedChange` | User selects an option | `{ value, label }` |
+| `onUaiMultiselectedChange` | `uaiMultiselectedChange` | Checked options change | `{ value }` with checked options |
+| `onUaiInput` | `uaiInput` | On each keystroke in search | Native `InputEvent` |
+| `onUaiCancel` | `uaiCancel` | Selection is cleared via the button | `{ value: '' }` |
+| `onUaiFocus` / `onUaiBlur` | `uaiFocus` / `uaiBlur` | Field gains or loses focus | — |
+
+Methods: `setFocus()`, `open()`, `close()`, and `cleanMultipleSelection()`.
+
+## Accessibility
+
+- The field is a `combobox` with `aria-autocomplete="list"`: `aria-expanded` indicates whether the list is open and `aria-activedescendant` points to the active option while focus remains on the field.
+- The list is a `listbox` named by the label; in multiple selection, `aria-multiselectable`. Selected or checked options have `aria-selected`, and disabled ones have `aria-disabled`.
+- The clear button is a native `<button>` with a localized accessible name ("Limpar", "Clear", "Limpiar").
+- Messages are linked to the field via `aria-describedby`; errors set `aria-invalid` and display both icon and text in addition to color.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Field | Same as input: `control-height-*`, `radius-lg`, `border-input`, `surface-paper`, `border-ring`, and `opacity-focus-ring` on focus |
+| List | `surface-paper`, `border-default`, `radius-lg`, `elevation-2`, `spacing-xs`, `spacing-2xs` |
+| Options | `overlay-hover` (active), `overlay-selected` (selected), `content-disabled`, `action-primary-default` (selected checkmark) |
+| Checkbox | `border-input`, `radius-md`, `sizing-md`, `action-primary-default`, and `action-primary-foreground` when checked |
+| Clear button | `spacing-2xs`, `radius-md`, `overlay-hover` |
+
+## Migration from `bds-autocomplete`
+
+Props, values, and methods share the same names as `BdsAutocomplete`; events replace `bds` with `uai`. Differences:
+
+| `BdsAutocomplete` | `UaiAutocomplete` |
+| --- | --- |
+| `bdsChange` emitted typed text as `value` | `uaiChange` emits only on selection or clear; typing emits `uaiInput` |
+| `bdsSelectedChange` with the `bds-select-option` element | `uaiSelectedChange` with `{ value, label }` |
+| Options via `options` or `bds-select-option` children | Only via `options`; `icon` and `disabled` per option |
+| `selected` (element) and `searchOnlyTitle` | No `selected`; `searchOnlyTitle` is accepted with no effect and a warning: search always uses the label |
+| Field outside native `<form>` | Participates in forms: `name`, `required`, reset, and `fieldset` |
+| — | `size` (`short` \| `medium`), `requiredErrorMessage`, `aria-label`, methods `open()`, `close()`, and `setFocus()` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Formulário e validação
 
@@ -118,3 +330,60 @@ Props, valores e métodos têm os mesmos nomes do `BdsAutocomplete`; os eventos 
 | `selected` (elemento) e `searchOnlyTitle` | Sem `selected`; `searchOnlyTitle` é aceito sem efeito, com aviso: a busca usa sempre o rótulo |
 | Campo fora do `<form>` nativo | Participa do formulário: `name`, `required`, reset e `fieldset` |
 | — | `size` (`short` \| `medium`), `requiredErrorMessage`, `aria-label`, métodos `open()`, `close()` e `setFocus()` |
+
+</Localized>
+
+<Localized locale="es">
+
+### Formulario y validación
+
+| Regla | Prueba |
+| --- | --- |
+| Con `name`, envía `value`; en selección múltiple, cada valor marcado con el mismo nombre | — |
+| `required` sin selección muestra `requiredErrorMessage` (o el texto predeterminado del idioma) al salir del campo | `test/uai-autocomplete.spec.tsx` |
+| `selectionType`, `size` y `language` desconocidos vuelven al valor predeterminado, con una única advertencia | `test/uai-autocomplete.spec.tsx` |
+
+### Eventos y métodos
+
+| React | Custom element | Cuándo | `detail` |
+| --- | --- | --- | --- |
+| `onUaiChange` | `uaiChange` | La selección única cambia, al elegir o limpiar | `{ value }` (`null` al limpiar) |
+| `onUaiSelectedChange` | `uaiSelectedChange` | La persona elige una opción | `{ value, label }` |
+| `onUaiMultiselectedChange` | `uaiMultiselectedChange` | Cambian las opciones marcadas | `{ value }` con las opciones marcadas |
+| `onUaiInput` | `uaiInput` | Con cada tecla en la búsqueda | `InputEvent` nativo |
+| `onUaiCancel` | `uaiCancel` | La selección se limpia con el botón | `{ value: '' }` |
+| `onUaiFocus` / `onUaiBlur` | `uaiFocus` / `uaiBlur` | El campo gana o pierde el foco | — |
+
+Métodos: `setFocus()`, `open()`, `close()` y `cleanMultipleSelection()`.
+
+## Accesibilidad
+
+- El campo es un `combobox` con `aria-autocomplete="list"`: `aria-expanded` indica si la lista está abierta y `aria-activedescendant` señala la opción activa mientras el foco permanece en el campo.
+- La lista es un `listbox` con el nombre de la etiqueta; en selección múltiple, `aria-multiselectable`. Las opciones elegidas o marcadas tienen `aria-selected`, y las deshabilitadas, `aria-disabled`.
+- El botón de limpiar es un `<button>` nativo con el nombre del idioma ("Limpar", "Clear", "Limpiar").
+- Los mensajes se vinculan al campo mediante `aria-describedby`; el error establece `aria-invalid` y muestra ícono y texto además del color.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Campo | Los mismos del input: `control-height-*`, `radius-lg`, `border-input`, `surface-paper`, `border-ring` y `opacity-focus-ring` en foco |
+| Lista | `surface-paper`, `border-default`, `radius-lg`, `elevation-2`, `spacing-xs`, `spacing-2xs` |
+| Opciones | `overlay-hover` (activa), `overlay-selected` (elegida), `content-disabled`, `action-primary-default` (marca de selección) |
+| Casilla de verificación | `border-input`, `radius-md`, `sizing-md`, `action-primary-default` y `action-primary-foreground` cuando está marcada |
+| Botón de limpiar | `spacing-2xs`, `radius-md`, `overlay-hover` |
+
+## Migración desde `bds-autocomplete`
+
+Props, valores y métodos tienen los mismos nombres que `BdsAutocomplete`; los eventos reemplazan `bds` por `uai`. Diferencias:
+
+| `BdsAutocomplete` | `UaiAutocomplete` |
+| --- | --- |
+| `bdsChange` emitía el texto escrito como `value` | `uaiChange` solo emite al elegir o limpiar; escribir emite `uaiInput` |
+| `bdsSelectedChange` con el elemento `bds-select-option` | `uaiSelectedChange` con `{ value, label }` |
+| Opciones en `options` o como hijos `bds-select-option` | Solo en `options`; `icon` y `disabled` por opción |
+| `selected` (elemento) y `searchOnlyTitle` | Sin `selected`; `searchOnlyTitle` se acepta sin efecto, con advertencia: la búsqueda siempre usa la etiqueta |
+| Campo fuera del `<form>` nativo | Participa del formulario: `name`, `required`, reset y `fieldset` |
+| — | `size` (`short` \| `medium`), `requiredErrorMessage`, `aria-label`, métodos `open()`, `close()` y `setFocus()` |
+
+</Localized>

@@ -43,7 +43,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'horizontal' },
     },
-    description: 'Coloque a disposição da navegação.',
+    description: 'Set the navigation layout orientation.',
     control: 'select',
     options: ['horizontal', 'vertical'],
   },
@@ -51,7 +51,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'space-between' },
     },
-    description: 'Coloque a cor de fundo da navegação.',
+    description: 'Set the navigation content alignment.',
     control: 'select',
     options: ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly', 'stretch'],
   },
@@ -59,7 +59,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'surface-1' },
     },
-    description: 'Coloque a cor de fundo da navegação.',
+    description: 'Set the navigation background color.',
     control: 'select',
     options: ['surface-1', 'surface-2', 'surface-3'],
   },

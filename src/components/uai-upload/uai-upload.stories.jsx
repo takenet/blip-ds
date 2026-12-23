@@ -1,6 +1,75 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { UaiButton, UaiThemeProvider, UaiUpload } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-upload.mdx';
+
+const COPY = {
+  en: {
+    receipts: 'Receipts',
+    receiptsSubtitle: 'PDF or image, up to 5 MB each, maximum 3 files',
+    send: 'Send',
+    clear: 'Clear',
+    submittedPrefix: 'Submitted:',
+    fileStatesTitle: 'File states',
+    fileStatesSubtitle: 'idle, uploading, processing, error, and done',
+    serverRefused: 'The server rejected the file. Try again.',
+    default: 'Default',
+    clickOrDrag: 'Click or drag files',
+    withError: 'With error',
+    pdfUpTo5Mb: 'PDF up to 5 MB',
+    validationFailed: 'Could not validate the file.',
+    disabled: 'Disabled',
+    unavailableNow: 'Unavailable at this time',
+    attachments: 'Attachments',
+    immediateSubtitle: 'Each file is uploaded as soon as it is chosen',
+    listDefault: 'list (default)',
+    photos: 'Photos',
+  },
+  'pt-BR': {
+    receipts: 'Comprovantes',
+    receiptsSubtitle: 'PDF ou imagem, até 5 MB cada, no máximo 3 arquivos',
+    send: 'Enviar',
+    clear: 'Limpar',
+    submittedPrefix: 'Enviado:',
+    fileStatesTitle: 'Estados do arquivo',
+    fileStatesSubtitle: 'idle, uploading, processing, error e done',
+    serverRefused: 'O servidor recusou o arquivo. Tente de novo.',
+    default: 'Padrão',
+    clickOrDrag: 'Clique ou arraste arquivos',
+    withError: 'Com erro',
+    pdfUpTo5Mb: 'PDF até 5 MB',
+    validationFailed: 'Não foi possível validar o arquivo.',
+    disabled: 'Desabilitado',
+    unavailableNow: 'Indisponível neste momento',
+    attachments: 'Anexos',
+    immediateSubtitle: 'Cada arquivo é enviado assim que é escolhido',
+    listDefault: 'list (padrão)',
+    photos: 'Fotos',
+  },
+  es: {
+    receipts: 'Comprobantes',
+    receiptsSubtitle: 'PDF o imagen, hasta 5 MB cada uno, máximo 3 archivos',
+    send: 'Enviar',
+    clear: 'Limpiar',
+    submittedPrefix: 'Enviado:',
+    fileStatesTitle: 'Estados del archivo',
+    fileStatesSubtitle: 'idle, uploading, processing, error y done',
+    serverRefused: 'El servidor rechazó el archivo. Inténtalo de nuevo.',
+    default: 'Predeterminado',
+    clickOrDrag: 'Haz clic o arrastra archivos',
+    withError: 'Con error',
+    pdfUpTo5Mb: 'PDF hasta 5 MB',
+    validationFailed: 'No se pudo validar el archivo.',
+    disabled: 'Deshabilitado',
+    unavailableNow: 'No disponible en este momento',
+    attachments: 'Adjuntos',
+    immediateSubtitle: 'Cada archivo se sube en cuanto se selecciona',
+    listDefault: 'list (predeterminado)',
+    photos: 'Fotos',
+  },
+};
+
+const toComponentLanguage = (locale) => (locale === 'pt-BR' ? 'pt_BR' : locale === 'es' ? 'es_ES' : 'en_US');
 
 export default {
   id: 'uai-components-upload',
@@ -39,9 +108,9 @@ const dropFiles = (element, files) => {
 
 export const Playground = (args) => <UaiUpload {...args} />;
 Playground.args = {
-  titleName: 'Comprovantes',
-  subtitle: 'PDF ou imagem, até 5 MB cada',
-  language: 'pt_BR',
+  titleName: 'Receipts',
+  subtitle: 'PDF or image, up to 5 MB each',
+  language: 'en_US',
   multiple: true,
   accept: '.pdf,image/*',
   maxFileSize: 5 * MB,
@@ -53,22 +122,22 @@ Playground.args = {
   error: '',
 };
 Playground.argTypes = {
-  titleName: { control: 'text', description: 'Título da área de soltar.' },
-  subtitle: { control: 'text', description: 'Texto de apoio: tipos e limites.' },
-  language: { control: 'select', options: ['pt_BR', 'en_US', 'es_ES'], description: 'Idioma dos textos padrão.' },
-  multiple: { control: 'boolean', description: 'Permite vários arquivos.' },
-  accept: { control: 'text', description: 'Tipos aceitos, como no atributo nativo.' },
-  maxFileSize: { control: 'number', description: 'Tamanho máximo de cada arquivo, em bytes.' },
-  maxFiles: { control: 'number', description: 'Quantidade máxima de arquivos, com `multiple`.' },
-  showListPreview: { control: 'boolean', description: 'Mostra a lista de arquivos.' },
+  titleName: { control: 'text', description: 'Drop zone title.' },
+  subtitle: { control: 'text', description: 'Supporting text: accepted types and limits.' },
+  language: { control: 'select', options: ['pt_BR', 'en_US', 'es_ES'], description: 'Language of the default labels.' },
+  multiple: { control: 'boolean', description: 'Allows selecting multiple files.' },
+  accept: { control: 'text', description: 'Accepted file types, matching the native attribute.' },
+  maxFileSize: { control: 'number', description: 'Maximum size per file, in bytes.' },
+  maxFiles: { control: 'number', description: 'Maximum number of files when `multiple` is enabled.' },
+  showListPreview: { control: 'boolean', description: 'Displays the file list.' },
   listLayout: {
     control: 'inline-radio',
     options: ['list', 'image'],
-    description: 'Anexo compacto (padrão) ou cartão com miniatura grande; os dois em linha com rolagem lateral.',
+    description: 'Compact attachment (default) or large thumbnail card; both scroll horizontally in a row.',
   },
-  disabled: { control: 'boolean', description: 'Desabilita o campo.' },
-  required: { control: 'boolean', description: 'Bloqueia o envio do formulário sem arquivo.' },
-  error: { control: 'text', description: 'Mensagem de erro do campo.' },
+  disabled: { control: 'boolean', description: 'Disables the field.' },
+  required: { control: 'boolean', description: 'Blocks form submission without a file.' },
+  error: { control: 'text', description: 'Field error message.' },
 };
 
 const usageSource = `const [files, setFiles] = useState([]);
@@ -77,15 +146,15 @@ const [sent, setSent] = useState('');
 const handleSubmit = (event) => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
-  setSent(data.getAll('comprovantes').map((file) => file.name).join(', '));
+  setSent(data.getAll('receipts').map((file) => file.name).join(', '));
 };
 
 <UaiThemeProvider theme="light">
   <form onSubmit={handleSubmit} onReset={() => setSent('')}>
     <UaiUpload
-      name="comprovantes"
-      titleName="Comprovantes"
-      subtitle="PDF ou imagem, até 5 MB cada, no máximo 3 arquivos"
+      name="receipts"
+      titleName="Receipts"
+      subtitle="PDF or image, up to 5 MB each, maximum 3 files"
       multiple
       required
       accept=".pdf,image/*"
@@ -93,13 +162,15 @@ const handleSubmit = (event) => {
       maxFiles={3}
       onUaiUploadChange={(event) => setFiles(event.detail.value)}
     />
-    <UaiButton type="submit" disabled={files.length === 0}>Enviar {files.length || ''}</UaiButton>
-    <UaiButton type="reset" variant="text">Limpar</UaiButton>
-    {sent && <span>Enviado: {sent}</span>}
+    <UaiButton type="submit" disabled={files.length === 0}>Send {files.length || ''}</UaiButton>
+    <UaiButton type="reset" variant="text">Clear</UaiButton>
+    {sent && <span>Submitted: {sent}</span>}
   </form>
 </UaiThemeProvider>`;
 
 export const Usage = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
   const [files, setFiles] = useState([]);
   const [sent, setSent] = useState('');
 
@@ -108,7 +179,7 @@ export const Usage = () => {
     const data = new FormData(event.currentTarget);
     setSent(
       data
-        .getAll('comprovantes')
+        .getAll('receipts')
         .map((file) => file.name)
         .join(', '),
     );
@@ -117,9 +188,10 @@ export const Usage = () => {
   return (
     <form onSubmit={handleSubmit} onReset={() => setSent('')} style={column}>
       <UaiUpload
-        name="comprovantes"
-        titleName="Comprovantes"
-        subtitle="PDF ou imagem, até 5 MB cada, no máximo 3 arquivos"
+        name="receipts"
+        titleName={t('receipts')}
+        subtitle={t('receiptsSubtitle')}
+        language={toComponentLanguage(locale)}
         multiple
         required
         accept=".pdf,image/*"
@@ -129,13 +201,13 @@ export const Usage = () => {
       />
       <div style={{ display: 'flex', gap: 'var(--uai-spacing-xs)' }}>
         <UaiButton type="submit" disabled={files.length === 0}>
-          Enviar {files.length || ''}
+          {`${t('send')} ${files.length || ''}`.trim()}
         </UaiButton>
         <UaiButton type="reset" variant="text">
-          Limpar
+          {t('clear')}
         </UaiButton>
       </div>
-      {sent && <span style={caption}>Enviado: {sent}</span>}
+      {sent && <span style={caption}>{`${t('submittedPrefix')} ${sent}`}</span>}
     </form>
   );
 };
@@ -152,6 +224,8 @@ const sampleFiles = [
 ];
 
 const FileStates = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
   const ref = useRef(null);
   useEffect(() => {
     const element = ref.current;
@@ -159,23 +233,34 @@ const FileStates = () => {
       dropFiles(element, sampleFiles);
       await element.setFileState(1, 'uploading', 45);
       await element.setFileState(2, 'processing', 90);
-      await element.setFileState(3, 'error', undefined, 'O servidor recusou o arquivo. Tente de novo.');
+      await element.setFileState(3, 'error', undefined, t('serverRefused'));
       await element.setFileState(4, 'done');
     });
-  }, []);
+  }, [locale]);
   return (
-    <UaiUpload ref={ref} multiple titleName="Estados do arquivo" subtitle="idle, uploading, processing, error e done" />
+    <UaiUpload
+      ref={ref}
+      multiple
+      language={toComponentLanguage(locale)}
+      titleName={t('fileStatesTitle')}
+      subtitle={t('fileStatesSubtitle')}
+    />
   );
 };
 
-export const States = () => (
-  <div style={column}>
-    <UaiUpload titleName="Padrão" subtitle="Clique ou arraste arquivos" />
-    <UaiUpload titleName="Com erro" subtitle="PDF até 5 MB" error="Não foi possível validar o arquivo." />
-    <UaiUpload titleName="Desabilitado" subtitle="Indisponível neste momento" disabled />
-    <FileStates />
-  </div>
-);
+export const States = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const language = toComponentLanguage(locale);
+  return (
+    <div style={column}>
+      <UaiUpload language={language} titleName={t('default')} subtitle={t('clickOrDrag')} />
+      <UaiUpload language={language} titleName={t('withError')} subtitle={t('pdfUpTo5Mb')} error={t('validationFailed')} />
+      <UaiUpload language={language} titleName={t('disabled')} subtitle={t('unavailableNow')} disabled />
+      <FileStates />
+    </div>
+  );
+};
 
 // Progress without timers: each animation frame advances the upload, like a request reporting its progress.
 // The index is looked up on every step, so removing another file does not break the progress.
@@ -206,10 +291,12 @@ const handleChange = (event) => {
   });
 };
 
-<UaiUpload ref={ref} multiple titleName="Anexos" onUaiUploadChange={handleChange} />`;
+<UaiUpload ref={ref} multiple titleName="Attachments" onUaiUploadChange={handleChange} />`;
 
-/** Envio na hora: o app envia cada arquivo ao ser escolhido e informa o progresso com `setFileState`. */
+/** Immediate upload: the app uploads each file as soon as it is selected and reports progress with `setFileState`. */
 export const ImmediateUpload = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
   const ref = useRef(null);
   const files = useRef([]);
   const handleChange = (event) => {
@@ -221,8 +308,9 @@ export const ImmediateUpload = () => {
     <UaiUpload
       ref={ref}
       multiple
-      titleName="Anexos"
-      subtitle="Cada arquivo é enviado assim que é escolhido"
+      language={toComponentLanguage(locale)}
+      titleName={t('attachments')}
+      subtitle={t('immediateSubtitle')}
       onUaiUploadChange={handleChange}
     />
   );
@@ -248,12 +336,15 @@ const sampleImage = (element, name, from, to) =>
     canvas.toBlob((blob) => resolve(new File([blob], name, { type: 'image/png' })), 'image/png');
   });
 
-const rowSource = `<UaiUpload multiple accept=".pdf,.csv,image/*" titleName="Anexos" />
+const rowSource = `<UaiUpload multiple accept=".pdf,.csv,image/*" titleName="Attachments" />
 
-<UaiUpload multiple listLayout="image" accept="image/*" titleName="Fotos" />`;
+<UaiUpload multiple listLayout="image" accept="image/*" titleName="Photos" />`;
 
-/** Linha de anexos: list (padrão) e image, os dois acima da área, com rolagem lateral e bordas esmaecidas. */
+/** Attachment row: list (default) and image, both above the drop zone, with horizontal scrolling and faded edges. */
 export const RowLayout = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const language = toComponentLanguage(locale);
   const ref = useRef(null);
   const imageRef = useRef(null);
   useEffect(() => {
@@ -279,13 +370,14 @@ export const RowLayout = () => {
   }, []);
   return (
     <div style={column}>
-      <UaiUpload ref={ref} multiple accept=".pdf,.csv,image/*" titleName="Anexos" subtitle="list (padrão)" />
+      <UaiUpload ref={ref} multiple language={language} accept=".pdf,.csv,image/*" titleName={t('attachments')} subtitle={t('listDefault')} />
       <UaiUpload
         ref={imageRef}
         multiple
+        language={language}
         listLayout="image"
         accept=".pdf,.csv,image/*"
-        titleName="Fotos"
+        titleName={t('photos')}
         subtitle="image"
       />
     </div>

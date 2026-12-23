@@ -1,9 +1,22 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiAvatarStories from './uai-avatar.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Avatar
+
+<Localized locale="en">
+
+Represents a person using an image or their name initials. Use in lists, profile headers, navigation, and participant groups. With `upload` or `openUpload`, it becomes a button to change the photo. Do not use for action icons or brand logos.
+
+## Overview
+
+In React, import `UaiAvatar` from `blip-ds-react/dist/components` and pass `name` and, when available, `thumbnail`. Initials are derived from the name: the first letter of the first name and the last name, in uppercase. Wrap the screen in a `UaiThemeProvider` and load the **Figtree** font and the UAI icons CSS once in the application (`import 'blip-tokens/uai-icons/css'`). Outside React, use the `uai-avatar` custom element, with kebab-case attributes (`open-upload`, `data-test`) and events `uaiClickAvatar` and `uaiImageUpload`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Representa uma pessoa por imagem ou pelas iniciais do nome. Use em listas, cabeçalhos de perfil, navegação e grupos de participantes. Com `upload` ou `openUpload`, vira um botão para trocar a foto. Não use para ícones de ação nem para logos de marca.
 
@@ -11,17 +24,77 @@ Representa uma pessoa por imagem ou pelas iniciais do nome. Use em listas, cabe�
 
 No React, importe `UaiAvatar` de `blip-ds-react/dist/components` e passe `name` e, quando houver, `thumbnail`. As iniciais vêm do nome: a primeira letra do primeiro nome e a do último, em maiúsculas. Envolva a tela em um `UaiThemeProvider` e carregue a fonte **Figtree** e o CSS dos ícones UAI uma vez na aplicação (`import 'blip-tokens/uai-icons/css'`). Fora do React, use o custom element `uai-avatar`, com as propriedades em kebab-case (`open-upload`, `data-test`) e os eventos `uaiClickAvatar` e `uaiImageUpload`.
 
+</Localized>
+
+<Localized locale="es">
+
+Representa a una persona mediante una imagen o las iniciales de su nombre. Úsalo en listas, encabezados de perfil, navegación y grupos de participantes. Con `upload` u `openUpload`, se convierte en un botón para cambiar la foto. No lo uses para íconos de acción ni para logotipos de marca.
+
+## Visión general
+
+En React, importa `UaiAvatar` de `blip-ds-react/dist/components` y pasa `name` y, cuando esté disponible, `thumbnail`. Las iniciales provienen del nombre: la primera letra del primer nombre y la del último, en mayúsculas. Envuelve la pantalla en un `UaiThemeProvider` y carga la fuente **Figtree** y el CSS de los íconos UAI una vez en la aplicación (`import 'blip-tokens/uai-icons/css'`). Fuera de React, usa el custom element `uai-avatar`, con propiedades en kebab-case (`open-upload`, `data-test`) y los eventos `uaiClickAvatar` y `uaiImageUpload`.
+
+</Localized>
+
 ## Playground
 
 <Canvas of={UaiAvatarStories.Playground} />
 
 <Controls of={UaiAvatarStories.Playground} />
 
+<Localized locale="en">
+
+## How to use
+
+Profile header with the person's photo. With `openUpload`, activating the avatar opens the image picker; `onUaiImageUpload` receives the image as a data URL and updates state. The code below can be copied as a starting point.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
 
 Cabeçalho de perfil com a foto da pessoa. Com `openUpload`, ativar o avatar abre o seletor de imagem; `onUaiImageUpload` recebe a imagem como data URL e atualiza o estado. O código abaixo pode ser copiado como ponto de partida.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Encabezado de perfil con la foto de la persona. Con `openUpload`, activar el avatar abre el selector de imágenes; `onUaiImageUpload` recibe la imagen como data URL y actualiza el estado. El código siguiente puede copiarse como punto de partida.
+
+</Localized>
+
 <Canvas of={UaiAvatarStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+- Always pass the full name in `name`: it generates the initials and provides the accessible name. `name="ana maria silva"` displays `AS`.
+- `thumbnail` receives the photo URL. If the image fails to load, the avatar displays the initials.
+- Use `upload` when the application handles changing the photo (clicking only emits `uaiClickAvatar`) and `openUpload` when the avatar itself should open the image picker.
+- Without `name`, the avatar is decorative. Only use it that way when adjacent text already identifies the person.
+
+## States
+
+The avatar displays, in this order: the `+N` counter with `ellipsis`, the `thumbnail` image, the initials from `name`, and, without a name or image, the user icon. The `hidden` attribute hides the avatar.
+
+### Sizes
+
+| `size` | Diameter | Initials and `+N` |
+| --- | --- | --- |
+| `micro` | `sizing/lg` | `body/sm` |
+| `extra-small` | `sizing/xl` | `body/base` |
+| `small` | `sizing/2xl` | `body/lg` |
+| `standard` (default) | `sizing/3xl` | `heading/md` |
+| `large` | `sizing/4xl` | `heading/lg` |
+| `extra-large` | `sizing/5xl` | `heading/xl` |
+
+Initials use `font-weight/regular` and never overflow the circle, even with long names at `micro` size.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - Passe sempre o nome completo em `name`: ele gera as iniciais e é o nome acessível. `name="ana maria silva"` mostra `AS`.
 - `thumbnail` recebe a URL da foto. Se a imagem não carregar, o avatar mostra as iniciais.
@@ -45,7 +118,54 @@ O avatar mostra, nesta ordem: o contador `+N` com `ellipsis`, a imagem de `thumb
 
 As iniciais usam peso `font-weight/regular` e nunca ultrapassam o círculo, nem com nomes longos no tamanho `micro`.
 
+</Localized>
+
+<Localized locale="es">
+
+- Pasa siempre el nombre completo en `name`: genera las iniciales y es el nombre accesible. `name="ana maria silva"` muestra `AS`.
+- `thumbnail` recibe la URL de la foto. Si la imagen no carga, el avatar muestra las iniciales.
+- Usa `upload` cuando la aplicación gestiona el cambio de foto (el clic solo emite `uaiClickAvatar`) y `openUpload` cuando el propio avatar debe abrir el selector de imágenes.
+- Sin `name`, el avatar es decorativo. Úsalo así solo cuando el texto adyacente ya identifica a la persona.
+
+## Estados
+
+El avatar muestra, en este orden: el contador `+N` con `ellipsis`, la imagen de `thumbnail`, las iniciales de `name` y, sin nombre ni imagen, el ícono de usuario. El atributo `hidden` oculta el avatar.
+
+### Tamaños
+
+| `size` | Diámetro | Iniciales y `+N` |
+| --- | --- | --- |
+| `micro` | `sizing/lg` | `body/sm` |
+| `extra-small` | `sizing/xl` | `body/base` |
+| `small` | `sizing/2xl` | `body/lg` |
+| `standard` (predeterminado) | `sizing/3xl` | `heading/md` |
+| `large` | `sizing/4xl` | `heading/lg` |
+| `extra-large` | `sizing/5xl` | `heading/xl` |
+
+Las iniciales usan peso `font-weight/regular` y nunca desbordan el círculo, ni siquiera con nombres largos en tamaño `micro`.
+
+</Localized>
+
 <Canvas of={UaiAvatarStories.Sizes} />
+
+<Localized locale="en">
+
+### Colors
+
+With `colorLetter` (default), the initials background comes from the first letter of the name, as in `bds-avatar`. The other colors fix the background. `surface` is the neutral background from UAI Core.
+
+| `color` | Background | Text |
+| --- | --- | --- |
+| `colorLetter` (default) | based on the name initial | `content/primary` |
+| `system` and `info` | `feedback/info-subtle` | `content/primary` |
+| `success` | `feedback/success-subtle` | `content/primary` |
+| `warning` | `feedback/warning-subtle` | `content/primary` |
+| `error` | `feedback/error-subtle` | `content/primary` |
+| `surface` | `surface/muted` | `content/secondary` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Cores
 
@@ -60,25 +180,193 @@ Com `colorLetter` (padrão), o fundo das iniciais vem da primeira letra do nome,
 | `error` | `feedback/error-subtle` | `content/primary` |
 | `surface` | `surface/muted` | `content/secondary` |
 
+</Localized>
+
+<Localized locale="es">
+
+### Colores
+
+Con `colorLetter` (predeterminado), el fondo de las iniciales proviene de la primera letra del nombre, como en `bds-avatar`. Los demás colores fijan el fondo. `surface` es el fondo neutro de UAI Core.
+
+| `color` | Fondo | Texto |
+| --- | --- | --- |
+| `colorLetter` (predeterminado) | según la inicial del nombre | `content/primary` |
+| `system` e `info` | `feedback/info-subtle` | `content/primary` |
+| `success` | `feedback/success-subtle` | `content/primary` |
+| `warning` | `feedback/warning-subtle` | `content/primary` |
+| `error` | `feedback/error-subtle` | `content/primary` |
+| `surface` | `surface/muted` | `content/secondary` |
+
+</Localized>
+
 <Canvas of={UaiAvatarStories.Colors} />
+
+<Localized locale="en">
+
+### Image and fallback
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Imagem e fallback
 
+</Localized>
+
+<Localized locale="es">
+
+### Imagen y fallback
+
+</Localized>
+
 <Canvas of={UaiAvatarStories.ImageFallback} />
+
+<Localized locale="en">
+
+### Upload
+
+With `upload` or `openUpload`, the upload icon appears over the avatar on hover and focus.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Upload
 
 Com `upload` ou `openUpload`, o ícone de upload aparece sobre o avatar no hover e no foco.
 
+</Localized>
+
+<Localized locale="es">
+
+### Carga de imagen
+
+Con `upload` u `openUpload`, el ícono de carga aparece sobre el avatar al pasar el cursor y al enfocar.
+
+</Localized>
+
 <Canvas of={UaiAvatarStories.Upload} />
+
+<Localized locale="en">
+
+### Counter
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Contador
 
+</Localized>
+
+<Localized locale="es">
+
+### Contador
+
+</Localized>
+
 <Canvas of={UaiAvatarStories.Ellipsis} />
+
+<Localized locale="en">
+
+### Decorative
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Decorativo
 
+</Localized>
+
+<Localized locale="es">
+
+### Decorativo
+
+</Localized>
+
 <Canvas of={UaiAvatarStories.Decorative} />
+
+<Localized locale="en">
+
+## Behavior
+
+Rules are covered by `src/components/uai-avatar/test/uai-avatar.spec.ts` (unit) and `src/components/uai-avatar/test/uai-avatar.e2e.ts` (integration).
+
+| Rule | Test |
+| --- | --- |
+| With `thumbnail`, the avatar displays the image cropped inside the circle | `test/uai-avatar.spec.ts` and `test/uai-avatar.e2e.ts` |
+| If the image fails to load, the avatar displays the initials | `test/uai-avatar.spec.ts` and `test/uai-avatar.e2e.ts` |
+| `name="ana maria silva"` displays `AS` and names the avatar; `size="micro"` with `name="Maria Eduarda dos Santos Albuquerque"` displays `MA` inside the circle | `test/uai-avatar.spec.ts` and `test/uai-avatar.e2e.ts` |
+| Without name or image, the avatar displays the user icon and is decorative | `test/uai-avatar.spec.ts` and `test/uai-avatar.e2e.ts` |
+| With `colorLetter`, `name="Bruno Lima"` uses `feedback/success-subtle`; unknown `color` falls back to `colorLetter` and warns | `test/uai-avatar.e2e.ts` |
+| Without `size`, the avatar uses `sizing/3xl`; unknown `size` falls back to `standard` and warns | `test/uai-avatar.e2e.ts` |
+| `ellipsis="5"` displays `+5` | `test/uai-avatar.spec.ts` and `test/uai-avatar.e2e.ts` |
+| The `hidden` attribute hides the avatar | `test/uai-avatar.e2e.ts` |
+| Clicking the avatar emits `uaiClickAvatar` | `test/uai-avatar.spec.ts` and `test/uai-avatar.e2e.ts` |
+| With `upload`, the avatar is a button that emits `uaiClickAvatar` without opening the file picker | `test/uai-avatar.e2e.ts` |
+| With `open-upload`, Enter, Space, or click opens the file picker and emits `uaiClickAvatar` | `test/uai-avatar.e2e.ts` |
+| The chosen image becomes `thumbnail` and is emitted in `uaiImageUpload` as a data URL | `test/uai-avatar.e2e.ts` |
+| The upload icon appears over `overlay/default` on hover and focus | `test/uai-avatar.e2e.ts` |
+| `src` aliases `thumbnail` and `label` aliases `name`; `initials="Ana Silva"` without `name` displays `AN`; with `name`, `initials` is ignored; each prop warns once in console | `test/uai-avatar.spec.ts` and `test/uai-avatar.e2e.ts` |
+
+### Events
+
+| React | Custom element | When | `detail` |
+| --- | --- | --- | --- |
+| `onUaiClickAvatar` | `uaiClickAvatar` | User clicks the avatar or activates it via keyboard | Click `PointerEvent` |
+| `onUaiImageUpload` | `uaiImageUpload` | With `openUpload`, user selects an image | Image data URL |
+
+### Motion
+
+The upload overlay appears with `duration/fast` and `easing/standard`. With `prefers-reduced-motion: reduce`, it appears without transition (`test/uai-avatar.e2e.ts`).
+
+## Accessibility
+
+- Static avatars have `role="img"` with `name` as the label and do not receive focus.
+- With `upload` or `openUpload`, the avatar is a button: focusable via Tab and activated with Enter or Space. Focus shows a ring (`uai-focus-visible`) and reveals the upload icon.
+- Without `name`, the avatar is decorative and not announced. Use only when adjacent text already identifies the person. With `upload` or `openUpload` and no `name`, the button is named only "Avatar": always pass `name`.
+- For counters, pass what `+N` represents in `name`, such as "5 more people".
+- Background color is purely visual: initials and the accessible name identify the person.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Size and shape | `sizing-lg`, `sizing-xl`, `sizing-2xl`, `sizing-3xl`, `sizing-4xl`, `sizing-5xl`, `radius-full` |
+| Initials and counter | `body-sm`, `body-base`, `body-lg`, `heading-md`, `heading-lg`, `heading-xl`, `font-weight-regular` |
+| Background | `feedback-info-subtle`, `feedback-success-subtle`, `feedback-warning-subtle`, `feedback-error-subtle`, `surface-muted` |
+| Text and icon | `content-primary`, `content-secondary` |
+| Upload on hover and focus | `overlay-default`, `content-inverse`, `uai-focus-visible` ring |
+| Motion | `duration-fast`, `easing-standard`; no transition under reduced motion |
+
+## Migration from `bds-avatar`
+
+Props, values, and event payloads share the same names as `BdsAvatar`. Only update the tag and events:
+
+| `BdsAvatar` | `UaiAvatar` |
+| --- | --- |
+| Tag `bds-avatar` | Tag `uai-avatar` |
+| `onBdsClickAvatar` (`bdsClickAvatar`) | `onUaiClickAvatar` (`uaiClickAvatar`), with the same `PointerEvent` |
+| `onBdsImageUpload` (`bdsImageUpload`) | `onUaiImageUpload` (`uaiImageUpload`), with the same data URL |
+| Static avatar receives focus | Only receives focus with `upload` or `openUpload` |
+
+## Migration from previous `uai-avatar` API
+
+| Before | Now |
+| --- | --- |
+| `src` | `thumbnail`. `src` remains accepted as deprecated with a warning |
+| `label` | `name`. `label` remains accepted as deprecated with a warning |
+| `initials` | Removed: initials come from `name`. Without `name`, `initials` still works (up to 2 characters) with a warning |
+| Always neutral background | Default is `colorLetter`; use `color="surface"` to keep a neutral background |
+
+## Design
+
+[UaiAvatar in Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2083-55)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -154,3 +442,84 @@ Props, valores e o payload dos eventos têm os mesmos nomes do `BdsAvatar`. Troq
 ## Design
 
 [UaiAvatar no Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2083-55)
+
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+Las reglas están cubiertas por `src/components/uai-avatar/test/uai-avatar.spec.ts` (unitario) y `src/components/uai-avatar/test/uai-avatar.e2e.ts` (integración).
+
+| Regla | Prueba |
+| --- | --- |
+| Con `thumbnail`, el avatar muestra la imagen recortada dentro del círculo | `test/uai-avatar.spec.ts` y `test/uai-avatar.e2e.ts` |
+| Si la imagen falla, el avatar muestra las iniciales | `test/uai-avatar.spec.ts` y `test/uai-avatar.e2e.ts` |
+| `name="ana maria silva"` muestra `AS` y nombra el avatar; `size="micro"` con `name="Maria Eduarda dos Santos Albuquerque"` muestra `MA` dentro del círculo | `test/uai-avatar.spec.ts` y `test/uai-avatar.e2e.ts` |
+| Sin nombre ni imagen, el avatar muestra el ícono de usuario y es decorativo | `test/uai-avatar.spec.ts` y `test/uai-avatar.e2e.ts` |
+| Con `colorLetter`, `name="Bruno Lima"` usa `feedback/success-subtle`; un `color` desconocido vuelve a `colorLetter` y advierte | `test/uai-avatar.e2e.ts` |
+| Sin `size`, el avatar usa `sizing/3xl`; un `size` desconocido vuelve a `standard` y advierte | `test/uai-avatar.e2e.ts` |
+| `ellipsis="5"` muestra `+5` | `test/uai-avatar.spec.ts` y `test/uai-avatar.e2e.ts` |
+| El atributo `hidden` oculta el avatar | `test/uai-avatar.e2e.ts` |
+| Hacer clic en el avatar emite `uaiClickAvatar` | `test/uai-avatar.spec.ts` y `test/uai-avatar.e2e.ts` |
+| Con `upload`, el avatar es un botón que emite `uaiClickAvatar` sin abrir el selector de archivos | `test/uai-avatar.e2e.ts` |
+| Con `open-upload`, Enter, Espacio o clic abre el selector de archivos y emite `uaiClickAvatar` | `test/uai-avatar.e2e.ts` |
+| La imagen elegida pasa a ser `thumbnail` y se emite en `uaiImageUpload` como data URL | `test/uai-avatar.e2e.ts` |
+| El ícono de carga aparece sobre `overlay/default` al pasar el cursor y al enfocar | `test/uai-avatar.e2e.ts` |
+| `src` equivale a `thumbnail` y `label` a `name`; `initials="Ana Silva"` sin `name` muestra `AN`; con `name`, `initials` se ignora; cada prop advierte una vez en consola | `test/uai-avatar.spec.ts` y `test/uai-avatar.e2e.ts` |
+
+### Eventos
+
+| React | Custom element | Cuándo | `detail` |
+| --- | --- | --- | --- |
+| `onUaiClickAvatar` | `uaiClickAvatar` | La persona hace clic en el avatar o lo activa por teclado | `PointerEvent` del clic |
+| `onUaiImageUpload` | `uaiImageUpload` | Con `openUpload`, la persona selecciona una imagen | Data URL de la imagen |
+
+### Movimiento
+
+La capa de carga aparece con `duration/fast` y `easing/standard`. Con `prefers-reduced-motion: reduce`, aparece sin transición (`test/uai-avatar.e2e.ts`).
+
+## Accesibilidad
+
+- El avatar estático tiene `role="img"` con `name` como etiqueta y no recibe foco.
+- Con `upload` u `openUpload`, el avatar es un botón: recibe foco con Tab y se activa con Enter o Espacio. El foco muestra un anillo (`uai-focus-visible`) y revela el ícono de carga.
+- Sin `name`, el avatar es decorativo y no se anuncia. Úsalo solo cuando el texto adyacente ya identifica a la persona. Con `upload` u `openUpload` y sin `name`, el botón se llama solo "Avatar": pasa `name`.
+- En el contador, indica en `name` qué representa `+N`, como "5 personas más".
+- El color de fondo es solo visual: las iniciales y el nombre accesible identifican a la persona.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Tamaño y forma | `sizing-lg`, `sizing-xl`, `sizing-2xl`, `sizing-3xl`, `sizing-4xl`, `sizing-5xl`, `radius-full` |
+| Iniciales y contador | `body-sm`, `body-base`, `body-lg`, `heading-md`, `heading-lg`, `heading-xl`, `font-weight-regular` |
+| Fondo | `feedback-info-subtle`, `feedback-success-subtle`, `feedback-warning-subtle`, `feedback-error-subtle`, `surface-muted` |
+| Texto e ícono | `content-primary`, `content-secondary` |
+| Carga en hover y foco | `overlay-default`, `content-inverse`, anillo `uai-focus-visible` |
+| Movimiento | `duration-fast`, `easing-standard`; sin transición con movimiento reducido |
+
+## Migración desde `bds-avatar`
+
+Props, valores y el payload de los eventos tienen los mismos nombres que `BdsAvatar`. Cambia solo la etiqueta y los eventos:
+
+| `BdsAvatar` | `UaiAvatar` |
+| --- | --- |
+| Etiqueta `bds-avatar` | Etiqueta `uai-avatar` |
+| `onBdsClickAvatar` (`bdsClickAvatar`) | `onUaiClickAvatar` (`uaiClickAvatar`), con el mismo `PointerEvent` |
+| `onBdsImageUpload` (`bdsImageUpload`) | `onUaiImageUpload` (`uaiImageUpload`), con la misma data URL |
+| El avatar estático recibe foco | Solo recibe foco con `upload` u `openUpload` |
+
+## Migración desde la API anterior de `uai-avatar`
+
+| Antes | Ahora |
+| --- | --- |
+| `src` | `thumbnail`. `src` sigue aceptándose como deprecada con advertencia |
+| `label` | `name`. `label` sigue aceptándose como deprecada con advertencia |
+| `initials` | Eliminada: las iniciales provienen de `name`. Sin `name`, `initials` sigue funcionando (máx. 2 caracteres) con advertencia |
+| Fondo siempre neutro | El predeterminado es `colorLetter`; usa `color="surface"` para mantener el fondo neutro |
+
+## Diseño
+
+[UaiAvatar en Figma (UAI Core)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=2083-55)
+
+</Localized>

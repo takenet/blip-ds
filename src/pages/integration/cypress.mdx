@@ -1,32 +1,83 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Unstyled } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta id="integrações-cypress" title="Integrations/Cypress" />
 
+<Localized locale="en">
 
-# Cypress
+<h1 id="cypress">Cypress</h1>
 
-<br></br>
-## Integrando Cypress ao UAI Design System para Testes Eficientes.
+<h2 id="integrando-cypress-ao-uai-design-system-para-testes-eficientes">Integrating Cypress with UAI Design System for Efficient Testing</h2>
+
+As web applications grow in complexity, ensuring software quality becomes increasingly critical. One effective approach is integrating Cypress, an end-to-end testing tool.
+
+<h2 id="integrando-cypress-e-uai-design-system">Integrating Cypress and UAI Design System</h2>
+
+By integrating Cypress with UAI Design System, you can write tests that verify both expected functionality and adherence to design system patterns. This guide provides practical examples of how to structure and run basic functional tests with Cypress.
+
+<h2 id="exemplo-de-aplicação">Application example</h2>
+
+In this example, we simulate a Login page flow with the following verification steps:
+
+1. Navigate to the login page
+2. Find each input element and type into it
+3. Click to submit the login form
+4. Verify that the URL matches what we expect
+
+Example `singIn.cy.ts` file:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h1 id="cypress">Cypress</h1>
+
+<h2 id="integrando-cypress-ao-uai-design-system-para-testes-eficientes">Integrando Cypress ao UAI Design System para Testes Eficientes.</h2>
 
 À medida que a complexidade das aplicações web cresce, a necessidade de garantir a qualidade do software se torna cada vez mais crucial. Uma abordagem eficaz para esse desafio é a integração do Cypress, uma poderosa ferramenta de teste end-to-end.
 
-<br></br>
-## Integrando Cypress e UAI Design System
+<h2 id="integrando-cypress-e-uai-design-system">Integrando Cypress e UAI Design System</h2>
+
 Ao integrar o Cypress ao UAI Design System, podemos criar testes que garantem não apenas a funcionalidade correta, mas também a aderência estrita aos padrões de design. Este documento fornece exemplos práticos de como estruturar e executar testes usando Cypress, abrangendo testes básicos de funcionalidade.
 
-<br></br>
-## Exemplo de aplicação
+<h2 id="exemplo-de-aplicação">Exemplo de aplicação</h2>
+
 Nesse exemplo vamos simular o fluxo de uma página de Login. Segue abaixo as etapas de verificação que vamos pontuar no nosso fluxo de teste:
 
-<ol>
-  <li>Aviso para acessar a página de login</li>
-  <li>Procuramos por um elemento e digitamos</li>
-  <li>Clicar para submeter login</li>
-  <li>Verificamos se a URL é de fato o que esperamos</li>
-</ol>
+1. Aviso para acessar a página de login
+2. Procuramos por um elemento e digitamos
+3. Clicar para submeter login
+4. Verificamos se a URL é de fato o que esperamos
 
 Exemplo do arquivo singIn.cy.ts:
+
+</Localized>
+
+<Localized locale="es">
+
+<h1 id="cypress">Cypress</h1>
+
+<h2 id="integrando-cypress-ao-uai-design-system-para-testes-eficientes">Integrar Cypress con UAI Design System para pruebas eficientes</h2>
+
+A medida que las aplicaciones web crecen en complejidad, garantizar la calidad del software resulta cada vez más importante. Un enfoque eficaz es integrar Cypress, una herramienta de pruebas end-to-end.
+
+<h2 id="integrando-cypress-e-uai-design-system">Integrar Cypress y UAI Design System</h2>
+
+Al integrar Cypress con UAI Design System, puedes crear pruebas que verifiquen tanto la funcionalidad correcta como el cumplimiento de los patrones del sistema de diseño. Esta guía presenta ejemplos prácticos para estructurar y ejecutar pruebas funcionales básicas con Cypress.
+
+<h2 id="exemplo-de-aplicação">Ejemplo de aplicación</h2>
+
+En este ejemplo simulamos el flujo de una página de inicio de sesión con los siguientes pasos de verificación:
+
+1. Acceder a la página de inicio de sesión
+2. Buscar cada elemento de entrada y escribir en él
+3. Hacer clic para enviar el inicio de sesión
+4. Verificar que la URL coincida con lo esperado
+
+Ejemplo del archivo `singIn.cy.ts`:
+
+</Localized>
 
 ```tsx
 describe('Sing In', () => {
@@ -49,7 +100,24 @@ describe('Sing In', () => {
   })
 })
 ```
+
+<Localized locale="en">
+
+Example `login.tsx` file:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Exemplo do arquivo login.tsx:
+
+</Localized>
+
+<Localized locale="es">
+
+Ejemplo del archivo `login.tsx`:
+
+</Localized>
 
 ```jsx
 <bds-input
@@ -69,12 +137,32 @@ Exemplo do arquivo login.tsx:
 </bds-button>
 ```
 
-Reparamos que utilizamos duas propriedades no componente para q o código de exemplo aplicado no cypress seja possível a leitura dos componente, elas são um id, que é um identificador comum em HTML e a propriedade data-test, que é uma propriedade de controle interno pra dizer qual o retorno crucial de um elemento nativo dentro do componente.
+<Localized locale="en">
 
-<br></br>
+Notice that we use two attributes on each component so Cypress can locate the elements: `id`, a standard HTML identifier, and `data-test`, an internal control attribute that identifies the native element inside the component.
+
+By following this guide, developers and quality teams can streamline their testing practices while ensuring both functionality and consistency with UAI Design System across iterations.
+
+We maintain an open-source repository demonstrating all components with React and Cypress: https://github.com/takenet/ds-integration-test
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+Reparamos que utilizamos duas propriedades no componente para q o código de exemplo aplicado no cypress seja possível a leitura dos componente, elas são um id, que é um identificador comum em HTML e a propriedade data-test, que é uma propriedade de controle interno pra dizer qual o retorno crucial de um elemento nativo dentro do componente.
 
 Ao seguir este guia, os desenvolvedores e equipes de qualidade podem otimizar suas práticas de teste, garantindo não apenas a funcionalidade, mas também a integridade do UAI Design System em todas as iterações do desenvolvimento.
 
-<br></br>
-
 Temos um projeto Open Source para demosntrar todos os componentes aplicados utilizando React + Cypress de todos os componente. Você encontra no link: https://github.com/takenet/ds-integration-test
+
+</Localized>
+
+<Localized locale="es">
+
+Observa que usamos dos atributos en cada componente para que Cypress pueda leerlos: `id`, un identificador estándar de HTML, y `data-test`, un atributo de control interno que señala el elemento nativo clave dentro del componente.
+
+Al seguir esta guía, los desarrolladores y los equipos de calidad pueden optimizar sus pruebas, garantizando tanto la funcionalidad como la integridad de UAI Design System en cada iteración.
+
+Tenemos un proyecto open source que demuestra todos los componentes con React y Cypress: https://github.com/takenet/ds-integration-test
+
+</Localized>

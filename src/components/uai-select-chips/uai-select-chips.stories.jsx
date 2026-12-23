@@ -1,14 +1,53 @@
 import React from 'react';
 import { UaiSelectChips, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-select-chips.mdx';
+
+const COPY = {
+  en: {
+    emailOption: 'Email',
+    default: 'Default',
+    selectChannels: 'Select channels',
+    multiSelectHelper: 'You can select multiple options.',
+    error: 'Error',
+    selectAtLeastOne: 'Select at least one channel.',
+    success: 'Success',
+    channelsValidated: 'Channels validated successfully.',
+    disabled: 'Disabled',
+  },
+  'pt-BR': {
+    emailOption: 'E-mail',
+    default: 'Padrão',
+    selectChannels: 'Selecione canais',
+    multiSelectHelper: 'Você pode selecionar múltiplas opções.',
+    error: 'Erro',
+    selectAtLeastOne: 'Selecione pelo menos um canal.',
+    success: 'Sucesso',
+    channelsValidated: 'Canais validados com sucesso.',
+    disabled: 'Desabilitado',
+  },
+  es: {
+    emailOption: 'Correo electrónico',
+    default: 'Predeterminado',
+    selectChannels: 'Selecciona canales',
+    multiSelectHelper: 'Puedes seleccionar varias opciones.',
+    error: 'Error',
+    selectAtLeastOne: 'Selecciona al menos un canal.',
+    success: 'Éxito',
+    channelsValidated: 'Canales validados con éxito.',
+    disabled: 'Deshabilitado',
+  },
+};
 
 const SAMPLE_OPTIONS = [
   { value: 'whatsapp', label: 'WhatsApp' },
   { value: 'instagram', label: 'Instagram' },
   { value: 'messenger', label: 'Messenger' },
   { value: 'webchat', label: 'Webchat' },
-  { value: 'email', label: 'E-mail' },
+  { value: 'email', label: 'Email' },
 ];
+
+const toComponentLanguage = (locale) => (locale === 'pt-BR' ? 'pt_BR' : locale === 'es' ? 'es_ES' : 'en_US');
 
 export default {
   id: 'uai-components-select-chips',
@@ -54,12 +93,12 @@ export default {
 export const Playground = (args) => <UaiSelectChips {...args} options={SAMPLE_OPTIONS} />;
 
 Playground.args = {
-  label: 'Canais ativos',
-  placeholder: 'Selecione ou digite um canal',
+  label: 'Active channels',
+  placeholder: 'Select or type a channel',
   chips: ['WhatsApp'],
   canAddNew: true,
-  newPrefix: 'Criar: ',
-  helperMessage: 'Escolha uma ou mais opções da lista.',
+  newPrefix: 'Create: ',
+  helperMessage: 'Choose one or more options from the list.',
   errorMessage: '',
   successMessage: '',
   size: 'medium',
@@ -68,32 +107,41 @@ Playground.args = {
   success: false,
   disabled: false,
   duplicated: false,
-  language: 'pt_BR',
+  language: 'en_US',
 };
 
-export const FeedbackStates = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)', width: '100%' }}>
-    <UaiSelectChips
-      label="Padrão"
-      placeholder="Selecione canais"
-      chips={['WhatsApp', 'Instagram']}
-      options={SAMPLE_OPTIONS}
-      helperMessage="Você pode selecionar múltiplas opções."
-    />
-    <UaiSelectChips
-      label="Erro"
-      placeholder="Selecione canais"
-      options={SAMPLE_OPTIONS}
-      danger
-      errorMessage="Selecione pelo menos um canal."
-    />
-    <UaiSelectChips
-      label="Sucesso"
-      chips={['WhatsApp']}
-      options={SAMPLE_OPTIONS}
-      success
-      successMessage="Canais validados com sucesso."
-    />
-    <UaiSelectChips label="Desabilitado" chips={['WhatsApp']} options={SAMPLE_OPTIONS} disabled />
-  </div>
-);
+export const FeedbackStates = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const options = SAMPLE_OPTIONS.map((opt) => (opt.value === 'email' ? { ...opt, label: t('emailOption') } : opt));
+  const language = toComponentLanguage(locale);
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)', width: '100%' }}>
+      <UaiSelectChips
+        label={t('default')}
+        placeholder={t('selectChannels')}
+        chips={['WhatsApp', 'Instagram']}
+        options={options}
+        language={language}
+        helperMessage={t('multiSelectHelper')}
+      />
+      <UaiSelectChips
+        label={t('error')}
+        placeholder={t('selectChannels')}
+        options={options}
+        language={language}
+        danger
+        errorMessage={t('selectAtLeastOne')}
+      />
+      <UaiSelectChips
+        label={t('success')}
+        chips={['WhatsApp']}
+        options={options}
+        language={language}
+        success
+        successMessage={t('channelsValidated')}
+      />
+      <UaiSelectChips label={t('disabled')} chips={['WhatsApp']} options={options} language={language} disabled />
+    </div>
+  );
+};

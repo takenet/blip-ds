@@ -1,12 +1,31 @@
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source, Canvas } from '@storybook/addon-docs/blocks';
 import * as TableStories from './uai-table.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta of={TableStories} />
 
 # Table
 
+<Localized locale="en">
+
+Data table composed of primitives: `uai-table`, `uai-table-header`, `uai-table-body`, `uai-table-row`, `uai-table-th`, and `uai-table-cell`.
+The complete composition includes `slot="toolbar"` (search and filters), `slot="footer"` (`uai-pagination`), fixed row height (`default` and `large`), and sticky side columns (`sticky="left"` and `sticky="right"`) during horizontal scrolling.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Tabela de dados composta por primitivas: `uai-table`, `uai-table-header`, `uai-table-body`, `uai-table-row`, `uai-table-th` e `uai-table-cell`.
 A composição completa inclui `slot="toolbar"` (busca e filtros), `slot="footer"` (`uai-pagination`), altura fixa de linha (`default` e `large`) e colunas laterais fixas (`sticky="left"` e `sticky="right"`) em scroll horizontal.
+
+</Localized>
+
+<Localized locale="es">
+
+Tabla de datos compuesta por primitivas: `uai-table`, `uai-table-header`, `uai-table-body`, `uai-table-row`, `uai-table-th` y `uai-table-cell`.
+La composición completa incluye `slot="toolbar"` (búsqueda y filtros), `slot="footer"` (`uai-pagination`), altura fija de fila (`default` y `large`) y columnas laterales fijas (`sticky="left"` y `sticky="right"`) con desplazamiento horizontal.
+
+</Localized>
 
 <Canvas of={TableStories.CompleteWithToolbarAndPagination} />
 
@@ -18,9 +37,39 @@ A composição completa inclui `slot="toolbar"` (busca e filtros), `slot="footer
 
 <Controls of={TableStories.Playground} />
 
+<Localized locale="en">
+
+## Horizontal scroll with sticky columns
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Scroll horizontal com colunas fixas
 
+</Localized>
+
+<Localized locale="es">
+
+## Desplazamiento horizontal con columnas fijas
+
+</Localized>
+
 <Canvas of={TableStories.NarrowScrollStickyColumns} />
+
+<Localized locale="en">
+
+## Columns
+
+The `columns` prop on `uai-table` accepts a `grid-template-columns` value shared by all rows, so headers and rows align without JS. For example, `var(--uai-spacing-8xl) repeat(4, 1fr) var(--uai-spacing-8xl)` reserves fixed columns for selection and actions.
+
+## Sorting
+
+With `sortable`, `uai-table-th` becomes a button and emits `uaiTableSort` with the next direction. The consumer sorts the data and updates `sortDirection` (`none`, `ascending`, or `descending`, which sets `aria-sort`).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Colunas
 
@@ -30,31 +79,139 @@ A prop `columns` do `uai-table` recebe um `grid-template-columns` compartilhado 
 
 Com `sortable`, `uai-table-th` vira um botão e emite `uaiTableSort` com a próxima direção. Quem usa ordena os dados e atualiza `sortDirection` (`none`, `ascending` ou `descending`, que define `aria-sort`).
 
+</Localized>
+
+<Localized locale="es">
+
+## Columnas
+
+La prop `columns` de `uai-table` recibe un `grid-template-columns` compartido por todas las filas, de modo que encabezados y filas se alinean sin JS. Por ejemplo, `var(--uai-spacing-8xl) repeat(4, 1fr) var(--uai-spacing-8xl)` reserva columnas fijas para selección y acciones.
+
+## Ordenamiento
+
+Con `sortable`, `uai-table-th` se convierte en un botón y emite `uaiTableSort` con la siguiente dirección. Quien consume el componente ordena los datos y actualiza `sortDirection` (`none`, `ascending` o `descending`, que define `aria-sort`).
+
+</Localized>
+
 <Canvas of={TableStories.Sortable} />
+
+<Localized locale="en">
+
+## Clickable rows
+
+`clickable` adds hover styling, keyboard focus, and activation with Enter or Space. Use the `uaiRowClick` event, which automatically ignores clicks on inner interactive controls (checkboxes, buttons, and links).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Linhas clicáveis
 
 `clickable` dá hover, foco por teclado e ativação com Enter ou Espaço. Use o evento `uaiRowClick`, que ignora automaticamente cliques em controles interativos internos (checkbox, botões e links).
 
+</Localized>
+
+<Localized locale="es">
+
+## Filas clicables
+
+`clickable` agrega estado hover, foco por teclado y activación con Enter o Espacio. Usa el evento `uaiRowClick`, que ignora automáticamente clics en controles interactivos internos (checkbox, botones y enlaces).
+
+</Localized>
+
 <Canvas of={TableStories.Clickable} />
+
+<Localized locale="en">
+
+## Density (`default` and `large`)
+
+Rows have a fixed token-based height (`default` uses `--uai-sizing-5xl`; `large` uses `calc(--uai-sizing-5xl + --uai-sizing-sm)`).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Densidade (`default` e `large`)
 
 As linhas possuem altura fixa por token (`default` usa `--uai-sizing-5xl`; `large` usa `calc(--uai-sizing-5xl + --uai-sizing-sm)`).
 
+</Localized>
+
+<Localized locale="es">
+
+## Densidad (`default` y `large`)
+
+Las filas tienen altura fija basada en tokens (`default` usa `--uai-sizing-5xl`; `large` usa `calc(--uai-sizing-5xl + --uai-sizing-sm)`).
+
+</Localized>
+
 <Canvas of={TableStories.LargeDensity} />
+
+<Localized locale="en">
+
+## Bulk selection
+
+The checkbox column is a `uai-table-cell` containing a `uai-checkbox`. The consumer controls `selected` on each row and the selection count. The bulk actions bar is a `uai-table-row` with `variant="bar"` inside the header.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Seleção em massa
 
 A coluna de checkbox é um `uai-table-cell` com `uai-checkbox`. Quem usa controla `selected` na linha e a contagem. A barra de ações é um `uai-table-row` com `variant="bar"` dentro do header.
 
+</Localized>
+
+<Localized locale="es">
+
+## Selección masiva
+
+La columna de checkbox es un `uai-table-cell` con `uai-checkbox`. Quien consume el componente controla `selected` en la fila y el conteo. La barra de acciones es un `uai-table-row` con `variant="bar"` dentro del encabezado.
+
+</Localized>
+
 <Canvas of={TableStories.WithSelection} />
 
+<Localized locale="en">
+
+Without the bar, selection is shown only in the checkboxes and in `aria-selected`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Sem a barra, a seleção aparece só nos checkboxes e em `aria-selected`.
+
+</Localized>
+
+<Localized locale="es">
+
+Sin la barra, la selección aparece solo en los checkboxes y en `aria-selected`.
+
+</Localized>
 
 <Canvas of={TableStories.WithSelectionNoBulkBar} />
 
 <Source of={TableStories.WithSelection} />
+
+<Localized locale="en">
+
+## Migration from `bds-table`
+
+| `bds-*` | `uai-*` |
+| --- | --- |
+| `bds-table` | `uai-table` (use `columns` instead of per-cell widths) |
+| `bds-table-header` / `bds-table-body` | `uai-table-header` / `uai-table-body` |
+| `bds-table-row` | `uai-table-row` (`selected`, `clickable`, `variant`) |
+| `bds-table-th` | `uai-table-th` (`sortable`, `sortDirection`, `justifyContent`) |
+| `bds-table-cell` | `uai-table-cell` (free-form content, without `type`) |
+
+Out of scope: `collapse`, `denseTable`, and `bds-data-table`, which remain in the legacy component.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Migração de `bds-table`
 
@@ -67,3 +224,21 @@ Sem a barra, a seleção aparece só nos checkboxes e em `aria-selected`.
 | `bds-table-cell` | `uai-table-cell` (o conteúdo é livre, sem `type`) |
 
 Fora de escopo: `collapse`, `denseTable` e `bds-data-table`, que seguem no componente legado.
+
+</Localized>
+
+<Localized locale="es">
+
+## Migración desde `bds-table`
+
+| `bds-*` | `uai-*` |
+| --- | --- |
+| `bds-table` | `uai-table` (usa `columns` en lugar de anchos por celda) |
+| `bds-table-header` / `bds-table-body` | `uai-table-header` / `uai-table-body` |
+| `bds-table-row` | `uai-table-row` (`selected`, `clickable`, `variant`) |
+| `bds-table-th` | `uai-table-th` (`sortable`, `sortDirection`, `justifyContent`) |
+| `bds-table-cell` | `uai-table-cell` (el contenido es libre, sin `type`) |
+
+Fuera de alcance: `collapse`, `denseTable` y `bds-data-table`, que continúan en el componente legado.
+
+</Localized>

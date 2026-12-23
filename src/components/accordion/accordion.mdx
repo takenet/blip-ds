@@ -1,7 +1,23 @@
 import { Story, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
 import * as AccordionStories from './accordion.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 # Accordion Single
+
+<Localized locale="en">
+
+> **[DEPRECATED]** Use `uai-accordion-group`, `uai-accordion`, `uai-accordion-header`, and `uai-accordion-body` in new developments. The legacy component remains available with no runtime changes. See [Components/Layout/Accordion](?path=/docs/uai-components-accordion--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=2813-172344&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+## Structure
+
+An accordion is a vertically stacked list of headers that reveal or hide associated sections of content.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 > **[DEPRECATED]** Use `uai-accordion-group`, `uai-accordion`, `uai-accordion-header` e `uai-accordion-body` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Layout/Accordion](?path=/docs/uai-components-accordion--visão-geral).
 
@@ -12,18 +28,93 @@ import * as AccordionStories from './accordion.stories';
 
 Um accordion é uma lista de cabeçalhos empilhados verticalmente que revelam ou ocultam seções de conteúdo associadas.
 
+</Localized>
+
+<Localized locale="es">
+
+> **[DEPRECATED]** Usa `uai-accordion-group`, `uai-accordion`, `uai-accordion-header` y `uai-accordion-body` en nuevos desarrollos. El componente legado sigue disponible sin cambios de runtime. Consulta [Components/Layout/Accordion](?path=/docs/uai-components-accordion--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=2813-172344&t=TyXNmrAZbhl7DmWw-1)
+
+<br></br>
+## Estructura
+
+Un accordion es una lista de encabezados apilados verticalmente que revelan u ocultan secciones de contenido asociadas.
+
+</Localized>
+
 <Canvas of={AccordionStories.Properties} >
 </Canvas>
 
 <Meta isTemplate />
 
 <br></br>
+
+<Localized locale="en">
+
+## Properties
+
+The following properties are shared by Accordion.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Propriedades
+
 As seguintes propriedades que são compartilhadas por Accordion.
+
+</Localized>
+
+<Localized locale="es">
+
+## Propiedades
+
+Las siguientes propiedades son compartidas por Accordion.
+
+</Localized>
 
 <Controls />
 
 <br></br>
+
+<Localized locale="en">
+
+## Methods
+
+The following methods are shared by Accordion.
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>toggle()</code></td>
+      <td>Used to change the accordion state, open or closed.</td>
+    </tr>
+    <tr>
+      <td><code>open()</code></td>
+      <td>Used to open the accordion.</td>
+    </tr>
+    <tr>
+      <td><code>close()</code></td>
+      <td>Used to close the accordion.</td>
+    </tr>
+    <tr>
+      <td><code>notStart()</code></td>
+      <td>Used to start the accordion closed.</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Métodos
 
 Os seguintes métodos que são compartilhados por Accordion.
@@ -55,9 +146,80 @@ Os seguintes métodos que são compartilhados por Accordion.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Métodos
+
+Los siguientes métodos son compartidos por Accordion.
+
+<table>
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>toggle()</code></td>
+      <td>Se utiliza para cambiar el estado del accordion, abierto o cerrado.</td>
+    </tr>
+    <tr>
+      <td><code>open()</code></td>
+      <td>Se utiliza para abrir el accordion.</td>
+    </tr>
+    <tr>
+      <td><code>close()</code></td>
+      <td>Se utiliza para cerrar el accordion.</td>
+    </tr>
+    <tr>
+      <td><code>notStart()</code></td>
+      <td>Se utiliza para iniciar el accordion cerrado.</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <Source of={AccordionStories.Methods} />
 
 <br></br>
+
+<Localized locale="en">
+
+## Events
+
+The following events are shared by Accordion.
+
+<table>
+  <thead>
+    <tr>
+      <th>Events</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>bdsToggle()</code></td>
+      <td>Fires when the accordion changes its open state.</td>
+    </tr>
+    <tr>
+      <td><code>bdsAccordionOpen()</code></td>
+      <td>Fires when the accordion opens.</td>
+    </tr>
+    <tr>
+      <td><code>bdsAccordionClose()</code></td>
+      <td>Fires when the accordion closes.</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 
 Os seguintes eventos que são compartilhados por Accordion.
@@ -85,14 +247,85 @@ Os seguintes eventos que são compartilhados por Accordion.
   </tbody>
 </table>
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+Los siguientes eventos son compartidos por Accordion.
+
+<table>
+  <thead>
+    <tr>
+      <th>Eventos</th>
+      <th>Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>bdsToggle()</code></td>
+      <td>Se dispara cuando el accordion cambia su estado de apertura.</td>
+    </tr>
+    <tr>
+      <td><code>bdsAccordionOpen()</code></td>
+      <td>Se dispara cuando el accordion se abre.</td>
+    </tr>
+    <tr>
+      <td><code>bdsAccordionClose()</code></td>
+      <td>Se dispara cuando el accordion se cierra.</td>
+    </tr>
+  </tbody>
+</table>
+
+</Localized>
+
 <Source of={AccordionStories.Events} />
 
 <br></br>
+
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando em React
+
+</Localized>
+
+<Localized locale="es">
+
+## Usando en React
+
+</Localized>
 
 <Source of={AccordionStories.FrameworkReact} />
 
 <br></br>
+
+<Localized locale="en">
+
+## Need help?
+
+[Click here](https://forms.office.com/pages/responsepage.aspx?id=fQgudqz_hkmkiN8fsW3D04FPveTUN6NPh7nFTSJcXYlUODhaNkU1VTMyWFNMNU1FQ0JJMkVYTEw5SC4u)
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Precisando de ajuda?
 
 [Clique aqui](https://forms.office.com/pages/responsepage.aspx?id=fQgudqz_hkmkiN8fsW3D04FPveTUN6NPh7nFTSJcXYlUODhaNkU1VTMyWFNMNU1FQ0JJMkVYTEw5SC4u)
+
+</Localized>
+
+<Localized locale="es">
+
+## ¿Necesitas ayuda?
+
+[Haz clic aquí](https://forms.office.com/pages/responsepage.aspx?id=fQgudqz_hkmkiN8fsW3D04FPveTUN6NPh7nFTSJcXYlUODhaNkU1VTMyWFNMNU1FQ0JJMkVYTEw5SC4u)
+
+</Localized>

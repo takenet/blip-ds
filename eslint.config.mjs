@@ -26,9 +26,10 @@ export default [
   },
 
   {
-    files: ['storybook-server/**/*.mjs'],
+    files: ['storybook-server/**/*.mjs', 'scripts/**/*.mjs', 'tests/contracts/**/*.mjs'],
     languageOptions: {
       globals: {
+        Buffer: 'readonly',
         process: 'readonly',
         console: 'readonly',
         URL: 'readonly',

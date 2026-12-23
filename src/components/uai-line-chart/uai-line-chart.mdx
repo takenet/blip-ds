@@ -1,15 +1,40 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as LineChartStories from './uai-line-chart.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Line Chart
+
+<Localized locale="en">
+
+## Overview
+
+`uai-line-chart` renders a responsive multi-series SVG line chart using the UAI semantic palette (`accent/ai-start`, `accent/ai-middle`, `accent/ai-end`, and `fixed/blue`). The plot area can be inspected by pointer or keyboard (`Tab`, `ArrowLeft`, `ArrowRight`, `Home`, `End`, `Escape`).
+
+In React, import `UaiLineChart` and `UaiThemeProvider` from `blip-ds-react/dist/components`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
 `uai-line-chart` renderiza um gráfico de linhas multissérie em SVG responsivo usando a paleta semântica UAI (`accent/ai-start`, `accent/ai-middle`, `accent/ai-end` e `fixed/blue`). A área de plotagem pode ser inspecionada por ponteiro ou teclado (`Tab`, `ArrowLeft`, `ArrowRight`, `Home`, `End`, `Escape`).
 
 No React, importe `UaiLineChart` e `UaiThemeProvider` de `blip-ds-react/dist/components`.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+`uai-line-chart` renderiza un gráfico de líneas multiserie en SVG responsivo usando la paleta semántica UAI (`accent/ai-start`, `accent/ai-middle`, `accent/ai-end` y `fixed/blue`). El área de trazado se puede inspeccionar con puntero o teclado (`Tab`, `ArrowLeft`, `ArrowRight`, `Home`, `End`, `Escape`).
+
+En React, importe `UaiLineChart` y `UaiThemeProvider` desde `blip-ds-react/dist/components`.
+
+</Localized>
 
 ```jsx
 <UaiLineChart
@@ -28,15 +53,63 @@ No React, importe `UaiLineChart` e `UaiThemeProvider` de `blip-ds-react/dist/com
 />
 ```
 
+<Localized locale="en">
+
 ## Playground
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+## Playground
+
+</Localized>
+
+<Localized locale="es">
+
+## Playground
+
+</Localized>
 
 <Canvas of={LineChartStories.Playground} />
 <Controls of={LineChartStories.Playground} />
 
+<Localized locale="en">
+
+## Monetary evolution
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Evolução monetária
+
+</Localized>
+
+<Localized locale="es">
+
+## Evolución monetaria
+
+</Localized>
 
 <Canvas of={LineChartStories.CurrencyEvolution} />
 
+<Localized locale="en">
+
+## Empty state
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Estado vazio
+
+</Localized>
+
+<Localized locale="es">
+
+## Estado vacío
+
+</Localized>
 
 <Canvas of={LineChartStories.EmptyState} />

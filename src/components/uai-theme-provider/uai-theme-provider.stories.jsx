@@ -10,11 +10,11 @@ export default {
     docs: {
       description: {
         component: [
-          'Raiz de tema dos componentes UAI. Coloca `data-uai-theme` no próprio elemento e declara os tokens `--uai-*` do blip-tokens para o conteúdo. Não altera o layout (`display: contents`).',
+          'Theme root for UAI components. Sets `data-uai-theme` on the element itself and declares the `--uai-*` tokens from blip-tokens for its content. Does not affect layout (`display: contents`).',
           '',
           '```jsx\nimport { UaiThemeProvider } from \'blip-ds-react/dist/components\';\n\n<UaiThemeProvider theme="light">\n  <App />\n</UaiThemeProvider>;\n```',
           '',
-          'Use um provider na raiz da aplicação. Para uma área com outro tema, como um painel escuro, use um provider aninhado. Fora do React, use o custom element `<uai-theme-provider>`.',
+          'Use a single provider at the application root. For an area with a different theme, such as a dark panel, nest another provider. Outside React, use the `<uai-theme-provider>` custom element.',
         ].join('\n'),
       },
     },
@@ -22,7 +22,7 @@ export default {
 };
 
 /**
- * Troque o tema para ver os mesmos componentes no tema claro e no escuro. Os componentes UAI dentro do provider leem os tokens do tema escolhido.
+ * Switch the theme to preview the same components in light and dark mode. UAI components inside the provider read tokens from the selected theme.
  */
 export const Playground = (args) => (
   <UaiThemeProvider {...args}>
@@ -50,7 +50,7 @@ Playground.args = {
 Playground.argTypes = {
   theme: {
     table: { defaultValue: { summary: 'light' } },
-    description: 'Tema aplicado aos componentes UAI dentro do provider.',
+    description: 'Theme applied to UAI components inside the provider.',
     options: ['light', 'dark'],
     control: 'select',
   },

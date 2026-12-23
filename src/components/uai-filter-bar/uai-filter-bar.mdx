@@ -1,9 +1,24 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiFilterBarStories from './uai-filter-bar.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Filter Bar
+
+<Localized locale="en">
+
+Composite filter bar for analytics dashboards and listings, combining a period selector, quick search, active filter chips, and a two-level categorized popover. For a single standalone search field, use `UaiInput`.
+
+## Overview
+
+Wrap the application in `UaiThemeProvider`. `UaiFilterBar` composes `UaiInput`, `UaiButton`, and the `UaiOverlay` primitive on the top layer.
+
+## Playground
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Barra de filtragem composta para painéis analíticos e listagens, reunindo seletor de período, busca rápida, chips de filtros ativos e popover categorizado em dois níveis. Para um único campo de busca isolado, use `UaiInput`.
 
@@ -13,19 +28,111 @@ Envolva a aplicação em `UaiThemeProvider`. O `UaiFilterBar` compõe `UaiInput`
 
 ## Playground
 
+</Localized>
+
+<Localized locale="es">
+
+Barra de filtrado compuesta para paneles analíticos y listados, que reúne selector de período, búsqueda rápida, chips de filtros activos y popover categorizado en dos niveles. Para un único campo de búsqueda aislado, use `UaiInput`.
+
+## Descripción general
+
+Envuelva la aplicación en `UaiThemeProvider`. `UaiFilterBar` compone `UaiInput`, `UaiButton` y la primitiva `UaiOverlay` en la top layer.
+
+## Playground
+
+</Localized>
+
 <Canvas of={UaiFilterBarStories.Playground} />
 
 <Controls of={UaiFilterBarStories.Playground} />
 
+<Localized locale="en">
+
+## Usage
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+</Localized>
+
 <Canvas of={UaiFilterBarStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+## States
+
+Supports an initial state with no filters applied and a state with multiple removable categorized chips.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estados
 
 Suporta estado inicial sem filtros aplicados e estado com múltiplos chips categorizados removíveis.
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+Admite un estado inicial sin filtros aplicados y un estado con múltiples chips categorizados removibles.
+
+</Localized>
+
 <Canvas of={UaiFilterBarStories.States} />
+
+<Localized locale="en">
+
+## Behavior
+
+- Selecting a period updates `aria-pressed="true"` and emits `uaiPeriodChange` (`test/uai-filter-bar.spec.tsx`).
+- Typing in the search field emits `uaiSearchChange` (`test/uai-filter-bar.spec.tsx`).
+- The `Filtrar` button opens the two-level popover (Categories → Options with optional search), applies selections via `uaiFilterChange`, allows removing categories directly from the chip, and closes with `Escape` or an outside click, returning focus to the trigger (`test/uai-filter-bar.spec.tsx` and `test/uai-filter-bar.e2e.ts`).
+- Respects `prefers-reduced-motion: reduce` (`test/uai-filter-bar.e2e.ts`).
+
+| React event | Custom Element event | When it fires | `detail` |
+| --- | --- | --- | --- |
+| `onUaiPeriodChange` | `uaiPeriodChange` | Clicking a period preset | `{ id, label }` |
+| `onUaiSearchChange` | `uaiSearchChange` | Changing the search field | `{ value }` |
+| `onUaiFilterChange` | `uaiFilterChange` | Applying, clearing, or removing a chip | `{ filters }` |
+| `onUaiFilterOpenChange` | `uaiFilterOpenChange` | Opening or closing the popover | `{ open }` |
+
+## Accessibility
+
+- Period group exposes `role="group"` with an accessible name and `aria-pressed` buttons.
+- Chip region uses `aria-live="polite"`, with independent buttons to edit and remove each category.
+- Popover opens with `role="dialog"` via `UaiOverlay` and restores focus when closed with `Escape`.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Container | `--uai-surface-paper`, `--uai-border-default`, `--uai-border-width-default`, `--uai-radius-xl`, `--uai-spacing-lg`, `--uai-spacing-xs`, `--uai-width-content` |
+| Period group and chips | `--uai-control-height-medium`, `--uai-control-height-short`, `--uai-radius-lg`, `--uai-action-outline-hover`, `--uai-action-outline-pressed`, `--uai-action-primary-default`, `--uai-action-primary-foreground` |
+| Floating panel | `--uai-width-panel`, `--uai-elevation-2`, `--uai-duration-moderate`, `--uai-easing-standard` |
+
+## Migration from `bds-filter-bar`
+
+New component, with no `bds-*` equivalent.
+
+## Design
+
+- [UaiFilterBar in Figma UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4649-20852)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -62,3 +169,45 @@ Componente novo, sem equivalente `bds-*`.
 ## Design
 
 - [UaiFilterBar no Figma UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4649-20852)
+
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+- Seleccionar un período actualiza `aria-pressed="true"` y emite `uaiPeriodChange` (`test/uai-filter-bar.spec.tsx`).
+- Escribir en la búsqueda emite `uaiSearchChange` (`test/uai-filter-bar.spec.tsx`).
+- El botón `Filtrar` abre el popover en dos niveles (Categorías → Opciones con búsqueda opcional), aplica selecciones en `uaiFilterChange`, permite quitar categorías directamente desde el chip y se cierra con `Escape` o clic externo devolviendo el foco al disparador (`test/uai-filter-bar.spec.tsx` y `test/uai-filter-bar.e2e.ts`).
+- Respeta `prefers-reduced-motion: reduce` (`test/uai-filter-bar.e2e.ts`).
+
+| Evento React | Evento Custom Element | Cuándo se dispara | `detail` |
+| --- | --- | --- | --- |
+| `onUaiPeriodChange` | `uaiPeriodChange` | Clic en un ajuste preestablecido de período | `{ id, label }` |
+| `onUaiSearchChange` | `uaiSearchChange` | Cambio en el campo de búsqueda | `{ value }` |
+| `onUaiFilterChange` | `uaiFilterChange` | Aplicación, limpieza o eliminación de chip | `{ filters }` |
+| `onUaiFilterOpenChange` | `uaiFilterOpenChange` | Apertura o cierre del popover | `{ open }` |
+
+## Accesibilidad
+
+- El grupo de períodos expone `role="group"` con nombre accesible y botones `aria-pressed`.
+- La región de chips usa `aria-live="polite"`, con botones independientes para editar y eliminar cada categoría.
+- El popover se abre con `role="dialog"` mediante `UaiOverlay` y restaura el foco al cerrarse con `Escape`.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Contenedor | `--uai-surface-paper`, `--uai-border-default`, `--uai-border-width-default`, `--uai-radius-xl`, `--uai-spacing-lg`, `--uai-spacing-xs`, `--uai-width-content` |
+| Grupo de períodos y chips | `--uai-control-height-medium`, `--uai-control-height-short`, `--uai-radius-lg`, `--uai-action-outline-hover`, `--uai-action-outline-pressed`, `--uai-action-primary-default`, `--uai-action-primary-foreground` |
+| Panel flotante | `--uai-width-panel`, `--uai-elevation-2`, `--uai-duration-moderate`, `--uai-easing-standard` |
+
+## Migración desde `bds-filter-bar`
+
+Componente nuevo, sin equivalente `bds-*`.
+
+## Diseño
+
+- [UaiFilterBar en Figma UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4649-20852)
+
+</Localized>

@@ -1,11 +1,28 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiDatepickerStories from './uai-datepicker.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Datepicker
 
+<Localized locale="en">
+
+Field for picking a date or date range in the UAI calendar, with confirmation. Use in filters and reports, or whenever a selection must be confirmed before taking effect. For a typed date in a form, use `uai-input-date`; for a time value, use `uai-input-time`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Campo para escolher uma data ou um período no calendário UAI, com confirmação. Use em filtros e relatórios, ou quando a escolha precisa ser confirmada antes de valer. Para uma data digitada num formulário, use o `uai-input-date`; para um horário, o `uai-input-time`.
+
+</Localized>
+
+<Localized locale="es">
+
+Campo para elegir una fecha o un período en el calendario UAI, con confirmación. Úsalo en filtros y reportes, o cuando la selección deba confirmarse antes de aplicarse. Para una fecha escrita en un formulario, usa `uai-input-date`; para una hora, usa `uai-input-time`.
+
+</Localized>
 
 ## Playground
 
@@ -13,11 +30,46 @@ Campo para escolher uma data ou um período no calendário UAI, com confirmaçã
 
 <Controls of={UaiDatepickerStories.Playground} />
 
+<Localized locale="en">
+
+## How to use
+
+A state-controlled date range: the value only changes when the user clicks Apply. The code below can be copied as a starting point.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Como usar
 
 Um período controlado por estado: o valor só muda quando a pessoa clica em Aplicar. O código abaixo pode ser copiado como ponto de partida.
 
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+Un período controlado por estado: el valor solo cambia cuando la persona hace clic en Aplicar. El código siguiente puede copiarse como punto de partida.
+
+</Localized>
+
 <Canvas of={UaiDatepickerStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+- Wrap the screen in a `UaiThemeProvider` and load the **Figtree** font and the UAI icons CSS once in the application.
+- Dates (`valueDateSelected`, `valueEndDateSelected`, `startDateLimit`, `endDateLimit`, and events) use ISO `YYYY-MM-DD`. The legacy `DD/MM/YYYY` format still works with a warning. Display formatting follows the browser locale.
+- Clicking the field opens the panel. Selections act as a draft: **Apply** confirms and emits `uaiConcludeDatepicker`, **Reset** clears the draft, and closing without applying (Esc, outside click, Tabbing out) discards it.
+- With `typeOfDate="period"`, the first click sets the start date and the next sets the end date; clicking before the start date or after a complete range starts over. Between the two endpoints, the range is highlighted with a hover preview. Apply requires both endpoints.
+- Dates can also be typed directly into the panel inputs ("Start", "End", or "Date") using digits only; Enter applies.
+- Outside React, use the `<uai-datepicker>` custom element, with kebab-case attributes (`type-of-date`, `value-date-selected`) and events `uaiConcludeDatepicker`, `uaiStartDate`, etc.
+
+## Single date and range
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - Envolva a tela em um `UaiThemeProvider` e carregue a fonte **Figtree** e o CSS dos ícones UAI uma vez na aplicação.
 - As datas (`valueDateSelected`, `valueEndDateSelected`, `startDateLimit`, `endDateLimit` e os eventos) são ISO `YYYY-MM-DD`. O formato legado `DD/MM/YYYY` ainda funciona, com um aviso. A exibição segue a região do navegador.
@@ -28,6 +80,21 @@ Um período controlado por estado: o valor só muda quando a pessoa clica em Apl
 
 ## Data única e período
 
+</Localized>
+
+<Localized locale="es">
+
+- Envuelve la pantalla en un `UaiThemeProvider` y carga la fuente **Figtree** y el CSS de los íconos UAI una vez en la aplicación.
+- Las fechas (`valueDateSelected`, `valueEndDateSelected`, `startDateLimit`, `endDateLimit` y los eventos) usan ISO `YYYY-MM-DD`. El formato legado `DD/MM/YYYY` sigue funcionando con una advertencia. La visualización sigue la configuración regional del navegador.
+- Hacer clic en el campo abre el panel. Lo que se elige es un borrador: **Aplicar** confirma y emite `uaiConcludeDatepicker`, **Restablecer** limpia el borrador, y cerrar sin aplicar (Esc, clic fuera, salir con Tab) lo descarta.
+- Con `typeOfDate="period"`, el primer clic marca el inicio y el siguiente el fin; un clic antes del inicio, o después de un período completo, vuelve a empezar. Entre ambos extremos el período queda resaltado, con vista previa al pasar el cursor. Aplicar requiere ambos extremos.
+- Las fechas también pueden escribirse en los campos del panel ("Inicio", "Fin" o "Fecha"), solo con números; Enter aplica.
+- Fuera de React, usa el custom element `<uai-datepicker>`, con propiedades en kebab-case (`type-of-date`, `value-date-selected`) y eventos `uaiConcludeDatepicker`, `uaiStartDate`, etc.
+
+## Fecha única y período
+
+</Localized>
+
 <Canvas of={UaiDatepickerStories.Single} />
 
 <Canvas of={UaiDatepickerStories.Period} />
@@ -36,11 +103,107 @@ Um período controlado por estado: o valor só muda quando a pessoa clica em Apl
 
 <Canvas of={UaiDatepickerStories.States} />
 
+<Localized locale="en">
+
+## External trigger
+
+When the date range is opened by a page button rather than an input field (for example, a "Custom" button inside a filter `uai-button-group`), pass that button's `id` to `trigger`. The field, label, and helper message are hidden: only the panel renders.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Gatilho externo
 
 Quando o período é escolhido por um botão da página, e não por um campo (por exemplo, o "Personalizado" de um `uai-button-group` de filtros), passe em `trigger` o `id` desse botão. O campo, o rótulo e a mensagem não aparecem: só o painel.
 
+</Localized>
+
+<Localized locale="es">
+
+## Disparador externo
+
+Cuando el período se elige mediante un botón de la página en lugar de un campo (por ejemplo, "Personalizado" dentro de un `uai-button-group` de filtros), pasa el `id` de ese botón en `trigger`. El campo, la etiqueta y el mensaje no se muestran: solo aparece el panel.
+
+</Localized>
+
 <Canvas of={UaiDatepickerStories.ExternalTrigger} sourceState="shown" />
+
+<Localized locale="en">
+
+- Clicking the trigger (or pressing Enter or Space) opens the panel with focus on the day, and clicking again closes it. `open()` and `close()` continue to work.
+- The panel positions itself relative to the trigger using the same `positionOptions` (e.g., `bottom-right` aligns the panel's right edge with the button's).
+- Closing via Apply, Esc, or `close()` returns focus to the trigger. Clicking outside or Tabbing out closes without moving focus.
+- The trigger receives `aria-haspopup="dialog"`, `aria-expanded`, and `aria-controls` pointing to the datepicker's `id` (the panel lives in the Shadow DOM, where a page `id` cannot reach). If the datepicker has no `id`, one is assigned automatically. On `uai-button`, all three are forwarded to the native `<button>`.
+- The `id` is looked up in the same document (or shadow root) as the datepicker. Use a focusable trigger: `uai-button` or `<button>`.
+- You do not need to hide the field with `::part(input-container)` or call `open()` on click.
+
+## Behavior
+
+| Rule | Test |
+| --- | --- |
+| The field displays the date or range ("15/01/2026 – 15/02/2026") in regional format; when empty, shows the format as placeholder | `test/uai-datepicker.spec.tsx` |
+| The panel opens on the selected date's month (or today's, within limits); range mode shows that month and the next | `test/uai-datepicker.spec.tsx` |
+| Two clicks select a range; Apply emits `uaiConcludeDatepicker` with `{ startDate, endDate }` and returns focus to the field | `test/uai-datepicker.e2e.ts` |
+| Apply with no selection emits `uaiEmptyConcludeDatepicker` | `test/uai-datepicker.spec.tsx` |
+| Esc, outside click, and Tabbing out close and discard the draft | `test/uai-datepicker.e2e.ts` |
+| Down arrow on the field opens the panel with focus on the day; on days, `uai-input-date` keyboard navigation (arrows, Home, End, PageUp, PageDown) and Enter select | `test/uai-datepicker.e2e.ts` |
+| A complete date typed into a panel field updates the draft and displays its month | `test/uai-datepicker.spec.tsx` |
+| Days outside `startDateLimit` and `endDateLimit` are disabled | `test/uai-datepicker.spec.tsx` |
+| With `name`, submits the date, or both range endpoints under the same name | `test/uai-datepicker.e2e.ts` |
+| With `trigger`, the field is hidden; clicking the trigger opens and closes the panel; `open()` and `close()` work; changing or removing `trigger` moves the trigger or restores the field | `test/uai-datepicker.spec.tsx` |
+| With `trigger`, the panel aligns to the trigger; Apply, Esc, and `close()` return focus to it; the `uai-button`'s `<button>` has `aria-haspopup`, `aria-expanded`, and `aria-controls` | `test/uai-datepicker.e2e.ts` |
+
+### Events and methods
+
+| React | Custom element | When | `detail` |
+| --- | --- | --- | --- |
+| `onUaiStartDate` | `uaiStartDate` | Draft start date (or single date) changes | `{ value }` in ISO or `null` |
+| `onUaiEndDate` | `uaiEndDate` | Draft end date changes | `{ value }` in ISO or `null` |
+| `onUaiConcludeDatepicker` | `uaiConcludeDatepicker` | Apply with a selection | `{ startDate, endDate? }` in ISO |
+| `onUaiEmptyConcludeDatepicker` | `uaiEmptyConcludeDatepicker` | Apply with no selection | — |
+
+Methods: `open()`, `close()` (discards the draft), and `clear()`.
+
+### Motion
+
+The panel expands from the field, a new month slides in from its direction, switching between days, months, and years uses a subtle zoom, and the selected day scales in place. All use `duration/moderate` (or `fast`) and `easing/standard`, and none animate under `prefers-reduced-motion: reduce`.
+
+## Accessibility
+
+- The field is a `<button>` with `aria-haspopup="dialog"` and `aria-expanded`; the panel is a named `dialog` ("Choose date").
+- With `trigger`, the external trigger receives `aria-haspopup="dialog"`, `aria-expanded`, and `aria-controls`, and focus returns to it on close. Give it a name that describes what it opens (e.g., "Custom").
+- Days follow the WAI-ARIA date picker pattern: each month is a `grid` named after the month, each day is a button with the full date, selected days have `aria-selected`, and today has `aria-current="date"`.
+- Panel inputs have visible labels and set `aria-invalid` when a typed date does not exist or is out of range.
+- The panel message (`message`) is announced as `status` and includes an icon in addition to color.
+
+## Tokens
+
+| Part | Tokens |
+| --- | --- |
+| Field | Same as input: `control-height-*`, `radius-lg`, `border-input`, `surface-paper`, `border-ring`, and `opacity-focus-ring` when panel is open |
+| Panel | `surface-paper`, `border-default`, `radius-xl`, `elevation-2`, `spacing-md` |
+| Days | UAI calendar tokens: `sizing-xl`, `radius-lg`, `action-primary-default` and `action-primary-foreground` (endpoints), `surface-muted` (range), `border-input` (today), `content-disabled` |
+| Panel inputs | `control-height-medium`, `radius-lg`, `border-input`, `border-ring` |
+| Message | `feedback-info`, `feedback-success`, `feedback-warning`, `feedback-error`, `content-secondary` |
+
+## Migration from `bds-datepicker`
+
+Props and methods share the same names as `BdsDatepicker`; events replace `bds` with `uai`. Differences:
+
+| `BdsDatepicker` | `UaiDatepicker` |
+| --- | --- |
+| Dates in `DD/MM/YYYY` | Dates in ISO `YYYY-MM-DD`; `DD/MM/YYYY` still works with a warning |
+| `bdsStartDate` and `bdsEndDate` with `Date` | `uaiStartDate` and `uaiEndDate` with ISO date string |
+| `concludeDatepicker`, `emptyConcludeDatepicker` | `uaiConcludeDatepicker` (ISO dates), `uaiEmptyConcludeDatepicker` |
+| `positionOptions` with 13 positions | Side and edge (`bottom-left`, `top-right`…); left and right positions fall back to `auto` with a warning |
+| `dtOutzone` on outside area | `dtOutzone` on the field that opens the panel |
+| Field outside native `<form>` | Participates in forms: `name`, reset, and `fieldset` |
+| — | `size`, `placeholder`, `helperMessage`, `danger`, `errorMessage`, `aria-label`, `trigger`, methods `open()`, `close()`, and `clear()` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 - Um clique no gatilho (ou Enter e Espaço) abre o painel com o foco no dia, e outro clique fecha. `open()` e `close()` continuam funcionando.
 - O painel se posiciona pelo gatilho, com o mesmo `positionOptions` (ex.: `bottom-right` alinha a borda direita do painel à do botão).
@@ -111,3 +274,79 @@ Props e métodos têm os mesmos nomes do `BdsDatepicker`; os eventos trocam `bds
 | `dtOutzone` na área de fora | `dtOutzone` no campo que abre o painel |
 | Campo fora do `<form>` nativo | Participa do formulário: `name`, reset e `fieldset` |
 | — | `size`, `placeholder`, `helperMessage`, `danger`, `errorMessage`, `aria-label`, `trigger`, métodos `open()`, `close()` e `clear()` |
+
+</Localized>
+
+<Localized locale="es">
+
+- Un clic en el disparador (o Enter y Espacio) abre el panel con el foco en el día, y otro clic lo cierra. `open()` y `close()` siguen funcionando.
+- El panel se posiciona respecto al disparador con el mismo `positionOptions` (ej.: `bottom-right` alinea el borde derecho del panel con el del botón).
+- Al cerrar con Aplicar, Esc o `close()`, el foco vuelve al disparador. Hacer clic fuera o salir con Tab cierra sin mover el foco.
+- El disparador recibe `aria-haspopup="dialog"`, `aria-expanded` y `aria-controls` con el `id` del datepicker (el panel vive en el Shadow DOM, donde un `id` de la página no llega). Si el datepicker no tiene `id`, recibe uno automáticamente. En `uai-button`, los tres llegan al `<button>` nativo.
+- El `id` se busca en el mismo documento (o shadow root) del datepicker. Usa un disparador enfocable: `uai-button` o `<button>`.
+- No es necesario ocultar el campo con `::part(input-container)` ni llamar a `open()` al hacer clic.
+
+## Comportamiento
+
+| Regla | Prueba |
+| --- | --- |
+| El campo muestra la fecha, o el período ("15/01/2026 – 15/02/2026"), en formato regional; vacío, muestra el formato como placeholder | `test/uai-datepicker.spec.tsx` |
+| El panel se abre en el mes de la fecha elegida (o de hoy, dentro de los límites); el período muestra ese mes y el siguiente | `test/uai-datepicker.spec.tsx` |
+| Dos clics eligen el período; Aplicar emite `uaiConcludeDatepicker` con `{ startDate, endDate }` y devuelve el foco al campo | `test/uai-datepicker.e2e.ts` |
+| Aplicar sin nada elegido emite `uaiEmptyConcludeDatepicker` | `test/uai-datepicker.spec.tsx` |
+| Esc, clic fuera y salir con Tab cierran y descartan el borrador | `test/uai-datepicker.e2e.ts` |
+| Flecha abajo en el campo abre el panel con el foco en el día; en los días, el teclado de `uai-input-date` (flechas, Home, End, PageUp, PageDown) y Enter seleccionan | `test/uai-datepicker.e2e.ts` |
+| Una fecha completa escrita en un campo del panel entra en el borrador y muestra su mes | `test/uai-datepicker.spec.tsx` |
+| Los días fuera de `startDateLimit` y `endDateLimit` quedan deshabilitados | `test/uai-datepicker.spec.tsx` |
+| Con `name`, envía la fecha, o ambos extremos del período con el mismo nombre | `test/uai-datepicker.e2e.ts` |
+| Con `trigger`, el campo no aparece; el clic en el disparador abre y cierra el panel; `open()` y `close()` funcionan; cambiar o quitar `trigger` mueve el disparador o restaura el campo | `test/uai-datepicker.spec.tsx` |
+| Con `trigger`, el panel se posiciona respecto al disparador; Aplicar, Esc y `close()` le devuelven el foco; el `<button>` de `uai-button` tiene `aria-haspopup`, `aria-expanded` y `aria-controls` | `test/uai-datepicker.e2e.ts` |
+
+### Eventos y métodos
+
+| React | Custom element | Cuándo | `detail` |
+| --- | --- | --- | --- |
+| `onUaiStartDate` | `uaiStartDate` | Cambia el inicio (o la fecha) del borrador | `{ value }` en ISO o `null` |
+| `onUaiEndDate` | `uaiEndDate` | Cambia el fin del borrador | `{ value }` en ISO o `null` |
+| `onUaiConcludeDatepicker` | `uaiConcludeDatepicker` | Aplicar con una selección | `{ startDate, endDate? }` en ISO |
+| `onUaiEmptyConcludeDatepicker` | `uaiEmptyConcludeDatepicker` | Aplicar sin ninguna selección | — |
+
+Métodos: `open()`, `close()` (descarta el borrador) y `clear()`.
+
+### Movimiento
+
+El panel crece desde el campo, un nuevo mes se desliza desde la dirección correspondiente, el cambio entre días, meses y años aparece con un ligero zoom y el día elegido escala en su lugar. Todo usa `duration/moderate` (o `fast`) y `easing/standard`, y nada se anima con `prefers-reduced-motion: reduce`.
+
+## Accesibilidad
+
+- El campo es un `<button>` con `aria-haspopup="dialog"` y `aria-expanded`; el panel es un `dialog` con nombre ("Elegir fecha").
+- Con `trigger`, el disparador externo recibe `aria-haspopup="dialog"`, `aria-expanded` y `aria-controls`, y el foco vuelve a él al cerrar. Dale un nombre que indique qué abre (ej.: "Personalizado").
+- Los días siguen el patrón de date picker de WAI-ARIA: cada mes es una `grid` con el nombre del mes, cada día es un botón con la fecha completa, los elegidos tienen `aria-selected` y hoy tiene `aria-current="date"`.
+- Los campos del panel tienen etiqueta visible y `aria-invalid` cuando la fecha escrita no existe o está fuera de los límites.
+- El mensaje del panel (`message`) se anuncia como `status` e incluye un ícono además del color.
+
+## Tokens
+
+| Parte | Tokens |
+| --- | --- |
+| Campo | Los mismos del input: `control-height-*`, `radius-lg`, `border-input`, `surface-paper`, `border-ring` y `opacity-focus-ring` con el panel abierto |
+| Panel | `surface-paper`, `border-default`, `radius-xl`, `elevation-2`, `spacing-md` |
+| Días | Los del calendario UAI: `sizing-xl`, `radius-lg`, `action-primary-default` y `action-primary-foreground` (extremos), `surface-muted` (período), `border-input` (hoy), `content-disabled` |
+| Campos del panel | `control-height-medium`, `radius-lg`, `border-input`, `border-ring` |
+| Mensaje | `feedback-info`, `feedback-success`, `feedback-warning`, `feedback-error`, `content-secondary` |
+
+## Migración desde `bds-datepicker`
+
+Props y métodos tienen los mismos nombres que `BdsDatepicker`; los eventos reemplazan `bds` por `uai`. Diferencias:
+
+| `BdsDatepicker` | `UaiDatepicker` |
+| --- | --- |
+| Fechas en `DD/MM/YYYY` | Fechas en ISO `YYYY-MM-DD`; `DD/MM/YYYY` sigue funcionando con advertencia |
+| `bdsStartDate` y `bdsEndDate` con `Date` | `uaiStartDate` y `uaiEndDate` con la fecha en ISO |
+| `concludeDatepicker`, `emptyConcludeDatepicker` | `uaiConcludeDatepicker` (fechas en ISO), `uaiEmptyConcludeDatepicker` |
+| `positionOptions` con 13 posiciones | Lado y borde (`bottom-left`, `top-right`…); las posiciones a izquierda y derecha vuelven a `auto` con advertencia |
+| `dtOutzone` en el área externa | `dtOutzone` en el campo que abre el panel |
+| Campo fuera del `<form>` nativo | Participa del formulario: `name`, reset y `fieldset` |
+| — | `size`, `placeholder`, `helperMessage`, `danger`, `errorMessage`, `aria-label`, `trigger`, métodos `open()`, `close()` y `clear()` |
+
+</Localized>

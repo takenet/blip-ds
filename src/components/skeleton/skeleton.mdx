@@ -1,18 +1,59 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 import * as SkeletonStories from './skeleton.stories';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
 
 # Skeleton
 
+<Localized locale="en">
+
+> **UAI Migration:** use `uai-skeleton` in new developments. The legacy component remains available with no runtime changes. See [Components/Feedback/Skeleton](?path=/docs/uai-components-skeleton--visão-geral).
+
+[Design and Accessibility](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=17623-8433&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 > **Migração UAI:** use `uai-skeleton` em novos desenvolvimentos. O componente legado permanece disponível sem mudança de runtime. Consulte [Components/Feedback/Skeleton](?path=/docs/uai-components-skeleton--visão-geral).
 
 [Design e Acessibilidade](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=17623-8433&t=TyXNmrAZbhl7DmWw-1)
 
+</Localized>
+
+<Localized locale="es">
+
+> **Migración UAI:** usa `uai-skeleton` en nuevos desarrollos. El componente heredado sigue disponible sin cambios en tiempo de ejecución. Consulta [Components/Feedback/Skeleton](?path=/docs/uai-components-skeleton--visão-geral).
+
+[Diseño y Accesibilidad](https://www.figma.com/design/2bBnJVKkG09JPWCFBIcD1y/%5BDS%5D-Components?m=auto&node-id=17623-8433&t=TyXNmrAZbhl7DmWw-1)
+
+</Localized>
+
 <br></br>
+
+<Localized locale="en">
+
+## Overview
+
+The Skeleton component allows users to see a loading placeholder representation for content.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão Geral
 
 O componente Skeleton permite que os usuários vejam uma representação de carregamento para conteúdo.
+
+</Localized>
+
+<Localized locale="es">
+
+## Descripción general
+
+El componente Skeleton permite a los usuarios ver una representación de carga para el contenido.
+
+</Localized>
 
 <Canvas of={SkeletonStories.Properties}></Canvas>
 
@@ -20,12 +61,44 @@ O componente Skeleton permite que os usuários vejam uma representação de carr
 
 <br></br>
 
+<Localized locale="en">
+
+The following properties are shared by the Skeleton component.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 As propriedades a seguir são compartilhadas pelo componente Skeleton.
+
+</Localized>
+
+<Localized locale="es">
+
+Las siguientes propiedades son compartidas por el componente Skeleton.
+
+</Localized>
 
 <Controls />
 
 <br></br>
 
+<Localized locale="en">
+
+## Using in React
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Usando no React
+
+</Localized>
+
+<Localized locale="es">
+
+## Uso en React
+
+</Localized>
 
 <Source of={SkeletonStories.FrameworkReact} />

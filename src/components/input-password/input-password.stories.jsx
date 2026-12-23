@@ -28,7 +28,7 @@ export const Properties = (args) => (
 );
 
 Properties.args = {
-  label: 'Senha',
+  label: 'Password',
   disabled: false,
   danger: false,
   value: '',
@@ -44,7 +44,7 @@ Properties.args = {
 Properties.argTypes = {
   label: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'text',
@@ -58,56 +58,56 @@ Properties.argTypes = {
   },
   danger: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'boolean',
   },
   value: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'text',
   },
   errorMessage: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'text',
   },
   helperMessage: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'text',
   },
   min: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'text',
   },
   maxlength: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'number',
   },
   max: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'text',
   },
   maxlength: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     
     control: 'number',

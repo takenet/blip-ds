@@ -1,11 +1,28 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiAvatarGroupStories from './uai-avatar-group.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # AvatarGroup
 
+<Localized locale="en">
+
+Horizontal overlapping group of up to 5 avatars (`<uai-avatar>`) with an overflow counter (`+N`), preserving the `bds-avatar-group` contract with UAI semantic tokens and support for the `micro` size.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Agrupamento horizontal sobreposto de até 5 avatares (`<uai-avatar>`) com contador de excedentes (`+N`), preservando o contrato de `bds-avatar-group` com tokens semânticos UAI e suporte ao tamanho `micro`.
+
+</Localized>
+
+<Localized locale="es">
+
+Agrupamiento horizontal superpuesto de hasta 5 avatares (`<uai-avatar>`) con contador de excedentes (`+N`), preservando el contrato de `bds-avatar-group` con tokens semánticos UAI y soporte para el tamaño `micro`.
+
+</Localized>
 
 ## Playground
 
@@ -13,11 +30,46 @@ Agrupamento horizontal sobreposto de até 5 avatares (`<uai-avatar>`) com contad
 
 <Controls of={UaiAvatarGroupStories.Playground} />
 
+<Localized locale="en">
+
+## Sizes
+
+Mirrors all 6 official `UaiAvatar` sizes (`micro`, `extra-small`, `small`, `standard`, `large`, `extra-large`) keeping the same typographic scale on the `+N` counter.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Tamanhos
 
 Espelha os 6 tamanhos oficiais do `UaiAvatar` (`micro`, `extra-small`, `small`, `standard`, `large`, `extra-large`) mantendo a mesma escala tipográfica no contador `+N`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Tamaños
+
+Refleja los 6 tamaños oficiales de `UaiAvatar` (`micro`, `extra-small`, `small`, `standard`, `large`, `extra-large`) manteniendo la misma escala tipográfica en el contador `+N`.
+
+</Localized>
+
 <Canvas of={UaiAvatarGroupStories.Sizes} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- The container uses `role="group"` (or `role="button"` when `canClick` is `true`) with a default accessible label according to `language` (`pt_BR`, `en_US`, or `es_MX`). Providing `ariaLabel` / `aria-label` with screen context (e.g., `"Ticket participants"`) is recommended.
+- The overflow counter exposes a descriptive `aria-label` (e.g., `"+2 people"`) rather than repeating only `"+N"`.
+
+## Design
+
+- **Official component (`UAI Core - Components`)**: [UaiAvatarGroup (5217:74)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5217-74)
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
@@ -27,3 +79,18 @@ Espelha os 6 tamanhos oficiais do `UaiAvatar` (`micro`, `extra-small`, `small`, 
 ## Design
 
 - **Componente oficial (`UAI Core - Components`)**: [UaiAvatarGroup (5217:74)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5217-74)
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- El contenedor usa `role="group"` (o `role="button"` cuando `canClick` es `true`) con una etiqueta accesible predeterminada según `language` (`pt_BR`, `en_US` o `es_MX`). Se recomienda proporcionar `ariaLabel` / `aria-label` con el contexto de la pantalla (ej.: `"Participantes de la atención"`).
+- El contador de excedentes expone un `aria-label` descriptivo (ej.: `"+2 personas"`) en lugar de repetir solo `"+N"`.
+
+## Diseño
+
+- **Componente oficial (`UAI Core - Components`)**: [UaiAvatarGroup (5217:74)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5217-74)
+
+</Localized>

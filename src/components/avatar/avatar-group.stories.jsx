@@ -31,22 +31,22 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'false' },
     },
-    description: 'Defina se o grupo de avatares são clicáveis.',
+    description: 'Set whether the avatar group is clickable.',
     control: 'boolean',
   },
   size: {
     table: {
       defaultValue: { summary: 'standard' },
     },
-    description: 'Defina o tamanho dos avatares.',
+    description: 'Set the size of the avatars.',
     options: ['micro' ,'extra-small' , 'small' , 'standard' , 'large', 'extra-large' ],
     control: 'select',
   },
   users: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
-    description: 'Array de objetos para definir os valores do grupo de avatares.',
+    description: 'Array of objects defining the avatar group values.',
     control: 'text',
   },
 }

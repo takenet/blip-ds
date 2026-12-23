@@ -1,6 +1,31 @@
 import React from 'react';
 import { UaiIconButton, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-icon-button.mdx';
+
+const COPY = {
+  en: {
+    action: 'Action',
+    edit: 'Edit',
+    defaultState: 'Default',
+    loadingState: 'Loading',
+    disabledState: 'Disabled',
+  },
+  'pt-BR': {
+    action: 'Ação',
+    edit: 'Editar',
+    defaultState: 'Padrão',
+    loadingState: 'Carregando',
+    disabledState: 'Desabilitado',
+  },
+  es: {
+    action: 'Acción',
+    edit: 'Editar',
+    defaultState: 'Predeterminado',
+    loadingState: 'Cargando',
+    disabledState: 'Deshabilitado',
+  },
+};
 
 const VARIANTS = ['solid', 'outline', 'ghost'];
 const COLORS = ['primary', 'content', 'positive', 'negative'];
@@ -26,18 +51,18 @@ export default {
     ),
   ],
   argTypes: {
-    icon: { control: 'text', description: 'Nome do glifo na fonte de ícones UAI.' },
-    iconTheme: { options: ['outline', 'solid'], control: 'select', description: 'Estilo do glifo UAI.' },
-    variant: { options: VARIANTS, control: 'select', description: 'Peso visual do botão.' },
-    color: { options: COLORS, control: 'select', description: 'Cor semântica da ação.' },
+    icon: { control: 'text', description: 'Glyph name in the UAI icon font.' },
+    iconTheme: { options: ['outline', 'solid'], control: 'select', description: 'UAI glyph style.' },
+    variant: { options: VARIANTS, control: 'select', description: 'Visual weight of the button.' },
+    color: { options: COLORS, control: 'select', description: 'Semantic action color.' },
     size: {
       options: SIZES,
       control: 'select',
-      description: 'Escala quadrada definida por tokens `control-height/*`.',
+      description: 'Square scale defined by `control-height/*` tokens.',
     },
-    disabled: { control: 'boolean', description: 'Desabilita a interação.' },
-    loading: { control: 'boolean', description: 'Exibe indicador de carregamento e bloqueia cliques.' },
-    type: { options: ['button', 'submit', 'reset'], control: 'select', description: 'Tipo do botão nativo.' },
+    disabled: { control: 'boolean', description: 'Disables interaction.' },
+    loading: { control: 'boolean', description: 'Shows loading indicator and blocks clicks.' },
+    type: { options: ['button', 'submit', 'reset'], control: 'select', description: 'Native button type.' },
   },
 };
 
@@ -58,58 +83,73 @@ Playground.args = {
   size: 'medium',
   disabled: false,
   loading: false,
-  'aria-label': 'Abrir assistente',
+  'aria-label': 'Open assistant',
 };
 
-export const VariantsAndColors = () => (
-  <div
-    style={{
-      display: 'grid',
-      gridTemplateColumns: `auto repeat(${COLORS.length}, max-content)`,
-      alignItems: 'center',
-      gap: 'var(--uai-spacing-md)',
-    }}
-  >
-    <span></span>
-    {COLORS.map((color) => (
-      <span key={color} style={caption}>
-        color="{color}"
-      </span>
-    ))}
-    {VARIANTS.map((variant) => (
-      <React.Fragment key={variant}>
-        <span style={caption}>variant="{variant}"</span>
-        {COLORS.map((color) => (
-          <UaiIconButton
-            key={`${variant}-${color}`}
-            icon="message-sparkle-ai"
-            variant={variant}
-            color={color}
-            aria-label={`Ação ${variant} ${color}`}
-          />
-        ))}
-      </React.Fragment>
-    ))}
-  </div>
-);
+export const VariantsAndColors = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: `auto repeat(${COLORS.length}, max-content)`,
+        alignItems: 'center',
+        gap: 'var(--uai-spacing-md)',
+      }}
+    >
+      <span></span>
+      {COLORS.map((color) => (
+        <span key={color} style={caption}>
+          color="{color}"
+        </span>
+      ))}
+      {VARIANTS.map((variant) => (
+        <React.Fragment key={variant}>
+          <span style={caption}>variant="{variant}"</span>
+          {COLORS.map((color) => (
+            <UaiIconButton
+              key={`${variant}-${color}`}
+              icon="message-sparkle-ai"
+              variant={variant}
+              color={color}
+              aria-label={`${translate(COPY, 'action', locale)} ${variant} ${color}`}
+            />
+          ))}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+};
 
-export const Sizes = () => (
-  <div style={row}>
-    {SIZES.map((size) => (
-      <UaiIconButton key={size} icon="edit" size={size} variant="outline" aria-label={`Editar (${size})`} />
-    ))}
-  </div>
-);
+export const Sizes = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={row}>
+      {SIZES.map((size) => (
+        <UaiIconButton
+          key={size}
+          icon="edit"
+          size={size}
+          variant="outline"
+          aria-label={`${translate(COPY, 'edit', locale)} (${size})`}
+        />
+      ))}
+    </div>
+  );
+};
 
-export const States = () => (
-  <div style={column}>
-    {VARIANTS.map((variant) => (
-      <div key={variant} style={row}>
-        <span style={caption}>variant="{variant}"</span>
-        <UaiIconButton icon="info" variant={variant} aria-label={`Padrão ${variant}`} />
-        <UaiIconButton icon="info" variant={variant} loading aria-label={`Carregando ${variant}`} />
-        <UaiIconButton icon="info" variant={variant} disabled aria-label={`Desabilitado ${variant}`} />
-      </div>
-    ))}
-  </div>
-);
+export const States = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={column}>
+      {VARIANTS.map((variant) => (
+        <div key={variant} style={row}>
+          <span style={caption}>variant="{variant}"</span>
+          <UaiIconButton icon="info" variant={variant} aria-label={`${translate(COPY, 'defaultState', locale)} ${variant}`} />
+          <UaiIconButton icon="info" variant={variant} loading aria-label={`${translate(COPY, 'loadingState', locale)} ${variant}`} />
+          <UaiIconButton icon="info" variant={variant} disabled aria-label={`${translate(COPY, 'disabledState', locale)} ${variant}`} />
+        </div>
+      ))}
+    </div>
+  );
+};

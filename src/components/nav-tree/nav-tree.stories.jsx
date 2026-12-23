@@ -1,6 +1,22 @@
 import React, { useEffect } from 'react';
 import DocumentationTemplate from './nav-tree.mdx';
 import { BdsNavTree, BdsNavTreeItem } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    title: 'Title',
+    shortDescription: 'Short description',
+  },
+  'pt-BR': {
+    title: 'Título',
+    shortDescription: 'Breve Descrição',
+  },
+  es: {
+    title: 'Título',
+    shortDescription: 'Descripción breve',
+  },
+};
 
 export default {
   title: 'BDS Components/[deprecated] Nav Tree',
@@ -12,6 +28,9 @@ export default {
 };
 
 export const Properties = (args) => {
+  const locale = useStorybookLocale();
+  const title = translate(COPY, 'title', locale);
+  const shortDescription = translate(COPY, 'shortDescription', locale);
   return (
     <bds-nav-tree
       isOpen={args.isOpen}
@@ -20,21 +39,21 @@ export const Properties = (args) => {
       text={args.text}
       secondary-text={args.secondaryText}
     >
-      <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-      <bds-nav-tree-item text="Título" secondary-text="Breve Descrição">
-        <bds-nav-tree-item icon="heart" text="Título" isOpen></bds-nav-tree-item>
-        <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
+      <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+      <bds-nav-tree-item text={title} secondary-text={shortDescription}>
+        <bds-nav-tree-item icon="heart" text={title} isOpen></bds-nav-tree-item>
+        <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
       </bds-nav-tree-item>
-      <bds-nav-tree-item icon="heart" text="Título" secondary-text="Breve Descrição">
-        <bds-nav-tree-item text="Título"></bds-nav-tree-item>
-        <bds-nav-tree-item icon="heart" text="Título"></bds-nav-tree-item>
-        <bds-nav-tree-item icon="heart" text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
-        <bds-nav-tree-item text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
+      <bds-nav-tree-item icon="heart" text={title} secondary-text={shortDescription}>
+        <bds-nav-tree-item text={title}></bds-nav-tree-item>
+        <bds-nav-tree-item icon="heart" text={title}></bds-nav-tree-item>
+        <bds-nav-tree-item icon="heart" text={title} secondary-text={shortDescription}></bds-nav-tree-item>
+        <bds-nav-tree-item text={title} secondary-text={shortDescription}></bds-nav-tree-item>
       </bds-nav-tree-item>
     </bds-nav-tree>
   );
 };
-Properties.args = { isOpen: true, colapse: 'single', text: 'Título',icon:"heart", secondaryText: 'Breve Descrição', active: false };
+Properties.args = { isOpen: true, colapse: 'single', text: 'Title', icon: 'heart', secondaryText: 'Short description', active: false };
 
 Properties.argTypes = {
   isOpen: {
@@ -47,7 +66,7 @@ Properties.argTypes = {
     table: {
       defaultValue: { summary: 'single' },
     },
-    description: 'Selecione a regra de comportamento de abrir e fechar as opções.',
+    description: 'Select the expand and collapse behavior rule for the options.',
     control: 'select',
     options: ['single', 'multiple'],
   },
@@ -59,19 +78,22 @@ Properties.argTypes = {
   },
   text: {
     table: {
-      defaultValue: { summary: 'Título' },
+      defaultValue: { summary: 'Title' },
     },
     control: 'text',
   },
   secondaryText: {
     table: {
-      defaultValue: { summary: 'Breve Descrição' },
+      defaultValue: { summary: 'Short description' },
     },
     control: 'text',
   },
 };
 
 export const Methods = () => {
+  const locale = useStorybookLocale();
+  const title = translate(COPY, 'title', locale);
+  const shortDescription = translate(COPY, 'shortDescription', locale);
   const btToggle = async (id) => {
     const acc = document.getElementById(id);
     await acc.toggle();
@@ -81,11 +103,11 @@ export const Methods = () => {
       <bds-button onClick={() => btToggle('nav-tree')} variant="primary" size="short">
         Toggle
       </bds-button>
-      <bds-nav-tree id="nav-tree" icon="heart" text="Título" secondary-text="Breve Descrição">
-        <bds-nav-tree-item text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
-        <bds-nav-tree-item text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
-        <bds-nav-tree-item text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
-        <bds-nav-tree-item text="Título" secondary-text="Breve Descrição"></bds-nav-tree-item>
+      <bds-nav-tree id="nav-tree" icon="heart" text={title} secondary-text={shortDescription}>
+        <bds-nav-tree-item text={title} secondary-text={shortDescription}></bds-nav-tree-item>
+        <bds-nav-tree-item text={title} secondary-text={shortDescription}></bds-nav-tree-item>
+        <bds-nav-tree-item text={title} secondary-text={shortDescription}></bds-nav-tree-item>
+        <bds-nav-tree-item text={title} secondary-text={shortDescription}></bds-nav-tree-item>
       </bds-nav-tree>
     </bds-grid>
   );

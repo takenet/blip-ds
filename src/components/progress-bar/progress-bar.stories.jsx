@@ -21,7 +21,7 @@ Properties.args = {
   color: 'default',
   percent: 16,
   size: 'default',
-  text: 'Texto para aplicar no componente',
+  text: 'Text to display in the component',
 };
 
 Properties.argTypes = {
@@ -34,7 +34,7 @@ Properties.argTypes = {
   },
   percent: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'number',
   },
@@ -47,7 +47,7 @@ Properties.argTypes = {
   },
   text: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     control: 'text',
   },

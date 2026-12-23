@@ -1,6 +1,133 @@
 import React, { useState } from 'react';
 import { UaiButton, UaiTextarea, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-textarea.mdx';
+
+const COPY = {
+  en: {
+    default: 'Default',
+    writeHere: 'Write here',
+    helperMessage: 'Helper message',
+    filled: 'Filled',
+    orderDetails: 'Order details',
+    error: 'Error',
+    incompleteContent: 'Incomplete content',
+    reviewContent: 'Review the entered content.',
+    success: 'Success',
+    confirmedInfo: 'Confirmed information',
+    contentConfirmed: 'Content confirmed.',
+    disabled: 'Disabled',
+    unavailableContent: 'Unavailable content',
+    readonly: 'Read-only',
+    referenceContent: 'Reference content',
+    sharedSizes: 'Shared sizes',
+    short: 'Short',
+    medium: 'Medium',
+    fluidHeight: 'Fluid height with three initial rows',
+    description: 'Description',
+    limitedHeight: 'Limited height and internal scrolling',
+    observations: 'Observations',
+    manualResize: 'Manual resizing',
+    notes: 'Notes',
+    requiredDescription: 'Enter the description.',
+    describeDetails: 'Describe the required details.',
+    submit: 'Submit',
+    reset: 'Reset',
+    submittedPrefix: 'Submitted:',
+    nothingSubmitted: 'Nothing submitted yet.',
+    message: 'Message',
+    writeAndEnter: 'Write and press Enter',
+    noEventsYet: 'No events yet.',
+    comment: 'Comment',
+    commentPlaceholder: 'Tell us what you thought of the service',
+    commentHelper: 'Your comment helps us improve the service.',
+    requiredComment: 'Write a comment.',
+    sendComment: 'Send comment',
+    commentSent: 'Comment sent.',
+  },
+  'pt-BR': {
+    default: 'Padrão',
+    writeHere: 'Escreva aqui',
+    helperMessage: 'Mensagem de ajuda',
+    filled: 'Preenchido',
+    orderDetails: 'Detalhes do pedido',
+    error: 'Erro',
+    incompleteContent: 'Conteúdo incompleto',
+    reviewContent: 'Revise o conteúdo informado.',
+    success: 'Sucesso',
+    confirmedInfo: 'Informações confirmadas',
+    contentConfirmed: 'Conteúdo confirmado.',
+    disabled: 'Desabilitado',
+    unavailableContent: 'Conteúdo indisponível',
+    readonly: 'Somente leitura',
+    referenceContent: 'Conteúdo para consulta',
+    sharedSizes: 'Tamanhos compartilhados',
+    short: 'Curto',
+    medium: 'Médio',
+    fluidHeight: 'Altura fluida com três linhas iniciais',
+    description: 'Descrição',
+    limitedHeight: 'Altura limitada e rolagem interna',
+    observations: 'Observações',
+    manualResize: 'Redimensionamento manual',
+    notes: 'Anotações',
+    requiredDescription: 'Informe a descrição.',
+    describeDetails: 'Descreva os detalhes necessários.',
+    submit: 'Enviar',
+    reset: 'Restaurar',
+    submittedPrefix: 'Enviado:',
+    nothingSubmitted: 'Nada enviado ainda.',
+    message: 'Mensagem',
+    writeAndEnter: 'Escreva e pressione Enter',
+    noEventsYet: 'Nenhum evento ainda.',
+    comment: 'Comentário',
+    commentPlaceholder: 'Conte o que achou do atendimento',
+    commentHelper: 'Seu comentário ajuda a melhorar o atendimento.',
+    requiredComment: 'Escreva um comentário.',
+    sendComment: 'Enviar comentário',
+    commentSent: 'Comentário enviado.',
+  },
+  es: {
+    default: 'Predeterminado',
+    writeHere: 'Escribe aquí',
+    helperMessage: 'Mensaje de ayuda',
+    filled: 'Completado',
+    orderDetails: 'Detalles del pedido',
+    error: 'Error',
+    incompleteContent: 'Contenido incompleto',
+    reviewContent: 'Revisa el contenido ingresado.',
+    success: 'Éxito',
+    confirmedInfo: 'Información confirmada',
+    contentConfirmed: 'Contenido confirmado.',
+    disabled: 'Deshabilitado',
+    unavailableContent: 'Contenido no disponible',
+    readonly: 'Solo lectura',
+    referenceContent: 'Contenido de consulta',
+    sharedSizes: 'Tamaños compartidos',
+    short: 'Corto',
+    medium: 'Mediano',
+    fluidHeight: 'Altura fluida con tres filas iniciales',
+    description: 'Descripción',
+    limitedHeight: 'Altura limitada y desplazamiento interno',
+    observations: 'Observaciones',
+    manualResize: 'Redimensionamiento manual',
+    notes: 'Notas',
+    requiredDescription: 'Ingresa la descripción.',
+    describeDetails: 'Describe los detalles necesarios.',
+    submit: 'Enviar',
+    reset: 'Restablecer',
+    submittedPrefix: 'Enviado:',
+    nothingSubmitted: 'Nada enviado aún.',
+    message: 'Mensaje',
+    writeAndEnter: 'Escribe y presiona Enter',
+    noEventsYet: 'Ningún evento aún.',
+    comment: 'Comentario',
+    commentPlaceholder: 'Cuéntanos qué te pareció la atención',
+    commentHelper: 'Tu comentario ayuda a mejorar la atención.',
+    requiredComment: 'Escribe un comentario.',
+    sendComment: 'Enviar comentario',
+    commentSent: 'Comentario enviado.',
+  },
+};
 
 export default {
   id: 'uai-components-textarea',
@@ -42,11 +169,11 @@ const caption = {
 export const Playground = (args) => <UaiTextarea {...args} />;
 
 Playground.args = {
-  label: 'Descrição',
-  placeholder: 'Escreva aqui',
-  helperMessage: 'Inclua os detalhes importantes.',
-  errorMessage: 'Revise o conteúdo informado.',
-  successMessage: 'Conteúdo confirmado.',
+  label: 'Description',
+  placeholder: 'Write here',
+  helperMessage: 'Include the important details.',
+  errorMessage: 'Review the entered content.',
+  successMessage: 'Content confirmed.',
   size: 'medium',
   autoResize: true,
   resizable: false,
@@ -60,64 +187,74 @@ Playground.args = {
 };
 
 Playground.argTypes = {
-  label: { description: 'Rótulo acima do campo.', control: 'text' },
-  placeholder: { description: 'Exemplo do texto esperado. Não substitui o rótulo.', control: 'text' },
-  helperMessage: { description: 'Mensagem de ajuda abaixo do campo.', control: 'text' },
-  errorMessage: { description: 'Mensagem exibida com `danger`.', control: 'text' },
-  successMessage: { description: 'Mensagem exibida com `success`.', control: 'text' },
+  label: { description: 'Label above the field.', control: 'text' },
+  placeholder: { description: 'Example of expected text. Does not replace the label.', control: 'text' },
+  helperMessage: { description: 'Helper message below the field.', control: 'text' },
+  errorMessage: { description: 'Message shown when `danger` is active.', control: 'text' },
+  successMessage: { description: 'Message shown when `success` is active.', control: 'text' },
   size: {
-    description: 'Altura mínima do controle; short inicia com uma linha e medium com três.',
+    description: 'Minimum height of the control; short starts with one row and medium with three.',
     options: ['short', 'medium'],
     control: { type: 'select' },
   },
-  rows: { description: 'Quantidade inicial de linhas; quando definida, prevalece sobre o default de size.', control: 'number' },
-  autoResize: { description: 'Aumenta a altura conforme o conteúdo.', control: 'boolean' },
-  resizable: { description: 'Permite redimensionar quando `autoResize` é false.', control: 'boolean' },
-  minHeight: { description: 'Altura mínima opcional, em pixels.', control: 'number' },
-  maxHeight: { description: 'Altura máxima opcional, em pixels.', control: 'number' },
-  danger: { description: 'Estado de erro. Tem prioridade sobre `success`.', control: 'boolean' },
-  success: { description: 'Estado de sucesso.', control: 'boolean' },
-  disabled: { description: 'Desabilita o campo e o remove do formulário.', control: 'boolean' },
-  readonly: { description: 'Permite selecionar e copiar, sem editar.', control: 'boolean' },
-  required: { description: 'Bloqueia o envio do formulário com o campo vazio.', control: 'boolean' },
-  counterLength: { description: 'Mostra a quantidade de caracteres e o `maxlength`.', control: 'boolean' },
-  maxlength: { description: 'Quantidade máxima de caracteres.', control: 'number' },
+  rows: { description: 'Initial number of rows; when set, overrides the default for size.', control: 'number' },
+  autoResize: { description: 'Grows the height automatically as content increases.', control: 'boolean' },
+  resizable: { description: 'Allows manual resizing when `autoResize` is false.', control: 'boolean' },
+  minHeight: { description: 'Optional minimum height, in pixels.', control: 'number' },
+  maxHeight: { description: 'Optional maximum height, in pixels.', control: 'number' },
+  danger: { description: 'Error state. Takes priority over `success`.', control: 'boolean' },
+  success: { description: 'Success state.', control: 'boolean' },
+  disabled: { description: 'Disables the field and removes it from form submission.', control: 'boolean' },
+  readonly: { description: 'Allows selecting and copying without editing.', control: 'boolean' },
+  required: { description: 'Blocks form submission when the field is empty.', control: 'boolean' },
+  counterLength: { description: 'Displays character count and `maxlength`.', control: 'boolean' },
+  maxlength: { description: 'Maximum number of characters.', control: 'number' },
 };
 
-export const States = () => (
-  <div style={grid}>
-    <UaiTextarea label="Padrão" placeholder="Escreva aqui" helperMessage="Mensagem de ajuda" />
-    <UaiTextarea label="Preenchido" value="Detalhes do pedido" helperMessage="Mensagem de ajuda" />
-    <UaiTextarea label="Erro" value="Conteúdo incompleto" danger errorMessage="Revise o conteúdo informado." />
-    <UaiTextarea label="Sucesso" value="Informações confirmadas" success successMessage="Conteúdo confirmado." />
-    <UaiTextarea label="Desabilitado" value="Conteúdo indisponível" disabled helperMessage="Mensagem de ajuda" />
-    <UaiTextarea label="Somente leitura" value="Conteúdo para consulta" readonly helperMessage="Mensagem de ajuda" />
-  </div>
-);
+export const States = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  return (
+    <div style={grid}>
+      <UaiTextarea label={t('default')} placeholder={t('writeHere')} helperMessage={t('helperMessage')} />
+      <UaiTextarea label={t('filled')} value={t('orderDetails')} helperMessage={t('helperMessage')} />
+      <UaiTextarea label={t('error')} value={t('incompleteContent')} danger errorMessage={t('reviewContent')} />
+      <UaiTextarea label={t('success')} value={t('confirmedInfo')} success successMessage={t('contentConfirmed')} />
+      <UaiTextarea label={t('disabled')} value={t('unavailableContent')} disabled helperMessage={t('helperMessage')} />
+      <UaiTextarea label={t('readonly')} value={t('referenceContent')} readonly helperMessage={t('helperMessage')} />
+    </div>
+  );
+};
 
-export const Heights = () => (
-  <div style={column}>
-    <div>
-      <div style={caption}>Tamanhos compartilhados</div>
-      <UaiTextarea label="Curto" size="short" />
-      <UaiTextarea label="Médio" size="medium" />
+export const Heights = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  return (
+    <div style={column}>
+      <div>
+        <div style={caption}>{t('sharedSizes')}</div>
+        <UaiTextarea label={t('short')} size="short" />
+        <UaiTextarea label={t('medium')} size="medium" />
+      </div>
+      <div>
+        <div style={caption}>{t('fluidHeight')}</div>
+        <UaiTextarea label={t('description')} rows={3} />
+      </div>
+      <div>
+        <div style={caption}>{t('limitedHeight')}</div>
+        <UaiTextarea label={t('observations')} rows={3} maxHeight={160} />
+      </div>
+      <div>
+        <div style={caption}>{t('manualResize')}</div>
+        <UaiTextarea label={t('notes')} autoResize={false} resizable />
+      </div>
     </div>
-    <div>
-      <div style={caption}>Altura fluida com três linhas iniciais</div>
-      <UaiTextarea label="Descrição" rows={3} />
-    </div>
-    <div>
-      <div style={caption}>Altura limitada e rolagem interna</div>
-      <UaiTextarea label="Observações" rows={3} maxHeight={160} />
-    </div>
-    <div>
-      <div style={caption}>Redimensionamento manual</div>
-      <UaiTextarea label="Anotações" autoResize={false} resizable />
-    </div>
-  </div>
-);
+  );
+};
 
 export const Form = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
   const [sent, setSent] = useState(null);
   return (
     <form
@@ -128,26 +265,28 @@ export const Form = () => {
       }}
     >
       <UaiTextarea
-        label="Descrição"
+        label={t('description')}
         name="description"
         rows={3}
         required
-        requiredErrorMessage="Informe a descrição."
-        helperMessage="Descreva os detalhes necessários."
+        requiredErrorMessage={t('requiredDescription')}
+        helperMessage={t('describeDetails')}
       />
-      <UaiTextarea label="Observações" inputName="notes" rows={2} />
+      <UaiTextarea label={t('observations')} inputName="notes" rows={2} />
       <div style={{ display: 'flex', gap: 'var(--uai-spacing-xs)' }}>
-        <UaiButton type="submit">Enviar</UaiButton>
+        <UaiButton type="submit">{t('submit')}</UaiButton>
         <UaiButton type="reset" variant="outline" color="content">
-          Restaurar
+          {t('reset')}
         </UaiButton>
       </div>
-      <div style={caption}>{sent ? `Enviado: ${sent}` : 'Nada enviado ainda.'}</div>
+      <div style={caption}>{sent ? `${t('submittedPrefix')} ${sent}` : t('nothingSubmitted')}</div>
     </form>
   );
 };
 
 export const Events = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
   const [log, setLog] = useState([]);
   const add = (name) => (event) =>
     setLog((items) =>
@@ -159,15 +298,15 @@ export const Events = () => {
   return (
     <div style={column}>
       <UaiTextarea
-        label="Mensagem"
-        placeholder="Escreva e pressione Enter"
+        label={t('message')}
+        placeholder={t('writeAndEnter')}
         onUaiChange={add('uaiChange')}
         onUaiFocus={add('uaiFocus')}
         onUaiOnBlur={add('uaiOnBlur')}
         onUaiSubmit={add('uaiSubmit')}
       />
       <div style={caption}>
-        {log.length ? log.map((item, index) => <div key={index}>{item}</div>) : 'Nenhum evento ainda.'}
+        {log.length ? log.map((item, index) => <div key={index}>{item}</div>) : t('noEventsYet')}
       </div>
     </div>
   );
@@ -190,28 +329,30 @@ export function FeedbackForm() {
     <UaiThemeProvider theme="light">
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)' }}>
         <UaiTextarea
-          label="Comentário"
+          label="Comment"
           name="comment"
-          placeholder="Conte o que achou do atendimento"
-          helperMessage="Seu comentário ajuda a melhorar o atendimento."
+          placeholder="Tell us what you thought of the service"
+          helperMessage="Your comment helps us improve the service."
           value={comment}
           maxlength={280}
           counterLength
           required
-          requiredErrorMessage="Escreva um comentário."
+          requiredErrorMessage="Write a comment."
           onUaiChange={(event) => setComment(event.detail.value)}
         />
-        <UaiButton type="submit">Enviar comentário</UaiButton>
-        {sent && <span>Comentário enviado.</span>}
+        <UaiButton type="submit">Send comment</UaiButton>
+        {sent && <span>Comment sent.</span>}
       </form>
     </UaiThemeProvider>
   );
 }`;
 
 /**
- * Exemplo completo em React: texto controlado com contador e validação nativa dentro de um formulário.
+ * Complete React example: controlled text area with counter and native validation inside a form.
  */
 export const Usage = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
   const [comment, setComment] = useState('');
   const [sent, setSent] = useState(false);
 
@@ -223,19 +364,19 @@ export const Usage = () => {
   return (
     <form onSubmit={handleSubmit} style={column}>
       <UaiTextarea
-        label="Comentário"
+        label={t('comment')}
         name="comment"
-        placeholder="Conte o que achou do atendimento"
-        helperMessage="Seu comentário ajuda a melhorar o atendimento."
+        placeholder={t('commentPlaceholder')}
+        helperMessage={t('commentHelper')}
         value={comment}
         maxlength={280}
         counterLength
         required
-        requiredErrorMessage="Escreva um comentário."
+        requiredErrorMessage={t('requiredComment')}
         onUaiChange={(event) => setComment(event.detail.value)}
       />
-      <UaiButton type="submit">Enviar comentário</UaiButton>
-      {sent && <span style={caption}>Comentário enviado.</span>}
+      <UaiButton type="submit">{t('sendComment')}</UaiButton>
+      {sent && <span style={caption}>{t('commentSent')}</span>}
     </form>
   );
 };

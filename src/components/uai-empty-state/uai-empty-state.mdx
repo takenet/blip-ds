@@ -1,9 +1,24 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as EmptyStateStories from './uai-empty-state.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Empty State
+
+<Localized locale="en">
+
+## Overview
+
+Empty or error state for a page, panel, card, or list: a decorative icon, a heading, a short description, and optional actions. Use when a region has nothing to display or failed to load. For loading states, use a skeleton; for transient feedback, use a toast.
+
+New component with no `bds-*` equivalent. Composes `uai-icon` and `uai-typo` and accepts `uai-button` in the `actions` slot.
+
+In React, import `UaiEmptyState` and `UaiThemeProvider` from `blip-ds-react/dist/components`. Declare the theme at the root and load the **Figtree** font and the UAI icons CSS (`blip-tokens/uai-icons/css`) once in the application.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
@@ -12,6 +27,20 @@ Estado vazio ou de erro de uma página, painel, cartão ou lista: um ícone deco
 Componente novo, sem `bds-*` equivalente. Monta `uai-icon` e `uai-typo` e recebe `uai-button` no slot `actions`.
 
 No React, importe `UaiEmptyState` e `UaiThemeProvider` de `blip-ds-react/dist/components`. Declare o tema na raiz e carregue a fonte **Figtree** e o CSS dos ícones UAI (`blip-tokens/uai-icons/css`) uma vez na aplicação.
+
+</Localized>
+
+<Localized locale="es">
+
+## Visión general
+
+Estado vacío o de error para una página, panel, tarjeta o lista: un ícono decorativo, un título, una descripción breve y acciones opcionales. Úsalo cuando una región no tiene nada que mostrar o falló al cargar. Para estados de carga, usa un skeleton; para retroalimentación pasajera, usa un toast.
+
+Componente nuevo, sin equivalente `bds-*`. Compone `uai-icon` y `uai-typo` y recibe `uai-button` en el slot `actions`.
+
+En React, importa `UaiEmptyState` y `UaiThemeProvider` de `blip-ds-react/dist/components`. Declara el tema en la raíz y carga la fuente **Figtree** y el CSS de los íconos UAI (`blip-tokens/uai-icons/css`) una vez en la aplicación.
+
+</Localized>
 
 ```jsx
 import { UaiButton, UaiEmptyState, UaiThemeProvider } from 'blip-ds-react/dist/components';
@@ -31,23 +60,97 @@ import 'blip-tokens/uai-icons/css';
 <Canvas of={EmptyStateStories.Playground} />
 <Controls of={EmptyStateStories.Playground} />
 
+<Localized locale="en">
+
+## Variants and tones
+
+`variant` defines density: `page` (default) for a full page or panel, `inline` for a narrow column, card, or side list. `tone="error"` colors the icon with `feedback-error` over `feedback-error-subtle` and announces the state. Width is fluid (100% of the container).
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Variantes e tons
 
 `variant` define a densidade: `page` (padrão) para uma página ou painel, `inline` para uma coluna estreita, um cartão ou uma lista lateral. `tone="error"` pinta o ícone com `feedback-error` sobre `feedback-error-subtle` e anuncia o estado. A largura é fluida (100% do contêiner).
 
+</Localized>
+
+<Localized locale="es">
+
+## Variantes y tonos
+
+`variant` define la densidad: `page` (predeterminado) para una página o panel, `inline` para una columna estrecha, una tarjeta o una lista lateral. `tone="error"` colorea el ícono con `feedback-error` sobre `feedback-error-subtle` y anuncia el estado. El ancho es fluido (100% del contenedor).
+
+</Localized>
+
 <Canvas of={EmptyStateStories.Variants} />
+
+<Localized locale="en">
+
+## On a page
+
+In a main panel, use `variant="page"` inside a `uai-paper`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Em uma página
 
 Num painel principal, use `variant="page"` dentro de um `uai-paper`.
 
+</Localized>
+
+<Localized locale="es">
+
+## En una página
+
+En un panel principal, usa `variant="page"` dentro de un `uai-paper`.
+
+</Localized>
+
 <Canvas of={EmptyStateStories.InsidePaper} />
+
+<Localized locale="en">
+
+## Error with action
+
+In a side list that failed to load, use `variant="inline" tone="error"` with a text action to retry. The heading states what failed, rather than relying on color alone.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Erro com ação
 
 Numa lista lateral que falhou, use `variant="inline" tone="error"` e uma ação de texto para tentar de novo. O título diz o que falhou, não só a cor.
 
+</Localized>
+
+<Localized locale="es">
+
+## Error con acción
+
+En una lista lateral que falló al cargar, usa `variant="inline" tone="error"` y una acción de texto para reintentar. El título indica qué falló, no solo el color.
+
+</Localized>
+
 <Canvas of={EmptyStateStories.InlineError} />
+
+<Localized locale="en">
+
+## Icon
+
+`icon` accepts a UAI icon name and is always decorative. Without `icon`, the neutral tone uses `message-ballon` and the error tone uses `error`.
+
+## Rich description
+
+The `description` prop accepts plain text. For text with links, use the default slot: when populated, it replaces the prop.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Ícone
 
@@ -57,13 +160,65 @@ Numa lista lateral que falhou, use `variant="inline" tone="error"` e uma ação 
 
 A prop `description` aceita texto simples. Para texto com link, use o slot padrão: quando preenchido, ele substitui a prop.
 
+</Localized>
+
+<Localized locale="es">
+
+## Ícono
+
+`icon` recibe un nombre de ícono UAI y es siempre decorativo. Sin `icon`, el tono neutro usa `message-ballon` y el tono de error usa `error`.
+
+## Descripción enriquecida
+
+La prop `description` acepta texto simple. Para texto con enlaces, usa el slot predeterminado: cuando tiene contenido, reemplaza a la prop.
+
+</Localized>
+
 <Canvas of={EmptyStateStories.RichDescription} />
+
+<Localized locale="en">
+
+## Actions
+
+The `actions` slot accepts one or two `uai-button` elements: `variant="outline" size="short"` in `page`, `variant="text" size="short"` in `inline`. When empty, it takes up no space. The component does not emit events: listen to `onUaiClick` on the buttons.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Ações
 
 O slot `actions` recebe um ou dois `uai-button`: `variant="outline" size="short"` em `page`, `variant="text" size="short"` em `inline`. Vazio, ele não ocupa espaço. O componente não emite eventos: ouça `onUaiClick` nos botões.
 
+</Localized>
+
+<Localized locale="es">
+
+## Acciones
+
+El slot `actions` recibe uno o dos `uai-button`: `variant="outline" size="short"` en `page`, `variant="text" size="short"` en `inline`. Cuando está vacío, no ocupa espacio. El componente no emite eventos: escucha `onUaiClick` en los botones.
+
+</Localized>
+
 <Canvas of={EmptyStateStories.TwoActions} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- The heading is semantic: `headingTag` chooses the element (`h1` to `h6` or `p`, default `h2`) based on page hierarchy, not visual size. Visual styling is always `title-sm` semibold.
+- The icon is decorative (`aria-hidden="true"`).
+- `tone="error"` sets `role="alert"` on the host so failures are announced once when rendered. The neutral tone has no ARIA role.
+- The host does not receive focus: Tab moves directly to the first action. After retrying, move focus to the loaded content or new state.
+- All copy is consumer-provided; there is no default localized text.
+
+Tokens: `surface-muted`, `content-primary`, `content-secondary`, `feedback-error`, `feedback-error-subtle`, `title-sm`, `body-base`, `font-family-sans`, `font-weight-semibold`, `sizing-2xl`, `sizing-xl`, `sizing-lg`, `sizing-md`, `spacing-2xl`, `spacing-lg`, `spacing-md`, `spacing-xs`, `radius-full`, and `width-dialog`.
+
+[Component in UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4752-29).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Acessibilidade
 
@@ -76,3 +231,21 @@ O slot `actions` recebe um ou dois `uai-button`: `variant="outline" size="short"
 Tokens: `surface-muted`, `content-primary`, `content-secondary`, `feedback-error`, `feedback-error-subtle`, `title-sm`, `body-base`, `font-family-sans`, `font-weight-semibold`, `sizing-2xl`, `sizing-xl`, `sizing-lg`, `sizing-md`, `spacing-2xl`, `spacing-lg`, `spacing-md`, `spacing-xs`, `radius-full` e `width-dialog`.
 
 [Componente no UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4752-29).
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- El título es semántico: `headingTag` elige el elemento (`h1` a `h6` o `p`, predeterminado `h2`) según la jerarquía de la página, no por el tamaño visual. El aspecto es siempre `title-sm` semibold.
+- El ícono es decorativo (`aria-hidden="true"`).
+- `tone="error"` aplica `role="alert"` en el host para anunciar el fallo una vez al aparecer. El tono neutro no tiene rol ARIA.
+- El host no recibe foco: Tab va directamente a la primera acción. Después de reintentar, mueve el foco al contenido cargado o al nuevo estado.
+- Los textos los proporciona el consumidor; no hay texto predeterminado por idioma.
+
+Tokens: `surface-muted`, `content-primary`, `content-secondary`, `feedback-error`, `feedback-error-subtle`, `title-sm`, `body-base`, `font-family-sans`, `font-weight-semibold`, `sizing-2xl`, `sizing-xl`, `sizing-lg`, `sizing-md`, `spacing-2xl`, `spacing-lg`, `spacing-md`, `spacing-xs`, `radius-full` y `width-dialog`.
+
+[Componente en UAI Core](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=4752-29).
+
+</Localized>

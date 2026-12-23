@@ -1,18 +1,61 @@
 import React from 'react';
 import { UaiLineChart, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-line-chart.mdx';
 
+const COPY = {
+  en: {
+    invested: 'Amount invested',
+    conversations: 'Conversations started',
+    revenue: 'Revenue',
+    today: 'Today',
+    attributedRevenue: 'Attributed revenue',
+    operationalCost: 'Operational cost',
+    week1: 'Wk 1',
+    week2: 'Wk 2',
+    week3: 'Wk 3',
+    week4: 'Wk 4',
+    weeklyResult: 'Weekly result',
+  },
+  'pt-BR': {
+    invested: 'Valor investido',
+    conversations: 'Conversas iniciadas',
+    revenue: 'Receita',
+    today: 'Hoje',
+    attributedRevenue: 'Receita atribuída',
+    operationalCost: 'Custo operacional',
+    week1: 'Sem 1',
+    week2: 'Sem 2',
+    week3: 'Sem 3',
+    week4: 'Sem 4',
+    weeklyResult: 'Resultado semanal',
+  },
+  es: {
+    invested: 'Monto invertido',
+    conversations: 'Conversaciones iniciadas',
+    revenue: 'Ingresos',
+    today: 'Hoy',
+    attributedRevenue: 'Ingresos atribuidos',
+    operationalCost: 'Costo operativo',
+    week1: 'Sem 1',
+    week2: 'Sem 2',
+    week3: 'Sem 3',
+    week4: 'Sem 4',
+    weeklyResult: 'Resultado semanal',
+  },
+};
+
 const SERIES = [
-  { key: 'invested', label: 'Valor investido' },
-  { key: 'conversations', label: 'Conversas iniciadas' },
-  { key: 'revenue', label: 'Receita' },
+  { key: 'invested', label: 'Amount invested' },
+  { key: 'conversations', label: 'Conversations started' },
+  { key: 'revenue', label: 'Revenue' },
 ];
 
 const DATA = [
   { key: '20/07', invested: 90000, conversations: 140000, revenue: 210000 },
   { key: '01/08', invested: 120000, conversations: 185000, revenue: 260000 },
   { key: '10/08', invested: 150000, conversations: 240000, revenue: 310000 },
-  { key: 'Hoje', invested: 170000, conversations: 280000, revenue: 350000 },
+  { key: 'Today', invested: 170000, conversations: 280000, revenue: 350000 },
 ];
 
 export default {
@@ -47,35 +90,51 @@ export const Playground = (args) => (
 Playground.args = {
   series: SERIES,
   data: DATA,
-  tooltipTitle: 'Evolução',
+  tooltipTitle: 'Evolution',
   format: 'number',
-  currency: 'BRL',
-  language: 'pt_BR',
+  currency: 'USD',
+  language: 'en_US',
   showLegend: true,
 };
 
-export const CurrencyEvolution = () => (
-  <div style={{ maxWidth: 'var(--uai-width-content)' }}>
-    <UaiLineChart
-      series={[
-        { key: 'revenue', label: 'Receita atribuída', color: 'ai-start' },
-        { key: 'cost', label: 'Custo operacional', color: 'ai-middle' },
-      ]}
-      data={[
-        { label: 'Sem 1', revenue: 45000, cost: 12000 },
-        { label: 'Sem 2', revenue: 62000, cost: 15000 },
-        { label: 'Sem 3', revenue: 78000, cost: 16500 },
-        { label: 'Sem 4', revenue: 96000, cost: 18000 },
-      ]}
-      tooltipTitle="Resultado semanal"
-      format="currency"
-      currency="BRL"
-    />
-  </div>
-);
+export const CurrencyEvolution = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const currency = locale === 'pt-BR' ? 'BRL' : 'USD';
+  const language = locale === 'pt-BR' ? 'pt_BR' : locale === 'es' ? 'es_ES' : 'en_US';
+  return (
+    <div style={{ maxWidth: 'var(--uai-width-content)' }}>
+      <UaiLineChart
+        series={[
+          { key: 'revenue', label: t('attributedRevenue'), color: 'ai-start' },
+          { key: 'cost', label: t('operationalCost'), color: 'ai-middle' },
+        ]}
+        data={[
+          { label: t('week1'), revenue: 45000, cost: 12000 },
+          { label: t('week2'), revenue: 62000, cost: 15000 },
+          { label: t('week3'), revenue: 78000, cost: 16500 },
+          { label: t('week4'), revenue: 96000, cost: 18000 },
+        ]}
+        tooltipTitle={t('weeklyResult')}
+        format="currency"
+        currency={currency}
+        language={language}
+      />
+    </div>
+  );
+};
 
-export const EmptyState = () => (
-  <div style={{ maxWidth: 'var(--uai-width-content)' }}>
-    <UaiLineChart series={SERIES} data={[]} />
-  </div>
-);
+export const EmptyState = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const series = [
+    { key: 'invested', label: t('invested') },
+    { key: 'conversations', label: t('conversations') },
+    { key: 'revenue', label: t('revenue') },
+  ];
+  return (
+    <div style={{ maxWidth: 'var(--uai-width-content)' }}>
+      <UaiLineChart series={series} data={[]} />
+    </div>
+  );
+};

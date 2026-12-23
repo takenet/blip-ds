@@ -1,10 +1,31 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta id="uai-foundation-modelo-de-documentação" title="Guidelines/Modelo de documentação" />
 
-# Modelo de documentação de componente
+<Localized locale="en">
+
+<h1 id="modelo-de-documentação-de-componente">Component documentation template</h1>
+
+Copy the structure below into each `uai-*` component's `.mdx` file and replace `Componente` with the component name. Keep the section order and headings. Remove the bracketed instructions.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h1 id="modelo-de-documentação-de-componente">Modelo de documentação de componente</h1>
 
 Copie a estrutura abaixo para o `.mdx` de cada `uai-*` e troque `Componente` pelo nome do componente. Mantenha a ordem e os títulos das seções. Apague as instruções entre colchetes.
+
+</Localized>
+
+<Localized locale="es">
+
+<h1 id="modelo-de-documentação-de-componente">Plantilla de documentación de componente</h1>
+
+Copia la estructura siguiente en el archivo `.mdx` de cada `uai-*` y reemplaza `Componente` por el nombre del componente. Mantén el orden y los títulos de las secciones. Borra las instrucciones entre corchetes.
+
+</Localized>
 
 ````mdx
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
@@ -53,7 +74,23 @@ import * as UaiComponenteStories from './uai-componente.stories';
 [Link do component set no Figma UAI Core.]
 ````
 
-## Regras do modelo
+<Localized locale="en">
+
+<h2 id="regras-do-modelo">Template rules</h2>
+
+- **Overview:** opens with what it is, when to use it, and when not to use it.
+- **Playground:** a `Playground` story with documented `args` and `argTypes`.
+- **States:** covers every Figma state the component supports.
+- **Behavior:** each line cites the test that covers it.
+- **Accessibility:** never empty, even for simple components.
+- **Migration:** derived from the `bds-*` baseline and migration manifest.
+- **JSDoc:** every public prop, event, method, slot, and part has JSDoc in the **what it is · Use · Pair · Avoid** format.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+<h2 id="regras-do-modelo">Regras do modelo</h2>
 
 - **Visão geral:** abre com o que é, quando usar e quando não usar.
 - **Playground:** um story `Playground` com `args` e `argTypes` descritos.
@@ -62,3 +99,19 @@ import * as UaiComponenteStories from './uai-componente.stories';
 - **Acessibilidade:** nunca vazia, nem para componentes simples.
 - **Migração:** vem da linha de base do `bds-*` e do manifesto de migração.
 - **JSDoc:** cada prop, evento, método, slot e part público tem JSDoc no formato **o que é · Use · Pair · Avoid**.
+
+</Localized>
+
+<Localized locale="es">
+
+<h2 id="regras-do-modelo">Reglas de la plantilla</h2>
+
+- **Resumen:** abre con qué es, cuándo usarlo y cuándo no usarlo.
+- **Playground:** una historia `Playground` con `args` y `argTypes` documentados.
+- **Estados:** cubre todos los estados de Figma que tiene el componente.
+- **Comportamiento:** cada línea cita la prueba que lo cubre.
+- **Accesibilidad:** nunca vacía, ni siquiera en componentes simples.
+- **Migración:** proviene de la línea base de `bds-*` y del manifiesto de migración.
+- **JSDoc:** cada prop, evento, método, slot y part públicos tiene JSDoc en el formato **qué es · Use · Pair · Avoid**.
+
+</Localized>

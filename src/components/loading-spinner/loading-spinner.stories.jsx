@@ -30,14 +30,14 @@ Properties.args = {
 Properties.argTypes = {
   color: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
     options: ['light', 'main'],
     control: 'select',
   },
   size: {
     table: {
-      defaultValue: { summary: 'vazio' },
+      defaultValue: { summary: 'empty' },
     },
    
     options: ["extra-small", "small", "standard"],

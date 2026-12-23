@@ -1,15 +1,40 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as UaiBadgeStories from './uai-badge.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Badge
+
+<Localized locale="en">
+
+Passive indicator for status, icon, or count. Use alongside content that explains its meaning; to trigger an action, use a button rather than a badge.
+
+## Overview
+
+In React, import `UaiBadge` and `UaiThemeProvider` from `blip-ds-react/dist/components`. Declare the theme at the root and load the **Figtree** font and the UAI icons CSS (`blip-tokens/uai-icons/css`) once in the application.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 Indicador passivo de status, ícone ou contagem. Use junto de conteúdo que explique seu significado; para disparar uma ação, use um botão, não um badge.
 
 ## Visão geral
 
 No React, importe `UaiBadge` e `UaiThemeProvider` de `blip-ds-react/dist/components`. Declare o tema na raiz e carregue a fonte **Figtree** e o CSS dos ícones UAI (`blip-tokens/uai-icons/css`) uma vez na aplicação.
+
+</Localized>
+
+<Localized locale="es">
+
+Indicador pasivo de estado, ícono o conteo. Úsalo junto a contenido que explique su significado; para disparar una acción, usa un botón, no un badge.
+
+## Visión general
+
+En React, importa `UaiBadge` y `UaiThemeProvider` de `blip-ds-react/dist/components`. Declara el tema en la raíz y carga la fuente **Figtree** y el CSS de los íconos UAI (`blip-tokens/uai-icons/css`) una vez en la aplicación.
+
+</Localized>
 
 ```jsx
 import { UaiBadge, UaiThemeProvider } from 'blip-ds-react/dist/components';
@@ -20,13 +45,49 @@ import 'blip-tokens/uai-icons/css';
 </UaiThemeProvider>
 ```
 
+<Localized locale="en">
+
+As a custom element, use the `uai-badge` tag inside `uai-theme-provider`; compound attributes use kebab-case:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Como custom element, use a tag `uai-badge` dentro de `uai-theme-provider`; atributos compostos usam kebab-case:
+
+</Localized>
+
+<Localized locale="es">
+
+Como custom element, usa la etiqueta `uai-badge` dentro de `uai-theme-provider`; los atributos compuestos usan kebab-case:
+
+</Localized>
 
 ```html
 <uai-theme-provider theme="light">
   <uai-badge number="12" aria-label="12 tarefas pendentes"></uai-badge>
 </uai-theme-provider>
 ```
+
+<Localized locale="en">
+
+### API
+
+The six inherited props keep their names, types, and defaults. `ariaLabel` is an additive extension; there are no public events, methods, slots, or parts.
+
+| React Prop | HTML Attribute | Type / documented values | Default |
+| --- | --- | --- | --- |
+| `color` | `color` | `string`: `danger`, `warning`, `success`, `neutral` | `'neutral'` |
+| `shape` | `shape` | `circle`, `triangle`, `triangle-reverse`, `polygon`, `square` | `'circle'` |
+| `icon` | `icon` | `string`: known UAI name or legacy name | `null` |
+| `number` | `number` | `number`; `null` is also treated as absent | `undefined` |
+| `animation` | `animation` | `boolean` | `false` |
+| `dataTest` | `data-test` | `string`; applied to the inner visual element | `null` |
+| `ariaLabel` | `aria-label` | `string`; optional accessible description | `null` |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### API
 
@@ -42,17 +103,69 @@ As seis props herdadas mantêm nomes, tipos e defaults. `ariaLabel` é uma exten
 | `dataTest` | `data-test` | `string`; aplicado ao objeto visual interno | `null` |
 | `ariaLabel` | `aria-label` | `string`; descrição acessível opcional | `null` |
 
+</Localized>
+
+<Localized locale="es">
+
+### API
+
+Las seis props heredadas mantienen sus nombres, tipos y valores predeterminados. `ariaLabel` es una extensión aditiva; no hay eventos, métodos públicos, slots ni parts públicos.
+
+| Prop React | Atributo HTML | Tipo / valores documentados | Predeterminado |
+| --- | --- | --- | --- |
+| `color` | `color` | `string`: `danger`, `warning`, `success`, `neutral` | `'neutral'` |
+| `shape` | `shape` | `circle`, `triangle`, `triangle-reverse`, `polygon`, `square` | `'circle'` |
+| `icon` | `icon` | `string`: nombre UAI conocido o nombre legado | `null` |
+| `number` | `number` | `number`; `null` también se trata como ausencia | `undefined` |
+| `animation` | `animation` | `boolean` | `false` |
+| `dataTest` | `data-test` | `string`; aplicado al objeto visual interno | `null` |
+| `ariaLabel` | `aria-label` | `string`; descripción accesible opcional | `null` |
+
+</Localized>
+
 ## Playground
 
 <Canvas of={UaiBadgeStories.Playground} />
 
 <Controls of={UaiBadgeStories.Playground} />
 
+<Localized locale="en">
+
+### Controlled usage
+
+The application controls content via props. Change the selection to update the same instance: number, zero, icon, and absence do not depend on prior order. The selector belongs to the example; the badge remains passive.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ### Uso controlado
 
 A aplicação controla o conteúdo por props. Altere a seleção para atualizar a mesma instância: número, zero, ícone e ausência não dependem da ordem anterior. O seletor pertence ao exemplo; o badge continua passivo.
 
+</Localized>
+
+<Localized locale="es">
+
+### Uso controlado
+
+La aplicación controla el contenido mediante props. Cambia la selección para actualizar la misma instancia: número, cero, ícono y ausencia no dependen del orden anterior. El selector pertenece al ejemplo; el badge sigue siendo pasivo.
+
+</Localized>
+
 <Canvas of={UaiBadgeStories.Usage} sourceState="shown" />
+
+<Localized locale="en">
+
+## States
+
+With neither number nor icon, the mode is status. Zero produces empty, even with an icon; any other number produces count; without a number, a filled icon produces icon mode. Use labels and context beyond color to explain status.
+
+There is no hover, focus, pressed, disabled, or loading state of its own: it is not a control.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Estados
 
@@ -60,31 +173,206 @@ Sem número nem ícone, o modo é status. Zero produz vazio, inclusive com ícon
 
 Não há hover, foco, pressed, disabled ou loading próprios: não é um controle.
 
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+Sin número ni ícono, el modo es status. Cero produce vacío, incluso con ícono; otro número produce conteo; sin número, un ícono definido produce modo ícono. Usa etiquetas y contexto más allá del color para explicar el estado.
+
+No tiene estados propios de hover, foco, pressed, disabled o loading: no es un control.
+
+</Localized>
+
 <Canvas of={UaiBadgeStories.States} />
+
+<Localized locale="en">
+
+### Colors
+
+Switch between Light and Dark in the Storybook toolbar to check the approved semantic pairs for the standalone implementation.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Cores
 
 Selecione Light e Dark na barra do Storybook para conferir os pares semânticos aprovados para a implementação independente.
 
+</Localized>
+
+<Localized locale="es">
+
+### Colores
+
+Selecciona Light y Dark en la barra de Storybook para verificar los pares semánticos aprobados para la implementación independiente.
+
+</Localized>
+
 <Canvas of={UaiBadgeStories.Colors} />
+
+<Localized locale="en">
+
+### Shapes
+
+All five shapes apply to status, icon, and empty. Numbers always keep the pill shape regardless of `shape`; the background must never clip text or glyphs.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Formas
 
 Todas as cinco formas se aplicam a status, ícone e vazio. O número sempre mantém a cápsula, independentemente de `shape`; o fundo não deve recortar texto nem glyph.
 
+</Localized>
+
+<Localized locale="es">
+
+### Formas
+
+Las cinco formas se aplican a status, ícono y vacío. El número siempre mantiene la cápsula, independientemente de `shape`; el fondo no debe recortar el texto ni el glifo.
+
+</Localized>
+
 <Canvas of={UaiBadgeStories.Shapes} />
+
+<Localized locale="en">
+
+### Count limits
+
+`998` remains `998`; `999` displays as `999+`, as does `1000`. Negative numbers and decimals are neither clamped nor rounded. The icon in the example remains set to demonstrate number precedence and the zero exception.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Limites da contagem
 
 `998` permanece `998`; `999` já aparece como `999+`, assim como `1000`. Negativos e decimais não recebem clamp nem arredondamento adicional. O ícone do exemplo permanece informado para tornar visível a precedência do número e a exceção do zero.
 
+</Localized>
+
+<Localized locale="es">
+
+### Límites del conteo
+
+`998` permanece como `998`; `999` ya se muestra como `999+`, al igual que `1000`. Los negativos y decimales no reciben recorte ni redondeo adicional. El ícono del ejemplo permanece definido para hacer visible la precedencia del número y la excepción del cero.
+
+</Localized>
+
 <Canvas of={UaiBadgeStories.NumberLimits} />
+
+<Localized locale="en">
+
+### Motion
+
+`animation` enables a decorative pulse. With `prefers-reduced-motion: reduce`, the information stays visible without continuous animation. The pulse does not indicate loading and does not replace a status description.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ### Movimento
 
 `animation` ativa um pulso decorativo. Com `prefers-reduced-motion: reduce`, a informação permanece sem animação contínua. O pulso não indica carregamento e não substitui a descrição do status.
 
+</Localized>
+
+<Localized locale="es">
+
+### Movimiento
+
+`animation` activa un pulso decorativo. Con `prefers-reduced-motion: reduce`, la información permanece sin animación continua. El pulso no indica carga ni sustituye la descripción del estado.
+
+</Localized>
+
 <Canvas of={UaiBadgeStories.Animation} />
+
+<Localized locale="en">
+
+## Behavior
+
+The contract below is covered by `test/uai-badge.spec.ts` and `test/uai-badge.e2e.ts`. Integration in tabs and visual regression baselines remain separate from standalone component validation.
+
+| Rule | Expected contract verification |
+| --- | --- |
+| `number=0` always produces empty, even with `icon` | Unit: initial load and transition to zero with icon |
+| Other numbers take precedence over `icon`; `number>=999` shows `999+`, including `999` | Unit: boundaries `998`, `999`, `1000`, negatives, and decimals |
+| Without number, a filled icon produces icon mode; without both, status | Unit: defaults and absence via `null` / `undefined` |
+| Updates use current values, with no stale internal mode | Unit and e2e: switching between status, icon, number, and empty on the same instance |
+| `shape` affects status, icon, and empty; count is always a pill | Unit and e2e: five shapes and unclipped content |
+| Known icons use UAI; legacy names use `fallbackBdsIcon` | Unit and e2e: UAI font and explicit legacy fallback |
+| Unknown color (including `system`) falls back to `neutral`; unknown shape falls back to `circle`, with console warning | Unit: fallback and unknown value warning |
+| `dataTest` reaches the inner visual element | Unit: `data-test` attribute |
+| Pulse respects reduced motion and does not remove content | E2e: `prefers-reduced-motion: reduce` |
+| No focus, keyboard handling, live region, or action events | Unit and e2e: passive semantics and Tab navigation |
+| System colors preserve shape, boundaries, and content in high contrast | E2e: `forced-colors` |
+
+There is no floating positioning, open/close behavior, form validation, or event payload. The application positions the indicator using layout and spacing tokens. Non-finite values and out-of-type data have no additional policy defined in this contract.
+
+## Accessibility
+
+- Passive indicator, with no inner button, automatic `tabindex`, or shortcuts. Not a `role="status"` region and has no automatic `aria-live`.
+- When meaningful, pass `ariaLabel` with the meaning, such as the full count and its context. The accessible name should be exposed once with image/indicator semantics, without duplicating inner content.
+- Without `ariaLabel`, the number remains accessible text. For `999+`, the application may provide the exact count in the label.
+- Meaningful status, icon, and empty badges require a consumer-provided description. For decoration already explained by context, explicitly set `aria-hidden="true"`.
+- Never rely solely on color or pulsing to communicate meaning. Include textual context and avoid duplicate announcements on the container element.
+- The contract requires at least 4.5:1 contrast for small text and 3:1 for meaningful icons in both themes; borders and indicators must also be checked against the surface in use.
+- Reduced motion and `forced-colors` are integration validation requirements, not proof of visual sign-off.
+
+## Tokens
+
+Examples use only UAI tokens for design values. Color pairs aligned with the official component in `UAI Core - Components`:
+
+| `color` | Background (number / icon) | Background (`status` / `empty`) | Light Content | Dark Content |
+| --- | --- | --- | --- | --- |
+| `danger` | `feedback/error-subtle` | `feedback/error` | `content/primary` | `content/primary` |
+| `warning` | `feedback/warning-subtle` | `feedback/warning` | `content/primary` | `content/primary` |
+| `success` | `feedback/success-subtle` | `feedback/success` | `content/primary` | `content/primary` |
+| `neutral` | `surface/inverse` | `surface/inverse` | `content/inverse` | `content/inverse` |
+
+| Part | Contract tokens |
+| --- | --- |
+| Status / outer footprint | `sizing/2xs`, `sizing/lg` |
+| Icon and empty | `sizing/lg`; glyph `sizing/sm` or `sizing/xs` to fit triangle/polygon |
+| Numeric pill | `sizing/lg`, `spacing/xs`, `radius/full` |
+| Circle / square | `radius/full`, `radius/none` |
+| Number | `caption/font-size`, `caption/line-height`, `font-weight/bold` |
+| Separate decorative pulse | `duration/loop`, `easing/standard`; phases and geometry pending visual comparison with source |
+
+Theme comes from the provider (`Light` and `Dark`). Do not use literal colors, internal overrides, or action foregrounds by visual coincidence.
+
+## Migration from `bds-badge`
+
+| Legacy | `UaiBadge` |
+| --- | --- |
+| `BdsBadge` / `bds-badge` | `UaiBadge` / `uai-badge` |
+| `color`, `shape`, `icon`, `number`, `animation`, `dataTest` | Same names and types; default `color` changed to `'neutral'` |
+| `color="system"` | Mapped to `'neutral'` with a console warning |
+| Legacy icons | Kept via explicit fallback; known UAI names use UAI |
+| Zero with icon could render icon on initial load | Zero is always empty, on load and updates (D-1) |
+| Updates could retain the previous mode | Render determined by current props (D-1) |
+| Empty did not apply all shapes | All five shapes apply to empty (D-2) |
+| Count in pill shape | Remains pill-shaped regardless of `shape` |
+| No accessible name prop | Optional additive `ariaLabel`, default `null` (D-3) |
+| Unknown values without guaranteed appearance | Fallback to `neutral` / `circle` with console warning |
+| No public events, methods, or slots | Still has none |
+
+No inherited prop is deprecated in this documentation. This delivery does not deprecate or alter `bds-badge`, does not integrate the badge into tabs, and does not change badge prop names in tabs.
+
+## Design
+
+- **Official component (`UAI Core - Components`)**: [UaiBadge (5175:1184)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5175-1184)
+- **Bento Usage Guide**: [❖ Guia de Uso (5183:22)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5183-22)
+
+Token parity (`danger`, `warning`, `success` on `feedback/*-subtle` + `content/primary` for `number`/`icon` and strong `feedback/*` for `status`/`empty`; `neutral` on `surface/inverse` + `content/inverse`) aligned with `UAI Core - Components`.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Comportamento
 
@@ -162,3 +450,86 @@ Nenhuma prop herdada é depreciada nesta documentação. Esta entrega não depre
 - **Guia de Uso Bento**: [❖ Guia de Uso (5183:22)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5183-22)
 
 Paridade de tokens (`danger`, `warning`, `success` em `feedback/*-subtle` + `content/primary` para `number`/`icon` e `feedback/*` forte para `status`/`empty`; `neutral` em `surface/inverse` + `content/inverse`) alinhada ao `UAI Core - Components`.
+
+</Localized>
+
+<Localized locale="es">
+
+## Comportamiento
+
+El contrato siguiente está cubierto por `test/uai-badge.spec.ts` y `test/uai-badge.e2e.ts`. La integración en tabs y las líneas base de regresión visual permanecen separadas de la validación del componente independiente.
+
+| Regla | Verificación de contrato prevista |
+| --- | --- |
+| `number=0` siempre produce vacío, incluso con `icon` | Unitario: carga inicial y transición a cero con ícono |
+| Otro número precede a `icon`; `number>=999` muestra `999+`, incluso en `999` | Unitario: límites `998`, `999`, `1000`, negativos y decimales |
+| Sin número, un ícono definido produce ícono; sin ambos, status | Unitario: valores predeterminados y ausencia por `null` / `undefined` |
+| Las actualizaciones usan los valores actuales, sin modo interno obsoleto | Unitario y e2e: alternancia entre status, ícono, número y vacío en la misma instancia |
+| `shape` afecta a status, ícono y vacío; el conteo siempre es cápsula | Unitario y e2e: cinco formas y contenido íntegro |
+| Ícono conocido usa UAI; nombre legado usa `fallbackBdsIcon` | Unitario y e2e: fuente UAI y fallback legado explícito |
+| Color desconocido (incluido `system`) vuelve a `neutral`; forma desconocida vuelve a `circle`, con advertencia en consola | Unitario: fallback y advertencia de valor desconocido |
+| `dataTest` llega al objeto visual interno | Unitario: atributo `data-test` |
+| El pulso respeta movimiento reducido y no elimina contenido | E2e: `prefers-reduced-motion: reduce` |
+| No hay foco, teclado propio, live region ni eventos de acción | Unitario y e2e: semántica pasiva y navegación por Tab |
+| Los colores de sistema preservan forma, límites y contenido en alto contraste | E2e: `forced-colors` |
+
+No hay posicionamiento flotante, abrir/cerrar, validación de formulario ni payload de evento. La aplicación posiciona el indicador con layout y tokens de espaciado. Los valores no finitos y datos fuera de tipo no tienen política adicional definida en este contrato.
+
+## Accesibilidad
+
+- Indicador pasivo, sin botón interno, `tabindex` automático ni atajos. No es una región `role="status"` y no posee `aria-live` automático.
+- Cuando sea significativo, pasa `ariaLabel` con el significado, por ejemplo, el conteo completo y su contexto. El nombre accesible debe exponerse una sola vez, con semántica de imagen/indicador, sin duplicar el contenido interno.
+- Sin `ariaLabel`, el número permanece como texto accesible. Para `999+`, la aplicación puede informar la cantidad real en la etiqueta.
+- Los estados, íconos y vacíos significativos necesitan descripción por parte del consumidor. Para decoración ya explicada por el contexto, usa explícitamente `aria-hidden="true"`.
+- Nunca dependas solo del color o del pulso para comunicar significado. Incluye contexto textual y no crees anuncios duplicados en el elemento contenedor.
+- El contrato exige contraste de texto pequeño de al menos 4.5:1 y de ícono significativo de al menos 3:1 en ambos temas; los límites e indicadores también deben verificarse sobre la superficie de uso.
+- Movimiento reducido y `forced-colors` son requisitos de validación de la integración, no prueba de aceptación visual.
+
+## Tokens
+
+Los ejemplos usan únicamente tokens UAI para valores de diseño. Pares de color alineados al componente oficial en `UAI Core - Components`:
+
+| `color` | Fondo (número / ícono) | Fondo (`status` / `empty`) | Contenido Light | Contenido Dark |
+| --- | --- | --- | --- | --- |
+| `danger` | `feedback/error-subtle` | `feedback/error` | `content/primary` | `content/primary` |
+| `warning` | `feedback/warning-subtle` | `feedback/warning` | `content/primary` | `content/primary` |
+| `success` | `feedback/success-subtle` | `feedback/success` | `content/primary` | `content/primary` |
+| `neutral` | `surface/inverse` | `surface/inverse` | `content/inverse` | `content/inverse` |
+
+| Parte | Tokens del contrato |
+| --- | --- |
+| Status / ocupación externa | `sizing/2xs`, `sizing/lg` |
+| Ícono y vacío | `sizing/lg`; glifo `sizing/sm` o `sizing/xs` para ajuste en triángulo/polígono |
+| Cápsula numérica | `sizing/lg`, `spacing/xs`, `radius/full` |
+| Círculo / cuadrado | `radius/full`, `radius/none` |
+| Número | `caption/font-size`, `caption/line-height`, `font-weight/bold` |
+| Pulso decorativo separado | `duration/loop`, `easing/standard`; fases y geometría pendientes de comparación visual con la fuente |
+
+El tema proviene del provider (`Light` y `Dark`). No uses colores literales, sobrescrituras internas ni foregrounds de acciones por coincidencia visual.
+
+## Migración desde `bds-badge`
+
+| Legado | `UaiBadge` |
+| --- | --- |
+| `BdsBadge` / `bds-badge` | `UaiBadge` / `uai-badge` |
+| `color`, `shape`, `icon`, `number`, `animation`, `dataTest` | Mismos nombres y tipos; el predeterminado de `color` pasó a `'neutral'` |
+| `color="system"` | Mapeado a `'neutral'` con advertencia en consola |
+| Íconos legados | Mantenidos mediante fallback explícito; los nombres UAI conocidos usan UAI |
+| Cero con ícono podía mostrar el ícono en carga inicial | Cero siempre es vacío, en carga inicial y en actualizaciones (D-1) |
+| Las actualizaciones podían preservar el modo anterior | El renderizado se determina por las props actuales (D-1) |
+| Vacío no aplicaba todas las formas | Las cinco formas se aplican al vacío (D-2) |
+| Conteo en cápsula | Continúa en cápsula independientemente de `shape` |
+| Sin prop de nombre accesible | `ariaLabel` opcional y aditiva, predeterminado `null` (D-3) |
+| Valores desconocidos sin apariencia garantizada | Fallback a `neutral` / `circle` con advertencia en consola |
+| Sin eventos, métodos ni slots públicos | Continúa sin esos miembros |
+
+Ninguna prop heredada queda deprecada en esta documentación. Esta entrega no depreca ni altera `bds-badge`, no integra el badge en tabs ni cambia los nombres de props de badges en tabs.
+
+## Diseño
+
+- **Componente oficial (`UAI Core - Components`)**: [UaiBadge (5175:1184)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5175-1184)
+- **Guía de Uso Bento**: [❖ Guia de Uso (5183:22)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5183-22)
+
+Paridad de tokens (`danger`, `warning`, `success` en `feedback/*-subtle` + `content/primary` para `number`/`icon` y `feedback/*` fuerte para `status`/`empty`; `neutral` en `surface/inverse` + `content/inverse`) alineada con `UAI Core - Components`.
+
+</Localized>

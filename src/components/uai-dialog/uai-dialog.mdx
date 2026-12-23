@@ -1,27 +1,114 @@
 import { Meta, Controls, Canvas } from '@storybook/addon-docs/blocks';
 import * as DialogStories from './uai-dialog.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta of={DialogStories} />
 
 # Dialog
 
+<Localized locale="en">
+
+Feedback and confirmation dialog with a semantic header, concise message, and footer actions. Built on the native `<dialog>` element in modal mode (`showModal()`): locks page scrolling, makes the background inert, traps focus inside the panel, and restores focus to the trigger on close.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Diálogo de feedback e confirmação com cabeçalho semântico, mensagem concisa e ações no rodapé. Construído sobre o elemento nativo `<dialog>` em modo modal (`showModal()`): bloqueia o scroll da página, torna o fundo inerte, mantém o foco preso dentro do painel e devolve o foco ao gatilho ao fechar.
+
+</Localized>
+
+<Localized locale="es">
+
+Diálogo de retroalimentación y confirmación con encabezado semántico, mensaje conciso y acciones en el pie. Construido sobre el elemento nativo `<dialog>` en modo modal (`showModal()`): bloquea el desplazamiento de la página, vuelve inerte el fondo, mantiene el foco atrapado dentro del panel y devuelve el foco al disparador al cerrar.
+
+</Localized>
 
 <Canvas of={DialogStories.Playground} />
 
 <Controls of={DialogStories.Playground} />
 
+<Localized locale="en">
+
+## Variants
+
+Use `variant` to communicate the semantic feedback type (`system`, `info`, `success`, `warning`, or `error`). Header colors come directly from UAI semantic tokens (`--uai-surface-inverse` and `--uai-feedback-*-subtle`), automatically adapting to Light and Dark themes and future `blip-tokens` updates.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Variantes
 
 Use `variant` para comunicar o tipo de feedback semântico (`system`, `info`, `success`, `warning` ou `error`). As cores do cabeçalho vêm diretamente dos tokens semânticos UAI (`--uai-surface-inverse` e `--uai-feedback-*-subtle`), adaptando-se automaticamente aos temas Light e Dark e a futuras atualizações do `blip-tokens`.
 
+</Localized>
+
+<Localized locale="es">
+
+## Variantes
+
+Usa `variant` para comunicar el tipo de retroalimentación semántica (`system`, `info`, `success`, `warning` o `error`). Los colores del encabezado provienen directamente de los tokens semánticos UAI (`--uai-surface-inverse` y `--uai-feedback-*-subtle`), adaptándose automáticamente a los temas Light y Dark y a futuras actualizaciones de `blip-tokens`.
+
+</Localized>
+
 <Canvas of={DialogStories.Variants} />
+
+<Localized locale="en">
+
+## Single or dual action
+
+Use `slot="actions"` to place buttons in the footer. The recommended pattern is a secondary action (`variant="outline"`) paired with a primary action (`solid`), or only the primary action when the dialog requires simple acknowledgment.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Ação única ou dupla
 
 Use `slot="actions"` para posicionar os botões no rodapé. O padrão recomendado é uma ação secundária (`variant="outline"`) acompanhada de uma ação primária (`solid`), ou apenas a ação primária quando o diálogo só exige ciência.
 
+</Localized>
+
+<Localized locale="es">
+
+## Acción única o doble
+
+Usa `slot="actions"` para ubicar los botones en el pie. El patrón recomendado es una acción secundaria (`variant="outline"`) acompañada de una acción primaria (`solid`), o solo la acción primaria cuando el diálogo únicamente requiere confirmación de lectura.
+
+</Localized>
+
 <Canvas of={DialogStories.SingleAction} />
+
+<Localized locale="en">
+
+## When to use and when to avoid
+
+- **Use `uai-dialog`** for short confirmations, critical alerts, and binary decisions requiring immediate attention (1-line heading and up to 3 lines of message).
+- **Prefer `uai-modal`** when you need forms, long lists, or custom scrollable content with a close button in the header.
+- **Prefer `uai-banner`** for persistent page-level notices without blocking navigation.
+- **Prefer `uai-toast`** for transient confirmations that do not require user action.
+
+## Accessibility
+
+- Uses native `<dialog>` in modal mode, ensuring top layer, focus trap, inert background, and automatic focus restoration.
+- `warning` and `error` variants apply `role="alertdialog"`; the heading binds `aria-labelledby` and the body binds `aria-describedby`.
+- `Escape` closes the dialog by default (`escapeClose`) as does clicking the backdrop (`outzoneClose`); disable both only when an explicit choice is mandatory.
+- Meaning never relies on color alone: each variant displays its own semantic icon (`message-ballon`, `info`, `checkball`, `warning`, or `error`).
+
+## Migration from `bds-alert`
+
+| `bds-alert` (deprecated) | `uai-dialog` |
+| --- | --- |
+| `<bds-alert>`, `<bds-alert-header>`, `<bds-alert-body>`, `<bds-alert-actions>` | Single `<uai-dialog>` component with `heading`, `message` (or default slot), and `slot="actions"` |
+| `variant`: `system`, `error`, `warning`, `delete` | `variant`: `system`, `info`, `success`, `warning`, `error` |
+| `bdsAlertChanged` (`{ alertStatus }`) | `uaiDialogChanged` (`{ dialogStatus: 'opened' \| 'closed' }`) |
+| `toggle()` | `toggle()` |
+| Generic `document` Esc / Enter listeners | Native `<dialog>` (`escapeClose`, `outzoneClose`), automatic focus trap and scroll lock |
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Quando usar e quando evitar
 
@@ -46,3 +133,33 @@ Use `slot="actions"` para posicionar os botões no rodapé. O padrão recomendad
 | `bdsAlertChanged` (`{ alertStatus }`) | `uaiDialogChanged` (`{ dialogStatus: 'opened' \| 'closed' }`) |
 | `toggle()` | `toggle()` |
 | Esc / Enter genéricos no `document` | `<dialog>` nativo (`escapeClose`, `outzoneClose`), focus trap e scroll lock automáticos |
+
+</Localized>
+
+<Localized locale="es">
+
+## Cuándo usar y cuándo evitar
+
+- **Usa `uai-dialog`** para confirmaciones breves, alertas críticas y decisiones binarias que requieren atención inmediata (título de 1 línea y mensaje de hasta 3 líneas).
+- **Prefiere `uai-modal`** cuando necesites formularios, listas extensas o contenido personalizado con desplazamiento y botón de cierre en el encabezado.
+- **Prefiere `uai-banner`** para avisos persistentes en el contexto de la página sin bloquear la navegación.
+- **Prefiere `uai-toast`** para confirmaciones pasajeras que no requieren acción de la persona.
+
+## Accesibilidad
+
+- Utiliza `<dialog>` nativo en modo modal, garantizando top layer, trampa de foco, fondo inerte y retorno automático de foco.
+- Las variantes `warning` y `error` aplican `role="alertdialog"`; el título vincula `aria-labelledby` y el cuerpo vincula `aria-describedby`.
+- `Escape` cierra el diálogo por defecto (`escapeClose`) y el clic en el backdrop también (`outzoneClose`); desactiva ambos solo cuando una elección explícita sea obligatoria.
+- El significado nunca depende solo del color: cada variante muestra su propio ícono semántico (`message-ballon`, `info`, `checkball`, `warning` o `error`).
+
+## Migración desde `bds-alert`
+
+| `bds-alert` (deprecado) | `uai-dialog` |
+| --- | --- |
+| `<bds-alert>`, `<bds-alert-header>`, `<bds-alert-body>`, `<bds-alert-actions>` | Componente único `<uai-dialog>` con `heading`, `message` (o slot predeterminado) y `slot="actions"` |
+| `variant`: `system`, `error`, `warning`, `delete` | `variant`: `system`, `info`, `success`, `warning`, `error` |
+| `bdsAlertChanged` (`{ alertStatus }`) | `uaiDialogChanged` (`{ dialogStatus: 'opened' \| 'closed' }`) |
+| `toggle()` | `toggle()` |
+| Esc / Enter genéricos en `document` | `<dialog>` nativo (`escapeClose`, `outzoneClose`), trampa de foco y bloqueo de scroll automáticos |
+
+</Localized>

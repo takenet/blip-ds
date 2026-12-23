@@ -1,26 +1,53 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Unstyled } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta id="vamos-começar-ds-no-angular-aplicação" title="Getting Started/DS no Angular" />
 
 
 # AngularJS 1.5.x
 
+<Localized locale="en">
+
+AngularJS versions before 1.8.3 do not have native framework support for custom events, while the latest version supports them through the `ngOn` directive.
+
+To address this, we created the `custom-events` directive. How does it work?
+
+The directive expects an array of objects `[{event: string, cb: function}]` to add an event to the element where the directive is used.
+
+## Example
+
+File: `app.js` (or your chosen file)
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Versões anteriores a 1.8.3 do AngularJS não têm suporte para Framerwork nativo para usar eventos personalizados, apesar da versão mais recente do AngularJs estar disponível com suporte nativo com a diretiva ngOn.
-
-
 
 Para resolver este problema, criamos a diretiva custom-events! Como funciona?
 
-
-
 A diretiva espera uma matriz do objeto `[{event: string, cb: function}]` para adicionar o evento ao elemento, no qual a diretiva está sendo usada.
-
-<br></br>
 
 ## Exemplo
 
 Arquivo: app.js (ou você aponta o arquivo)
+
+</Localized>
+
+<Localized locale="es">
+
+Las versiones de AngularJS anteriores a la 1.8.3 no tienen soporte nativo del framework para eventos personalizados, mientras que la versión más reciente los admite mediante la directiva `ngOn`.
+
+Para resolverlo, creamos la directiva `custom-events`. ¿Cómo funciona?
+
+La directiva espera un arreglo de objetos `[{event: string, cb: function}]` para agregar el evento al elemento donde se utiliza.
+
+## Ejemplo
+
+Archivo: `app.js` (o el archivo que elijas)
+
+</Localized>
 
 ```jsx
 import { applyPolyfills, defineCustomElements } from 'blip-ds/loader';
@@ -30,7 +57,23 @@ applyPolyfills().then(() => {
   defineCustomElements(window);
 });
 ```
+<Localized locale="en">
+
+Using the component:
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Usando o componente:
+
+</Localized>
+
+<Localized locale="es">
+
+Uso del componente:
+
+</Localized>
 
 ```jsx
 <bds-input
@@ -38,14 +81,56 @@ Usando o componente:
   custom-events="[{ event:'bdsChange', cb: $ctrl.onInputChangeCustom }]">
 </bds-input>
 ```
+<Localized locale="en">
+
+## Events
+
+The `custom-events` directive addresses custom event handling.
+
+It expects an array of objects `[{ event: string, cb: function }]` to add the event to the element where the directive is used, as in the example above.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Eventos
 Para resolver o problema com eventos, criamos a diretiva custom-events! Como funciona?
 
 A diretiva espera uma matriz do objeto `[{ event: string, cb: function }]` para adicionar o evento ao elemento, no qual a diretiva está sendo usada, como no exemplo acima.
 
+</Localized>
+
+<Localized locale="es">
+
+## Eventos
+
+La directiva `custom-events` permite manejar eventos personalizados.
+
+Espera un arreglo de objetos `[{ event: string, cb: function }]` para agregar el evento al elemento donde se utiliza, como en el ejemplo anterior.
+
+</Localized>
+
 <br></br>
 # Angular ^2.x
-Arquivo: main.ts
+
+<Localized locale="en">
+
+File: `main.ts`
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+Arquivo: `main.ts`
+
+</Localized>
+
+<Localized locale="es">
+
+Archivo: `main.ts`
+
+</Localized>
+
  ```jsx
  import { enableProdMode } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
@@ -66,7 +151,23 @@ applyPolyfills().then(() => {
   defineCustomElements(window)
 })
 ```
-Arquivo: app.module.ts
+<Localized locale="en">
+
+File: `app.module.ts`
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+Arquivo: `app.module.ts`
+
+</Localized>
+
+<Localized locale="es">
+
+Archivo: `app.module.ts`
+
+</Localized>
 
 ```jsx
 import { BrowserModule } from '@angular/platform-browser';
@@ -87,8 +188,29 @@ import { AppComponent } from './app.component';
 })
 export class AppModule { }
 ```
+<Localized locale="en">
+
+## Examples
+
+File: `app.component.html`
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Exemplos
-Arquivo: app.component.html
+
+Arquivo: `app.component.html`
+
+</Localized>
+
+<Localized locale="es">
+
+## Ejemplos
+
+Archivo: `app.component.html`
+
+</Localized>
 
 ```jsx
 <div>
@@ -100,7 +222,23 @@ Arquivo: app.component.html
   </div>
 </div>
 ```
-Arquivo: app.component.ts
+<Localized locale="en">
+
+File: `app.component.ts`
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+Arquivo: `app.component.ts`
+
+</Localized>
+
+<Localized locale="es">
+
+Archivo: `app.component.ts`
+
+</Localized>
 
 ```jsx
 import { Component } from '@angular/core';

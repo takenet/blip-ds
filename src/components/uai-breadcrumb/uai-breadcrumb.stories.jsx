@@ -1,6 +1,63 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { UaiBreadcrumb, UaiThemeProvider, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-breadcrumb.mdx';
+
+const COPY = {
+  en: {
+    home: 'Home',
+    support: 'Support',
+    team: 'Team',
+    reports: 'Reports',
+    monthlyReport: 'Monthly report',
+    noEvents: 'No events.',
+    statesIntro: 'Read-only; current with link; editing; empty. Press Tab to inspect focus, edit and submit spaces to see the error.',
+    fiveLevels: 'Five levels: open the intermediate items. "Team" has no link.',
+    noCollapse: 'Same hierarchy without collapsing: wrapItems=false.',
+    threeLevels: 'Three levels do not collapse; JSON is also accepted.',
+    withoutEditing: 'Without editing (default: editable=false): navigation only.',
+    withEditing: 'With editing (editable): the current item gets a separate trigger to rename.',
+    themePrompt: 'open the intermediate items or edit the current one.',
+  },
+  'pt-BR': {
+    home: 'Início',
+    support: 'Atendimento',
+    team: 'Equipe',
+    reports: 'Relatórios',
+    monthlyReport: 'Relatório mensal',
+    noEvents: 'Nenhum evento.',
+    statesIntro: 'Leitura; atual com link; edição; vazio. Use Tab para ver o foco, edite e confirme espaços para ver o erro.',
+    fiveLevels: 'Cinco níveis: abra os intermediários. “Equipe” não tem link.',
+    noCollapse: 'Mesma hierarquia sem recolhimento: wrapItems=false.',
+    threeLevels: 'Três níveis não recolhem; JSON também é aceito.',
+    withoutEditing: 'Sem edição (padrão: editable=false): somente navegação.',
+    withEditing: 'Com edição (editable): o item atual ganha um gatilho separado para renomear.',
+    themePrompt: 'abra os intermediários ou edite o atual.',
+  },
+  es: {
+    home: 'Inicio',
+    support: 'Atención',
+    team: 'Equipo',
+    reports: 'Informes',
+    monthlyReport: 'Informe mensual',
+    noEvents: 'Ningún evento.',
+    statesIntro: 'Solo lectura; actual con enlace; edición; vacío. Usa Tab para ver el foco, edita y confirma espacios para ver el error.',
+    fiveLevels: 'Cinco niveles: abre los intermedios. “Equipo” no tiene enlace.',
+    noCollapse: 'Misma jerarquía sin colapsar: wrapItems=false.',
+    threeLevels: 'Tres niveles no colapsan; también se acepta JSON.',
+    withoutEditing: 'Sin edición (predeterminado: editable=false): solo navegación.',
+    withEditing: 'Con edición (editable): el elemento actual recibe un botón separado para renombrar.',
+    themePrompt: 'abre los intermedios o edita el actual.',
+  },
+};
+
+const getItems = (locale) => [
+  { label: translate(COPY, 'home', locale), href: '#home' },
+  { label: translate(COPY, 'support', locale), href: '#support' },
+  { label: translate(COPY, 'team', locale) },
+  { label: translate(COPY, 'reports', locale), href: '#reports' },
+  { label: translate(COPY, 'monthlyReport', locale) },
+];
 
 export default {
   id: 'uai-components-breadcrumb',
@@ -17,35 +74,35 @@ export default {
   ],
 };
 
-const items = [
-  { label: 'Início', href: '#inicio' },
-  { label: 'Atendimento', href: '#atendimento' },
-  { label: 'Equipe' },
-  { label: 'Relatórios', href: '#relatorios' },
-  { label: 'Relatório mensal' },
-];
+const defaultItems = getItems('en');
 const column = { display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)', minWidth: 0 };
 
 export const Playground = (args) => <UaiBreadcrumb {...args} />;
-Playground.args = { items, wrapItems: true, editable: false, language: 'pt_BR', labels: {} };
+Playground.args = { items: defaultItems, wrapItems: true, editable: false, language: 'en_US', labels: {} };
 Playground.argTypes = {
-  items: { control: 'object', description: 'Array de { label, href? } ou JSON equivalente. Padrão: []. Último item é o atual.' },
-  wrapItems: { control: 'boolean', description: 'Padrão true. Recolhe intermediários somente acima de três itens; não limita a profundidade.' },
-  editable: { control: 'boolean', description: 'Padrão false. Habilita edição apenas do item atual, sem persistir nem alterar items.' },
+  items: { control: 'object', description: 'Array of { label, href? } or equivalent JSON. Default: []. Last item is current.' },
+  wrapItems: { control: 'boolean', description: 'Default true. Collapses intermediate items only above three items; does not limit depth.' },
+  editable: { control: 'boolean', description: 'Default false. Enables editing only for the current item, without persisting or mutating items.' },
   language: {
     control: 'select',
     options: ['pt_BR', 'en_US', 'es_ES'],
-    description: 'Idioma dos textos próprios; padrão pt_BR. Não traduz os rótulos recebidos em items.',
+    description: 'Language of built-in labels; default pt_BR. Does not translate labels received in items.',
   },
   labels: { control: 'object', description: 'Partial<UaiBreadcrumbLabels>: navigation, hiddenItems, edit, input, confirm, cancel, required, empty.' },
-  currentHeadingLevel: { control: { type: 'select' }, options: [undefined, 1, 2, 3, 4, 5, 6], description: 'Sem heading por padrão. Nível semântico do texto atual; o page header repassa 1.' },
-  onUaiBreadcrumbItemClick: { action: 'uaiBreadcrumbItemClick', control: false, description: 'Link ativado: detail { label, href? }; preserva navegação nativa.' },
-  onUaiBreadcrumbItemEdit: { action: 'uaiBreadcrumbItemEdit', control: false, description: 'Solicitação: detail { index, oldValue, value }; consumidor atualiza items.' },
+  currentHeadingLevel: { control: { type: 'select' }, options: [undefined, 1, 2, 3, 4, 5, 6], description: 'No heading by default. Semantic heading level for the current item; page header passes 1.' },
+  onUaiBreadcrumbItemClick: { action: 'uaiBreadcrumbItemClick', control: false, description: 'Link activated: detail { label, href? }; preserves native navigation.' },
+  onUaiBreadcrumbItemEdit: { action: 'uaiBreadcrumbItemEdit', control: false, description: 'Edit request: detail { index, oldValue, value }; consumer updates items.' },
 };
 
 export const Usage = () => {
-  const [hierarchy, setHierarchy] = useState(items);
-  const [lastEvent, setLastEvent] = useState('Nenhum evento.');
+  const locale = useStorybookLocale();
+  const [hierarchy, setHierarchy] = useState(() => getItems(locale));
+  const [lastEvent, setLastEvent] = useState('');
+
+  useEffect(() => {
+    setHierarchy(getItems(locale));
+  }, [locale]);
+
   return (
     <div style={column}>
       <UaiBreadcrumb
@@ -54,11 +111,13 @@ export const Usage = () => {
         onUaiBreadcrumbItemClick={(event) => setLastEvent(JSON.stringify(event.detail))}
         onUaiBreadcrumbItemEdit={(event) => {
           const { index, value } = event.detail;
-          setHierarchy((current) => current.map((item, position) => position === index ? { ...item, label: value } : item));
+          setHierarchy((current) => current.map((item, position) => (position === index ? { ...item, label: value } : item)));
           setLastEvent(JSON.stringify(event.detail));
         }}
       />
-      <UaiTypo tag="p" variant="body-base" aria-live="polite">{lastEvent}</UaiTypo>
+      <UaiTypo tag="p" variant="body-base" aria-live="polite">
+        {lastEvent || translate(COPY, 'noEvents', locale)}
+      </UaiTypo>
     </div>
   );
 };
@@ -69,20 +128,20 @@ import 'blip-tokens/uai-icons/css';
 
 export function PageBreadcrumb() {
   const [items, setItems] = useState([
-    { label: 'Início', href: '#inicio' },
-    { label: 'Relatórios', href: '#relatorios' },
-    { label: 'Relatório mensal' },
+    { label: 'Home', href: '#home' },
+    { label: 'Reports', href: '#reports' },
+    { label: 'Monthly report' },
   ]);
   const handleEdit = (event) => {
     const { index, oldValue, value } = event.detail;
-    // Persista no serviço do produto e trate falhas aqui, se necessário.
+    // Persist in your product service and handle failures here if needed.
     setItems((current) => current.map((item, position) =>
       position === index ? { ...item, label: value } : item));
     console.info({ index, oldValue, value });
   };
   return (
     <UaiThemeProvider theme="light">
-      <UaiBreadcrumb items={items} editable language="pt_BR"
+      <UaiBreadcrumb items={items} editable language="en_US"
         onUaiBreadcrumbItemEdit={handleEdit}
         onUaiBreadcrumbItemClick={(event) => console.info(event.detail)} />
     </UaiThemeProvider>
@@ -90,58 +149,88 @@ export function PageBreadcrumb() {
 }` } },
 };
 
-export const States = () => (
-  <div style={column}>
-    <UaiTypo tag="p" variant="body-base">Leitura; atual com link; edição; vazio. Use Tab para ver o foco, edite e confirme espaços para ver o erro.</UaiTypo>
-    <UaiBreadcrumb items={items.slice(0, 2)} />
-    <UaiBreadcrumb items={[{ label: 'Início', href: '#inicio' }, { label: 'Relatório mensal', href: '#mensal' }]} editable />
-    <Usage />
-    <UaiBreadcrumb items={[]} />
-  </div>
-);
+export const States = () => {
+  const locale = useStorybookLocale();
+  const items = getItems(locale);
+  return (
+    <div style={column}>
+      <UaiTypo tag="p" variant="body-base">{translate(COPY, 'statesIntro', locale)}</UaiTypo>
+      <UaiBreadcrumb items={items.slice(0, 2)} />
+      <UaiBreadcrumb
+        items={[
+          { label: translate(COPY, 'home', locale), href: '#home' },
+          { label: translate(COPY, 'monthlyReport', locale), href: '#monthly' },
+        ]}
+        editable
+      />
+      <Usage />
+      <UaiBreadcrumb items={[]} />
+    </div>
+  );
+};
 
-export const Hierarchy = () => (
-  <div style={column}>
-    <UaiTypo tag="p" variant="body-base">Cinco níveis: abra os intermediários. “Equipe” não tem link.</UaiTypo>
-    <UaiBreadcrumb items={items} />
-    <UaiTypo tag="p" variant="body-base">Mesma hierarquia sem recolhimento: wrapItems=false.</UaiTypo>
-    <UaiBreadcrumb items={items} wrapItems={false} />
-    <UaiTypo tag="p" variant="body-base">Três níveis não recolhem; JSON também é aceito.</UaiTypo>
-    <UaiBreadcrumb items={JSON.stringify(items.slice(0, 3))} />
-  </div>
-);
+export const Hierarchy = () => {
+  const locale = useStorybookLocale();
+  const items = getItems(locale);
+  return (
+    <div style={column}>
+      <UaiTypo tag="p" variant="body-base">{translate(COPY, 'fiveLevels', locale)}</UaiTypo>
+      <UaiBreadcrumb items={items} />
+      <UaiTypo tag="p" variant="body-base">{translate(COPY, 'noCollapse', locale)}</UaiTypo>
+      <UaiBreadcrumb items={items} wrapItems={false} />
+      <UaiTypo tag="p" variant="body-base">{translate(COPY, 'threeLevels', locale)}</UaiTypo>
+      <UaiBreadcrumb items={JSON.stringify(items.slice(0, 3))} />
+    </div>
+  );
+};
 
-export const EditingOptional = () => (
-  <div style={column}>
-    <UaiTypo tag="p" variant="body-base">Sem edição (padrão: editable=false): somente navegação.</UaiTypo>
-    <UaiBreadcrumb items={items.slice(-3)} />
-    <UaiTypo tag="p" variant="body-base">Com edição (editable): o item atual ganha um gatilho separado para renomear.</UaiTypo>
-    <Usage />
-  </div>
-);
+export const EditingOptional = () => {
+  const locale = useStorybookLocale();
+  const items = getItems(locale);
+  return (
+    <div style={column}>
+      <UaiTypo tag="p" variant="body-base">{translate(COPY, 'withoutEditing', locale)}</UaiTypo>
+      <UaiBreadcrumb items={items.slice(-3)} />
+      <UaiTypo tag="p" variant="body-base">{translate(COPY, 'withEditing', locale)}</UaiTypo>
+      <Usage />
+    </div>
+  );
+};
 
-export const Localization = () => (
-  <div style={column}>
-    {['pt_BR', 'en_US', 'es_ES'].map((language) => (
-      <div key={language} style={column}>
-        <UaiTypo tag="p" variant="body-base">{language}</UaiTypo>
-        <UaiBreadcrumb items={items} editable language={language} />
-        <UaiBreadcrumb items={[]} language={language} />
-      </div>
-    ))}
-    <UaiBreadcrumb items={items} editable language="en_US" labels={{ navigation: 'Report hierarchy', edit: 'Rename report', required: 'Enter a report name.' }} />
-  </div>
-);
-
-export const Themes = () => (
-  <div style={column}>
-    {['light', 'dark'].map((theme) => (
-      <UaiThemeProvider key={theme} theme={theme}>
-        <div style={{ ...column, padding: 'var(--uai-spacing-md)', background: 'var(--uai-surface-paper)', color: 'var(--uai-content-primary)' }}>
-          <UaiTypo tag="p" variant="body-base">{theme}: abra os intermediários ou edite o atual.</UaiTypo>
-          <Usage />
+export const Localization = () => {
+  const locale = useStorybookLocale();
+  const items = getItems(locale);
+  return (
+    <div style={column}>
+      {['pt_BR', 'en_US', 'es_ES'].map((language) => (
+        <div key={language} style={column}>
+          <UaiTypo tag="p" variant="body-base">{language}</UaiTypo>
+          <UaiBreadcrumb items={items} editable language={language} />
+          <UaiBreadcrumb items={[]} language={language} />
         </div>
-      </UaiThemeProvider>
-    ))}
-  </div>
-);
+      ))}
+      <UaiBreadcrumb
+        items={items}
+        editable
+        language="en_US"
+        labels={{ navigation: 'Report hierarchy', edit: 'Rename report', required: 'Enter a report name.' }}
+      />
+    </div>
+  );
+};
+
+export const Themes = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={column}>
+      {['light', 'dark'].map((theme) => (
+        <UaiThemeProvider key={theme} theme={theme}>
+          <div style={{ ...column, padding: 'var(--uai-spacing-md)', background: 'var(--uai-surface-paper)', color: 'var(--uai-content-primary)' }}>
+            <UaiTypo tag="p" variant="body-base">{`${theme}: ${translate(COPY, 'themePrompt', locale)}`}</UaiTypo>
+            <Usage />
+          </div>
+        </UaiThemeProvider>
+      ))}
+    </div>
+  );
+};

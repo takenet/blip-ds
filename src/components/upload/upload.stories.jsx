@@ -1,6 +1,22 @@
 import React, { useEffect } from 'react';
 import DocumentationTemplate from './upload.mdx';
 import { BdsUpload } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
+
+const COPY = {
+  en: {
+    deleteItem: 'Delete item',
+    deleteAllItems: 'Delete all items',
+  },
+  'pt-BR': {
+    deleteItem: 'Excluir Item',
+    deleteAllItems: 'Excluir todos os Itens',
+  },
+  es: {
+    deleteItem: 'Eliminar elemento',
+    deleteAllItems: 'Eliminar todos los elementos',
+  },
+};
 
 export default {
   title: 'BDS Components/[deprecated] Upload',
@@ -35,6 +51,7 @@ Properties.args = {
 };
 
 export const Methods = () => {
+  const locale = useStorybookLocale();
   const deleteItem = async (id) => {
     const inputUpload = document.getElementById(id);
     await inputUpload.deleteFile(0);
@@ -52,8 +69,8 @@ export const Methods = () => {
           title-name="Title uploader"
           subtitle="Description uploades, e.g.: can upload multiples files"
         ></bds-upload>
-        <bds-button onClick={() => deleteItem('upload')}> Excluir Item </bds-button>
-        <bds-button onClick={() => deleteAllItens('upload')}> Excluir todos os Itens </bds-button>
+        <bds-button onClick={() => deleteItem('upload')}> {translate(COPY, 'deleteItem', locale)} </bds-button>
+        <bds-button onClick={() => deleteAllItens('upload')}> {translate(COPY, 'deleteAllItems', locale)} </bds-button>
       </bds-grid>
     </bds-grid>
   );

@@ -1,6 +1,25 @@
 import React from 'react';
 import { UaiIcon, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-icon.mdx';
+
+const COPY = {
+  en: {
+    warning: 'Warning',
+    saved: 'Saved',
+    search: 'Search icons',
+  },
+  'pt-BR': {
+    warning: 'Atenção',
+    saved: 'Salvo',
+    search: 'Buscar ícone',
+  },
+  es: {
+    warning: 'Atención',
+    saved: 'Guardado',
+    search: 'Buscar íconos',
+  },
+};
 
 export default {
   id: 'uai-components-icon',
@@ -57,7 +76,7 @@ const cell = { display: 'flex', flexDirection: 'column', alignItems: 'center', g
 const caption = { fontFamily: 'monospace', fontSize: 'var(--uai-caption-font-size)', color: 'var(--uai-content-secondary)' };
 
 /**
- * Teste todas as propriedades. O nome é o do ícone no Figma, sem o prefixo do tema.
+ * Test all properties. The name matches the Figma icon name without the theme prefix.
  */
 export const Playground = (args) => <UaiIcon {...args} />;
 
@@ -69,38 +88,38 @@ Playground.args = {
 
 Playground.argTypes = {
   name: {
-    description: 'Nome do ícone, como no Figma sem o prefixo do tema. Exemplos: `info`, `arrow-right`, `add`.',
+    description: 'Icon name, as in Figma without the theme prefix. Examples: `info`, `arrow-right`, `add`.',
     control: 'text',
   },
   theme: {
     table: { defaultValue: { summary: 'outline' } },
-    description: 'Estilo do ícone.',
+    description: 'Icon style.',
     options: ['outline', 'solid'],
     control: { type: 'select' },
   },
   size: {
     table: { defaultValue: { summary: 'medium' } },
-    description: 'Tamanho: x-small `sizing/sm`, small `sizing/md`, medium `sizing/lg`.',
+    description: 'Size: x-small `sizing/sm`, small `sizing/md`, medium `sizing/lg`.',
     options: SIZES,
     control: { type: 'select' },
   },
   color: {
-    description: 'Cor, como token UAI. Sem cor, o ícone usa a cor do texto em volta.',
+    description: 'Color as a UAI token. When omitted, the icon inherits the surrounding text color.',
     options: [undefined, ...COLORS],
     control: { type: 'select' },
   },
   ariaLabel: {
-    description: 'Nome acessível. Use quando o ícone comunica algo sozinho. Sem ele, o ícone é decorativo.',
+    description: 'Accessible name. Use when the icon conveys meaning on its own. Without it, the icon is decorative.',
     control: 'text',
   },
   dataTest: {
-    description: 'Valor do data-test do glifo.',
+    description: 'Value of data-test on the glyph.',
     control: 'text',
   },
 };
 
 /**
- * Use medium por padrão. Small e x-small acompanham textos e controles menores, como o UaiButton short e compact.
+ * Use medium by default. Small and x-small pair with smaller text and controls such as short and compact UaiButton.
  */
 export const Sizes = () => (
   <div style={row}>
@@ -114,7 +133,7 @@ export const Sizes = () => (
 );
 
 /**
- * Sem cor, o ícone acompanha o texto ao lado. Use content-* para ícones de interface e feedback-* para status. content-inverse é para superfícies escuras.
+ * Without a color, the icon follows the adjacent text color. Use content-* for UI icons and feedback-* for status. content-inverse is for dark surfaces.
  */
 export const Colors = () => (
   <div style={row}>
@@ -137,7 +156,7 @@ export const Colors = () => (
 );
 
 /**
- * Use outline por padrão. Use solid para indicar um estado ativo ou selecionado, como o item atual de uma navegação.
+ * Use outline by default. Use solid to indicate an active or selected state, such as the current item in a navigation bar.
  */
 export const Themes = () => (
   <div style={row}>
@@ -151,22 +170,27 @@ export const Themes = () => (
 );
 
 /**
- * Um ícone que comunica algo sozinho, como um status sem texto, precisa de aria-label. Ao lado de um texto que já diz o mesmo, deixe o ícone decorativo.
+ * An icon that communicates meaning on its own, such as a status without text, needs aria-label. Next to text that already conveys the same message, leave the icon decorative.
  */
-export const Accessibility = () => (
-  <div style={row}>
-    <UaiIcon name="warning" color="feedback-warning" aria-label="Atenção" />
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--uai-spacing-xs)', color: 'var(--uai-content-primary)' }}>
-      <UaiIcon name="check" size="small" color="feedback-success" />
-      Salvo
-    </span>
-  </div>
-);
+export const Accessibility = () => {
+  const locale = useStorybookLocale();
+  return (
+    <div style={row}>
+      <UaiIcon name="warning" color="feedback-warning" aria-label={translate(COPY, 'warning', locale)} />
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--uai-spacing-xs)', color: 'var(--uai-content-primary)' }}>
+        <UaiIcon name="check" size="small" color="feedback-success" />
+        {translate(COPY, 'saved', locale)}
+      </span>
+    </div>
+  );
+};
 
 /**
- * Todos os ícones outline da fonte UAI. O mesmo nome funciona com theme solid.
+ * All outline icons in the UAI icon font. The same name works with theme solid.
  */
 export const Catalog = () => {
+  const locale = useStorybookLocale();
+  const searchLabel = translate(COPY, 'search', locale);
   const [query, setQuery] = React.useState('');
   const all = React.useMemo(outlineIconNames, []);
   const names = all.filter((name) => name.includes(query.trim().toLowerCase()));
@@ -175,7 +199,8 @@ export const Catalog = () => {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--uai-spacing-md)', width: '100%' }}>
       <input
         type="search"
-        placeholder="Buscar ícone"
+        placeholder={searchLabel}
+        aria-label={searchLabel}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         style={{ maxWidth: 'var(--uai-width-panel)', padding: 'var(--uai-spacing-xs) var(--uai-spacing-sm)', font: 'inherit' }}

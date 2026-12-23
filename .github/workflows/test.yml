@@ -38,6 +38,7 @@ jobs:
           npm run lint:uai-tokens
           npm run lint:uai-elements
           npm run docs:check-uai
+          npm run storybook:check-localization
           npm run test:contracts
           npm run code-connect:test
 

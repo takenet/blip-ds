@@ -1,14 +1,35 @@
 import { Story, ArgsTable, Canvas } from '@storybook/addon-docs/blocks';
 import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Unstyled } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta id="vamos-começar-ds-no-vue-aplicação" title="Getting Started/DS no Vue" />
 
 
 # Vue
 
+<Localized locale="en">
+
+See the examples below to configure the technology.
+
+File: `main.js`
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Para configurar a tecnologia veja os exemplos abaixo.
 
-Arquivo: main.js
+Arquivo: `main.js`
+
+</Localized>
+
+<Localized locale="es">
+
+Consulta los ejemplos siguientes para configurar la tecnología.
+
+Archivo: `main.js`
+
+</Localized>
 
 ```jsx
 import Vue from 'vue'
@@ -29,9 +50,29 @@ new Vue({
   render: h => h(App),
 }).$mount('#app')
 ```
+<Localized locale="en">
+
+The components should be available in any Vue component.
+
+## Example
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Os componentes devem estar disponíveis em qualquer Vue components.
 
 ## Exemplo
+
+</Localized>
+
+<Localized locale="es">
+
+Los componentes deben estar disponibles en cualquier componente de Vue.
+
+## Ejemplo
+
+</Localized>
 
 ```jsx
 export default {

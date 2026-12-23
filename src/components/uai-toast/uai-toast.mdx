@@ -1,9 +1,26 @@
 import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
 import * as ToastStories from './uai-toast.stories';
+import { Localized } from '../../../.storybook/Localization';
 
 <Meta isTemplate />
 
 # Toast
+
+<Localized locale="en">
+
+## Overview
+
+Short notification that floats over the page, showing the result of an action or a system message: system, info, success, warning, and error. Use for transient feedback; for notices that must remain on the page, use `uai-banner`, and for decisions, use `uai-modal`.
+
+In React, import `UaiToast`, `UaiThemeProvider`, and `showToast` from `blip-ds-react` (or from `blip-ds-react/dist/scoped`, with prefixed tags). Declare the theme at the root and load the **Figtree** font and UAI icons CSS (`blip-tokens/uai-icons/css`) once in the application.
+
+## How to use
+
+The simplest approach is `showToast`: it creates the toast, stacks it at the requested position, and removes it from the page after it closes. It resolves with the toast element so you can listen to events.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Visão geral
 
@@ -14,6 +31,22 @@ No React, importe `UaiToast`, `UaiThemeProvider` e `showToast` de `blip-ds-react
 ## Como usar
 
 O jeito mais simples é `showToast`: ele cria o toast, o empilha na posição pedida e o tira da página depois que ele fecha. Resolve com o elemento do toast, para ouvir os eventos.
+
+</Localized>
+
+<Localized locale="es">
+
+## Visión general
+
+Notificación breve que flota sobre la página con el resultado de una acción o un mensaje del sistema: system, info, success, warning y error. Úsala para comentarios transitorios; para avisos que deben permanecer en la página, usa `uai-banner`, y para decisiones, `uai-modal`.
+
+En React, importa `UaiToast`, `UaiThemeProvider` y `showToast` desde `blip-ds-react` (o desde `blip-ds-react/dist/scoped`, con etiquetas con prefijo). Declara el tema en la raíz y carga la fuente **Figtree** y el CSS de los íconos UAI (`blip-tokens/uai-icons/css`) una sola vez en la aplicación.
+
+## Cómo usar
+
+La forma más sencilla es `showToast`: crea el toast, lo apila en la posición solicitada y lo elimina de la página cuando se cierra. Resuelve con el elemento del toast para escuchar sus eventos.
+
+</Localized>
 
 ```jsx
 import { showToast } from 'blip-ds-react';
@@ -26,18 +59,67 @@ const save = async () => {
 
 <Canvas of={ToastStories.ShowToast} />
 
+<Localized locale="en">
+
+Outside React, use `showToast` from `blip-ds` or call `show()` on a `<uai-toast>`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 Fora do React, use `showToast` de `blip-ds` ou chame `show()` em um `<uai-toast>`.
+
+</Localized>
+
+<Localized locale="es">
+
+Fuera de React, usa `showToast` de `blip-ds` o llama a `show()` en un `<uai-toast>`.
+
+</Localized>
 
 ## Playground
 
 <Canvas of={ToastStories.Playground} />
 <Controls of={ToastStories.Playground} />
 
+<Localized locale="en">
+
+## Variants
+
+Each variant has its own icon and uses semantic tokens: `system` (inverted action surface), `info`, `success`, `warning`, and `error`. Meaning never relies on color alone: the icon accompanies the variant.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
 ## Variantes
 
 Cada variante tem um ícone próprio e usa tokens semânticos: `system` (superfície de ação invertida), `info`, `success`, `warning` e `error`. O significado nunca depende só da cor: o ícone acompanha a variante.
 
+</Localized>
+
+<Localized locale="es">
+
+## Variantes
+
+Cada variante tiene su propio ícono y usa tokens semánticos: `system` (superficie de acción invertida), `info`, `success`, `warning` y `error`. El significado nunca depende solo del color: el ícono acompaña a la variante.
+
+</Localized>
+
 <Canvas of={ToastStories.Variants} />
+
+<Localized locale="en">
+
+## Content
+
+- `heading` is optional: a short, direct title without a trailing period stating the reason for the notification.
+- `message` is a short text, preferably a single line. It is plain text, never HTML; for a link, use the default slot.
+- `actionLabel` shows an action button such as "Undo": it emits `uaiToastAction` and closes the toast.
+- `closable` (enabled by default) shows the close button; `closeLabel` is its accessible name.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Conteúdo
 
@@ -46,7 +128,36 @@ Cada variante tem um ícone próprio e usa tokens semânticos: `system` (superf�
 - `actionLabel` mostra um botão de ação, como "Desfazer": ele emite `uaiToastAction` e fecha o toast.
 - `closable` (ligado por padrão) mostra o botão de fechar; `closeLabel` é o nome acessível dele.
 
+</Localized>
+
+<Localized locale="es">
+
+## Contenido
+
+- `heading` es opcional: un título breve y directo, sin punto final, que indica el motivo de la notificación.
+- `message` es un texto corto, preferiblemente de una sola línea. Es texto plano, nunca HTML; para un enlace, usa el slot por defecto.
+- `actionLabel` muestra un botón de acción, como "Deshacer": emite `uaiToastAction` y cierra el toast.
+- `closable` (activado por defecto) muestra el botón de cierre; `closeLabel` es su nombre accesible.
+
+</Localized>
+
 <Canvas of={ToastStories.Content} />
+
+<Localized locale="en">
+
+## Timing
+
+`duration` is the time, in milliseconds, before the toast auto-closes; `0` (default) keeps it open. A bar at the bottom of the toast (part `progress`) shrinks over that duration. Both the timer and bar pause while the pointer or focus is on the toast or stack, and while the page is in the background, resuming from where they left off. Give users time to read: 5 seconds or more, and no timeout for errors that require action.
+
+## Stack
+
+With more than one toast in the same position, older toasts sit behind the newest one: each peeks `spacing/sm` (12px) behind the one in front, scaled 5% smaller per level (minimum 90%), with hidden content. Up to three are visible; additional toasts wait for front ones to close. Hovering or focusing the stack expands it with `spacing/sm` between toasts, one after another, and pauses all timers; leaving hover and focus collapses it again. Only the front toast's progress bar is shown while collapsed.
+
+The toast enters from the screen edge, one toast height away, slightly scaled down (96%) and blurred, and exits the same way. All animations use `duration/moderate` and `easing/standard`; under `prefers-reduced-motion: reduce`, toasts fade in and out and the stack switches without motion. The progress bar remains active because it conveys information.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Tempo
 
@@ -58,27 +169,150 @@ Com mais de um toast na mesma posição, os mais antigos ficam atrás do mais no
 
 O toast entra pela borda da tela, a uma altura dele de distância, um pouco menor (96%) e desfocado, e sai pelo mesmo caminho. Tudo com `duration/moderate` e `easing/standard`; com `prefers-reduced-motion: reduce`, os toasts só aparecem e somem com fade, e a pilha muda sem movimento. A linha de tempo continua, por ser informação.
 
+</Localized>
+
+<Localized locale="es">
+
+## Tiempo
+
+`duration` es el tiempo, en milisegundos, hasta que el toast se cierra automáticamente; `0` (por defecto) lo mantiene abierto. Una barra en la base del toast (part `progress`) se reduce durante ese tiempo. El temporizador y la barra se pausan mientras el cursor o el foco están sobre el toast o la pila, y mientras la página está en segundo plano, reanudándose desde donde quedaron. Da tiempo suficiente para leer: 5 segundos o más, y sin temporizador para errores que requieran una acción.
+
+## Pila
+
+Cuando hay más de un toast en la misma posición, los más antiguos quedan detrás del más reciente: cada uno asoma `spacing/sm` (12px) detrás del frontal, un 5% más pequeño por nivel (mínimo 90%), con su contenido oculto. Se muestran como máximo tres; los demás esperan a que se cierren los del frente. Pasar el cursor o llevar el foco a la pila la expande con `spacing/sm` entre los toasts, uno tras otro, y pausa todos los temporizadores; al retirar el cursor y el foco, vuelve a cerrarse. Solo se muestra la barra de tiempo del toast frontal cuando la pila está cerrada.
+
+El toast entra desde el borde de la pantalla, a una distancia equivalente a su altura, ligeramente más pequeño (96%) y desenfocado, y sale por el mismo camino. Todo usa `duration/moderate` y `easing/standard`; con `prefers-reduced-motion: reduce`, los toasts solo aparecen y desaparecen con desvanecimiento, y la pila cambia sin movimiento. La barra de tiempo continúa por ser informativa.
+
+</Localized>
+
 <Canvas of={ToastStories.Stack} />
+
+<Localized locale="en">
+
+## Action
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Ação
 
+</Localized>
+
+<Localized locale="es">
+
+## Acción
+
+</Localized>
+
 <Canvas of={ToastStories.WithAction} sourceState="shown" />
+
+<Localized locale="en">
+
+## Positions
+
+Toasts live inside a `uai-toast-container`, a fixed stack at `top-left`, `top-center`, `top-right`, `bottom-left` (default), `bottom-center`, or `bottom-right`. The newest toast sits closest to the screen edge. `showToast` and `show()` create the container for that position inside `uai-theme-provider` (the closest one to the toast, or the first on the page), so toasts inherit its theme.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Posições
 
 Os toasts ficam em um `uai-toast-container`, uma pilha fixa em `top-left`, `top-center`, `top-right`, `bottom-left` (padrão), `bottom-center` ou `bottom-right`. O toast mais novo fica junto da borda da tela. `showToast` e `show()` criam o container da posição dentro do `uai-theme-provider` (o mais próximo do toast, ou o primeiro da página), então os toasts seguem o tema dele.
 
+</Localized>
+
+<Localized locale="es">
+
+## Posiciones
+
+Los toasts viven dentro de un `uai-toast-container`, una pila fija en `top-left`, `top-center`, `top-right`, `bottom-left` (predeterminado), `bottom-center` o `bottom-right`. El toast más reciente se ubica junto al borde de la pantalla. `showToast` y `show()` crean el contenedor de la posición dentro de `uai-theme-provider` (el más cercano al toast o el primero de la página), para que los toasts hereden su tema.
+
+</Localized>
+
 <Canvas of={ToastStories.Positions} />
+
+<Localized locale="en">
+
+The container opens in the browser's top layer (Popover API), so toasts render above an open modal. Because a modal makes everything outside it inert, when a modal is open `showToast` and `show()` create the container inside the modal; when the modal closes, open toasts move to the page container and remain visible.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 O container abre na camada superior do navegador (Popover API), então os toasts ficam acima de um modal aberto. Um modal deixa inerte tudo o que está fora dele, então, com um modal aberto, `showToast` e `show()` criam o container dentro do modal; quando o modal fecha, os toasts abertos passam para o container da página e continuam na tela.
 
+</Localized>
+
+<Localized locale="es">
+
+El contenedor se abre en la capa superior del navegador (Popover API), por lo que los toasts aparecen por encima de un modal abierto. Como un modal vuelve inerte todo lo que está fuera de él, cuando hay un modal abierto `showToast` y `show()` crean el contenedor dentro del modal; cuando el modal se cierra, los toasts abiertos pasan al contenedor de la página y siguen visibles.
+
+</Localized>
+
 <Canvas of={ToastStories.OverAModal} sourceState="shown" />
+
+<Localized locale="en">
+
+## Declarative toast
+
+You can also declare the container and toast directly and control `open`. When declared inside a container, the toast remains in the DOM after closing.
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Toast declarado
 
 Também é possível declarar o container e o toast e controlar `open`. Declarado dentro de um container, o toast continua na página depois de fechar.
 
+</Localized>
+
+<Localized locale="es">
+
+## Toast declarativo
+
+También puedes declarar el contenedor y el toast directamente y controlar `open`. Al declararse dentro de un contenedor, el toast permanece en la página después de cerrarse.
+
+</Localized>
+
 <Canvas of={ToastStories.Declarative} sourceState="shown" />
+
+<Localized locale="en">
+
+## Events and methods
+
+| Event            | When                                                                                           |
+| ---------------- | ---------------------------------------------------------------------------------------------- |
+| `uaiToastOpen`   | The toast opened.                                                                              |
+| `uaiToastClose`  | The toast closed; `detail.reason` is `close-button`, `action`, `timeout`, `escape`, or `method`. |
+| `uaiToastAction` | The action button was clicked (before the toast closes).                                       |
+
+`show(options?)` opens the toast (options override props with the same name) and `close()` closes it.
+
+## Accessibility
+
+The container is a region (`role="region"`, name "Notificações", customizable via `label`) and announces each toast that opens: `polite` for system, info, and success, and `assertive` for warning and error. A toast outside a container is its own live region (`role="status"` or `role="alert"`). Focus does not move to the toast. When focused inside it, `Escape` closes it. Buttons are native `<button>` elements with visible focus and a 40px target size.
+
+## Migration from `bds-toast`
+
+Replace `BdsToast` with `UaiToast` (or the `create()` method with `showToast` or `show()`) and wrap the application in `UaiThemeProvider`. Differences:
+
+- `toastTitle` and `toastText` become `heading` and `message`. `message` is plain text: HTML from `toastText` is not interpreted; for links, use the slot.
+- **`duration` is in milliseconds** (previously in seconds): `duration: 5` becomes `duration: 5000`.
+- Variants: `system`, `info`, `success`, `warning`, and `error`. `undo`, `redo`, and `notification` map to `system`; for undo, use `actionLabel="Desfazer"`.
+- `actionType` and `buttonAction` are removed: the close button is `closable` and the action is `actionLabel`, with the `uaiToastAction` event (replacing `toastButtonClick`).
+- `show` and `hide` (props) become `open`, `show()`, and `close()`. Timing pauses on hover or focus, and `Escape` closes the toast.
+- `position` adds `top-center` and `bottom-center`; the container is `uai-toast-container`.
+
+Tokens: `action-primary-default`, `action-primary-foreground`, `surface-paper`, `content-primary`, `feedback-info`, `feedback-success`, `feedback-warning`, `feedback-error`, `border-width-default`, `radius-md`, `radius-lg`, `radius-xl`, `spacing-xs`, `spacing-sm`, `spacing-md`, `spacing-xl`, `spacing-4xl`, `sizing-xl`, `sizing-3xl`, `control-height-medium`, `width-dialog`, `elevation-dialog`, `body-base`, `font-weight-medium`, `border-ring`, `duration-fast`, `duration-moderate`, `easing-standard`, and `breakpoint-sm`.
+
+[Component in UAI Core](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=2827-6298).
+
+</Localized>
+
+<Localized locale="pt-BR">
 
 ## Eventos e métodos
 
@@ -94,7 +328,7 @@ Também é possível declarar o container e o toast e controlar `open`. Declarad
 
 O container é uma região (`role="region"`, nome "Notificações", que `label` muda) e anuncia cada toast que abre: `polite` para system, info e success, e `assertive` para warning e error. Um toast fora de um container é a própria região viva (`role="status"` ou `role="alert"`). O foco não vai para o toast. Com o foco nele, `Escape` o fecha. Os botões são `<button>` nativos, com foco visível e alvo de 40px.
 
-## Migração do bds-toast
+## Migração do `bds-toast`
 
 Troque `BdsToast` por `UaiToast` (ou o método `create()` por `showToast` ou `show()`) e envolva a aplicação em `UaiThemeProvider`. Diferenças:
 
@@ -108,3 +342,38 @@ Troque `BdsToast` por `UaiToast` (ou o método `create()` por `showToast` ou `sh
 Tokens: `action-primary-default`, `action-primary-foreground`, `surface-paper`, `content-primary`, `feedback-info`, `feedback-success`, `feedback-warning`, `feedback-error`, `border-width-default`, `radius-md`, `radius-lg`, `radius-xl`, `spacing-xs`, `spacing-sm`, `spacing-md`, `spacing-xl`, `spacing-4xl`, `sizing-xl`, `sizing-3xl`, `control-height-medium`, `width-dialog`, `elevation-dialog`, `body-base`, `font-weight-medium`, `border-ring`, `duration-fast`, `duration-moderate`, `easing-standard` e `breakpoint-sm`.
 
 [Componente no UAI Core](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=2827-6298).
+
+</Localized>
+
+<Localized locale="es">
+
+## Eventos y métodos
+
+| Evento           | Cuándo                                                                                       |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| `uaiToastOpen`   | El toast se abrió.                                                                           |
+| `uaiToastClose`  | El toast se cerró; `detail.reason` es `close-button`, `action`, `timeout`, `escape` o `method`. |
+| `uaiToastAction` | Se hizo clic en el botón de acción (antes de que se cierre el toast).                        |
+
+`show(options?)` abre el toast (las opciones sobrescriben las props del mismo nombre) y `close()` lo cierra.
+
+## Accesibilidad
+
+El contenedor es una región (`role="region"`, nombre "Notificações", personalizable mediante `label`) y anuncia cada toast que se abre: `polite` para system, info y success, y `assertive` para warning y error. Un toast fuera de un contenedor es su propia región viva (`role="status"` o `role="alert"`). El foco no se mueve al toast. Cuando tiene el foco, `Escape` lo cierra. Los botones son elementos `<button>` nativos, con foco visible y un área objetivo de 40px.
+
+## Migración desde `bds-toast`
+
+Reemplaza `BdsToast` por `UaiToast` (o el método `create()` por `showToast` o `show()`) y envuelve la aplicación en `UaiThemeProvider`. Diferencias:
+
+- `toastTitle` y `toastText` pasan a ser `heading` y `message`. `message` es texto plano: el HTML de `toastText` no se interpreta; para enlaces, usa el slot.
+- **`duration` está en milisegundos** (en el legado era en segundos): `duration: 5` pasa a ser `duration: 5000`.
+- Variantes: `system`, `info`, `success`, `warning` y `error`. `undo`, `redo` y `notification` pasan a `system`; para deshacer, usa `actionLabel="Desfazer"`.
+- `actionType` y `buttonAction` se eliminan: el botón de cierre es `closable` y la acción es `actionLabel`, con el evento `uaiToastAction` (en lugar de `toastButtonClick`).
+- `show` y `hide` (props) pasan a ser `open`, `show()` y `close()`. El tiempo se pausa con el cursor o el foco, y `Escape` cierra el toast.
+- `position` añade `top-center` y `bottom-center`; el contenedor es `uai-toast-container`.
+
+Tokens: `action-primary-default`, `action-primary-foreground`, `surface-paper`, `content-primary`, `feedback-info`, `feedback-success`, `feedback-warning`, `feedback-error`, `border-width-default`, `radius-md`, `radius-lg`, `radius-xl`, `spacing-xs`, `spacing-sm`, `spacing-md`, `spacing-xl`, `spacing-4xl`, `sizing-xl`, `sizing-3xl`, `control-height-medium`, `width-dialog`, `elevation-dialog`, `body-base`, `font-weight-medium`, `border-ring`, `duration-fast`, `duration-moderate`, `easing-standard` y `breakpoint-sm`.
+
+[Componente en UAI Core](https://www.figma.com/design/J9sL59g1hQEPBhTqy8F644/-DS--Blip-Inteligence?node-id=2827-6298).
+
+</Localized>
