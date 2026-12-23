@@ -9,14 +9,10 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const auditPath = 'storybook-localization-audit.json';
 const sourcePaths = [
   '.storybook',
-  'src',
-  'blip-ds-react/src',
-  'storybook-server',
-  'package.json',
-  'package-lock.json',
-  'blip-ds-react/package.json',
-  'blip-ds-react/package-lock.json',
-  'stencil.config.ts',
+  'src/pages',
+  ':(glob)src/**/*.mdx',
+  ':(glob)src/**/*.stories.*',
+  ':(glob)src/**/*.locales.json',
 ];
 
 export function auditLocalization(files, audit) {

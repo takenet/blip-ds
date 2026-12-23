@@ -21,7 +21,7 @@ export const sidebarLabels = {
   'components-layout': ['Layout', 'Layout', 'Diseño'],
   'components-data-visualization': ['Data Visualization', 'Visualização de dados', 'Visualización de datos'],
   'components-overlays': ['Overlays', 'Camadas sobrepostas', 'Capas superpuestas'],
-  'components-feedback': ['Feedback', 'Feedback', 'Comentarios'],
+  'components-feedback': ['Feedback', 'Feedback', 'Feedback'],
   'vamos-começar-instalação--installation': ['Installation', 'Instalação', 'Instalación'],
   'vamos-começar-configuração-de-estilo--visão-geral': ['Style configuration', 'Configuração de estilo', 'Configuración de estilos'],
   'vamos-começar-ds-no-angular-aplicação--visão-geral': ['DS in Angular', 'DS no Angular', 'DS en Angular'],

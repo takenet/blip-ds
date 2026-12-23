@@ -44,7 +44,7 @@ export const globalTypes = {
   },
   hasTheme: {
     name: 'Theme',
-    description: 'Defina o tema que o componente será aplicado',
+    description: 'Theme applied to Storybook and components',
     values: [
       { name: 'light', value: '#ffffff' },
       { name: 'dark', value: '#292929' },
@@ -123,12 +123,11 @@ export const decorators = [
     const { hasTheme } = context.globals;
 
     const themeValue = () => {
-      if (hasTheme == 'light') {
-        return 'light';
-      } else if (hasTheme == 'dark') {
-        return 'dark';
+      if (hasTheme === 'light' || hasTheme === 'dark') {
+        return hasTheme;
       }
-    }
+      return readTheme();
+    };
 
     // Ensure components are fully loaded before rendering
     React.useEffect(() => {

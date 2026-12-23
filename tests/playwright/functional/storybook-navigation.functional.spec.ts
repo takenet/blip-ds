@@ -144,7 +144,7 @@ test('switches the manager, documentation and canvas theme and remembers it', as
   const iframe = page.frameLocator('#storybook-preview-iframe');
   await expect(iframe.locator('html')).toHaveAttribute('data-storybook-theme', 'light');
   const lightSidebarColor = await sidebar.evaluate((node) => getComputedStyle(node).color);
-  await page.getByRole('button', { name: /Defina o tema/ }).click();
+  await page.getByRole('button', { name: /Theme applied to Storybook and components/i }).click();
   await page.getByRole('option', { name: 'dark', exact: true }).click();
 
   await expect(iframe.locator('html')).toHaveAttribute('data-storybook-theme', 'dark');
@@ -165,7 +165,7 @@ test('switches the manager, documentation and canvas theme and remembers it', as
   await page.goto('/?path=/docs/welcome--welcome', { waitUntil: 'domcontentloaded' });
   await expect(iframe.locator('.welcome__container')).toHaveCSS('background-color', 'rgb(24, 26, 27)');
   await expect(iframe.locator('.welcome__pulse-svg stop').last()).toHaveCSS('stop-color', 'rgb(173, 180, 184)');
-  await page.getByRole('button', { name: /Defina o tema/ }).click();
+  await page.getByRole('button', { name: /Theme applied to Storybook and components/i }).click();
   await page.getByRole('option', { name: 'light', exact: true }).click();
   await expect(iframe.locator('html')).toHaveAttribute('data-storybook-theme', 'light');
   await expect(iframe.locator('.welcome__container')).toHaveCSS('background-color', 'rgb(14, 114, 246)');

@@ -10,7 +10,7 @@ import motionUsage from './motion-usage.locales.json';
 import layoutUsage from './layout-usage.locales.json';
 import typographyUsage from './typography-usage.locales.json';
 import { translate, useStorybookLocale } from '../../../.storybook/Localization';
-import { UaiThemeProvider, UaiTypo } from '../../../blip-ds-react/dist/components';
+import { UaiTypo } from '../../../blip-ds-react/dist/components';
 import { textStyleProps, uaiTokens } from './uai-tokens.mjs';
 
 const TOKENS = uaiTokens(light, dark, usage.tokens);
@@ -179,29 +179,27 @@ export const TextStyles = () => {
     .map((style) => ({ ...style, props: textStyleProps(style.name) }))
     .sort((a, b) => rank(a.props) - rank(b.props));
   return (
-    <UaiThemeProvider theme="light">
-      <Table head={headings[locale]}>
-        {styles.map((style) => (
-          <tr key={style.name}>
-            <td style={cell}>
-              <code>{style.name}</code>
-            </td>
-            <td style={cell}>
-              <UaiTypo {...style.props} margin={false} noWrap>
-                Aa Bb Cc
-              </UaiTypo>
-            </td>
-            <td style={cell}>
-              <code style={mono}>
-                variant="{style.props.variant}" bold="{style.props.bold}"
-                {style.props.letterSpacing === 'expanded' ? ' letterSpacing="expanded"' : ''}
-              </code>
-            </td>
-            <td style={cell}>{translate(descriptions, style.name, locale)}</td>
-          </tr>
-        ))}
-      </Table>
-    </UaiThemeProvider>
+    <Table head={headings[locale]}>
+      {styles.map((style) => (
+        <tr key={style.name}>
+          <td style={cell}>
+            <code>{style.name}</code>
+          </td>
+          <td style={cell}>
+            <UaiTypo {...style.props} margin={false} noWrap>
+              Aa Bb Cc
+            </UaiTypo>
+          </td>
+          <td style={cell}>
+            <code style={mono}>
+              variant="{style.props.variant}" bold="{style.props.bold}"
+              {style.props.letterSpacing === 'expanded' ? ' letterSpacing="expanded"' : ''}
+            </code>
+          </td>
+          <td style={cell}>{translate(descriptions, style.name, locale)}</td>
+        </tr>
+      ))}
+    </Table>
   );
 };
 
