@@ -1,0 +1,1 @@
+import{U as o,d as s}from"./p-CfTwkIdf.js";const f=o,p=s;export{f as UaiIcon,p as defineCustomElement}
