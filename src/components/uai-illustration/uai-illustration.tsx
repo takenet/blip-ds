@@ -68,9 +68,9 @@ export class UaiIllustration {
   }
 
   render(): HTMLElement {
+    const accessibleLabel = this.alt?.trim();
     return (
       <Host
-        role="img"
         class={{
           'uai-illustration': true,
         }}
@@ -83,11 +83,18 @@ export class UaiIllustration {
             onError={() => {
               this.illustrationContent = undefined;
             }}
-            alt={this.alt}
+            alt={this.alt ?? ''}
             data-test={this.dataTest}
           />
         ) : (
-          <div class="default" part="placeholder" data-test={this.dataTest}></div>
+          <div
+            class="default"
+            part="placeholder"
+            role={accessibleLabel ? 'img' : undefined}
+            aria-label={accessibleLabel || undefined}
+            aria-hidden={accessibleLabel ? undefined : 'true'}
+            data-test={this.dataTest}
+          ></div>
         )}
       </Host>
     );

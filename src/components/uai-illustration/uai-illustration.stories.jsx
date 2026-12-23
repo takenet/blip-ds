@@ -1,5 +1,5 @@
 import React from 'react';
-import { UaiIllustration, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiIllustration } from '../../../blip-ds-react/dist/components';
 import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-illustration.mdx';
 
@@ -31,13 +31,6 @@ export default {
       page: DocumentationTemplate,
     },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
 };
 
 const TYPES = [

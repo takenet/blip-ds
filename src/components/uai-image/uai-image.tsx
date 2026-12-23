@@ -86,13 +86,10 @@ export class UaiImage {
 
   @State() currentSrc: string;
 
+  @State() private loadAttempt = 0;
+
   componentWillLoad() {
     this.loadImage();
-  }
-
-  componentDidLoad() {
-    this.element.style.width = this.width ? this.width : 'auto';
-    this.element.style.height = this.height?.length > 0 ? this.height : 'auto';
   }
 
   /**
@@ -108,13 +105,29 @@ export class UaiImage {
     this.loadError = false;
     this.currentSrc = this.src || undefined;
     this.imageHasLoading = !!this.currentSrc;
+    this.loadAttempt += 1;
   }
+
+  private handleImgRef = (el?: HTMLImageElement): void => {
+    if (el && el.complete && el.naturalWidth > 0 && !this.imageLoaded) {
+      this.imageLoaded = true;
+      this.imageHasLoading = false;
+    }
+  };
 
   render(): JSX.Element {
     return (
-      <Host class={{ empty_img: !this.imageLoaded }}>
+      <Host
+        class={{ empty_img: !this.imageLoaded }}
+        style={{
+          width: this.width ? this.width : 'auto',
+          height: this.height?.length > 0 ? this.height : 'auto',
+        }}
+      >
         {this.currentSrc && !this.loadError && (
           <img
+            key={`img-${this.loadAttempt}`}
+            ref={this.handleImgRef}
             part="image"
             src={this.currentSrc}
             alt={this.alt}

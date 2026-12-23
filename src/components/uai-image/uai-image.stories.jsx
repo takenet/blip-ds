@@ -1,5 +1,5 @@
 import React from 'react';
-import { UaiImage, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiImage } from '../../../blip-ds-react/dist/components';
 import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-image.mdx';
 
@@ -31,13 +31,6 @@ export default {
       page: DocumentationTemplate,
     },
   },
-  decorators: [
-    (Story, context) => (
-      <UaiThemeProvider theme={context.globals.hasTheme === 'dark' ? 'dark' : 'light'}>
-        <Story />
-      </UaiThemeProvider>
-    ),
-  ],
 };
 
 export const Playground = (args) => <UaiImage {...args} />;
@@ -102,7 +95,7 @@ export const States = () => {
         height="var(--uai-width-menu)"
       />
       <UaiImage
-        src="https://invalid.local/broken.png"
+        src="data:image/png;base64,invalid"
         alt={translate(COPY, 'errorAlt', locale)}
         width="var(--uai-width-menu)"
         height="var(--uai-width-menu)"

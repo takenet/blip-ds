@@ -78,8 +78,8 @@ import { UaiIllustration, UaiThemeProvider } from 'blip-ds-react/dist/components
 
 ## Accessibility
 
-- The host element sets `role="img"`.
-- Always pass a concise `alt` when the illustration communicates information not repeated in adjacent text.
+- Image semantics live on the rendered `<img>` (`alt={alt ?? ''}`).
+- In fallback/placeholder mode, decorative illustrations (`alt=""` or omitted) are marked `aria-hidden="true"`, while informative ones expose `role="img"` and `aria-label`.
 
 ## Migration from `bds-illustration`
 
@@ -95,8 +95,8 @@ import { UaiIllustration, UaiThemeProvider } from 'blip-ds-react/dist/components
 
 ## Acessibilidade
 
-- O elemento host define `role="img"`.
-- Passe um `alt` conciso sempre que a ilustração comunicar informação não repetida no texto adjacente.
+- A semântica de imagem fica no `<img>` interno (`alt={alt ?? ''}`).
+- No estado de placeholder, ilustrações decorativas (`alt=""` ou omitido) recebem `aria-hidden="true"`, enquanto ilustrações informativas expõem `role="img"` e `aria-label`.
 
 ## Migração do `bds-illustration`
 
@@ -112,8 +112,8 @@ Paridade 1:1 de contrato. Troque `<bds-illustration>` / `BdsIllustration` por `<
 
 ## Accesibilidad
 
-- El elemento host define `role="img"`.
-- Proporciona un `alt` conciso siempre que la ilustración comunique información que no se repita en el texto adyacente.
+- La semántica de imagen reside en el `<img>` interno (`alt={alt ?? ''}`).
+- En el estado de marcador de posición, las ilustraciones decorativas (`alt=""` u omitido) reciben `aria-hidden="true"`, mientras que las informativas exponen `role="img"` y `aria-label`.
 
 ## Migración desde `bds-illustration`
 

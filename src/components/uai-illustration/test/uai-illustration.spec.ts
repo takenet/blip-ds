@@ -28,8 +28,27 @@ describe('uai-illustration', () => {
     expect(page.rootInstance.name).toBeUndefined();
     expect(page.rootInstance.alt).toBeUndefined();
     expect(page.rootInstance.dataTest).toBe(null);
-    expect(page.root.getAttribute('role')).toBe('img');
+    expect(page.root.getAttribute('role')).toBeNull();
     expect(page.root).toHaveClass('uai-illustration');
+    const placeholder = page.root.shadowRoot.querySelector('.default');
+    expect(placeholder.getAttribute('aria-hidden')).toBe('true');
+    expect(placeholder.getAttribute('role')).toBeNull();
+  });
+
+  it('exposes role="img" and aria-label on placeholder when alt is provided', async () => {
+    mockGetAssetUrl.mockImplementation(() => {
+      throw new Error('Unknown asset');
+    });
+
+    const page = await newSpecPage({
+      components: [UaiIllustration],
+      html: `<uai-illustration name="unknown" alt="Empty state"></uai-illustration>`,
+    });
+
+    const placeholder = page.root.shadowRoot.querySelector('.default');
+    expect(placeholder.getAttribute('role')).toBe('img');
+    expect(placeholder.getAttribute('aria-label')).toBe('Empty state');
+    expect(placeholder.getAttribute('aria-hidden')).toBeNull();
   });
 
   it('resolves the versioned asset URL and renders an img element', async () => {

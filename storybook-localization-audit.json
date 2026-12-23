@@ -1562,7 +1562,7 @@
       ]
     },
     "src/components/uai-illustration/uai-illustration.mdx": {
-      "sha256": "5c426fbfc1d1e71eddda7a51d204b4f58aca4950bd8a1d8108bfebefc17a3064",
+      "sha256": "82047dd04bee96b22b5ce739c1f0e426c3a9e4903a3cbf453799587faa993242",
       "kind": "localized",
       "locales": [
         "en",
@@ -1571,7 +1571,7 @@
       ]
     },
     "src/components/uai-illustration/uai-illustration.stories.jsx": {
-      "sha256": "b24c085104bb50ab2da52ca1ba27202e10d6097610c608131802b601bcee6369",
+      "sha256": "e84753f267072224f65cad5687d0dcc55741a74a72c7ea4cf681dede611b3036",
       "kind": "localized",
       "locales": [
         "en",
@@ -1589,7 +1589,7 @@
       ]
     },
     "src/components/uai-image/uai-image.stories.jsx": {
-      "sha256": "27dcf06f463858841164a492a1c8e116b06069ed3b34db4972504e988d6429a8",
+      "sha256": "eda46ed21a1e42871a35ff8d8161a5e98ec7bccbf879b69b2a67021c9198158b",
       "kind": "localized",
       "locales": [
         "en",

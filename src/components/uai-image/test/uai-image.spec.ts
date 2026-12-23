@@ -65,7 +65,7 @@ describe('uai-image', () => {
     expect(image.getAttribute('draggable')).toBe('false');
   });
 
-  it('preserves dimensions, defaults, and loadImage() method', async () => {
+  it('preserves dimensions, updates them reactively, and reloads via loadImage()', async () => {
     const page = await newSpecPage({
       components: [UaiImage],
       html: `<uai-image src="${url}" width="300px" height="200px"></uai-image>`,
@@ -74,8 +74,22 @@ describe('uai-image', () => {
     expect(page.root.style.height).toBe('200px');
     expect(page.rootInstance.objectFit).toBe('cover');
     expect(page.rootInstance.dataTest).toBe(null);
+
+    page.root.width = '400px';
+    page.root.height = '240px';
+    await page.waitForChanges();
+    expect(page.root.style.width).toBe('400px');
+    expect(page.root.style.height).toBe('240px');
+
+    const firstImg = page.root.shadowRoot.querySelector('img');
+    firstImg.dispatchEvent(new Event('load'));
+    await page.waitForChanges();
+    expect(page.rootInstance.imageLoaded).toBe(true);
+
     await page.rootInstance.loadImage();
     await page.waitForChanges();
-    expect(page.root.shadowRoot.querySelector('img').getAttribute('src')).toBe(url);
+    const reloadedImg = page.root.shadowRoot.querySelector('img');
+    expect(reloadedImg.getAttribute('src')).toBe(url);
+    expect(reloadedImg).not.toBe(firstImg);
   });
 });
