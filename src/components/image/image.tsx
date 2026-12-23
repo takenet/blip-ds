@@ -3,6 +3,9 @@ import type { JSX } from '@stencil/core';
 
 export type ObjectFitValue = 'fill' | 'contain' | 'cover' | 'none' | 'scale-down';
 
+/**
+ * @deprecated Use `uai-image` instead.
+ */
 @Component({
   tag: 'bds-image',
   styleUrl: 'image.scss',
