@@ -31,6 +31,19 @@ The host is aria-hidden: the skeleton is decorative and the loading state is ann
 | `"skeleton"` | The placeholder surface.                                           |
 
 
+## Dependencies
+
+### Used by
+
+ - [uai-image](../uai-image)
+
+### Graph
+```mermaid
+graph TD;
+  uai-image --> uai-skeleton
+  style uai-skeleton fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

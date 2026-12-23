@@ -1,0 +1,15 @@
+@use 'blip-tokens/build/scss/uai-colors-light' as *;
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  .img-feedback {
+    height: 76%;
+  }
+}
+
+:host(.empty_img) {
+  background-color: var(--uai-surface-muted, #{$uai-surface-muted});
+}

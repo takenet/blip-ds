@@ -1,0 +1,23 @@
+@use 'blip-tokens/build/scss/uai-colors-light' as *;
+@use 'blip-tokens/build/scss/uai-dimensions' as *;
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:host(.uai-illustration) {
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .default {
+    width: 100%;
+    height: 100%;
+    background-color: var(--uai-surface-muted, #{$uai-surface-muted});
+    border-radius: var(--uai-radius-md, #{$uai-radius-md});
+  }
+}

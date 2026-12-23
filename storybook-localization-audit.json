@@ -6,20 +6,15 @@
       "kind": "neutral",
       "reason": "Storybook docs theme and locale provider infrastructure"
     },
-    ".storybook/Localization.jsx": {
-      "sha256": "378c29810c137b128d55076d0013be21783ec293468f6512832d9d9e9f721ed0",
-      "kind": "neutral",
-      "reason": "Storybook React locale context and Localized helper"
-    },
-    ".storybook/YourTheme.js": {
-      "sha256": "6adef2d1a635cfacb0c345dc239cc4d34de506b113c0cff46aa3ce4ff8940427",
-      "kind": "neutral",
-      "reason": "Storybook light and dark manager theme configuration"
-    },
     ".storybook/locale-catalog.mjs": {
       "sha256": "f487a3b34f634ef6f41d323c99d58da10f5acc5f877380b9576f1fa90b71b400",
       "kind": "neutral",
       "reason": "Locale constants and strict translation lookup helper"
+    },
+    ".storybook/Localization.jsx": {
+      "sha256": "378c29810c137b128d55076d0013be21783ec293468f6512832d9d9e9f721ed0",
+      "kind": "neutral",
+      "reason": "Storybook React locale context and Localized helper"
     },
     ".storybook/main.js": {
       "sha256": "881ff8a7ce798820fce84dd68007b5b6740ea38860a489e22dbc1da09a0d4ed6",
@@ -57,7 +52,7 @@
       "reason": "Storybook preview theme stylesheet"
     },
     ".storybook/preview.js": {
-      "sha256": "54cb9cda72f4e64f66ed85f6e9373d5a80064abde09fb0e00511195969a45be9",
+      "sha256": "d37e86c9c0b338424e0bcc73714ca0e097e031707f08ee29acb339415383d7b3",
       "kind": "neutral",
       "reason": "Storybook preview globals, toolbar, sorting, and decorators"
     },
@@ -84,6 +79,11 @@
         "pt-BR",
         "es"
       ]
+    },
+    ".storybook/YourTheme.js": {
+      "sha256": "6adef2d1a635cfacb0c345dc239cc4d34de506b113c0cff46aa3ce4ff8940427",
+      "kind": "neutral",
+      "reason": "Storybook light and dark manager theme configuration"
     },
     "src/components/accordion/accordion-group.mdx": {
       "sha256": "bfc0fd7afbd1d145e969b50deb34133734cf298cfe1c1e6ed82d52b084034c21",
@@ -500,7 +500,7 @@
       ]
     },
     "src/components/illustration/illustration.mdx": {
-      "sha256": "a0a0d01dedaf3acc472911efe8fae53ec8f95fed284193ee727586b2928109c8",
+      "sha256": "7eeb4343eb9fd6f4c58e071459dbf361e53fd41659309af9f1b94050610e8a24",
       "kind": "localized",
       "locales": [
         "en",
@@ -509,7 +509,7 @@
       ]
     },
     "src/components/illustration/illustration.stories.jsx": {
-      "sha256": "fa1faa83cb8771c244bc891d5054689a89d5a0ce370ac3832f8c456fc9c3b0a9",
+      "sha256": "86d6e4ec601eddb36ba1defafcba04a205c13634ed0bde65c2ee4379b39e8a74",
       "kind": "localized",
       "locales": [
         "en",
@@ -518,7 +518,7 @@
       ]
     },
     "src/components/image/image.mdx": {
-      "sha256": "289e5c6cbfcaa21f3a30183741f952b9cfed291f0dc611dcf5920c01d8a80111",
+      "sha256": "21fdd4069dce2ee096c981898a1fa5ddf9b886795dd882cc919615cd88564ad6",
       "kind": "localized",
       "locales": [
         "en",
@@ -527,7 +527,7 @@
       ]
     },
     "src/components/image/image.stories.jsx": {
-      "sha256": "462655f0db2b4807c5e5e6e00a4e717b6f71a2927c00e338b732fdafa486a335",
+      "sha256": "8478eb2835264e5cffbb288cfff5555a265b4ec7f6d84140fbb62e7957a6c412",
       "kind": "localized",
       "locales": [
         "en",
@@ -1554,6 +1554,42 @@
     },
     "src/components/uai-icon/uai-icon.stories.jsx": {
       "sha256": "2ab7cb62aac455af25c056cac2163849cad9297c3a49e76022bfd630d4cc6838",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-illustration/uai-illustration.mdx": {
+      "sha256": "5c426fbfc1d1e71eddda7a51d204b4f58aca4950bd8a1d8108bfebefc17a3064",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-illustration/uai-illustration.stories.jsx": {
+      "sha256": "b24c085104bb50ab2da52ca1ba27202e10d6097610c608131802b601bcee6369",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-image/uai-image.mdx": {
+      "sha256": "c98c643f9437991601042cfeac4b3e99a54a30b55cb489bcb82c9a88de9dc8b7",
+      "kind": "localized",
+      "locales": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "src/components/uai-image/uai-image.stories.jsx": {
+      "sha256": "27dcf06f463858841164a492a1c8e116b06069ed3b34db4972504e988d6429a8",
       "kind": "localized",
       "locales": [
         "en",
