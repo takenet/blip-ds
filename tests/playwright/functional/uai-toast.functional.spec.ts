@@ -15,7 +15,7 @@ test.describe('UaiToast - Storybook', () => {
 
     const toast = page.locator('uai-toast');
     await expect(toast).toBeVisible();
-    await expect(toast).toContainText('Texto curto, preferencialmente 1 linha.');
+    await expect(toast).toContainText('Short text, preferably 1 line.');
     const placement = await toast.evaluate((el) => ({
       container: el.parentElement.localName,
       position: (el.parentElement as any).position,
@@ -34,23 +34,27 @@ test.describe('UaiToast - Storybook', () => {
     await page.getByRole('button', { name: 'error', exact: true }).click();
     const toasts = page.locator('uai-toast');
     await expect(toasts).toHaveCount(2);
-    const [older, newer] = await Promise.all([toasts.nth(0).boundingBox(), toasts.nth(1).boundingBox()]);
-    expect(newer.y).toBeGreaterThan(older.y);
+    await expect
+      .poll(async () => {
+        const [older, newer] = await Promise.all([toasts.nth(0).boundingBox(), toasts.nth(1).boundingBox()]);
+        return older && newer ? newer.y - older.y : 0;
+      })
+      .toBeGreaterThan(0);
   });
 
   test('the action runs and closes the toast', async ({ page }) => {
-    await open(page, 'with-action', 'Arquivar conversa');
-    await page.getByRole('button', { name: 'Arquivar conversa' }).click();
-    await expect(page.getByText('Arquivadas: 1')).toBeVisible();
-    await page.getByRole('button', { name: 'Desfazer', exact: true }).click();
-    await expect(page.getByText('Arquivadas: 0')).toBeVisible();
+    await open(page, 'with-action', 'Archive conversation');
+    await page.getByRole('button', { name: 'Archive conversation' }).click();
+    await expect(page.getByText('Archived: 1')).toBeVisible();
+    await page.getByRole('button', { name: 'Undo', exact: true }).click();
+    await expect(page.getByText('Archived: 0')).toBeVisible();
     await expect(page.locator('uai-toast')).toHaveCount(0);
   });
 
   test('a toast shown from a modal opens above it and can be closed', async ({ page }) => {
-    await open(page, 'over-a-modal', 'Abrir modal');
-    await page.getByRole('button', { name: 'Abrir modal' }).click();
-    await page.getByRole('button', { name: 'Copiar link', exact: true }).click();
+    await open(page, 'over-a-modal', 'Open modal');
+    await page.getByRole('button', { name: 'Open modal' }).click();
+    await page.getByRole('button', { name: 'Copy link', exact: true }).click();
 
     const toast = page.locator('uai-toast');
     await expect(toast).toBeVisible();
@@ -61,9 +65,9 @@ test.describe('UaiToast - Storybook', () => {
   });
 
   test('a toast shown right before the modal closes stays on the screen', async ({ page }) => {
-    await open(page, 'over-a-modal', 'Abrir modal');
-    await page.getByRole('button', { name: 'Abrir modal' }).click();
-    await page.getByRole('button', { name: 'Salvar', exact: true }).click();
+    await open(page, 'over-a-modal', 'Open modal');
+    await page.getByRole('button', { name: 'Open modal' }).click();
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
     await expect(page.locator('uai-modal')).toHaveJSProperty('open', false);
 
     const toast = page.locator('uai-toast');
@@ -74,8 +78,8 @@ test.describe('UaiToast - Storybook', () => {
   });
 
   test('the declared toast opens, closes by itself and stays in the page', async ({ page }) => {
-    await open(page, 'declarative', 'Salvar');
-    await page.getByRole('button', { name: 'Salvar' }).click();
+    await open(page, 'declarative', 'Save');
+    await page.getByRole('button', { name: 'Save' }).click();
     const toast = page.locator('uai-toast');
     await expect(toast).toBeVisible();
     await page.mouse.move(0, 0);

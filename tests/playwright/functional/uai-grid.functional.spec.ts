@@ -28,7 +28,7 @@ test.describe('UaiGrid - Storybook', () => {
 
     await page.getByRole('combobox', { name: 'xs', exact: true }).selectOption('4');
     await expect(items.first()).toHaveJSProperty('xs', '4');
-    await page.getByRole('combobox', { name: 'xs', exact: true }).selectOption({ label: 'Não definido' });
+    await page.getByRole('combobox', { name: 'xs', exact: true }).selectOption({ label: 'Unset' });
     await expect(items.first()).not.toHaveClass(/\bxs--/);
 
     await page.locator('label[for="control-container"]').click();
@@ -45,9 +45,9 @@ test.describe('UaiGrid - Storybook', () => {
   test('shows the overview with structure, controls and React usage', async ({ page }) => {
     await page.goto('/iframe.html?id=uai-components-grid--vis%C3%A3o-geral&viewMode=docs');
 
-    await expect(page.getByRole('heading', { name: 'Estrutura' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Propriedades' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Usando em React' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Structure' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Properties' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Using in React' })).toBeVisible();
     await expect(page.getByRole('combobox', { name: 'xs', exact: true })).toBeVisible();
   });
 

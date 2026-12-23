@@ -11,18 +11,18 @@ test.describe('UaiDropdown - Storybook', () => {
 
     // The first test of a run waits for Storybook to compile and the components to hydrate.
     await expect(dropdown).toHaveJSProperty('open', false, { timeout: 30_000 });
-    await preview.getByRole('button', { name: 'Abrir dropdown' }).click();
+    await preview.getByRole('button', { name: 'Open dropdown' }).click();
     await expect(dropdown).toHaveJSProperty('open', true);
 
-    await expect(preview.getByText('Branchs e versões')).toBeVisible();
-    await expect(preview.getByRole('button', { name: 'nome-da-branch-6' })).toBeVisible();
-    await expect(preview.getByRole('button', { name: 'Criar Branch' })).toBeVisible();
+    await expect(preview.getByText('Branches and versions')).toBeVisible();
+    await expect(preview.getByRole('button', { name: 'branch-name-6' })).toBeVisible();
+    await expect(preview.getByRole('button', { name: 'Create branch' })).toBeVisible();
   });
 
   test('closes with Escape and gives the focus back to the activator', async ({ page }) => {
     const preview = page.frameLocator('#storybook-preview-iframe');
     const dropdown = preview.locator('uai-dropdown').first();
-    const activator = preview.getByRole('button', { name: 'Abrir dropdown' });
+    const activator = preview.getByRole('button', { name: 'Open dropdown' });
 
     await activator.click();
     await expect(dropdown).toHaveJSProperty('open', true);
@@ -35,7 +35,7 @@ test.describe('UaiDropdown - Storybook', () => {
     const preview = page.frameLocator('#storybook-preview-iframe');
     const dropdown = preview.locator('uai-dropdown').first();
 
-    await preview.getByRole('button', { name: 'Abrir dropdown' }).click();
+    await preview.getByRole('button', { name: 'Open dropdown' }).click();
     await expect(dropdown).toHaveJSProperty('open', true);
     // A click on the empty area of the story, away from the panel.
     const frame = await page.locator('#storybook-preview-iframe').boundingBox();
@@ -47,8 +47,8 @@ test.describe('UaiDropdown - Storybook', () => {
     const preview = page.frameLocator('#storybook-preview-iframe');
     const dropdown = preview.locator('uai-dropdown').first();
 
-    await preview.getByRole('button', { name: 'Abrir dropdown' }).click();
-    await preview.getByRole('button', { name: 'Criar Branch' }).click();
+    await preview.getByRole('button', { name: 'Open dropdown' }).click();
+    await preview.getByRole('button', { name: 'Create branch' }).click();
     await expect(dropdown).toHaveJSProperty('open', false);
   });
 });

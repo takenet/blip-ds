@@ -12,7 +12,7 @@ test.describe('UaiModal - Storybook', () => {
   test('moves the focus into the modal and keeps Tab from reaching the page behind', async ({ page }) => {
     const preview = page.frameLocator('#storybook-preview-iframe');
     const modal = preview.locator('uai-modal').first();
-    const trigger = preview.getByRole('button', { name: 'Abrir modal' });
+    const trigger = preview.getByRole('button', { name: 'Open modal' });
 
     await trigger.click();
     await expect(modal).toHaveJSProperty('open', true);
@@ -35,7 +35,7 @@ test.describe('UaiModal - Storybook', () => {
   test('closes with Escape and gives the focus back to the trigger', async ({ page }) => {
     const preview = page.frameLocator('#storybook-preview-iframe');
     const modal = preview.locator('uai-modal').first();
-    const trigger = preview.getByRole('button', { name: 'Abrir modal' });
+    const trigger = preview.getByRole('button', { name: 'Open modal' });
 
     await trigger.click();
     await expect(modal).toHaveJSProperty('open', true);
@@ -48,11 +48,11 @@ test.describe('UaiModal - Storybook', () => {
     const preview = page.frameLocator('#storybook-preview-iframe');
     const modal = preview.locator('uai-modal').first();
 
-    await preview.getByRole('button', { name: 'Abrir modal' }).click();
+    await preview.getByRole('button', { name: 'Open modal' }).click();
     await expect(modal).toHaveJSProperty('open', true);
 
-    // Enter on "Salvar" activates the button (which closes the modal); it must not close and reopen it.
-    await preview.getByRole('button', { name: 'Salvar' }).focus();
+    // Enter on "Save" activates the button (which closes the modal); it must not close and reopen it.
+    await preview.getByRole('button', { name: 'Save' }).focus();
     await page.keyboard.press('Enter');
     await expect(modal).toHaveJSProperty('open', false);
     await page.waitForTimeout(500);
@@ -63,7 +63,7 @@ test.describe('UaiModal - Storybook', () => {
     const preview = page.frameLocator('#storybook-preview-iframe');
     const modal = preview.locator('uai-modal').first();
 
-    await preview.getByRole('button', { name: 'Abrir modal' }).click();
+    await preview.getByRole('button', { name: 'Open modal' }).click();
     await preview.getByRole('button', { name: 'Fechar' }).focus();
     await page.keyboard.press('Space');
     await expect(modal).toHaveJSProperty('open', false);
