@@ -4,8 +4,8 @@ test.describe('UaiButtonGroup - Storybook', () => {
   test('selects one button at a time and reports it as pressed', async ({ page }) => {
     await page.goto('/?path=/story/uai-components-button-group--playground');
     const preview = page.frameLocator('#storybook-preview-iframe');
-    const center = preview.getByRole('button', { name: 'Centralizar' });
-    const right = preview.getByRole('button', { name: 'Alinhar à direita' });
+    const center = preview.getByRole('button', { name: 'Center' });
+    const right = preview.getByRole('button', { name: 'Align right' });
 
     // The first test of a run waits for Storybook to compile and the components to hydrate.
     await expect(center).toHaveAttribute('aria-pressed', 'false', { timeout: 30_000 });
@@ -20,8 +20,8 @@ test.describe('UaiButtonGroup - Storybook', () => {
   test('keeps several buttons selected in the multiple story', async ({ page }) => {
     await page.goto('/?path=/story/uai-components-button-group--multiple');
     const preview = page.frameLocator('#storybook-preview-iframe');
-    const today = preview.getByRole('button', { name: 'Hoje' });
-    const alerts = preview.getByRole('button', { name: 'Com alerta' });
+    const today = preview.getByRole('button', { name: 'Today' });
+    const alerts = preview.getByRole('button', { name: 'With alert' });
 
     await expect(today).toHaveAttribute('aria-pressed', 'false', { timeout: 30_000 });
     await today.click();
