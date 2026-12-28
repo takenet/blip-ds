@@ -3,7 +3,9 @@ import { BdsIllustration } from '../../../blip-ds-react/dist/components';
 import DocumentationTemplate from './illustration.mdx';
 
 export default {
-  title: 'BDS Components/Illustration',
+  id: 'bds-components-illustration',
+  title: 'BDS Components/[deprecated] Illustration',
+  tags: ['autodocs', '!manifest'],
   parameters: {
     docs: {
       page: DocumentationTemplate,

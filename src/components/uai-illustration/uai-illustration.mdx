@@ -1,0 +1,126 @@
+import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
+import * as UaiIllustrationStories from './uai-illustration.stories';
+
+<Meta isTemplate />
+
+# Illustration
+
+<Localized locale="en">
+
+Vector illustration loaded from the versioned `blip-tokens` catalog. Use for empty states, onboarding screens, and fallback visuals such as `UaiImage`.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+Ilustração vetorial carregada do catálogo versionado do `blip-tokens`. Use em estados vazios, telas de onboarding e fallbacks como o `UaiImage`.
+
+</Localized>
+
+<Localized locale="es">
+
+Ilustración vectorial cargada desde el catálogo versionado de `blip-tokens`. Úsala en estados vacíos, pantallas de bienvenida y respaldos como `UaiImage`.
+
+</Localized>
+
+<Canvas of={UaiIllustrationStories.Playground} />
+
+<Controls of={UaiIllustrationStories.Playground} />
+
+<Localized locale="en">
+
+## How to use
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+## Como usar
+
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+</Localized>
+
+```jsx
+import { UaiIllustration, UaiThemeProvider } from 'blip-ds-react/dist/components';
+
+<UaiThemeProvider theme="light">
+  <UaiIllustration type="empty-states" name="image-not-found" alt="Image not found" />
+</UaiThemeProvider>;
+```
+
+<Localized locale="en">
+
+## Empty states
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+## Estados vazios
+
+</Localized>
+
+<Localized locale="es">
+
+## Estados vacíos
+
+</Localized>
+
+<Canvas of={UaiIllustrationStories.EmptyStates} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- Image semantics live on the rendered `<img>` (`alt={alt ?? ''}`).
+- In fallback/placeholder mode, decorative illustrations (`alt=""` or omitted) are marked `aria-hidden="true"`, while informative ones expose `role="img"` and `aria-label`.
+
+## Migration from `bds-illustration`
+
+1:1 contract parity. Replace `<bds-illustration>` / `BdsIllustration` with `<uai-illustration>` / `UaiIllustration` keeping `type`, `name`, `alt`, and `dataTest` unchanged.
+
+## Design
+
+[UAI Core — Illustration (Figma)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5718-135)
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+## Acessibilidade
+
+- A semântica de imagem fica no `<img>` interno (`alt={alt ?? ''}`).
+- No estado de placeholder, ilustrações decorativas (`alt=""` ou omitido) recebem `aria-hidden="true"`, enquanto ilustrações informativas expõem `role="img"` e `aria-label`.
+
+## Migração do `bds-illustration`
+
+Paridade 1:1 de contrato. Troque `<bds-illustration>` / `BdsIllustration` por `<uai-illustration>` / `UaiIllustration` mantendo `type`, `name`, `alt` e `dataTest` inalterados.
+
+## Design
+
+[UAI Core — Illustration (Figma)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5718-135)
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- La semántica de imagen reside en el `<img>` interno (`alt={alt ?? ''}`).
+- En el estado de marcador de posición, las ilustraciones decorativas (`alt=""` u omitido) reciben `aria-hidden="true"`, mientras que las informativas exponen `role="img"` y `aria-label`.
+
+## Migración desde `bds-illustration`
+
+Paridad 1:1 de contrato. Reemplaza `<bds-illustration>` / `BdsIllustration` por `<uai-illustration>` / `UaiIllustration` manteniendo `type`, `name`, `alt` y `dataTest` sin cambios.
+
+## Diseño
+
+[UAI Core — Illustration (Figma)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5718-135)
+
+</Localized>

@@ -152,6 +152,8 @@ import { UaiGrid as UaiGridElement, defineCustomElement as defineUaiGrid } from 
 import { UaiIconBox as UaiIconBoxElement, defineCustomElement as defineUaiIconBox } from "blip-ds/dist/components/uai-icon-box.js";
 import { UaiIconButton as UaiIconButtonElement, defineCustomElement as defineUaiIconButton } from "blip-ds/dist/components/uai-icon-button.js";
 import { UaiIcon as UaiIconElement, defineCustomElement as defineUaiIcon } from "blip-ds/dist/components/uai-icon.js";
+import { UaiIllustration as UaiIllustrationElement, defineCustomElement as defineUaiIllustration } from "blip-ds/dist/components/uai-illustration.js";
+import { UaiImage as UaiImageElement, defineCustomElement as defineUaiImage } from "blip-ds/dist/components/uai-image.js";
 import { UaiInputChips as UaiInputChipsElement, defineCustomElement as defineUaiInputChips } from "blip-ds/dist/components/uai-input-chips.js";
 import { UaiInputDate as UaiInputDateElement, defineCustomElement as defineUaiInputDate } from "blip-ds/dist/components/uai-input-date.js";
 import { UaiInputEditable as UaiInputEditableElement, defineCustomElement as defineUaiInputEditable } from "blip-ds/dist/components/uai-input-editable.js";
@@ -2188,6 +2190,30 @@ export const UaiIconButton: StencilReactComponent<UaiIconButtonElement, UaiIconB
     react: React,
     events: { onUaiClick: 'uaiClick' } as UaiIconButtonEvents,
     defineCustomElement: defineUaiIconButton,
+    transformTag
+});
+
+export type UaiIllustrationEvents = NonNullable<unknown>;
+
+export const UaiIllustration: StencilReactComponent<UaiIllustrationElement, UaiIllustrationEvents, Components.UaiIllustration> = /*@__PURE__*/ createComponent<UaiIllustrationElement, UaiIllustrationEvents, Components.UaiIllustration>({
+    tagName: 'uai-illustration',
+    elementClass: UaiIllustrationElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UaiIllustrationEvents,
+    defineCustomElement: defineUaiIllustration,
+    transformTag
+});
+
+export type UaiImageEvents = NonNullable<unknown>;
+
+export const UaiImage: StencilReactComponent<UaiImageElement, UaiImageEvents, Components.UaiImage> = /*@__PURE__*/ createComponent<UaiImageElement, UaiImageEvents, Components.UaiImage>({
+    tagName: 'uai-image',
+    elementClass: UaiImageElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UaiImageEvents,
+    defineCustomElement: defineUaiImage,
     transformTag
 });
 

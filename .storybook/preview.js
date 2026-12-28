@@ -73,7 +73,7 @@ export const parameters = {
         'Integrations', ['Cypress', 'Jest', 'Lokalise', 'Tags com prefixo (micro frontends)', '*'],
         'Foundations', ['Tokens', 'Colors', 'Theme Provider', 'Typography', 'Layout', 'Motion', 'Elevation', 'Icons', '*'],
         'Components', [
-          'Visual Elements', ['Avatar', 'AvatarGroup', 'Chip Tag', 'Emoji', 'Icon', 'Icon Box', 'Logo', 'Typo', '*'],
+          'Visual Elements', ['Avatar', 'AvatarGroup', 'Chip Tag', 'Emoji', 'Icon', 'Icon Box', 'Illustration', 'Image', 'Logo', 'Typo', '*'],
           'Actions', ['ActionBar', 'Button', 'Button Group', 'Icon Button', 'Upload', '*'],
           'Controls', ['Checkbox', 'Radio', 'Slider', 'Switch', '*'],
           'Inputs', ['Input', 'Input Chips', 'Input Date', 'Input Editable', 'Input Password', 'Input Phone', 'Input Time', '*'],

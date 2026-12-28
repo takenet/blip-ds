@@ -1,0 +1,126 @@
+import { Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Localized } from '../../../.storybook/Localization';
+import * as UaiImageStories from './uai-image.stories';
+
+<Meta isTemplate />
+
+# Image
+
+<Localized locale="en">
+
+Responsive image component with automatic loading skeleton (`UaiSkeleton`) and fallback illustration (`UaiIllustration`) when `src` is empty or fails to load.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+Componente de imagem responsivo com esqueleto de carregamento automático (`UaiSkeleton`) e ilustração de fallback (`UaiIllustration`) quando `src` está vazio ou falha ao carregar.
+
+</Localized>
+
+<Localized locale="es">
+
+Componente de imagen adaptable con esqueleto de carga automático (`UaiSkeleton`) e ilustración de respaldo (`UaiIllustration`) cuando `src` está vacío o falla al cargar.
+
+</Localized>
+
+<Canvas of={UaiImageStories.Playground} />
+
+<Controls of={UaiImageStories.Playground} />
+
+<Localized locale="en">
+
+## How to use
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+## Como usar
+
+</Localized>
+
+<Localized locale="es">
+
+## Cómo usar
+
+</Localized>
+
+```jsx
+import { UaiImage, UaiThemeProvider } from 'blip-ds-react/dist/components';
+
+<UaiThemeProvider theme="light">
+  <UaiImage src="https://example.com/photo.jpg" alt="Product preview" width="var(--uai-width-panel)" height="var(--uai-width-menu)" objectFit="cover" />
+</UaiThemeProvider>;
+```
+
+<Localized locale="en">
+
+## States
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+## Estados
+
+</Localized>
+
+<Localized locale="es">
+
+## Estados
+
+</Localized>
+
+<Canvas of={UaiImageStories.States} />
+
+<Localized locale="en">
+
+## Accessibility
+
+- Always provide a concise `alt` attribute for informative images, or `alt=""` for decorative media.
+- Fallback illustrations inherit `alt` so assistive technologies announce meaningful context even on load errors.
+
+## Migration from `bds-image`
+
+1:1 contract parity. Replace `<bds-image>` / `BdsImage` with `<uai-image>` / `UaiImage` keeping `src`, `alt`, `width`, `height`, `objectFit`, `brightness`, `dataTest`, and `loadImage()` unchanged. Internally, `UaiImage` uses `UaiSkeleton` and `UaiIllustration` with UAI semantic tokens.
+
+## Design
+
+[UAI Core — Image (Figma)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5720-190)
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+## Acessibilidade
+
+- Sempre forneça um atributo `alt` conciso para imagens informativas, ou `alt=""` para mídia decorativa.
+- As ilustrações de fallback herdam `alt` para manter o contexto acessível mesmo em falhas de carregamento.
+
+## Migração do `bds-image`
+
+Paridade 1:1 de contrato. Troque `<bds-image>` / `BdsImage` por `<uai-image>` / `UaiImage` mantendo `src`, `alt`, `width`, `height`, `objectFit`, `brightness`, `dataTest` e `loadImage()` inalterados. Internamente, `UaiImage` usa `UaiSkeleton` e `UaiIllustration` com tokens semânticos UAI.
+
+## Design
+
+[UAI Core — Image (Figma)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5720-190)
+
+</Localized>
+
+<Localized locale="es">
+
+## Accesibilidad
+
+- Proporciona siempre un atributo `alt` conciso para imágenes informativas, o `alt=""` para medios decorativos.
+- Las ilustraciones de respaldo heredan `alt` para mantener el contexto accesible incluso ante errores de carga.
+
+## Migración desde `bds-image`
+
+Paridad 1:1 de contrato. Reemplaza `<bds-image>` / `BdsImage` por `<uai-image>` / `UaiImage` manteniendo `src`, `alt`, `width`, `height`, `objectFit`, `brightness`, `dataTest` y `loadImage()` sin cambios. Internamente, `UaiImage` usa `UaiSkeleton` y `UaiIllustration` con tokens semánticos UAI.
+
+## Diseño
+
+[UAI Core — Image (Figma)](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5720-190)
+
+</Localized>

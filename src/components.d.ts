@@ -107,6 +107,8 @@ import { UaiIconTheme } from "./globals/uai-icons";
 import { UaiIconColor, UaiIconSize } from "./components/uai-icon/uai-icon";
 import { UaiIconBoxSize, UaiIconBoxTheme } from "./components/uai-icon-box/uai-icon-box";
 import { UaiIconButtonColor, UaiIconButtonIconTheme, UaiIconButtonSize, UaiIconButtonType, UaiIconButtonVariant } from "./components/uai-icon-button/uai-icon-button";
+import { UaiIllustrationType } from "./components/uai-illustration/uai-illustration";
+import { UaiImageObjectFit } from "./components/uai-image/uai-image";
 import { UaiInputLegacyType, UaiInputSize, UaiInputType } from "./components/uai-input/uai-input";
 import { UaiInputChipsChange, UaiInputChipsLanguage, UaiInputChipsSize, UaiInputChipsType } from "./components/uai-input-chips/uai-input-chips";
 import { UaiInputDateLanguage } from "./components/uai-input-date/uai-input-date-format";
@@ -248,6 +250,8 @@ export { UaiIconTheme } from "./globals/uai-icons";
 export { UaiIconColor, UaiIconSize } from "./components/uai-icon/uai-icon";
 export { UaiIconBoxSize, UaiIconBoxTheme } from "./components/uai-icon-box/uai-icon-box";
 export { UaiIconButtonColor, UaiIconButtonIconTheme, UaiIconButtonSize, UaiIconButtonType, UaiIconButtonVariant } from "./components/uai-icon-button/uai-icon-button";
+export { UaiIllustrationType } from "./components/uai-illustration/uai-illustration";
+export { UaiImageObjectFit } from "./components/uai-image/uai-image";
 export { UaiInputLegacyType, UaiInputSize, UaiInputType } from "./components/uai-input/uai-input";
 export { UaiInputChipsChange, UaiInputChipsLanguage, UaiInputChipsSize, UaiInputChipsType } from "./components/uai-input-chips/uai-input-chips";
 export { UaiInputDateLanguage } from "./components/uai-input-date/uai-input-date-format";
@@ -1625,6 +1629,9 @@ export namespace Components {
          */
         "type": IconType1;
     }
+    /**
+     * @deprecated Use `uai-illustration` instead.
+     */
     interface BdsIllustration {
         /**
           * Alternative text for the image.
@@ -1645,6 +1652,9 @@ export namespace Components {
          */
         "type": IllustrationType;
     }
+    /**
+     * @deprecated Use `uai-image` instead.
+     */
     interface BdsImage {
         /**
           * Alternative text for the image.
@@ -5846,6 +5856,74 @@ export namespace Components {
           * @default 'solid'
          */
         "variant"?: UaiIconButtonVariant;
+    }
+    /**
+     * Vector illustration loaded from the versioned blip-tokens catalog.
+     * Use: empty states, onboarding, and image fallbacks.
+     * Pair: UaiEmptyState, UaiImage, and UaiTypo.
+     * Avoid: small UI actions or icons (use UaiIcon instead).
+     */
+    interface UaiIllustration {
+        /**
+          * Alternative text describing the illustration for assistive technologies. Use: provide concise alt text when the illustration conveys meaning. Pair: role="img" on the host element. Avoid: redundant descriptions already stated by adjacent text.
+         */
+        "alt"?: string;
+        /**
+          * Value forwarded to the data-test attribute for automated testing. Use: target the rendered image or placeholder in integration tests. Pair: testing selectors. Avoid: styling hooks or user-facing identifiers.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Illustration asset name in the blip-tokens catalog. Use: pass the asset name without extension or prefix. Pair: type prop. Avoid: passing raw URLs or file extensions.
+         */
+        "name": string;
+        /**
+          * Category of the illustration in the blip-tokens catalog. Use: match the illustration group ('default', 'empty-states', 'screens', 'spots', 'brand', etc.). Pair: name prop. Avoid: passing unsupported category names.
+          * @default 'default'
+         */
+        "type": UaiIllustrationType;
+    }
+    /**
+     * Responsive image component with automatic loading skeleton (UaiSkeleton) and fallback illustration (UaiIllustration).
+     * Use: media previews, cards, and hero banners that need resilient loading and error states.
+     * Pair: UaiCard, UaiGrid, UaiSkeleton, and UaiIllustration.
+     * Avoid: small UI icons or brand marks (use UaiIcon or UaiLogo instead).
+     */
+    interface UaiImage {
+        /**
+          * Alternative text describing the image for screen readers. Use: provide meaningful alt text for informative images, or empty string when decorative. Pair: src prop. Avoid: omitting alt on informative media.
+         */
+        "alt"?: string;
+        /**
+          * CSS brightness multiplier applied to the rendered image. Use: values like 0.8 or 1.2 to adjust media contrast. Pair: overlay text placed over images. Avoid: extreme values that wash out the image.
+         */
+        "brightness"?: number;
+        /**
+          * Value forwarded to the data-test attribute for automated testing. Use: target the rendered image or fallback in integration tests. Pair: testing selectors. Avoid: styling hooks or user-facing identifiers.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Height applied to the host element. Use: pass a CSS dimension or token (e.g. 'var(--uai-width-menu)', '100%'). Pair: width and objectFit props. Avoid: collapsing height to zero when showing loading or fallback states.
+         */
+        "height"?: string;
+        /**
+          * Resets loading and error states and reloads the current src. Use: retry image loading after transient network errors. Pair: src prop. Avoid: calling in tight loops on permanently broken URLs.
+         */
+        "loadImage": () => Promise<void>;
+        /**
+          * Controls how the image fits inside its container. Use: 'cover' (default) for cropped fills, 'contain' to preserve full framing. Pair: width and height props. Avoid: 'fill' when aspect ratio distortion is undesirable.
+          * @default 'cover'
+         */
+        "objectFit"?: UaiImageObjectFit;
+        /**
+          * URL of the main image to render. Use: provide an absolute or relative image URL. Pair: alt prop for accessibility. Avoid: passing empty strings when an image is expected (triggers empty fallback).
+         */
+        "src"?: string;
+        /**
+          * Width applied to the host element. Use: pass a CSS dimension or token (e.g. 'var(--uai-width-panel)', '100%'). Pair: height and objectFit props. Avoid: unvalidated arbitrary units.
+         */
+        "width"?: string;
     }
     /**
      * Text field. Use it for short free text, e-mail, numbers and search, with an optional label above and a helper,
@@ -10663,12 +10741,18 @@ declare global {
         prototype: HTMLBdsIconElement;
         new (): HTMLBdsIconElement;
     };
+    /**
+     * @deprecated Use `uai-illustration` instead.
+     */
     interface HTMLBdsIllustrationElement extends Components.BdsIllustration, HTMLStencilElement {
     }
     var HTMLBdsIllustrationElement: {
         prototype: HTMLBdsIllustrationElement;
         new (): HTMLBdsIllustrationElement;
     };
+    /**
+     * @deprecated Use `uai-image` instead.
+     */
     interface HTMLBdsImageElement extends Components.BdsImage, HTMLStencilElement {
     }
     var HTMLBdsImageElement: {
@@ -12169,6 +12253,30 @@ declare global {
         prototype: HTMLUaiIconButtonElement;
         new (): HTMLUaiIconButtonElement;
     };
+    /**
+     * Vector illustration loaded from the versioned blip-tokens catalog.
+     * Use: empty states, onboarding, and image fallbacks.
+     * Pair: UaiEmptyState, UaiImage, and UaiTypo.
+     * Avoid: small UI actions or icons (use UaiIcon instead).
+     */
+    interface HTMLUaiIllustrationElement extends Components.UaiIllustration, HTMLStencilElement {
+    }
+    var HTMLUaiIllustrationElement: {
+        prototype: HTMLUaiIllustrationElement;
+        new (): HTMLUaiIllustrationElement;
+    };
+    /**
+     * Responsive image component with automatic loading skeleton (UaiSkeleton) and fallback illustration (UaiIllustration).
+     * Use: media previews, cards, and hero banners that need resilient loading and error states.
+     * Pair: UaiCard, UaiGrid, UaiSkeleton, and UaiIllustration.
+     * Avoid: small UI icons or brand marks (use UaiIcon or UaiLogo instead).
+     */
+    interface HTMLUaiImageElement extends Components.UaiImage, HTMLStencilElement {
+    }
+    var HTMLUaiImageElement: {
+        prototype: HTMLUaiImageElement;
+        new (): HTMLUaiImageElement;
+    };
     interface HTMLUaiInputElementEventMap {
         "uaiChange": { value: string };
         "uaiInput": InputEvent;
@@ -13342,6 +13450,8 @@ declare global {
         "uai-icon": HTMLUaiIconElement;
         "uai-icon-box": HTMLUaiIconBoxElement;
         "uai-icon-button": HTMLUaiIconButtonElement;
+        "uai-illustration": HTMLUaiIllustrationElement;
+        "uai-image": HTMLUaiImageElement;
         "uai-input": HTMLUaiInputElement;
         "uai-input-chips": HTMLUaiInputChipsElement;
         "uai-input-date": HTMLUaiInputDateElement;
@@ -14820,6 +14930,9 @@ declare namespace LocalJSX {
          */
         "type"?: IconType1;
     }
+    /**
+     * @deprecated Use `uai-illustration` instead.
+     */
     interface BdsIllustration {
         /**
           * Alternative text for the image.
@@ -14840,6 +14953,9 @@ declare namespace LocalJSX {
          */
         "type"?: IllustrationType;
     }
+    /**
+     * @deprecated Use `uai-image` instead.
+     */
     interface BdsImage {
         /**
           * Alternative text for the image.
@@ -19245,6 +19361,70 @@ declare namespace LocalJSX {
           * @default 'solid'
          */
         "variant"?: UaiIconButtonVariant;
+    }
+    /**
+     * Vector illustration loaded from the versioned blip-tokens catalog.
+     * Use: empty states, onboarding, and image fallbacks.
+     * Pair: UaiEmptyState, UaiImage, and UaiTypo.
+     * Avoid: small UI actions or icons (use UaiIcon instead).
+     */
+    interface UaiIllustration {
+        /**
+          * Alternative text describing the illustration for assistive technologies. Use: provide concise alt text when the illustration conveys meaning. Pair: role="img" on the host element. Avoid: redundant descriptions already stated by adjacent text.
+         */
+        "alt"?: string;
+        /**
+          * Value forwarded to the data-test attribute for automated testing. Use: target the rendered image or placeholder in integration tests. Pair: testing selectors. Avoid: styling hooks or user-facing identifiers.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Illustration asset name in the blip-tokens catalog. Use: pass the asset name without extension or prefix. Pair: type prop. Avoid: passing raw URLs or file extensions.
+         */
+        "name"?: string;
+        /**
+          * Category of the illustration in the blip-tokens catalog. Use: match the illustration group ('default', 'empty-states', 'screens', 'spots', 'brand', etc.). Pair: name prop. Avoid: passing unsupported category names.
+          * @default 'default'
+         */
+        "type"?: UaiIllustrationType;
+    }
+    /**
+     * Responsive image component with automatic loading skeleton (UaiSkeleton) and fallback illustration (UaiIllustration).
+     * Use: media previews, cards, and hero banners that need resilient loading and error states.
+     * Pair: UaiCard, UaiGrid, UaiSkeleton, and UaiIllustration.
+     * Avoid: small UI icons or brand marks (use UaiIcon or UaiLogo instead).
+     */
+    interface UaiImage {
+        /**
+          * Alternative text describing the image for screen readers. Use: provide meaningful alt text for informative images, or empty string when decorative. Pair: src prop. Avoid: omitting alt on informative media.
+         */
+        "alt"?: string;
+        /**
+          * CSS brightness multiplier applied to the rendered image. Use: values like 0.8 or 1.2 to adjust media contrast. Pair: overlay text placed over images. Avoid: extreme values that wash out the image.
+         */
+        "brightness"?: number;
+        /**
+          * Value forwarded to the data-test attribute for automated testing. Use: target the rendered image or fallback in integration tests. Pair: testing selectors. Avoid: styling hooks or user-facing identifiers.
+          * @default null
+         */
+        "dataTest"?: string;
+        /**
+          * Height applied to the host element. Use: pass a CSS dimension or token (e.g. 'var(--uai-width-menu)', '100%'). Pair: width and objectFit props. Avoid: collapsing height to zero when showing loading or fallback states.
+         */
+        "height"?: string;
+        /**
+          * Controls how the image fits inside its container. Use: 'cover' (default) for cropped fills, 'contain' to preserve full framing. Pair: width and height props. Avoid: 'fill' when aspect ratio distortion is undesirable.
+          * @default 'cover'
+         */
+        "objectFit"?: UaiImageObjectFit;
+        /**
+          * URL of the main image to render. Use: provide an absolute or relative image URL. Pair: alt prop for accessibility. Avoid: passing empty strings when an image is expected (triggers empty fallback).
+         */
+        "src"?: string;
+        /**
+          * Width applied to the host element. Use: pass a CSS dimension or token (e.g. 'var(--uai-width-panel)', '100%'). Pair: height and objectFit props. Avoid: unvalidated arbitrary units.
+         */
+        "width"?: string;
     }
     /**
      * Text field. Use it for short free text, e-mail, numbers and search, with an optional label above and a helper,
@@ -24355,6 +24535,21 @@ declare namespace LocalJSX {
         "ariaLabelledby": string;
         "dataTest": string;
     }
+    interface UaiIllustrationAttributes {
+        "type": UaiIllustrationType;
+        "name": string;
+        "alt": string;
+        "dataTest": string;
+    }
+    interface UaiImageAttributes {
+        "src": string;
+        "alt": string;
+        "width": string;
+        "height": string;
+        "objectFit": UaiImageObjectFit;
+        "brightness": number;
+        "dataTest": string;
+    }
     interface UaiInputAttributes {
         "name": string;
         "inputName": string;
@@ -25229,6 +25424,8 @@ declare namespace LocalJSX {
         "uai-icon": Omit<UaiIcon, keyof UaiIconAttributes> & { [K in keyof UaiIcon & keyof UaiIconAttributes]?: UaiIcon[K] } & { [K in keyof UaiIcon & keyof UaiIconAttributes as `attr:${K}`]?: UaiIconAttributes[K] } & { [K in keyof UaiIcon & keyof UaiIconAttributes as `prop:${K}`]?: UaiIcon[K] };
         "uai-icon-box": Omit<UaiIconBox, keyof UaiIconBoxAttributes> & { [K in keyof UaiIconBox & keyof UaiIconBoxAttributes]?: UaiIconBox[K] } & { [K in keyof UaiIconBox & keyof UaiIconBoxAttributes as `attr:${K}`]?: UaiIconBoxAttributes[K] } & { [K in keyof UaiIconBox & keyof UaiIconBoxAttributes as `prop:${K}`]?: UaiIconBox[K] };
         "uai-icon-button": Omit<UaiIconButton, keyof UaiIconButtonAttributes> & { [K in keyof UaiIconButton & keyof UaiIconButtonAttributes]?: UaiIconButton[K] } & { [K in keyof UaiIconButton & keyof UaiIconButtonAttributes as `attr:${K}`]?: UaiIconButtonAttributes[K] } & { [K in keyof UaiIconButton & keyof UaiIconButtonAttributes as `prop:${K}`]?: UaiIconButton[K] };
+        "uai-illustration": Omit<UaiIllustration, keyof UaiIllustrationAttributes> & { [K in keyof UaiIllustration & keyof UaiIllustrationAttributes]?: UaiIllustration[K] } & { [K in keyof UaiIllustration & keyof UaiIllustrationAttributes as `attr:${K}`]?: UaiIllustrationAttributes[K] } & { [K in keyof UaiIllustration & keyof UaiIllustrationAttributes as `prop:${K}`]?: UaiIllustration[K] };
+        "uai-image": Omit<UaiImage, keyof UaiImageAttributes> & { [K in keyof UaiImage & keyof UaiImageAttributes]?: UaiImage[K] } & { [K in keyof UaiImage & keyof UaiImageAttributes as `attr:${K}`]?: UaiImageAttributes[K] } & { [K in keyof UaiImage & keyof UaiImageAttributes as `prop:${K}`]?: UaiImage[K] };
         "uai-input": Omit<UaiInput, keyof UaiInputAttributes> & { [K in keyof UaiInput & keyof UaiInputAttributes]?: UaiInput[K] } & { [K in keyof UaiInput & keyof UaiInputAttributes as `attr:${K}`]?: UaiInputAttributes[K] } & { [K in keyof UaiInput & keyof UaiInputAttributes as `prop:${K}`]?: UaiInput[K] };
         "uai-input-chips": Omit<UaiInputChips, keyof UaiInputChipsAttributes> & { [K in keyof UaiInputChips & keyof UaiInputChipsAttributes]?: UaiInputChips[K] } & { [K in keyof UaiInputChips & keyof UaiInputChipsAttributes as `attr:${K}`]?: UaiInputChipsAttributes[K] } & { [K in keyof UaiInputChips & keyof UaiInputChipsAttributes as `prop:${K}`]?: UaiInputChips[K] };
         "uai-input-date": Omit<UaiInputDate, keyof UaiInputDateAttributes> & { [K in keyof UaiInputDate & keyof UaiInputDateAttributes]?: UaiInputDate[K] } & { [K in keyof UaiInputDate & keyof UaiInputDateAttributes as `attr:${K}`]?: UaiInputDateAttributes[K] } & { [K in keyof UaiInputDate & keyof UaiInputDateAttributes as `prop:${K}`]?: UaiInputDate[K] };
@@ -25427,7 +25624,13 @@ declare module "@stencil/core" {
              * This component remains supported for existing consumers.
              */
             "bds-icon": LocalJSX.IntrinsicElements["bds-icon"] & JSXBase.HTMLAttributes<HTMLBdsIconElement>;
+            /**
+             * @deprecated Use `uai-illustration` instead.
+             */
             "bds-illustration": LocalJSX.IntrinsicElements["bds-illustration"] & JSXBase.HTMLAttributes<HTMLBdsIllustrationElement>;
+            /**
+             * @deprecated Use `uai-image` instead.
+             */
             "bds-image": LocalJSX.IntrinsicElements["bds-image"] & JSXBase.HTMLAttributes<HTMLBdsImageElement>;
             /**
              * @deprecated Use `uai-input` for new UAI experiences. For multiline text (`isTextarea`), use `uai-textarea`; for passwords, use `uai-input-password`. Chips, phone and date will move to their own UAI components. This component remains supported for existing consumers.
@@ -25828,6 +26031,20 @@ declare module "@stencil/core" {
              * pair with `aria-label` or `aria-labelledby` so assistive technologies announce the action; avoid omitting an accessible name.
              */
             "uai-icon-button": LocalJSX.IntrinsicElements["uai-icon-button"] & JSXBase.HTMLAttributes<HTMLUaiIconButtonElement>;
+            /**
+             * Vector illustration loaded from the versioned blip-tokens catalog.
+             * Use: empty states, onboarding, and image fallbacks.
+             * Pair: UaiEmptyState, UaiImage, and UaiTypo.
+             * Avoid: small UI actions or icons (use UaiIcon instead).
+             */
+            "uai-illustration": LocalJSX.IntrinsicElements["uai-illustration"] & JSXBase.HTMLAttributes<HTMLUaiIllustrationElement>;
+            /**
+             * Responsive image component with automatic loading skeleton (UaiSkeleton) and fallback illustration (UaiIllustration).
+             * Use: media previews, cards, and hero banners that need resilient loading and error states.
+             * Pair: UaiCard, UaiGrid, UaiSkeleton, and UaiIllustration.
+             * Avoid: small UI icons or brand marks (use UaiIcon or UaiLogo instead).
+             */
+            "uai-image": LocalJSX.IntrinsicElements["uai-image"] & JSXBase.HTMLAttributes<HTMLUaiImageElement>;
             /**
              * Text field. Use it for short free text, e-mail, numbers and search, with an optional label above and a helper,
              * error or success message below. It takes part in native forms: give it a name to submit its value.

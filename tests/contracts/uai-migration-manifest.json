@@ -731,6 +731,14 @@
         }
       ]
     },
+    "bds-illustration": {
+      "uai": "uai-illustration",
+      "differences": []
+    },
+    "bds-image": {
+      "uai": "uai-image",
+      "differences": []
+    },
     "bds-skeleton": {
       "uai": "uai-skeleton",
       "differences": []

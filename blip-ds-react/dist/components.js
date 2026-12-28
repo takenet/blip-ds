@@ -140,6 +140,8 @@ import { UaiGrid as UaiGridElement, defineCustomElement as defineUaiGrid } from 
 import { UaiIconBox as UaiIconBoxElement, defineCustomElement as defineUaiIconBox } from "blip-ds/dist/components/uai-icon-box.js";
 import { UaiIconButton as UaiIconButtonElement, defineCustomElement as defineUaiIconButton } from "blip-ds/dist/components/uai-icon-button.js";
 import { UaiIcon as UaiIconElement, defineCustomElement as defineUaiIcon } from "blip-ds/dist/components/uai-icon.js";
+import { UaiIllustration as UaiIllustrationElement, defineCustomElement as defineUaiIllustration } from "blip-ds/dist/components/uai-illustration.js";
+import { UaiImage as UaiImageElement, defineCustomElement as defineUaiImage } from "blip-ds/dist/components/uai-image.js";
 import { UaiInputChips as UaiInputChipsElement, defineCustomElement as defineUaiInputChips } from "blip-ds/dist/components/uai-input-chips.js";
 import { UaiInputDate as UaiInputDateElement, defineCustomElement as defineUaiInputDate } from "blip-ds/dist/components/uai-input-date.js";
 import { UaiInputEditable as UaiInputEditableElement, defineCustomElement as defineUaiInputEditable } from "blip-ds/dist/components/uai-input-editable.js";
@@ -1460,6 +1462,22 @@ export const UaiIconButton = createComponent({
     react: React,
     events: { onUaiClick: 'uaiClick' },
     defineCustomElement: defineUaiIconButton,
+    transformTag
+});
+export const UaiIllustration = createComponent({
+    tagName: 'uai-illustration',
+    elementClass: UaiIllustrationElement,
+    react: React,
+    events: {},
+    defineCustomElement: defineUaiIllustration,
+    transformTag
+});
+export const UaiImage = createComponent({
+    tagName: 'uai-image',
+    elementClass: UaiImageElement,
+    react: React,
+    events: {},
+    defineCustomElement: defineUaiImage,
     transformTag
 });
 export const UaiInput = createComponent({
