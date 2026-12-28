@@ -1,0 +1,1 @@
+import{I as s,d as o}from"./p-kFQrUisW.js";const r=s,p=o;export{r as BdsImage,p as defineCustomElement}
