@@ -1,0 +1,129 @@
+/*
+  Font family is Nunito Sans. Its fallback is Helvetica
+*/
+/*
+  Font sizes have been converted to rem considering a base size of 16px.
+*/
+/** Customs */
+/** Animations */
+/** Aligns */
+/** Scoll Bar */
+/** Hover & Pressed */
+/*
+*  Z-Index
+*  
+*  The z-index CSS property sets the z-order of a positioned element and its descendants or flex items. 
+*  Overlapping elements with a larger z-index cover those with a smaller one.
+*  
+*  REF: https://developer.mozilla.org/en-US/docs/Web/CSS/z-index
+*  REF: https://www.smashingmagazine.com/2019/04/z-index-component-based-web-application/  
+*/
+/**
+* Define media query values
+*/
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.avatar-group {
+  --avatar-group-overlap: calc(-1 * var(--uai-spacing-md, 1rem));
+  --avatar-group-ring: var(--uai-border-width-thick, 2px);
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--uai-radius-full, 624.9375rem);
+}
+.avatar-group--clickable {
+  cursor: pointer;
+}
+.avatar-group--clickable:focus-visible {
+  outline: var(--uai-border-width-thick, 2px) solid var(--uai-border-ring, #242729);
+  outline-offset: var(--uai-spacing-3xs, 0.125rem);
+}
+.avatar-group--size-micro {
+  --avatar-group-overlap: calc(-1 * var(--uai-spacing-2xs, 0.25rem));
+}
+.avatar-group--size-extra-small, .avatar-group--size-small {
+  --avatar-group-overlap: calc(-1 * var(--uai-spacing-xs, 0.5rem));
+}
+.avatar-group--size-standard, .avatar-group--size-large, .avatar-group--size-extra-large {
+  --avatar-group-overlap: calc(-1 * var(--uai-spacing-md, 1rem));
+}
+.avatar-group > *,
+.avatar-group ::slotted(uai-avatar) {
+  position: relative;
+  flex-shrink: 0;
+}
+.avatar-group > * + *,
+.avatar-group ::slotted(uai-avatar:not(:first-child)) {
+  margin-left: var(--avatar-group-overlap);
+}
+
+.avatar-group__item {
+  border-radius: var(--uai-radius-full, 624.9375rem);
+  box-shadow: 0 0 0 var(--avatar-group-ring) var(--uai-surface-paper, #ffffff);
+}
+
+.avatar-group__overflow {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--uai-radius-full, 624.9375rem);
+  background-color: var(--uai-surface-inverse, #242729);
+  color: var(--uai-content-inverse, #ffffff);
+  box-shadow: 0 0 0 var(--avatar-group-ring) var(--uai-surface-paper, #ffffff);
+  font-family: var(--uai-font-family-sans, Figtree), sans-serif;
+  font-weight: var(--uai-font-weight-regular, 400);
+  white-space: nowrap;
+}
+.avatar-group__overflow--size-micro {
+  min-width: var(--uai-sizing-lg, 1.5rem);
+  height: var(--uai-sizing-lg, 1.5rem);
+  padding: 0 var(--uai-spacing-2xs, 0.25rem);
+  font-size: var(--uai-body-sm-font-size, 0.75rem);
+  line-height: var(--uai-body-sm-line-height, 1.25rem);
+}
+.avatar-group__overflow--size-extra-small {
+  min-width: var(--uai-sizing-xl, 2rem);
+  height: var(--uai-sizing-xl, 2rem);
+  padding: 0 var(--uai-spacing-xs, 0.5rem);
+  font-size: var(--uai-body-base-font-size, 0.875rem);
+  line-height: var(--uai-body-base-line-height, 1.375rem);
+}
+.avatar-group__overflow--size-small {
+  min-width: var(--uai-sizing-2xl, 2.5rem);
+  height: var(--uai-sizing-2xl, 2.5rem);
+  padding: 0 var(--uai-spacing-xs, 0.5rem);
+  font-size: var(--uai-body-lg-font-size, 1rem);
+  line-height: var(--uai-body-lg-line-height, 1.5rem);
+}
+.avatar-group__overflow--size-standard {
+  min-width: var(--uai-sizing-3xl, 3rem);
+  height: var(--uai-sizing-3xl, 3rem);
+  padding: 0 var(--uai-spacing-sm, 0.75rem);
+  font-size: var(--uai-heading-md-font-size, 1.25rem);
+  line-height: var(--uai-heading-md-line-height, 1.75rem);
+}
+.avatar-group__overflow--size-large {
+  min-width: var(--uai-sizing-4xl, 4rem);
+  height: var(--uai-sizing-4xl, 4rem);
+  padding: 0 var(--uai-spacing-md, 1rem);
+  font-size: var(--uai-heading-lg-font-size, 1.5rem);
+  line-height: var(--uai-heading-lg-line-height, 2rem);
+}
+.avatar-group__overflow--size-extra-large {
+  min-width: var(--uai-sizing-5xl, 4.5rem);
+  height: var(--uai-sizing-5xl, 4.5rem);
+  padding: 0 var(--uai-spacing-md, 1rem);
+  font-size: var(--uai-heading-xl-font-size, 2rem);
+  line-height: var(--uai-heading-xl-line-height, 2.5rem);
+}
+
+@media (forced-colors: active) {
+  .avatar-group__item,
+  .avatar-group__overflow {
+    outline: var(--uai-border-width-default, 1px) solid CanvasText;
+  }
+}

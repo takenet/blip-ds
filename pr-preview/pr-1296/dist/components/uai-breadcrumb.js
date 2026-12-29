@@ -1,0 +1,1 @@
+import{U as o,d as s}from"./p-DYQ7ccA6.js";const c=o,p=s;export{c as UaiBreadcrumb,p as defineCustomElement}
