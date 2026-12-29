@@ -1,5 +1,14 @@
 import React from 'react';
-import { UaiButton, UaiDropdown, UaiInput, UaiThemeProvider, UaiTypo } from '../../../blip-ds-react/dist/components';
+import {
+  UaiButton,
+  UaiDropdown,
+  UaiIcon,
+  UaiInput,
+  UaiList,
+  UaiListItem,
+  UaiThemeProvider,
+  UaiTypo,
+} from '../../../blip-ds-react/dist/components';
 import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-dropdown.mdx';
 
@@ -74,21 +83,24 @@ const BRANCHES = [
   'branch-name-2',
 ];
 
-// Items are plain text buttons: there is no uai-list yet. The check marks the selected one.
-const Items = ({ selected, onSelect }) =>
-  BRANCHES.map((branch) => (
-    <UaiButton
-      key={branch}
-      variant="text"
-      color="content"
-      fullWidth
-      justifyContent="space-between"
-      iconRight={branch === selected ? 'check' : undefined}
-      onClick={() => onSelect?.(branch)}
-    >
-      {branch}
-    </UaiButton>
-  ));
+// The check and the selected overlay mark the current row.
+const Items = ({ selected, onSelect }) => (
+  <UaiList>
+    {BRANCHES.map((branch) => (
+      <UaiListItem
+        key={branch}
+        text={branch}
+        size="short"
+        clickable
+        borderRadius
+        active={branch === selected}
+        onClick={() => onSelect?.(branch)}
+      >
+        {branch === selected && <UaiIcon slot="action-area" name="check" size="small" />}
+      </UaiListItem>
+    ))}
+  </UaiList>
+);
 
 const Header = ({ locale }) => (
   <>

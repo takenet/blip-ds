@@ -195,6 +195,7 @@
 
 .list {
   @include uai-overlay-panel;
+  @include uai-overlay-surface;
   display: flex;
   flex-direction: column;
   gap: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
@@ -202,17 +203,7 @@
   margin: 0;
   padding: var(--uai-spacing-xs, #{$uai-spacing-xs});
   overflow-y: auto;
-  border: var(--uai-border-width-default, #{$uai-border-width-default}) solid
-    var(--uai-border-default, #{$uai-border-default});
-  border-radius: var(--uai-radius-lg, #{$uai-radius-lg});
-  background: var(--uai-surface-paper, #{$uai-surface-paper});
-  box-shadow: var(--uai-elevation-2, #{$uai-elevation-2});
-  color: var(--uai-content-primary, #{$uai-content-primary});
   list-style: none;
-
-  @media (forced-colors: active) {
-    border-color: CanvasText;
-  }
 }
 
 .title {
