@@ -1,0 +1,1 @@
+import{C as s,d as o}from"./p-N7S-7sQN.js";const p=s,r=o;export{p as BdsChipClickable,r as defineCustomElement}
