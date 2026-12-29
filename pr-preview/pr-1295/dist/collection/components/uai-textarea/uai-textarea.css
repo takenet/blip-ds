@@ -155,6 +155,20 @@
   line-height: var(--uai-body-base-line-height, 1.375rem);
   resize: none;
   appearance: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--uai-border-default, #e4e6e7) transparent;
+}
+@supports not (scrollbar-width: thin) {
+  .textarea__native::-webkit-scrollbar {
+    width: var(--uai-sizing-2xs, 0.5rem);
+  }
+  .textarea__native::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .textarea__native::-webkit-scrollbar-thumb {
+    border-radius: var(--uai-radius-full, 624.9375rem);
+    background: var(--uai-border-default, #e4e6e7);
+  }
 }
 .textarea__native::placeholder {
   color: var(--uai-content-placeholder, #adb4b8);

@@ -337,11 +337,11 @@ var cmpModules=new Map;var failedLoadAttempts=new Map;var loadModule=function(r,
 /* webpackMode: "lazy" */
 "./bds-input.entry.js").then(u,consoleError);case"bds-radio_2":return import(
 /* webpackMode: "lazy" */
-"./bds-radio_2.entry.js").then(u,consoleError);case"uai-checkbox_3":return import(
+"./bds-radio_2.entry.js").then(u,consoleError);case"uai-icon-button":return import(
 /* webpackMode: "lazy" */
-"./uai-checkbox_3.entry.js").then(u,consoleError);case"uai-icon-button":return import(
+"./uai-icon-button.entry.js").then(u,consoleError);case"uai-checkbox_3":return import(
 /* webpackMode: "lazy" */
-"./uai-icon-button.entry.js").then(u,consoleError);case"uai-select":return import(
+"./uai-checkbox_3.entry.js").then(u,consoleError);case"uai-select":return import(
 /* webpackMode: "lazy" */
 "./uai-select.entry.js").then(u,consoleError);case"bds-chip-clickable_2":return import(
 /* webpackMode: "lazy" */

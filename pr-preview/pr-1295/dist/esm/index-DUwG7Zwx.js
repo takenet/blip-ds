@@ -771,14 +771,14 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './bds-radio_2.entry.js').then(processMod, consoleError);
-                case 'uai-checkbox_3':
-                    return import(
-                      /* webpackMode: "lazy" */
-                      './uai-checkbox_3.entry.js').then(processMod, consoleError);
                 case 'uai-icon-button':
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-icon-button.entry.js').then(processMod, consoleError);
+                case 'uai-checkbox_3':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-checkbox_3.entry.js').then(processMod, consoleError);
                 case 'uai-select':
                     return import(
                       /* webpackMode: "lazy" */

@@ -1251,7 +1251,13 @@
         {
           "id": "uai-components-textarea--heights",
           "name": "Heights",
-          "snippet": "const Heights = () => {\n  const locale = useStorybookLocale();\n  const t = (key) => translate(COPY, key, locale);\n  return (\n    <div style={column}>\n      <div>\n        <div style={caption}>{t('sharedSizes')}</div>\n        <UaiTextarea label={t('short')} size=\"short\" />\n        <UaiTextarea label={t('medium')} size=\"medium\" />\n      </div>\n      <div>\n        <div style={caption}>{t('fluidHeight')}</div>\n        <UaiTextarea label={t('description')} rows={3} />\n      </div>\n      <div>\n        <div style={caption}>{t('limitedHeight')}</div>\n        <UaiTextarea label={t('observations')} rows={3} maxHeight={160} />\n      </div>\n      <div>\n        <div style={caption}>{t('manualResize')}</div>\n        <UaiTextarea label={t('notes')} autoResize={false} resizable />\n      </div>\n    </div>\n  );\n};"
+          "snippet": "const Heights = () => {\n  const locale = useStorybookLocale();\n  const t = (key) => translate(COPY, key, locale);\n  return (\n    <div style={column}>\n      <div>\n        <div style={caption}>{t('sharedSizes')}</div>\n        <UaiTextarea label={t('short')} size=\"short\" />\n        <UaiTextarea label={t('medium')} size=\"medium\" />\n      </div>\n      <div>\n        <div style={caption}>{t('fluidHeight')}</div>\n        <UaiTextarea label={t('description')} rows={3} />\n      </div>\n      <div>\n        <div style={caption}>{t('limitedHeight')}</div>\n        <UaiTextarea label={t('observations')} rows={3} maxHeight={160} />\n      </div>\n      <div>\n        <div style={caption}>{t('manualResize')}</div>\n        <UaiTextarea label={t('notes')} resizable />\n      </div>\n    </div>\n  );\n};"
+        },
+        {
+          "id": "uai-components-textarea--resizable",
+          "name": "Resizable",
+          "snippet": "const Resizable = () => {\n  const locale = useStorybookLocale();\n  const t = (key) => translate(COPY, key, locale);\n  const [resizable, setResizable] = useState(true);\n  return (\n    <div style={column}>\n      <UaiSwitch\n        name=\"resizable\"\n        label={t('resizeSwitch')}\n        checked={resizable}\n        onUaiChange={(event) => setResizable(event.detail.checked)}\n      />\n      <UaiTextarea label={t('notes')} value={t('longText').repeat(10).trim()} rows={4} resizable={resizable} />\n    </div>\n  );\n};",
+          "description": "Long text with `resizable`: drag the corner to change the height. Turning it off goes back to automatic height."
         },
         {
           "id": "uai-components-textarea--form",
@@ -1270,7 +1276,7 @@
           "description": "Complete React example: controlled text area with counter and native validation inside a form."
         }
       ],
-      "import": "import { UaiButton, UaiTextarea, UaiThemeProvider } from 'blip-ds-react';"
+      "import": "import { UaiButton, UaiSwitch, UaiTextarea, UaiThemeProvider } from 'blip-ds-react';"
     },
     "uai-components-textareaai": {
       "id": "uai-components-textareaai",
@@ -2261,7 +2267,7 @@
           "snippet": "const Methods = () => {\n  const locale = useStorybookLocale();\n  const ref = React.useRef(null);\n  return (\n    <>\n      <UaiButton onClick={() => ref.current?.toggle()}>{translate(COPY, 'toggleOutside', locale)}</UaiButton>\n      <UaiDropdown ref={ref}>\n        <UaiButton slot=\"activator\" variant=\"outline\">\n          {translate(COPY, 'openDropdown', locale)}\n        </UaiButton>\n        <Items selected=\"Main\" />\n      </UaiDropdown>\n    </>\n  );\n};"
         }
       ],
-      "import": "import { UaiButton, UaiDropdown, UaiInput, UaiThemeProvider, UaiTypo } from 'blip-ds-react';"
+      "import": "import {\n  UaiButton,\n  UaiDropdown,\n  UaiIcon,\n  UaiInput,\n  UaiList,\n  UaiListItem,\n  UaiThemeProvider,\n  UaiTypo,\n} from 'blip-ds-react';"
     },
     "uai-components-modal": {
       "id": "uai-components-modal",
@@ -2726,6 +2732,11 @@
           "id": "uai-components-filter-bar--states",
           "name": "States",
           "snippet": "const States = () => {\n  const locale = useStorybookLocale();\n  const categories = getCategories(locale);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--uai-spacing-md)', width: '100%' }}>\n      <UaiFilterBar\n        selectedPeriod=\"today\"\n        searchPlaceholder={translate(COPY, 'noActiveFilters', locale)}\n        categories={categories}\n      />\n      <UaiFilterBar\n        selectedPeriod=\"30d\"\n        searchValue=\"Black Friday\"\n        categories={categories}\n        appliedFilters={{\n          campaign: ['Black Friday Wpp', translate(COPY, 'launch2026', locale)],\n          channel: ['WhatsApp'],\n        }}\n      />\n    </div>\n  );\n};"
+        },
+        {
+          "id": "uai-components-filter-bar--options-opened",
+          "name": "Options Opened",
+          "snippet": "const OptionsOpened = () => {\n  const locale = useStorybookLocale();\n  const ref = useRef(null);\n  useEffect(() => {\n    let active = true;\n    const openOptions = async () => {\n      const element = ref.current;\n      await element?.componentOnReady?.();\n      if (!active || !element) return;\n      await element.open();\n      requestAnimationFrame(() => element.shadowRoot.querySelector('.filter-panel__category-row')?.click());\n    };\n    openOptions();\n    return () => {\n      active = false;\n    };\n  }, [locale]);\n  return (\n    <div style={{ minHeight: 'calc(var(--uai-width-panel) * 2)' }}>\n      <UaiFilterBar\n        ref={ref}\n        selectedPeriod=\"7d\"\n        categories={getCategories(locale)}\n        appliedFilters={{ campaign: ['Black Friday Wpp'] }}\n      />\n    </div>\n  );\n};"
         }
       ],
       "import": "import { UaiFilterBar } from 'blip-ds-react';"
@@ -4744,6 +4755,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 2960
+    "durationMs": 2423
   }
 }
