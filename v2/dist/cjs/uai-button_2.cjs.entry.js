@@ -365,8 +365,20 @@ const UaiButton = class {
 };
 UaiButton.style = uaiButtonCss();
 
-const uaiSpinnerCss = () => `:host{--spinner-size:var(--uai-sizing-4xl, 4rem);--spinner-stroke:calc(var(--uai-border-width-thick, 2px) * 2);--spinner-color:var(--uai-content-primary, #242729);display:-ms-inline-flexbox;display:inline-flex;-ms-flex-negative:0;flex-shrink:0;vertical-align:middle;color:var(--spinner-color)}:host(.uai-spinner--extra-small){--spinner-size:var(--uai-sizing-sm, 1rem);--spinner-stroke:var(--uai-border-width-thick, 2px)}:host(.uai-spinner--small){--spinner-size:var(--uai-sizing-xl, 2rem);--spinner-stroke:calc(var(--uai-border-width-thick, 2px) * 1.5)}:host(.uai-spinner--color-light){--spinner-color:var(--uai-action-primary-foreground, #ffffff)}:host(.uai-spinner--color-content){--spinner-color:var(--uai-content-inverse, #ffffff)}:host(.uai-spinner--color-positive){--spinner-color:var(--uai-feedback-success, #047857)}:host(.uai-spinner--color-negative){--spinner-color:var(--uai-feedback-error, #b91c1c)}:host(.uai-spinner--color-current){--spinner-color:currentColor}.spinner{display:-ms-inline-flexbox;display:inline-flex;position:relative}.spinner__drawing{display:block;width:var(--uai-spinner-size, var(--spinner-size));height:var(--uai-spinner-size, var(--spinner-size));fill:none;stroke:currentColor;stroke-width:var(--spinner-stroke);stroke-linecap:round;-webkit-animation:uai-spinner-spin var(--uai-duration-loop, 800ms) var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) infinite;animation:uai-spinner-spin var(--uai-duration-loop, 800ms) var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) infinite}@media (prefers-reduced-motion: reduce){.spinner__drawing{-webkit-animation-duration:calc(var(--uai-duration-loop, 800ms) * 4);animation-duration:calc(var(--uai-duration-loop, 800ms) * 4)}}.spinner__line{stroke-width:2}.spinner__track,.spinner__arc{vector-effect:non-scaling-stroke}.spinner__track{stroke:var(--uai-spinner-track, transparent)}.spinner__arc{stroke-dasharray:75 100}.spinner__label{position:absolute;width:var(--uai-sizing-2xs, 0.5rem);height:var(--uai-sizing-2xs, 0.5rem);margin:0;padding:0;overflow:hidden;-webkit-clip-path:inset(50%);clip-path:inset(50%);white-space:nowrap;border:0}@media (forced-colors: active){:host{--spinner-color:CanvasText}:host(.uai-spinner--color-current){--spinner-color:currentColor}}@-webkit-keyframes uai-spinner-spin{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}@keyframes uai-spinner-spin{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}`;
+const uaiSpinnerCss = () => `:host{--spinner-size:var(--uai-sizing-4xl, 4rem);--spinner-stroke:calc(var(--uai-border-width-thick, 2px) * 2);--spinner-color:var(--uai-content-primary, #242729);display:-ms-inline-flexbox;display:inline-flex;-ms-flex-negative:0;flex-shrink:0;vertical-align:middle;color:var(--spinner-color)}:host(.uai-spinner--extra-small){--spinner-size:var(--uai-sizing-sm, 1rem);--spinner-stroke:var(--uai-border-width-thick, 2px)}:host(.uai-spinner--small){--spinner-size:var(--uai-sizing-xl, 2rem);--spinner-stroke:calc(var(--uai-border-width-thick, 2px) * 1.5)}:host(.uai-spinner--color-light){--spinner-color:var(--uai-action-primary-foreground, #ffffff)}:host(.uai-spinner--color-content){--spinner-color:var(--uai-content-inverse, #ffffff)}:host(.uai-spinner--color-positive){--spinner-color:var(--uai-feedback-success, #047857)}:host(.uai-spinner--color-negative){--spinner-color:var(--uai-feedback-error, #b91c1c)}:host(.uai-spinner--color-current){--spinner-color:currentColor}.spinner{display:-ms-inline-flexbox;display:inline-flex;position:relative}.spinner__drawing{display:block;width:var(--uai-spinner-size, var(--spinner-size));height:var(--uai-spinner-size, var(--spinner-size));fill:none;stroke:currentColor;stroke-width:var(--spinner-stroke);stroke-linecap:round;-webkit-animation:uai-spinner-spin var(--uai-duration-loop, 800ms) var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) infinite;animation:uai-spinner-spin var(--uai-duration-loop, 800ms) var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) infinite}@media (prefers-reduced-motion: reduce){.spinner__drawing{-webkit-animation-duration:calc(var(--uai-duration-loop, 800ms) * 4);animation-duration:calc(var(--uai-duration-loop, 800ms) * 4)}}:host(.uai-spinner--lines) .spinner__drawing{-webkit-animation-timing-function:steps(12);animation-timing-function:steps(12)}.spinner__line{stroke-width:1.5}.spinner__track,.spinner__arc{vector-effect:non-scaling-stroke}.spinner__track{stroke:var(--uai-spinner-track, transparent)}.spinner__arc{stroke-dasharray:75 100}.spinner__label{position:absolute;width:var(--uai-sizing-2xs, 0.5rem);height:var(--uai-sizing-2xs, 0.5rem);margin:0;padding:0;overflow:hidden;-webkit-clip-path:inset(50%);clip-path:inset(50%);white-space:nowrap;border:0}@media (forced-colors: active){:host{--spinner-color:CanvasText}:host(.uai-spinner--color-current){--spinner-color:currentColor}}@-webkit-keyframes uai-spinner-spin{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}@keyframes uai-spinner-spin{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}`;
 
+var __rest = (undefined && undefined.__rest) || function (s, e) {
+    var t = {};
+    for (var p in s)
+        if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
+            t[p] = s[p];
+    if (s != null && typeof Object.getOwnPropertySymbols === "function")
+        for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
+            if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
+                t[p[i]] = s[p[i]];
+        }
+    return t;
+};
 const TAG = 'uai-spinner';
 const SIZES = ['extra-small', 'small', 'standard'];
 const COLORS = ['main', 'light', 'content', 'positive', 'negative', 'current'];
@@ -377,17 +389,20 @@ const LABELS = {
     es_ES: 'Cargando',
 };
 const LANGUAGES = Object.keys(LABELS);
-// Eight strokes around the center of a 24-unit box, from radius 5 to radius 10, every 45 degrees.
-const LINES = [
-    [12, 7, 12, 2],
-    [15.54, 8.46, 19.07, 4.93],
-    [17, 12, 22, 12],
-    [15.54, 15.54, 19.07, 19.07],
-    [12, 17, 12, 22],
-    [8.46, 15.54, 4.93, 19.07],
-    [7, 12, 2, 12],
-    [8.46, 8.46, 4.93, 4.93],
-];
+// Twelve strokes around the center of a 24-unit box, from radius 6 to radius 11, every 30 degrees. The opacity grows
+// clockwise up to the leading stroke, so the rotation leaves a fading trail.
+const LINE_COUNT = 12;
+const LINES = Array.from({ length: LINE_COUNT }, (_, index) => {
+    const angle = (index * 2 * Math.PI) / LINE_COUNT;
+    const round = (value) => Math.round(value * 100) / 100;
+    return {
+        x1: round(12 + 6 * Math.sin(angle)),
+        y1: round(12 - 6 * Math.cos(angle)),
+        x2: round(12 + 11 * Math.sin(angle)),
+        y2: round(12 - 11 * Math.cos(angle)),
+        opacity: round(0.1 + (0.9 * index) / (LINE_COUNT - 1)),
+    };
+});
 const pick = (prop, value, allowed, fallback) => {
     if (allowed.includes(value))
         return value;
@@ -416,9 +431,9 @@ const UaiSpinner = class {
          */
         this.color = 'main';
         /**
-         * Drawing: 'lines' (default, eight strokes) or 'ring' (an arc, the bds-loading-spinner look). Use 'ring' inside
-         * buttons and where a component already shows rings; pair 'ring' with --uai-spinner-track to show the full circle;
-         * avoid mixing both drawings on the same screen.
+         * Drawing: 'lines' (default, twelve strokes that fade behind the leading one) or 'ring' (an arc, the
+         * bds-loading-spinner look). Use 'ring' inside buttons and where a component already shows rings; pair 'ring' with
+         * --uai-spinner-track to show the full circle; avoid mixing both drawings on the same screen.
          */
         this.shape = 'lines';
         /**
@@ -484,17 +499,20 @@ const UaiSpinner = class {
                 index.h("circle", { class: "spinner__track", cx: "12", cy: "12", r: "10.5" }),
                 index.h("circle", { class: "spinner__arc", cx: "12", cy: "12", r: "10.5", pathLength: "100" }),
             ]
-            : LINES.map(([x1, y1, x2, y2]) => index.h("line", { class: "spinner__line", x1: x1, y1: y1, x2: x2, y2: y2 }))));
+            : LINES.map((_a) => {
+                var { opacity } = _a, line = __rest(_a, ["opacity"]);
+                return index.h("line", Object.assign({ class: "spinner__line" }, line, { "stroke-opacity": opacity }));
+            })));
     }
     render() {
         const size = pick('size', this.size, SIZES, 'standard');
         const color = pick('color', this.color, COLORS, 'main');
         const shape = pick('shape', this.shape, SHAPES, 'lines');
-        return (index.h(index.Host, { key: 'f946f5ac843ccefaa2f8297e130afa9086d02b5d', class: {
+        return (index.h(index.Host, { key: 'a678742e7fab6156e609bc9e2f328eff8ac0e994', class: {
                 [`uai-spinner--${size}`]: true,
                 [`uai-spinner--color-${color}`]: true,
                 [`uai-spinner--${shape}`]: true,
-            }, "aria-hidden": this.decorative ? 'true' : null }, index.h("span", { key: 'c11e69863621137073448fdcaf184d7142489634', class: "spinner", part: "spinner", role: this.decorative ? null : 'status', "data-test": this.dataTest }, this.renderDrawing(shape), !this.decorative && index.h("span", { key: '4f777c02a81976f8adc63572e7937919892316eb', class: "spinner__label" }, this.announce ? this.labelText : ''))));
+            }, "aria-hidden": this.decorative ? 'true' : null }, index.h("span", { key: '695ef481c60eb70d8c45a7de4e41f21f75701647', class: "spinner", part: "spinner", role: this.decorative ? null : 'status', "data-test": this.dataTest }, this.renderDrawing(shape), !this.decorative && index.h("span", { key: 'b76c7c8546e0e503141af686ad104b25b2b46bef', class: "spinner__label" }, this.announce ? this.labelText : ''))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

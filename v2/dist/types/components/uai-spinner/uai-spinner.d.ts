@@ -32,9 +32,9 @@ export declare class UaiSpinner implements ComponentInterface {
      */
     color?: UaiSpinnerColor;
     /**
-     * Drawing: 'lines' (default, eight strokes) or 'ring' (an arc, the bds-loading-spinner look). Use 'ring' inside
-     * buttons and where a component already shows rings; pair 'ring' with --uai-spinner-track to show the full circle;
-     * avoid mixing both drawings on the same screen.
+     * Drawing: 'lines' (default, twelve strokes that fade behind the leading one) or 'ring' (an arc, the
+     * bds-loading-spinner look). Use 'ring' inside buttons and where a component already shows rings; pair 'ring' with
+     * --uai-spinner-track to show the full circle; avoid mixing both drawings on the same screen.
      */
     shape?: UaiSpinnerShape;
     /**

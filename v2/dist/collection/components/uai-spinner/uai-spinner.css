@@ -86,8 +86,12 @@
   }
 }
 
+:host(.uai-spinner--lines) .spinner__drawing {
+  animation-timing-function: steps(12);
+}
+
 .spinner__line {
-  stroke-width: 2;
+  stroke-width: 1.5;
 }
 
 .spinner__track,

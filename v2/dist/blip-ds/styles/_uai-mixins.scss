@@ -5,6 +5,7 @@
 @use 'blip-tokens/build/scss/uai-colors-light' as *;
 @use 'blip-tokens/build/scss/uai-dimensions' as *;
 @use 'blip-tokens/build/scss/uai-motion' as *;
+@use 'blip-tokens/build/scss/uai-shadows' as *;
 
 $uai-durations: (
   instant: $uai-duration-instant,
@@ -67,6 +68,21 @@ $uai-durations: (
 
   @include uai-reduced-motion {
     animation: none;
+  }
+}
+
+// Surface shared by every floating panel (dropdowns, listboxes, pickers and filters), so they look the same. The
+// padding belongs to the content: spacing/xs around a list of options, none when the panel has its own sections.
+@mixin uai-overlay-surface {
+  border: var(--uai-border-width-default, #{$uai-border-width-default}) solid
+    var(--uai-border-default, #{$uai-border-default});
+  border-radius: var(--uai-radius-lg, #{$uai-radius-lg});
+  background: var(--uai-surface-paper, #{$uai-surface-paper});
+  box-shadow: var(--uai-elevation-2, #{$uai-elevation-2});
+  color: var(--uai-content-primary, #{$uai-content-primary});
+
+  @media (forced-colors: active) {
+    border-color: CanvasText;
   }
 }
 

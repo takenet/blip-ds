@@ -1,3 +1,15 @@
+var __rest = (this && this.__rest) || function (s, e) {
+    var t = {};
+    for (var p in s)
+        if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
+            t[p] = s[p];
+    if (s != null && typeof Object.getOwnPropertySymbols === "function")
+        for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
+            if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
+                t[p[i]] = s[p[i]];
+        }
+    return t;
+};
 import { Host, h } from "@stencil/core";
 import { warnDeprecated, warnLegacyValue } from "../../utils/deprecation";
 const TAG = 'uai-spinner';
@@ -10,17 +22,20 @@ const LABELS = {
     es_ES: 'Cargando',
 };
 const LANGUAGES = Object.keys(LABELS);
-// Eight strokes around the center of a 24-unit box, from radius 5 to radius 10, every 45 degrees.
-const LINES = [
-    [12, 7, 12, 2],
-    [15.54, 8.46, 19.07, 4.93],
-    [17, 12, 22, 12],
-    [15.54, 15.54, 19.07, 19.07],
-    [12, 17, 12, 22],
-    [8.46, 15.54, 4.93, 19.07],
-    [7, 12, 2, 12],
-    [8.46, 8.46, 4.93, 4.93],
-];
+// Twelve strokes around the center of a 24-unit box, from radius 6 to radius 11, every 30 degrees. The opacity grows
+// clockwise up to the leading stroke, so the rotation leaves a fading trail.
+const LINE_COUNT = 12;
+const LINES = Array.from({ length: LINE_COUNT }, (_, index) => {
+    const angle = (index * 2 * Math.PI) / LINE_COUNT;
+    const round = (value) => Math.round(value * 100) / 100;
+    return {
+        x1: round(12 + 6 * Math.sin(angle)),
+        y1: round(12 - 6 * Math.cos(angle)),
+        x2: round(12 + 11 * Math.sin(angle)),
+        y2: round(12 - 11 * Math.cos(angle)),
+        opacity: round(0.1 + (0.9 * index) / (LINE_COUNT - 1)),
+    };
+});
 const pick = (prop, value, allowed, fallback) => {
     if (allowed.includes(value))
         return value;
@@ -56,9 +71,9 @@ export class UaiSpinner {
          */
         this.color = 'main';
         /**
-         * Drawing: 'lines' (default, eight strokes) or 'ring' (an arc, the bds-loading-spinner look). Use 'ring' inside
-         * buttons and where a component already shows rings; pair 'ring' with --uai-spinner-track to show the full circle;
-         * avoid mixing both drawings on the same screen.
+         * Drawing: 'lines' (default, twelve strokes that fade behind the leading one) or 'ring' (an arc, the
+         * bds-loading-spinner look). Use 'ring' inside buttons and where a component already shows rings; pair 'ring' with
+         * --uai-spinner-track to show the full circle; avoid mixing both drawings on the same screen.
          */
         this.shape = 'lines';
         /**
@@ -124,17 +139,20 @@ export class UaiSpinner {
                 h("circle", { class: "spinner__track", cx: "12", cy: "12", r: "10.5" }),
                 h("circle", { class: "spinner__arc", cx: "12", cy: "12", r: "10.5", pathLength: "100" }),
             ]
-            : LINES.map(([x1, y1, x2, y2]) => h("line", { class: "spinner__line", x1: x1, y1: y1, x2: x2, y2: y2 }))));
+            : LINES.map((_a) => {
+                var { opacity } = _a, line = __rest(_a, ["opacity"]);
+                return h("line", Object.assign({ class: "spinner__line" }, line, { "stroke-opacity": opacity }));
+            })));
     }
     render() {
         const size = pick('size', this.size, SIZES, 'standard');
         const color = pick('color', this.color, COLORS, 'main');
         const shape = pick('shape', this.shape, SHAPES, 'lines');
-        return (h(Host, { key: 'f946f5ac843ccefaa2f8297e130afa9086d02b5d', class: {
+        return (h(Host, { key: 'a678742e7fab6156e609bc9e2f328eff8ac0e994', class: {
                 [`uai-spinner--${size}`]: true,
                 [`uai-spinner--color-${color}`]: true,
                 [`uai-spinner--${shape}`]: true,
-            }, "aria-hidden": this.decorative ? 'true' : null }, h("span", { key: 'c11e69863621137073448fdcaf184d7142489634', class: "spinner", part: "spinner", role: this.decorative ? null : 'status', "data-test": this.dataTest }, this.renderDrawing(shape), !this.decorative && h("span", { key: '4f777c02a81976f8adc63572e7937919892316eb', class: "spinner__label" }, this.announce ? this.labelText : ''))));
+            }, "aria-hidden": this.decorative ? 'true' : null }, h("span", { key: '695ef481c60eb70d8c45a7de4e41f21f75701647', class: "spinner", part: "spinner", role: this.decorative ? null : 'status', "data-test": this.dataTest }, this.renderDrawing(shape), !this.decorative && h("span", { key: 'b76c7c8546e0e503141af686ad104b25b2b46bef', class: "spinner__label" }, this.announce ? this.labelText : ''))));
     }
     static get is() { return "uai-spinner"; }
     static get encapsulation() { return "shadow"; }
@@ -249,7 +267,7 @@ export class UaiSpinner {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Drawing: 'lines' (default, eight strokes) or 'ring' (an arc, the bds-loading-spinner look). Use 'ring' inside\nbuttons and where a component already shows rings; pair 'ring' with --uai-spinner-track to show the full circle;\navoid mixing both drawings on the same screen."
+                    "text": "Drawing: 'lines' (default, twelve strokes that fade behind the leading one) or 'ring' (an arc, the\nbds-loading-spinner look). Use 'ring' inside buttons and where a component already shows rings; pair 'ring' with\n--uai-spinner-track to show the full circle; avoid mixing both drawings on the same screen."
                 },
                 "getter": false,
                 "setter": false,
