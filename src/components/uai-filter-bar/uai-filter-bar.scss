@@ -285,13 +285,15 @@
   min-height: var(--uai-control-height-short, #{$uai-control-height-short});
   padding: 0 var(--uai-spacing-xs, #{$uai-spacing-xs});
   border-radius: var(--uai-radius-md, #{$uai-radius-md});
-  font-size: var(--uai-body-base-font-size, #{$uai-body-base-font-size});
-  line-height: var(--uai-body-base-line-height, #{$uai-body-base-line-height});
   cursor: pointer;
 
   &:hover {
     background-color: var(--uai-action-outline-hover, #{$uai-action-outline-hover});
   }
+}
+
+.filter-panel__checkbox {
+  min-width: 0;
 }
 
 .filter-panel__empty {
