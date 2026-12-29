@@ -1,0 +1,1 @@
+import{U as o,d as s}from"./p-C5-HXbGI.js";const p=o,r=s;export{p as UaiSpinner,r as defineCustomElement}
