@@ -191,17 +191,8 @@
 // The calendar panel (src/utils/uai-calendar.tsx), as in the UAI Core calendar.
 .calendar-panel {
   @include uai-overlay-panel;
-  border: var(--uai-border-width-default, #{$uai-border-width-default}) solid
-    var(--uai-border-default, #{$uai-border-default});
-  border-radius: var(--uai-radius-xl, #{$uai-radius-xl});
-  background: var(--uai-surface-paper, #{$uai-surface-paper});
-  box-shadow: var(--uai-elevation-2, #{$uai-elevation-2});
-  color: var(--uai-content-primary, #{$uai-content-primary});
+  @include uai-overlay-surface;
   @include uai-picker-panel;
-
-  @media (forced-colors: active) {
-    border-color: CanvasText;
-  }
 }
 
 @include uai-calendar;
