@@ -1,0 +1,130 @@
+/*
+  Font family is Nunito Sans. Its fallback is Helvetica
+*/
+/*
+  Font sizes have been converted to rem considering a base size of 16px.
+*/
+/** Customs */
+/** Animations */
+/** Aligns */
+/** Scoll Bar */
+/** Hover & Pressed */
+/*
+*  Z-Index
+*  
+*  The z-index CSS property sets the z-order of a positioned element and its descendants or flex items. 
+*  Overlapping elements with a larger z-index cover those with a smaller one.
+*  
+*  REF: https://developer.mozilla.org/en-US/docs/Web/CSS/z-index
+*  REF: https://www.smashingmagazine.com/2019/04/z-index-component-based-web-application/  
+*/
+/**
+* Define media query values
+*/
+/**
+ * @prop --uai-spinner-size: Width and height of the spinner. Defaults to the size prop (sizing/sm, sizing/xl or sizing/4xl).
+ * @prop --uai-spinner-track: Color of the full circle behind the arc with shape="ring". Defaults to transparent.
+ */
+:host {
+  --spinner-size: var(--uai-sizing-4xl, 4rem);
+  --spinner-stroke: calc(var(--uai-border-width-thick, 2px) * 2);
+  --spinner-color: var(--uai-content-primary, #242729);
+  display: inline-flex;
+  flex-shrink: 0;
+  vertical-align: middle;
+  color: var(--spinner-color);
+}
+
+:host(.uai-spinner--extra-small) {
+  --spinner-size: var(--uai-sizing-sm, 1rem);
+  --spinner-stroke: var(--uai-border-width-thick, 2px);
+}
+
+:host(.uai-spinner--small) {
+  --spinner-size: var(--uai-sizing-xl, 2rem);
+  --spinner-stroke: calc(var(--uai-border-width-thick, 2px) * 1.5);
+}
+
+:host(.uai-spinner--color-light) {
+  --spinner-color: var(--uai-action-primary-foreground, #ffffff);
+}
+
+:host(.uai-spinner--color-content) {
+  --spinner-color: var(--uai-content-inverse, #ffffff);
+}
+
+:host(.uai-spinner--color-positive) {
+  --spinner-color: var(--uai-feedback-success, #047857);
+}
+
+:host(.uai-spinner--color-negative) {
+  --spinner-color: var(--uai-feedback-error, #b91c1c);
+}
+
+:host(.uai-spinner--color-current) {
+  --spinner-color: currentColor;
+}
+
+.spinner {
+  display: inline-flex;
+  position: relative;
+}
+
+.spinner__drawing {
+  display: block;
+  width: var(--uai-spinner-size, var(--spinner-size));
+  height: var(--uai-spinner-size, var(--spinner-size));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--spinner-stroke);
+  stroke-linecap: round;
+  animation: uai-spinner-spin var(--uai-duration-loop, 800ms) var(--uai-easing-linear, cubic-bezier(0, 0, 1, 1)) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner__drawing {
+    animation-duration: calc(var(--uai-duration-loop, 800ms) * 4);
+  }
+}
+
+.spinner__line {
+  stroke-width: 2;
+}
+
+.spinner__track,
+.spinner__arc {
+  vector-effect: non-scaling-stroke;
+}
+
+.spinner__track {
+  stroke: var(--uai-spinner-track, transparent);
+}
+
+.spinner__arc {
+  stroke-dasharray: 75 100;
+}
+
+.spinner__label {
+  position: absolute;
+  width: var(--uai-sizing-2xs, 0.5rem);
+  height: var(--uai-sizing-2xs, 0.5rem);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (forced-colors: active) {
+  :host {
+    --spinner-color: CanvasText;
+  }
+  :host(.uai-spinner--color-current) {
+    --spinner-color: currentColor;
+  }
+}
+@keyframes uai-spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

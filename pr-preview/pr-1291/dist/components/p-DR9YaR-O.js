@@ -1,0 +1,1 @@
+let o=0,e="";const t=()=>{0==o++&&(e=document.body.style.getPropertyValue("overflow"),document.body.style.setProperty("overflow","hidden"))},d=()=>{o>0&&0==--o&&(e?document.body.style.setProperty("overflow",e):document.body.style.removeProperty("overflow"))};export{t as l,d as u}
