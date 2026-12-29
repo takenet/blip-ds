@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import DocumentationTemplate from './uai-filter-bar.mdx';
 import { UaiFilterBar } from '../../../blip-ds-react/dist/components';
 import { translate, useStorybookLocale } from '../../../.storybook/Localization';
@@ -157,6 +157,37 @@ export const States = () => {
           campaign: ['Black Friday Wpp', translate(COPY, 'launch2026', locale)],
           channel: ['WhatsApp'],
         }}
+      />
+    </div>
+  );
+};
+
+// Opened on the options of a category, to show the checkboxes. The docs page does not render it, so it never opens
+// over the docs.
+export const OptionsOpened = () => {
+  const locale = useStorybookLocale();
+  const ref = useRef(null);
+  useEffect(() => {
+    let active = true;
+    const openOptions = async () => {
+      const element = ref.current;
+      await element?.componentOnReady?.();
+      if (!active || !element) return;
+      await element.open();
+      requestAnimationFrame(() => element.shadowRoot.querySelector('.filter-panel__category-row')?.click());
+    };
+    openOptions();
+    return () => {
+      active = false;
+    };
+  }, [locale]);
+  return (
+    <div style={{ minHeight: 'calc(var(--uai-width-panel) * 2)' }}>
+      <UaiFilterBar
+        ref={ref}
+        selectedPeriod="7d"
+        categories={getCategories(locale)}
+        appliedFilters={{ campaign: ['Black Friday Wpp'] }}
       />
     </div>
   );

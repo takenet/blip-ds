@@ -1364,7 +1364,7 @@
       ]
     },
     "src/components/uai-datepicker/uai-datepicker.mdx": {
-      "sha256": "9ad3341a9aaa806be1e5f4fae82f0e9695850cf987eecf7f2f180fea885fae4a",
+      "sha256": "2b79a4804b060c351096df23f27b30c1122f649bd8abf4c6e452a9ecd6f36de1",
       "kind": "localized",
       "locales": [
         "en",
@@ -1418,7 +1418,7 @@
       ]
     },
     "src/components/uai-dropdown/uai-dropdown.mdx": {
-      "sha256": "84ce9acee335de0fa8622f202f1966c171a8d2107d57453db3a8f32bd31c7374",
+      "sha256": "b99a72a42491460e8fd960a8e61591cca37b5506cab48289b5838857faecc80c",
       "kind": "localized",
       "locales": [
         "en",
@@ -1427,7 +1427,7 @@
       ]
     },
     "src/components/uai-dropdown/uai-dropdown.stories.jsx": {
-      "sha256": "c405b9c75bbe0dc5520f4189b47ffd5d70080d4acc4b00d9090aeb5d12d9eea3",
+      "sha256": "1152433ef50b953a4f0741d2e923061c3245e9769852d62f27a02c8398a46e1a",
       "kind": "localized",
       "locales": [
         "en",
@@ -1481,7 +1481,7 @@
       ]
     },
     "src/components/uai-filter-bar/uai-filter-bar.stories.jsx": {
-      "sha256": "a5dbea4756e9a4920eb89599c02c2c73c23e75fbd224c7c940b1a2f41c676221",
+      "sha256": "7ba032c91cb5b4f6e31b3821a3772c2722485ce69cfa76e0d2db9942b6257744",
       "kind": "localized",
       "locales": [
         "en",
@@ -1670,7 +1670,7 @@
       ]
     },
     "src/components/uai-input-phone/uai-input-phone.mdx": {
-      "sha256": "846b5e0842f37319d0525a25764c256bdcac396b6854eeb39916c07ae620fee8",
+      "sha256": "79c2c28f33067cb4326af6c60d9d07f22e9f502b2f8524318ca18b21127b7a9c",
       "kind": "localized",
       "locales": [
         "en",
@@ -2156,7 +2156,7 @@
       ]
     },
     "src/components/uai-textarea/uai-textarea.mdx": {
-      "sha256": "d29054faee9e8b729131c413b702a5395abd89a57fb4ffc9d6580da5b531cdb2",
+      "sha256": "e2d7892f026462f80c9a59249d17063d96e3f854075d3652388f1184daa3e14e",
       "kind": "localized",
       "locales": [
         "en",
@@ -2165,7 +2165,7 @@
       ]
     },
     "src/components/uai-textarea/uai-textarea.stories.jsx": {
-      "sha256": "6fc94864c5d9758ae093a0a3378a49dbc1269715c439d1b4bd014ca08491378e",
+      "sha256": "99a390c4a5e3cb2f8d7a74c59146fbb7bcb6ff2ad8d8033486399b5ad76e0896",
       "kind": "localized",
       "locales": [
         "en",
@@ -2413,7 +2413,7 @@
       ]
     },
     "src/pages/uai-foundation/authoring-guide.mdx": {
-      "sha256": "4c67f93bfaa4143e3b661d395b80df8525d9bb942133371802ea9efcef5e6342",
+      "sha256": "e1f05d4c87f173db59636f6bf98d6fb652caa4c9e85455939b6b5fa761146bd7",
       "kind": "localized",
       "locales": [
         "en",

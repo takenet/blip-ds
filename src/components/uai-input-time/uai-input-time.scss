@@ -200,21 +200,12 @@
 // The time panel: an hour column and a minute column, each scrolling on its own.
 .panel {
   @include uai-overlay-panel;
+  @include uai-overlay-surface;
   display: flex;
   gap: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
   max-height: calc(6 * var(--uai-control-height-medium, #{$uai-control-height-medium}));
   padding: var(--uai-spacing-xs, #{$uai-spacing-xs});
-  border: var(--uai-border-width-default, #{$uai-border-width-default}) solid
-    var(--uai-border-default, #{$uai-border-default});
-  border-radius: var(--uai-radius-lg, #{$uai-radius-lg});
-  background: var(--uai-surface-paper, #{$uai-surface-paper});
-  box-shadow: var(--uai-elevation-2, #{$uai-elevation-2});
-  color: var(--uai-content-primary, #{$uai-content-primary});
   @include uai-picker-panel;
-
-  @media (forced-colors: active) {
-    border-color: CanvasText;
-  }
 }
 
 .column {

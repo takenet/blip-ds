@@ -82,11 +82,13 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [uai-filter-bar](../uai-filter-bar)
  - [uai-list-item](../uai-list-item)
 
 ### Graph
 ```mermaid
 graph TD;
+  uai-filter-bar --> uai-checkbox
   uai-list-item --> uai-checkbox
   style uai-checkbox fill:#f9f,stroke:#333,stroke-width:4px
 ```

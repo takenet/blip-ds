@@ -168,20 +168,14 @@
 
 .filter-panel {
   @include uai-overlay-panel;
+  @include uai-overlay-surface;
   z-index: var(--uai-layer-navigation-overlay, #{$uai-layer-navigation-overlay});
+  width: var(--uai-width-panel, #{$uai-width-panel});
 }
 
 .filter-panel__surface {
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
-  width: var(--uai-width-panel, #{$uai-width-panel});
-  border: var(--uai-border-width-default, #{$uai-border-width-default}) solid
-    var(--uai-border-default, #{$uai-border-default});
-  border-radius: var(--uai-radius-lg, #{$uai-radius-lg});
-  background-color: var(--uai-surface-paper, #{$uai-surface-paper});
-  box-shadow: var(--uai-elevation-2, #{$uai-elevation-2});
-  color: var(--uai-content-primary, #{$uai-content-primary});
   font-family: var(--uai-font-family-sans, #{$uai-font-family-sans});
   overflow: hidden;
 }
@@ -285,13 +279,15 @@
   min-height: var(--uai-control-height-short, #{$uai-control-height-short});
   padding: 0 var(--uai-spacing-xs, #{$uai-spacing-xs});
   border-radius: var(--uai-radius-md, #{$uai-radius-md});
-  font-size: var(--uai-body-base-font-size, #{$uai-body-base-font-size});
-  line-height: var(--uai-body-base-line-height, #{$uai-body-base-line-height});
   cursor: pointer;
 
   &:hover {
     background-color: var(--uai-action-outline-hover, #{$uai-action-outline-hover});
   }
+}
+
+.filter-panel__checkbox {
+  min-width: 0;
 }
 
 .filter-panel__empty {

@@ -78,12 +78,15 @@ describe('uai-filter-bar', () => {
     await page.waitForChanges();
 
     const checkboxes = page.root.shadowRoot.querySelectorAll(
-      '.filter-panel__option input[type="checkbox"]',
-    ) as NodeListOf<HTMLInputElement>;
+      '.filter-panel__option uai-checkbox',
+    ) as NodeListOf<HTMLUaiCheckboxElement>;
     expect(checkboxes).toHaveLength(2);
 
-    checkboxes[0].dispatchEvent(new Event('change'));
+    const leaked = jest.fn();
+    page.root.addEventListener('uaiChange', leaked);
+    checkboxes[0].dispatchEvent(new CustomEvent('uaiChange', { bubbles: true, composed: true }));
     await page.waitForChanges();
+    expect(leaked).not.toHaveBeenCalled();
 
     const applyBtn = page.root.shadowRoot.querySelector('.filter-panel__action--primary') as HTMLButtonElement;
     applyBtn.click();

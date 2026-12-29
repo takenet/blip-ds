@@ -61,6 +61,7 @@ export class UaiTextarea {
   private defaultValue = '';
   private readonly textareaId = `uai-textarea-${++instances}`;
   private resizeTimer?: number;
+  private wasAutoResizeActive = false;
   private resizeObserver?: ResizeObserver;
   private observedWidth?: number;
   private hasExplicitName = false;
@@ -192,12 +193,12 @@ export class UaiTextarea {
   @Prop() cols = 0;
 
   /**
-   * If true, the field grows with its content.
+   * If true, the field grows with its content. Has no effect while resizable is true.
    */
   @Prop() autoResize = true;
 
   /**
-   * If true and autoResize is false, the user can resize the field vertically.
+   * If true, the user can resize the field vertically. Takes precedence over autoResize.
    */
   @Prop() resizable = false;
 
@@ -405,6 +406,7 @@ export class UaiTextarea {
   @Watch('resizable')
   protected resizeConfigurationChanged(): void {
     this.validateResizeConfiguration();
+    this.releaseAutomaticHeight();
     this.scheduleResize(true);
   }
 
@@ -414,6 +416,7 @@ export class UaiTextarea {
   }
 
   componentWillLoad(): void {
+    this.wasAutoResizeActive = this.autoResizeActive;
     this.defaultValue = this.value || '';
     this.hasExplicitName = this.el.hasAttribute('name');
     this.aliasName = this.inputName;
@@ -607,8 +610,20 @@ export class UaiTextarea {
     }
   };
 
+  private get autoResizeActive(): boolean {
+    return this.autoResize && !this.resizable;
+  }
+
+  // Only when automatic sizing stops: the inline height is then stale. After that it belongs to the user, who sets it
+  // by dragging the handle, so later configuration changes must not clear it.
+  private releaseAutomaticHeight(): void {
+    const active = this.autoResizeActive;
+    if (this.wasAutoResizeActive && !active && this.nativeTextarea) this.nativeTextarea.style.height = '';
+    this.wasAutoResizeActive = active;
+  }
+
   private scheduleResize(immediate = false): void {
-    if (!this.nativeTextarea || !this.autoResize) return;
+    if (!this.nativeTextarea || !this.autoResizeActive) return;
     if (this.resizeTimer !== undefined) window.clearTimeout(this.resizeTimer);
     if (immediate) {
       this.resizeToContent();
@@ -625,7 +640,7 @@ export class UaiTextarea {
 
   private resizeToContent(): void {
     const textarea = this.nativeTextarea;
-    if (!textarea || !this.autoResize) return;
+    if (!textarea || !this.autoResizeActive) return;
     textarea.style.height = 'auto';
     const measuredHeight = textarea.scrollHeight;
     const constrainedHeight = Math.min(
@@ -669,7 +684,7 @@ export class UaiTextarea {
           'uai-textarea--success': success,
           'uai-textarea--disabled': disabled,
           'uai-textarea--readonly': this.readonly && !disabled,
-          'uai-textarea--auto-resize': this.autoResize,
+          'uai-textarea--auto-resize': this.autoResizeActive,
           'uai-textarea--resizable': this.resizable,
           [`uai-textarea--size-${this.sizeValue}`]: true,
         }}
