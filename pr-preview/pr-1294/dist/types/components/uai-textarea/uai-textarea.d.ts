@@ -23,6 +23,7 @@ export declare class UaiTextarea {
     private defaultValue;
     private readonly textareaId;
     private resizeTimer?;
+    private wasAutoResizeActive;
     private resizeObserver?;
     private observedWidth?;
     private hasExplicitName;
@@ -128,11 +129,11 @@ export declare class UaiTextarea {
      */
     cols: number;
     /**
-     * If true, the field grows with its content.
+     * If true, the field grows with its content. Has no effect while resizable is true.
      */
     autoResize: boolean;
     /**
-     * If true and autoResize is false, the user can resize the field vertically.
+     * If true, the user can resize the field vertically. Takes precedence over autoResize.
      */
     resizable: boolean;
     /**
@@ -286,6 +287,8 @@ export declare class UaiTextarea {
     private onBlur;
     private onFocus;
     private onKeyDown;
+    private get autoResizeActive();
+    private releaseAutomaticHeight;
     private scheduleResize;
     private onWindowResize;
     private resizeToContent;

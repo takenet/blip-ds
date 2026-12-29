@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">130/130 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">130/130 infos</a><span class="filter-pill ok" aria-disabled="true">574 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">5/574 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">32 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">130/130 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">130/130 infos</a><span class="filter-pill ok" aria-disabled="true">576 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">5/576 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">32 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.8s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.4s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -72253,7 +72253,16 @@ export const UaiUpload = createComponent({
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { UaiButton, UaiDropdown, UaiInput, UaiThemeProvider, UaiTypo } from 'blip-ds-react';</code></pre>
+                <pre><code>import {
+  UaiButton,
+  UaiDropdown,
+  UaiIcon,
+  UaiInput,
+  UaiList,
+  UaiListItem,
+  UaiThemeProvider,
+  UaiTypo,
+} from 'blip-ds-react';</code></pre>
               </div>
           
           
@@ -76903,7 +76912,7 @@ export const UaiUpload = createComponent({
       <div class="badges">
         <label for="c-86-uai-components-filter-bar-err" class="badge err as-toggle">API error</label>
         <label for="c-86-uai-components-filter-bar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-86-uai-components-filter-bar-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-86-uai-components-filter-bar-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -79056,6 +79065,43 @@ export const UaiUpload = createComponent({
           campaign: [&#39;Black Friday Wpp&#39;, translate(COPY, &#39;launch2026&#39;, locale)],
           channel: [&#39;WhatsApp&#39;],
         }}
+      /&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Options Opened</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const OptionsOpened = () =&gt; {
+  const locale = useStorybookLocale();
+  const ref = useRef(null);
+  useEffect(() =&gt; {
+    let active = true;
+    const openOptions = async () =&gt; {
+      const element = ref.current;
+      await element?.componentOnReady?.();
+      if (!active || !element) return;
+      await element.open();
+      requestAnimationFrame(() =&gt; element.shadowRoot.querySelector(&#39;.filter-panel__category-row&#39;)?.click());
+    };
+    openOptions();
+    return () =&gt; {
+      active = false;
+    };
+  }, [locale]);
+  return (
+    &lt;div style={{ minHeight: &#39;calc(var(--uai-width-panel) * 2)&#39; }}&gt;
+      &lt;UaiFilterBar
+        ref={ref}
+        selectedPeriod=&quot;7d&quot;
+        categories={getCategories(locale)}
+        appliedFilters={{ campaign: [&#39;Black Friday Wpp&#39;] }}
       /&gt;
     &lt;/div&gt;
   );
@@ -160949,7 +160995,7 @@ Fuera de alcance: `collapse`, `denseTable` y `bds-data-table`, que continúan en
       <div class="badges">
         <label for="c-123-uai-components-textarea-err" class="badge err as-toggle">API error</label>
         <label for="c-123-uai-components-textarea-info" class="badge info as-toggle">1 info</label>
-        <label for="c-123-uai-components-textarea-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-123-uai-components-textarea-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -163021,7 +163067,7 @@ export const UaiUpload = createComponent({
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { UaiButton, UaiTextarea, UaiThemeProvider } from 'blip-ds-react';</code></pre>
+                <pre><code>import { UaiButton, UaiSwitch, UaiTextarea, UaiThemeProvider } from 'blip-ds-react';</code></pre>
               </div>
           
           
@@ -163100,8 +163146,33 @@ export const UaiUpload = createComponent({
       &lt;/div&gt;
       &lt;div&gt;
         &lt;div style={caption}&gt;{t(&#39;manualResize&#39;)}&lt;/div&gt;
-        &lt;UaiTextarea label={t(&#39;notes&#39;)} autoResize={false} resizable /&gt;
+        &lt;UaiTextarea label={t(&#39;notes&#39;)} resizable /&gt;
       &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Resizable</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Long text with `resizable`: drag the corner to change the height. Turning it off goes back to automatic height.</div>
+              <pre><code>const Resizable = () =&gt; {
+  const locale = useStorybookLocale();
+  const t = (key) =&gt; translate(COPY, key, locale);
+  const [resizable, setResizable] = useState(true);
+  return (
+    &lt;div style={column}&gt;
+      &lt;UaiSwitch
+        name=&quot;resizable&quot;
+        label={t(&#39;resizeSwitch&#39;)}
+        checked={resizable}
+        onUaiChange={(event) =&gt; setResizable(event.detail.checked)}
+      /&gt;
+      &lt;UaiTextarea label={t(&#39;notes&#39;)} value={t(&#39;longText&#39;).repeat(10).trim()} rows={4} resizable={resizable} /&gt;
     &lt;/div&gt;
   );
 };</code></pre>
@@ -248192,7 +248263,16 @@ export const UaiUpload = createComponent({
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { UaiButton, UaiDropdown, UaiInput, UaiThemeProvider, UaiTypo } from 'blip-ds-react';</code></pre>
+                <pre><code>import {
+  UaiButton,
+  UaiDropdown,
+  UaiIcon,
+  UaiInput,
+  UaiList,
+  UaiListItem,
+  UaiThemeProvider,
+  UaiTypo,
+} from 'blip-ds-react';</code></pre>
               </div>
           
           
@@ -252842,7 +252922,7 @@ export const UaiUpload = createComponent({
       <div class="badges">
         <label for="c-error-20-uai-components-filter-bar-err" class="badge err as-toggle">API error</label>
         <label for="c-error-20-uai-components-filter-bar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-20-uai-components-filter-bar-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-20-uai-components-filter-bar-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -254995,6 +255075,43 @@ export const UaiUpload = createComponent({
           campaign: [&#39;Black Friday Wpp&#39;, translate(COPY, &#39;launch2026&#39;, locale)],
           channel: [&#39;WhatsApp&#39;],
         }}
+      /&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Options Opened</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const OptionsOpened = () =&gt; {
+  const locale = useStorybookLocale();
+  const ref = useRef(null);
+  useEffect(() =&gt; {
+    let active = true;
+    const openOptions = async () =&gt; {
+      const element = ref.current;
+      await element?.componentOnReady?.();
+      if (!active || !element) return;
+      await element.open();
+      requestAnimationFrame(() =&gt; element.shadowRoot.querySelector(&#39;.filter-panel__category-row&#39;)?.click());
+    };
+    openOptions();
+    return () =&gt; {
+      active = false;
+    };
+  }, [locale]);
+  return (
+    &lt;div style={{ minHeight: &#39;calc(var(--uai-width-panel) * 2)&#39; }}&gt;
+      &lt;UaiFilterBar
+        ref={ref}
+        selectedPeriod=&quot;7d&quot;
+        categories={getCategories(locale)}
+        appliedFilters={{ campaign: [&#39;Black Friday Wpp&#39;] }}
       /&gt;
     &lt;/div&gt;
   );
@@ -336888,7 +337005,7 @@ Fuera de alcance: `collapse`, `denseTable` y `bds-data-table`, que continúan en
       <div class="badges">
         <label for="c-error-57-uai-components-textarea-err" class="badge err as-toggle">API error</label>
         <label for="c-error-57-uai-components-textarea-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-57-uai-components-textarea-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-error-57-uai-components-textarea-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -338960,7 +339077,7 @@ export const UaiUpload = createComponent({
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { UaiButton, UaiTextarea, UaiThemeProvider } from 'blip-ds-react';</code></pre>
+                <pre><code>import { UaiButton, UaiSwitch, UaiTextarea, UaiThemeProvider } from 'blip-ds-react';</code></pre>
               </div>
           
           
@@ -339039,8 +339156,33 @@ export const UaiUpload = createComponent({
       &lt;/div&gt;
       &lt;div&gt;
         &lt;div style={caption}&gt;{t(&#39;manualResize&#39;)}&lt;/div&gt;
-        &lt;UaiTextarea label={t(&#39;notes&#39;)} autoResize={false} resizable /&gt;
+        &lt;UaiTextarea label={t(&#39;notes&#39;)} resizable /&gt;
       &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Resizable</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Long text with `resizable`: drag the corner to change the height. Turning it off goes back to automatic height.</div>
+              <pre><code>const Resizable = () =&gt; {
+  const locale = useStorybookLocale();
+  const t = (key) =&gt; translate(COPY, key, locale);
+  const [resizable, setResizable] = useState(true);
+  return (
+    &lt;div style={column}&gt;
+      &lt;UaiSwitch
+        name=&quot;resizable&quot;
+        label={t(&#39;resizeSwitch&#39;)}
+        checked={resizable}
+        onUaiChange={(event) =&gt; setResizable(event.detail.checked)}
+      /&gt;
+      &lt;UaiTextarea label={t(&#39;notes&#39;)} value={t(&#39;longText&#39;).repeat(10).trim()} rows={4} resizable={resizable} /&gt;
     &lt;/div&gt;
   );
 };</code></pre>
@@ -354467,7 +354609,7 @@ Implement with the internal `UaiFormControl` base (`src/utils/uai-form-control.t
 
 Dropdown, listbox, popover, tooltip, and toast open above all content, including `bds-modal`, and close on Escape and, where applicable, on outside click. When closed, focus returns to the trigger. `uai-datepicker`, `uai-select`, and `uai-dropdown` expose `open()` and `close()`.
 
-Implement with the internal `UaiOverlay` primitive (`src/utils/uai-overlay.ts`) and the `uai-overlay-panel` mixin on the panel. It opens in the top layer (Popover API, with `position: fixed` fallback in unsupported browsers), positions `spacing/2xs` from the trigger and `spacing/xs` from the viewport edge, flips upward when space is tight, tracks scroll and resize, and closes on Escape, outside click, or when the trigger leaves the visible area. Arrow-key navigation inside the panel belongs to each component. Call `destroy()` in `disconnectedCallback`: moving a component in the DOM (reordered list, `uai-grid sortable`, portal) disconnects and reconnects it, and the next `open()` prepares the panel again. Anything else torn down on disconnect (observers, editors) must be restored in `connectedCallback`.
+Implement with the internal `UaiOverlay` primitive (`src/utils/uai-overlay.ts`) and the `uai-overlay-panel` mixin on the panel, with `uai-overlay-surface` for its look (`surface/paper`, `border/default`, `radius/lg` and `elevation/2`); do not restyle the surface in the component. It opens in the top layer (Popover API, with `position: fixed` fallback in unsupported browsers), positions `spacing/2xs` from the trigger and `spacing/xs` from the viewport edge, flips upward when space is tight, tracks scroll and resize, and closes on Escape, outside click, or when the trigger leaves the visible area. Arrow-key navigation inside the panel belongs to each component. Call `destroy()` in `disconnectedCallback`: moving a component in the DOM (reordered list, `uai-grid sortable`, portal) disconnects and reconnects it, and the next `open()` prepares the panel again. Anything else torn down on disconnect (observers, editors) must be restored in `connectedCallback`.
 
 &lt;h2 id=&quot;foco-estados-e-acessibilidade&quot;&gt;Focus, states, and accessibility&lt;/h2&gt;
 
@@ -354606,7 +354748,7 @@ Implemente com a base interna `UaiFormControl` (`src/utils/uai-form-control.ts`)
 
 Dropdown, listbox, popover, tooltip e toast abrem acima de qualquer conteúdo, inclusive do `bds-modal`, e fecham com Esc e, quando aplicável, com clique fora. Ao fechar, o foco volta ao gatilho. `uai-datepicker`, `uai-select` e `uai-dropdown` expõem `open()` e `close()`.
 
-Implemente com a primitiva interna `UaiOverlay` (`src/utils/uai-overlay.ts`) e o mixin `uai-overlay-panel` no painel. Ela abre na top layer (Popover API, com `position: fixed` nos navegadores sem suporte), posiciona a `spacing/2xs` do gatilho e a `spacing/xs` da viewport, inverte para cima quando falta espaço, acompanha rolagem e redimensionamento e fecha com Esc, clique fora ou quando o gatilho sai da área visível. A navegação por setas dentro do painel fica em cada componente. Chame `destroy()` no `disconnectedCallback`: mover o componente no DOM (lista reordenada, `uai-grid sortable`, portal) desconecta e reconecta o elemento, e o próximo `open()` prepara o painel de novo. O que mais o componente desliga ao desconectar (observers, editores) volta no `connectedCallback`.
+Implemente com a primitiva interna `UaiOverlay` (`src/utils/uai-overlay.ts`) e o mixin `uai-overlay-panel` no painel, com `uai-overlay-surface` para a aparência (`surface/paper`, `border/default`, `radius/lg` e `elevation/2`); não redefina a superfície no componente. Ela abre na top layer (Popover API, com `position: fixed` nos navegadores sem suporte), posiciona a `spacing/2xs` do gatilho e a `spacing/xs` da viewport, inverte para cima quando falta espaço, acompanha rolagem e redimensionamento e fecha com Esc, clique fora ou quando o gatilho sai da área visível. A navegação por setas dentro do painel fica em cada componente. Chame `destroy()` no `disconnectedCallback`: mover o componente no DOM (lista reordenada, `uai-grid sortable`, portal) desconecta e reconecta o elemento, e o próximo `open()` prepara o painel de novo. O que mais o componente desliga ao desconectar (observers, editores) volta no `connectedCallback`.
 
 &lt;h2 id=&quot;foco-estados-e-acessibilidade&quot;&gt;Foco, estados e acessibilidade&lt;/h2&gt;
 
@@ -354745,7 +354887,7 @@ Impleméntalo con la base interna `UaiFormControl` (`src/utils/uai-form-control.
 
 Dropdown, listbox, popover, tooltip y toast se abren por encima de cualquier contenido, incluido `bds-modal`, y se cierran con Escape y, cuando corresponda, al hacer clic fuera. Al cerrarse, el foco regresa al disparador. `uai-datepicker`, `uai-select` y `uai-dropdown` exponen `open()` y `close()`.
 
-Impleméntalo con la primitiva interna `UaiOverlay` (`src/utils/uai-overlay.ts`) y el mixin `uai-overlay-panel` en el panel. Se abre en la top layer (Popover API, con respaldo `position: fixed` en navegadores sin soporte), se posiciona a `spacing/2xs` del disparador y a `spacing/xs` del viewport, se invierte hacia arriba cuando falta espacio, acompaña el desplazamiento y redimensionamiento, y se cierra con Escape, clic fuera o cuando el disparador sale del área visible. La navegación con flechas dentro del panel corresponde a cada componente. Llama a `destroy()` en `disconnectedCallback`: mover el componente en el DOM (lista reordenada, `uai-grid sortable`, portal) lo desconecta y reconecta, y el siguiente `open()` prepara el panel de nuevo. Todo lo demás que se apaga al desconectar (observers, editores) vuelve en `connectedCallback`.
+Impleméntalo con la primitiva interna `UaiOverlay` (`src/utils/uai-overlay.ts`) y el mixin `uai-overlay-panel` en el panel, con `uai-overlay-surface` para la apariencia (`surface/paper`, `border/default`, `radius/lg` y `elevation/2`); no redefinas la superficie en el componente. Se abre en la top layer (Popover API, con respaldo `position: fixed` en navegadores sin soporte), se posiciona a `spacing/2xs` del disparador y a `spacing/xs` del viewport, se invierte hacia arriba cuando falta espacio, acompaña el desplazamiento y redimensionamiento, y se cierra con Escape, clic fuera o cuando el disparador sale del área visible. La navegación con flechas dentro del panel corresponde a cada componente. Llama a `destroy()` en `disconnectedCallback`: mover el componente en el DOM (lista reordenada, `uai-grid sortable`, portal) lo desconecta y reconecta, y el siguiente `open()` prepara el panel de nuevo. Todo lo demás que se apaga al desconectar (observers, editores) vuelve en `connectedCallback`.
 
 &lt;h2 id=&quot;foco-estados-e-acessibilidade&quot;&gt;Foco, estados y accesibilidad&lt;/h2&gt;
 

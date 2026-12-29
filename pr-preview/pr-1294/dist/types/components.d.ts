@@ -9069,7 +9069,7 @@ export namespace Components {
          */
         "autoComplete"?: InputAutoComplete;
         /**
-          * If true, the field grows with its content.
+          * If true, the field grows with its content. Has no effect while resizable is true.
           * @default true
          */
         "autoResize": boolean;
@@ -9237,7 +9237,7 @@ export namespace Components {
          */
         "requiredErrorMessage": string;
         /**
-          * If true and autoResize is false, the user can resize the field vertically.
+          * If true, the user can resize the field vertically. Takes precedence over autoResize.
           * @default false
          */
         "resizable": boolean;
@@ -22660,7 +22660,7 @@ declare namespace LocalJSX {
          */
         "autoComplete"?: InputAutoComplete;
         /**
-          * If true, the field grows with its content.
+          * If true, the field grows with its content. Has no effect while resizable is true.
           * @default true
          */
         "autoResize"?: boolean;
@@ -22844,7 +22844,7 @@ declare namespace LocalJSX {
          */
         "requiredErrorMessage"?: string;
         /**
-          * If true and autoResize is false, the user can resize the field vertically.
+          * If true, the user can resize the field vertically. Takes precedence over autoResize.
           * @default false
          */
         "resizable"?: boolean;

@@ -157,6 +157,8 @@ export declare class UaiFilterBar implements ComponentInterface {
     private selectCategory;
     private goBackToCategories;
     private togglePendingOption;
+    private onOptionChange;
+    private onOptionRowClick;
     private applyActiveCategory;
     private clearActiveCategoryPending;
     private clearAllFilters;
