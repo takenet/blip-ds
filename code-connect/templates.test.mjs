@@ -937,6 +937,19 @@ test('badge covers number, status, icon, shapes, colors and animation with valid
   );
 });
 
+const spinnerSource = readFileSync(new URL('./uai-spinner.figma.ts', import.meta.url), 'utf8');
+
+test('spinner covers every size and shape and omits the defaults', () => {
+  for (const size of ['standard', 'small', 'extra-small'])
+    for (const shape of ['lines', 'ring']) {
+      const result = evaluate(spinnerSource, { size, shape });
+      assertJsx(result.example);
+      assert.equal(result.id, 'uai-spinner');
+      assert.equal(result.example.includes(` size="${size}"`), size !== 'standard');
+      assert.equal(result.example.includes(' shape="ring"'), shape === 'ring');
+    }
+});
+
 test('divider covers every orientation and styleType with valid React', () => {
   for (const orientation of ['horizontal', 'vertical'])
     for (const styleType of ['solid', 'dashed', 'dotted']) {
@@ -971,6 +984,22 @@ test('textarea ai covers feedback, states and toggles with valid React', () => {
       assert.equal(result.example.includes(' disabled'), state === 'disabled');
       assert.equal(result.example.includes('showSend={false}'), state === 'disabled');
     }
+});
+
+const uploadSource = readFileSync(new URL('./uai-upload.figma.ts', import.meta.url), 'utf8');
+
+test('upload covers every layout, state and toggle with valid React', () => {
+  for (const listLayout of ['list', 'image'])
+    for (const disabled of ['false', 'true'])
+      for (const toggle of [false, true]) {
+        const result = evaluate(uploadSource, { listLayout, disabled, multiple: toggle, showListPreview: toggle });
+        assertJsx(result.example);
+        assert.equal(result.id, 'uai-upload');
+        assert.equal(result.example.includes(' listLayout="image"'), listLayout === 'image');
+        assert.equal(result.example.includes(' disabled'), disabled === 'true');
+        assert.equal(result.example.includes(' multiple'), toggle);
+        assert.equal(result.example.includes(' showListPreview={false}'), !toggle);
+      }
 });
 
 test('toast covers every variant and optional controls with valid React', () => {
