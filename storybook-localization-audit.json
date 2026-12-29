@@ -2048,7 +2048,7 @@
       ]
     },
     "src/components/uai-spinner/uai-spinner.mdx": {
-      "sha256": "1f4b6eb28cb58b2223eab35a341f5dae212d06680614fdde747a81dca0033c86",
+      "sha256": "6bcf54c1d61bab1823e8d39a5f9996731018cbf1eb147e7132e1a3cd6a96d710",
       "kind": "localized",
       "locales": [
         "en",
@@ -2237,7 +2237,7 @@
       ]
     },
     "src/components/uai-upload/uai-upload.mdx": {
-      "sha256": "173773b77a70aa5822bac0fac9d82464e2f84f53d4edb85e25582eb0fdae854a",
+      "sha256": "fa0058450718950f7d40454bc362695637f0b7bf54fa2f8624cefb07eb1387db",
       "kind": "localized",
       "locales": [
         "en",
@@ -2246,7 +2246,7 @@
       ]
     },
     "src/components/uai-upload/uai-upload.stories.jsx": {
-      "sha256": "e7464318bb7ce51b5699316b4220c4645cc2f74940b3e79b0f2230a69109baa0",
+      "sha256": "4e4c50cde7651efa872153651c64e0f4756957c3cbd9bc39efb83cd3eedb3e4f",
       "kind": "localized",
       "locales": [
         "en",

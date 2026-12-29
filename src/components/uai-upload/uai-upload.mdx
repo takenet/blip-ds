@@ -121,7 +121,7 @@ Un formulario de comprobantes: el botón de envío sigue la lista mediante `onUa
 Files sit above the drop zone, like attachments on a message field, side by side in a row. When they overflow, the row scrolls horizontally, snaps to each attachment, and fades the edge that still hides attachments, like shadcn/ui's `AttachmentGroup`.
 
 - `list-layout="list"` (default): compact attachment, like shadcn's horizontal `Attachment`: `sizing/2xl` thumbnail or icon next to the name and size, content width between 160px and `width/panel` (long names truncate with ellipsis). The maximum changes via `--uai-upload-item-width`.
-- `list-layout="image"`: 120px card with a square thumbnail on top and the remove button over the image corner, like the vertical `Attachment`. Use when files are mostly images. Width changes via `--uai-upload-card-width`.
+- `list-layout="image"`: 120px card with a square thumbnail on top and the remove button over the image corner, like the vertical `Attachment`. Use when files are mostly images. Width changes via `--uai-upload-card-width`. While a file is being sent and when it finishes, the status replaces the type and size, so the card keeps its height.
 
 </Localized>
 
@@ -132,7 +132,7 @@ Files sit above the drop zone, like attachments on a message field, side by side
 Os arquivos ficam acima da área de soltar, como anexos de um campo de mensagem, lado a lado numa linha. Quando não cabem, a linha rola para o lado, encaixa em cada anexo e esmaece a borda que ainda esconde anexos, como o `AttachmentGroup` do shadcn/ui.
 
 - `list-layout="list"` (padrão): anexo compacto, como o `Attachment` horizontal do shadcn: miniatura ou ícone de `sizing/2xl` ao lado do nome e do tamanho, largura do conteúdo entre 160px e `width/panel` (o nome longo é cortado com reticências). O máximo muda com `--uai-upload-item-width`.
-- `list-layout="image"`: cartão de 120px com a miniatura quadrada em cima e o remover sobre o canto da imagem, como o `Attachment` vertical. Use quando os arquivos são quase todos imagens. A largura muda com `--uai-upload-card-width`.
+- `list-layout="image"`: cartão de 120px com a miniatura quadrada em cima e o remover sobre o canto da imagem, como o `Attachment` vertical. Use quando os arquivos são quase todos imagens. A largura muda com `--uai-upload-card-width`. Durante o envio e ao concluir, o estado ocupa o lugar do tipo e do tamanho, para o cartão manter a altura.
 
 </Localized>
 
@@ -143,7 +143,7 @@ Os arquivos ficam acima da área de soltar, como anexos de um campo de mensagem,
 Los archivos aparecen encima del área para soltar, como adjuntos en un campo de mensaje, uno al lado del otro en una fila. Cuando no caben, la fila se desplaza horizontalmente, se ajusta a cada adjunto y difumina el borde que aún oculta archivos, como `AttachmentGroup` de shadcn/ui.
 
 - `list-layout="list"` (predeterminado): adjunto compacto, como el `Attachment` horizontal de shadcn: miniatura o ícono de `sizing/2xl` junto al nombre y tamaño, ancho de contenido entre 160px y `width/panel` (los nombres largos se recortan con puntos suspensivos). El máximo cambia con `--uai-upload-item-width`.
-- `list-layout="image"`: tarjeta de 120px con miniatura cuadrada arriba y el botón de eliminar sobre la esquina de la imagen, como el `Attachment` vertical. Úsalo cuando la mayoría de los archivos son imágenes. El ancho cambia con `--uai-upload-card-width`.
+- `list-layout="image"`: tarjeta de 120px con miniatura cuadrada arriba y el botón de eliminar sobre la esquina de la imagen, como el `Attachment` vertical. Úsalo cuando la mayoría de los archivos son imágenes. El ancho cambia con `--uai-upload-card-width`. Durante el envío y al completarse, el estado ocupa el lugar del tipo y el tamaño, para que la tarjeta mantenga su altura.
 
 </Localized>
 
@@ -162,7 +162,7 @@ Los archivos aparecen encima del área para soltar, como adjuntos en un campo de
 | Field error                        | Error icon and text message below the drop zone                                  |
 | Disabled                           | Entire field at `opacity-disabled`; picker, drop, and remove have no effect      |
 | File `idle`                        | Type and size ("PDF · 2,4 MB")                                                   |
-| File `uploading` / `processing`    | "Enviando 45%" or "Processando" text and progress bar when `progress` is set     |
+| File `uploading` / `processing`    | "Enviando 45%" or "Processando" text with a blurred thumbnail and spinner; same height  |
 | File `error`                       | Error icon, error border, and reason text                                        |
 | File `done`                        | Done icon and "Concluído" text                                                   |
 
@@ -181,7 +181,7 @@ Los archivos aparecen encima del área para soltar, como adjuntos en un campo de
 | Erro do campo                      | Ícone de erro e mensagem em texto abaixo da área                                |
 | Desabilitado                       | Campo inteiro com `opacity-disabled`; seletor, soltar e remover sem efeito      |
 | Arquivo `idle`                     | Tipo e tamanho ("PDF · 2,4 MB")                                                 |
-| Arquivo `uploading` / `processing` | Texto "Enviando 45%" ou "Processando" e barra de progresso quando há `progress` |
+| Arquivo `uploading` / `processing` | Texto "Enviando 45%" ou "Processando", miniatura com blur e spinner; mesma altura |
 | Arquivo `error`                    | Ícone de erro, borda de erro e o motivo em texto                                |
 | Arquivo `done`                     | Ícone de concluído e texto "Concluído"                                          |
 
@@ -200,7 +200,7 @@ Los archivos aparecen encima del área para soltar, como adjuntos en un campo de
 | Error del campo                    | Ícono de error y mensaje de texto debajo del área                                  |
 | Deshabilitado                      | Todo el campo con `opacity-disabled`; selector, soltar y eliminar sin efecto       |
 | Archivo `idle`                     | Tipo y tamaño ("PDF · 2,4 MB")                                                     |
-| Archivo `uploading` / `processing` | Texto "Enviando 45%" o "Processando" y barra de progreso cuando hay `progress`     |
+| Archivo `uploading` / `processing` | Texto "Enviando 45%" o "Processando", miniatura con blur y spinner; misma altura |
 | Archivo `error`                    | Ícono de error, borde de error y motivo en texto                                   |
 | Archivo `done`                     | Ícono de completado y texto "Concluído"                                            |
 
@@ -242,7 +242,7 @@ Los archivos aparecen encima del área para soltar, como adjuntos en un campo de
 | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `deleteFile(index)`                               | Removes the file at the given index                                                                                          |
 | `deleteAllFiles()`                                | Removes all files                                                                                                            |
-| `setFileState(index, state, progress?, message?)` | Sets `idle`, `uploading`, `processing`, `error`, or `done`; `progress` from 0 to 100 shows the bar; `message` is the error reason |
+| `setFileState(index, state, progress?, message?)` | Sets `idle`, `uploading`, `processing`, `error`, or `done`; `progress` from 0 to 100 shows the percentage; `message` is the error reason |
 
 ### Text strings
 
@@ -284,7 +284,7 @@ Default strings are available in `pt_BR` (default), `en_US`, and `es_ES` via the
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `deleteFile(index)`                               | Remove o arquivo da posição                                                                                                     |
 | `deleteAllFiles()`                                | Remove todos os arquivos                                                                                                        |
-| `setFileState(index, state, progress?, message?)` | Define `idle`, `uploading`, `processing`, `error` ou `done`; `progress` de 0 a 100 mostra a barra; `message` é o motivo do erro |
+| `setFileState(index, state, progress?, message?)` | Define `idle`, `uploading`, `processing`, `error` ou `done`; `progress` de 0 a 100 mostra a porcentagem; `message` é o motivo do erro |
 
 ### Textos
 
@@ -326,7 +326,7 @@ Os textos padrão existem em `pt_BR` (padrão), `en_US` e `es_ES`, pela prop `la
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | `deleteFile(index)`                               | Elimina el archivo en la posición indicada                                                                                            |
 | `deleteAllFiles()`                                | Elimina todos los archivos                                                                                                            |
-| `setFileState(index, state, progress?, message?)` | Define `idle`, `uploading`, `processing`, `error` o `done`; `progress` de 0 a 100 muestra la barra; `message` es el motivo del error |
+| `setFileState(index, state, progress?, message?)` | Define `idle`, `uploading`, `processing`, `error` o `done`; `progress` de 0 a 100 muestra el porcentaje; `message` es el motivo del error |
 
 ### Textos
 
@@ -349,7 +349,7 @@ The drop zone border and background and the file border transition with `duratio
 - Field error marks the input with `aria-invalid="true"` and displays an icon and text, not color alone.
 - A `role="status"` (`aria-live="polite"`) region announces added, removed, and rejected files, as well as each upload result.
 - Each remove button is a `uai-icon-button` with the file name in `aria-label` ("Remover relatorio.pdf"). Icon and thumbnail are decorative (`aria-hidden`).
-- The progress bar is a `progressbar` with the status and file name as its accessible name.
+- The status and percentage ("Enviando 45%") are text in the item. The spinner over the thumbnail is decorative.
 - The list precedes the drop zone in Tab order as well: remove buttons first, then the file picker.
 - In the attachment row, Tab moves through remove buttons and scrolls the attachment into view clear of the faded edge (`scroll-padding-inline`). The fade is purely visual and follows text direction (RTL).
 
@@ -364,8 +364,8 @@ The drop zone border and background and the file border transition with `duratio
 | Disabled           | `border-default`, `opacity-disabled`                                                                                                                                                                                                                                                                                        |
 | File               | `border-default`, `radius-lg`, `surface-paper`, `spacing-sm`, `spacing-xs`, `spacing-3xs`                                                                                                                                                                                                                                   |
 | Media              | `sizing-2xl`, `radius-md`, `surface-muted`, `content-secondary`                                                                                                                                                                                                                                                             |
-| Attachment row     | `spacing-sm` (between attachments), `spacing-xl` (fade and scroll padding), `spacing-2xs`; item: `sizing-4xl` (160px min), `width-panel` (max), `radius-lg`, `spacing-xs`; `image` card: `sizing-3xl` (120px), `radius-md`, `surface-paper` behind remove button; uploading or error thumbnail with `opacity-disabled`         |
-| File states        | `feedback-error`, `feedback-success`; `uai-progress-bar` bar                                                                                                                                                                                                                                                                |
+| Attachment row     | `spacing-sm` (between attachments), `spacing-xl` (fade and scroll padding), `spacing-2xs`; item: `sizing-4xl` (160px min), `width-panel` (max), `radius-lg`, `spacing-xs`; `image` card: `sizing-3xl` (120px), `radius-md`, `surface-paper` behind remove button; error thumbnail with `opacity-disabled`; uploading: `spacing-2xs` blur and `surface-paper` veil at `opacity-disabled`         |
+| File states        | `feedback-error`, `feedback-success`; `uai-spinner`                                                                                                                                                                                                                                                                |
 | Text               | `uai-typo` `body-base` semibold (title), `body-sm` (subtitle, instruction, and name), `caption` (metadata, error, and counter)                                                                                                                                                                                              |
 | Motion             | `duration-fast`, `easing-standard`; no transition under reduced motion                                                                                                                                                                                                                                                      |
 
@@ -390,7 +390,7 @@ Inherited props, defaults, and methods (`language`, `titleName`, `subtitle`, `er
 
 ## Design
 
-[UaiUpload in Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5648-1234). The composition follows UAI tokens and uses `uai-icon`, `uai-typo`, `uai-icon-button`, and `uai-progress-bar`.
+[UaiUpload in Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5648-1234). The composition follows UAI tokens and uses `uai-icon`, `uai-typo`, `uai-icon-button`, and `uai-spinner`.
 
 </Localized>
 
@@ -407,7 +407,7 @@ Borda e fundo da área de soltar e a borda do arquivo mudam com `duration-fast` 
 - O erro do campo marca o input com `aria-invalid="true"` e aparece com ícone e texto, não só com cor.
 - Uma região `role="status"` (`aria-live="polite"`) anuncia os arquivos adicionados, removidos e recusados, e o resultado de cada envio.
 - Cada botão de remover é um `uai-icon-button` com o nome do arquivo no `aria-label` ("Remover relatorio.pdf"). Ícone e miniatura são decorativos (`aria-hidden`).
-- A barra de progresso é um `progressbar` com o estado e o nome do arquivo como nome acessível.
+- O estado e a porcentagem ("Enviando 45%") são texto no item. O spinner sobre a miniatura é decorativo.
 - A lista vem antes da área de soltar também na ordem do Tab: os botões de remover e depois o seletor.
 - Na linha de anexos, Tab percorre os botões de remover e rola até o anexo, que para fora da borda esmaecida (`scroll-padding-inline`). O esmaecimento é só visual e acompanha a direção do texto (RTL).
 
@@ -423,7 +423,7 @@ Borda e fundo da área de soltar e a borda do arquivo mudam com `duration-fast` 
 | Arquivo            | `border-default`, `radius-lg`, `surface-paper`, `spacing-sm`, `spacing-xs`, `spacing-3xs`                                                                                                                                                                                                                                     |
 | Mídia              | `sizing-2xl`, `radius-md`, `surface-muted`, `content-secondary`                                                                                                                                                                                                                                                               |
 | Linha de anexos    | `spacing-sm` (entre anexos), `spacing-xl` (esmaecimento e parada da rolagem), `spacing-2xs`; anexo: `sizing-4xl` (mínimo de 160px), `width-panel` (máximo), `radius-lg`, `spacing-xs`; cartão `image`: `sizing-3xl` (120px), `radius-md`, `surface-paper` atrás do remover; miniatura em envio ou erro com `opacity-disabled` |
-| Estados do arquivo | `feedback-error`, `feedback-success`; barra do `uai-progress-bar`                                                                                                                                                                                                                                                             |
+| Estados do arquivo | `feedback-error`, `feedback-success`; `uai-spinner`                                                                                                                                                                                                                                                             |
 | Texto              | `uai-typo` `body-base` semibold (título), `body-sm` (apoio, instrução e nome), `caption` (metadados, erro e contador)                                                                                                                                                                                                         |
 | Movimento          | `duration-fast`, `easing-standard`; sem transição com movimento reduzido                                                                                                                                                                                                                                                      |
 
@@ -448,7 +448,7 @@ Props, valores padrão e métodos herdados (`language`, `titleName`, `subtitle`,
 
 ## Design
 
-[UaiUpload no Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5648-1234). A composição segue os tokens UAI e os componentes `uai-icon`, `uai-typo`, `uai-icon-button` e `uai-progress-bar`.
+[UaiUpload no Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5648-1234). A composição segue os tokens UAI e os componentes `uai-icon`, `uai-typo`, `uai-icon-button` e `uai-spinner`.
 
 </Localized>
 
@@ -465,7 +465,7 @@ El borde y el fondo del área para soltar y el borde del archivo cambian con `du
 - El error del campo marca el input con `aria-invalid="true"` y muestra un ícono y texto, no solo color.
 - Una región `role="status"` (`aria-live="polite"`) anuncia los archivos agregados, eliminados y rechazados, así como el resultado de cada carga.
 - Cada botón de eliminar es un `uai-icon-button` con el nombre del archivo en `aria-label` ("Remover relatorio.pdf"). El ícono y la miniatura son decorativos (`aria-hidden`).
-- La barra de progreso es un `progressbar` con el estado y el nombre del archivo como nombre accesible.
+- El estado y el porcentaje ("Enviando 45%") son texto en el elemento. El spinner sobre la miniatura es decorativo.
 - La lista precede al área para soltar también en el orden de Tab: primero los botones de eliminar y luego el selector.
 - En la fila de adjuntos, Tab recorre los botones de eliminar y desplaza el adjunto para que quede fuera del borde difuminado (`scroll-padding-inline`). El difuminado es puramente visual y sigue la dirección del texto (RTL).
 
@@ -481,7 +481,7 @@ El borde y el fondo del área para soltar y el borde del archivo cambian con `du
 | Archivo              | `border-default`, `radius-lg`, `surface-paper`, `spacing-sm`, `spacing-xs`, `spacing-3xs`                                                                                                                                                                                                                                    |
 | Multimedia           | `sizing-2xl`, `radius-md`, `surface-muted`, `content-secondary`                                                                                                                                                                                                                                                              |
 | Fila de adjuntos     | `spacing-sm` (entre adjuntos), `spacing-xl` (difuminado y margen de desplazamiento), `spacing-2xs`; adjunto: `sizing-4xl` (mínimo de 160px), `width-panel` (máximo), `radius-lg`, `spacing-xs`; tarjeta `image`: `sizing-3xl` (120px), `radius-md`, `surface-paper` detrás del botón eliminar; miniatura en carga o error con `opacity-disabled` |
-| Estados del archivo  | `feedback-error`, `feedback-success`; barra de `uai-progress-bar`                                                                                                                                                                                                                                                            |
+| Estados del archivo  | `feedback-error`, `feedback-success`; `uai-spinner`                                                                                                                                                                                                                                                            |
 | Texto                | `uai-typo` `body-base` semibold (título), `body-sm` (subtítulo, instrucción y nombre), `caption` (metadatos, error y contador)                                                                                                                                                                                               |
 | Movimiento           | `duration-fast`, `easing-standard`; sin transición con movimiento reducido                                                                                                                                                                                                                                                   |
 
@@ -506,6 +506,6 @@ Las props, valores por defecto y métodos heredados (`language`, `titleName`, `s
 
 ## Diseño
 
-[UaiUpload en Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5648-1234). La composición sigue los tokens UAI y usa `uai-icon`, `uai-typo`, `uai-icon-button` y `uai-progress-bar`.
+[UaiUpload en Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5648-1234). La composición sigue los tokens UAI y usa `uai-icon`, `uai-typo`, `uai-icon-button` y `uai-spinner`.
 
 </Localized>

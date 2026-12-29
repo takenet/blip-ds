@@ -42,8 +42,8 @@ const pick = <T extends string>(prop: string, value: T, allowed: T[], fallback: 
 /**
  * Loading indicator for a wait of unknown length. Replaces bds-loading-spinner with the same props, drawn in SVG
  * with UAI tokens. Use it inline next to a text, inside a button or badge, or centered in an area that is loading;
- * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) or for
- * the layout of content that is loading (use uai-skeleton).
+ * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) unless the
+ * percentage is a text beside it, as in uai-upload, or for the layout of content that is loading (use uai-skeleton).
  *
  * @part spinner - The status element that holds the drawing and the accessible label.
  */

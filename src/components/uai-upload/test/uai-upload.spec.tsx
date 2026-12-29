@@ -230,7 +230,7 @@ describe('uai-upload', () => {
       expect(shadow(page).querySelector('.item__description').textContent).toBe('PDF · 2.4 MB');
     });
 
-    it('shows a progress bar and the percentage while uploading', async () => {
+    it('shows a decorative spinner over the media and the percentage while uploading', async () => {
       const page = await render(`<uai-upload></uai-upload>`);
       await add(page, [file('a.pdf', 1024)]);
       await page.root.setFileState(0, 'uploading', 45);
@@ -238,21 +238,22 @@ describe('uai-upload', () => {
       const item = shadow(page).querySelector('.item');
       expect(item).toHaveClass('item--uploading');
       expect(item.querySelector('.item__description').textContent).toBe('PDF · 1 KB · Enviando 45%');
-      const bar = item.querySelector('uai-progress-bar');
-      expect(bar.getAttribute('percent')).toBe('45');
-      expect(bar.getAttribute('aria-label')).toBe('Enviando a.pdf');
+      expect(item.querySelector('.item__media uai-spinner')).toHaveAttribute('decorative');
     });
 
-    it('clamps the progress and shows processing without a bar when there is no progress', async () => {
+    it('clamps the progress, shows processing without a percentage and removes the spinner at the end', async () => {
       const page = await render(`<uai-upload></uai-upload>`);
       await add(page, [file('a.pdf', 1024)]);
       await page.root.setFileState(0, 'uploading', 140);
       await page.waitForChanges();
-      expect(shadow(page).querySelector('uai-progress-bar').getAttribute('percent')).toBe('100');
+      expect(shadow(page).querySelector('.item__description').textContent).toBe('PDF · 1 KB · Enviando 100%');
       await page.root.setFileState(0, 'processing');
       await page.waitForChanges();
-      expect(shadow(page).querySelector('uai-progress-bar')).toBeNull();
+      expect(shadow(page).querySelector('uai-spinner')).not.toBeNull();
       expect(shadow(page).querySelector('.item__description').textContent).toBe('PDF · 1 KB · Processando');
+      await page.root.setFileState(0, 'done');
+      await page.waitForChanges();
+      expect(shadow(page).querySelector('uai-spinner')).toBeNull();
     });
 
     it('shows the error reason in text and announces it', async () => {

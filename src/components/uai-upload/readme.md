@@ -88,7 +88,7 @@ Type: `Promise<void>`
 ### `setFileState(index: number, state: UaiUploadFileState, progress?: number, message?: string) => Promise<void>`
 
 Sets the state of the file at index: 'idle', 'uploading', 'processing', 'error' or 'done'. progress (0 to 100)
-shows a progress bar; message is the reason shown with 'error'. Use it when the app uploads each file on select;
+is shown as a percentage next to the status text; message is the reason shown with 'error'. Use it when the app uploads each file on select;
 pair with uaiUploadChange; avoid it for form submission without upload.
 
 #### Parameters
@@ -133,17 +133,18 @@ Type: `Promise<void>`
 ### Depends on
 
 - [uai-icon](../uai-icon)
+- [uai-spinner](../uai-spinner)
 - [uai-typo](../uai-typo)
-- [uai-progress-bar](../uai-progress-bar)
 - [uai-icon-button](../uai-icon-button)
 
 ### Graph
 ```mermaid
 graph TD;
   uai-upload --> uai-icon
+  uai-upload --> uai-spinner
   uai-upload --> uai-typo
-  uai-upload --> uai-progress-bar
   uai-upload --> uai-icon-button
+  uai-icon-button --> uai-spinner
   uai-icon-button --> uai-icon
   style uai-upload fill:#f9f,stroke:#333,stroke-width:4px
 ```
