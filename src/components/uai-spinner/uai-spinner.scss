@@ -66,9 +66,15 @@
   }
 }
 
-// The strokes scale with the drawing (2 of 24 units), as in the shadcn spinner, so they stay apart at sizing/sm.
+// One step per stroke, so the drawing always rests on the same twelve positions.
+:host(.uai-spinner--lines) .spinner__drawing {
+  animation-timing-function: steps(12);
+}
+
+// In units of the 24-unit drawing: border-width/default at sizing/sm, twice that at sizing/xl and four times at
+// sizing/4xl. It scales with --uai-spinner-size too, so the twelve strokes never touch.
 .spinner__line {
-  stroke-width: 2;
+  stroke-width: 1.5;
 }
 
 // The ring keeps its stroke in pixels at any size, so it matches the border-width/thick rings of the controls.

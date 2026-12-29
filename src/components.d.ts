@@ -8608,7 +8608,7 @@ export namespace Components {
          */
         "language"?: UaiSpinnerLanguage;
         /**
-          * Drawing: 'lines' (default, eight strokes) or 'ring' (an arc, the bds-loading-spinner look). Use 'ring' inside buttons and where a component already shows rings; pair 'ring' with --uai-spinner-track to show the full circle; avoid mixing both drawings on the same screen.
+          * Drawing: 'lines' (default, twelve strokes that fade behind the leading one) or 'ring' (an arc, the bds-loading-spinner look). Use 'ring' inside buttons and where a component already shows rings; pair 'ring' with --uai-spinner-track to show the full circle; avoid mixing both drawings on the same screen.
           * @default 'lines'
          */
         "shape"?: UaiSpinnerShape;
@@ -22217,7 +22217,7 @@ declare namespace LocalJSX {
          */
         "language"?: UaiSpinnerLanguage;
         /**
-          * Drawing: 'lines' (default, eight strokes) or 'ring' (an arc, the bds-loading-spinner look). Use 'ring' inside buttons and where a component already shows rings; pair 'ring' with --uai-spinner-track to show the full circle; avoid mixing both drawings on the same screen.
+          * Drawing: 'lines' (default, twelve strokes that fade behind the leading one) or 'ring' (an arc, the bds-loading-spinner look). Use 'ring' inside buttons and where a component already shows rings; pair 'ring' with --uai-spinner-track to show the full circle; avoid mixing both drawings on the same screen.
           * @default 'lines'
          */
         "shape"?: UaiSpinnerShape;

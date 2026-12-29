@@ -18,17 +18,20 @@ const LABELS: Record<UaiSpinnerLanguage, string> = {
 };
 const LANGUAGES = Object.keys(LABELS) as UaiSpinnerLanguage[];
 
-// Eight strokes around the center of a 24-unit box, from radius 5 to radius 10, every 45 degrees.
-const LINES: Array<[number, number, number, number]> = [
-  [12, 7, 12, 2],
-  [15.54, 8.46, 19.07, 4.93],
-  [17, 12, 22, 12],
-  [15.54, 15.54, 19.07, 19.07],
-  [12, 17, 12, 22],
-  [8.46, 15.54, 4.93, 19.07],
-  [7, 12, 2, 12],
-  [8.46, 8.46, 4.93, 4.93],
-];
+// Twelve strokes around the center of a 24-unit box, from radius 6 to radius 11, every 30 degrees. The opacity grows
+// clockwise up to the leading stroke, so the rotation leaves a fading trail.
+const LINE_COUNT = 12;
+const LINES = Array.from({ length: LINE_COUNT }, (_, index) => {
+  const angle = (index * 2 * Math.PI) / LINE_COUNT;
+  const round = (value: number) => Math.round(value * 100) / 100;
+  return {
+    x1: round(12 + 6 * Math.sin(angle)),
+    y1: round(12 - 6 * Math.cos(angle)),
+    x2: round(12 + 11 * Math.sin(angle)),
+    y2: round(12 - 11 * Math.cos(angle)),
+    opacity: round(0.1 + (0.9 * index) / (LINE_COUNT - 1)),
+  };
+});
 
 const pick = <T extends string>(prop: string, value: T, allowed: T[], fallback: T): T => {
   if (allowed.includes(value)) return value;
@@ -73,9 +76,9 @@ export class UaiSpinner implements ComponentInterface {
   @Prop() color?: UaiSpinnerColor = 'main';
 
   /**
-   * Drawing: 'lines' (default, eight strokes) or 'ring' (an arc, the bds-loading-spinner look). Use 'ring' inside
-   * buttons and where a component already shows rings; pair 'ring' with --uai-spinner-track to show the full circle;
-   * avoid mixing both drawings on the same screen.
+   * Drawing: 'lines' (default, twelve strokes that fade behind the leading one) or 'ring' (an arc, the
+   * bds-loading-spinner look). Use 'ring' inside buttons and where a component already shows rings; pair 'ring' with
+   * --uai-spinner-track to show the full circle; avoid mixing both drawings on the same screen.
    */
   @Prop() shape?: UaiSpinnerShape = 'lines';
 
@@ -158,7 +161,7 @@ export class UaiSpinner implements ComponentInterface {
               <circle class="spinner__track" cx="12" cy="12" r="10.5" />,
               <circle class="spinner__arc" cx="12" cy="12" r="10.5" pathLength="100" />,
             ]
-          : LINES.map(([x1, y1, x2, y2]) => <line class="spinner__line" x1={x1} y1={y1} x2={x2} y2={y2} />)}
+          : LINES.map(({ opacity, ...line }) => <line class="spinner__line" {...line} stroke-opacity={opacity} />)}
       </svg>
     );
   }
