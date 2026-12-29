@@ -14,10 +14,10 @@ const TabPanel = class {
         this.isActive = event.detail == this.group;
     }
     render() {
-        return (h(Host, { key: '808be39b0d423e8e8f73c03a757c8afda71c37bb', class: {
+        return (h(Host, { key: '1db1c9d0273b093c98a85f4d4dd0b4a8dd5d8a0a', class: {
                 'bds-tab-panel': true,
                 ['bds-tab-panel--selected']: this.isActive,
-            } }, h("slot", { key: '07d5ab2997d6ff99642f9c2396b49568f09db018' })));
+            } }, h("slot", { key: '6b27166f1a6862f541ec8457fd688276962f8257' })));
     }
 };
 TabPanel.style = tabPanelCss();

@@ -4,7 +4,7 @@ import { h } from "@stencil/core";
  */
 export class AlertBody {
     render() {
-        return (h("div", { key: '1afdaf65fe4fc8c7116cfc1093db8758af460cec', class: "alert__body" }, h("bds-typo", { key: '08b03c9c0f245dcd2a2694efa4b8043af4eacfd1', variant: "fs-14", bold: "regular", slot: "body" }, h("slot", { key: 'eeca6ba0e6644737c0e08e35a04f51e2bf1247d1' }))));
+        return (h("div", { key: '0b311fa3f5b508ef56449961843332e3f44868ae', class: "alert__body" }, h("bds-typo", { key: 'c685c1f118963dea91262c3584760e6e8df1b3ff', variant: "fs-14", bold: "regular", slot: "body" }, h("slot", { key: 'd0b21283596aa059dbeb555cc19c01cfaaa4a5e0' }))));
     }
     static get is() { return "bds-alert-body"; }
     static get encapsulation() { return "shadow"; }

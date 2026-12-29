@@ -1,5 +1,8 @@
 import type { JSX } from '../../stencil-public-runtime';
 export type ObjectFitValue = 'fill' | 'contain' | 'cover' | 'none' | 'scale-down';
+/**
+ * @deprecated Use `uai-image` instead.
+ */
 export declare class Image {
     private imageHasLoading;
     element: HTMLElement;

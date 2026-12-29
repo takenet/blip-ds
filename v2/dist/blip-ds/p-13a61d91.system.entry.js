@@ -1,4 +1,0 @@
-System.register(["./p-DuRf6Kv_.system.js"],(function(e){"use strict";var t,o;return{setters:[function(e){t=e.r;o=e.h}],execute:function(){var i=function(){return".modal__close__button-icon{opacity:0;visibility:hidden;color:var(--color-content-default, rgb(40, 40, 40));display:-ms-flexbox;display:flex;-ms-flex-pack:end;justify-content:flex-end;padding-bottom:16px}.modal__close__button-icon--active{opacity:1;visibility:visible}"};var n=e("bds_modal_close_button",/** @class */function(){function e(e){t(this,e);
-/**
-                     * Used to hide or show the close button
-                     */this.active=true}e.prototype.render=function(){return o("div",{key:"887f0e7c1a21b9cb57a7a0e636bcaea3d0b30a09",class:{"modal__close__button-icon":true,"modal__close__button-icon--active":this.active}},o("bds-icon",{key:"07ee06bed137ec6e69310408e6b517fe5f72fc86",size:"medium",name:"close"}))};return e}());n.style=i()}}}));

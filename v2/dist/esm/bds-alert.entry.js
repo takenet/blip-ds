@@ -44,11 +44,11 @@ const BdsAlert = class {
             document.removeEventListener('keydown', this.listener, false);
     }
     render() {
-        return (h("div", { key: '14e2c6a13d4695fc4b8bb92de81741f7b768ff5a', class: {
+        return (h("div", { key: 'bc9545c976b417d4a8b7c6c5b81c6820aebd2c99', class: {
                 alert__dialog: true,
                 'alert__dialog--open': this.open,
                 [`alert__dialog--${this.position}`]: true,
-            } }, h("div", { key: '686f41a0c1e9a8a9b76c41046fec811b739bd089', class: "alert", "data-test": this.dataTest }, h("slot", { key: 'b54114885c4ebdf4794e58c9928f9b6cf5a950b7' }))));
+            } }, h("div", { key: 'd820b744111d4d8e70020740d04e86d8dcc8de82', class: "alert", "data-test": this.dataTest }, h("slot", { key: '835d2f80f347ad8a1833eb2e3b7f7b85ab4039c9' }))));
     }
     static get watchers() { return {
         "open": [{

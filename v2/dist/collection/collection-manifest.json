@@ -69,6 +69,8 @@
     "components/uai-icon/uai-icon.js",
     "components/uai-icon-box/uai-icon-box.js",
     "components/uai-icon-button/uai-icon-button.js",
+    "components/uai-illustration/uai-illustration.js",
+    "components/uai-image/uai-image.js",
     "components/uai-input/uai-input.js",
     "components/uai-input-chips/uai-input-chips.js",
     "components/uai-input-date/uai-input-date.js",

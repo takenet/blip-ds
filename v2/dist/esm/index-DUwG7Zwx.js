@@ -515,6 +515,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-icon-box.entry.js').then(processMod, consoleError);
+                case 'uai-image':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-image.entry.js').then(processMod, consoleError);
                 case 'uai-input-chips':
                     return import(
                       /* webpackMode: "lazy" */
@@ -619,10 +623,6 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-select-option.entry.js').then(processMod, consoleError);
-                case 'uai-skeleton':
-                    return import(
-                      /* webpackMode: "lazy" */
-                      './uai-skeleton.entry.js').then(processMod, consoleError);
                 case 'uai-slider':
                     return import(
                       /* webpackMode: "lazy" */
@@ -739,6 +739,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-dropdown.entry.js').then(processMod, consoleError);
+                case 'uai-illustration_2':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './uai-illustration_2.entry.js').then(processMod, consoleError);
                 case 'uai-list-item':
                     return import(
                       /* webpackMode: "lazy" */

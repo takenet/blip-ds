@@ -11,7 +11,7 @@ const ExpansionPanelBody = class {
         this.text = null;
     }
     render() {
-        return (index.h(index.Host, { key: '75cc2ae638ff3f501055c1696ad782f368f0f7b2' }, index.h("div", { key: '9d45b154aa1f5166b62fa829cf0ab8e9ca19bd68', class: "expansion-content", hidden: this.open }, index.h("div", { key: '14eedc50b7037869dae9cb42cbba50b2ab316158', class: "with-line" }, index.h("slot", { key: 'c6df239e14c2e3f501a0784899636bb9e551dc55' }), this.text ? (index.h("div", { class: "text" }, index.h("p", null, this.text))) : (index.h("div", { class: "circle" }))))));
+        return (index.h(index.Host, { key: '1589f4d7ef37e89df7444aad0abde460086593b7' }, index.h("div", { key: 'e8fd980143a9e2b2b2c93ff96c986db9718fb39d', class: "expansion-content", hidden: this.open }, index.h("div", { key: '73e81f5178b4afe74dd63c71bad7466944d0575f', class: "with-line" }, index.h("slot", { key: 'd422da984485b7d49800dfa6c8cd471401a468d3' }), this.text ? (index.h("div", { class: "text" }, index.h("p", null, this.text))) : (index.h("div", { class: "circle" }))))));
     }
 };
 ExpansionPanelBody.style = expansionPanelBodyCss();

@@ -31,6 +31,7 @@ export class UaiTextarea {
         this.disabledByForm = false;
         this.defaultValue = '';
         this.textareaId = `uai-textarea-${++instances}`;
+        this.wasAutoResizeActive = false;
         this.hasExplicitName = false;
         /**
          * Name of the value in submitted form data, kept from bds-input.
@@ -109,11 +110,11 @@ export class UaiTextarea {
          */
         this.cols = 0;
         /**
-         * If true, the field grows with its content.
+         * If true, the field grows with its content. Has no effect while resizable is true.
          */
         this.autoResize = true;
         /**
-         * If true and autoResize is false, the user can resize the field vertically.
+         * If true, the user can resize the field vertically. Takes precedence over autoResize.
          */
         this.resizable = false;
         /**
@@ -233,6 +234,7 @@ export class UaiTextarea {
     }
     resizeConfigurationChanged() {
         this.validateResizeConfiguration();
+        this.releaseAutomaticHeight();
         this.scheduleResize(true);
     }
     onInvalid() {
@@ -240,6 +242,7 @@ export class UaiTextarea {
     }
     componentWillLoad() {
         var _a;
+        this.wasAutoResizeActive = this.autoResizeActive;
         this.defaultValue = this.value || '';
         this.hasExplicitName = this.el.hasAttribute('name');
         this.aliasName = this.inputName;
@@ -414,9 +417,20 @@ export class UaiTextarea {
         if (text !== this.validationText)
             this.validationText = text;
     }
+    get autoResizeActive() {
+        return this.autoResize && !this.resizable;
+    }
+    // Only when automatic sizing stops: the inline height is then stale. After that it belongs to the user, who sets it
+    // by dragging the handle, so later configuration changes must not clear it.
+    releaseAutomaticHeight() {
+        const active = this.autoResizeActive;
+        if (this.wasAutoResizeActive && !active && this.nativeTextarea)
+            this.nativeTextarea.style.height = '';
+        this.wasAutoResizeActive = active;
+    }
     scheduleResize(immediate = false) {
         var _a;
-        if (!this.nativeTextarea || !this.autoResize)
+        if (!this.nativeTextarea || !this.autoResizeActive)
             return;
         if (this.resizeTimer !== undefined)
             window.clearTimeout(this.resizeTimer);
@@ -433,7 +447,7 @@ export class UaiTextarea {
     resizeToContent() {
         var _a, _b;
         const textarea = this.nativeTextarea;
-        if (!textarea || !this.autoResize)
+        if (!textarea || !this.autoResizeActive)
             return;
         textarea.style.height = 'auto';
         const measuredHeight = textarea.scrollHeight;
@@ -467,15 +481,15 @@ export class UaiTextarea {
         const describedBy = [message && `${this.textareaId}-message`, this.counterLength && `${this.textareaId}-counter`]
             .filter(Boolean)
             .join(' ');
-        return (h(Host, { key: '8933ed8fe7bdbbfed57f48737cf82e6d4a33afc2', "aria-disabled": disabled ? 'true' : null, class: {
+        return (h(Host, { key: '27e3fb8e22160e16a9de0606e07bda2f862d0b8f', "aria-disabled": disabled ? 'true' : null, class: {
                 'uai-textarea--danger': invalid,
                 'uai-textarea--success': success,
                 'uai-textarea--disabled': disabled,
                 'uai-textarea--readonly': this.readonly && !disabled,
-                'uai-textarea--auto-resize': this.autoResize,
+                'uai-textarea--auto-resize': this.autoResizeActive,
                 'uai-textarea--resizable': this.resizable,
                 [`uai-textarea--size-${this.sizeValue}`]: true,
-            } }, h("div", { key: '3a3723955e6bdb446542aa0b9536eb5d22fa2ed4', class: "textarea" }, this.label && (h("label", { key: '6c64a8b6120c08da187348da66e2eedb4115f0a1', class: "textarea__label", for: this.textareaId }, h("uai-typo", { key: '7780d37a0faa5ad3fc21c801024874953cba8b97', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: '96ba92158ca704df6f2cb25e1b81fc5d23f5429c', class: "textarea__control", part: "input-container", onClick: this.onControlClick }, this.icon && h("uai-icon", { key: '48b7e2b1957c067e42c6f1c216baac7e022e4eb9', class: "textarea__icon", name: this.icon, size: "medium" }), h("slot", { key: '4912a9368a150484883afec188f2a607312cbc78', name: "input-left" }), h("div", { key: 'e59d14272fb1fd0e3e7b358d8de82ed607da0763', class: "textarea__field" }, h("slot", { key: '2e6ff63991ea4830e0da1f757923eaf342022bcc', name: "inside-input-left" }), h("textarea", { key: 'd65c69e95997a1265412201c394495ea3caf15fb', id: this.textareaId, ref: (textarea) => (this.nativeTextarea = textarea), class: "textarea__native", part: "input", rows: this.rowsValue, cols: this.cols || undefined, minLength: this.minlength, maxLength: this.maxlength, style: Object.assign(Object.assign({}, (this.minHeight !== undefined ? { minHeight: `${this.minHeight}px` } : {})), (this.maxHeight !== undefined ? { maxHeight: `${this.maxHeight}px` } : {})), placeholder: this.placeholder, autocapitalize: this.autoCapitalize, autocomplete: this.autoComplete, required: this.required, readOnly: this.readonly, disabled: disabled, "aria-label": this.label ? null : this.ariaLabel, "aria-invalid": invalid ? 'true' : null, "aria-describedby": describedBy || null, "data-test": this.dataTest, onInput: this.onInput, onBlur: this.onBlur, onFocus: this.onFocus, onKeyDown: this.onKeyDown })), this.counterLength && (h("uai-typo", { key: 'd19137d3cec0abda92ccc84d58f65571fed05ce0', id: `${this.textareaId}-counter`, class: { textarea__counter: true, [`textarea__counter--${counterState}`]: !!counterState }, variant: "caption", tag: "span", margin: false }, this.maxlength ? `${length}/${this.maxlength}` : `${length}`)), invalid && h("uai-icon", { key: '370c923e651cb49af165895fd821003d4b656ced', class: "textarea__feedback", name: "error", theme: "outline", size: "medium" }), success && (h("uai-icon", { key: '893bceb546f6eff39834ee8648a60c0c40f96248', class: "textarea__feedback", name: "checkball", theme: "solid", size: "medium" })), h("slot", { key: '3f10550ce6551ac7c689662352d41645066c15e0', name: "input-right" })), message && (h("div", { key: '670c00ae0de46ad8596cb0147a39c9a1e1d3a9df', id: `${this.textareaId}-message`, class: "textarea__message", part: "input__message" }, h("uai-typo", { key: '6cd684a00b57f391e06fdc827551d370b19c629e', variant: "caption", tag: "span", margin: false }, message))))));
+            } }, h("div", { key: 'd1c6c9a226cf22dc8b57b6f7c25e7c5cbb4d4965', class: "textarea" }, this.label && (h("label", { key: 'd628f5d5e45d0498efcdd815052b7f6352bec047', class: "textarea__label", for: this.textareaId }, h("uai-typo", { key: 'ea05d693ac6627bdfb0056970a65beeb328fedc5', variant: "caption", bold: "semibold", tag: "span", margin: false }, this.label))), h("div", { key: 'c3462fc16b2c177fa5cae09ad5048c9503f3c91b', class: "textarea__control", part: "input-container", onClick: this.onControlClick }, this.icon && h("uai-icon", { key: '28e83f393a90040d181ce83214289ca78c848dba', class: "textarea__icon", name: this.icon, size: "medium" }), h("slot", { key: '1ee296b5e1838f9b145c90c3605614783a26c2a7', name: "input-left" }), h("div", { key: 'a0ee152ee5185f28688de05b35b3e1b7e7bb9dca', class: "textarea__field" }, h("slot", { key: '20613fe86999b8ce25a0d912a1bbff6b8a5f0f80', name: "inside-input-left" }), h("textarea", { key: '7258ce53ae5db75bf60108c2eac95e65850375e5', id: this.textareaId, ref: (textarea) => (this.nativeTextarea = textarea), class: "textarea__native", part: "input", rows: this.rowsValue, cols: this.cols || undefined, minLength: this.minlength, maxLength: this.maxlength, style: Object.assign(Object.assign({}, (this.minHeight !== undefined ? { minHeight: `${this.minHeight}px` } : {})), (this.maxHeight !== undefined ? { maxHeight: `${this.maxHeight}px` } : {})), placeholder: this.placeholder, autocapitalize: this.autoCapitalize, autocomplete: this.autoComplete, required: this.required, readOnly: this.readonly, disabled: disabled, "aria-label": this.label ? null : this.ariaLabel, "aria-invalid": invalid ? 'true' : null, "aria-describedby": describedBy || null, "data-test": this.dataTest, onInput: this.onInput, onBlur: this.onBlur, onFocus: this.onFocus, onKeyDown: this.onKeyDown })), this.counterLength && (h("uai-typo", { key: '57493276a88b97698b9738daf5e01eebf2f5ac5c', id: `${this.textareaId}-counter`, class: { textarea__counter: true, [`textarea__counter--${counterState}`]: !!counterState }, variant: "caption", tag: "span", margin: false }, this.maxlength ? `${length}/${this.maxlength}` : `${length}`)), invalid && h("uai-icon", { key: 'fe6b3f994c19bec20ea8a4f69b134f0daf56662c', class: "textarea__feedback", name: "error", theme: "outline", size: "medium" }), success && (h("uai-icon", { key: '5512cd2e7d762038c2aa4f022cd45d6b6f7bb9c1', class: "textarea__feedback", name: "checkball", theme: "solid", size: "medium" })), h("slot", { key: '4a0ec714e74d4a40e43c90b4d5572784757398d5', name: "input-right" })), message && (h("div", { key: '1574b1b980b5c4d83ac5d49bd51cc55de0f9e510', id: `${this.textareaId}-message`, class: "textarea__message", part: "input__message" }, h("uai-typo", { key: 'cd359f1d393459f66bb70dd0872ddf68bf3160f8', variant: "caption", tag: "span", margin: false }, message))))));
     }
     static get is() { return "uai-textarea"; }
     static get encapsulation() { return "shadow"; }
@@ -1025,7 +1039,7 @@ export class UaiTextarea {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "If true, the field grows with its content."
+                    "text": "If true, the field grows with its content. Has no effect while resizable is true."
                 },
                 "getter": false,
                 "setter": false,
@@ -1045,7 +1059,7 @@ export class UaiTextarea {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "If true and autoResize is false, the user can resize the field vertically."
+                    "text": "If true, the user can resize the field vertically. Takes precedence over autoResize."
                 },
                 "getter": false,
                 "setter": false,

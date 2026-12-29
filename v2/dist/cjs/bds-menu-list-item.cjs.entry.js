@@ -10,7 +10,7 @@ const MenuListItem = class {
     }
     render() {
         const color = this.color || 'currentColor';
-        return (index.h(index.Host, { key: 'd27565f8bb3f5b8f8ad26568dc9c5ef395153b18', role: "button" }, index.h("div", { key: '6744cbe2cb2e933e47e4742f805a1ab9e0c7ba5d', class: "menu-list-item" }, index.h("bds-icon", { key: '425299ed396d2cd157d5bbae4a2549bd9ac96598', color: color, name: this.icon }), index.h("bds-typo", { key: 'c8428275bd3b68976cb56a1951bf200a87d3238b', class: "menu-list-item__text", variant: "fs-10" }, index.h("slot", { key: '22b2f2188dda96025d609a16058564578b8f3ea5' })))));
+        return (index.h(index.Host, { key: 'f5caacdb6c4dede1c1603d82fdeee2e3924bb765', role: "button" }, index.h("div", { key: '9d3936c0ec56059a784ee48e59d34b5a53907a15', class: "menu-list-item" }, index.h("bds-icon", { key: '998e51cb4916ca3b1d247c2a99b47329825c78e7', color: color, name: this.icon }), index.h("bds-typo", { key: '16484674c0b98c55866243f7103d88f6fe52f683', class: "menu-list-item__text", variant: "fs-10" }, index.h("slot", { key: 'edddbd5e8b6e0f55fbf5cf9d1e06560fd71b3c32' })))));
     }
 };
 MenuListItem.style = menuListItemCss();

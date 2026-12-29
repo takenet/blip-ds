@@ -1,1 +1,1 @@
-import{U as o,d as p}from"./p-Dph5wUG8.js";const s=o,r=p;export{s as UaiProgressBar,r as defineCustomElement}
+import{U as s,d as o}from"./p-DxCPV0Ps.js";const p=s,r=o;export{p as UaiProgressBar,r as defineCustomElement}

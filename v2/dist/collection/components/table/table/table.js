@@ -4,7 +4,7 @@ import { h, Host } from "@stencil/core";
  */
 export class Table {
     render() {
-        return (h(Host, { key: '5d7bf64ed72829f46b262f1a5ef2b85c77428162', class: { scrollable: this.scrollable, 'dense-table': this.denseTable } }, h("div", { key: 'f881c074329a8536b18bda20bd2040a50ddac0e3', class: "bds-table" }, h("slot", { key: '0e0c4fc61faebd1577540703e01cd8a57b906b45' }))));
+        return (h(Host, { key: '14bd3813dba17c576cf30ac2ff451fb4eb050fc5', class: { scrollable: this.scrollable, 'dense-table': this.denseTable } }, h("div", { key: '739765dad825ac365e1487b8a4c409dfe7940895', class: "bds-table" }, h("slot", { key: 'cc47cd5307f47e65b5a0288c8642638b193407ae' }))));
     }
     static get is() { return "bds-table"; }
     static get encapsulation() { return "scoped"; }

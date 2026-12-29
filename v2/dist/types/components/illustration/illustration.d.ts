@@ -1,4 +1,7 @@
 import { IllustrationType } from './illustration-interface';
+/**
+ * @deprecated Use `uai-illustration` instead.
+ */
 export declare class BdsIllustration {
     private IllustrationContent?;
     /**

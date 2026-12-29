@@ -39,7 +39,7 @@ const Image = class {
     }
     render() {
         var _a;
-        return (h(Host, { key: 'ab977e7cd30a5099a6f03cb9db535613fef463bd', class: { empty_img: !this.imageLoaded } }, this.currentSrc && !this.loadError && (h("img", { key: '7f4d85726077ecb33e153fd96825dd04d59449fc', src: this.currentSrc, alt: this.alt, hidden: !this.imageLoaded, onLoad: () => {
+        return (h(Host, { key: 'e924786c37191babc11134c1e8c3e31454ca1d0d', class: { empty_img: !this.imageLoaded } }, this.currentSrc && !this.loadError && (h("img", { key: 'a46956981e81043b7ff69ab368ef0147cc2dfa71', src: this.currentSrc, alt: this.alt, hidden: !this.imageLoaded, onLoad: () => {
                 this.imageLoaded = true;
                 this.imageHasLoading = false;
             }, onError: () => {

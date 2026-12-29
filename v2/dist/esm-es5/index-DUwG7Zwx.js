@@ -209,7 +209,9 @@ var cmpModules=new Map;var failedLoadAttempts=new Map;var loadModule=function(r,
 /* webpackMode: "lazy" */
 "./uai-filter-bar.entry.js").then(u,consoleError);case"uai-icon-box":return import(
 /* webpackMode: "lazy" */
-"./uai-icon-box.entry.js").then(u,consoleError);case"uai-input-chips":return import(
+"./uai-icon-box.entry.js").then(u,consoleError);case"uai-image":return import(
+/* webpackMode: "lazy" */
+"./uai-image.entry.js").then(u,consoleError);case"uai-input-chips":return import(
 /* webpackMode: "lazy" */
 "./uai-input-chips.entry.js").then(u,consoleError);case"uai-input-date":return import(
 /* webpackMode: "lazy" */
@@ -261,9 +263,7 @@ var cmpModules=new Map;var failedLoadAttempts=new Map;var loadModule=function(r,
 /* webpackMode: "lazy" */
 "./uai-select-chips.entry.js").then(u,consoleError);case"uai-select-option":return import(
 /* webpackMode: "lazy" */
-"./uai-select-option.entry.js").then(u,consoleError);case"uai-skeleton":return import(
-/* webpackMode: "lazy" */
-"./uai-skeleton.entry.js").then(u,consoleError);case"uai-slider":return import(
+"./uai-select-option.entry.js").then(u,consoleError);case"uai-slider":return import(
 /* webpackMode: "lazy" */
 "./uai-slider.entry.js").then(u,consoleError);case"uai-sparkline":return import(
 /* webpackMode: "lazy" */
@@ -321,7 +321,9 @@ var cmpModules=new Map;var failedLoadAttempts=new Map;var loadModule=function(r,
 /* webpackMode: "lazy" */
 "./uai-breadcrumb.entry.js").then(u,consoleError);case"uai-dropdown":return import(
 /* webpackMode: "lazy" */
-"./uai-dropdown.entry.js").then(u,consoleError);case"uai-list-item":return import(
+"./uai-dropdown.entry.js").then(u,consoleError);case"uai-illustration_2":return import(
+/* webpackMode: "lazy" */
+"./uai-illustration_2.entry.js").then(u,consoleError);case"uai-list-item":return import(
 /* webpackMode: "lazy" */
 "./uai-list-item.entry.js").then(u,consoleError);case"uai-progress-bar":return import(
 /* webpackMode: "lazy" */

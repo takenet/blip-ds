@@ -72,7 +72,7 @@ export class UaiTableRow {
         const size = SIZES.find((candidate) => candidate === this.size) || 'default';
         if (size !== this.size)
             warnLegacyValue('uai-table-row', 'size', this.size, size);
-        return (h(Host, { key: 'f0420f1d9506cce040077798c5b188ce36e35eea', role: "row", "aria-selected": this.selected ? 'true' : undefined, tabindex: this.clickable ? 0 : undefined, "data-size": size, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: this.onKeyDown }, h("slot", { key: 'ef75dc167ba975a6eef7021e3ec89a184fee90a9' })));
+        return (h(Host, { key: 'b6d13d5690350d79a160d23f6c2c70b1584d1190', role: "row", "aria-selected": this.selected ? 'true' : undefined, tabindex: this.clickable ? 0 : undefined, "data-size": size, "data-test": this.dataTest, onClick: this.onClick, onKeyDown: this.onKeyDown }, h("slot", { key: '3e6ae67ff4b4f0b8b783a736ad49cb8c8717788a' })));
     }
     static get is() { return "uai-table-row"; }
     static get encapsulation() { return "shadow"; }
