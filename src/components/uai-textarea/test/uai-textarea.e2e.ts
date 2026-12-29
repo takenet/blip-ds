@@ -198,6 +198,29 @@ describe('uai-textarea e2e', () => {
     );
   });
 
+  it('lets the user drag the handle with resizable alone and keeps the dragged height', async () => {
+    const page = await setup(
+      `<uai-textarea label="Notas" resizable value="${'linha longa de texto '.repeat(120)}"></uai-textarea>`,
+    );
+    const box = () =>
+      page.$eval('uai-textarea', (el) => {
+        const { right, bottom, height } = el.shadowRoot.querySelector('textarea').getBoundingClientRect();
+        return { right, bottom, height };
+      });
+    const before = await box();
+
+    await page.mouse.move(before.right - 3, before.bottom - 3);
+    await page.mouse.down();
+    await page.mouse.move(before.right - 3, before.bottom + 117, { steps: 5 });
+    await page.mouse.up();
+    const dragged = await box();
+    expect(dragged.height).toBeGreaterThan(before.height + 80);
+
+    await page.$eval('uai-textarea', (el: any) => (el.rows = 5));
+    await page.waitForChanges();
+    expect((await box()).height).toBe(dragged.height);
+  });
+
   it('prevents manual resizing for readonly controls', async () => {
     const page = await setup(`
       <uai-textarea label="Editável" resizable></uai-textarea>

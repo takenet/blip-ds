@@ -58,7 +58,7 @@ Un formulario de comentario con el campo controlado por estado, contador y valid
 
 - Wrap the screen in a `UaiThemeProvider` and load the **Figtree** font and UAI icons CSS once in the application.
 - `size="medium"` is the default: starts with three rows. `size="short"` starts with one row. An explicit `rows` value overrides this default; both sizes maintain their tokenized minimum height. With `autoResize`, the field grows with its content; `minHeight` and `maxHeight` are optional pixel limits.
-- For manual resizing, set `autoResize={false}` and `resizable`.
+- For manual resizing, set `resizable`. It takes precedence over `autoResize`, and the height set by the user is kept when other props change.
 - Outside React, use the custom element `<uai-textarea>`, with kebab-case properties (`helper-message`) and events such as `uaiChange` and `uaiSubmit`.
 
 ## States
@@ -71,7 +71,7 @@ Un formulario de comentario con el campo controlado por estado, contador y valid
 
 - Envolva a tela em um `UaiThemeProvider` e carregue a fonte **Figtree** e o CSS dos ícones UAI uma vez na aplicação.
 - `size="medium"` é o padrão: inicia com três linhas. `size="short"` inicia com uma linha. `rows` explícito prevalece sobre esse padrão; ambos os tamanhos mantêm sua altura mínima tokenizada. Com `autoResize`, o campo cresce com o conteúdo; `minHeight` e `maxHeight` são limites opcionais em pixels.
-- Para redimensionamento manual, defina `autoResize={false}` e `resizable`.
+- Para redimensionamento manual, defina `resizable`. Ele prevalece sobre `autoResize`, e a altura ajustada pelo usuário é mantida quando outras props mudam.
 - Fora do React, use o custom element `<uai-textarea>`, com as propriedades em kebab-case (`helper-message`) e eventos como `uaiChange` e `uaiSubmit`.
 
 ## Estados
@@ -84,7 +84,7 @@ Un formulario de comentario con el campo controlado por estado, contador y valid
 
 - Envuelve la pantalla en un `UaiThemeProvider` y carga la fuente **Figtree** y el CSS de los íconos UAI una sola vez en la aplicación.
 - `size="medium"` es el valor por defecto: comienza con tres filas. `size="short"` comienza con una fila. Un `rows` explícito prevalece sobre ese valor por defecto; ambos tamaños mantienen su altura mínima tokenizada. Con `autoResize`, el campo crece con el contenido; `minHeight` y `maxHeight` son límites opcionales en píxeles.
-- Para redimensionamiento manual, define `autoResize={false}` y `resizable`.
+- Para redimensionamiento manual, define `resizable`. Prevalece sobre `autoResize`, y la altura ajustada por el usuario se mantiene cuando cambian otras props.
 - Fuera de React, usa el custom element `<uai-textarea>`, con las propiedades en kebab-case (`helper-message`) y eventos como `uaiChange` y `uaiSubmit`.
 
 ## Estados
@@ -99,7 +99,7 @@ Un formulario de comentario con el campo controlado por estado, contador y valid
 
 ## Size and height
 
-The shared size defines the minimum height: `short` uses `control-height/short` and starts with one row; `medium` uses `control-height/medium` and starts with three. An explicit `rows` sets the initial number of rows and overrides the size default. The default behavior fits height to content with no upper limit. `minHeight` and `maxHeight` are optional; once `maxHeight` is reached, the field scrolls internally. `resizable` enables manual vertical resizing when `autoResize` is turned off.
+The shared size defines the minimum height: `short` uses `control-height/short` and starts with one row; `medium` uses `control-height/medium` and starts with three. An explicit `rows` sets the initial number of rows and overrides the size default. The default behavior fits height to content with no upper limit. `minHeight` and `maxHeight` are optional; once `maxHeight` is reached, the field scrolls internally. `resizable` enables manual vertical resizing and takes precedence over `autoResize`.
 
 </Localized>
 
@@ -107,7 +107,7 @@ The shared size defines the minimum height: `short` uses `control-height/short` 
 
 ## Tamanho e altura
 
-O tamanho compartilhado define a altura mínima: `short` usa `control-height/short` e começa com uma linha; `medium` usa `control-height/medium` e começa com três. Um `rows` explícito define a quantidade inicial de linhas e prevalece sobre o default do tamanho. O comportamento padrão ajusta a altura ao conteúdo sem um limite máximo. `minHeight` e `maxHeight` são opcionais; ao atingir `maxHeight`, o campo pode rolar internamente. `resizable` habilita o redimensionamento vertical manual quando `autoResize` está desativado.
+O tamanho compartilhado define a altura mínima: `short` usa `control-height/short` e começa com uma linha; `medium` usa `control-height/medium` e começa com três. Um `rows` explícito define a quantidade inicial de linhas e prevalece sobre o default do tamanho. O comportamento padrão ajusta a altura ao conteúdo sem um limite máximo. `minHeight` e `maxHeight` são opcionais; ao atingir `maxHeight`, o campo pode rolar internamente. `resizable` habilita o redimensionamento vertical manual e prevalece sobre `autoResize`.
 
 </Localized>
 
@@ -115,11 +115,13 @@ O tamanho compartilhado define a altura mínima: `short` usa `control-height/sho
 
 ## Tamaño y altura
 
-El tamaño compartido define la altura mínima: `short` usa `control-height/short` y comienza con una fila; `medium` usa `control-height/medium` y comienza con tres. Un `rows` explícito define la cantidad inicial de filas y prevalece sobre el valor por defecto del tamaño. El comportamiento por defecto ajusta la altura al contenido sin un límite máximo. `minHeight` y `maxHeight` son opcionales; al alcanzar `maxHeight`, el campo se desplaza internamente. `resizable` habilita el redimensionamiento vertical manual cuando `autoResize` está desactivado.
+El tamaño compartido define la altura mínima: `short` usa `control-height/short` y comienza con una fila; `medium` usa `control-height/medium` y comienza con tres. Un `rows` explícito define la cantidad inicial de filas y prevalece sobre el valor por defecto del tamaño. El comportamiento por defecto ajusta la altura al contenido sin un límite máximo. `minHeight` y `maxHeight` son opcionales; al alcanzar `maxHeight`, el campo se desplaza internamente. `resizable` habilita el redimensionamiento vertical manual y prevalece sobre `autoResize`.
 
 </Localized>
 
 <Canvas of={UaiTextareaStories.Heights} />
+
+<Canvas of={UaiTextareaStories.Resizable} />
 
 <Localized locale="en">
 
