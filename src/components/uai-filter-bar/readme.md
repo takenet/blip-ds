@@ -89,6 +89,7 @@ Type: `Promise<void>`
 - [uai-icon](../uai-icon)
 - [uai-input](../uai-input)
 - [uai-button](../uai-button)
+- [uai-checkbox](../uai-checkbox)
 
 ### Graph
 ```mermaid
@@ -96,6 +97,7 @@ graph TD;
   uai-filter-bar --> uai-icon
   uai-filter-bar --> uai-input
   uai-filter-bar --> uai-button
+  uai-filter-bar --> uai-checkbox
   uai-input --> uai-typo
   uai-input --> uai-icon
   uai-button --> uai-icon
