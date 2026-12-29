@@ -937,6 +937,19 @@ test('badge covers number, status, icon, shapes, colors and animation with valid
   );
 });
 
+const spinnerSource = readFileSync(new URL('./uai-spinner.figma.ts', import.meta.url), 'utf8');
+
+test('spinner covers every size and shape and omits the defaults', () => {
+  for (const size of ['standard', 'small', 'extra-small'])
+    for (const shape of ['lines', 'ring']) {
+      const result = evaluate(spinnerSource, { size, shape });
+      assertJsx(result.example);
+      assert.equal(result.id, 'uai-spinner');
+      assert.equal(result.example.includes(` size="${size}"`), size !== 'standard');
+      assert.equal(result.example.includes(' shape="ring"'), shape === 'ring');
+    }
+});
+
 test('divider covers every orientation and styleType with valid React', () => {
   for (const orientation of ['horizontal', 'vertical'])
     for (const styleType of ['solid', 'dashed', 'dotted']) {
