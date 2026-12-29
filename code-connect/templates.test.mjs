@@ -973,6 +973,22 @@ test('textarea ai covers feedback, states and toggles with valid React', () => {
     }
 });
 
+const uploadSource = readFileSync(new URL('./uai-upload.figma.ts', import.meta.url), 'utf8');
+
+test('upload covers every layout, state and toggle with valid React', () => {
+  for (const listLayout of ['list', 'image'])
+    for (const disabled of ['false', 'true'])
+      for (const toggle of [false, true]) {
+        const result = evaluate(uploadSource, { listLayout, disabled, multiple: toggle, showListPreview: toggle });
+        assertJsx(result.example);
+        assert.equal(result.id, 'uai-upload');
+        assert.equal(result.example.includes(' listLayout="image"'), listLayout === 'image');
+        assert.equal(result.example.includes(' disabled'), disabled === 'true');
+        assert.equal(result.example.includes(' multiple'), toggle);
+        assert.equal(result.example.includes(' showListPreview={false}'), !toggle);
+      }
+});
+
 test('toast covers every variant and optional controls with valid React', () => {
   for (const variant of ['system', 'info', 'success', 'warning', 'error']) {
     const result = evaluate(toastSource, {
