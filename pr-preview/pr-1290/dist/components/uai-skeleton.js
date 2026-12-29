@@ -1,0 +1,1 @@
+import{U as o,d as s}from"./p-BUFnb4Bk.js";const p=o,r=s;export{p as UaiSkeleton,r as defineCustomElement}
