@@ -21,7 +21,7 @@ const sliderSource = readFileSync(new URL('./uai-slider.figma.ts', import.meta.u
 const illustrationSource = readFileSync(new URL('./uai-illustration.figma.ts', import.meta.url), 'utf8');
 const imageSource = readFileSync(new URL('./uai-image.figma.ts', import.meta.url), 'utf8');
 
-const evaluate = (source, properties = {}, swaps = {}, instances = {}) => {
+const evaluate = (source, properties = {}, swaps = {}, instances = {}, slots = {}) => {
   const figma = {
     selectedInstance: {
       getString: (key) => properties[key],
@@ -31,6 +31,7 @@ const evaluate = (source, properties = {}, swaps = {}, instances = {}) => {
         return values[properties[key]];
       },
       getInstanceSwap: (key) => swaps[key],
+      getSlot: (key) => slots[key],
       findInstance: (name) => instances[name] ?? { type: 'ERROR' },
       findText: (name) =>
         typeof properties[name] === 'string' ? { type: 'TEXT', textContent: properties[name] } : { type: 'ERROR' },
@@ -1155,6 +1156,30 @@ test('empty state, list item, page header and pagination produce valid React', (
   assert.ok(pag.example.includes('page={2}'));
   assert.ok(pag.example.includes('pageSize={20}'));
   assert.ok(pag.example.includes(' pageCounter'));
+});
+
+const dropdownSource = readFileSync(new URL('./uai-dropdown.figma.ts', import.meta.url), 'utf8');
+
+test('dropdown covers every position, always names the panel and renders the body slot', () => {
+  for (const position of ['bottom-left', 'bottom-right', 'top-left', 'top-right'])
+    for (const open of ['false', 'true'])
+      for (const toggle of [false, true]) {
+        const result = evaluate(
+          dropdownSource,
+          { position, open, showHeader: toggle, showFooter: toggle },
+          {},
+          {},
+          { Content: '<UaiList />' },
+        );
+        assertJsx(result.example);
+        assert.equal(result.id, 'uai-dropdown');
+        assert.ok(result.example.includes(` position="${position}"`));
+        assert.equal(result.example.includes(' open'), open === 'true');
+        assert.equal(result.example.includes('slot="header"'), toggle);
+        assert.equal(result.example.includes(' label='), !toggle);
+        assert.equal(result.example.includes('slot="footer"'), toggle);
+        assert.ok(result.example.includes('<UaiList />'));
+      }
 });
 
 test('skeleton, tab group, table, select, autocomplete and datepicker produce valid React', () => {

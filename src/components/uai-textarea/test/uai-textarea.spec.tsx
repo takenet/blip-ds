@@ -75,6 +75,38 @@ describe('uai-textarea', () => {
     expect(native(page).style.maxHeight).toBe('200px');
   });
 
+  it('gives resizable precedence over the default autoResize', async () => {
+    const page = await render('<uai-textarea label="Notas" resizable></uai-textarea>');
+
+    expect(page.rootInstance.autoResize).toBe(true);
+    expect(page.root).toHaveClass('uai-textarea--resizable');
+    expect(page.root).not.toHaveClass('uai-textarea--auto-resize');
+    expect(native(page).style.height).toBeFalsy();
+  });
+
+  it('clears the automatic height only when automatic sizing stops, and resumes it afterwards', async () => {
+    const page = await render('<uai-textarea label="Notas"></uai-textarea>');
+    native(page).style.height = '120px';
+
+    page.rootInstance.resizable = true;
+    await page.waitForChanges();
+    expect(native(page).style.height).toBeFalsy();
+
+    // The height the user sets by dragging the handle.
+    native(page).style.height = '300px';
+    for (const [prop, value] of Object.entries({ rows: 6, size: 'short', minHeight: 40, maxHeight: 500, autoResize: false })) {
+      page.rootInstance[prop] = value;
+      await page.waitForChanges();
+      expect([prop, native(page).style.height]).toEqual([prop, '300px']);
+    }
+
+    page.rootInstance.autoResize = true;
+    page.rootInstance.resizable = false;
+    await page.waitForChanges();
+    expect(page.root).toHaveClass('uai-textarea--auto-resize');
+    expect(native(page).style.height).not.toBe('300px');
+  });
+
   it('synchronizes inputName until an explicit name takes precedence', async () => {
     const page = await render('<uai-textarea label="Descrição" input-name="bio"></uai-textarea>');
 

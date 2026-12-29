@@ -10,6 +10,7 @@
 
 .dropdown__panel {
   @include uai-overlay-panel;
+  @include uai-overlay-surface;
 
   // 21rem, as in the UAI Core dropdown: panel width + sizing/3xl. `--dropdown-width` is set by the `width` prop.
   --dropdown-default-width: calc(
@@ -19,12 +20,6 @@
   flex-direction: column;
   width: var(--dropdown-width, var(--dropdown-default-width));
   overflow: hidden;
-  border: var(--uai-border-width-default, #{$uai-border-width-default}) solid
-    var(--uai-border-default, #{$uai-border-default});
-  border-radius: var(--uai-radius-xl, #{$uai-radius-xl});
-  background: var(--uai-surface-paper, #{$uai-surface-paper});
-  color: var(--uai-content-primary, #{$uai-content-primary});
-  box-shadow: var(--uai-elevation-2, #{$uai-elevation-2});
 
   &.uai-overlay--open {
     display: flex;
@@ -62,7 +57,7 @@
   gap: var(--uai-spacing-xs, #{$uai-spacing-xs});
   min-height: 0;
   overflow-y: auto;
-  padding: var(--uai-spacing-md, #{$uai-spacing-md});
+  padding: var(--uai-spacing-xs, #{$uai-spacing-xs});
 }
 
 .dropdown__footer {

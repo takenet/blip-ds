@@ -397,7 +397,7 @@ export class UaiFilterBar implements ComponentInterface {
     if (intent.type === 'category-options') {
       const target =
         root.querySelector<HTMLElement>('.filter-panel__search-input') ||
-        root.querySelector<HTMLElement>('.filter-panel__option input[type="checkbox"]') ||
+        root.querySelector<HTMLElement>('.filter-panel__checkbox') ||
         root.querySelector<HTMLElement>('.filter-panel__back');
       target?.focus?.({ preventScroll: true });
       return;
@@ -478,6 +478,22 @@ export class UaiFilterBar implements ComponentInterface {
       this.pendingValues = [...this.pendingValues, value];
     }
   }
+
+  // uaiChange is composed: without this it would reach the listeners of the filter bar, which only reports
+  // uaiFilterChange when the selection is applied.
+  private onOptionChange =
+    (value: string) =>
+    (event: Event): void => {
+      event.stopPropagation();
+      this.togglePendingOption(value);
+    };
+
+  // The whole row is a target, not only the checkbox and its label. Clicks on the checkbox come through uaiChange.
+  private onOptionRowClick =
+    (value: string) =>
+    (event: MouseEvent): void => {
+      if (event.target === event.currentTarget) this.togglePendingOption(value);
+    };
 
   private applyActiveCategory = (): void => {
     if (!this.activeCategoryId) return;
@@ -720,14 +736,14 @@ export class UaiFilterBar implements ComponentInterface {
                     normalizedOptions.map((opt) => {
                       const checked = this.pendingValues.includes(opt.value);
                       return (
-                        <label key={opt.value} class="filter-panel__option">
-                          <input
-                            type="checkbox"
+                        <div key={opt.value} class="filter-panel__option" onClick={this.onOptionRowClick(opt.value)}>
+                          <uai-checkbox
+                            class="filter-panel__checkbox"
+                            label={opt.label}
                             checked={checked}
-                            onChange={() => this.togglePendingOption(opt.value)}
+                            onUaiChange={this.onOptionChange(opt.value)}
                           />
-                          <span>{opt.label}</span>
-                        </label>
+                        </div>
                       );
                     })
                   )}
