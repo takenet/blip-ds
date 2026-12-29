@@ -127,7 +127,7 @@ Como custom element: `<uai-spinner size="small" label="Carregando pedidos"></uai
 
 ## Shapes
 
-`lines` (default) renders eight rotating strokes. `ring` renders a 3/4 arc, matching `bds-loading-spinner` and buttons; with `--uai-spinner-track`, the full circle appears behind the arc.
+`lines` (default) renders twelve strokes that fade behind the leading one, in the iOS style, and rotates one stroke at a time. `ring` renders a 3/4 arc, matching `bds-loading-spinner` and buttons; with `--uai-spinner-track`, the full circle appears behind the arc.
 
 </Localized>
 
@@ -135,7 +135,7 @@ Como custom element: `<uai-spinner size="small" label="Carregando pedidos"></uai
 
 ## Formatos
 
-`lines` (padrão) desenha oito traços que giram. `ring` desenha um arco de 3/4, o visual do `bds-loading-spinner` e dos botões; com `--uai-spinner-track`, o círculo inteiro aparece por trás do arco.
+`lines` (padrão) desenha doze traços que esmaecem atrás do traço líder, no estilo do iOS, e gira um traço por vez. `ring` desenha um arco de 3/4, o visual do `bds-loading-spinner` e dos botões; com `--uai-spinner-track`, o círculo inteiro aparece por trás do arco.
 
 </Localized>
 
@@ -143,7 +143,7 @@ Como custom element: `<uai-spinner size="small" label="Carregando pedidos"></uai
 
 ## Formatos
 
-`lines` (predeterminado) dibuja ocho trazos que giran. `ring` dibuja un arco de 3/4, el estilo visual de `bds-loading-spinner` y de los botones; con `--uai-spinner-track`, el círculo completo aparece detrás del arco.
+`lines` (predeterminado) dibuja doce trazos que se atenúan detrás del trazo líder, al estilo de iOS, y gira un trazo a la vez. `ring` dibuja un arco de 3/4, el estilo visual de `bds-loading-spinner` y de los botones; con `--uai-spinner-track`, el círculo completo aparece detrás del arco.
 
 </Localized>
 
@@ -222,7 +222,7 @@ Como custom element: `<uai-spinner size="small" label="Carregando pedidos"></uai
 
 ### Motion
 
-One full rotation takes `duration/loop` with `easing/linear`. Under `prefers-reduced-motion: reduce`, the spinner rotates four times slower instead of stopping, since it is the sole signal that loading is still in progress (`uai-spinner.e2e.ts` › reduced motion).
+One full rotation takes `duration/loop`: `ring` with `easing/linear`, `lines` in twelve steps, one per stroke. Under `prefers-reduced-motion: reduce`, the spinner rotates four times slower instead of stopping, since it is the sole signal that loading is still in progress (`uai-spinner.e2e.ts` › reduced motion).
 
 ### Unsupported values
 
@@ -240,7 +240,7 @@ One full rotation takes `duration/loop` with `easing/linear`. Under `prefers-red
 | Part       | Tokens                                                                                                                               |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Size       | `sizing-sm`, `sizing-xl`, `sizing-4xl`; `--uai-spinner-size`                                                                         |
-| Stroke     | Lines: 2 of 24 viewBox units, scaling with size. Ring: `border-width-thick` (16px), 1.5x (32px), and 2x (64px)                       |
+| Stroke     | Lines: 1.5 of 24 viewBox units, scaling with size (1px, 2px and 4px). Ring: `border-width-thick` (16px), 1.5x (32px), and 2x (64px)                       |
 | Color      | `content-primary`, `action-primary-foreground`, `content-inverse`, `feedback-success`, `feedback-error`                              |
 | Ring track | `--uai-spinner-track` (transparent by default)                                                                                       |
 | Motion     | `duration-loop`, `easing-linear`                                                                                                     |
@@ -261,7 +261,7 @@ One full rotation takes `duration/loop` with `easing/linear`. Under `prefers-red
 
 ## Design
 
-[UaiSpinner in Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5645-169). Code Connect depends on component publication.
+[UaiSpinner in Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5645-169). Code Connect: `code-connect/uai-spinner.figma.ts`.
 
 </Localized>
 
@@ -271,7 +271,7 @@ One full rotation takes `duration/loop` with `easing/linear`. Under `prefers-red
 
 ### Movimento
 
-Uma volta dura `duration/loop` com `easing/linear`. Com `prefers-reduced-motion: reduce`, o spinner gira quatro vezes mais devagar em vez de parar, porque é o único sinal de que a espera continua (`uai-spinner.e2e.ts` › reduced motion).
+Uma volta dura `duration/loop`: `ring` com `easing/linear`, `lines` em doze passos, um por traço. Com `prefers-reduced-motion: reduce`, o spinner gira quatro vezes mais devagar em vez de parar, porque é o único sinal de que a espera continua (`uai-spinner.e2e.ts` › reduced motion).
 
 ### Valores não suportados
 
@@ -289,7 +289,7 @@ Uma volta dura `duration/loop` com `easing/linear`. Com `prefers-reduced-motion:
 | Parte          | Tokens                                                                                                                                  |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Tamanho        | `sizing-sm`, `sizing-xl`, `sizing-4xl`; `--uai-spinner-size`                                                                            |
-| Traço          | Traços: 2 de 24 unidades do desenho, escalando com o tamanho. Anel: `border-width-thick` (16px), uma vez e meia (32px) e o dobro (64px) |
+| Traço          | Traços: 1,5 de 24 unidades do desenho, escalando com o tamanho (1px, 2px e 4px). Anel: `border-width-thick` (16px), uma vez e meia (32px) e o dobro (64px) |
 | Cor            | `content-primary`, `action-primary-foreground`, `content-inverse`, `feedback-success`, `feedback-error`                                 |
 | Trilho do anel | `--uai-spinner-track` (transparente por padrão)                                                                                         |
 | Movimento      | `duration-loop`, `easing-linear`                                                                                                        |
@@ -310,7 +310,7 @@ Uma volta dura `duration/loop` com `easing/linear`. Com `prefers-reduced-motion:
 
 ## Design
 
-[UaiSpinner no Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5645-169). O Code Connect depende da publicação do componente.
+[UaiSpinner no Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5645-169). Code Connect: `code-connect/uai-spinner.figma.ts`.
 
 </Localized>
 
@@ -320,7 +320,7 @@ Uma volta dura `duration/loop` com `easing/linear`. Com `prefers-reduced-motion:
 
 ### Movimiento
 
-Una vuelta completa dura `duration/loop` con `easing/linear`. Con `prefers-reduced-motion: reduce`, el spinner gira cuatro veces más lento en lugar de detenerse, porque es la única señal de que la espera continúa (`uai-spinner.e2e.ts` › reduced motion).
+Una vuelta completa dura `duration/loop`: `ring` con `easing/linear`, `lines` en doce pasos, uno por trazo. Con `prefers-reduced-motion: reduce`, el spinner gira cuatro veces más lento en lugar de detenerse, porque es la única señal de que la espera continúa (`uai-spinner.e2e.ts` › reduced motion).
 
 ### Valores no soportados
 
@@ -338,7 +338,7 @@ Los valores de `size`, `color`, `shape` y `language` fuera de la lista vuelven a
 | Parte           | Tokens                                                                                                                                      |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | Tamaño          | `sizing-sm`, `sizing-xl`, `sizing-4xl`; `--uai-spinner-size`                                                                                |
-| Trazo           | Líneas: 2 de 24 unidades del diseño, escalando con el tamaño. Anillo: `border-width-thick` (16px), una vez y media (32px) y el doble (64px) |
+| Trazo           | Líneas: 1,5 de 24 unidades del diseño, escalando con el tamaño (1px, 2px y 4px). Anillo: `border-width-thick` (16px), una vez y media (32px) y el doble (64px) |
 | Color           | `content-primary`, `action-primary-foreground`, `content-inverse`, `feedback-success`, `feedback-error`                                     |
 | Pista del anillo| `--uai-spinner-track` (transparente por defecto)                                                                                            |
 | Movimiento      | `duration-loop`, `easing-linear`                                                                                                            |
@@ -359,6 +359,6 @@ Los valores de `size`, `color`, `shape` y `language` fuera de la lista vuelven a
 
 ## Diseño
 
-[UaiSpinner en Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5645-169). Code Connect depende de la publicación del componente.
+[UaiSpinner en Figma](https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core?node-id=5645-169). Code Connect: `code-connect/uai-spinner.figma.ts`.
 
 </Localized>

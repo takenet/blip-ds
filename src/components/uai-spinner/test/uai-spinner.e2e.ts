@@ -42,6 +42,30 @@ describe('uai-spinner e2e', () => {
   });
 
   it.each([
+    ['size="extra-small"', 1],
+    ['size="small"', 2],
+    ['size="standard"', 4],
+    ['size="standard" style="--uai-spinner-size: var(--uai-sizing-sm)"', 1],
+  ])('draws the lines of %s without touching each other and steps the rotation', async (attributes, stroke) => {
+    const page = await setup(`<uai-spinner ${attributes}></uai-spinner>`);
+    const result = await page.$eval('uai-spinner', (el) => {
+      const svg = el.shadowRoot.querySelector('svg');
+      const [first, second] = Array.from(svg.querySelectorAll('line'));
+      const scale = svg.getBoundingClientRect().width / 24;
+      return {
+        stroke: parseFloat(getComputedStyle(first).strokeWidth) * scale,
+        innerGap:
+          Math.hypot(second.x1.baseVal.value - first.x1.baseVal.value, second.y1.baseVal.value - first.y1.baseVal.value) *
+          scale,
+        easing: getComputedStyle(svg).animationTimingFunction,
+      };
+    });
+    expect(result.stroke).toBeCloseTo(stroke, 1);
+    expect(result.innerGap).toBeGreaterThan(result.stroke);
+    expect(result.easing).toBe('steps(12)');
+  });
+
+  it.each([
     ['main', '--uai-content-primary'],
     ['light', '--uai-action-primary-foreground'],
     ['content', '--uai-content-inverse'],

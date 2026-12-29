@@ -42,7 +42,7 @@ describe('uai-spinner', () => {
     expect(root).toHaveClasses(['uai-spinner--standard', 'uai-spinner--color-main', 'uai-spinner--lines']);
     expect(status(page).getAttribute('role')).toBe('status');
     expect(status(page).textContent).toBe('Carregando');
-    expect(root.shadowRoot.querySelectorAll('line')).toHaveLength(8);
+    expect(root.shadowRoot.querySelectorAll('line')).toHaveLength(12);
     expect(root.shadowRoot.querySelector('svg').getAttribute('aria-hidden')).toBe('true');
     expect(root.getAttribute('aria-hidden')).toBeNull();
   });
@@ -69,6 +69,16 @@ describe('uai-spinner', () => {
     expect(page.root.getAttribute('aria-hidden')).toBe('true');
     expect(status(page).getAttribute('role')).toBeNull();
     expect(page.root.shadowRoot.querySelector('.spinner__label')).toBeNull();
+  });
+
+  it('fades the strokes from 0.1 up to a single opaque leading stroke', async () => {
+    const page = await render('<uai-spinner></uai-spinner>');
+    const opacities = Array.from(page.root.shadowRoot.querySelectorAll('line')).map((line) =>
+      Number(line.getAttribute('stroke-opacity')),
+    );
+    expect(opacities[0]).toBe(0.1);
+    expect(opacities[11]).toBe(1);
+    expect(opacities).toEqual([...new Set(opacities)].sort((a, b) => a - b));
   });
 
   it('draws the ring with its track and a 3/4 arc', async () => {
