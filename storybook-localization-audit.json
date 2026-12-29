@@ -2156,7 +2156,7 @@
       ]
     },
     "src/components/uai-textarea/uai-textarea.mdx": {
-      "sha256": "d29054faee9e8b729131c413b702a5395abd89a57fb4ffc9d6580da5b531cdb2",
+      "sha256": "e2d7892f026462f80c9a59249d17063d96e3f854075d3652388f1184daa3e14e",
       "kind": "localized",
       "locales": [
         "en",
@@ -2165,7 +2165,7 @@
       ]
     },
     "src/components/uai-textarea/uai-textarea.stories.jsx": {
-      "sha256": "6fc94864c5d9758ae093a0a3378a49dbc1269715c439d1b4bd014ca08491378e",
+      "sha256": "99a390c4a5e3cb2f8d7a74c59146fbb7bcb6ff2ad8d8033486399b5ad76e0896",
       "kind": "localized",
       "locales": [
         "en",

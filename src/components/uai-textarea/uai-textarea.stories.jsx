@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { UaiButton, UaiTextarea, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiButton, UaiSwitch, UaiTextarea, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
 import { translate, useStorybookLocale } from '../../../.storybook/Localization';
 import DocumentationTemplate from './uai-textarea.mdx';
 
@@ -28,6 +28,8 @@ const COPY = {
     limitedHeight: 'Limited height and internal scrolling',
     observations: 'Observations',
     manualResize: 'Manual resizing',
+    longText: 'The customer asked to change the delivery address, confirm the new date, and receive the invoice by email. ',
+    resizeSwitch: 'Allow manual resizing',
     notes: 'Notes',
     requiredDescription: 'Enter the description.',
     describeDetails: 'Describe the required details.',
@@ -69,6 +71,8 @@ const COPY = {
     limitedHeight: 'Altura limitada e rolagem interna',
     observations: 'Observações',
     manualResize: 'Redimensionamento manual',
+    longText: 'O cliente pediu para trocar o endereço de entrega, confirmar a nova data e receber a nota fiscal por e-mail. ',
+    resizeSwitch: 'Permitir redimensionamento manual',
     notes: 'Anotações',
     requiredDescription: 'Informe a descrição.',
     describeDetails: 'Descreva os detalhes necessários.',
@@ -110,6 +114,8 @@ const COPY = {
     limitedHeight: 'Altura limitada y desplazamiento interno',
     observations: 'Observaciones',
     manualResize: 'Redimensionamiento manual',
+    longText: 'El cliente pidió cambiar la dirección de entrega, confirmar la nueva fecha y recibir la factura por correo. ',
+    resizeSwitch: 'Permitir redimensionamiento manual',
     notes: 'Notas',
     requiredDescription: 'Ingresa la descripción.',
     describeDetails: 'Describe los detalles necesarios.',
@@ -199,7 +205,7 @@ Playground.argTypes = {
   },
   rows: { description: 'Initial number of rows; when set, overrides the default for size.', control: 'number' },
   autoResize: { description: 'Grows the height automatically as content increases.', control: 'boolean' },
-  resizable: { description: 'Allows manual resizing when `autoResize` is false.', control: 'boolean' },
+  resizable: { description: 'Allows manual vertical resizing. Takes precedence over `autoResize`.', control: 'boolean' },
   minHeight: { description: 'Optional minimum height, in pixels.', control: 'number' },
   maxHeight: { description: 'Optional maximum height, in pixels.', control: 'number' },
   danger: { description: 'Error state. Takes priority over `success`.', control: 'boolean' },
@@ -246,8 +252,26 @@ export const Heights = () => {
       </div>
       <div>
         <div style={caption}>{t('manualResize')}</div>
-        <UaiTextarea label={t('notes')} autoResize={false} resizable />
+        <UaiTextarea label={t('notes')} resizable />
       </div>
+    </div>
+  );
+};
+
+/** Long text with `resizable`: drag the corner to change the height. Turning it off goes back to automatic height. */
+export const Resizable = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const [resizable, setResizable] = useState(true);
+  return (
+    <div style={column}>
+      <UaiSwitch
+        name="resizable"
+        label={t('resizeSwitch')}
+        checked={resizable}
+        onUaiChange={(event) => setResizable(event.detail.checked)}
+      />
+      <UaiTextarea label={t('notes')} value={t('longText').repeat(10).trim()} rows={4} resizable={resizable} />
     </div>
   );
 };

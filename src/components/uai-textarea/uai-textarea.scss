@@ -133,6 +133,24 @@
   line-height: var(--uai-body-base-line-height, #{$uai-body-base-line-height});
   resize: none;
   appearance: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--uai-border-default, #{$uai-border-default}) transparent;
+
+  // Browsers without the standard properties.
+  @supports not (scrollbar-width: thin) {
+    &::-webkit-scrollbar {
+      width: var(--uai-sizing-2xs, #{$uai-sizing-2xs});
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: var(--uai-radius-full, #{$uai-radius-full});
+      background: var(--uai-border-default, #{$uai-border-default});
+    }
+  }
 
   &::placeholder {
     color: var(--uai-content-placeholder, #{$uai-content-placeholder});
