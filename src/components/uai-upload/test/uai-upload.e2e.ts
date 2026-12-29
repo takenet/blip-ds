@@ -501,6 +501,117 @@ describe('uai-upload e2e', () => {
       expect(onLeft).toBe(true);
     });
 
+    describe('loading file first', () => {
+      const nine = Array.from({ length: 9 }, (_, index) => ({ name: `${index + 1}.pdf` }));
+      const setState = (page: E2EPage, index: number, state: string, progress?: number) =>
+        page.$eval('uai-upload', (el: any, ...args) => el.setFileState(...args), index, state, progress);
+      const firstItem = (page: E2EPage) =>
+        page.$eval('uai-upload', (el) => {
+          const list = el.shadowRoot.querySelector('.list').getBoundingClientRect();
+          const item = el.shadowRoot.querySelector('.item');
+          const box = item.getBoundingClientRect();
+          return {
+            name: item.querySelector('.item__name').textContent,
+            visible: box.left >= list.left - 1 && box.right <= list.right + 1,
+          };
+        });
+      const scrollLeft = (page: E2EPage) =>
+        page.$eval('uai-upload', (el) => Math.abs(el.shadowRoot.querySelector('.list').scrollLeft));
+
+      it.each(['ltr', 'rtl'])('brings the last of nine files to the visible start when it begins to load in %s', async (dir) => {
+        const page = await setup(`<uai-upload dir="${dir}" multiple style="width: 400px"></uai-upload>`);
+        await drop(page, nine);
+        await scrollTo(page, 'end');
+        expect(await firstItem(page)).toEqual({ name: '1.pdf', visible: false });
+
+        await setState(page, 8, 'uploading', 0);
+        await page.waitForFunction(
+          () => document.querySelector('uai-upload').shadowRoot.querySelector('.list').scrollLeft === 0,
+        );
+        expect(await firstItem(page)).toEqual({ name: '9.pdf', visible: true });
+      });
+
+      it('keeps the files still loading in view when another one finishes', async () => {
+        const page = await setup(`<uai-upload multiple style="width: 400px"></uai-upload>`);
+        await drop(page, nine);
+        await setState(page, 6, 'uploading', 0);
+        await setState(page, 8, 'uploading', 0);
+        await page.waitForChanges();
+        await page.waitForFunction(
+          () => document.querySelector('uai-upload').shadowRoot.querySelector('.list').scrollLeft === 0,
+          { timeout: 3000 },
+        );
+        expect(await firstItem(page)).toEqual({ name: '7.pdf', visible: true });
+
+        await setState(page, 6, 'done');
+        await page.waitForChanges();
+        // Scroll snapping follows the finished file on the next frames; the row has to stay at the start.
+        const positions = await page.$eval('uai-upload', async (el) => {
+          const list = el.shadowRoot.querySelector('.list');
+          const samples: number[] = [];
+          for (let i = 0; i < 20; i++) {
+            await new Promise((resolve) => requestAnimationFrame(resolve));
+            samples.push(list.scrollLeft);
+          }
+          return samples;
+        });
+        expect(Math.max(...positions)).toBe(0);
+        expect(await firstItem(page)).toEqual({ name: '9.pdf', visible: true });
+      });
+
+      it('does not scroll again on each progress update', async () => {
+        const page = await setup(`<uai-upload multiple style="width: 400px"></uai-upload>`);
+        await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+        await drop(page, nine);
+        await setState(page, 8, 'uploading', 10);
+        await page.waitForChanges();
+        await scrollTo(page, 'end');
+        const position = await scrollLeft(page);
+
+        await setState(page, 8, 'uploading', 60);
+        await page.waitForChanges();
+        // The text of the percentage may change the width of the item by a few pixels.
+        expect(Math.abs((await scrollLeft(page)) - position)).toBeLessThan(10);
+      });
+
+      it('keeps the keyboard focus on the same file while the list is reordered', async () => {
+        const page = await setup(`<uai-upload multiple style="width: 400px"></uai-upload>`);
+        await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+        await drop(page, nine);
+        for (let i = 0; i < 6; i++) await page.keyboard.press('Tab');
+        expect((await activeElement(page)).label).toBe('Remover 6.pdf');
+        const position = await scrollLeft(page);
+        expect(position).toBeGreaterThan(0);
+
+        // Another file starts: the focus and the scroll stay with the user.
+        await setState(page, 8, 'uploading', 0);
+        await page.waitForChanges();
+        expect((await activeElement(page)).label).toBe('Remover 6.pdf');
+        expect(await scrollLeft(page)).toBeGreaterThan(0);
+
+        // The focused file itself starts and finishes, moving in the list both times.
+        await setState(page, 5, 'uploading', 0);
+        await page.waitForChanges();
+        expect((await activeElement(page)).label).toBe('Remover 6.pdf');
+        await setState(page, 5, 'done');
+        await page.waitForChanges();
+        expect((await activeElement(page)).label).toBe('Remover 6.pdf');
+      });
+
+      it('moves the focus to the neighbor on screen after removing a reordered file', async () => {
+        const page = await setup(`<uai-upload multiple></uai-upload>`);
+        await drop(page, [{ name: 'a.pdf' }, { name: 'b.pdf' }, { name: 'c.pdf' }]);
+        await setState(page, 2, 'uploading', 0);
+        await page.waitForChanges();
+        await page.keyboard.press('Tab');
+        expect((await activeElement(page)).label).toBe('Remover c.pdf');
+        await page.keyboard.press('Enter');
+        await page.waitForChanges();
+        expect(await fileNames(page)).toEqual(['a.pdf', 'b.pdf']);
+        expect((await activeElement(page)).label).toBe('Remover a.pdf');
+      });
+    });
+
     it('mirrors the faded edges in RTL', async () => {
       const page = await setup(`<uai-upload dir="rtl" multiple style="width: 400px"></uai-upload>`);
       await drop(page, files);

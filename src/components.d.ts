@@ -9671,7 +9671,7 @@ export namespace Components {
          */
         "requiredErrorMessage"?: string;
         /**
-          * Sets the state of the file at index: 'idle', 'uploading', 'processing', 'error' or 'done'. progress (0 to 100) is shown as a percentage next to the status text; message is the reason shown with 'error'. Use it when the app uploads each file on select; pair with uaiUploadChange; avoid it for form submission without upload.
+          * Sets the state of the file at index: 'idle', 'uploading', 'processing', 'error' or 'done'. progress (0 to 100) is shown as a percentage next to the status text; message is the reason shown with 'error'. Use it when the app uploads each file on select; pair with uaiUploadChange; avoid it for form submission without upload. A file that is uploading or processing is shown first in the list; index is always its position in the files of uaiUploadChange.
          */
         "setFileState": (index: number, state: UaiUploadFileState, progress?: number, message?: string) => Promise<void>;
         /**

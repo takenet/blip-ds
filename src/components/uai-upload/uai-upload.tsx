@@ -117,6 +117,8 @@ const ICONS: [RegExp, string][] = [
 const format = (template: string, values: Record<string, string | number>): string =>
   template.replace(/\{(\w+)\}/g, (match, key) => (key in values ? String(values[key]) : match));
 
+const isLoading = (state?: UaiUploadFileState): boolean => state === 'uploading' || state === 'processing';
+
 let uploadIds = 0;
 
 /**
@@ -158,6 +160,10 @@ export class UaiUpload {
   private validityDirty = true;
   private dragDepth = 0;
   private pendingFocus: number | null = null;
+  private focusedRemove: HTMLElement | null = null;
+  private revealLoading: ScrollBehavior | null = null;
+  private fileKeys = new WeakMap<File, string>();
+  private nextFileKey = 0;
   private previews = new Map<File, string>();
   private listElement?: HTMLUListElement;
   private resizeObserver?: ResizeObserver;
@@ -344,7 +350,8 @@ export class UaiUpload {
   /**
    * Sets the state of the file at index: 'idle', 'uploading', 'processing', 'error' or 'done'. progress (0 to 100)
    * is shown as a percentage next to the status text; message is the reason shown with 'error'. Use it when the app uploads each file on select;
-   * pair with uaiUploadChange; avoid it for form submission without upload.
+   * pair with uaiUploadChange; avoid it for form submission without upload. A file that is uploading or processing is
+   * shown first in the list; index is always its position in the files of uaiUploadChange.
    */
   @Method()
   async setFileState(index: number, state: UaiUploadFileState, progress?: number, message?: string): Promise<void> {
@@ -362,6 +369,9 @@ export class UaiUpload {
     statuses[index] = { state: next, progress: value, message };
     this.statuses = statuses;
     if (next === previous) return;
+    if (isLoading(next) !== isLoading(previous) && statuses.some((status) => isLoading(status?.state))) {
+      this.revealLoading = isLoading(next) ? 'smooth' : 'auto';
+    }
     if (next === 'error') this.announce(`${this.text('failed')}: ${file.name}. ${message || ''}`.trim());
     if (next === 'done') this.announce(`${this.text('done')}: ${file.name}.`);
   }
@@ -438,9 +448,15 @@ export class UaiUpload {
     this.validityDirty = true;
   }
 
+  componentWillRender(): void {
+    const active = this.el.shadowRoot?.activeElement as HTMLElement | null;
+    this.focusedRemove = active?.classList.contains('item__remove') ? active : null;
+  }
+
   componentDidRender(): void {
     if (this.formValueDirty || this.validityDirty) this.syncForm();
     this.restoreFocus();
+    this.revealLoadingFile();
     this.updateFade();
   }
 
@@ -672,15 +688,22 @@ export class UaiUpload {
     this.inputElement?.click();
   };
 
-  private onRemove = async (index: number): Promise<void> => {
+  private onRemove = async (index: number, position: number): Promise<void> => {
     if (this.effectiveDisabled) return;
-    this.pendingFocus = index;
+    this.pendingFocus = position;
     await this.deleteFile(index);
   };
 
   /** After a removal from the list, focus moves to the remove button now at that position, or to the input. */
   private restoreFocus(): void {
-    if (this.pendingFocus === null) return;
+    if (this.pendingFocus === null) {
+      // Moving an item in the DOM drops the focus of its remove button.
+      const moved = this.focusedRemove;
+      if (moved?.isConnected && this.el.shadowRoot.activeElement !== moved) {
+        moved.shadowRoot?.querySelector('button')?.focus();
+      }
+      return;
+    }
     const index = this.pendingFocus;
     this.pendingFocus = null;
     const buttons = this.el.shadowRoot?.querySelectorAll('.item__remove');
@@ -706,13 +729,41 @@ export class UaiUpload {
     else list.removeAttribute('data-fade');
   };
 
-  private renderItem(file: File, index: number) {
+  /** Files being sent come first, so they are never hidden at the end of the row. Only the display order changes. */
+  private displayOrder(): number[] {
+    const indexes = this.files.map((_file, index) => index);
+    const loading = (index: number) => isLoading(this.statuses[index]?.state);
+    return [...indexes.filter(loading), ...indexes.filter((index) => !loading(index))];
+  }
+
+  /**
+   * Keeps the files being sent in view: scrolls the row back to the start when one begins to load, and holds it there
+   * when one finishes and others remain, since scroll snapping would follow the finished file to its place. Does
+   * nothing while the keyboard is on one of the items.
+   */
+  private revealLoadingFile(): void {
+    const behavior = this.revealLoading;
+    if (!behavior) return;
+    this.revealLoading = null;
+    const active = this.el.shadowRoot?.activeElement as HTMLElement | null;
+    if (active?.classList.contains('item__remove') && active.shadowRoot?.querySelector('button:focus-visible')) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    this.listElement?.scrollTo?.({ left: 0, behavior: reduce ? 'auto' : behavior });
+  }
+
+  private fileKey(file: File): string {
+    if (!this.fileKeys.has(file)) this.fileKeys.set(file, `file-${this.nextFileKey++}`);
+    return this.fileKeys.get(file);
+  }
+
+  private renderItem(index: number, position: number) {
+    const file = this.files[index];
     const status = this.statuses[index] || { state: 'idle' };
     const preview = this.preview(file);
-    const busy = status.state === 'uploading' || status.state === 'processing';
+    const busy = isLoading(status.state);
 
     return (
-      <li class={{ item: true, [`item--${status.state}`]: true }} part="item">
+      <li key={this.fileKey(file)} class={{ item: true, [`item--${status.state}`]: true }} part="item">
         <span class="item__media" aria-hidden="true">
           {preview ? (
             <img class="item__thumbnail" src={preview} alt="" />
@@ -753,7 +804,7 @@ export class UaiUpload {
           disabled={this.effectiveDisabled}
           aria-label={this.text('remove', { name: file.name })}
           data-test={this.dtButtonDelete ? `${this.dtButtonDelete}-${index}` : null}
-          onUaiClick={() => this.onRemove(index)}
+          onUaiClick={() => this.onRemove(index, position)}
         />
       </li>
     );
@@ -789,7 +840,7 @@ export class UaiUpload {
         <div class="upload">
           {this.showListPreview && this.files.length > 0 && (
             <ul class="list" part="list" ref={(list) => (this.listElement = list)} onScroll={this.updateFade}>
-              {this.files.map((file, index) => this.renderItem(file, index))}
+              {this.displayOrder().map((index, position) => this.renderItem(index, position))}
             </ul>
           )}
           {this.showListPreview && this.multiple && this.files.length > 1 ? (

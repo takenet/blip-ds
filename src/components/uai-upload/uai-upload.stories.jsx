@@ -24,6 +24,9 @@ const COPY = {
     immediateSubtitle: 'Each file is uploaded as soon as it is chosen',
     listDefault: 'list (default)',
     photos: 'Photos',
+    loadingFirstSubtitle: 'The file being sent always comes first',
+    uploadLast: 'Upload the last file',
+    uploadAll: 'Upload all, one at a time',
   },
   'pt-BR': {
     receipts: 'Comprovantes',
@@ -45,6 +48,9 @@ const COPY = {
     immediateSubtitle: 'Cada arquivo é enviado assim que é escolhido',
     listDefault: 'list (padrão)',
     photos: 'Fotos',
+    loadingFirstSubtitle: 'O arquivo em envio sempre aparece primeiro',
+    uploadLast: 'Enviar o último arquivo',
+    uploadAll: 'Enviar todos, um por vez',
   },
   es: {
     receipts: 'Comprobantes',
@@ -66,6 +72,9 @@ const COPY = {
     immediateSubtitle: 'Cada archivo se sube en cuanto se selecciona',
     listDefault: 'list (predeterminado)',
     photos: 'Fotos',
+    loadingFirstSubtitle: 'El archivo en envío siempre aparece primero',
+    uploadLast: 'Enviar el último archivo',
+    uploadAll: 'Enviar todos, uno por uno',
   },
 };
 
@@ -264,7 +273,7 @@ export const States = () => {
 
 // Progress without timers: each animation frame advances the upload, like a request reporting its progress.
 // The index is looked up on every step, so removing another file does not break the progress.
-const simulateUpload = (element, file, current) => {
+const simulateUpload = (element, file, current, onDone) => {
   let progress = 0;
   const step = () => {
     const index = current().indexOf(file);
@@ -272,6 +281,7 @@ const simulateUpload = (element, file, current) => {
     progress = Math.min(100, progress + 1);
     element.setFileState(index, progress < 100 ? 'uploading' : 'done', progress);
     if (progress < 100) requestAnimationFrame(step);
+    else onDone?.();
   };
   requestAnimationFrame(step);
 };
@@ -317,6 +327,73 @@ export const ImmediateUpload = () => {
 };
 ImmediateUpload.parameters = {
   docs: { source: { code: immediateSource, language: 'jsx' } },
+};
+
+const nineFiles = Array.from({ length: 9 }, (_, index) => ({
+  name: 'documento-' + (index + 1) + '.pdf',
+  size: (index + 1) * 0.1 * MB,
+  type: 'application/pdf',
+}));
+
+const loadingFirstSource = `// The index is always the position in the files of uaiUploadChange, even while the file is shown first.
+await ref.current.setFileState(8, 'uploading', 45);
+await ref.current.setFileState(8, 'done');`;
+
+/** Nine files with two being sent: they come first in the row, and go back to their place when they finish. */
+export const LoadingFirst = () => {
+  const locale = useStorybookLocale();
+  const t = (key) => translate(COPY, key, locale);
+  const ref = useRef(null);
+  const files = useRef([]);
+  useEffect(() => {
+    const element = ref.current;
+    element?.componentOnReady?.().then(async () => {
+      if (files.current.length) return;
+      dropFiles(element, nineFiles);
+      await element.setFileState(0, 'done');
+      await element.setFileState(6, 'uploading', 45);
+      await element.setFileState(8, 'processing');
+    });
+  }, []);
+  const settle = () => files.current.forEach((_, index) => ref.current.setFileState(index, 'idle'));
+  const uploadLast = () => {
+    settle();
+    simulateUpload(ref.current, files.current[files.current.length - 1], () => files.current);
+  };
+  const uploadAll = () => {
+    settle();
+    const queue = [...files.current];
+    const next = () => {
+      const file = queue.shift();
+      if (file) simulateUpload(ref.current, file, () => files.current, next);
+    };
+    next();
+  };
+  return (
+    <div style={column}>
+      <UaiUpload
+        ref={ref}
+        multiple
+        language={toComponentLanguage(locale)}
+        titleName={t('attachments')}
+        subtitle={t('loadingFirstSubtitle')}
+        onUaiUploadChange={(event) => {
+          files.current = event.detail.value;
+        }}
+      />
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--uai-spacing-xs)' }}>
+        <UaiButton variant="outline" onUaiClick={uploadLast}>
+          {t('uploadLast')}
+        </UaiButton>
+        <UaiButton variant="text" onUaiClick={uploadAll}>
+          {t('uploadAll')}
+        </UaiButton>
+      </div>
+    </div>
+  );
+};
+LoadingFirst.parameters = {
+  docs: { source: { code: loadingFirstSource, language: 'jsx' } },
 };
 
 // Sample images drawn on a canvas with two UAI color tokens read from the element, so the cards show real
