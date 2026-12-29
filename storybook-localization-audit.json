@@ -2137,8 +2137,8 @@
         "es"
       ]
     },
-    "src/components/uai-textarea-ai/uai-textarea-ai.mdx": {
-      "sha256": "d56f694db2ccc4f92c3496b8910e62bd37742fa3168857b1a69dc022bbc4bdfb",
+    "src/components/uai-textarea-chat/uai-textarea-chat.mdx": {
+      "sha256": "2b91fc3d5062d52ec0845ace5161b69d96e45be08909d8fa878da576baa61482",
       "kind": "localized",
       "locales": [
         "en",
@@ -2146,8 +2146,8 @@
         "es"
       ]
     },
-    "src/components/uai-textarea-ai/uai-textarea-ai.stories.jsx": {
-      "sha256": "604fe312a6180e704522491a80223e506227e8ba87d52b43b232c4def748e5d7",
+    "src/components/uai-textarea-chat/uai-textarea-chat.stories.jsx": {
+      "sha256": "394986b93e636a5493c4490989f23beabb7287aa2437279371b8cfc9bcd271e1",
       "kind": "localized",
       "locales": [
         "en",

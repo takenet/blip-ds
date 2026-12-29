@@ -9279,7 +9279,7 @@ export namespace Components {
      * Unifies the editable textarea, leading actions slot, and adaptive send button inside a single radius/xl container.
      * Wrap the app in UaiThemeProvider.
      */
-    interface UaiTextareaAi {
+    interface UaiTextareaChat {
         /**
           * Accessible label for the textarea when label is omitted.
           * @default 'Converse com o Brain'
@@ -10101,9 +10101,9 @@ export interface UaiTextareaCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUaiTextareaElement;
 }
-export interface UaiTextareaAiCustomEvent<T> extends CustomEvent<T> {
+export interface UaiTextareaChatCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLUaiTextareaAiElement;
+    target: HTMLUaiTextareaChatElement;
 }
 export interface UaiToastCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -13189,7 +13189,7 @@ declare global {
         prototype: HTMLUaiTextareaElement;
         new (): HTMLUaiTextareaElement;
     };
-    interface HTMLUaiTextareaAiElementEventMap {
+    interface HTMLUaiTextareaChatElementEventMap {
         "uaiInput": { value: string };
         "uaiSubmit": { value: string };
     }
@@ -13198,19 +13198,19 @@ declare global {
      * Unifies the editable textarea, leading actions slot, and adaptive send button inside a single radius/xl container.
      * Wrap the app in UaiThemeProvider.
      */
-    interface HTMLUaiTextareaAiElement extends Components.UaiTextareaAi, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLUaiTextareaAiElementEventMap>(type: K, listener: (this: HTMLUaiTextareaAiElement, ev: UaiTextareaAiCustomEvent<HTMLUaiTextareaAiElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLUaiTextareaChatElement extends Components.UaiTextareaChat, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUaiTextareaChatElementEventMap>(type: K, listener: (this: HTMLUaiTextareaChatElement, ev: UaiTextareaChatCustomEvent<HTMLUaiTextareaChatElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLUaiTextareaAiElementEventMap>(type: K, listener: (this: HTMLUaiTextareaAiElement, ev: UaiTextareaAiCustomEvent<HTMLUaiTextareaAiElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUaiTextareaChatElementEventMap>(type: K, listener: (this: HTMLUaiTextareaChatElement, ev: UaiTextareaChatCustomEvent<HTMLUaiTextareaChatElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLUaiTextareaAiElement: {
-        prototype: HTMLUaiTextareaAiElement;
-        new (): HTMLUaiTextareaAiElement;
+    var HTMLUaiTextareaChatElement: {
+        prototype: HTMLUaiTextareaChatElement;
+        new (): HTMLUaiTextareaChatElement;
     };
     /**
      * Theme root for UAI components. Wrap the app (or an area with another theme) in it with theme="light" or "dark".
@@ -13499,7 +13499,7 @@ declare global {
         "uai-table-row": HTMLUaiTableRowElement;
         "uai-table-th": HTMLUaiTableThElement;
         "uai-textarea": HTMLUaiTextareaElement;
-        "uai-textarea-ai": HTMLUaiTextareaAiElement;
+        "uai-textarea-chat": HTMLUaiTextareaChatElement;
         "uai-theme-provider": HTMLUaiThemeProviderElement;
         "uai-toast": HTMLUaiToastElement;
         "uai-toast-container": HTMLUaiToastContainerElement;
@@ -22902,7 +22902,7 @@ declare namespace LocalJSX {
      * Unifies the editable textarea, leading actions slot, and adaptive send button inside a single radius/xl container.
      * Wrap the app in UaiThemeProvider.
      */
-    interface UaiTextareaAi {
+    interface UaiTextareaChat {
         /**
           * Accessible label for the textarea when label is omitted.
           * @default 'Converse com o Brain'
@@ -22941,11 +22941,11 @@ declare namespace LocalJSX {
         /**
           * Emitted on every input event with the latest value.
          */
-        "onUaiInput"?: (event: UaiTextareaAiCustomEvent<{ value: string }>) => void;
+        "onUaiInput"?: (event: UaiTextareaChatCustomEvent<{ value: string }>) => void;
         /**
           * Emitted when the user submits via Enter or the send button while value has non-whitespace text.
          */
-        "onUaiSubmit"?: (event: UaiTextareaAiCustomEvent<{ value: string }>) => void;
+        "onUaiSubmit"?: (event: UaiTextareaChatCustomEvent<{ value: string }>) => void;
         /**
           * Placeholder shown while empty.
           * @default 'Converse com o Brain'
@@ -25198,7 +25198,7 @@ declare namespace LocalJSX {
         "emailErrorMessage": string;
         "numberErrorMessage": string;
     }
-    interface UaiTextareaAiAttributes {
+    interface UaiTextareaChatAttributes {
         "label": string;
         "placeholder": string;
         "value": string;
@@ -25473,7 +25473,7 @@ declare namespace LocalJSX {
         "uai-table-row": Omit<UaiTableRow, keyof UaiTableRowAttributes> & { [K in keyof UaiTableRow & keyof UaiTableRowAttributes]?: UaiTableRow[K] } & { [K in keyof UaiTableRow & keyof UaiTableRowAttributes as `attr:${K}`]?: UaiTableRowAttributes[K] } & { [K in keyof UaiTableRow & keyof UaiTableRowAttributes as `prop:${K}`]?: UaiTableRow[K] };
         "uai-table-th": Omit<UaiTableTh, keyof UaiTableThAttributes> & { [K in keyof UaiTableTh & keyof UaiTableThAttributes]?: UaiTableTh[K] } & { [K in keyof UaiTableTh & keyof UaiTableThAttributes as `attr:${K}`]?: UaiTableThAttributes[K] } & { [K in keyof UaiTableTh & keyof UaiTableThAttributes as `prop:${K}`]?: UaiTableTh[K] };
         "uai-textarea": Omit<UaiTextarea, keyof UaiTextareaAttributes> & { [K in keyof UaiTextarea & keyof UaiTextareaAttributes]?: UaiTextarea[K] } & { [K in keyof UaiTextarea & keyof UaiTextareaAttributes as `attr:${K}`]?: UaiTextareaAttributes[K] } & { [K in keyof UaiTextarea & keyof UaiTextareaAttributes as `prop:${K}`]?: UaiTextarea[K] };
-        "uai-textarea-ai": Omit<UaiTextareaAi, keyof UaiTextareaAiAttributes> & { [K in keyof UaiTextareaAi & keyof UaiTextareaAiAttributes]?: UaiTextareaAi[K] } & { [K in keyof UaiTextareaAi & keyof UaiTextareaAiAttributes as `attr:${K}`]?: UaiTextareaAiAttributes[K] } & { [K in keyof UaiTextareaAi & keyof UaiTextareaAiAttributes as `prop:${K}`]?: UaiTextareaAi[K] };
+        "uai-textarea-chat": Omit<UaiTextareaChat, keyof UaiTextareaChatAttributes> & { [K in keyof UaiTextareaChat & keyof UaiTextareaChatAttributes]?: UaiTextareaChat[K] } & { [K in keyof UaiTextareaChat & keyof UaiTextareaChatAttributes as `attr:${K}`]?: UaiTextareaChatAttributes[K] } & { [K in keyof UaiTextareaChat & keyof UaiTextareaChatAttributes as `prop:${K}`]?: UaiTextareaChat[K] };
         "uai-theme-provider": Omit<UaiThemeProvider, keyof UaiThemeProviderAttributes> & { [K in keyof UaiThemeProvider & keyof UaiThemeProviderAttributes]?: UaiThemeProvider[K] } & { [K in keyof UaiThemeProvider & keyof UaiThemeProviderAttributes as `attr:${K}`]?: UaiThemeProviderAttributes[K] } & { [K in keyof UaiThemeProvider & keyof UaiThemeProviderAttributes as `prop:${K}`]?: UaiThemeProvider[K] };
         "uai-toast": Omit<UaiToast, keyof UaiToastAttributes> & { [K in keyof UaiToast & keyof UaiToastAttributes]?: UaiToast[K] } & { [K in keyof UaiToast & keyof UaiToastAttributes as `attr:${K}`]?: UaiToastAttributes[K] } & { [K in keyof UaiToast & keyof UaiToastAttributes as `prop:${K}`]?: UaiToast[K] };
         "uai-toast-container": Omit<UaiToastContainer, keyof UaiToastContainerAttributes> & { [K in keyof UaiToastContainer & keyof UaiToastContainerAttributes]?: UaiToastContainer[K] } & { [K in keyof UaiToastContainer & keyof UaiToastContainerAttributes as `attr:${K}`]?: UaiToastContainerAttributes[K] } & { [K in keyof UaiToastContainer & keyof UaiToastContainerAttributes as `prop:${K}`]?: UaiToastContainer[K] };
@@ -26336,7 +26336,7 @@ declare module "@stencil/core" {
              * Unifies the editable textarea, leading actions slot, and adaptive send button inside a single radius/xl container.
              * Wrap the app in UaiThemeProvider.
              */
-            "uai-textarea-ai": LocalJSX.IntrinsicElements["uai-textarea-ai"] & JSXBase.HTMLAttributes<HTMLUaiTextareaAiElement>;
+            "uai-textarea-chat": LocalJSX.IntrinsicElements["uai-textarea-chat"] & JSXBase.HTMLAttributes<HTMLUaiTextareaChatElement>;
             /**
              * Theme root for UAI components. Wrap the app (or an area with another theme) in it with theme="light" or "dark".
              * It sets data-uai-theme and the --uai-* tokens from blip-tokens, and does not change the layout (display: contents).

@@ -188,7 +188,7 @@ import { UaiTableHeader as UaiTableHeaderElement, defineCustomElement as defineU
 import { UaiTableRow as UaiTableRowElement, defineCustomElement as defineUaiTableRow } from "blip-ds/dist/components/uai-table-row.js";
 import { UaiTableTh as UaiTableThElement, defineCustomElement as defineUaiTableTh } from "blip-ds/dist/components/uai-table-th.js";
 import { UaiTable as UaiTableElement, defineCustomElement as defineUaiTable } from "blip-ds/dist/components/uai-table.js";
-import { UaiTextareaAi as UaiTextareaAiElement, defineCustomElement as defineUaiTextareaAi } from "blip-ds/dist/components/uai-textarea-ai.js";
+import { UaiTextareaChat as UaiTextareaChatElement, defineCustomElement as defineUaiTextareaChat } from "blip-ds/dist/components/uai-textarea-chat.js";
 import { UaiTextarea as UaiTextareaElement, defineCustomElement as defineUaiTextarea } from "blip-ds/dist/components/uai-textarea.js";
 import { UaiThemeProvider as UaiThemeProviderElement, defineCustomElement as defineUaiThemeProvider } from "blip-ds/dist/components/uai-theme-provider.js";
 import { UaiToastContainer as UaiToastContainerElement, defineCustomElement as defineUaiToastContainer } from "blip-ds/dist/components/uai-toast-container.js";
@@ -1953,15 +1953,15 @@ export const UaiTextarea = createComponent({
     defineCustomElement: defineUaiTextarea,
     transformTag
 });
-export const UaiTextareaAi = createComponent({
-    tagName: 'uai-textarea-ai',
-    elementClass: UaiTextareaAiElement,
+export const UaiTextareaChat = createComponent({
+    tagName: 'uai-textarea-chat',
+    elementClass: UaiTextareaChatElement,
     react: React,
     events: {
         onUaiInput: 'uaiInput',
         onUaiSubmit: 'uaiSubmit'
     },
-    defineCustomElement: defineUaiTextareaAi,
+    defineCustomElement: defineUaiTextareaChat,
     transformTag
 });
 export const UaiThemeProvider = createComponent({

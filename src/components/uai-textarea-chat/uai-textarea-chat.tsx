@@ -14,13 +14,13 @@ let instances = 0;
  * @part message - The helper or error message below the composer.
  */
 @Component({
-  tag: 'uai-textarea-ai',
-  styleUrl: 'uai-textarea-ai.scss',
+  tag: 'uai-textarea-chat',
+  styleUrl: 'uai-textarea-chat.scss',
   shadow: { delegatesFocus: true },
 })
-export class UaiTextareaAi {
+export class UaiTextareaChat {
   private nativeTextarea?: HTMLTextAreaElement;
-  private readonly textareaId = `uai-textarea-ai-${++instances}`;
+  private readonly textareaId = `uai-textarea-chat-${++instances}`;
 
   @State() private focused = false;
 
@@ -104,25 +104,25 @@ export class UaiTextareaAi {
       <Host>
         <div
           class={{
-            'textarea-ai': true,
-            'textarea-ai--focused': this.focused,
-            'textarea-ai--filled': canSend,
-            'textarea-ai--error': this.danger,
-            'textarea-ai--disabled': this.disabled,
+            'textarea-chat': true,
+            'textarea-chat--focused': this.focused,
+            'textarea-chat--filled': canSend,
+            'textarea-chat--error': this.danger,
+            'textarea-chat--disabled': this.disabled,
           }}
         >
           {this.label && (
-            <label class="textarea-ai__label" htmlFor={this.textareaId}>
+            <label class="textarea-chat__label" htmlFor={this.textareaId}>
               {this.label}
             </label>
           )}
 
-          <div class="textarea-ai__container" part="container">
+          <div class="textarea-chat__container" part="container">
             <textarea
               ref={(el) => (this.nativeTextarea = el)}
               id={this.textareaId}
               part="textarea"
-              class="textarea-ai__input"
+              class="textarea-chat__input"
               rows={this.rows}
               value={this.value}
               placeholder={this.placeholder}
@@ -137,14 +137,14 @@ export class UaiTextareaAi {
               onBlur={() => (this.focused = false)}
             ></textarea>
 
-            <div class="textarea-ai__actions" part="actions">
-              <div class="textarea-ai__actions-left">
+            <div class="textarea-chat__actions" part="actions">
+              <div class="textarea-chat__actions-left">
                 <slot name="actions-left"></slot>
               </div>
 
               {this.showSend && (
                 <uai-icon-button
-                  class="textarea-ai__send"
+                  class="textarea-chat__send"
                   icon="send"
                   size="short"
                   variant={canSend ? 'solid' : 'outline'}
@@ -157,7 +157,7 @@ export class UaiTextareaAi {
           </div>
 
           {message && (
-            <span id={messageId} part="message" class="textarea-ai__message">
+            <span id={messageId} part="message" class="textarea-chat__message">
               {message}
             </span>
           )}

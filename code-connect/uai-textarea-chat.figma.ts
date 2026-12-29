@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/4H8ECPPE83nfyLcIvhz9I5/UAI-Core---Components?node-id=5201-3178
-// source=src/components/uai-textarea-ai/uai-textarea-ai.tsx
-// component=UaiTextareaAi
+// source=src/components/uai-textarea-chat/uai-textarea-chat.tsx
+// component=UaiTextareaChat
 import figma from 'figma';
 
 const instance = figma.selectedInstance;
@@ -34,8 +34,8 @@ const attrs = [
 ].join('');
 
 export default {
-  example: figma.code`<UaiTextareaAi${attrs} />`,
-  imports: ['import { UaiTextareaAi } from "blip-ds-react/dist/components"'],
-  id: 'uai-textarea-ai',
+  example: figma.code`<UaiTextareaChat${attrs} />`,
+  imports: ['import { UaiTextareaChat } from "blip-ds-react/dist/components"'],
+  id: 'uai-textarea-chat',
   metadata: { nestable: true },
 };

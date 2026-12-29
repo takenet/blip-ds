@@ -1,11 +1,11 @@
 import { newSpecPage } from '@stencil/core/testing';
-import { UaiTextareaAi } from '../uai-textarea-ai';
+import { UaiTextareaChat } from '../uai-textarea-chat';
 
-describe('uai-textarea-ai', () => {
+describe('uai-textarea-chat', () => {
   it('keeps send button outline and disabled while empty, and solid active once text is entered', async () => {
     const page = await newSpecPage({
-      components: [UaiTextareaAi],
-      html: `<uai-textarea-ai></uai-textarea-ai>`,
+      components: [UaiTextareaChat],
+      html: `<uai-textarea-chat></uai-textarea-chat>`,
     });
 
     const sendBtn = page.root.shadowRoot.querySelector('uai-icon-button');
@@ -20,8 +20,8 @@ describe('uai-textarea-ai', () => {
 
   it('emits uaiSubmit on Enter without Shift when non-empty and ignores empty submit', async () => {
     const page = await newSpecPage({
-      components: [UaiTextareaAi],
-      html: `<uai-textarea-ai></uai-textarea-ai>`,
+      components: [UaiTextareaChat],
+      html: `<uai-textarea-chat></uai-textarea-chat>`,
     });
     const onSubmit = jest.fn();
     page.root.addEventListener('uaiSubmit', onSubmit);
@@ -50,12 +50,12 @@ describe('uai-textarea-ai', () => {
 
   it('shows error state and errorMessage when danger is true', async () => {
     const page = await newSpecPage({
-      components: [UaiTextareaAi],
-      html: `<uai-textarea-ai danger="true" error-message="Erro ao enviar"></uai-textarea-ai>`,
+      components: [UaiTextareaChat],
+      html: `<uai-textarea-chat danger="true" error-message="Erro ao enviar"></uai-textarea-chat>`,
     });
 
-    expect(page.root.shadowRoot.querySelector('.textarea-ai--error')).not.toBeNull();
-    expect(page.root.shadowRoot.querySelector('.textarea-ai__message').textContent).toBe('Erro ao enviar');
+    expect(page.root.shadowRoot.querySelector('.textarea-chat--error')).not.toBeNull();
+    expect(page.root.shadowRoot.querySelector('.textarea-chat__message').textContent).toBe('Erro ao enviar');
     expect(page.root.shadowRoot.querySelector('textarea').getAttribute('aria-invalid')).toBe('true');
   });
 });
