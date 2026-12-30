@@ -1,8 +1,8 @@
 import { r as registerInstance, h, H as Host } from './index-DUwG7Zwx.js';
-import { l as loadAssetSvg } from './asset-loader-DRDJ0KLa.js';
+import { l as loadAssetSvg } from './asset-loader-CFNm3_w4.js';
 import { b as warnOnce } from './deprecation-DMB5IRbp.js';
 import { a as getLogoName } from './utils-BYdmXDey.js';
-import './asset-config-v1hBuOFp.js';
+import './asset-config-D_mL3QCl.js';
 
 const uaiLogoCss = () => `:host{display:inline-block;vertical-align:middle}.asset{display:block}.asset svg{display:block;width:100%;height:auto}`;
 

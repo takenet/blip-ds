@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
-var uaiIcons = require('./uai-icons-ccPWG-eM.js');
+var uaiIcons = require('./uai-icons-F0mCLsnX.js');
 var deprecation = require('./deprecation-sR0KZkQo.js');
 var linkRel = require('./link-rel-DP_QcsDQ.js');
 

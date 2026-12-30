@@ -1,5 +1,5 @@
 import { t as transformTag, r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-DUwG7Zwx.js';
-import { i as isUaiIcon } from './uai-icons-CpfEyjiZ.js';
+import { i as isUaiIcon } from './uai-icons-DxqdZOZD.js';
 import { b as warnOnce, w as warnLegacyValue } from './deprecation-DMB5IRbp.js';
 import { i as isTag } from './tag-name-rZFUllgd.js';
 

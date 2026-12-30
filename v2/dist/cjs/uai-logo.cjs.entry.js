@@ -1,10 +1,10 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
-var assetLoader = require('./asset-loader-CE84QEin.js');
+var assetLoader = require('./asset-loader-XrCk5TtL.js');
 var deprecation = require('./deprecation-sR0KZkQo.js');
 var utils = require('./utils-Glf6a2vm.js');
-require('./asset-config-rkvDGo98.js');
+require('./asset-config-4F6Sf37x.js');
 
 const uaiLogoCss = () => `:host{display:inline-block;vertical-align:middle}.asset{display:block}.asset svg{display:block;width:100%;height:auto}`;
 

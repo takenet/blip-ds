@@ -1,8 +1,8 @@
 'use strict';
 
 var index = require('./index-JW9Yq-qX.js');
-var assetLoader = require('./asset-loader-CE84QEin.js');
-require('./asset-config-rkvDGo98.js');
+var assetLoader = require('./asset-loader-XrCk5TtL.js');
+require('./asset-config-4F6Sf37x.js');
 
 const uaiIllustrationCss = () => `:host{display:-ms-inline-flexbox;display:inline-flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center}:host(.uai-illustration) img{display:block;width:100%;height:100%}:host(.uai-illustration) .default{width:100%;height:100%;background-color:var(--uai-surface-muted, #f2f3f3);border-radius:var(--uai-radius-md, 0.5rem)}`;
 
