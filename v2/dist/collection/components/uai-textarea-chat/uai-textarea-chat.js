@@ -11,9 +11,9 @@ let instances = 0;
  * @part actions - The internal bottom action bar.
  * @part message - The helper or error message below the composer.
  */
-export class UaiTextareaAi {
+export class UaiTextareaChat {
     constructor() {
-        this.textareaId = `uai-textarea-ai-${++instances}`;
+        this.textareaId = `uai-textarea-chat-${++instances}`;
         this.focused = false;
         /** Optional visible label above the composer. When omitted in chat, provide ariaLabel. */
         this.label = '';
@@ -70,25 +70,25 @@ export class UaiTextareaAi {
         const canSend = this.canSend;
         const message = this.danger ? this.errorMessage : this.helperMessage;
         const messageId = message ? `${this.textareaId}-msg` : undefined;
-        return (h(Host, { key: '212801ca4dcd73a235edf228648b01f59f9aa179' }, h("div", { key: '2b4fed83fe986ca0cfd049a0ffe2eb52de679b01', class: {
-                'textarea-ai': true,
-                'textarea-ai--focused': this.focused,
-                'textarea-ai--filled': canSend,
-                'textarea-ai--error': this.danger,
-                'textarea-ai--disabled': this.disabled,
-            } }, this.label && (h("label", { key: 'd99ba004fe896b6e8161f82be06114b5987d618d', class: "textarea-ai__label", htmlFor: this.textareaId }, this.label)), h("div", { key: 'da0e560a1011549e5a580a141b9364bf8962f963', class: "textarea-ai__container", part: "container" }, h("textarea", { key: '1b5fe0d61a8ed3b40e7800be80f48b2ded3a2036', ref: (el) => (this.nativeTextarea = el), id: this.textareaId, part: "textarea", class: "textarea-ai__input", rows: this.rows, value: this.value, placeholder: this.placeholder, disabled: this.disabled, "aria-label": !this.label ? this.ariaLabel : undefined, "aria-invalid": this.danger ? 'true' : undefined, "aria-describedby": messageId, "data-test": this.dataTest, onInput: this.handleInput, onKeyDown: this.handleKeyDown, onFocus: () => (this.focused = true), onBlur: () => (this.focused = false) }), h("div", { key: 'ae6e0985d8f280d66a62b62793bd965c2deaa913', class: "textarea-ai__actions", part: "actions" }, h("div", { key: '47c5e2f8dc21edd5ff1bca526dd9883d4ed4f3ad', class: "textarea-ai__actions-left" }, h("slot", { key: '566d83a0161fea773d4f40225a0da3b192e983a8', name: "actions-left" })), this.showSend && (h("uai-icon-button", { key: 'dbbf59d45818fac8ac978513bb084a97e42ca548', class: "textarea-ai__send", icon: "send", size: "short", variant: canSend ? 'solid' : 'outline', disabled: !canSend, "aria-label": this.sendLabel, onUaiClick: this.submit })))), message && (h("span", { key: '1d22c2ebfc2e788c44ef17b6c42b7b06ff4e094d', id: messageId, part: "message", class: "textarea-ai__message" }, message)))));
+        return (h(Host, { key: 'f7b47b2385a62313133ea945093ad3dcdee8baf4' }, h("div", { key: '0be2c798b79f31893e7775a0aeea02e43d7d6246', class: {
+                'textarea-chat': true,
+                'textarea-chat--focused': this.focused,
+                'textarea-chat--filled': canSend,
+                'textarea-chat--error': this.danger,
+                'textarea-chat--disabled': this.disabled,
+            } }, this.label && (h("label", { key: '65d955fe4dcc3313c3b7bf9dbb14ef59dca96c34', class: "textarea-chat__label", htmlFor: this.textareaId }, this.label)), h("div", { key: '6c82e6ceaeffadf97a4a8b9c1c1aa4b38e0ad273', class: "textarea-chat__container", part: "container" }, h("textarea", { key: 'd02d4241763bb0c709706ea2e77efec9754b556d', ref: (el) => (this.nativeTextarea = el), id: this.textareaId, part: "textarea", class: "textarea-chat__input", rows: this.rows, value: this.value, placeholder: this.placeholder, disabled: this.disabled, "aria-label": !this.label ? this.ariaLabel : undefined, "aria-invalid": this.danger ? 'true' : undefined, "aria-describedby": messageId, "data-test": this.dataTest, onInput: this.handleInput, onKeyDown: this.handleKeyDown, onFocus: () => (this.focused = true), onBlur: () => (this.focused = false) }), h("div", { key: '342dc2bd4935b2a10e0b3a2ed6db22b19b96650e', class: "textarea-chat__actions", part: "actions" }, h("div", { key: '4ade9056658ac6dd5b3a51273b57d8ac23b5f478', class: "textarea-chat__actions-left" }, h("slot", { key: 'a9829fa2b7c9cc335ecd8e1abf7793a759f6064f', name: "actions-left" })), this.showSend && (h("uai-icon-button", { key: 'c613af46891720a8fa3a5d480683b18142c0870b', class: "textarea-chat__send", icon: "send", size: "short", variant: canSend ? 'solid' : 'outline', disabled: !canSend, "aria-label": this.sendLabel, onUaiClick: this.submit })))), message && (h("span", { key: '6be699346476e52a8b77bc27c05a81d1393f5e85', id: messageId, part: "message", class: "textarea-chat__message" }, message)))));
     }
-    static get is() { return "uai-textarea-ai"; }
+    static get is() { return "uai-textarea-chat"; }
     static get encapsulation() { return "shadow"; }
     static get delegatesFocus() { return true; }
     static get originalStyleUrls() {
         return {
-            "$": ["uai-textarea-ai.scss"]
+            "$": ["uai-textarea-chat.scss"]
         };
     }
     static get styleUrls() {
         return {
-            "$": ["uai-textarea-ai.css"]
+            "$": ["uai-textarea-chat.css"]
         };
     }
     static get properties() {

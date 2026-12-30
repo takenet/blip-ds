@@ -291,9 +291,9 @@ var cmpModules=new Map;var failedLoadAttempts=new Map;var loadModule=function(r,
 /* webpackMode: "lazy" */
 "./uai-table-th.entry.js").then(u,consoleError);case"uai-textarea":return import(
 /* webpackMode: "lazy" */
-"./uai-textarea.entry.js").then(u,consoleError);case"uai-textarea-ai":return import(
+"./uai-textarea.entry.js").then(u,consoleError);case"uai-textarea-chat":return import(
 /* webpackMode: "lazy" */
-"./uai-textarea-ai.entry.js").then(u,consoleError);case"uai-theme-provider":return import(
+"./uai-textarea-chat.entry.js").then(u,consoleError);case"uai-theme-provider":return import(
 /* webpackMode: "lazy" */
 "./uai-theme-provider.entry.js").then(u,consoleError);case"uai-toast":return import(
 /* webpackMode: "lazy" */

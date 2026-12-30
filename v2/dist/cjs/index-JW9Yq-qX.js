@@ -699,10 +699,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
                         /* webpackMode: "lazy" */
                         './uai-textarea.cjs.entry.js')); }).then(processMod, consoleError);
-                case 'uai-textarea-ai.cjs':
+                case 'uai-textarea-chat.cjs':
                     return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
                         /* webpackMode: "lazy" */
-                        './uai-textarea-ai.cjs.entry.js')); }).then(processMod, consoleError);
+                        './uai-textarea-chat.cjs.entry.js')); }).then(processMod, consoleError);
                 case 'uai-theme-provider.cjs':
                     return Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespace(require(
                         /* webpackMode: "lazy" */

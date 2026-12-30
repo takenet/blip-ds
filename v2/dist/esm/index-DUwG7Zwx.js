@@ -679,10 +679,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './uai-textarea.entry.js').then(processMod, consoleError);
-                case 'uai-textarea-ai':
+                case 'uai-textarea-chat':
                     return import(
                       /* webpackMode: "lazy" */
-                      './uai-textarea-ai.entry.js').then(processMod, consoleError);
+                      './uai-textarea-chat.entry.js').then(processMod, consoleError);
                 case 'uai-theme-provider':
                     return import(
                       /* webpackMode: "lazy" */

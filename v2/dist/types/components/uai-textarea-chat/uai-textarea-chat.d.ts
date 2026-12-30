@@ -10,7 +10,7 @@ import { EventEmitter } from '../../stencil-public-runtime';
  * @part actions - The internal bottom action bar.
  * @part message - The helper or error message below the composer.
  */
-export declare class UaiTextareaAi {
+export declare class UaiTextareaChat {
     private nativeTextarea?;
     private readonly textareaId;
     private focused;

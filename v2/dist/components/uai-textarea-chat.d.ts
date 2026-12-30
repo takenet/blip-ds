@@ -1,9 +1,9 @@
 import type { Components, JSX } from "../types/components";
 
-interface UaiTextareaAi extends Components.UaiTextareaAi, HTMLElement {}
-export const UaiTextareaAi: {
-    prototype: UaiTextareaAi;
-    new (): UaiTextareaAi;
+interface UaiTextareaChat extends Components.UaiTextareaChat, HTMLElement {}
+export const UaiTextareaChat: {
+    prototype: UaiTextareaChat;
+    new (): UaiTextareaChat;
 };
 /**
  * Used to define this component and all nested components recursively.
