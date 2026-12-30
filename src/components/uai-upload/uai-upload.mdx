@@ -116,6 +116,26 @@ Un formulario de comprobantes: el botón de envío sigue la lista mediante `onUa
 
 <Localized locale="en">
 
+The file being sent comes first in the row, so it is never hidden at the end, and the row scrolls back to the start when the upload begins. It returns to its place when it finishes or fails. This starts when the app calls `setFileState(index, 'uploading')`; until then the file is `idle` and stays where it was. `index` is always the position in the files of `uaiUploadChange`, whatever the order on screen. Tab and screen readers follow the order on screen, and the focus stays on the same file.
+
+</Localized>
+
+<Localized locale="pt-BR">
+
+O arquivo em envio aparece primeiro na linha, para nunca ficar escondido no fim, e a linha rola de volta ao início quando o envio começa. Ele volta ao lugar quando conclui ou falha. Isso acontece a partir de `setFileState(index, 'uploading')`; até lá o arquivo está em `idle` e fica onde estava. O `index` é sempre a posição nos arquivos do `uaiUploadChange`, qualquer que seja a ordem na tela. O Tab e os leitores de tela seguem a ordem da tela, e o foco fica no mesmo arquivo.
+
+</Localized>
+
+<Localized locale="es">
+
+El archivo en envío aparece primero en la fila, para que nunca quede oculto al final, y la fila vuelve al inicio cuando el envío comienza. Regresa a su lugar cuando termina o falla. Esto ocurre a partir de `setFileState(index, 'uploading')`; hasta entonces el archivo está en `idle` y permanece donde estaba. El `index` es siempre la posición en los archivos de `uaiUploadChange`, sea cual sea el orden en pantalla. El Tab y los lectores de pantalla siguen el orden en pantalla, y el foco permanece en el mismo archivo.
+
+</Localized>
+
+<Canvas of={UaiUploadStories.LoadingFirst} sourceState="shown" />
+
+<Localized locale="en">
+
 ### Attachment row
 
 Files sit above the drop zone, like attachments on a message field, side by side in a row. When they overflow, the row scrolls horizontally, snaps to each attachment, and fades the edge that still hides attachments, like shadcn/ui's `AttachmentGroup`.

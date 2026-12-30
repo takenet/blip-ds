@@ -16,7 +16,7 @@ test.describe('UaiUpload - Visual Regression', () => {
     );
   });
 
-  for (const story of ['states', 'row-layout']) {
+  for (const story of ['states', 'row-layout', 'loading-first']) {
     for (const theme of ['light', 'dark']) {
       test(`${story} in ${theme}`, async ({ page, storybook }) => {
         await gotoStoryUrl(

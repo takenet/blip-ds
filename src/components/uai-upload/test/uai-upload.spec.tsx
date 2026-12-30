@@ -292,6 +292,43 @@ describe('uai-upload', () => {
       expect(warn).toHaveBeenCalledWith(expect.stringContaining('Unsupported state "paused"'));
     });
 
+    it('shows the loading files first, in their own order, and puts them back at the end', async () => {
+      const page = await render(`<uai-upload multiple></uai-upload>`);
+      await add(page, ['a.pdf', 'b.pdf', 'c.pdf', 'd.pdf'].map((name) => file(name)));
+      const names = () => Array.from(shadow(page).querySelectorAll('.item__name')).map((item) => item.textContent);
+
+      await page.root.setFileState(3, 'uploading', 10);
+      await page.waitForChanges();
+      expect(names()).toEqual(['d.pdf', 'a.pdf', 'b.pdf', 'c.pdf']);
+      await page.root.setFileState(1, 'processing');
+      await page.waitForChanges();
+      expect(names()).toEqual(['b.pdf', 'd.pdf', 'a.pdf', 'c.pdf']);
+
+      await page.root.setFileState(1, 'done');
+      await page.root.setFileState(3, 'error');
+      await page.waitForChanges();
+      expect(names()).toEqual(['a.pdf', 'b.pdf', 'c.pdf', 'd.pdf']);
+    });
+
+    it('keeps the public indexes and the emitted files in the original order while the list is reordered', async () => {
+      const page = await render(`<uai-upload multiple dt-button-delete="del"></uai-upload>`);
+      await add(page, ['a.pdf', 'b.pdf', 'c.pdf'].map((name) => file(name)));
+      const events = record(page);
+      await page.root.setFileState(2, 'uploading', 10);
+      await page.waitForChanges();
+      expect(shadow(page).querySelector('.item__remove').getAttribute('data-test')).toBe('del-2');
+
+      await page.root.deleteFile(0);
+      await page.waitForChanges();
+      expect(events.map(([type, list]) => [type, list.map(({ name }) => name)])).toEqual([
+        ['delete', ['a.pdf']],
+        ['change', ['b.pdf', 'c.pdf']],
+      ]);
+      await page.root.setFileState(1, 'done');
+      await page.waitForChanges();
+      expect(shadow(page).querySelector('.item--done .item__name').textContent).toBe('c.pdf');
+    });
+
     it('keeps the states aligned with the files after a removal', async () => {
       const page = await render(`<uai-upload multiple></uai-upload>`);
       await add(page, [file('a.pdf'), file('b.pdf')]);

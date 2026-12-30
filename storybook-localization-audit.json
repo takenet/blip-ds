@@ -2237,7 +2237,7 @@
       ]
     },
     "src/components/uai-upload/uai-upload.mdx": {
-      "sha256": "70559474521ffa2f37f220b57492aaf5ba2f9216047ab1ee2b2a651cbc5aa1c8",
+      "sha256": "3716079afe159bdf1067bf26bd4f1d48059a9c198ec9ef0bc5a55fea1171395c",
       "kind": "localized",
       "locales": [
         "en",
@@ -2246,7 +2246,7 @@
       ]
     },
     "src/components/uai-upload/uai-upload.stories.jsx": {
-      "sha256": "4e4c50cde7651efa872153651c64e0f4756957c3cbd9bc39efb83cd3eedb3e4f",
+      "sha256": "c922de33d9ed1fc17df2f94ac5026834474fc6e5b3590f8b2764a48e5342b845",
       "kind": "localized",
       "locales": [
         "en",
