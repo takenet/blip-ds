@@ -8579,8 +8579,8 @@ export namespace Components {
     /**
      * Loading indicator for a wait of unknown length. Replaces bds-loading-spinner with the same props, drawn in SVG
      * with UAI tokens. Use it inline next to a text, inside a button or badge, or centered in an area that is loading;
-     * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) or for
-     * the layout of content that is loading (use uai-skeleton).
+     * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) unless the
+     * percentage is a text beside it, as in uai-upload, or for the layout of content that is loading (use uai-skeleton).
      */
     interface UaiSpinner {
         /**
@@ -9671,7 +9671,7 @@ export namespace Components {
          */
         "requiredErrorMessage"?: string;
         /**
-          * Sets the state of the file at index: 'idle', 'uploading', 'processing', 'error' or 'done'. progress (0 to 100) shows a progress bar; message is the reason shown with 'error'. Use it when the app uploads each file on select; pair with uaiUploadChange; avoid it for form submission without upload.
+          * Sets the state of the file at index: 'idle', 'uploading', 'processing', 'error' or 'done'. progress (0 to 100) is shown as a percentage next to the status text; message is the reason shown with 'error'. Use it when the app uploads each file on select; pair with uaiUploadChange; avoid it for form submission without upload.
          */
         "setFileState": (index: number, state: UaiUploadFileState, progress?: number, message?: string) => Promise<void>;
         /**
@@ -12964,8 +12964,8 @@ declare global {
     /**
      * Loading indicator for a wait of unknown length. Replaces bds-loading-spinner with the same props, drawn in SVG
      * with UAI tokens. Use it inline next to a text, inside a button or badge, or centered in an area that is loading;
-     * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) or for
-     * the layout of content that is loading (use uai-skeleton).
+     * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) unless the
+     * percentage is a text beside it, as in uai-upload, or for the layout of content that is loading (use uai-skeleton).
      */
     interface HTMLUaiSpinnerElement extends Components.UaiSpinner, HTMLStencilElement {
     }
@@ -22168,8 +22168,8 @@ declare namespace LocalJSX {
     /**
      * Loading indicator for a wait of unknown length. Replaces bds-loading-spinner with the same props, drawn in SVG
      * with UAI tokens. Use it inline next to a text, inside a button or badge, or centered in an area that is loading;
-     * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) or for
-     * the layout of content that is loading (use uai-skeleton).
+     * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) unless the
+     * percentage is a text beside it, as in uai-upload, or for the layout of content that is loading (use uai-skeleton).
      */
     interface UaiSpinner {
         /**
@@ -26242,8 +26242,8 @@ declare module "@stencil/core" {
             /**
              * Loading indicator for a wait of unknown length. Replaces bds-loading-spinner with the same props, drawn in SVG
              * with UAI tokens. Use it inline next to a text, inside a button or badge, or centered in an area that is loading;
-             * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) or for
-             * the layout of content that is loading (use uai-skeleton).
+             * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) unless the
+             * percentage is a text beside it, as in uai-upload, or for the layout of content that is loading (use uai-skeleton).
              */
             "uai-spinner": LocalJSX.IntrinsicElements["uai-spinner"] & JSXBase.HTMLAttributes<HTMLUaiSpinnerElement>;
             /**

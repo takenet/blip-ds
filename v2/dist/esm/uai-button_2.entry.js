@@ -506,11 +506,11 @@ const UaiSpinner = class {
         const size = pick('size', this.size, SIZES, 'standard');
         const color = pick('color', this.color, COLORS, 'main');
         const shape = pick('shape', this.shape, SHAPES, 'lines');
-        return (h(Host, { key: 'a678742e7fab6156e609bc9e2f328eff8ac0e994', class: {
+        return (h(Host, { key: '7bc05297730f581bfb83449fda9149530f881854', class: {
                 [`uai-spinner--${size}`]: true,
                 [`uai-spinner--color-${color}`]: true,
                 [`uai-spinner--${shape}`]: true,
-            }, "aria-hidden": this.decorative ? 'true' : null }, h("span", { key: '695ef481c60eb70d8c45a7de4e41f21f75701647', class: "spinner", part: "spinner", role: this.decorative ? null : 'status', "data-test": this.dataTest }, this.renderDrawing(shape), !this.decorative && h("span", { key: 'b76c7c8546e0e503141af686ad104b25b2b46bef', class: "spinner__label" }, this.announce ? this.labelText : ''))));
+            }, "aria-hidden": this.decorative ? 'true' : null }, h("span", { key: '2b4fafcd66f302473bad9de812d026e22559e0f9', class: "spinner", part: "spinner", role: this.decorative ? null : 'status', "data-test": this.dataTest }, this.renderDrawing(shape), !this.decorative && h("span", { key: 'c838f350e996f5f558988e5056c4a4c834447964', class: "spinner__label" }, this.announce ? this.labelText : ''))));
     }
     get el() { return getElement(this); }
     static get watchers() { return {

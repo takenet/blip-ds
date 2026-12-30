@@ -253,7 +253,9 @@ var cmpModules=new Map;var failedLoadAttempts=new Map;var loadModule=function(r,
 /* webpackMode: "lazy" */
 "./uai-pagination.entry.js").then(u,consoleError);case"uai-paper":return import(
 /* webpackMode: "lazy" */
-"./uai-paper.entry.js").then(u,consoleError);case"uai-radio-group":return import(
+"./uai-paper.entry.js").then(u,consoleError);case"uai-progress-bar":return import(
+/* webpackMode: "lazy" */
+"./uai-progress-bar.entry.js").then(u,consoleError);case"uai-radio-group":return import(
 /* webpackMode: "lazy" */
 "./uai-radio-group.entry.js").then(u,consoleError);case"uai-rich-text":return import(
 /* webpackMode: "lazy" */
@@ -325,9 +327,7 @@ var cmpModules=new Map;var failedLoadAttempts=new Map;var loadModule=function(r,
 /* webpackMode: "lazy" */
 "./uai-illustration_2.entry.js").then(u,consoleError);case"uai-list-item":return import(
 /* webpackMode: "lazy" */
-"./uai-list-item.entry.js").then(u,consoleError);case"uai-progress-bar":return import(
-/* webpackMode: "lazy" */
-"./uai-progress-bar.entry.js").then(u,consoleError);case"bds-banner":return import(
+"./uai-list-item.entry.js").then(u,consoleError);case"bds-banner":return import(
 /* webpackMode: "lazy" */
 "./bds-banner.entry.js").then(u,consoleError);case"bds-dropdown":return import(
 /* webpackMode: "lazy" */

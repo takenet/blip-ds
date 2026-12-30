@@ -128,6 +128,7 @@
 .list {
   --upload-fade: var(--uai-spacing-xl, 2rem);
   display: flex;
+  align-items: flex-start;
   gap: var(--uai-spacing-sm, 0.75rem);
   margin: 0;
   padding: var(--uai-spacing-2xs, 0.25rem) 0;
@@ -182,6 +183,7 @@
 }
 
 .item__media {
+  position: relative;
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -200,10 +202,31 @@
   object-fit: cover;
 }
 
-.item--uploading .item__thumbnail,
-.item--processing .item__thumbnail,
 .item--error .item__thumbnail {
   opacity: var(--uai-opacity-disabled, 0.5);
+}
+
+.item--uploading .item__media > :not(.item__loading),
+.item--processing .item__media > :not(.item__loading) {
+  filter: blur(var(--uai-spacing-2xs, 0.25rem));
+}
+.item--uploading .item__thumbnail,
+.item--processing .item__thumbnail {
+  transform: scale(1.25);
+}
+
+.item__loading {
+  --upload-veil: color-mix(
+    in srgb,
+    var(--uai-surface-paper, #ffffff) calc(var(--uai-opacity-disabled, 0.5) * 100%),
+    transparent
+  );
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--upload-veil);
 }
 
 .item__body {
@@ -216,10 +239,6 @@
 
 .item__description {
   --uai-typo-color: var(--uai-content-secondary, #5f676d);
-}
-
-.item__progress {
-  padding-top: var(--uai-spacing-2xs, 0.25rem);
 }
 
 .item__status {

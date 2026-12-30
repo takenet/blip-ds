@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.7s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.4s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -176583,6 +176583,7 @@ export const UaiUpload = createComponent({
         element.dispatchEvent(
           new DragEvent(&#39;drop&#39;, { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),
         );
+        await element.setFileState(0, &#39;uploading&#39;, 30);
         await element.setFileState(3, &#39;uploading&#39;, 64);
       }),
     );
@@ -352592,6 +352593,7 @@ export const UaiUpload = createComponent({
         element.dispatchEvent(
           new DragEvent(&#39;drop&#39;, { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),
         );
+        await element.setFileState(0, &#39;uploading&#39;, 30);
         await element.setFileState(3, &#39;uploading&#39;, 64);
       }),
     );

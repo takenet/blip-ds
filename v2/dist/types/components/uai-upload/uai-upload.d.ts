@@ -180,7 +180,7 @@ export declare class UaiUpload {
     deleteAllFiles(): Promise<void>;
     /**
      * Sets the state of the file at index: 'idle', 'uploading', 'processing', 'error' or 'done'. progress (0 to 100)
-     * shows a progress bar; message is the reason shown with 'error'. Use it when the app uploads each file on select;
+     * is shown as a percentage next to the status text; message is the reason shown with 'error'. Use it when the app uploads each file on select;
      * pair with uaiUploadChange; avoid it for form submission without upload.
      */
     setFileState(index: number, state: UaiUploadFileState, progress?: number, message?: string): Promise<void>;

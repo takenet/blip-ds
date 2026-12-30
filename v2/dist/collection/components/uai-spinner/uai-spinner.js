@@ -46,8 +46,8 @@ const pick = (prop, value, allowed, fallback) => {
 /**
  * Loading indicator for a wait of unknown length. Replaces bds-loading-spinner with the same props, drawn in SVG
  * with UAI tokens. Use it inline next to a text, inside a button or badge, or centered in an area that is loading;
- * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) or for
- * the layout of content that is loading (use uai-skeleton).
+ * pair it with a visible text when the wait is long; avoid it for a known progress (use uai-progress-bar) unless the
+ * percentage is a text beside it, as in uai-upload, or for the layout of content that is loading (use uai-skeleton).
  *
  * @part spinner - The status element that holds the drawing and the accessible label.
  */
@@ -148,11 +148,11 @@ export class UaiSpinner {
         const size = pick('size', this.size, SIZES, 'standard');
         const color = pick('color', this.color, COLORS, 'main');
         const shape = pick('shape', this.shape, SHAPES, 'lines');
-        return (h(Host, { key: 'a678742e7fab6156e609bc9e2f328eff8ac0e994', class: {
+        return (h(Host, { key: '7bc05297730f581bfb83449fda9149530f881854', class: {
                 [`uai-spinner--${size}`]: true,
                 [`uai-spinner--color-${color}`]: true,
                 [`uai-spinner--${shape}`]: true,
-            }, "aria-hidden": this.decorative ? 'true' : null }, h("span", { key: '695ef481c60eb70d8c45a7de4e41f21f75701647', class: "spinner", part: "spinner", role: this.decorative ? null : 'status', "data-test": this.dataTest }, this.renderDrawing(shape), !this.decorative && h("span", { key: 'b76c7c8546e0e503141af686ad104b25b2b46bef', class: "spinner__label" }, this.announce ? this.labelText : ''))));
+            }, "aria-hidden": this.decorative ? 'true' : null }, h("span", { key: '2b4fafcd66f302473bad9de812d026e22559e0f9', class: "spinner", part: "spinner", role: this.decorative ? null : 'status', "data-test": this.dataTest }, this.renderDrawing(shape), !this.decorative && h("span", { key: 'c838f350e996f5f558988e5056c4a4c834447964', class: "spinner__label" }, this.announce ? this.labelText : ''))));
     }
     static get is() { return "uai-spinner"; }
     static get encapsulation() { return "shadow"; }
