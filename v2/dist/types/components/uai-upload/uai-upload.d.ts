@@ -41,6 +41,10 @@ export declare class UaiUpload {
     private validityDirty;
     private dragDepth;
     private pendingFocus;
+    private focusedRemove;
+    private revealLoading;
+    private fileKeys;
+    private nextFileKey;
     private previews;
     private listElement?;
     private resizeObserver?;
@@ -181,7 +185,8 @@ export declare class UaiUpload {
     /**
      * Sets the state of the file at index: 'idle', 'uploading', 'processing', 'error' or 'done'. progress (0 to 100)
      * is shown as a percentage next to the status text; message is the reason shown with 'error'. Use it when the app uploads each file on select;
-     * pair with uaiUploadChange; avoid it for form submission without upload.
+     * pair with uaiUploadChange; avoid it for form submission without upload. A file that is uploading or processing is
+     * shown first in the list; index is always its position in the files of uaiUploadChange.
      */
     setFileState(index: number, state: UaiUploadFileState, progress?: number, message?: string): Promise<void>;
     protected showListPreviewChanged(): void;
@@ -191,6 +196,7 @@ export declare class UaiUpload {
     componentWillLoad(): void;
     protected formValueChanged(): void;
     protected validityChanged(): void;
+    componentWillRender(): void;
     componentDidRender(): void;
     connectedCallback(): void;
     disconnectedCallback(): void;
@@ -225,6 +231,15 @@ export declare class UaiUpload {
      * render, so scrolling does not re-render the list. In RTL, scrollLeft runs from -max to 0.
      */
     private updateFade;
+    /** Files being sent come first, so they are never hidden at the end of the row. Only the display order changes. */
+    private displayOrder;
+    /**
+     * Keeps the files being sent in view: scrolls the row back to the start when one begins to load, and holds it there
+     * when one finishes and others remain, since scroll snapping would follow the finished file to its place. Does
+     * nothing while the keyboard is on one of the items.
+     */
+    private revealLoadingFile;
+    private fileKey;
     private renderItem;
     render(): any;
 }

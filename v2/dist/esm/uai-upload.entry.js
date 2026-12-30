@@ -69,6 +69,7 @@ const ICONS = [
     [/\.(txt|md)$/, 'file-txt'],
 ];
 const format = (template, values) => template.replace(/\{(\w+)\}/g, (match, key) => (key in values ? String(values[key]) : match));
+const isLoading = (state) => state === 'uploading' || state === 'processing';
 let uploadIds = 0;
 const UaiUpload = class {
     constructor(hostRef) {
@@ -94,6 +95,10 @@ const UaiUpload = class {
         this.validityDirty = true;
         this.dragDepth = 0;
         this.pendingFocus = null;
+        this.focusedRemove = null;
+        this.revealLoading = null;
+        this.fileKeys = new WeakMap();
+        this.nextFileKey = 0;
         this.previews = new Map();
         this.fieldId = `uai-upload-${++uploadIds}`;
         /**
@@ -179,10 +184,10 @@ const UaiUpload = class {
             event.preventDefault();
             (_a = this.inputElement) === null || _a === void 0 ? void 0 : _a.click();
         };
-        this.onRemove = async (index) => {
+        this.onRemove = async (index, position) => {
             if (this.effectiveDisabled)
                 return;
-            this.pendingFocus = index;
+            this.pendingFocus = position;
             await this.deleteFile(index);
         };
         /**
@@ -226,7 +231,8 @@ const UaiUpload = class {
     /**
      * Sets the state of the file at index: 'idle', 'uploading', 'processing', 'error' or 'done'. progress (0 to 100)
      * is shown as a percentage next to the status text; message is the reason shown with 'error'. Use it when the app uploads each file on select;
-     * pair with uaiUploadChange; avoid it for form submission without upload.
+     * pair with uaiUploadChange; avoid it for form submission without upload. A file that is uploading or processing is
+     * shown first in the list; index is always its position in the files of uaiUploadChange.
      */
     async setFileState(index, state, progress, message) {
         var _a;
@@ -245,6 +251,9 @@ const UaiUpload = class {
         this.statuses = statuses;
         if (next === previous)
             return;
+        if (isLoading(next) !== isLoading(previous) && statuses.some((status) => isLoading(status === null || status === void 0 ? void 0 : status.state))) {
+            this.revealLoading = isLoading(next) ? 'smooth' : 'auto';
+        }
         if (next === 'error')
             this.announce(`${this.text('failed')}: ${file.name}. ${message || ''}`.trim());
         if (next === 'done')
@@ -310,10 +319,16 @@ const UaiUpload = class {
     validityChanged() {
         this.validityDirty = true;
     }
+    componentWillRender() {
+        var _a;
+        const active = (_a = this.el.shadowRoot) === null || _a === void 0 ? void 0 : _a.activeElement;
+        this.focusedRemove = (active === null || active === void 0 ? void 0 : active.classList.contains('item__remove')) ? active : null;
+    }
     componentDidRender() {
         if (this.formValueDirty || this.validityDirty)
             this.syncForm();
         this.restoreFocus();
+        this.revealLoadingFile();
         this.updateFade();
     }
     connectedCallback() {
@@ -508,21 +523,56 @@ const UaiUpload = class {
     }
     /** After a removal from the list, focus moves to the remove button now at that position, or to the input. */
     restoreFocus() {
-        var _a, _b, _c;
-        if (this.pendingFocus === null)
+        var _a, _b, _c, _d, _e;
+        if (this.pendingFocus === null) {
+            // Moving an item in the DOM drops the focus of its remove button.
+            const moved = this.focusedRemove;
+            if ((moved === null || moved === void 0 ? void 0 : moved.isConnected) && this.el.shadowRoot.activeElement !== moved) {
+                (_b = (_a = moved.shadowRoot) === null || _a === void 0 ? void 0 : _a.querySelector('button')) === null || _b === void 0 ? void 0 : _b.focus();
+            }
             return;
+        }
         const index = this.pendingFocus;
         this.pendingFocus = null;
-        const buttons = (_a = this.el.shadowRoot) === null || _a === void 0 ? void 0 : _a.querySelectorAll('.item__remove');
+        const buttons = (_c = this.el.shadowRoot) === null || _c === void 0 ? void 0 : _c.querySelectorAll('.item__remove');
         const next = (buttons === null || buttons === void 0 ? void 0 : buttons.length) ? buttons[Math.min(index, buttons.length - 1)] : null;
-        const target = (_b = next === null || next === void 0 ? void 0 : next.shadowRoot) === null || _b === void 0 ? void 0 : _b.querySelector('button');
-        (_c = (target || this.inputElement)) === null || _c === void 0 ? void 0 : _c.focus();
+        const target = (_d = next === null || next === void 0 ? void 0 : next.shadowRoot) === null || _d === void 0 ? void 0 : _d.querySelector('button');
+        (_e = (target || this.inputElement)) === null || _e === void 0 ? void 0 : _e.focus();
     }
-    renderItem(file, index) {
+    /** Files being sent come first, so they are never hidden at the end of the row. Only the display order changes. */
+    displayOrder() {
+        const indexes = this.files.map((_file, index) => index);
+        const loading = (index) => { var _a; return isLoading((_a = this.statuses[index]) === null || _a === void 0 ? void 0 : _a.state); };
+        return [...indexes.filter(loading), ...indexes.filter((index) => !loading(index))];
+    }
+    /**
+     * Keeps the files being sent in view: scrolls the row back to the start when one begins to load, and holds it there
+     * when one finishes and others remain, since scroll snapping would follow the finished file to its place. Does
+     * nothing while the keyboard is on one of the items.
+     */
+    revealLoadingFile() {
+        var _a, _b, _c, _d, _e;
+        const behavior = this.revealLoading;
+        if (!behavior)
+            return;
+        this.revealLoading = null;
+        const active = (_a = this.el.shadowRoot) === null || _a === void 0 ? void 0 : _a.activeElement;
+        if ((active === null || active === void 0 ? void 0 : active.classList.contains('item__remove')) && ((_b = active.shadowRoot) === null || _b === void 0 ? void 0 : _b.querySelector('button:focus-visible')))
+            return;
+        const reduce = (_c = window.matchMedia) === null || _c === void 0 ? void 0 : _c.call(window, '(prefers-reduced-motion: reduce)').matches;
+        (_e = (_d = this.listElement) === null || _d === void 0 ? void 0 : _d.scrollTo) === null || _e === void 0 ? void 0 : _e.call(_d, { left: 0, behavior: reduce ? 'auto' : behavior });
+    }
+    fileKey(file) {
+        if (!this.fileKeys.has(file))
+            this.fileKeys.set(file, `file-${this.nextFileKey++}`);
+        return this.fileKeys.get(file);
+    }
+    renderItem(index, position) {
+        const file = this.files[index];
         const status = this.statuses[index] || { state: 'idle' };
         const preview = this.preview(file);
-        const busy = status.state === 'uploading' || status.state === 'processing';
-        return (h("li", { class: { item: true, [`item--${status.state}`]: true }, part: "item" }, h("span", { class: "item__media", "aria-hidden": "true" }, preview ? (h("img", { class: "item__thumbnail", src: preview, alt: "" })) : (h("uai-icon", { name: this.iconFor(file), size: this.listLayout === 'image' ? 'medium' : 'small' })), busy && (h("span", { class: "item__loading" }, h("uai-spinner", { size: this.listLayout === 'image' ? 'small' : 'extra-small', decorative: true })))), h("span", { class: "item__body" }, h("uai-typo", { class: "item__name", variant: "body-sm", bold: "semibold", tag: "span", noWrap: true, title: file.name }, file.name), h("uai-typo", { class: "item__description", variant: "caption", tag: "span", noWrap: this.listLayout === 'image' }, this.describe(file, status)), status.state === 'error' && (h("span", { class: "item__error" }, h("uai-icon", { name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { variant: "caption", tag: "span" }, status.message || this.text('failed'))))), status.state === 'done' && (h("uai-icon", { class: "item__status", name: "checkball", size: "small", color: "feedback-success" })), h("uai-icon-button", { class: "item__remove", icon: "trash", variant: "ghost", color: "content", size: "compact", disabled: this.effectiveDisabled, "aria-label": this.text('remove', { name: file.name }), "data-test": this.dtButtonDelete ? `${this.dtButtonDelete}-${index}` : null, onUaiClick: () => this.onRemove(index) })));
+        const busy = isLoading(status.state);
+        return (h("li", { key: this.fileKey(file), class: { item: true, [`item--${status.state}`]: true }, part: "item" }, h("span", { class: "item__media", "aria-hidden": "true" }, preview ? (h("img", { class: "item__thumbnail", src: preview, alt: "" })) : (h("uai-icon", { name: this.iconFor(file), size: this.listLayout === 'image' ? 'medium' : 'small' })), busy && (h("span", { class: "item__loading" }, h("uai-spinner", { size: this.listLayout === 'image' ? 'small' : 'extra-small', decorative: true })))), h("span", { class: "item__body" }, h("uai-typo", { class: "item__name", variant: "body-sm", bold: "semibold", tag: "span", noWrap: true, title: file.name }, file.name), h("uai-typo", { class: "item__description", variant: "caption", tag: "span", noWrap: this.listLayout === 'image' }, this.describe(file, status)), status.state === 'error' && (h("span", { class: "item__error" }, h("uai-icon", { name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { variant: "caption", tag: "span" }, status.message || this.text('failed'))))), status.state === 'done' && (h("uai-icon", { class: "item__status", name: "checkball", size: "small", color: "feedback-success" })), h("uai-icon-button", { class: "item__remove", icon: "trash", variant: "ghost", color: "content", size: "compact", disabled: this.effectiveDisabled, "aria-label": this.text('remove', { name: file.name }), "data-test": this.dtButtonDelete ? `${this.dtButtonDelete}-${index}` : null, onUaiClick: () => this.onRemove(index, position) })));
     }
     render() {
         var _a;
@@ -539,11 +589,11 @@ const UaiUpload = class {
         const describedBy = [this.subtitle ? subtitleId : '', selection ? selectionId : '', message ? messageId : '']
             .filter(Boolean)
             .join(' ');
-        return (h(Host, { key: 'bc0557e00e187813d1a7e68be2dd55c540e594c0', class: {
+        return (h(Host, { key: 'b135192792f137ed275aaf9db065350c9b326750', class: {
                 'uai-upload--disabled': disabled,
                 'uai-upload--error': !!message,
                 'uai-upload--dragging': this.hover,
-            }, onDragEnter: this.onDragEnter, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, h("div", { key: '8852d94ba39c3203cf1d8db46fd928bb8d10553f', class: "upload" }, this.showListPreview && this.files.length > 0 && (h("ul", { key: '834c69d6840d101c304f8486f5a1df8fdd5f0c7d', class: "list", part: "list", ref: (list) => (this.listElement = list), onScroll: this.updateFade }, this.files.map((file, index) => this.renderItem(file, index)))), this.showListPreview && this.multiple && this.files.length > 1 ? (h("uai-typo", { id: selectionId, class: "counter", part: "counter", variant: "caption", tag: "span" }, selection)) : (selection && (h("span", { id: selectionId, hidden: true }, selection))), h("label", { key: '82737689eb2c228bb109d5bee710d3b3441e8fec', class: "dropzone", part: "dropzone", htmlFor: inputId, "data-test": this.dtLabelAddFile }, h("uai-icon", { key: 'c83c3a7ae973b435a99d87d408114b73e453710c', class: "dropzone__icon", name: "upload", size: "medium" }), h("span", { key: 'f9151f02c4435a85c5fb5a4446f4bd8664a612a5', class: "dropzone__text" }, this.titleName && (h("uai-typo", { key: 'f5214e94749be1a4d2914c4839a4cec0288d53f8', id: titleId, class: "dropzone__title", variant: "body-base", bold: "semibold", tag: "span" }, this.titleName)), this.subtitle && (h("uai-typo", { key: '8031fac757b66ef3286c34edb25648d317804baf', id: subtitleId, class: "dropzone__subtitle", variant: "body-sm", tag: "span" }, this.subtitle)), h("uai-typo", { key: 'a0685db21ae56d29c73fd633851f5fff641a6e2d', id: instructionId, class: "dropzone__instruction", variant: "body-sm", tag: "span" }, this.hover ? this.text('dropHere') : this.text('dropOrClick'))), h("input", { key: 'f3e67e389225e099de8253400a92f0dda0218b26', ref: (input) => (this.inputElement = input), id: inputId, class: "dropzone__input", part: "input", type: "file", title: "", multiple: this.multiple, accept: accept, disabled: disabled, required: this.required, "aria-labelledby": [this.titleName ? titleId : '', instructionId].filter(Boolean).join(' '), "aria-describedby": describedBy || null, "aria-invalid": message ? 'true' : null, "data-test": this.dtInputFiles, onChange: this.onInputChange, onKeyDown: this.onInputKeyDown })), message && (h("span", { key: '1b817c06e1c64f9a75f36b50a92174a76c16378e', id: messageId, class: "message", part: "message" }, h("uai-icon", { key: '8fb6f471a5a12d69329415114f190c2ab87e2784', name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { key: '5ccae70d0dc4039195fa983a1d1d74c6b50c46ba', variant: "caption", tag: "span" }, message))), h("span", { key: 'a7a6b03615b60680dda8770e395863d286c8bc07', class: "live", role: "status", "aria-live": "polite" }, this.announcement))));
+            }, onDragEnter: this.onDragEnter, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop }, h("div", { key: '6a6c4e42e208b9a0d48d2438509325923040a0ae', class: "upload" }, this.showListPreview && this.files.length > 0 && (h("ul", { key: '9443d2dbccf69d7668663d0daa29ff59539d0458', class: "list", part: "list", ref: (list) => (this.listElement = list), onScroll: this.updateFade }, this.displayOrder().map((index, position) => this.renderItem(index, position)))), this.showListPreview && this.multiple && this.files.length > 1 ? (h("uai-typo", { id: selectionId, class: "counter", part: "counter", variant: "caption", tag: "span" }, selection)) : (selection && (h("span", { id: selectionId, hidden: true }, selection))), h("label", { key: '27ed1b833d0592515fbaa430689542802fcb85e1', class: "dropzone", part: "dropzone", htmlFor: inputId, "data-test": this.dtLabelAddFile }, h("uai-icon", { key: '7dfa660199bc1bcb58e16000813b5e74caa75a7d', class: "dropzone__icon", name: "upload", size: "medium" }), h("span", { key: '1fb9c15e550d1a32bcafce6edd1c20a5a56a306a', class: "dropzone__text" }, this.titleName && (h("uai-typo", { key: 'e95960c5cfa48bb1123b8e3e0a63433358be8a82', id: titleId, class: "dropzone__title", variant: "body-base", bold: "semibold", tag: "span" }, this.titleName)), this.subtitle && (h("uai-typo", { key: 'fb3faf12e216043f1b2afdc8039e6a7337a0f4f0', id: subtitleId, class: "dropzone__subtitle", variant: "body-sm", tag: "span" }, this.subtitle)), h("uai-typo", { key: 'b3edf9e7f8e1fd1898d52dfbd1adccf8512e0f88', id: instructionId, class: "dropzone__instruction", variant: "body-sm", tag: "span" }, this.hover ? this.text('dropHere') : this.text('dropOrClick'))), h("input", { key: '2081e123358d39410963f92855684f32a7bab7f7', ref: (input) => (this.inputElement = input), id: inputId, class: "dropzone__input", part: "input", type: "file", title: "", multiple: this.multiple, accept: accept, disabled: disabled, required: this.required, "aria-labelledby": [this.titleName ? titleId : '', instructionId].filter(Boolean).join(' '), "aria-describedby": describedBy || null, "aria-invalid": message ? 'true' : null, "data-test": this.dtInputFiles, onChange: this.onInputChange, onKeyDown: this.onInputKeyDown })), message && (h("span", { key: 'd7a1acdbf2e8a88b3b695daec58ccd9d1cf40ed7', id: messageId, class: "message", part: "message" }, h("uai-icon", { key: 'a7845ca4ee6cebec5e2d7eb3b2ca1c5c87bcc1e9', name: "error", size: "x-small", color: "feedback-error" }), h("uai-typo", { key: '15f171e8e717948acc580e84641a91f4e191356d', variant: "caption", tag: "span" }, message))), h("span", { key: '8182949575bf575bb2c88b409c7285b6b9f11d19', class: "live", role: "status", "aria-live": "polite" }, this.announcement))));
     }
     static get formAssociated() { return true; }
     get el() { return getElement(this); }
