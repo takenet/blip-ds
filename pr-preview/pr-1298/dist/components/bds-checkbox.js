@@ -1,1 +1,0 @@
-import{C as o,d as s}from"./p-CKEmoS6T.js";const m=o,p=s;export{m as BdsCheckbox,p as defineCustomElement}

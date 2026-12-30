@@ -1,1 +1,0 @@
-import{B as o,d as s}from"./p-Cl2jOnqh.js";const p=o,r=s;export{p as BdsAvatar,r as defineCustomElement}

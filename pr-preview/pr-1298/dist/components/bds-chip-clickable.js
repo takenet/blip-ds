@@ -1,1 +1,0 @@
-import{C as o,d as r}from"./p-DrgVCPnu.js";const s=o,p=r;export{s as BdsChipClickable,p as defineCustomElement}
