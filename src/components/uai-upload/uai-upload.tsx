@@ -343,7 +343,7 @@ export class UaiUpload {
 
   /**
    * Sets the state of the file at index: 'idle', 'uploading', 'processing', 'error' or 'done'. progress (0 to 100)
-   * shows a progress bar; message is the reason shown with 'error'. Use it when the app uploads each file on select;
+   * is shown as a percentage next to the status text; message is the reason shown with 'error'. Use it when the app uploads each file on select;
    * pair with uaiUploadChange; avoid it for form submission without upload.
    */
   @Method()
@@ -623,7 +623,9 @@ export class UaiUpload {
 
   private describe(file: File, status: FileStatus): string {
     const extension = file.name.includes('.') ? file.name.split('.').pop().toUpperCase() : '';
-    const parts = [extension, this.formatSize(file.size)].filter(Boolean);
+    // The image card fits one line: the state takes the place of the type and size, so the card keeps its height.
+    const stateOnly = this.listLayout === 'image' && ['uploading', 'processing', 'done'].includes(status.state);
+    const parts = stateOnly ? [] : [extension, this.formatSize(file.size)].filter(Boolean);
     if (status.state === 'uploading' || status.state === 'processing') {
       const label = this.text(status.state);
       parts.push(typeof status.progress === 'number' ? `${label} ${Math.round(status.progress)}%` : label);
@@ -717,12 +719,17 @@ export class UaiUpload {
           ) : (
             <uai-icon name={this.iconFor(file)} size={this.listLayout === 'image' ? 'medium' : 'small'} />
           )}
+          {busy && (
+            <span class="item__loading">
+              <uai-spinner size={this.listLayout === 'image' ? 'small' : 'extra-small'} decorative />
+            </span>
+          )}
         </span>
         <span class="item__body">
           <uai-typo class="item__name" variant="body-sm" bold="semibold" tag="span" noWrap title={file.name}>
             {file.name}
           </uai-typo>
-          <uai-typo class="item__description" variant="caption" tag="span">
+          <uai-typo class="item__description" variant="caption" tag="span" noWrap={this.listLayout === 'image'}>
             {this.describe(file, status)}
           </uai-typo>
           {status.state === 'error' && (
@@ -732,13 +739,6 @@ export class UaiUpload {
                 {status.message || this.text('failed')}
               </uai-typo>
             </span>
-          )}
-          {busy && typeof status.progress === 'number' && (
-            <uai-progress-bar
-              class="item__progress"
-              percent={status.progress}
-              aria-label={`${this.text(status.state as TextKey)} ${file.name}`}
-            />
           )}
         </span>
         {status.state === 'done' && (

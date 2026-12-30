@@ -105,6 +105,8 @@
 .list {
   --upload-fade: var(--uai-spacing-xl, #{$uai-spacing-xl});
   display: flex;
+  // An item that fails grows to show the reason; the others keep their height.
+  align-items: flex-start;
   gap: var(--uai-spacing-sm, #{$uai-spacing-sm});
   margin: 0;
   padding: var(--uai-spacing-2xs, #{$uai-spacing-2xs}) 0;
@@ -171,6 +173,7 @@
 }
 
 .item__media {
+  position: relative;
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -189,13 +192,38 @@
   object-fit: cover;
 }
 
-// While the file is sent or after it fails, its thumbnail is dimmed, as in the shadcn Attachment.
+// After the file fails, its thumbnail is dimmed, as in the shadcn Attachment.
+.item--error .item__thumbnail {
+  opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
+}
+
+// While the file is sent, its thumbnail or type icon is blurred under the spinner. Only the media changes, so the name,
+// the status text and the remove action stay readable and the item keeps its height. The blur is on the content, not
+// a backdrop-filter, which would mix the card background into the rounded corners; the scale hides its faded edges.
 .item--uploading,
-.item--processing,
-.item--error {
-  .item__thumbnail {
-    opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
+.item--processing {
+  .item__media > :not(.item__loading) {
+    filter: blur(var(--uai-spacing-2xs, #{$uai-spacing-2xs}));
   }
+
+  .item__thumbnail {
+    transform: scale(1.25);
+  }
+}
+
+// The veil keeps the spinner visible over any image.
+.item__loading {
+  --upload-veil: color-mix(
+    in srgb,
+    var(--uai-surface-paper, #{$uai-surface-paper}) calc(var(--uai-opacity-disabled, #{$uai-opacity-disabled}) * 100%),
+    transparent
+  );
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--upload-veil);
 }
 
 .item__body {
@@ -208,10 +236,6 @@
 
 .item__description {
   --uai-typo-color: var(--uai-content-secondary, #{$uai-content-secondary});
-}
-
-.item__progress {
-  padding-top: var(--uai-spacing-2xs, #{$uai-spacing-2xs});
 }
 
 .item__status {

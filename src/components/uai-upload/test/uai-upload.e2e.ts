@@ -259,14 +259,36 @@ describe('uai-upload e2e', () => {
         await el.setFileState(1, 'error', undefined, 'Arquivo corrompido.');
       });
       await page.waitForChanges();
-      const bar = await page.find('uai-upload >>> uai-progress-bar >>> [role="progressbar"]');
-      expect(bar.getAttribute('aria-valuenow')).toBe('30');
+      expect(await shadowText(page, '.item--uploading .item__description')).toContain('Enviando 30%');
+      expect(await page.find('uai-upload >>> .item--uploading uai-spinner')).not.toBeNull();
       expect(await shadowText(page, '.item--error .item__error')).toBe('Arquivo corrompido.');
 
       await page.$eval('uai-upload', (el: any) => el.setFileState(0, 'done'));
       await page.waitForChanges();
-      expect(await page.find('uai-upload >>> uai-progress-bar')).toBeNull();
+      expect(await page.find('uai-upload >>> uai-spinner')).toBeNull();
       expect(await shadowText(page, '.item--done .item__description')).toContain('Concluído');
+    });
+
+    it.each(['list', 'image'])('keeps the item height through the whole upload in the %s layout', async (layout) => {
+      const page = await setup(`<uai-upload multiple list-layout="${layout}"></uai-upload>`);
+      await drop(page, [{ name: 'a.pdf' }, { name: 'b.pdf' }]);
+      const heights: number[] = [];
+      for (const [state, progress] of [['idle'], ['uploading', 45], ['processing'], ['done']] as [string, number?][]) {
+        await page.$eval('uai-upload', (el: any, next, value) => el.setFileState(0, next, value), state, progress);
+        await page.waitForChanges();
+        heights.push(
+          await page.$eval('uai-upload', (el) => el.shadowRoot.querySelector('.item').getBoundingClientRect().height),
+        );
+      }
+      expect(new Set(heights).size).toBe(1);
+
+      await page.$eval('uai-upload', (el: any) => el.setFileState(1, 'error', undefined, 'Tente de novo.'));
+      await page.waitForChanges();
+      const [sibling, failed] = await page.$eval('uai-upload', (el) =>
+        Array.from(el.shadowRoot.querySelectorAll('.item')).map((item) => item.getBoundingClientRect().height),
+      );
+      expect(sibling).toBe(heights[0]);
+      expect(failed).toBeGreaterThan(sibling);
     });
   });
 

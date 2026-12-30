@@ -364,6 +364,7 @@ export const RowLayout = () => {
         element.dispatchEvent(
           new DragEvent('drop', { dataTransfer: data, bubbles: true, composed: true, cancelable: true }),
         );
+        await element.setFileState(0, 'uploading', 30);
         await element.setFileState(3, 'uploading', 64);
       }),
     );
