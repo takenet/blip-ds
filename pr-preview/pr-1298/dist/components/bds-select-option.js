@@ -1,0 +1,1 @@
+import{S as s,d as o}from"./p-Bs__hbcn.js";const p=s,r=o;export{p as BdsSelectOption,r as defineCustomElement}
