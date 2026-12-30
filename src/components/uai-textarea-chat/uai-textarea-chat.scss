@@ -5,9 +5,9 @@
   width: 100%;
 }
 
-.textarea-ai {
-  --textarea-ai-border: var(--uai-border-input, #{$uai-border-input});
-  --textarea-ai-halo: color-mix(
+.textarea-chat {
+  --textarea-chat-border: var(--uai-border-input, #{$uai-border-input});
+  --textarea-chat-halo: color-mix(
     in srgb,
     var(--uai-border-ring, #{$uai-border-ring}) calc(var(--uai-opacity-focus-ring, #{$uai-opacity-focus-ring}) * 100%),
     transparent
@@ -32,18 +32,18 @@
     gap: var(--uai-spacing-sm, #{$uai-spacing-sm});
     width: 100%;
     padding: var(--uai-spacing-md, #{$uai-spacing-md});
-    border: var(--uai-border-width-default, #{$uai-border-width-default}) solid var(--textarea-ai-border);
+    border: var(--uai-border-width-default, #{$uai-border-width-default}) solid var(--textarea-chat-border);
     border-radius: var(--uai-radius-xl, #{$uai-radius-xl});
     background-color: var(--uai-surface-paper, #{$uai-surface-paper});
     @include uai-transition(border-color box-shadow);
 
     &:hover:not(:focus-within) {
-      --textarea-ai-border: var(--uai-content-secondary, #{$uai-content-secondary});
+      --textarea-chat-border: var(--uai-content-secondary, #{$uai-content-secondary});
     }
 
     &:focus-within {
-      --textarea-ai-border: var(--uai-border-ring, #{$uai-border-ring});
-      box-shadow: 0 0 0 var(--uai-border-width-thick, #{$uai-border-width-thick}) var(--textarea-ai-halo);
+      --textarea-chat-border: var(--uai-border-ring, #{$uai-border-ring});
+      box-shadow: 0 0 0 var(--uai-border-width-thick, #{$uai-border-width-thick}) var(--textarea-chat-halo);
     }
 
     @media (forced-colors: active) {
@@ -94,42 +94,42 @@
   }
 
   &--error {
-    --textarea-ai-border: var(--uai-feedback-error, #{$uai-feedback-error});
-    --textarea-ai-halo: color-mix(
+    --textarea-chat-border: var(--uai-feedback-error, #{$uai-feedback-error});
+    --textarea-chat-halo: color-mix(
       in srgb,
       var(--uai-feedback-error, #{$uai-feedback-error})
         calc(var(--uai-opacity-focus-ring, #{$uai-opacity-focus-ring}) * 100%),
       transparent
     );
 
-    .textarea-ai__label,
-    .textarea-ai__message {
+    .textarea-chat__label,
+    .textarea-chat__message {
       color: var(--uai-feedback-error, #{$uai-feedback-error});
     }
 
-    .textarea-ai__container:hover:not(:focus-within),
-    .textarea-ai__container:focus-within {
-      --textarea-ai-border: var(--uai-feedback-error, #{$uai-feedback-error});
+    .textarea-chat__container:hover:not(:focus-within),
+    .textarea-chat__container:focus-within {
+      --textarea-chat-border: var(--uai-feedback-error, #{$uai-feedback-error});
     }
   }
 
   &--disabled {
-    --textarea-ai-border: var(--uai-border-default, #{$uai-border-default});
+    --textarea-chat-border: var(--uai-border-default, #{$uai-border-default});
 
-    .textarea-ai__label,
-    .textarea-ai__message,
-    .textarea-ai__input,
-    .textarea-ai__input::placeholder {
+    .textarea-chat__label,
+    .textarea-chat__message,
+    .textarea-chat__input,
+    .textarea-chat__input::placeholder {
       color: var(--uai-content-disabled, #{$uai-content-disabled});
     }
 
-    .textarea-ai__container,
-    .textarea-ai__container:hover:not(:focus-within) {
-      --textarea-ai-border: var(--uai-border-default, #{$uai-border-default});
+    .textarea-chat__container,
+    .textarea-chat__container:hover:not(:focus-within) {
+      --textarea-chat-border: var(--uai-border-default, #{$uai-border-default});
       background-color: var(--uai-surface-muted, #{$uai-surface-muted});
     }
 
-    .textarea-ai__actions-left {
+    .textarea-chat__actions-left {
       opacity: var(--uai-opacity-disabled, #{$uai-opacity-disabled});
       pointer-events: none;
     }

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { UaiButton, UaiIconButton, UaiTextareaAi, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
+import { UaiButton, UaiIconButton, UaiTextareaChat, UaiThemeProvider } from '../../../blip-ds-react/dist/components';
 import { translate, useStorybookLocale } from '../../../.storybook/Localization';
-import DocumentationTemplate from './uai-textarea-ai.mdx';
+import DocumentationTemplate from './uai-textarea-chat.mdx';
 
 const COPY = {
   en: {
@@ -19,9 +19,9 @@ const COPY = {
 };
 
 export default {
-  id: 'uai-components-textareaai',
+  id: 'uai-components-textarea-chat',
   title: 'Components/Text Editors/Text Chat',
-  component: UaiTextareaAi,
+  component: UaiTextareaChat,
   tags: ['autodocs'],
   parameters: { docs: { page: DocumentationTemplate } },
   decorators: [
@@ -38,7 +38,7 @@ export const Playground = (args) => {
   const t = (key) => translate(COPY, key, locale);
   const [value, setValue] = useState(args.value || '');
   return (
-    <UaiTextareaAi
+    <UaiTextareaChat
       {...args}
       value={value}
       onUaiInput={(e) => setValue(e.detail.value)}
@@ -48,7 +48,7 @@ export const Playground = (args) => {
       <UaiButton slot="actions-left" size="short" variant="outline" icon="guide">
         {t('mode')}
       </UaiButton>
-    </UaiTextareaAi>
+    </UaiTextareaChat>
   );
 };
 

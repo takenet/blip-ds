@@ -1,12 +1,12 @@
 import { newE2EPage } from '@stencil/core/testing';
 
-describe('uai-textarea-ai e2e', () => {
+describe('uai-textarea-chat e2e', () => {
   it('submits on Enter and inserts a newline on Shift+Enter without submitting', async () => {
     const page = await newE2EPage();
-    await page.setContent('<uai-textarea-ai></uai-textarea-ai>');
+    await page.setContent('<uai-textarea-chat></uai-textarea-chat>');
 
     const submitSpy = await page.spyOnEvent('uaiSubmit');
-    const textarea = await page.find('uai-textarea-ai >>> textarea');
+    const textarea = await page.find('uai-textarea-chat >>> textarea');
 
     await textarea.focus();
     await page.keyboard.type('Linha 1');

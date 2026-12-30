@@ -846,7 +846,7 @@ const actionBarSource = readFileSync(new URL('./uai-action-bar.figma.ts', import
 const avatarGroupSource = readFileSync(new URL('./uai-avatar-group.figma.ts', import.meta.url), 'utf8');
 const badgeSource = readFileSync(new URL('./uai-badge.figma.ts', import.meta.url), 'utf8');
 const dividerSource = readFileSync(new URL('./uai-divider.figma.ts', import.meta.url), 'utf8');
-const textareaAiSource = readFileSync(new URL('./uai-textarea-ai.figma.ts', import.meta.url), 'utf8');
+const textareaChatSource = readFileSync(new URL('./uai-textarea-chat.figma.ts', import.meta.url), 'utf8');
 const toastSource = readFileSync(new URL('./uai-toast.figma.ts', import.meta.url), 'utf8');
 
 test('action bar covers position and status/action toggles with valid React', () => {
@@ -962,10 +962,10 @@ test('divider covers every orientation and styleType with valid React', () => {
     }
 });
 
-test('textarea ai covers feedback, states and toggles with valid React', () => {
+test('textarea chat covers feedback, states and toggles with valid React', () => {
   for (const feedback of ['default', 'error'])
     for (const state of ['default', 'hover', 'focus', 'filled', 'disabled']) {
-      const result = evaluate(textareaAiSource, {
+      const result = evaluate(textareaChatSource, {
         feedback,
         state,
         showLabel: true,
@@ -976,7 +976,7 @@ test('textarea ai covers feedback, states and toggles with valid React', () => {
         showSend: state !== 'disabled',
       });
       assertJsx(result.example);
-      assert.equal(result.id, 'uai-textarea-ai');
+      assert.equal(result.id, 'uai-textarea-chat');
       assert.ok(result.example.includes('label={"Prompt"}'));
       assert.equal(result.example.includes('value={"Resuma o atendimento"}'), state === 'filled');
       assert.equal(result.example.includes(' danger'), feedback === 'error');
