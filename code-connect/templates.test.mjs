@@ -1145,17 +1145,21 @@ test('empty state, list item, page header and pagination produce valid React', (
     assert.equal(ph.id, 'uai-page-header');
   }
 
-  const pag = evaluate(paginationSource, {
-    page: '2',
-    pageSize: '20',
-    showItemsPerPage: true,
-    pageCounter: true,
-  });
-  assertJsx(pag.example);
-  assert.equal(pag.id, 'uai-pagination');
-  assert.ok(pag.example.includes('page={2}'));
-  assert.ok(pag.example.includes('pageSize={20}'));
-  assert.ok(pag.example.includes(' pageCounter'));
+  for (const [state, page, pages] of [
+    ['first', 1, 11],
+    ['middle', 5, 11],
+    ['last', 11, 11],
+    ['single', 1, 1],
+  ])
+    for (const toggle of [false, true]) {
+      const pag = evaluate(paginationSource, { state, showPageSize: String(toggle), pageCounter: toggle });
+      assertJsx(pag.example);
+      assert.equal(pag.id, 'uai-pagination');
+      assert.equal(pag.example.includes(` page={${page}}`), page !== 1);
+      assert.ok(pag.example.includes(` pages={${pages}}`));
+      assert.equal(pag.example.includes(' pageSize={10}'), toggle);
+      assert.equal(pag.example.includes(' pageCounter'), toggle);
+    }
 });
 
 const dropdownSource = readFileSync(new URL('./uai-dropdown.figma.ts', import.meta.url), 'utf8');
@@ -1193,13 +1197,11 @@ test('skeleton, tab group, table, select, autocomplete and datepicker produce va
   assertJsx(tabs.example);
   assert.equal(tabs.id, 'uai-tab-group');
 
-  for (const size of ['default', 'large'])
-    for (const showPagination of [false, true]) {
-      const tbl = evaluate(tableSource, { size, showPagination });
-      assertJsx(tbl.example);
-      assert.equal(tbl.id, 'uai-table');
-      assert.equal(tbl.example.includes('<UaiPagination'), showPagination);
-    }
+  const tbl = evaluate(tableSource, {}, {}, {}, { Header: '<UaiTableRow />', Body: '<UaiTableRow clickable />' });
+  assertJsx(tbl.example);
+  assert.equal(tbl.id, 'uai-table');
+  assert.match(tbl.example, /<UaiTableHeader>\s*<UaiTableRow \/>\s*<\/UaiTableHeader>/);
+  assert.match(tbl.example, /<UaiTableBody>\s*<UaiTableRow clickable \/>\s*<\/UaiTableBody>/);
 
   for (const feedback of ['default', 'error', 'success']) {
     const sel = evaluate(selectSource, {
@@ -1238,6 +1240,120 @@ test('skeleton, tab group, table, select, autocomplete and datepicker produce va
     assert.equal(dp.id, 'uai-datepicker');
     assert.ok(dp.example.includes('typeOfDate="period"'));
   }
+});
+
+const paperSource = readFileSync(new URL('./uai-paper.figma.ts', import.meta.url), 'utf8');
+const modalSource = readFileSync(new URL('./uai-modal.figma.ts', import.meta.url), 'utf8');
+const radioGroupSource = readFileSync(new URL('./uai-radio-group.figma.ts', import.meta.url), 'utf8');
+const tableThSource = readFileSync(new URL('./uai-table-th.figma.ts', import.meta.url), 'utf8');
+const tableCellSource = readFileSync(new URL('./uai-table-cell.figma.ts', import.meta.url), 'utf8');
+const tableRowSource = readFileSync(new URL('./uai-table-row.figma.ts', import.meta.url), 'utf8');
+const navbarSource = readFileSync(new URL('./uai-navbar.figma.ts', import.meta.url), 'utf8');
+const navbarContentSource = readFileSync(new URL('./uai-navbar-content.figma.ts', import.meta.url), 'utf8');
+
+test('paper covers every surface, elevation and border around its slot', () => {
+  for (const bgColor of ['surface-0', 'surface-1', 'surface-2', 'surface-3', 'surface-4'])
+    for (const elevation of ['none', 'static', 'primary', 'secondary'])
+      for (const border of ['false', 'true']) {
+        const result = evaluate(paperSource, { bgColor, elevation, border }, {}, {}, { Content: '<UaiTypo />' });
+        assertJsx(result.example);
+        assert.equal(result.id, 'uai-paper');
+        assert.equal(result.example.includes(' bgColor='), bgColor !== 'surface-1');
+        assert.equal(result.example.includes(' elevation='), elevation !== 'static');
+        assert.equal(result.example.includes(' border'), border === 'true');
+        assert.ok(result.example.includes('<UaiTypo />'));
+      }
+});
+
+test('modal keeps an accessible name with and without the header', () => {
+  for (const size of ['fixed', 'dynamic'])
+    for (const showHeader of [false, true])
+      for (const toggle of [false, true]) {
+        const result = evaluate(
+          modalSource,
+          { size, heading: 'Editar "canal"', showHeader, closeButton: toggle, showFooter: toggle },
+          {},
+          {},
+          { Content: '<UaiInput />' },
+        );
+        assertJsx(result.example);
+        assert.equal(result.id, 'uai-modal');
+        assert.ok(result.example.includes(`${showHeader ? 'heading' : 'label'}={"Editar \\"canal\\""}`));
+        assert.equal(result.example.includes(' closeButton={false}'), !showHeader || !toggle);
+        assert.equal(result.example.includes('<UaiModalAction slot="footer">'), toggle);
+        assert.ok(result.example.includes('<UaiInput />'));
+      }
+});
+
+test('radio group covers every value and state', () => {
+  for (const [Value, value] of [
+    ['None', ''],
+    ['Card', 'card'],
+    ['Invoice', 'invoice'],
+    ['Pix', 'pix'],
+  ])
+    for (const State of ['Default', 'Disabled']) {
+      const result = evaluate(radioGroupSource, { 'Group label': 'Pagamento', Value, State });
+      const [opening] = result.example.split('\n');
+      assertJsx(result.example);
+      assert.equal(result.id, 'uai-radio-group');
+      assert.ok(opening.includes('aria-label={"Pagamento"}'));
+      assert.equal(opening.includes(` value="${value}"`), value !== '');
+      assert.equal(opening.includes(' disabled'), State === 'Disabled');
+    }
+});
+
+test('table header, cell and row map their variants and content', () => {
+  for (const sortable of ['false', 'true'])
+    for (const sortDirection of ['none', 'ascending', 'descending'])
+      for (const justifyContent of ['left', 'center', 'right']) {
+        const th = evaluate(tableThSource, { sortable, sortDirection, justifyContent, title: 'Nome' });
+        assertJsx(th.example);
+        assert.equal(th.id, 'uai-table-th');
+        assert.ok(th.example.endsWith('>Nome</UaiTableTh>'));
+        assert.equal(th.example.includes('sortDirection='), sortable === 'true' && sortDirection !== 'none');
+        assert.equal(th.example.includes(' justifyContent='), justifyContent !== 'left');
+      }
+
+  assert.equal(
+    evaluate(tableCellSource, { justifyContent: 'left', 'cell-text': 'Ativo' }).example,
+    '<UaiTableCell>Ativo</UaiTableCell>',
+  );
+  const cell = evaluate(tableCellSource, { justifyContent: 'right' }, {}, {}, { Content: '<UaiCheckbox />' });
+  assertJsx(cell.example);
+  assert.equal(cell.example, '<UaiTableCell justifyContent="right"><UaiCheckbox /></UaiTableCell>');
+
+  for (const variant of ['row', 'bar'])
+    for (const clickable of ['false', 'true']) {
+      const row = evaluate(tableRowSource, { variant, clickable }, {}, {}, { Content: '<UaiTableCell />' });
+      assertJsx(row.example);
+      assert.equal(row.id, 'uai-table-row');
+      assert.equal(row.example.includes(' variant="bar"'), variant === 'bar');
+      assert.equal(row.example.includes(' clickable'), clickable === 'true');
+      assert.ok(row.example.includes('<UaiTableCell />'));
+    }
+});
+
+test('navbar always writes the horizontal orientation and renders its slots', () => {
+  for (const justifyContent of ['space-between', 'flex-start', 'center', 'flex-end', 'space-around', 'space-evenly']) {
+    const nav = evaluate(
+      navbarSource,
+      { orientation: 'horizontal', justifyContent },
+      {},
+      {},
+      { Slot: '<UaiNavbarContent />' },
+    );
+    assertJsx(nav.example);
+    assert.equal(nav.id, 'uai-navbar');
+    assert.ok(nav.example.includes(' orientation="horizontal"'));
+    assert.equal(nav.example.includes(' justifyContent='), justifyContent !== 'space-between');
+    assert.ok(nav.example.includes('<UaiNavbarContent />'));
+  }
+
+  const content = evaluate(navbarContentSource, {}, {}, {}, { Slot: '<UaiAvatar />' });
+  assertJsx(content.example);
+  assert.equal(content.id, 'uai-navbar-content');
+  assert.ok(content.example.includes('<UaiAvatar />'));
 });
 
 test('slider covers every type and state with valid React', () => {
