@@ -1,1 +1,0 @@
-import{U as o,d as s}from"./p-mLhUe475.js";const m=o,p=s;export{m as UaiSpinner,p as defineCustomElement}

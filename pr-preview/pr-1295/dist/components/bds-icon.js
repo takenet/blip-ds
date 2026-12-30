@@ -1,1 +1,0 @@
-import{I as o,d as s}from"./p-DmFcAVl9.js";const m=o,p=s;export{m as BdsIcon,p as defineCustomElement}
